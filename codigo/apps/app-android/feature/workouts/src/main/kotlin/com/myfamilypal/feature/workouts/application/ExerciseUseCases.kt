@@ -39,6 +39,12 @@ data class ExerciseProgress(val exercise: Exercise, val sessions: List<ExerciseS
 
 /** Use cases of the exercise library (RF-SAU-EXERCICIO-001 to -007). */
 class ExerciseUseCases(private val exercises: ExerciseRepository, private val members: HealthMembers) {
+    /** "Adicionar ao treino" in the detail: the library that opens again right after has it chosen (see [PickedInDetail]). */
+    fun pickedInDetail(exerciseId: String) = PickedInDetail.record(exercises, exerciseId)
+
+    /** The exercise last chosen in the detail, once. */
+    fun takePickedInDetail(): String? = PickedInDetail.take(exercises)
+
 
     suspend fun library(memberId: String?): MfpResult<LibraryData> {
         val viewer = members.viewer().orFail { return it }

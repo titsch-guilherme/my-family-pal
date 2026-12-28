@@ -148,7 +148,7 @@ class PlanNotDoneTest {
     @Test
     fun `DIV-2180 excluir de novo o exercicio que ja saiu volta uma vez so`() = runTest(main.dispatcher) {
         world.answersLost = true
-        val vm = ExerciseDetailViewModel(world.exercises, world.workouts)
+        val vm = ExerciseDetailViewModel(world.exercises)
         vm.load(INVERTED_ROW, GUILHERME)
         advanceUntilIdle()
         vm.confirmDelete()

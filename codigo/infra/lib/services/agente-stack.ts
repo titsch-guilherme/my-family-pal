@@ -21,7 +21,7 @@ import { retainInProd } from '../removal.ts';
 import { BY_MONTH, BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
 import { assistantDashboard } from './assistant-dashboard.ts';
 import { assistantModel } from './assistant-model.ts';
-import { accountErasure, dataExport, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
+import { accountErasure, dataExport, eventReaction, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
 import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 
 export interface AgenteStackProps extends StackProps {
@@ -53,7 +53,13 @@ const WRITE = ['PutItem', 'UpdateItem', 'DeleteItem', 'BatchWriteItem'].map((act
 /** Id of the assistant's API, read by the web origin at deploy time. */
 export const agentApiParameter = (env: string): string => `/mfp/${env}/agent/api-id`;
 
+/** Source of the events of the MCP server of the members. */
+export const MEMBER_MCP_SOURCE = 'mfp/mcp-membros';
+
 export class AgenteStack extends Stack {
+  /** What the team set, for the MCP server of the members; only where it is published. */
+  readonly mcpControls: lambda.IFunction | undefined;
+
   constructor(scope: Construct, id: string, config: EnvConfig, props: AgenteStackProps) {
     super(scope, id, props);
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
@@ -152,6 +158,24 @@ export class AgenteStack extends Stack {
     props.key.grantEncryptDecrypt(erasure);
     pseudonym.grantRead(erasure);
     accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE, alsoOf: ['mfp.family.FamilyDeleted.'] });
+
+    if (config.auth.memberMcp) {
+      // What an AI client did goes to the same log as what the assistant did (RF-IA-MCP-006).
+      const actionsOf = fn('McpActions', agentDist('mcp-actions'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);
+      actionsOf.addToRolePolicy(
+        new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [props.table.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*#ACTIONS', 'FAMILY#*#ACTIONS', 'USER#*#LOOKUPS', 'FAMILY#*#LOOKUPS'] } } }),
+      );
+      props.key.grantEncryptDecrypt(actionsOf);
+      pseudonym.grantRead(actionsOf);
+      eventReaction(this, prefix, actionsOf, { bus: props.bus, alarms: props.alarms, service: SERVICE, id: 'McpActions', name: 'mcp-actions', rule: 'McpActionRecorded', source: MEMBER_MCP_SOURCE, events: ['mfp.mcp.MemberActionRecorded.'] });
+
+      const controls = fn('McpControls', agentDist('mcp-controls'), 'index.handler', { TABLE_NAME: props.table.tableName });
+      controls.addToRolePolicy(
+        new iam.PolicyStatement({ actions: ['dynamodb:GetItem'], resources: [props.table.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['SETTINGS*'] } } }),
+      );
+      props.key.grantDecrypt(controls);
+      this.mcpControls = controls;
+    }
 
     if (props.management) {
       // The operators' side (ADR-0061): other functions, other login, and only the counts and the settings of the table.

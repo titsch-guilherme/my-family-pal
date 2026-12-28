@@ -4,7 +4,7 @@ import { sameValue } from '@mfp/admin-kit/core';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { restrictionWarnings } from '../domain/diary.ts';
 import type { MemberRestrictions } from '../domain/member-data.ts';
-import type { FoodMenuMeals, MenuMeal, WeeklyMenu } from '../domain/menu.ts';
+import type { DiscardedMenu, FoodMenuMeals, MenuMeal, WeeklyMenu } from '../domain/menu.ts';
 import type { Recipe } from '../domain/recipe.ts';
 import { mirrorOf, type Change, type Described, type ReadOf } from './admin-mirror.ts';
 import { MEAL_NAMES, dayInWords } from './admin-texts.ts';
@@ -12,7 +12,9 @@ import { menuCommands, type GenerateWeeklyMenuBody, type MenuDeps, type UpdateMe
 
 const STATUS_NAMES: Readonly<Record<WeeklyMenu['status'], string>> = { draft: 'rascunho', approved: 'aprovado' };
 
-const describeGeneration = ({ before, after }: Change<WeeklyMenu>): Described => {
+const describeGeneration = ({ before: found, after }: Change<WeeklyMenu>): Described => {
+  // A menu the family discarded is not one that this generation replaces.
+  const before = (found as WeeklyMenu | DiscardedMenu | undefined)?.status === 'discarded' ? undefined : found;
   if (!after) throw new Error('A generation always leaves a menu.');
   const week = dayInWords(after.weekStart);
   return {

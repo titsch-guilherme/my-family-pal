@@ -18,11 +18,31 @@ export interface MenuServing {
   readonly manual?: boolean | undefined;
 }
 
+/** A food's own measure used in the recipe ("fatia"): the amount moves in quarters of it (RN-ALI-CARDAPIO-017). */
+export interface IngredientMeasure {
+  readonly measureId: string;
+  readonly measureName: string;
+  /** In g or mL. */
+  readonly baseAmount: number;
+}
+
+/** An ingredient of the dish, with what the amount of one serving is worth (RN-ALI-CARDAPIO-020). */
+export interface MenuIngredient {
+  readonly foodId: string;
+  readonly name: string;
+  readonly unit: 'g' | 'mL';
+  readonly measure?: IngredientMeasure | undefined;
+  readonly flexible: boolean;
+  readonly amountPerServing: number;
+  readonly values: Macros;
+}
+
 /** A flexible ingredient of the recipe in this meal: what each member eats of it (RN-ALI-CARDAPIO-017, -018). */
 export interface FlexibleIngredient {
   readonly foodId: string;
   readonly name: string;
   readonly unit: 'g' | 'mL';
+  readonly measure?: IngredientMeasure | undefined;
   /** What the recipe gives per serving. */
   readonly amountPerServing: number;
   readonly members: ReadonlyArray<{
@@ -49,6 +69,15 @@ export interface MenuMeal {
   readonly serving?: FoodServing | undefined;
   /** Absent when the recipe has none. */
   readonly flexibleIngredients?: ReadonlyArray<FlexibleIngredient> | undefined;
+  /** Absent for a simple food and in the menus made before the list existed. */
+  readonly ingredients?: ReadonlyArray<MenuIngredient> | undefined;
+}
+
+/** What a member eats in a day, the daily foods included (RN-ALI-CARDAPIO-016). */
+export interface DayTotal {
+  readonly memberId: string;
+  readonly date: string;
+  readonly values: Macros;
 }
 
 /** What one serving of a food of the menu is: "1 xícara", "100 g". */
@@ -74,6 +103,7 @@ export interface WeeklyMenu {
   readonly approvedAt?: string | null | undefined;
   readonly meals: ReadonlyArray<MenuMeal>;
   readonly coverage: ReadonlyArray<Coverage>;
+  readonly dayTotals?: ReadonlyArray<DayTotal> | undefined;
   readonly warnings?: ReadonlyArray<string> | undefined;
 }
 
@@ -92,12 +122,67 @@ export interface MenuContext {
   readonly members: ReadonlyArray<Member>;
 }
 
-/** A family recipe in the swap list. */
-export interface RecipeOption {
+/** What the family can put in a meal: a recipe or a food marked for the menu. */
+export interface Dish {
   readonly recipeId: string;
+  readonly itemKind: 'recipe' | 'food';
   readonly name: string;
   readonly meals: ReadonlyArray<Meal>;
-  readonly kcal: number;
+  readonly perServing: Macros;
+  /** Restrictions of who eats: `allergen:<x>` or `diet:<y>` (RN-ALI-RESTRICAO-004). */
+  readonly warnings: ReadonlyArray<string>;
+}
+
+/** Whether the dish is for the meal; a snack also serves the late one (RN-ALI-CARDAPIO-006). */
+export const servesMeal = ({ meals }: Pick<Dish, 'meals'>, meal: Meal): boolean => meals.includes(meal) || (meal === 'late_snack' && meals.includes('afternoon_snack'));
+
+/** What was decided for a meal: a dish, or null for "Não planejar". */
+export interface MealChoice {
+  readonly date: string;
+  readonly meal: Meal;
+  readonly recipeId: string | null;
+}
+
+/** A meal of the preview: the amounts of each member, before anything is saved. */
+export interface PreviewMeal {
+  readonly meal: Meal;
+  readonly recipeId: string;
+  readonly recipeName: string;
+  readonly perServing: Macros;
+  readonly warnings: ReadonlyArray<string>;
+  readonly servings: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
+  readonly flexibleIngredients?:
+    | ReadonlyArray<Pick<FlexibleIngredient, 'foodId' | 'name' | 'unit' | 'measure' | 'amountPerServing'> & { readonly members: ReadonlyArray<{ readonly memberId: string; readonly amount: number }> }>
+    | undefined;
+}
+
+export interface Suggestion {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly perServing: Macros;
+  readonly flexibleNames: ReadonlyArray<string>;
+}
+
+/** QRY-PreviewMenuDay: a day of the menu being made or adjusted. */
+export interface DayPreview {
+  readonly date: string;
+  readonly partial: boolean;
+  readonly meals: ReadonlyArray<PreviewMeal>;
+  readonly coverage: ReadonlyArray<Coverage>;
+  readonly suggestions: ReadonlyArray<Suggestion>;
+  readonly dishes?: ReadonlyArray<Dish> | undefined;
+  readonly completed?: ReadonlyArray<MealChoice> | undefined;
+  readonly adjusted?: { readonly meal: MenuMeal; readonly dayTotals: ReadonlyArray<DayTotal> } | undefined;
+  /** Choices whose dish left the family's catalog: they are open again. */
+  readonly unavailable: ReadonlyArray<{ readonly date: string; readonly meal: Meal }>;
+}
+
+/** The target of a member; a macro without target is null. */
+export interface MacroTargets {
+  readonly kcal?: number | null | undefined;
+  readonly proteinG: number | null;
+  readonly carbsG: number | null;
+  readonly fatG: number | null;
 }
 
 /** What the adjust screen needs of the recipe in the meal (RN-ALI-RESTRICAO-006). */
@@ -151,6 +236,7 @@ export type MenuWarning =
   | { readonly kind: 'no-targets' }
   | { readonly kind: 'targets-changed'; readonly memberId: string }
   | { readonly kind: 'no-recipes'; readonly meal: Meal }
+  | { readonly kind: 'empty-meal'; readonly date: string; readonly meal: Meal }
   | { readonly kind: 'repeated-recipes' }
   | { readonly kind: 'restrictions'; readonly codes: ReadonlyArray<string> }
   | { readonly kind: 'coverage'; readonly memberId: string; readonly date: string; readonly macro: 'kcal' | 'protein' | 'carbs' | 'fat'; readonly percent: number };
@@ -165,6 +251,10 @@ export function parseWarning(code: string): MenuWarning | null {
   if (code.startsWith('no-recipes:')) {
     const meal = code.slice('no-recipes:'.length) as Meal;
     return MEALS.includes(meal) ? { kind: 'no-recipes', meal } : null;
+  }
+  if (code.startsWith('empty-meal:')) {
+    const [, date, meal] = code.split(':');
+    return isDate(date) && MEALS.includes(meal as Meal) ? { kind: 'empty-meal', date, meal: meal as Meal } : null;
   }
   if (code.startsWith('restrictions:')) return { kind: 'restrictions', codes: code.slice('restrictions:'.length).split(',').filter(Boolean) };
   if (code.startsWith('coverage:')) {

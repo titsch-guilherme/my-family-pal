@@ -27,6 +27,7 @@ import {
   type ShoppingList,
 } from '../domain/shopping.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
+import { listMenus } from './menu-records.ts';
 import type { RecipeDeps } from './recipe-commands.ts';
 import { selfMember, run, type CommandEnvelope } from './run.ts';
 
@@ -93,7 +94,7 @@ export function shoppingList(deps: RecipeDeps) {
   const open = async (env: CommandEnvelope, familyId: string, stored: StoredRecord<ShoppingList> | undefined, except?: string): Promise<ShoppingList> => {
     const today = localDateOf(now(), env.timeZone);
     if (stored) return settle(stored.data, today, now());
-    const menus = (await deps.store.list<WeeklyMenu>(familyId, 'menu')).map((r) => r.data);
+    const menus = (await listMenus(deps.store, familyId)).map((r) => r.data);
     const current = menus.filter((m) => m.status === 'approved' && m.weekStart !== except && !weekEnded(m.weekStart, today));
     const filled = await Promise.all(current.map(withIngredients));
     return complete(filled.reduce((list, menu) => placeMenu(list, menu, today), emptyList(familyId, now())));
@@ -116,6 +117,15 @@ export function shoppingList(deps: RecipeDeps) {
       const stored = await read(menu.familyId);
       const [list, filled] = await Promise.all([open(env, menu.familyId, stored, menu.weekStart), withIngredients(menu)]);
       return put(await complete(placeMenu(list, filled, localDateOf(now(), env.timeZone))), stored);
+    },
+    /**
+     * The list after a menu is discarded (RN-ALI-CARDAPIO-025): the week asks for nothing more, and what was bought stays.
+     * A week the list never had needs no change, as with a menu that was never approved.
+     */
+    withoutMenu: async (env: CommandEnvelope, { familyId, weekStart }: Pick<WeeklyMenu, 'familyId' | 'weekStart'>): Promise<Put | undefined> => {
+      const stored = await read(familyId);
+      if (!stored?.data.weeks[weekStart]) return undefined;
+      return put(placeMenu(await open(env, familyId, stored), { weekStart, meals: [] }, localDateOf(now(), env.timeZone)), stored);
     },
   };
 }

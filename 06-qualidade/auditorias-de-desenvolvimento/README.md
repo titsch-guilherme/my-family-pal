@@ -87,6 +87,7 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
    ```
    Com `--jornadas`, o resultado das pedidas entra no lugar do antigo e o das outras fica, cada uma com o SHA da própria rodada. A suíte em que falta alguma jornada aparece como `resultado parcial` e não vale pela suíte inteira. O portão de código cobra só as jornadas dessa lista; a suíte inteira roda na `main` quando o responsável a dispara, ao fechar cada módulo (`DEC-2021`, [`rodada-completa.sh`](../../codigo/e2e-mobile/README.md)).
    **Simulador perdido (`DEC-2387`):** se o Maestro perde o simulador do iPhone no meio da rodada ("Device became unreachable"), o `auditoria_dev.py testes` reinicia esse simulador, volta a deixar o teclado de software na tela e roda, uma única vez, a jornada que caiu e as que não começaram. Pede `MFP_IOS_DEVICE` com o UDID. Jornada que falha por outro motivo não é repetida, e as duas tentativas ficam no registro.
+   **Teclado do simulador:** com `MFP_IOS_DEVICE`, o `auditoria_dev.py testes` confere a cada 30 s, enquanto as jornadas rodam, a preferência que esconde o teclado de software do iPhone (`AutomaticMinimizationEnabled`) e a desliga de novo, sem reiniciar o simulador. No fim diz quantas vezes ela voltou sozinha.
 2. **Capturas web.** Com o web-app de pé (`pnpm local:up --profile memory --only web-app`, dados simulados; ou o perfil `full` com o seed):
    ```sh
    node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/capturar-web.cjs 01 [--so id1,id2] [--tema escuro]
