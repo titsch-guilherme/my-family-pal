@@ -78,6 +78,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Registro de antes da mudança | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Copiar e remover o prato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Copiar e remover o prato | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Receita registrada mostra os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Abrir a lista inteira | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Alimento simples | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 A receita muda depois | and | N/A | N/A — o registro guarda a própria cópia dos ingredientes no serviço; a tela só mostra o que ele devolve | — | — | — |
+| C06 Registro de antes da mudança | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Copiar e remover o prato | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -87,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-28 | `9709dda5ba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#969; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-28 | `SHAAQUI` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRAQUI: suíte do módulo 02 no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
