@@ -23,5 +23,11 @@ export const NUTRITION_READ_SCOPES = SCOPES.queries as Readonly<Record<keyof typ
 
 export type NutritionQueryName = keyof typeof NUTRITION_READ_SCOPES;
 
+/** Queries answered from the write table, by the side that generates the menu (ADR-0092): they never wait. */
+export type CommandSideQueryName = 'PreviewMenuDay';
+
+/** Queries answered from the projection. */
+export type ProjectionQueryName = Exclude<NutritionQueryName, CommandSideQueryName>;
+
 /** The scope of a query by name; a name not in the table reads nothing to wait for. */
 export const nutritionReadScope = (name: string): NutritionReadScope => (NUTRITION_READ_SCOPES as Record<string, NutritionReadScope>)[name] ?? { kinds: [] };

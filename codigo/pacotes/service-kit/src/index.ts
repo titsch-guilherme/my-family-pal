@@ -45,6 +45,7 @@ export {
   commandRoutePath,
   queryRoutePath,
   registerCommand,
+  registerPostQuery,
   registerQuery,
   type CommandContext,
   type CommandDefinition,

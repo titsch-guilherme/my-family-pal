@@ -2,7 +2,7 @@
 // `minVersion` of that item; every query accepts `versions` (`<kind>/<id>:<version>` pairs) and waits for the pairs of
 // the kinds it reads. While the projection is behind, 409 `projection-behind` with `Retry-After`, also when the document
 // is not there yet; a removed document is caught up by its tombstone. Without the parameters nothing changes.
-import { NUTRITION_READ_SCOPES, type NutritionQueryName } from '@mfp/contracts/nutrition/read-scopes.ts';
+import { NUTRITION_READ_SCOPES, type ProjectionQueryName } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { describe, expect, it } from 'vitest';
 import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
 import { REMOVED_FOR_GOOD, type MirroredKind } from '../src/ports/read-model.ts';
@@ -119,7 +119,7 @@ describe('ADR-0078 minVersion e versions nas consultas da alimentação (DEC-900
     h.views.listStored = (f, kind, p) => (read.add(kind), listStored.call(h.views, f, kind, p));
     h.views.getFamilyFood = (f, id) => (read.add('food'), getFamilyFood.call(h.views, f, id));
     h.views.listFamilyFoods = (f) => (read.add('food'), listFamilyFoods.call(h.views, f));
-    const params: Record<NutritionQueryName, Record<string, string>> = {
+    const params: Record<ProjectionQueryName, Record<string, string>> = {
       SearchFoods: { text: 'padaria' },
       GetFood: { foodId },
       LookupFoodByBarcode: { barcode: '7891000000000' },
@@ -137,9 +137,11 @@ describe('ADR-0078 minVersion e versions nas consultas da alimentação (DEC-900
       GetHomeNutritionSummary: { date: TODAY, from: TODAY },
       GetShoppingList: {},
     };
-    for (const [query, scope] of Object.entries(NUTRITION_READ_SCOPES)) {
+    // PreviewMenuDay is answered by the command side (ADR-0092).
+    const { PreviewMenuDay: _onTheCommandSide, ...projected } = NUTRITION_READ_SCOPES;
+    for (const [query, scope] of Object.entries(projected)) {
       read.clear();
-      const reply = await h.get(PEOPLE.guilherme, query, params[query as NutritionQueryName]);
+      const reply = await h.get(PEOPLE.guilherme, query, params[query as ProjectionQueryName]);
       expect(reply.status, `${query}: ${JSON.stringify(reply.body)}`).toBe(200);
       read.delete('targetsversion'); // projected before `targets`, see the test above
       expect([...scope.kinds].sort(), query).toEqual([...read].sort());

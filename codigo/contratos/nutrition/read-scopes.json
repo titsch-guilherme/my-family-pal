@@ -111,6 +111,9 @@
         "menu",
         "recipe"
       ]
+    },
+    "PreviewMenuDay": {
+      "kinds": []
     }
   }
 }
