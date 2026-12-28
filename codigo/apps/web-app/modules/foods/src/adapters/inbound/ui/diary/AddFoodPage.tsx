@@ -604,7 +604,8 @@ function HowMuchScreen(props: {
   const typed = parseQuantity(quantity);
   // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
   const q = typed === null ? null : quantity === initialText && !measureId ? item.quantity : storedQuantity(typed, chosenMeasureId || item.measureId || item.measureName);
-  const unitValues = food.data && measure ? scale(food.data.per100, measure.baseAmount / 100) : item.unitValues;
+  // A recipe chosen before may carry the values of its changed ingredients: without the change, it is worth the recipe again.
+  const unitValues = food.data && measure ? scale(food.data.per100, measure.baseAmount / 100) : (recipe.data?.perServing ?? item.unitValues);
   // The ingredients follow the quantity, with what the person changed (RN-ALI-DIARIO-022).
   const start = recipe.data ? dishOfRecipe(recipe.data) : food.data ? dishOfFood(food.data) : null;
   const [changed, setChanged] = useState<Dish | null>(null);

@@ -85,6 +85,17 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     expect((await screen.findByRole('slider', { name: 'Arroz branco cru' })).getAttribute('aria-valuetext')).toBe('80 g, na receita: 46 g');
   });
 
+  it('[RF-ALI-DIARIO-019] C02 a receita escolhida com ajuste volta a valer a receita quando o ajuste é desfeito', async () => {
+    await openRecipe('Frango ao curry com arroz');
+    set(await screen.findByRole('slider', { name: 'Arroz branco cru' }), '80');
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher' }));
+    fireEvent.click(await screen.findByRole('tab', { name: /^Escolhidos/ }));
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } });
+    fireEvent.click((await screen.findByText(/743 kcal$/, { selector: '.mfp-food-item__meta' })).closest('button')!);
+    set(await screen.findByRole('slider', { name: 'Arroz branco cru' }), '46');
+    expect(within(screen.getByRole('region', { name: 'Calorias' })).getByText('620')).toBeTruthy();
+  });
+
   it('[RF-ALI-DIARIO-019] C03 Mudar a porção depois do ajuste multiplica todos, e o que foi tirado continua fora', async () => {
     const { h, sheet } = await openLunch();
     set(bar(sheet, 'Arroz branco cru'), '60');
