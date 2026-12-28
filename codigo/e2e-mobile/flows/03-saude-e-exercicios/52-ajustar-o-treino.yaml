@@ -13,11 +13,11 @@ onFlowComplete:
 # Cobre (requisito · caso):
 #   RF-SAU-TREINO-003 · C02 Exercício por duração
 #   RF-SAU-TREINO-004 · C01 Atualizar carga
-#   RF-SAU-TREINO-012 · C01 Arrastar (Android); C02 Reordenar sem arrastar; C03 Superset se move junto
+#   RF-SAU-TREINO-012 · C01 Arrastar; C02 Reordenar sem arrastar; C03 Superset se move junto
 #   RF-SAU-TREINO-014 · C01 Sugestões de troca
 #   RF-SAU-TREINO-015 · C01 Descanso padrão; C02 Duração estimada
 # Fora desta jornada: TREINO-003 C03 (nos apps o botão de adicionar só aparece com um exercício escolhido, sem o pedido
-# de "ao menos um exercício") e, no iPhone, TREINO-012 C01 (arrastar pela alça).
+# de "ao menos um exercício").
 - runFlow:
     file: ../../subflows/conta-em-treinos.yaml
     env:
@@ -153,6 +153,41 @@ onFlowComplete:
           optional: true
       - waitForAnimationToEnd
       - swipe: { start: "6%, 46%", end: "6%, 36%", duration: 1200 }
+      - extendedWaitUntil:
+          visible:
+            text: "Prancha"
+            below: "Supino reto com barra"
+          timeout: 20000
+      - waitForAnimationToEnd
+
+# No iPhone a tela tem as mesmas alturas: com ela no começo, as alças ficam a 43% (primeira linha) e 52% (segunda), medidas
+# na captura desta jornada, no iPhone de 402 × 874 pontos.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Objetivos"
+          direction: UP
+      - swipe: { start: "70%, 45%", end: "70%, 80%", duration: 300 }
+      - waitForAnimationToEnd
+      - copyTextFrom: "Cerca de .*·.5 exercícios.*"
+      - evalScript: ${output.antesDeArrastar = maestro.copiedText}
+      - swipe: { start: "6%, 52%", end: "6%, 42%", duration: 1200 }
+      - extendedWaitUntil:
+          visible:
+            text: "Supino reto com barra"
+            below: "Prancha"
+          timeout: 20000
+      - copyTextFrom: "Cerca de .*·.5 exercícios.*"
+      - assertTrue: ${maestro.copiedText.split("·")[0] == output.antesDeArrastar.split("·")[0]}
+      - takeScreenshot: ${PLAT}-e2e-03-52-arrastado
+      - extendedWaitUntil:
+          visible: "Ordem salva"
+          timeout: 8000
+          optional: true
+      - waitForAnimationToEnd
+      - swipe: { start: "6%, 52%", end: "6%, 42%", duration: 1200 }
       - extendedWaitUntil:
           visible:
             text: "Prancha"

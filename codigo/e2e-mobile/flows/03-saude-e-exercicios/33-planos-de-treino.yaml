@@ -60,6 +60,15 @@ onFlowComplete:
 - assertVisible: "Treino A"
 - takeScreenshot: ${PLAT}-e2e-03-33-novo-treino
 - tapOn: "Escolher exercícios"
+# No iPhone a biblioteca demora a abrir, e "Escolher exercícios" também casa com a espera de baixo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Buscar por nome"
+          timeout: 30000
+      - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Escolher .*"
     timeout: 30000
@@ -75,6 +84,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
 - extendedWaitUntil:
     visible: "Entra no fim do plano de treino, como Dia 2."
@@ -95,6 +110,15 @@ onFlowComplete:
       platform: Android
     commands:
       - tapOn: "Escolher exercícios"
+# No iPhone a biblioteca demora a abrir, e "Escolher exercícios" também casa com a espera de baixo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Buscar por nome"
+          timeout: 30000
+      - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Escolher .*"
     timeout: 30000
@@ -112,6 +136,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: ".*Costas da jornada.*"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: ".*Costas da jornada.*"
 - tapOn: ".*Costas da jornada.*"
 - extendedWaitUntil:
     visible: "Ações do treino"

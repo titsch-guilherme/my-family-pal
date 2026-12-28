@@ -13,11 +13,10 @@ onFlowComplete:
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-EXECUCAO-008 · C01 Salvar
-#   RF-SAU-TREINO-010 · C04 Próximo treino pula a folga; C06 Volta ao início
+#   RF-SAU-TREINO-010 · C04 Próximo treino pula a folga; C06 Volta ao início; C07 Reordenar o ciclo
 #
 # A exclusão do treino é conferida aqui no plano; TREINO-005 C01, com o nome do treino no histórico, está na jornada 59.
-# As posições do Gherkin são do exemplo; aqui a folga é o Dia 2. TREINO-010 C07 (Reordenar o ciclo) é só do Android: no
-# iPhone a lista do plano não se arrasta (DIV-168).
+# As posições do Gherkin são do exemplo; aqui a folga é o Dia 2.
 # TREINO-010 C02 e C03 (os tamanhos de ciclo do exemplo) estão na jornada 66.
 
 - runFlow:
@@ -115,7 +114,7 @@ onFlowComplete:
       TEXTO: ".*próximo: Dia 1, A costas"
 - assertVisible: "Iniciar treino.·.Dia 1"
 
-# Arrastar a folga do Dia 2 para o começo renumera o ciclo, e as sessões continuam nos treinos (TREINO-010 C07, só no Android). A linha
+# Arrastar a folga do Dia 2 para o começo renumera o ciclo, e as sessões continuam nos treinos (TREINO-010 C07). No Android a linha
 # só se solta depois de tocar e segurar; o gesto do Maestro não para no começo, então vai bem devagar: nos primeiros
 # instantes o dedo quase não anda, e o app entende como segurar.
 - runFlow:
@@ -156,8 +155,32 @@ onFlowComplete:
           text: "hoje"
           index: 1
       - takeScreenshot: ${PLAT}-e2e-03-47-ciclo-reordenado
+# No iPhone o arrasto é pela alça de seis pontos, à esquerda da linha. A alça não tem nome: com a tela no começo, a do
+# Dia 2 fica a 68% da altura e a do Dia 1 a 58% (medidas na captura desta jornada, no iPhone de 402 × 874 pontos).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Objetivos"
+          direction: UP
+      - swipe: { start: "70%, 45%", end: "70%, 80%", duration: 300 }
+      - waitForAnimationToEnd
+      - swipe: { start: "8%, 68%", end: "8%, 56%", duration: 1200 }
+      - runFlow:
+          file: ../../subflows/plano-reler-ate-ver.yaml
+          env:
+            TEXTO: ".*próximo: Dia 2, A costas"
+      - scrollUntilVisible:
+          element: "B peito, .*hoje.*"
+          direction: DOWN
+      - assertVisible:
+          text: "A costas, .*hoje.*"
+          below: "Folga, Folga sugerida entre treinos.*"
+          above: "B peito, .*hoje.*"
+      - takeScreenshot: ${PLAT}-e2e-03-47-ciclo-reordenado
 
-# Com o plano por dia da semana, o treino A fica na terça (no iPhone, sem o arrasto, na segunda). Excluído, ele sai da lista e do plano.
+# Com o plano por dia da semana, o treino A fica na terça. Excluído, ele sai da lista e do plano.
 - runFlow: ../../subflows/plano-abrir-semana.yaml
 - runFlow:
     when:
@@ -208,7 +231,7 @@ onFlowComplete:
       platform: iOS
     commands:
       - scrollUntilVisible:
-          element: "Folga, Segunda"
+          element: "Folga, Terça"
           direction: DOWN
       - assertNotVisible: "(.*, )?A costas(, .*)?"
 - scrollUntilVisible:
