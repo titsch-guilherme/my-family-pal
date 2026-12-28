@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "conferir que o teclado do iPhone fechou"
+---
+# Vem depois de fechar-teclado-da-folha. No simulador o teclado some quando o Maestro digita e volta sozinho pouco depois
+# (esperar-teclado): o gesto de fechar pode cair nesse meio, e o teclado volta por cima do calendário e do botão de salvar.
+# Aqui passa o tempo da volta e o gesto se repete enquanto a tecla de apagar estiver na tela. No Android não faz nada.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Pausa: este texto não existe em tela nenhuma.
+      - extendedWaitUntil:
+          visible: "pausa de dois segundos"
+          timeout: 2000
+          optional: true
+      - repeat:
+          times: 4
+          while:
+            visible: "Delete|delete"
+          commands:
+            - runFlow: fechar-teclado-da-folha.yaml
+      - extendedWaitUntil:
+          notVisible: "Delete|delete"
+          timeout: 5000
+      - waitForAnimationToEnd

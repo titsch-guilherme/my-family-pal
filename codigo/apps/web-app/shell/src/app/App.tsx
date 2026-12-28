@@ -3,10 +3,10 @@ import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } fro
 import { SessionContextProvider, useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
-import { forgettingOnSignOut } from '../auth/device-data.ts';
+import { forgettingOnSignOut, watchAccount } from '../auth/device-data.ts';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
 import { PasswordFlowProvider } from '../auth/password-flow.tsx';
 import { ConfirmEmailPage, CreateAccountPage, ForgotPasswordPage, NewPasswordPage, PasswordRoute } from '../auth/password-pages.tsx';
@@ -76,11 +76,28 @@ function PageViewTracker() {
   return null;
 }
 
+/**
+ * Another account signed in on this page: it starts from a page load, so nothing the modules keep in memory reaches it. The
+ * sign-in screens first say where to go (and that the terms were accepted), which the address keeps across the load.
+ */
+function PageOfOneAccount(props: { readonly changed: boolean; readonly reload: () => void; readonly children: ReactNode }) {
+  const { changed, reload } = props;
+  const leaving = !useLocation().pathname.startsWith('/auth/') && changed;
+  useEffect(() => {
+    if (leaving) reload();
+  }, [leaving, reload]);
+  return leaving ? <p role="status">{t.shell.checkingSession}</p> : props.children;
+}
+
+const reloadPage = () => globalThis.location.reload();
+
 export function App(props: {
   readonly registry: RemoteRegistry;
   readonly basePath: string;
   readonly locale: SiteLocale;
   readonly consentStore: ConsentStore;
+  /** Default: loads the page again. */
+  readonly reload?: () => void;
 }) {
   // The account's language (RF-IDF-MEMBRO-011): a change renders the routes again, so every text follows it at once.
   const language = useAccountLanguage(props.locale);
@@ -88,6 +105,11 @@ export function App(props: {
   const provider = useSessionProvider();
   const queryClient = useQueryClient();
   const session = useMemo(() => forgettingOnSignOut(provider, queryClient), [provider, queryClient]);
+  // In the first render, before any screen subscribes to the session; the app lasts as long as the page.
+  const [account] = useState(() => watchAccount(provider, queryClient));
+  const { reload = reloadPage } = props;
+  const accountChanged = useSyncExternalStore(account.subscribe, account.changed);
+  const startOver = useCallback(() => account.startOver(reload), [account, reload]);
   const [consentDecided, setConsentDecided] = useState(() => props.consentStore.read() !== null);
   return (
     <SessionContextProvider provider={session}>
@@ -98,7 +120,13 @@ export function App(props: {
               <PageViewTracker />
               <MemberPreferencesSync />
               {/* RF-IDF-AUTH-012: a blocked account takes the place of the whole app, whatever the address. */}
-              {blocked ? <BlockedAccountPage key={language} /> : <AppRoutes key={language} />}
+              {blocked ? (
+                <BlockedAccountPage key={language} />
+              ) : (
+                <PageOfOneAccount changed={accountChanged} reload={startOver}>
+                  <AppRoutes key={language} />
+                </PageOfOneAccount>
+              )}
               <OnboardingHost canOpen={consentDecided} />
               <ConsentNotice store={props.consentStore} locale={language} onDecided={() => setConsentDecided(true)} />
             </BrowserRouter>

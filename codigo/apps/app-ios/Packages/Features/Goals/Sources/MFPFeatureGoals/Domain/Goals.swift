@@ -363,6 +363,9 @@ public struct ProgressEntry: Equatable, Sendable, Identifiable {
     public let assessmentId: String?
     /// Registro de partida do objetivo (não se exclui sozinho, RN-SAU-PROGRESSO-007).
     public let initialOfGoalId: String?
+    /// The goals it counts for, as the service decided when it was written (RN-SAU-PROGRESSO-008); empty when it counts for
+    /// none, `nil` when the service does not say.
+    public let goalIds: [String]?
     public let createdBy: String
     /// Ordem de criação (desempate no mesmo dia, RN-SAU-PROGRESSO-003) e a hora de "1 dez, 7:42".
     public let createdAt: Date
@@ -372,10 +375,11 @@ public struct ProgressEntry: Equatable, Sendable, Identifiable {
     public var id: String { entryId }
 
     public init(entryId: String, memberId: String, measure: MeasureKey, value: Double, unit: String, date: Day, note: String? = nil,
-                source: EntrySource = .manual, assessmentId: String? = nil, initialOfGoalId: String? = nil, createdBy: String,
+                source: EntrySource = .manual, assessmentId: String? = nil, initialOfGoalId: String? = nil, goalIds: [String]? = nil, createdBy: String,
                 createdAt: Date, editedBy: String? = nil, editedAt: Date? = nil) {
         self.entryId = entryId; self.memberId = memberId; self.measure = measure; self.value = value; self.unit = unit; self.date = date
         self.note = note; self.source = source; self.assessmentId = assessmentId; self.initialOfGoalId = initialOfGoalId
+        self.goalIds = goalIds
         self.createdBy = createdBy; self.createdAt = createdAt; self.editedBy = editedBy; self.editedAt = editedAt
     }
 
@@ -453,19 +457,23 @@ public enum ProgressRules {
     public static func current(_ entries: [ProgressEntry]) -> ProgressEntry? { newestFirst(entries).first }
 
     /// Registros do objetivo: todos os da medida do membro, inclusive os anteriores a ele (RN-SAU-PROGRESSO-008), do
-    /// mais recente ao mais antigo. The start of another goal that repeats the entry before it stays only in that goal.
+    /// mais recente ao mais antigo. The service says which entries count for the goal (`goalIds`); when it does not, the start
+    /// of another goal that repeats the entry before it stays only in that goal.
     public static func history(of goal: Goal, in entries: [ProgressEntry]) -> [ProgressEntry] {
         let all = newestFirst(entries.filter { $0.memberId == goal.memberId && $0.measure.same(as: goal.measure) })
         let own = start(of: goal, in: all)?.entryId
+        // The goal starts on the day of its first entry: what came before it is there too.
+        let from = all.first { $0.entryId == own }?.date ?? all.last { $0.goalIds?.contains(goal.goalId) == true }?.date
         return all.enumerated().filter { i, e in
-            !e.isGoalInitial || e.entryId == own || !all.indices.contains(i + 1) || all[i + 1].value != e.value
+            if let ids = e.goalIds { return ids.contains(goal.goalId) || from.map { e.date < $0 } == true }
+            return !e.isGoalInitial || e.entryId == own || !all.indices.contains(i + 1) || all[i + 1].value != e.value
         }.map(\.element)
     }
 
     /// The entry the goal started from, among the starts of all goals of the measure: created with the goal, in the same
     /// instant. The value may be corrected later, so it does not count.
     public static func start(of goal: Goal, in history: [ProgressEntry]) -> ProgressEntry? {
-        let starts = history.filter(\.isGoalInitial)
+        let starts = history.filter { $0.isGoalInitial && $0.goalIds?.contains(goal.goalId) != false }
         if let known = starts.first(where: { $0.initialOfGoalId == goal.goalId }) { return known }
         guard let created = goal.createdAt else { return starts.first { $0.date == goal.createdOn } ?? starts.last }
         return starts.min { abs($0.createdAt.timeIntervalSince(created)) < abs($1.createdAt.timeIntervalSince(created)) }
@@ -525,11 +533,11 @@ public struct MemberHealth: Equatable, Sendable {
                 assessments: [BodyAssessment], today: Day) {
         self.viewer = viewer; self.members = members; self.member = member; self.entries = entries
         self.assessments = assessments; self.today = today
-        // O valor atual de um objetivo ativo é o último registro da medida (RN-SAU-PROGRESSO-003/-004): lido dos registros, e
+        // O valor atual de um objetivo ativo é o último registro que conta para ele (RN-SAU-PROGRESSO-003/-004/-008): lido dos registros, e
         // não do resumo do objetivo, que o serviço projeta depois e pode chegar atrasado (jornada 03-objetivos contra dev).
         self.goals = goals.map { goal in
             guard goal.status == .active,
-                  let latest = ProgressRules.current(entries.filter { $0.memberId == goal.memberId && $0.measure.same(as: goal.measure) }),
+                  let latest = ProgressRules.history(of: goal, in: entries).first,
                   latest.unit == goal.unit else { return goal }
             var g = goal
             g.currentValue = latest.value

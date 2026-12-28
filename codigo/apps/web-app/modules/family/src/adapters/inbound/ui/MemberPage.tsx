@@ -955,18 +955,26 @@ export function MemberPage() {
   // family): trying again would never work, so both end the same way. Any other failure (no connection, the service
   // busy) keeps what the screen already had or offers to try again: "the member may have left" there would be wrong.
   const profileStatus = profile.error ? httpStatus(profile.error) : undefined;
-  const profileGone = profileStatus === 404 || profileStatus === 403;
-  if (profile.error && !profileGone && !profile.data) {
-    return (
-      <Screen centered topBar={<DetailBar title={t.family.title} />}>
-        <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void profile.refetch()}>{t.common.retry}</Button>} />
-      </Screen>
-    );
-  }
-  if (profileGone) {
+  if (profileStatus === 404 || profileStatus === 403) {
     return (
       <Screen centered topBar={<DetailBar title={t.member.notFound} />}>
         <EmptyState role="alert" title={t.member.notFound} body={t.member.notFoundBody} actions={<Link className="mfp-button mfp-button--outline" to={routes.family.root()}>{t.common.backToFamily}</Link>} />
+      </Screen>
+    );
+  }
+  // The profile needs the family, its members and the invites too: any of them failing with nothing read before left the
+  // screen on "Carregando" for good (DIV-2491).
+  const failed = [profile, summary, members, invites].filter((read) => read.error && read.data === undefined);
+  if (failed.length > 0) {
+    const refused = failed.some((read) => httpStatus(read.error) === 403);
+    return (
+      <Screen centered topBar={<DetailBar title={t.family.title} />}>
+        <EmptyState
+          role="alert"
+          tone="danger"
+          title={refused ? t.family.noAccess : t.family.loadError}
+          actions={refused ? undefined : <Button onClick={() => void Promise.all(failed.map((read) => read.refetch()))}>{t.common.retry}</Button>}
+        />
       </Screen>
     );
   }
