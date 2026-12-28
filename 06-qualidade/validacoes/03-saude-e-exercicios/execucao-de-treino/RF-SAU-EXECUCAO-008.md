@@ -144,6 +144,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E35 | 2026-12-27 | `e28cdb0f2d` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955): jornada 03/07, nas duas repetições |
 | E36 | 2026-12-27 | `39e170ef61` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Workouts 586, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados (o `01-montar-plano` passou na segunda rodada; na primeira, o app demorou a abrir). Core 162 e Goals 201 são de `a6ac1f49d0` |
 | E37 | 2026-12-27 | `3fcb1388b0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), junto com a `main` do PR 913: Core 176, Workouts 589, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
+| E38 | 2026-12-27 | `0dd9ad649e` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), na árvore do lote com o PR 933 (DEC-2382): jornada 03/07 |
 
 ## 3. RNF verificados junto
 
