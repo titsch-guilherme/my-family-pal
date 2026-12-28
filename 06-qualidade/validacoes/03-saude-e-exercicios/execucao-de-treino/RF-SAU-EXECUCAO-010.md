@@ -24,18 +24,19 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Dependente com conta` | `8e08b71bed13407c` | E2 | — |
 | Cenário | `Sessões simultâneas na família` | `6d8a7f543ab3f601` | E2 | — |
 | RN | `RN-SAU-EXECUCAO-011` | `56e4fb9ec4476324` | E2 | — |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` | E9 | ios, sau |
-| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` | E9 | ios, sau |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` | E9 | ios |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `829870653fa273c2` | E14 | ios |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `ce795f28c836ae18` | E14 | ios |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E14 | ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E14 | ios |
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E9 | ios |
 | Componente | `RestTimer` | `863e1849bde4e57a` | E9 | ios |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` | E9 | ios |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E14 | ios |
 | Componente | `Sheet` | `3bc0c698c67722db` | E9 | ios |
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E9 | ios |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
@@ -47,24 +48,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Responsável conduz | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Responsável conduz | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao010Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Responsável conduz | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-010.test.tsx` | Local (Vitest) | E8 | passou |
-| C02 Dependente com conta | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Dependente com conta | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao010Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C02 Dependente com conta | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-010.test.tsx` | Local (Vitest) | E8 | passou |
-| C03 Sessões simultâneas na família | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Sessões simultâneas na família | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao010Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C03 Sessões simultâneas na família | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-010.test.tsx` | Local (Vitest) | E8 | passou |
+| C01 Responsável conduz | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E12 | passou |
+| C01 Responsável conduz | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao010Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C01 Responsável conduz | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-010.test.tsx` | Local (Vitest) | E13 | passou |
+| C02 Dependente com conta | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E12 | passou |
+| C02 Dependente com conta | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao010Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C02 Dependente com conta | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-010.test.tsx` | Local (Vitest) | E13 | passou |
+| C03 Sessões simultâneas na família | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E12 | passou |
+| C03 Sessões simultâneas na família | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao010Test.kt` | Local (JVM, Gradle) | E14 | passou |
+| C03 Sessões simultâneas na família | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-010.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Responsável conduz | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E11 | passou |
 | C02 Dependente com conta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E11 | passou |
 | C03 Sessões simultâneas na família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010Tests.swift` | Local (swift test, macOS) | E11 | passou |
 | C01 Responsável conduz | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
 | C02 Dependente com conta | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
 | C03 Sessões simultâneas na família | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
-| C01 Responsável conduz | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C02 Dependente com conta | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C03 Sessões simultâneas na família | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C01 Responsável conduz | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C02 Dependente com conta | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C03 Sessões simultâneas na família | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
 
 ## 2. Execuções
 
@@ -83,6 +84,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-28 | `e00f401ca9` | Local (swift test, macOS) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); app-ios: Workouts 593, com os três testes de tela novos |
+| E12 | 2026-12-28 | `b1b5da2bc8` | Local (Vitest) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977), sobre a main; serviço: command-side 330 e query-side 185, sem falha |
+| E13 | 2026-12-28 | `b1b5da2bc8` | Local (Vitest) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977), sobre a main; web-app: workouts 505, sem falha |
+| E14 | 2026-12-28 | `b1b5da2bc8` | Local (JVM, Gradle) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977), sobre a main; app-android: RfSauExecucao010Test 3 e SessionScreenTest 59, sem falha |
 
 ## 3. RNF verificados junto
 
@@ -101,6 +105,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só web: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `NavigationRail` 4feab192→6018bfc4; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` d93df143→3bc0c698; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03 | — | E6 |
 | V5 | 2026-12-17 | só web: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` a8eae146→312d0c84; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03 | — | E7 |
 | V6 | 2026-12-17 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03 | — | E9 |
+| V7 | 2026-12-28 | só sau: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` 66b64dc0→82987065; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` 509a342b→ce795f28; Tela `saude-e-exercicios/ExecucaoTreino` 312d0c84→25a27224; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` novo; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E12 |
+| V8 | 2026-12-28 | só web: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios, web; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` falta em and, ios, web; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E13 |
+| V9 | 2026-12-28 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios; Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` falta em and, ios; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E14 |
 
 ## 5. Critérios retirados
 
