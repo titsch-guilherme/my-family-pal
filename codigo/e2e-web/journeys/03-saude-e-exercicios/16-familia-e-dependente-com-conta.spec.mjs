@@ -251,11 +251,11 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
     await expect(own.getByRole('group', { name: 'Alvo' }).or(main(own).locator('dl > div').filter({ hasText: 'Alvo' })).first()).toContainText('53', SETTLED);
   });
 
-  await test.step('nas medidas, o Theo só escolhe a si, e o endereço da Ana mostra as dele (PROGRESSO-006 C03)', async () => {
+  await test.step('nas medidas, o Theo não tem quem escolher, e o endereço da Ana mostra as dele (PROGRESSO-006 C03)', async () => {
     await own.goto(at(`measurements?member=${ana}`));
     await expect(title(own, 'Medidas')).toBeVisible(SETTLED);
     await expect(main(own).getByRole('link', { name: /^Peso .* 50,0 kg$/ })).toBeVisible(SETTLED);
-    await expect(whoseData(own).getByRole('link', { name: /Ana|Bruno|Lia/ })).toHaveCount(0);
+    await expect(whoseData(own)).toHaveCount(0);
   });
 
   await test.step('Ana registra o peso do Theo: para ele, o registro diz quem fez (PROGRESSO-006 C01, PROGRESSO-002)', async () => {
@@ -294,7 +294,7 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
     await expect(title(carla, 'Medidas')).toBeVisible(SETTLED);
     await expect(button(carla, 'Registrar medida').first()).toBeVisible(SETTLED);
     await expect(carla.getByText(/\bAna\b/)).toHaveCount(0);
-    await expect(whoseData(carla).getByRole('link')).toHaveCount(1);
+    await expect(whoseData(carla)).toHaveCount(0);
     await expect(main(carla).getByRole('link', { name: /50,0 kg/ })).toHaveCount(0);
     await carlaContext.close();
   });
