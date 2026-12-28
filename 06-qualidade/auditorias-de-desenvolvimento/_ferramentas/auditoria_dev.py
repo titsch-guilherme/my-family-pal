@@ -76,7 +76,8 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
   "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
   conta como completo nem como parcial. Em `casos`, `criterios`, `base`, `design` e `visual`, `"componentes":
   ["app-ios"]` (opcional) limita o adiamento a esses componentes (em `design` e `visual`, às plataformas deles e às
-  `telas`), e em `casos` e `criterios` `"casos": ["C05"]` o limita a esses casos; o resto continua cobrado. Só o
+  `telas`), e em `casos` e `criterios` `"casos": ["C05"]` o limita a esses casos; em `casos`, `"camadas": ["e2e"]` o
+  limita a essas camadas (`unitário`, `mockado`, `screenshot`, `e2e`); o resto continua cobrado. Só o
   adiamento limitado deixa de bloquear o `gate` naquilo que cobre (vira aviso); `componentes` numa verificação do RF
   inteiro (`requisito`, `specs`, `registro`, `status_teste`, `execucao`) é erro de config.
 - `sem_estado_visual`: `[{"rf", "decisao": "DEC-NNN", "motivo"}]`: o protótipo aprovado diz que o RF não tem estado
@@ -806,6 +807,13 @@ def regras_de_cobranca(mod: str) -> dict:
                              + (f"`componentes` só limita {', '.join(POR_COMPONENTE)}; {', '.join(fora)} é do RF inteiro" if fora
                                 else f"componente desconhecido: {', '.join(nomes)}"))
                 continue
+        if a.get("camadas"):
+            # A camada só existe em `casos`: em outra verificação, o limite seria ignorado em silêncio.
+            fora = sorted(set(a["camadas"]) - set(rr.ROTULO_CAMADA))
+            if fora or a["verificacoes"] != ["casos"]:
+                erros.append(f"config.json `adiamentos` ({a['rf']}, {a['decisao']}): "
+                             + (f"camada desconhecida: {', '.join(fora)}" if fora else "`camadas` só limita `casos`"))
+                continue
         adiamentos.setdefault(a["rf"], []).append(a)
     sem_visual = {e["rf"]: e for e in cfg.get("sem_estado_visual", []) if valida(e, "sem_estado_visual", ("rf", "decisao", "motivo"))}
     return {"telas": telas, "adiamentos": adiamentos, "sem_visual": sem_visual, "erros": erros}
@@ -969,11 +977,12 @@ DO_RF_INTEIRO = ("requisito", "specs", "registro", "status_teste", "execucao")  
 
 
 def adiamento_limitado(a: dict, chave: str = "casos") -> bool:
-    """O adiamento da verificação diz quais componentes (ou, em `casos` e `criterios`, quais casos) cobre, em vez do
-    RF inteiro?"""
+    """O adiamento da verificação diz quais componentes (ou, em `casos` e `criterios`, quais casos; em `casos`, quais
+    camadas) cobre, em vez do RF inteiro?"""
     if chave not in a["verificacoes"]:
         return False
-    return bool(a.get("componentes") or (chave in ("casos", "criterios") and a.get("casos")))
+    return bool(a.get("componentes") or (chave in ("casos", "criterios") and a.get("casos"))
+                or (chave == "casos" and a.get("camadas")))
 
 
 def criterio_adiado(adiamentos: list[dict], componente: str, cenario: str) -> dict | None:
@@ -1051,7 +1060,8 @@ def adiar_casos(check: dict, faltas: list[dict], adiamentos: list[dict]) -> list
         if not adiamento_limitado(a):
             continue
         cobre = [f for f in faltas if f["caso"] in (a.get("casos") or [f["caso"]])
-                 and f["componente"] in (a.get("componentes") or [f["componente"]])]
+                 and f["componente"] in (a.get("componentes") or [f["componente"]])
+                 and (not a.get("camadas") or f["camada"] in a["camadas"])]
         if not cobre:
             continue
         faltas = [f for f in faltas if f not in cobre]

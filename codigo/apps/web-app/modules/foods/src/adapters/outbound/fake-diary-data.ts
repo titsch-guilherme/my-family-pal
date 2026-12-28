@@ -13,6 +13,8 @@ import type {
   Targets,
 } from "../../domain/diary.ts";
 
+import { plannedIngredients } from "./fake-dishes.ts";
+
 export const DIARY_TODAY = "2026-12-12";
 
 export type StoredEntry = DiaryEntry & {
@@ -152,6 +154,7 @@ export const DIARY_ENTRIES: StoredEntry[] = [
     memberId: "guilherme",
     date: "2026-12-12",
     sourceId: "receita-frango-ao-curry-com-arroz",
+    ingredients: plannedIngredients("receita-frango-ao-curry-com-arroz", 1),
   },
   {
     entryId: "registro-006",
@@ -652,12 +655,22 @@ export const ABOVE_TARGET_ENTRIES: StoredEntry[] = [
 
 /** Today's dinner of the approved menu for Guilherme, not logged yet (prototype Diario, state `hoje`). */
 export const PLANNED_TODAY: PlannedMeal[] = [
-  { meal: "dinner", recipeId: "receita-omelete-de-legumes", recipeName: "Omelete de legumes", portion: 1.25, kcal: 512.5 },
+  { meal: "dinner", recipeId: "receita-omelete-de-legumes", recipeName: "Omelete de legumes", portion: 1.25, kcal: 512.5, ingredients: plannedIngredients("receita-omelete-de-legumes", 1.25) },
 ];
+
+/** The lunch still ahead, with 80 g of rice for Guilherme instead of the 46 g of the recipe (prototype Diario, state `registrarFlexivel`). */
+export const PLANNED_LUNCH: PlannedMeal = {
+  meal: "lunch",
+  recipeId: "receita-frango-ao-curry-com-arroz",
+  recipeName: "Frango ao curry com arroz",
+  portion: 1,
+  kcal: 743.1,
+  ingredients: plannedIngredients("receita-frango-ao-curry-com-arroz", 1, [{ foodId: "alimento-arroz-branco-cru", amount: 80 }]),
+};
 
 /** Lia has no target: the menu gives her 1 serving (RN-ALI-MACRO-005). */
 export const PLANNED_TODAY_LIA: PlannedMeal[] = [
-  { meal: "dinner", recipeId: "receita-omelete-de-legumes", recipeName: "Omelete de legumes", portion: 1, kcal: 410 },
+  { meal: "dinner", recipeId: "receita-omelete-de-legumes", recipeName: "Omelete de legumes", portion: 1, kcal: 410, ingredients: plannedIngredients("receita-omelete-de-legumes", 1) },
 ];
 
 /** Approved menu of tomorrow for Guilherme (state `futuro`). */

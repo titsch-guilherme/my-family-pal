@@ -105,7 +105,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `QRY-AdminGetFamily` | Admin da plataforma, Suporte, Leitura | `familyId` | sim | não | `get_family` | RF-BKO-VISAO-003, RF-BKO-API-002 |
 | `QRY-AdminGetFamilyTimeline` | Admin da plataforma, Suporte, Leitura | `familyId`, `userId`, `types`, `cursor` | sim | não | `get_family_timeline` | RF-BKO-VISAO-006 |
 | `QRY-AdminGetUserDataExport` | Admin da plataforma | `exportId` | sim | não | `get_user_data_export` | RF-BKO-ACAO-007, RF-BKO-MCP-006 |
-| `QRY-AdminListMemberMcpAccess` | Admin da plataforma, Suporte, Leitura | `memberId`, `cursor` | não | não | `list_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-003 |
+| `QRY-AdminListMemberMcpAccess` | Admin da plataforma, Suporte, Leitura | `memberId`, `userId`, `cursor` | não | não | `list_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-003 |
 
 #### Eventos
 
