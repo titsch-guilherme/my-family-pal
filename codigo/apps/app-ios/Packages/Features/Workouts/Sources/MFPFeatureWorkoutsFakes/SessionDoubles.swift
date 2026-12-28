@@ -17,6 +17,9 @@ public actor InMemorySessionStore: SessionStore {
     public func pendingUploads() async -> [WorkoutSession] { uploads }
     public func enqueueUpload(_ s: WorkoutSession) async { uploads.removeAll { $0.id == s.id }; uploads.append(s) }
     public func removeUpload(id: String) async { uploads.removeAll { $0.id == id } }
+    private var notUpdated: Set<String> = []
+    public func leaveNotUpdatedNotice(user: String?) async { notUpdated.insert(user ?? "") }
+    public func takeNotUpdatedNotice(user: String?) async -> Bool { notUpdated.remove(user ?? "") != nil }
 }
 
 /// Avisos que não fazem nada (testes, capturas e macOS); registra as chamadas para os testes.

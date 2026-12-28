@@ -72,5 +72,6 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`EVT-UserPreferencesUpdated`](events/UserPreferencesUpdated.v1.json) | Preferências do usuário alteradas (só os nomes dos campos). | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |
 | [`EVT-McpNoticeAccepted`](events/McpNoticeAccepted.v1.json) | Membro aceitou o aviso do MCP. Schema do campo `data` do envelope. | — | RF-IA-MCP-003 |
 | [`EVT-McpNoticeWithdrawn`](events/McpNoticeWithdrawn.v1.json) | Membro retirou o aceite. Schema do campo `data` do envelope. | — | RF-IA-MCP-003 |
+| [`EVT-McpClientConnected`](events/McpClientConnected.v1.json) | Cliente de IA fez a primeira chamada depois de um login, sem o token nem o conteúdo pedido. Schema do campo `data` do envelope. | — | RF-IA-MCP-007 |
 | [`EVT-McpClientDisconnected`](events/McpClientDisconnected.v1.json) | Cliente de IA desconectado. Schema do campo `data` do envelope. | — | RF-IA-MCP-003, RF-IA-MCP-007 |
 | [`EVT-UserTermsAccepted`](events/UserTermsAccepted.v1.json) | Conta existente aceitou a versão vigente dos Termos de Uso e da Política de Privacidade (nova versão pede novo aceite). Schema do campo `data` do envelope. | — | RF-IDF-AUTH-011 |

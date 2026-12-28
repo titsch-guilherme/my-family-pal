@@ -339,10 +339,13 @@ public struct LogPlannedMealBody: Codable, Equatable, Sendable {
     public let replacement: PlannedReplacementDTO?
     /// Of the planned dish, or of what came in its place.
     public let ingredientAmounts: [EatenAmountDTO]?
+    /// The app's language: the diary keeps the name of a base-catalog food in it (DEC-347). Absent, it is in English.
+    public let locale: String?
     public init(familyId: String, memberId: String, date: String, meal: String, servings: Double? = nil, replacement: PlannedReplacementDTO? = nil,
-                ingredientAmounts: [EatenAmountDTO]? = nil) {
+                ingredientAmounts: [EatenAmountDTO]? = nil, locale: String? = nil) {
         self.ingredientAmounts = ingredientAmounts
         self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal; self.servings = servings; self.replacement = replacement
+        self.locale = locale
     }
 }
 
@@ -621,6 +624,7 @@ public struct UpdateMenuMealBody: Codable, Equatable, Sendable {
     public let ingredientAmounts: [IngredientAmountDTO]?
     /// Members back to the calculated amounts (RN-ALI-CARDAPIO-020).
     public let recalculate: [String]?
+    /// The app's language: a base-catalog food enters the menu with its name in it (DEC-1565). Absent, it is in English.
     public let locale: String?
     public init(familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?,
                 ingredientAmounts: [IngredientAmountDTO]? = nil, recalculate: [String]? = nil, locale: String? = nil) {

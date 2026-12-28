@@ -4,7 +4,7 @@ import { refreshMemberPreferences } from '@mfp/web-navigation';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import type { Talk } from '../../../application/talk.ts';
-import { NotInFamilyError, type AssistantStart, type ConversationSummary } from '../../../domain/assistant-gateway.ts';
+import { NotInFamilyError, type AssistantStart, type ConversationSummary, type McpAccess } from '../../../domain/assistant-gateway.ts';
 import { doneIn, type Conversation } from '../../../domain/conversation.ts';
 
 /** Time between readings while the service still has something to finish. */
@@ -39,6 +39,39 @@ export function useConversations() {
 export function useAssistantActions() {
   const { gateway } = useAssistantDependencies();
   return useQuery({ queryKey: ['assistant', 'actions'], queryFn: ({ signal }) => gateway.actions({ signal }), staleTime: 0 });
+}
+
+const MCP = ['assistant', 'mcp'] as const;
+
+/** Whether the person may connect another AI app, and what is connected. Read again on every visit: the team may have changed it. */
+export function useMcpAccess() {
+  const { gateway } = useAssistantDependencies();
+  return useQuery({ queryKey: MCP, queryFn: ({ signal }) => gateway.mcpAccess({ signal }), staleTime: 0 });
+}
+
+export type McpChange = { readonly accept: number } | { readonly disconnect: string } | 'withdraw';
+
+/** Shows the change once the service accepted it, and reads again: also after a refusal, which may be the access that ended. */
+export function useChangeMcp() {
+  const { gateway } = useAssistantDependencies();
+  const cache = useQueryClient();
+  return useMutation({
+    mutationFn: (change: McpChange) => (change === 'withdraw' ? gateway.withdrawMcpNotice() : 'accept' in change ? gateway.acceptMcpNotice(change.accept) : gateway.disconnectMcpClient(change.disconnect)),
+    networkMode: 'always',
+    onSuccess: async (_, change) => {
+      await cache.cancelQueries({ queryKey: MCP });
+      cache.setQueryData<McpAccess>(MCP, (before) => before && changed(before, change));
+    },
+    onSettled: () => void cache.invalidateQueries({ queryKey: MCP }),
+  });
+}
+
+function changed(before: McpAccess, change: McpChange): McpAccess {
+  if (before.access !== 'granted') return before;
+  const { currentVersion } = before.notice;
+  if (change === 'withdraw') return { ...before, notice: { currentVersion }, clients: [] };
+  if ('accept' in change) return { ...before, notice: { currentVersion, acceptedVersion: change.accept, acceptedAt: new Date().toISOString() } };
+  return { ...before, clients: before.clients.filter(({ connectionId }) => connectionId !== change.disconnect) };
 }
 
 /** Deletes one conversation, or all of them without an id. The one on the screen goes away with them. */

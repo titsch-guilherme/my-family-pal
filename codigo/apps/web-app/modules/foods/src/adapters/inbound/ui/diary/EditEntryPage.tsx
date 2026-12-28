@@ -8,7 +8,8 @@ import { uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { MEALS, type DiaryEntry, type Meal } from '../../../../domain/diary.ts';
+import { MEALS, type DiaryEntry, type FoodDiary, type Meal } from '../../../../domain/diary.ts';
+import { changedAmounts, dishAt, dishValues, type Dish } from '../../../../domain/dish.ts';
 import { authorName, type FoodDetail, type Macros, type Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
@@ -18,6 +19,7 @@ import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useU
 import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
+import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
 import { useDiaryParams, useFoodDiary } from './use-diary.ts';
 
 /** Measures a food is recorded in: its own, then the universal ones of its unit (grams or milliliters first). */
@@ -57,7 +59,7 @@ export function EditEntryPage() {
       </Screen>
     );
   }
-  if (!context || !entry) {
+  if (!context || !entry || !diary.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <Loading shape="item" what={t.nav.diary} />
@@ -66,11 +68,12 @@ export function EditEntryPage() {
   }
   const author = entry.recordedBy === context.memberId ? t.diary.youLower : authorName(context, entry.recordedBy);
   const time = timeOf(entry.recordedAt);
-  const meta = author ? t.diary.entryLoggedBy(mealName(entry.meal), author, time) : `${mealName(entry.meal)} · ${time}`;
-  return <EditEntryForm key={entry.entryId} entry={entry} familyId={context.familyId} topBar={topBar} meta={meta} back={diaryLink} />;
+  const where = entry.fromMenu ? `${mealName(entry.meal)} · ${t.diary.fromMenu}` : mealName(entry.meal);
+  const meta = author ? t.diary.entryLoggedBy(where, author, time) : `${where} · ${time}`;
+  return <EditEntryForm key={entry.entryId} entry={entry} diary={diary.data} familyId={context.familyId} topBar={topBar} meta={meta} back={diaryLink} memberName={params.self ? null : (params.member?.displayName ?? null)} />;
 }
 
-function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry: DiaryEntry; readonly familyId: string; readonly topBar: React.ReactNode; readonly meta: string; readonly back: string }) {
+function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName }: { readonly entry: DiaryEntry; readonly diary: FoodDiary; readonly familyId: string; readonly topBar: React.ReactNode; readonly meta: string; readonly back: string; readonly memberName: string | null }) {
   const gateway = useFoodsGateway();
   const navigate = useNavigate();
   const context = useFoodsContext();
@@ -103,13 +106,27 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
     values = food.data && measure ? scale(food.data.per100, (measure.baseAmount * q) / 100) : scale(entry.values, q / (entry.quantity ?? 1));
   }
 
+  // The ingredients of a dish follow the quantity, and each one can be changed (RN-ALI-DIARIO-022).
+  const start: Dish | null = entry.ingredients ? { portion: entry.baseAmount ?? entry.quantity ?? 1, ingredients: entry.ingredients } : null;
+  const [changed, setChanged] = useState<Dish | null>(null);
+  const kept = changed ?? start;
+  const portionAt = (quantity: number, dish: Dish) => (untouched ? dish.portion : isFood && measure ? measure.baseAmount * quantity : (dish.portion * quantity) / (entry.quantity ?? 1));
+  const dish = kept && start && q !== null ? dishAt(kept, portionAt(q, start)) : kept;
+  if (dish && q !== null) values = dishValues(dish);
+
+  // The note "No cardápio para você" stays while the entry is still the meal of the menu.
+  const inMenu = entry.fromMenu ? diary.plannedMeals?.find((p) => p.meal === entry.meal && p.recipeId === entry.sourceId) : undefined;
+  const planned = inMenu?.ingredients ? { dish: { portion: isFood ? (inMenu.serving?.baseAmount ?? 1) * inMenu.portion : inMenu.portion, ingredients: inMenu.ingredients }, memberName } : null;
+
   const save = async () => {
     // RN-ALI-DIARIO-019: without connection the entry stays as it is.
     if (!online) return snackbar({ text: t.data.offlineAction });
+    const ingredientAmounts = dish && start ? changedAmounts(dish, start) : [];
     const changes = {
       ...(meal !== entry.meal ? { meal } : {}),
       ...(hasQuantity && q !== null && q !== entry.quantity ? { quantity: q } : {}),
       ...(measureId && measureId !== entry.measureId ? { measureId } : {}),
+      ...(ingredientAmounts.length > 0 ? { ingredientAmounts } : {}),
     };
     if (Object.keys(changes).length === 0) return void navigate(back);
     const done = await action.run(async () => {
@@ -119,10 +136,16 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
     if (done) void navigate(back);
   };
 
+  const total = (
+    <p className="mfp-nutri-big" aria-live="polite">
+      {kcal(values.kcal)}
+      <small>kcal</small>
+    </p>
+  );
   return (
     <Screen
       centered
-      gap={4}
+      gap={dish ? 3 : 4}
       topBar={topBar}
       dock={
         <ActionDock className="mfp-nutri-action-dock">
@@ -137,26 +160,29 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
           {commandErrorText(action.error)}
         </Banner>
       ) : null}
+      {dish ? <DaySummaryCompact diary={dayWith(diary, values, entry.values)} /> : null}
       <section className="mfp-nutri-panel" aria-labelledby="entry-name">
         <h2 id="entry-name">{entry.name}</h2>
         <p className="mfp-nutri-note">{meta}</p>
+        {/* Above the quantity in a dish, whose bars come next (prototype `editarFlexivel`). */}
+        {dish ? total : null}
         {hasQuantity ? (
           <div className="mfp-nutri-qty">
             <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
             {measures.length > 0 ? (
               <SelectField label={t.nutrition.measure} value={measureId} onChange={(e) => setMeasureId(e.target.value)} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} />
+            ) : dish ? (
+              <SelectField label={t.nutrition.measure} value="one" onChange={() => undefined} options={[{ value: 'one', label: measureLabel(entry.measureName, 1) }]} />
             ) : null}
           </div>
         ) : null}
         <SelectField label={t.nutrition.meal} value={meal} onChange={(e) => setMeal(e.target.value as Meal)} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} />
-        <p className="mfp-nutri-big" aria-live="polite">
-          {kcal(values.kcal)}
-          <small>kcal</small>
-        </p>
+        {dish ? null : total}
         <p className="mfp-nutri-note">
           {t.foods.carbsShort(grams(values.carbsG))} · {t.foods.proteinShort(grams(values.proteinG))} · {t.foods.fatShort(grams(values.fatG))}
         </p>
       </section>
+      {dish ? <DishIngredients dish={dish} onChange={setChanged} {...(planned ? { planned } : {})} /> : null}
     </Screen>
   );
 }

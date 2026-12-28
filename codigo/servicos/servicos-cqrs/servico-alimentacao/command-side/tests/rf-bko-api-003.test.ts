@@ -98,6 +98,9 @@ describe('management of the weekly menu of a family', () => {
     const again = await h.confirm('bia', 'AdminGenerateWeeklyMenu', { familyId: FAMILY, weekStart: NEXT_WEEK, replaceExisting: true });
     expect(again.effect).toContain('que está aprovado, é substituído por um rascunho');
     expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'week', after: NEXT_WEEK }, { field: 'status', before: 'aprovado', after: 'rascunho' }]);
+    // A menu the family discarded is not replaced: the week has none.
+    await h.ok(PEOPLE.marina, 'DiscardWeeklyMenu', { familyId: FAMILY, menuId: again.body.result.menuId });
+    expect((await h.confirm('bia', 'AdminGenerateWeeklyMenu', { familyId: FAMILY, weekStart: NEXT_WEEK })).effect).toMatch(/^A semana de 14\/12\/2026 ganha um rascunho/);
   });
 
   it('[RF-BKO-API-003] C03 Gerar de novo: a food of the base catalog enters with its name in the language asked, as in the app', async () => {

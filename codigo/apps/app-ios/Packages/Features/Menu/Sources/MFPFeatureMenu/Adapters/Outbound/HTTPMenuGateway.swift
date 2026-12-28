@@ -95,7 +95,7 @@ public actor HTTPMenuGateway: MenuGateway {
             familyId: familyId, menuId: menuId, date: change.slot.date.iso, meal: change.slot.meal.rawValue, recipeId: change.recipeId,
             servings: change.servings.isEmpty ? nil : change.servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) },
             ingredientAmounts: change.amounts.isEmpty ? nil : change.amounts.map { IngredientAmountDTO(memberId: $0.memberId, foodId: $0.foodId, amount: $0.amount) },
-            recalculate: change.recalculate.isEmpty ? nil : change.recalculate, locale: change.recipeId == nil ? nil : locale))
+            recalculate: change.recalculate.isEmpty ? nil : change.recalculate, locale: locale))
     }
 
     public func clearDay(familyId: String, menuId: String, date: MenuDay) async throws {
@@ -146,7 +146,7 @@ public actor HTTPMenuGateway: MenuGateway {
     }
 
     public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
-        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId])
+        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId, "locale": locale])
         return RecipeInfo(recipeId: f.foodId, name: f.name, meals: Self.meals(f.menuMeals), allergens: f.allergens ?? [], notForDiets: f.notForDiets ?? [], allergenSources: [:])
     }
 

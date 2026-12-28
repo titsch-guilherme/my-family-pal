@@ -7,6 +7,12 @@ name: "pôr um treino que já existe no fim do ciclo"
 - scrollUntilVisible:
     element: "Adicionar treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
 - extendedWaitUntil:
     visible: "Escolher exercícios"

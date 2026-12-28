@@ -229,7 +229,7 @@
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:nav.assistant": "47853929214006cd",
     "DADOS": "dc8a09f128c75eaa",
-    "ROTEIRO": "2420d6ce12846097",
+    "ROTEIRO": "74e851090d2ee39f",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
     "TEXTO:assistant.mcp.address": "d4b05b7306057bb6",
@@ -358,7 +358,11 @@
     "TEXTO:share.copyFailed": "e956ee972738e628",
     "TEXTO:share.linkLabel": "9c1ac62fc24e8f67",
     "TEXTO:share.linkTitle": "2f304d46c491408d",
-    "TEXTO:share.unknownLink": "a55a3abd15ae6bde"
+    "TEXTO:share.unknownLink": "a55a3abd15ae6bde",
+    "TEXTO:menu.clearDay": "de5c468c7689ff85",
+    "TEXTO:menu.clearDayTitle": "9d192588515a2250",
+    "TEXTO:menu.discard": "08244c574ecf099f",
+    "TEXTO:menu.discardTitle": "f7c6cb196c4c1c34"
   },
   "mudancas": [
     {
@@ -2349,6 +2353,51 @@
       "sha": "1ff3e53795",
       "de": "9e6fd4d0027fdbd6",
       "para": "a9a1333d41f442b2"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2465",
+      "em": "2026-12-28T02:46:57",
+      "sha": "e64a9ea9d9",
+      "de": "2420d6ce12846097",
+      "para": "74e851090d2ee39f"
+    },
+    {
+      "item": "TEXTO:menu.clearDay",
+      "classe": "decisao",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T04:05:46",
+      "sha": "0053e168d2",
+      "de": "",
+      "para": "de5c468c7689ff85"
+    },
+    {
+      "item": "TEXTO:menu.clearDayTitle",
+      "classe": "decisao",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T04:05:47",
+      "sha": "0053e168d2",
+      "de": "",
+      "para": "9d192588515a2250"
+    },
+    {
+      "item": "TEXTO:menu.discard",
+      "classe": "decisao",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T04:05:49",
+      "sha": "0053e168d2",
+      "de": "",
+      "para": "08244c574ecf099f"
+    },
+    {
+      "item": "TEXTO:menu.discardTitle",
+      "classe": "decisao",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T04:05:51",
+      "sha": "0053e168d2",
+      "de": "",
+      "para": "f7c6cb196c4c1c34"
     }
   ]
 }

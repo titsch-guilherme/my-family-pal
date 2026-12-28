@@ -109,6 +109,7 @@
     <string name="goals_previous_entries">The %1$s earlier %2$s entries appear in the goal\'s history.</string>
     <string name="goals_create">Create goal</string>
     <string name="goals_created">Goal created: %1$s.</string>
+    <string name="goals_updated">Goal updated.</string>
     <string name="goals_edit_title">Edit goal</string>
     <string name="goals_action_edit">Edit name, target or deadline</string>
     <string name="goals_complete">Complete</string>
@@ -194,6 +195,7 @@
     <string name="progress_delete_body">%1$s will be removed from the history, and the goal\'s progress will be recalculated.</string>
     <string name="progress_recorded">Entry saved. %1$s to go.</string>
     <string name="progress_recorded_no_goal">Entry saved.</string>
+    <string name="progress_entry_deleted">Entry deleted.</string>
     <string name="progress_goal_overline">Goal · %1$s</string>
 
     <string name="assessment_new">New assessment</string>

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-MCPMEM-003
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros]
 afeta: [servico-identidade-familia, web-admin-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-MCPMEM-003 — Ver quem tem acesso ao MCP
@@ -17,8 +17,8 @@ Requisito: [RF-BKO-MCPMEM-003](../../../../01-requisitos-funcionais/05-backoffic
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

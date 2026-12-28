@@ -3,10 +3,11 @@ name: "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-003][RF-SAU-P
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 60 — Dependente com conta nos objetivos (módulo 03, Android). Caixa preta contra dev (ADR-0066): duas contas
+# Jornada 60 — Dependente com conta nos objetivos (módulo 03). Caixa preta contra dev (ADR-0066): duas contas
 # num aparelho, uma por vez. A Lia, dependente, vincula a conta, cria um objetivo de peso para ela, muda o alvo e
 # registra o próprio peso, que não consegue corrigir; a Ana, responsável, corrige; e a Carla, de outra
 # família, não encontra nada das duas. Nada é simulado.
@@ -104,7 +105,7 @@ onFlowComplete:
     notVisible: "Editar objetivo"
     timeout: 20000
 - scrollUntilVisible:
-    element: "46,0 kg|46 kg"
+    element: "(Alvo, )?46(,0)? kg"
     direction: DOWN
 
 # O registro é dela: salvo, sem autor de fora (PROGRESSO-006 C02), e o toque nele não abre a correção (PROGRESSO-003 C02).
@@ -115,11 +116,11 @@ onFlowComplete:
     element: ".*partida do objetivo"
     direction: DOWN
 - assertVisible:
-    text: "49,0 kg"
+    text: "49,0 kg.*"
     below: "Registros"
 - assertNotVisible: ".*registrado por .*"
 - tapOn:
-    text: "49,0 kg"
+    text: "49,0 kg.*"
     below: "Registros"
 - waitForAnimationToEnd
 - assertNotVisible: "Registro de .*"
@@ -163,7 +164,7 @@ onFlowComplete:
     timeout: 30000
 - tapOn: "Peso · sem prazo"
 - extendedWaitUntil:
-    visible: "Progresso do Lia\\. .*"
+    visible: "Progresso d. Lia.*"
     timeout: 20000
 - scrollUntilVisible:
     element: ".*partida do objetivo"
@@ -171,7 +172,7 @@ onFlowComplete:
 # O autor só aparece quando não é a dona do objetivo (PROGRESSO-002): o registro da própria Lia não o mostra.
 - assertNotVisible: ".*registrado por .*"
 - tapOn:
-    text: "49,0 kg"
+    text: "49,0 kg.*"
     below: "Registros"
 - extendedWaitUntil:
     visible: "Registro de .*"
@@ -181,7 +182,7 @@ onFlowComplete:
     env: { CAMPO: "Peso, kg", VALOR: "48" }
 - tapOn: "Salvar( registro)?"
 - extendedWaitUntil:
-    visible: "48,0 kg"
+    visible: "48,0 kg.*"
     timeout: 20000
 - takeScreenshot: ${PLAT}-e2e-03-60-corrigido-pela-responsavel
 

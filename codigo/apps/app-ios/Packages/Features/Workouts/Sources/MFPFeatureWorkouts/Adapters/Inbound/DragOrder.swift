@@ -60,17 +60,13 @@ extension View {
                 order.place(index, top: f.minY, height: f.height)
             }
         })
-        .gesture(
-            LongPressGesture(minimumDuration: 0.4)
-                .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .named(DragOrder.space)))
-                .onChanged { value in
-                    if case .second(true, let drag) = value {
-                        if !order.isDragging(index) { order.start(index) }
-                        order.by(drag?.translation.height ?? 0)
-                    }
-                }
-                .onEnded { _ in if let to = order.drop(count) { onMove(index, to) } }
-        )
+        .holdAndDrag(
+            onChanged: { translation in
+                if !order.isDragging(index) { order.start(index) }
+                order.by(translation)
+            },
+            onEnded: { if let to = order.drop(count) { onMove(index, to) } },
+            onCancelled: { order.cancel() })
     }
 
     /// Os seis pontos: o arrasto começa assim que o dedo anda, antes da rolagem da página.
@@ -104,3 +100,50 @@ extension View {
             .offset(x: 6, y: 6)
     }
 }
+
+private extension View {
+    /// Tocar e segurar 0,4 s e arrastar. No iPhone o gesto é o do UIKit: o do SwiftUI (`LongPressGesture` seguido de
+    /// `DragGesture`) segura o toque desde o começo, e a página não rolava com o dedo sobre a linha (DIV-2307).
+    @ViewBuilder func holdAndDrag(onChanged: @escaping (CGFloat) -> Void, onEnded: @escaping () -> Void,
+                                  onCancelled: @escaping () -> Void) -> some View {
+        #if os(iOS)
+        gesture(HoldAndDrag(onChanged: onChanged, onEnded: onEnded, onCancelled: onCancelled))
+        #else
+        gesture(
+            LongPressGesture(minimumDuration: 0.4)
+                .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .named(DragOrder.space)))
+                .onChanged { value in if case .second(true, let drag) = value { onChanged(drag?.translation.height ?? 0) } }
+                .onEnded { _ in onEnded() }
+        )
+        #endif
+    }
+}
+
+#if os(iOS)
+private struct HoldAndDrag: UIGestureRecognizerRepresentable {
+    let onChanged: (CGFloat) -> Void
+    let onEnded: () -> Void
+    let onCancelled: () -> Void
+
+    @MainActor final class Coordinator { var start: CGFloat = 0 }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+        let recognizer = UILongPressGestureRecognizer()
+        recognizer.minimumPressDuration = 0.4
+        return recognizer
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        let y = context.converter.location(in: .named(DragOrder.space)).y
+        switch recognizer.state {
+        case .began: context.coordinator.start = y; onChanged(0)
+        case .changed: onChanged(y - context.coordinator.start)
+        case .ended: onEnded()
+        case .cancelled: onCancelled()
+        default: break
+        }
+    }
+}
+#endif

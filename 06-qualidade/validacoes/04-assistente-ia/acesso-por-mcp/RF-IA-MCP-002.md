@@ -53,27 +53,38 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Conectar | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C01 Conectar | mcp-mem | mockado | N/A — componente ainda sem código | — | — | pendente |
+| C01 Conectar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
+| C01 Conectar | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Endereço à mão no app | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Endereço à mão no app | and | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C02 Endereço à mão no app | ios | mockado | N/A — componente ainda sem código | — | — | pendente |
-| C02 Endereço à mão no app | web | mockado | N/A — componente ainda sem código | — | — | pendente |
+| C02 Endereço à mão no app | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Endereço à mão no app | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Quem não foi liberado não vê a opção | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Quem não foi liberado não vê a opção | and | mockado | N/A — componente ainda sem código | — | — | pendente |
 | C03 Quem não foi liberado não vê a opção | ios | mockado | N/A — componente ainda sem código | — | — | pendente |
-| C03 Quem não foi liberado não vê a opção | web | mockado | N/A — componente ainda sem código | — | — | pendente |
+| C03 Quem não foi liberado não vê a opção | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Quem não foi liberado não vê a opção | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Sem login | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C04 Sem login | mcp-mem | mockado | N/A — componente ainda sem código | — | — | pendente |
+| C04 Sem login | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
+| C04 Sem login | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C05 Cliente fora da lista | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C05 Cliente fora da lista | mcp-mem | unitário | N/A — componente ainda sem código | — | — | pendente |
+| C05 Cliente fora da lista | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
+| C05 Cliente fora da lista | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
+| C05 Cliente fora da lista | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C06 Token de outro lugar | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C06 Token de outro lugar | mcp-mem | unitário | N/A — componente ainda sem código | — | — | pendente |
+| C06 Token de outro lugar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
+| C06 Token de outro lugar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
+| C06 Token de outro lugar | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C07 O token do cliente não abre o resto | id-fam | mockado (serviço com repositório em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
 | C07 O token do cliente não abre o resto | mcp-mem | E2E | N/A — componente ainda sem código | — | — | pendente |
+| C07 O token do cliente não abre o resto | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C08 O token não leva dados pessoais | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
 | C08 O token não leva dados pessoais | mcp-mem | E2E | N/A — componente ainda sem código | — | — | pendente |
+| C08 O token não leva dados pessoais | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C09 Conta de e-mail e senha | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-ia-mcp-002.test.ts` | CI ci-servicos | E1 | passou |
-| C09 Conta de e-mail e senha | mcp-mem | mockado | N/A — componente ainda sem código | — | — | pendente |
+| C09 Conta de e-mail e senha | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E3 | passou |
+| C09 Conta de e-mail e senha | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
 ## 2. Execuções
 
@@ -82,6 +93,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | d5f22276b | Local Node 22 | 171 passou / 0 falhou / 0 pulou (leitura da identidade); 243 passou / 0 falhou / 15 pulou (infra) | PR #965 |
+| E2 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E3 | 2026-12-28 | 16fa238ba | Local Node 24 | 84 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 967](https://github.com/titsch-guilherme/my-family-pal/pull/967) |
+| E4 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
 
 ## 3. RNF verificados junto
 
@@ -104,6 +118,7 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- O primeiro PR traz só o login: o cliente de IA no pool das famílias e o token sem dados pessoais. O servidor, as telas e o E2E entram nos próximos.
+- O primeiro PR traz só o login: o cliente de IA no pool das famílias e o token sem dados pessoais. O segundo traz o servidor (C01, C04, C05, C06 e C09 no `mcp-mem`). As telas e o E2E entram nos próximos.
 - C05 no login: quem recusa é o Cognito, pela lista de documentos aceitos; a lista e o login só com o Google têm teste em `codigo/infra/test/member-mcp-login.test.ts`.
 - C08: o token ainda leva o `username` do Cognito, que não pode ser tirado (`DEC-2450`). O que o evento do gatilho traz para o cliente CIMD só se confirma em `dev`, na conexão e na renovação.
+- Web: a tela é provada com o serviço simulado. As jornadas contra `dev` esperam o serviço responder `GetMyMcpAccess`.

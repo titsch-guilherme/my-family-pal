@@ -100,6 +100,7 @@ private let g = FakeGoalsGateway.self
         try screenType(view, T.goalsTarget, "80")
         try screenButton(view, T.commonSave).tap()
         await until { m.session.flash == .goalUpdated }
+        #expect(flashText(.goalUpdated) == "Objetivo atualizado.")
         let after = try await w.goal(g.weightGoal)
         #expect(after.targetValue == 80 && after.percentComplete == 77 && after.entryCount == goal.entryCount)
     }
@@ -227,6 +228,14 @@ private let g = FakeGoalsGateway.self
         #expect(m.healthNotice && !asked)
         #expect(try screenTexts(view.healthNoticeDialog).contains(T.goalsDependentWarningBody))
         try screenButton(view.healthNoticeDialog, T.commonGotIt).tap()
+        #expect(asked && !m.healthNotice)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-007] C03 Dependente com conta vinculada: Novo objetivo vai direto ao formulário (DEC-643, DIV-2334)")
+    func ownDependentCreates() async throws {
+        let m = await list(World(viewer: g.theo))
+        var asked = false
+        try screenButton(GoalsListView(model: m, sectionNav: nav, onCreate: { asked = true }), T.goalsNew).tap()
         #expect(asked && !m.healthNotice)
     }
 

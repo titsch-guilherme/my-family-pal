@@ -52,7 +52,7 @@ class LoadFailedScreenTest {
     fun `(RN-APP-DADOS-007) Biblioteca sem leitura, tentar de novo`() = triesAgain("Pullover com halter") { x.open(MfpRoute.ExerciseLibrary(memberId = GUILHERME)) }
 
     @Test
-    fun `(RN-APP-DADOS-007) Exercicio sem leitura, tentar de novo`() = triesAgain("Adicionar ao treino") { x.detail(PULLOVER, GUILHERME) }
+    fun `(RN-APP-DADOS-007) Exercicio sem leitura, tentar de novo`() = triesAgain("Duplicar como exercício da família") { x.detail(PULLOVER, GUILHERME) }
 
     @Test
     fun `(RN-APP-DADOS-007) Historico sem leitura, tentar de novo`() = triesAgain { x.history(PULLOVER, GUILHERME) }

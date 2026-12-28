@@ -24,6 +24,8 @@ export interface Config {
   readonly tokenCipher: 'kms' | 'local';
   readonly inviteTokenKmsKeyId: string | undefined;
   readonly inviteTokenLocalKey: string | undefined;
+  /** `MCP_SERVER_URL`: only where the MCP server of the members is published (ADR-0084). */
+  readonly mcp: { readonly serverUrl: string | undefined; readonly noticeVersion: number };
 }
 
 const INVITE_ORIGINS: Readonly<Record<string, string>> = {
@@ -64,5 +66,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     termsVersion: vars.TERMS_VERSION ?? LEGAL.acceptanceVersion,
     inviteBaseUrl: vars.INVITE_BASE_URL ?? INVITE_ORIGINS[env] ?? INVITE_ORIGINS.dev ?? '',
     ...tokenCipherConfig(vars, local),
+    mcp: { serverUrl: vars.MCP_SERVER_URL || (local ? 'http://localhost:4030/mcp' : undefined), noticeVersion: LEGAL.mcpNotice.version },
   };
 };

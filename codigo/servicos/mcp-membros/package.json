@@ -1,0 +1,29 @@
+{
+  "name": "@mfp/mcp-membros",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Servidor MCP para membros liberados: as ferramentas do assistente no cliente de IA da pessoa (ADR-0084).",
+  "scripts": {
+    "dev": "node --watch src/main/server.ts",
+    "start": "node src/main/server.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-lambda": "3.1185.0",
+    "@aws-sdk/lib-dynamodb": "3.1185.0",
+    "@mfp/api-agente": "workspace:*",
+    "@mfp/service-kit": "workspace:*",
+    "@modelcontextprotocol/server": "2.6.0",
+    "aws-jwt-verify": "5.2.1",
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
