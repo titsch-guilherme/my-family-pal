@@ -3,10 +3,11 @@ name: "[RF-ALI-DIARIO-018][RF-ALI-DIARIO-019] 35 os ingredientes do prato no di�
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 35 — Os ingredientes de cada prato no diário, e o ajuste deles ao registrar (módulo 02, Android; o iPhone entra com a tela dele).
+# Jornada 35 — Os ingredientes de cada prato no diário, e o ajuste deles ao registrar (módulo 02, Android e iPhone).
 # Caixa preta contra dev (ADR-0066): uma conta de teste vazia. Nada é simulado. Os alimentos são da família, com
 # calorias redondas, para as contas serem conhecidas.
 #
@@ -114,6 +115,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Pelos ingredientes"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Pelos ingredientes"
 - tapOn: "Pelos ingredientes"
 - runFlow:
     file: ../../subflows/ingrediente-do-composto.yaml
