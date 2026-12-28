@@ -6003,6 +6003,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: textos novos dentro de RF e protótipo aprovados",
+          "divergencias": [
+            "DIV-2366"
+          ],
+          "hash": "6eed3ec6aee68a9b",
+          "hash_anterior": "9954912fbca3b2d7",
+          "feedback": "correção mecânica (DEC-054: textos novos dentro de RF e protótipo aprovados); DIV-2366"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: textos novos dentro de RF aprovado",
           "divergencias": [
             "DIV-2366"
