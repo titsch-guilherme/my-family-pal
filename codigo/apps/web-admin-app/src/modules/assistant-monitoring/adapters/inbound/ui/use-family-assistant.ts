@@ -18,9 +18,9 @@ export function useFamilyPauses(family: OpenFamily) {
   });
 }
 
-/** `onResumed`: the action ran after the sign-in it needed. */
-export function useFamilyAction(onResumed: (action: FamilyAction) => void) {
+/** `onLeaving`: before the sign-in the action needs; `onResumed`: it ran after that. */
+export function useFamilyAction(on: { readonly onLeaving: () => void; readonly onResumed: (action: FamilyAction) => void }) {
   const { confirmFamilyAction } = useAssistantMonitoring();
   const queries = useQueryClient();
-  return useConfirmedAction(confirmFamilyAction, { onSettled: () => queries.invalidateQueries({ queryKey: [KEY] }), onResumed });
+  return useConfirmedAction(confirmFamilyAction, { onSettled: () => queries.invalidateQueries({ queryKey: [KEY] }), ...on });
 }

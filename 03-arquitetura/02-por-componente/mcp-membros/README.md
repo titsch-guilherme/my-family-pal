@@ -2,7 +2,7 @@
 id: ARQ-COMP-MCP-MEMBROS
 status: proposto
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp, ADR-0084, DEC-947, ADR-0015, ADR-0017, ADR-0033]
-afeta: [mcp-membros, servico-identidade-familia]
+afeta: [mcp-membros, servico-identidade-familia, api-agente]
 atualizado: 2026-12-28
 ---
 
@@ -19,6 +19,8 @@ Servidor MCP para membros liberados um a um: expõe as ferramentas do assistente
 | Código | [`codigo/servicos/mcp-membros`](../../../codigo/servicos/mcp-membros/README.md) |
 | Ferramentas | As do assistente, pela entrada pública `@mfp/api-agente/tools`, com os mesmos cartões e o mesmo registro. As de proposta saem; no lugar delas ficam `log_food` e `create_recipe`, criadas na hora (`DEC-2451`) |
 | Token para os serviços | A função `mcp-token` do `servico-identidade-familia` confere a liberação de novo e assina com uma chave KMS. Vale 2 minutos, só na API `mfp-<ambiente>-mcp-api`, e só para o que tem contrato exposto ao assistente; escreve só no serviço da ferramenta. O autorizador (`mcp-authorizer`) confere e entrega aos serviços a pessoa, a família e o nome do cliente (`DEC-2453`) |
+| Pausa e níveis | A função `mcp-controls` do `api-agente` diz, a cada chamada, se a equipe pausou o assistente para a pessoa ou a família. Sem resposta clara, a chamada não segue. Os níveis vêm vazios: a equipe ainda não tem onde mudar um |
+| Registro das ações | Evento `EVT-MemberActionRecorded` ([contratos](../../../codigo/contratos/mcp/README.md)): uma vez antes de a alteração sair e outra com o resultado. Se o primeiro não for aceito, a alteração não sai. O `api-agente` recebe por uma fila (`mcp-actions`) e grava com o nome do cliente (RF-IA-MCP-006) |
 | Data de hoje | No fuso do aparelho em que a pessoa aceitou o aviso, porque o cliente de IA não informa o dele (`DEC-2452`) |
 | Isolamento | Publicado à parte do `api-agente` e do `mcp-backoffice`: do primeiro usa só o código das ferramentas, nunca a conversa, o modelo ou as tabelas; não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
 

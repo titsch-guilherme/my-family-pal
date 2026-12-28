@@ -51,7 +51,7 @@ const nextMonth = (): Date => {
 };
 
 /** RF-BKO-USOIA-005 C01, -003 and -007, in the record of the family. */
-export function FamilyAssistantCard({ family }: { readonly family: OpenFamily }) {
+export function FamilyAssistantCard({ family, onLeaving }: { readonly family: OpenFamily; readonly onLeaving: () => void }) {
   const { canChange } = useAssistantMonitoring();
   const [params, setParams] = useSearchParams();
   const notify = useSnackbar();
@@ -63,7 +63,7 @@ export function FamilyAssistantCard({ family }: { readonly family: OpenFamily })
     const text = doneText(made);
     if (text) notify({ text });
   };
-  const confirm = useFamilyAction(done);
+  const confirm = useFamilyAction({ onResumed: done, onLeaving });
 
   const parts = [month, settings, controls];
   if (month.data === undefined || !settings.data || !controls.data) {

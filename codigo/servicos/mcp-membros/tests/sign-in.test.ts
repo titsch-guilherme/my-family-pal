@@ -132,3 +132,24 @@ describe('configuration', () => {
     expect(() => createLocalParts(loadConfig(vars))).toThrow('local/test');
   });
 });
+
+describe('test client (RF-IA-MCP-009)', () => {
+  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: config.resourceUrl.replace('http:', 'https:'), API_BASE_URL: 'https://api.test', USER_POOL_ID: POOL, MCP_CLIENTS: JSON.stringify({ [CLAUDE]: 'Claude' }), TEST_CLIENT_ID: 'e2e-client' };
+
+  it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: the check of the access is told that only a test account may', async () => {
+    const { clients, testClientId } = loadConfig(vars);
+    const verifier = createMemberTokenVerifier(POOL);
+    verifier.cacheJwks({ keys: [{ kty: 'RSA', n, e, kid: 'k1', alg: 'RS256', use: 'sig' }] });
+    const own = new CognitoMemberAuthenticator({ userPoolId: POOL, clients, testClientId, resource: config.resourceUrl, scope: SCOPE }, verifier);
+    expect(await own.authenticate(`Bearer ${token({ client_id: 'e2e-client' })}`)).toMatchObject({ clientName: 'E2E', testAccountsOnly: true });
+    expect(await own.authenticate(`Bearer ${token()}`)).not.toHaveProperty('testAccountsOnly');
+    // What the check answers for a real account: no access.
+    const refused = makeWorld({}, { authenticator: own, access: { check: async ({ testAccountsOnly }) => (testAccountsOnly ? { state: 'not_granted' } : { state: 'granted', familyId: 'f1' }) } });
+    expect(await call(await connect(refused, token({ client_id: 'e2e-client' })), 'get_current_user_context')).toMatchObject({ code: 'access_not_granted' });
+  });
+
+  it('[RF-IA-MCP-009] C04 Prod não tem a entrada de teste', () => {
+    expect(() => loadConfig({ ...vars, SERVICE_ENV: 'prod' })).toThrow('RF-IA-MCP-009');
+    expect(loadConfig({ ...vars, TEST_CLIENT_ID: undefined }).clients).toEqual({ [CLAUDE]: 'Claude' });
+  });
+});

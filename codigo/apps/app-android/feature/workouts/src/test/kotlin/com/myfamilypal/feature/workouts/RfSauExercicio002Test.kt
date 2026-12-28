@@ -41,7 +41,7 @@ class RfSauExercicio002Test {
         val last = assertNotNull(o.last)
         assertEquals(LocalDate.of(2026, 12, 2), last.date, "the last session")
         assertEquals(Strength.sessionOneRepMax(last.sets), o.lastOneRepMax, "estimated 1RM of that session")
-        val vm = ExerciseDetailViewModel(world.exercises, world.workouts)
+        val vm = ExerciseDetailViewModel(world.exercises)
         vm.load(PULLOVER, GUILHERME)
         advanceUntilIdle()
         vm.history()

@@ -14,6 +14,16 @@ function esperar(ms) {
   var fim = Date.now() + ms;
   while (Date.now() < fim) {} // o Maestro não tem espera dentro do script
 }
+// Repete só o que passa sozinho: limite de requisições (429) e erro do servidor.
+function repetir(pedir) {
+  var resposta;
+  for (var i = 0; i < 4; i++) {
+    if (i) esperar(1500);
+    resposta = pedir();
+    if (resposta.status !== 429 && resposta.status < 500) break;
+  }
+  return resposta;
+}
 function consultar(nome, parametros, autorizacao) {
   var resposta = http.get(base + '/api/family/v1/queries/' + nome + parametros, { headers: { authorization: autorizacao } });
   return { status: resposta.status, corpo: resposta.status === 200 ? json(resposta.body) : null };
@@ -29,16 +39,23 @@ var contas = (output.contasCriadas || []).map(function (email) {
 if (!contas.length) throw new Error('Nenhuma conta do pré-voo para ler o convite.');
 
 var naFamilia = [];
+var semResposta = 0;
 for (var c = 0; c < contas.length; c++) {
-  var entrada = http.post(base + '/api/auth/v1/password', {
-    headers: { 'content-type': 'application/json', 'x-mfp-auth': '1' },
-    body: JSON.stringify({ email: contas[c].email, password: contas[c].senha }),
+  var entrada = repetir(function () {
+    return http.post(base + '/api/auth/v1/password', {
+      headers: { 'content-type': 'application/json', 'x-mfp-auth': '1' },
+      body: JSON.stringify({ email: contas[c].email, password: contas[c].senha }),
+    });
   });
   if (entrada.status !== 200) throw new Error('Entrar com a conta de teste respondeu ' + entrada.status + '.');
   var autorizacao = 'Bearer ' + json(entrada.body).accessToken;
-  var contexto = consultar('GetMyContext', '', autorizacao);
+  var contexto = repetir(function () {
+    return consultar('GetMyContext', '', autorizacao);
+  });
+  if (!contexto.corpo) semResposta = contexto.status;
   if (contexto.corpo && contexto.corpo.family) naFamilia.push({ autorizacao: autorizacao, familia: contexto.corpo.family.familyId });
 }
+if (!naFamilia.length && semResposta) throw new Error('GetMyContext respondeu ' + semResposta + '.');
 if (!naFamilia.length) throw new Error('Nenhuma conta da jornada está numa família.');
 
 // O convite novo é o último da lista, que vem na ordem de criação, e que a jornada ainda não leu: a projeção pode

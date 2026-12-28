@@ -22,8 +22,8 @@ export function useMcpMember(ref: McpMemberRef) {
   return useQuery({ queryKey: memberKey(ref), queryFn: ({ signal }) => mcpAccess.member(ref, { signal }) });
 }
 
-/** `onDone` also when it runs after the sign-in it needed. `by`: the operator who is signed in. */
-export function useMcpAccessAction({ userId, memberId }: McpMemberRecord, by: string, onDone: (action: McpAccessAction) => void) {
+/** `onDone` also when it runs after the sign-in it needed, which `onLeaving` precedes. `by`: the operator who is signed in. */
+export function useMcpAccessAction({ userId, memberId }: McpMemberRecord, by: string, { onDone, onLeaving }: { readonly onDone: (action: McpAccessAction) => void; readonly onLeaving: () => void }) {
   const { confirmMcpAccess } = useAssistantMonitoring();
   const queries = useQueryClient();
   const done = async (action: McpAccessAction) => {
@@ -36,6 +36,7 @@ export function useMcpAccessAction({ userId, memberId }: McpMemberRecord, by: st
   const confirm = useConfirmedAction(confirmMcpAccess, {
     // A refusal may come from a change made elsewhere.
     onSettled: (_, error) => (error ? queries.invalidateQueries({ queryKey: MCP }) : undefined),
+    onLeaving,
     onResumed: (action) => void done(action),
   });
   return { confirm, done };

@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-28-r53",
+  "gerado_em": "2026-12-28T02:32:17",
+  "exportado_em": "2026-12-28T02:34:12Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r53, na thread \"Fechar o MCP do backoffice\", em 2026-12-28 02:34 UTC (\"Aprovar os 4 itens\"), depois da escolha de conectar direto, às 02:25 UTC.",
+  "itens": {
+    "RF:RF-BKO-ACESSO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "96204c4653b10c4c",
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-003",
+      "titulo": "Um login para o frontend, a API e o MCP"
+    },
+    "CAP:acesso-de-operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9947568a08b06743",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores"
+    },
+    "CT:RF-BKO-ACESSO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e221392f8fb98807",
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-003 · casos de teste",
+      "titulo": "Um login para o frontend, a API e o MCP"
+    },
+    "TELA:backoffice/Entrar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "14855a16e64bf2be",
+      "tipo": "TELA",
+      "id": "backoffice/Entrar",
+      "titulo": "1. Entrar no backoffice"
+    }
+  }
+}

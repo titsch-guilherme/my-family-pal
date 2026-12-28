@@ -7,8 +7,8 @@ rf: RF-BKO-API-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: 71c64636670e1317
-atualizado: 2026-12-25
+base: 8acf8cba90e12153
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-API-005 · servico-identidade-familia — Gerir alimentos, metas e restrições pela API
@@ -102,8 +102,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminSetMemberMacroTargets.v1.json` | `f1aa2b6f70248a72` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateFood.v1.json` | `0368859c0c50aa0c` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetDietaryRestrictions.v1.json` | `ff3ecfa9a0ca1381` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `a0126bc59c967a0c` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` | `f41dde77619c2537` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `31bf7a6494aa681e` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` | `6e592e2db61f06ed` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetMemberMacroTargets.v1.json` | `567584dfef7b45e1` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` | `52a79e005b79abfe` |
 <!-- gerado:fim -->
@@ -123,3 +123,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (97a43ddf→4d43d6a3); Contrato `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` (abba1c3e→52a79e00) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (4d43d6a3→447b4e61) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (447b4e61→a0126bc5); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetMemberMacroTargets.v1.json` (fcb083f1→567584df) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (a0126bc5→31bf7a64); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` (f41dde77→6e592e2d) |

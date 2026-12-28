@@ -73,7 +73,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     public func context() async throws -> FoodsContext? {
         let me: MyContextDTO
-        do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as FoodsError where e.kind == .notFound { return nil }
+        do { me = try await mapped { try await client.myContext() } } catch let e as FoodsError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         let dependent = family.kind == "dependent"
         // When the list cannot be read, the last one stands. Without one, the person's own screens still work, and the ones

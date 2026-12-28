@@ -2,8 +2,9 @@
 // assessments come from QRY-ListBodyAssessments, goals and entries carry UTC instants that the screens show in local
 // time, every command body follows its JSON Schema (contract test, code review of PR 68), and every health call
 // carries the device's time zone in `X-Time-Zone` (DEC-120).
-import { HttpError } from '@mfp/web-networking';
-import { describe, expect, it } from 'vitest';
+import { HttpError, type HttpClient, type HttpRequest } from '@mfp/web-networking';
+import { describe, expect, it, vi } from 'vitest';
+import { createGoalsUseCases } from '../src/application/goals-use-cases.ts';
 import { createHttpHealthGateway } from '../src/adapters/outbound/http-health-gateway.ts';
 import { deviceTimeZone, localToday } from '../src/adapters/outbound/local-date.ts';
 import { formatTimeOf, localDateOf } from '../src/adapters/inbound/ui/format.ts';
@@ -170,5 +171,50 @@ describe('HTTP health gateway follows the health contract', () => {
     await gateway.updateHealthProfile('m-1', { sex: 'male' });
     expect(deviceTimeZone()).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone);
     expectTimeZoneOnHealthCalls(calls, deviceTimeZone());
+  });
+});
+
+describe('Reads wait for what this session wrote (ADR-0078, DEC-900)', () => {
+  it('[RF-SAU-OBJETIVO-002] C06 Outro objetivo da mesma medida: a lista espera o registro de partida, e os dois mostram 81 (DIV-2345)', async () => {
+    vi.useFakeTimers();
+    try {
+      const goal = (goalId: string, targetValue: number, initialValue: number) => ({ goalId, memberId: 'm-1', type: 'body_weight', measureId: 'body-weight', performanceName: null, unit: 'kg', title: goalId, initialValue, targetValue, status: 'active', currentValue: 79 });
+      const entry = (entryId: string, value: number, createdAt: string, goalIds: string[]) => ({ entryId, memberId: 'm-1', measureId: 'body-weight', performanceName: null, value, unit: 'kg', date: '2026-12-28', source: 'manual', goalIds, createdAt });
+      const before = entry('e-79', 79, '2026-12-28T03:40:00Z', ['g-1']);
+      const start = entry('e-81', 81, '2026-12-28T03:41:00Z', ['g-1', 'g-2']);
+      // As in dev: the projection has the start of the new goal a moment after the command answered.
+      let projected = false;
+      const calls: HttpRequest[] = [];
+      const http = {
+        request: (request: HttpRequest) => {
+          calls.push(request);
+          const name = request.path.split('/').pop()!;
+          const answers: Record<string, unknown> = {
+            ...context,
+            CreateGoal: { ...accepted('g-2'), versions: [{ aggregateId: 'entry/e-81', version: 1 }, { aggregateId: 'goal/g-2', version: 1 }] },
+            ListGoals: { items: [goal('g-1', 78, 86), goal('g-2', 75, 81)] },
+            GetProgressHistory: { items: projected ? [before, start] : [before] },
+          };
+          if (!projected && request.query?.versions) {
+            return Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status: 409, problem: { type: 'about:blank', title: 'Behind', status: 409, code: 'projection-behind' } }));
+          }
+          return Promise.resolve({ status: 200, headers: new Headers(), data: answers[name], correlationId: 'c' });
+        },
+      } as unknown as HttpClient;
+      const uc = createGoalsUseCases(createHttpHealthGateway(http));
+      await uc.createGoal({ memberId: 'm-1', type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: 'g-2', initialValue: 81, targetValue: 75 });
+      setTimeout(() => (projected = true), 700);
+      const list = uc.listGoals('m-1', 'active');
+      await vi.advanceTimersByTimeAsync(3000);
+      expect((await list).map((g) => [g.goalId, g.currentValue])).toEqual([['g-1', 81], ['g-2', 81]]);
+      const asked = (name: string) => calls.filter((c) => c.path.endsWith(`/${name}`)).map((c) => c.query?.versions);
+      expect(asked('ListGoals')).toEqual(['entry/e-81:1,goal/g-2:1', 'entry/e-81:1,goal/g-2:1']);
+      // Caught up: the next read has nothing to wait for, and the family is not asked with versions of health.
+      await uc.getProgressHistory({ memberId: 'm-1' });
+      expect(asked('GetProgressHistory').at(-1)).toBeUndefined();
+      expect([...asked('GetMyContext'), ...asked('ListFamilyMembers')].filter(Boolean)).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
