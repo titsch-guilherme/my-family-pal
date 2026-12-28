@@ -31805,8 +31805,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23525)",
-      "sha": "0493641716",
-      "capturado_em": "2026-12-28T03:19:00",
+      "sha": "f293c28d6a",
+      "capturado_em": "2026-12-28T03:23:51",
       "origem": "playwright"
     },
     {
@@ -31847,8 +31847,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23525)",
-      "sha": "0493641716",
-      "capturado_em": "2026-12-28T03:18:54",
+      "sha": "f293c28d6a",
+      "capturado_em": "2026-12-28T03:23:44",
       "origem": "playwright"
     },
     {
@@ -31889,8 +31889,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23525)",
-      "sha": "0493641716",
-      "capturado_em": "2026-12-28T03:18:50",
+      "sha": "f293c28d6a",
+      "capturado_em": "2026-12-28T03:23:41",
       "origem": "playwright"
     },
     {
@@ -31935,8 +31935,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23525)",
-      "sha": "0493641716",
-      "capturado_em": "2026-12-28T03:18:57",
+      "sha": "f293c28d6a",
+      "capturado_em": "2026-12-28T03:23:47",
       "origem": "playwright"
     },
     {

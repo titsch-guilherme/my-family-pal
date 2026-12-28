@@ -33702,14 +33702,14 @@
       "ssim": 0.9945,
       "layout": 1,
       "cor": 0.9988,
-      "conteudo": 0.7565,
+      "conteudo": 0.7568,
       "aderencia": 0.997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0493641716",
-      "comparado_em": "2026-12-28T03:19:18"
+      "sha": "f293c28d6a",
+      "comparado_em": "2026-12-28T03:23:53"
     },
     {
       "arquivo": "web-objetivos-criar-medida-compact-escuro.png",
@@ -33754,8 +33754,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0493641716",
-      "comparado_em": "2026-12-28T03:19:19"
+      "sha": "f293c28d6a",
+      "comparado_em": "2026-12-28T03:23:55"
     },
     {
       "arquivo": "web-objetivos-criar-tipo-compact-escuro.png",
@@ -33800,8 +33800,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0493641716",
-      "comparado_em": "2026-12-28T03:19:20"
+      "sha": "f293c28d6a",
+      "comparado_em": "2026-12-28T03:23:56"
     },
     {
       "arquivo": "web-objetivos-criar-valores-compact-escuro.png",
@@ -33846,8 +33846,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0493641716",
-      "comparado_em": "2026-12-28T03:19:22"
+      "sha": "f293c28d6a",
+      "comparado_em": "2026-12-28T03:23:57"
     },
     {
       "arquivo": "web-objetivos-dependente-compact-escuro.png",
