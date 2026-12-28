@@ -65,6 +65,9 @@ export function watchAccount(session: SessionProvider, queryClient: { clear(): v
     const owner = key === STORAGE_OWNER ? readOwner(newValue) : null;
     if (account && owner && !sameAccount(account, owner)) see(owner);
   });
+  // A warning such as the one of a workout still being sent (DEC-644) would hold the previous person's page open, and what
+  // it protects can no longer be sent. Here, before any module, because Chromium calls these listeners in the order they came.
+  globalThis.addEventListener('beforeunload', (event) => changed && event.stopImmediatePropagation(), { capture: true });
   return {
     changed: () => changed,
     subscribe(listener) {
@@ -74,9 +77,6 @@ export function watchAccount(session: SessionProvider, queryClient: { clear(): v
     startOver(reload) {
       queryClient.clear();
       eraseAgain();
-      // A warning such as the one of a workout still being sent (DEC-644) would hold the previous person's page open, and
-      // what it protects can no longer be sent.
-      globalThis.addEventListener('beforeunload', (event) => event.stopImmediatePropagation(), { capture: true });
       reload();
     },
   };
