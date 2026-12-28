@@ -241,7 +241,15 @@ export function PlanPage() {
     if (proto === 'acoes') setOverlay({ kind: 'actions', index: 1 });
     if (proto === 'acoesTreino') setOverlay({ kind: 'workoutActions' });
     if (proto === 'registrarFeito') setOverlay({ kind: 'logDone' });
-    if (proto === 'registrado') snackbar({ text: t.workouts.loggedNext('Pernas 1', t.workouts.lastDoneToday, t.workouts.dayN(5)), duration: 0 });
+    // TreinosPlano `registrado`: "Pernas 1" was just logged, so the plan is already at Day 5 (DIV-2150).
+    if (proto === 'registrado') {
+      const legs = data.summaries.find((s) => s.name === 'Pernas 1');
+      if (legs) {
+        void logDone
+          .mutateAsync([{ sessionId: 'proto-logged', memberId: member.memberId, workoutId: legs.workoutId, performedAt: nowDate.toISOString() }])
+          .then(() => snackbar({ text: t.workouts.loggedNext(legs.name, t.workouts.lastDoneToday, t.workouts.dayN(5)), duration: 0 }));
+      }
+    }
     if (proto === 'tirarDoPlano') setOverlay({ kind: 'removeFromPlan' });
     if (proto === 'acoesPlano') setOverlay({ kind: 'planActions' });
     // TreinosPlano `semPlano`: the plan was just archived (fake adapters only).

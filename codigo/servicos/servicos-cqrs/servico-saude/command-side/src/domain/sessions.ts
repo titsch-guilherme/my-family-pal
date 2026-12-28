@@ -547,6 +547,13 @@ const workoutExercisesFrom = (session: Session, workout: Workout | undefined, to
   return normalizeSupersets(exercises.map((e) => (e.supersetGroup !== null && sizes.get(e.supersetGroup) === 1 ? { ...e, supersetGroup: null } : e)));
 };
 
+/**
+ * Somebody edited the workout after the session started: taking the session to it would undo that edit
+ * (RN-SAU-EXECUCAO-006, -018). As instants: the app may send the start with an offset.
+ */
+const editedSince = (workout: Workout, session: Session): boolean =>
+  Date.parse(workout.updatedAt) > Date.parse(session.startedAt);
+
 /** What the person takes from the session to the workout, all unchecked until they choose (RN-SAU-EXECUCAO-006). */
 interface TakeOptions {
   readonly updateWorkout?: boolean;
@@ -612,7 +619,8 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
   assertAccess(directory, actor, input.memberId);
   const existing = work.get('SESSION', input.sessionId);
   if (existing && existing.memberId !== input.memberId) throw new ConflictError('Sessão de outro membro.', 'session-id-conflict');
-  if (existing?.status === 'completed') return sessionOutput(existing);
+  // Sent again because the answer was lost: it answers the same, also that the workout was updated.
+  if (existing?.status === 'completed') return sessionOutput(existing, { workoutUpdated: !!existing.takenToWorkoutAt });
   notFuture(work, input.finishedAt, '/finishedAt');
   const started = new Date(input.startedAt).getTime();
   const finished = new Date(input.finishedAt).getTime();
@@ -675,8 +683,10 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     session.id,
   );
 
-  const taken = takeToWorkout(work, actor, session, workout, input);
+  // The options may have been marked before the edit got there: the session is saved and the workout stays (C07).
+  const taken = takeToWorkout(work, actor, session, workout, workout && editedSince(workout, session) ? {} : input);
   if (taken.createdWorkoutId) work.put({ ...session, savedAsWorkoutId: taken.createdWorkoutId });
+  else if (taken.workoutUpdated) work.put({ ...session, takenToWorkoutAt: work.now });
   return sessionOutput(session, taken);
 };
 
@@ -686,7 +696,7 @@ export interface UpdateFromSessionInput extends TakeOptions {
 
 /**
  * CMD-UpdateWorkoutFromSession (RF-SAU-EXECUCAO-017): the options of the summary, chosen after the session was saved.
- * A workout edited since then is refused, so that an older session never undoes a newer edit; repeating the command
+ * A workout edited since the session started is refused, so that an older session never undoes a newer edit; repeating the command
  * changes nothing (RN-SAU-EXECUCAO-018).
  */
 export const updateWorkoutFromSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: UpdateFromSessionInput) => {
@@ -702,8 +712,7 @@ export const updateWorkoutFromSession = (work: Work, directory: FamilyDirectory,
   if (session.workoutId !== null) {
     workout = work.get('WORKOUT', session.workoutId);
     if (workout && session.takenToWorkoutAt === workout.updatedAt) return done(null);
-    // As instants: the app may send the end of the session with an offset.
-    if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.finishedAt ?? session.performedAt)) throw new ConflictError('O treino mudou depois desta sessão.', 'workout-changed');
+    if (!workout || editedSince(workout, session)) throw new ConflictError('O treino mudou depois que esta sessão começou.', 'workout-changed');
   }
   const { createdWorkoutId } = takeToWorkout(work, actor, session, workout, input);
   work.put({ ...session, ...(createdWorkoutId ? { savedAsWorkoutId: createdWorkoutId } : { takenToWorkoutAt: work.now }) });
