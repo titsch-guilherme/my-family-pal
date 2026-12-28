@@ -75,6 +75,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Porção mudada à mão | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C06 Cardápio de antes da mudança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-017.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Cardápio de antes da mudança | and | N/A | N/A — regra do serviço, provada em `ali`; a tela mostra o cardápio como foi guardado | — | — | — |
+| C01 Receita com flexível fica em 1 porção | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Trocar por uma receita com flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E2 | passou |
 
 ## 2. Execuções
 
@@ -83,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `92789087ff` | Local (JVM, Gradle) | passou | PR do Ajustar refeição no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
