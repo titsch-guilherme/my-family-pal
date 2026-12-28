@@ -49,23 +49,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Aviso | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C01 Aviso | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C01 Aviso | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Aviso | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Aviso | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C02 Sem aceite não funciona | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C02 Sem aceite não funciona | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C02 Sem aceite não funciona | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C03 Aceite registrado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C03 Aceite registrado | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Aceite registrado | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Aceite registrado | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C03 Aceite registrado | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C04 Voltar atrás | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C04 Voltar atrás | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C04 Voltar atrás | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Voltar atrás | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Voltar atrás | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
 | C04 Voltar atrás | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
-| C05 Texto novo | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Texto novo | web | mockado | `codigo/apps/web-app/modules/assistant/tests/mcp.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Texto novo | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Texto novo | mcp-mem | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 
@@ -76,6 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | e6e67385c | Local Node 24 | 83 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+| E2 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
 
 ## 3. RNF verificados junto
 
@@ -100,3 +102,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - Só o servidor. A conferência do acesso, a pausa, as exigências da equipe e o registro das ações são simulados nos testes: os adaptadores de verdade vêm nos próximos PRs, e o servidor não é publicado antes deles.
 - O E2E em `dev` do `mcp-mem` ainda não existe: depende do cliente de teste do `RF-IA-MCP-009`.
+- Web: a tela é provada com o serviço simulado. As jornadas contra `dev` esperam o serviço responder `GetMyMcpAccess`.
