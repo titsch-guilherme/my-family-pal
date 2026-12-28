@@ -169,7 +169,7 @@ describe('mfp-<env>-svc-saude', () => {
         expect.objectContaining({ Name: 'mfp-dev-saude-projector', EventPattern: { source: ['mfp/servico-saude'], 'detail-type': [{ prefix: 'mfp.health.' }] } }),
         expect.objectContaining({
           Name: 'mfp-dev-saude-projector-family',
-          EventPattern: { source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.' }] },
+          EventPattern: { source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.' }, { prefix: 'direct.mfp.family.MemberJoined.' }] },
         }),
       ]),
     );
@@ -201,6 +201,16 @@ describe('mfp-<env>-svc-saude', () => {
     expect(writes(roleOf('mfp-dev-saude-query'), /Table/)).toBe(false);
     expect(writes(roleOf('mfp-dev-saude-projector'), /WriteTable/)).toBe(false);
     expect(writes(roleOf('mfp-dev-saude-projector'), /ReadTable/)).toBe(true);
+  });
+});
+
+describe('early copy of the events of the family (ADR-0019, evolution of 2026-12-28)', () => {
+  it('stays out of the archive, which keeps each event once', () => {
+    const app = new App();
+    const messaging = Template.fromStack(new MessagingStack(app, 'messaging', { ...dev, account: ACCOUNT }, { env: { account: ACCOUNT, region: dev.region } }));
+    messaging.hasResourceProperties('AWS::Events::Archive', {
+      EventPattern: { source: [{ prefix: 'mfp/' }], 'detail-type': [{ 'anything-but': { prefix: 'direct.' } }] },
+    });
   });
 });
 

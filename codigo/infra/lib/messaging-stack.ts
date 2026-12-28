@@ -13,7 +13,8 @@ export class MessagingStack extends Stack {
     this.bus = new events.EventBus(this, 'Bus', { eventBusName: `mfp-${config.name}-bus` });
     this.bus.archive('Archive', {
       archiveName: `mfp-${config.name}-bus-archive`,
-      eventPattern: { source: [{ prefix: 'mfp/' }] as unknown as string[] },
+      // Each event once, as the Pipe delivers it: the early copy of the commands (ADR-0019) is not kept.
+      eventPattern: { source: [{ prefix: 'mfp/' }] as unknown as string[], detailType: [{ 'anything-but': { prefix: 'direct.' } }] as unknown as string[] },
       retention: Duration.days(config.name === 'prod' ? 365 : 30),
     });
   }

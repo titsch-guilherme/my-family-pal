@@ -66,7 +66,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | [ADR-0016](0016-linguagem-e-runtime-do-back-end.md) | Linguagem e runtime do back-end: TypeScript em Node.js (arm64) | `aprovado` |
 | [ADR-0017](0017-assistente-com-capacidades-do-usuario.md) | O assistente age com as capacidades do usuário (repasse do token no MVP) | `aprovado` |
 | [ADR-0018](0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) | Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema | `aprovado` |
-| [ADR-0019](0019-eventos-com-eventbridge-sqs-e-outbox.md) | Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes | `aprovado` |
+| [ADR-0019](0019-eventos-com-eventbridge-sqs-e-outbox.md) | Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes | `aprovado`; evolução de 2026-12-28: o comando também publica no barramento, e o Pipe continua como garantia |
 | [ADR-0020](0020-persistencia-dynamodb-tabela-por-servico.md) | Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família | `aprovado` |
 | [ADR-0021](0021-frontends-web-em-react-com-vite.md) | Frontends web em React + Vite: SPAs e landing pré-renderizada (linha do `web-app` substituída pelo ADR-0032) | `aprovado` |
 | [ADR-0022](0022-mobile-nativo-versoes-minimas-e-layout-adaptativo.md) | Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos | `aprovado` |

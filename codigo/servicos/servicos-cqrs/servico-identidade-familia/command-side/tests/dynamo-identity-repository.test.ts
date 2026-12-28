@@ -202,3 +202,42 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
   });
 });
 
+
+describe('events published by the command itself (ADR-0019 §2)', () => {
+  const setup = (fail?: unknown) => {
+    const steps: string[] = [];
+    const published: unknown[] = [];
+    const client = {
+      send: async (command: unknown) => {
+        steps.push((command as object).constructor.name);
+        if (fail) throw fail;
+        return {};
+      },
+    };
+    const relay = {
+      publish: async (events: ReadonlyArray<unknown>) => {
+        steps.push('publish');
+        published.push(...events);
+      },
+    };
+    return { steps, published, repo: new DynamoIdentityRepository(client, 'mfp-test-identidade-familia-write', () => NOW, relay) };
+  };
+
+  it('go out after the transaction, the same ones the outbox keeps', async () => {
+    const { client, sent } = recorder();
+    await new DynamoIdentityRepository(client, 'mfp-test-identidade-familia-write', () => NOW).commit(commitOfCreateFamily());
+    const stored = (sent[0]?.input.TransactItems ?? []).flatMap((i) => (i.Put?.Item?.entity === 'Event' ? [i.Put.Item.detail] : []));
+
+    const { repo, steps, published } = setup();
+    await repo.commit(commitOfCreateFamily());
+    expect(steps).toEqual(['TransactWriteCommand', 'publish']);
+    expect(published).toEqual(stored);
+    expect(stored).toHaveLength(2);
+  });
+
+  it('do not go out when the transaction fails', async () => {
+    const { repo, steps } = setup(canceled(['ConditionalCheckFailed']));
+    await expect(repo.commit(commitOfCreateFamily())).rejects.toBeInstanceOf(ConcurrentUpdateError);
+    expect(steps).toEqual(['TransactWriteCommand']);
+  });
+});
