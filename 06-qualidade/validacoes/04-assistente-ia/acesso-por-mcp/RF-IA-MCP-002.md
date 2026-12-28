@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Sem login | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E6 | passou |
 | C04 Sem login | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C05 Qualquer cliente de IA | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C05 Qualquer cliente de IA | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E8 | passou |
 | C05 Qualquer cliente de IA | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E8 | passou |
 | C05 Qualquer cliente de IA | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
 | C05 Qualquer cliente de IA | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
