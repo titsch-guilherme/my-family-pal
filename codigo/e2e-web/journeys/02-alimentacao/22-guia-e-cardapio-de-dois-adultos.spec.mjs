@@ -27,7 +27,7 @@ const coverage = (page) => page.getByRole('region', { name: /^Cobertura das meta
 const adjust = async (page, name) => {
   await mealNamed(page, name).getByRole('link', { name: /^Ajustar / }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(/\d/);
+  await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(/\d/);
   // The portion arrives in two reads (cached, then fresh); typing before the second one is overwritten.
   await page.waitForLoadState('networkidle');
 };
@@ -36,7 +36,7 @@ const swap = async (page, name, recipe) => {
   await adjust(page, name);
   await page.getByRole('button', { name: 'Trocar a receita' }).click();
   await page.getByRole('dialog', { name: 'Escolher a receita' }).getByRole('button', { name: new RegExp(`^${recipe} `) }).click();
-  await expect(main(page).getByRole('heading', { level: 3, name: recipe })).toBeVisible();
+  await expect(main(page).getByRole('heading', { level: 2, name: recipe })).toBeVisible();
   await page.getByRole('button', { name: 'Salvar' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
 };
@@ -207,10 +207,17 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     await swap(page, 'Jantar', CURRY);
     await expect(mealNamed(page, 'Jantar').getByRole('heading', { level: 3, name: CURRY })).toBeVisible(SETTLED);
     const sunday = main(page).getByRole('region').filter({ hasText: 'da meta' }).first();
+    // A swap keeps the calories of the dinner: with a small portion, the copy changes the coverage of the day.
+    const swapped = await sunday.innerText();
+    await adjust(page, 'Jantar');
+    await page.getByRole('textbox', { name: 'Porção, em porções' }).fill('0,5');
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
+    await expect.poll(() => sunday.innerText(), SETTLED).not.toBe(swapped);
     const before = await sunday.innerText();
     await days(page).nth(5).click();
     await adjust(page, 'Almoço');
-    const serving = await page.getByRole('textbox', { name: 'Você' }).inputValue();
+    const serving = await page.getByRole('textbox', { name: 'Porção, em porções' }).inputValue();
     await page.getByRole('button', { name: 'Repetir em outros dias' }).click();
     const repeat = page.getByRole('dialog', { name: 'Repetir o almoço de sábado em' });
     await repeat.getByRole('combobox', { name: 'Refeição' }).selectOption('Jantar');
@@ -222,7 +229,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     await expect(mealNamed(page, 'Jantar').getByRole('heading', { level: 3, name: CHICKEN })).toBeVisible(SETTLED);
     await expect.poll(() => sunday.innerText(), SETTLED).not.toBe(before);
     await adjust(page, 'Jantar');
-    await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(serving);
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(serving);
   });
   await other.close();
 });

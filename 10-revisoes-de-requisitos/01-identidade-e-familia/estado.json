@@ -6066,6 +6066,20 @@
           "hash": "bf437227f034a526",
           "hash_anterior": "2f8bbccdb0fe7d58",
           "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do iPhone); DIV-2137"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos já aprovados, só com o destino do iPhone",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "1118ca15b98a19b5",
+          "hash_anterior": "bf437227f034a526",
+          "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do iPhone); DIV-2137"
         }
       ],
       "decisao": "aprovado",
@@ -6073,7 +6087,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bf437227f034a526"
+      "hash": "1118ca15b98a19b5"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

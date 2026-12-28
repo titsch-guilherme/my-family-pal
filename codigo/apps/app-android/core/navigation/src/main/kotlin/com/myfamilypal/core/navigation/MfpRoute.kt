@@ -118,6 +118,9 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
     @Serializable data object MenuToday : MfpRoute
 
+    /** "Montar passo a passo" of the week that starts on [week] (ISO; RF-ALI-CARDAPIO-016); [resume] opens the first day still to choose. */
+    @Serializable data class MenuPlan(val week: String, val resume: Boolean = false) : MfpRoute
+
     /** The family's shopping list (RF-ALI-COMPRAS-001), opened from the menu. */
     @Serializable data object ShoppingList : MfpRoute
     @Serializable data object Workouts : MfpRoute
