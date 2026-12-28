@@ -304,6 +304,8 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
             .padding(.bottom, endsInContent ? 0 : MfpSpace.s6)
             .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
             .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
+            // One modal element with the content inside: without it each child gets the trait and only the last one is read.
+            .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal) }
         }
     }

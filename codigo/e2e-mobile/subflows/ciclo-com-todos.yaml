@@ -7,6 +7,15 @@ name: "criar um plano por estrutura com todos os treinos da conta"
 - scrollUntilVisible:
     element: "Criar plano de treino"
     direction: UP
+# No iPhone a rolagem pode parar com o botão debaixo do cabeçalho, que recebe o toque: sobe até as abas da Saúde.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Objetivos"
+          direction: UP
+      - waitForAnimationToEnd
 - tapOn: "Criar plano de treino"
 - extendedWaitUntil:
     visible: "Modelo do plano de treino"
@@ -17,6 +26,17 @@ name: "criar um plano por estrutura com todos os treinos da conta"
     env:
       CAMPO: "Nome"
       TEXTO: ${PLANO}
+# No iPhone o toque no rótulo não abre o teclado neste diálogo, e o texto se perderia: o toque é no campo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: tocar-campo.yaml
+          env:
+            CAMPO: "Nome"
+      - eraseText: 80
+      - inputText: ${PLANO}
 - runFlow:
     file: salvar-dialogo.yaml
     env:
