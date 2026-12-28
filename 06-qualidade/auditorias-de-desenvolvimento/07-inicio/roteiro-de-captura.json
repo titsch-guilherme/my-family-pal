@@ -840,14 +840,16 @@
       "criterios": [
         "RF-INI-RESUMO-005:C01"
       ],
-      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android ela ainda é a provisória)",
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android e no iPhone ela ainda é a provisória, sem o campo de mensagem: `DIV-1341`)",
       "plataformas": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "so_evidencia": [
         "web",
-        "and"
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "home?state=andamento",

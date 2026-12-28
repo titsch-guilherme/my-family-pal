@@ -1825,6 +1825,27 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "ios-painel-abrir-assistente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-005"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android e no iPhone ela ainda é a provisória, sem o campo de mensagem: `DIV-1341`)",
+      "roteiro": "painel-abrir-assistente",
+      "dados": "app Mock compilado em f9fece1223, no simulador",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T05:05:07",
+      "origem": "simulador"
+    },
+    {
       "arquivo": "ios-painel-acao-sem-conexao-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
