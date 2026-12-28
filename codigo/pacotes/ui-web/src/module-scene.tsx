@@ -3,7 +3,7 @@
 
 const SHAPES = ['n', 'd1', 'a', 'c', 'b', 'd2', 'd3', 'd4'] as const;
 
-export type ModuleSceneName = 'welcome' | 'family' | 'nutrition' | 'health' | 'tasks-calendar' | 'assistant';
+export type ModuleSceneName = 'welcome' | 'family' | 'nutrition' | 'health' | 'tasks-calendar' | 'assistant' | 'menu-recipes' | 'menu-pot' | 'menu-scale' | 'menu-week';
 
 export interface ModuleSceneProps {
   /** Changing it takes the same shapes to the new drawing, from wherever they are. */
