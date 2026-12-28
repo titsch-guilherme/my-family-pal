@@ -55,7 +55,7 @@ fun SavedSummaryScreen(vm: SavedSummaryViewModel, snackbar: SnackbarHostState = 
             val text = res.getString(
                 when (news) {
                     SavedSummaryNews.Updated -> R.string.summary_workout_updated
-                    SavedSummaryNews.WorkoutChanged -> R.string.summary_workout_changed
+                    SavedSummaryNews.WorkoutChanged -> R.string.summary_workout_edited
                     SavedSummaryNews.Failed -> R.string.workouts_error
                 },
             )
