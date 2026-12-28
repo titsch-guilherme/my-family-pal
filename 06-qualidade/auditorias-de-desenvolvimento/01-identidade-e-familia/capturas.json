@@ -11444,8 +11444,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:19",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:21:57",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11466,8 +11466,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:19",
+      "sha": "d61ca9f072",
+      "capturado_em": "2026-12-28T01:21:57",
       "origem": "swift-snapshot-testing"
     },
     {
