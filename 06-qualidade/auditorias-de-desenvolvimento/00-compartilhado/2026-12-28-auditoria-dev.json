@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-28T06:19:17",
-  "sha": "fd12a54b7b",
+  "gerado_em": "2026-12-28T07:05:15",
+  "sha": "d95d0837de",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -18902,8 +18902,8 @@
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
       "dados": "app com adaptadores simulados",
-      "sha": "f03e76a17d",
-      "capturado_em": "2026-12-28T02:28:57",
+      "sha": "3c8907a987",
+      "capturado_em": "2026-12-28T05:21:12",
       "origem": "roborazzi",
       "modulo": "03-saude-e-exercicios"
     },
@@ -18934,8 +18934,8 @@
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
       "dados": "app com adaptadores simulados",
-      "sha": "f03e76a17d",
-      "capturado_em": "2026-12-28T02:28:57",
+      "sha": "3c8907a987",
+      "capturado_em": "2026-12-28T05:21:12",
       "origem": "roborazzi",
       "modulo": "03-saude-e-exercicios"
     },
@@ -18966,8 +18966,8 @@
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
       "dados": "app com adaptadores simulados",
-      "sha": "f03e76a17d",
-      "capturado_em": "2026-12-28T02:28:57",
+      "sha": "3c8907a987",
+      "capturado_em": "2026-12-28T05:21:12",
       "origem": "roborazzi",
       "modulo": "03-saude-e-exercicios"
     },
@@ -18998,8 +18998,8 @@
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
       "dados": "app com adaptadores simulados",
-      "sha": "f03e76a17d",
-      "capturado_em": "2026-12-28T02:28:57",
+      "sha": "3c8907a987",
+      "capturado_em": "2026-12-28T05:21:12",
       "origem": "roborazzi",
       "modulo": "03-saude-e-exercicios"
     },
@@ -19030,8 +19030,8 @@
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
       "dados": "app com adaptadores simulados",
-      "sha": "f03e76a17d",
-      "capturado_em": "2026-12-28T02:28:57",
+      "sha": "3c8907a987",
+      "capturado_em": "2026-12-28T05:21:12",
       "origem": "roborazzi",
       "modulo": "03-saude-e-exercicios"
     },
@@ -19062,8 +19062,8 @@
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
       "dados": "app com adaptadores simulados",
-      "sha": "f03e76a17d",
-      "capturado_em": "2026-12-28T02:28:57",
+      "sha": "3c8907a987",
+      "capturado_em": "2026-12-28T05:21:12",
       "origem": "roborazzi",
       "modulo": "03-saude-e-exercicios"
     },
@@ -22853,8 +22853,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f03e76a17d",
-        "comparado_em": "2026-12-28T02:30:28",
+        "sha": "3c8907a987",
+        "comparado_em": "2026-12-28T05:21:15",
         "modulo": "03-saude-e-exercicios"
       },
       {
@@ -22877,8 +22877,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f03e76a17d",
-        "comparado_em": "2026-12-28T02:30:29",
+        "sha": "3c8907a987",
+        "comparado_em": "2026-12-28T05:21:16",
         "modulo": "03-saude-e-exercicios"
       },
       {
@@ -22901,8 +22901,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f03e76a17d",
-        "comparado_em": "2026-12-28T02:30:31",
+        "sha": "3c8907a987",
+        "comparado_em": "2026-12-28T05:21:17",
         "modulo": "03-saude-e-exercicios"
       },
       {
@@ -22925,8 +22925,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f03e76a17d",
-        "comparado_em": "2026-12-28T02:30:32",
+        "sha": "3c8907a987",
+        "comparado_em": "2026-12-28T05:21:19",
         "modulo": "03-saude-e-exercicios"
       },
       {
@@ -22949,8 +22949,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f03e76a17d",
-        "comparado_em": "2026-12-28T02:30:34",
+        "sha": "3c8907a987",
+        "comparado_em": "2026-12-28T05:21:20",
         "modulo": "03-saude-e-exercicios"
       },
       {
@@ -22973,8 +22973,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f03e76a17d",
-        "comparado_em": "2026-12-28T02:30:35",
+        "sha": "3c8907a987",
+        "comparado_em": "2026-12-28T05:21:22",
         "modulo": "03-saude-e-exercicios"
       },
       {
