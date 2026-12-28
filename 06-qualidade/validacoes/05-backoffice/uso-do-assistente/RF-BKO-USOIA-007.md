@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente
 afeta: [web-admin-app, api-agente]
 rf: RF-BKO-USOIA-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-BKO-USOIA-007 Pausar e retomar o assistente de uma pessoa ou de uma família
@@ -53,7 +53,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Pausar uma família com prazo | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Pausar uma família com prazo | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Pausar uma família com prazo | admin | screenshot (Chromium, captura `bko-ficha-familia-pausar-assistente`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C01 Pausar uma família com prazo | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Pausar uma família com prazo | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E2 | passou |
@@ -81,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `453da5a1e` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#648 |
 | E2 | 2026-12-25 | `453da5a1e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#648 |
+| E3 | 2026-12-28 | `19da5e92c2e469762321fbe4af734aa0b349b50e` | Local (Vitest) | passou | PR do motivo que atravessa a passkey (`DIV-1473`) |
 
 ## 3. RNF verificados junto
 

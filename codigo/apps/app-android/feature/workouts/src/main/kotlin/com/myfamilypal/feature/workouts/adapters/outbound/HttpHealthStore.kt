@@ -410,6 +410,7 @@ class HttpHealthStore(
             manualMinutes = if (estimatedMinutesSource == "manual") estimatedMinutes else null,
             copiedFrom = copiedFrom,
             lastSessionOn = lastSessions[workoutId],
+            updatedAt = updatedAt?.let(Instant::parse),
         )
     }
 
@@ -796,6 +797,7 @@ internal data class WorkoutDto(
     val estimatedMinutesSource: String = "calculated",
     val exercises: List<WorkoutExerciseDto> = emptyList(),
     val copiedFrom: String? = null,
+    val updatedAt: String? = null,
 )
 
 @Serializable

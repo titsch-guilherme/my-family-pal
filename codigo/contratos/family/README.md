@@ -27,6 +27,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-CreateTestAccount`](commands/CreateTestAccount.v1.json) | Cria uma conta de teste E2E com senha (só onde a infraestrutura liga, nunca em prod; chave de teste). | não exposto | RF-IDF-TESTE-001, RF-IDF-TESTE-003 |
 | [`CMD-CreateInvite`](commands/CreateInvite.v1.json) | Cria o convite de adulto e o membro pendente; devolve o link para o compartilhamento nativo. | create_invite | RF-IDF-CONVITE-001, RF-IDF-CONVITE-002, RF-IDF-CONVITE-003, RF-IDF-CONVITE-015 |
 | [`CMD-DeleteTestAccount`](commands/DeleteTestAccount.v1.json) | Apaga uma conta de teste E2E e os dados dela (idempotente; chave de teste). | não exposto | RF-IDF-TESTE-004 |
+| [`CMD-SetTestAccountMcpAccess`](commands/SetTestAccountMcpAccess.v1.json) | Libera ou retira o MCP para membros de uma conta de teste E2E (chave de teste; nunca em prod). | não exposto | RF-IA-MCP-009 |
 | [`CMD-DeleteUserAccount`](commands/DeleteUserAccount.v1.json) | Exclui a conta do próprio usuário (exige reautenticação recente). | não exposto | RF-IDF-AUTH-010 |
 | [`CMD-ExpireInvite`](commands/ExpireInvite.v1.json) | Marca um convite como expirado (agendador). | não exposto | RF-IDF-CONVITE-005 |
 | [`CMD-LeaveFamily`](commands/LeaveFamily.v1.json) | O próprio adulto sai da família (exclui a família se for o único adulto ativo). | leave_family | RF-IDF-FAMILIA-008, RF-IDF-CONVITE-013 |

@@ -31,10 +31,12 @@ name: ler no Safari o link copiado
     id: "URL"
 - tapOn: "Limpar texto"
 - evalScript: ${output.link = maestro.copiedText.match(/https:\/\/[a-z.-]+\/invite\/[A-Za-z0-9_-]+/)[0]}
-# O app volta à frente: só então a tela é dele (o sistema mostra o atalho de volta ao Safari).
+# Fecha o Safari e volta ao app, como em aceitar-convite-no-safari. O atalho "Voltar para Safari" do sistema não serve de
+# prova: em 2026-12-28 ele não apareceu com o app já na frente. Quem chama confere a tela do app.
+- stopApp: com.apple.mobilesafari
 - launchApp:
     appId: ${APP_ID}
     stopApp: false
 - extendedWaitUntil:
-    visible: "Voltar para Safari"
+    notVisible: "Endereço"
     timeout: 20000

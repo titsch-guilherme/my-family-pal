@@ -14,6 +14,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import { existsSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { MEMBER_MCP_PATHS } from './member-mcp-login.ts';
 import { webDist } from './paths.ts';
 import { contentSecurityPolicy, NO_INDEX_HEADER, NO_INDEX_ROBOTS, noIndex, permissionsPolicy } from './web-headers.ts';
 
@@ -130,6 +131,15 @@ function handler(event) {
     });
     const apiDomain = `${props.api.apiId}.execute-api.${this.region}.amazonaws.com`;
 
+    const toApi: cloudfront.BehaviorOptions = {
+      origin: new origins.HttpOrigin(apiDomain),
+      viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.HTTPS_ONLY,
+      allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
+      cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+      originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+      responseHeadersPolicy: securityHeaders,
+    };
+
     const distribution = new cloudfront.Distribution(this, 'Distribution', {
       comment: `mfp-${config.name}`,
       domainNames: [host],
@@ -148,14 +158,8 @@ function handler(event) {
         ],
       },
       additionalBehaviors: {
-        '/api/*': {
-          origin: new origins.HttpOrigin(apiDomain),
-          viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.HTTPS_ONLY,
-          allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
-          cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
-          originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
-          responseHeadersPolicy: securityHeaders,
-        },
+        // The MCP server of the members is on the same API, with the document that says where to sign in (ADR-0084).
+        ...Object.fromEntries(['/api/*', ...(config.auth.memberMcp ? MEMBER_MCP_PATHS : [])].map((path) => [path, toApi])),
         '/app/*': {
           origin: siteOrigin,
           viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,

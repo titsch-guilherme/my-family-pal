@@ -4,7 +4,8 @@ import { createDocumentClient } from '../adapters/outbound/dynamodb/document-cli
 import { DynamoIdentityRepository } from '../adapters/outbound/dynamodb/dynamo-identity-repository.ts';
 import { DynamoMcpUses } from '../adapters/outbound/dynamodb/dynamo-mcp-uses.ts';
 import { createMcpGate } from '../application/mcp-gate.ts';
-import type { McpAdmission, McpSignIn } from '../domain/mcp-connections.ts';
+import type { McpLogin } from '../application/mcp-admission.ts';
+import type { McpAdmission } from '../domain/mcp-connections.ts';
 import { MCP_NOTICE_VERSION } from './config.ts';
 import { systemEnvelope } from './system-envelope.ts';
 
@@ -22,4 +23,4 @@ const admit = createMcpGate({
   onUseLost: (error) => console.error(JSON.stringify({ level: 'error', msg: 'last use of an MCP client not recorded', error_type: (error as Error | undefined)?.name })),
 });
 
-export const handler = (event: McpSignIn & { readonly userId: string }): Promise<McpAdmission> => admit(event);
+export const handler = (event: McpLogin): Promise<McpAdmission> => admit(event);
