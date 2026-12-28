@@ -3,10 +3,11 @@ name: "[RF-ALI-ALIMENTO-018] 18 alimento composto"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 18 — O alimento feito de outros alimentos (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 18 — O alimento feito de outros alimentos (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia cadastra café, leite e açúcar, junta os três num "Café com leite" cuja porção é a soma dos ingredientes,
 # registra no diário, corrige o leite e gera um cardápio com o composto. Nada é simulado.
 #
@@ -83,6 +84,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Pelos ingredientes"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Pelos ingredientes"
 - tapOn: "Pelos ingredientes"
 - scrollUntilVisible:
     element: "Salvar"
@@ -99,19 +108,19 @@ onFlowComplete:
     env:
       ALIMENTO: "Café coado"
       QUANTO: "150"
-      LINHA: "150 mL · 3 kcal"
+      LINHA: "150 mL.· 3 kcal"
 - runFlow:
     file: ../../subflows/ingrediente-do-composto.yaml
     env:
       ALIMENTO: "Leite integral"
       QUANTO: "50"
-      LINHA: "50 mL · 31 kcal"
+      LINHA: "50 mL.· 31 kcal"
 - runFlow:
     file: ../../subflows/ingrediente-do-composto.yaml
     env:
       ALIMENTO: "Açúcar"
       QUANTO: "10"
-      LINHA: "10 g · 39 kcal"
+      LINHA: "10 g.· 39 kcal"
 - scrollUntilVisible:
     element: "Nome da porção"
     direction: DOWN
@@ -130,6 +139,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Lanches"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Lanches"
 - tapOn: "Café da manhã"
 - tapOn: "Lanches"
 - scrollUntilVisible:
@@ -287,6 +304,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Gerar cardápio"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -296,6 +321,7 @@ onFlowComplete:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
 - evalScript: ${output.dia = 0}
+- evalScript: ${output.dias = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]}
 - repeat:
     times: 7
     commands:
@@ -304,13 +330,11 @@ onFlowComplete:
           direction: UP
       - scrollUntilVisible:
           element:
-            text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
-            index: ${output.dia}
+            text: "${output.dias[output.dia]} \\d+"
           direction: DOWN
           centerElement: true
       - tapOn:
-          text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
-          index: ${output.dia}
+          text: "${output.dias[output.dia]} \\d+"
       - scrollUntilVisible:
           element:
             text: "Café com leite"

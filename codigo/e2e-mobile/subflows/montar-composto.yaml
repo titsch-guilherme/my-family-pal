@@ -21,19 +21,27 @@ name: "montar a panela de carne moída"
 - scrollUntilVisible:
     element: "Pelos ingredientes"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Pelos ingredientes"
 - tapOn: "Pelos ingredientes"
 - runFlow:
     file: ingrediente-do-composto.yaml
     env:
       ALIMENTO: "Carne da feira"
       QUANTO: "454"
-      LINHA: "454 g · 799 kcal"
+      LINHA: "454 g.· 799 kcal"
 - runFlow:
     file: ingrediente-do-composto.yaml
     env:
       ALIMENTO: "Cebola da feira"
       QUANTO: "159"
-      LINHA: "159 g · 65 kcal"
+      LINHA: "159 g.· 65 kcal"
 - scrollUntilVisible:
     element: "Nome da porção"
     direction: DOWN

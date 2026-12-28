@@ -1,12 +1,13 @@
 appId: ${APP_ID}
-name: "[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 19 ingrediente flexível"
+name: "[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014][RF-ALI-CARDAPIO-015][RF-ALI-CARDAPIO-017] 19 ingrediente flexível"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 19 — O ingrediente flexível (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria
+# Jornada 19 — O ingrediente flexível (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria
 # a família com a dependente Lia, define a própria meta e cadastra uma receita; marca o arroz como flexível, vê o cardápio
 # ajustar a quantidade dela, muda a quantidade à mão, registra o almoço planejado e desmarca. Nada é simulado. Porte da
 # jornada web 02/18.
@@ -14,6 +15,7 @@ onFlowComplete:
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-ALI-RECEITA-012 · C01, C02, C03, C04 e C05
 #   RF-ALI-CARDAPIO-014 · C01, C07, C08, C09 e C10
+# O nome cita também RF-ALI-CARDAPIO-015 e 017, que a jornada prova no Android com o PR 976. A matriz diz o que vale em cada um.
 #
 # A receita rende 2 porções: 50 g de arroz e 120 g de frango em cada uma.
 
@@ -103,7 +105,25 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Frango com arroz"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone o toque já caiu na categoria de baixo, "Lanches": espera a tela parar e, se ela ficou marcada, registra e troca.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Almoço e jantar"
+- runFlow:
+    when:
+      platform: iOS
+      visible:
+        text: "Lanches"
+        checked: true
+    commands:
+      - takeScreenshot: ${PLAT}-e2e-02-19-contorno-lanches
+      - evalScript: ${console.log('CONTORNO DA CATEGORIA, o toque em Almoço e jantar marcou Lanches, categoria trocada')}
+      - waitForAnimationToEnd
+      - tapOn: "Lanches"
+      - tapOn: "Almoço e jantar"
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
     env:
@@ -132,7 +152,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Quanto\\?(, .+)?"
     timeout: 15000
-- assertNotVisible: "Quantidade flexível"
+- assertNotVisible: "Quantidade flexível.*"
 - runFlow: ../../subflows/escolher-gramas.yaml
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
@@ -147,6 +167,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar ingrediente"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
 - tapOn: "Adicionar ingrediente"
 - extendedWaitUntil:
     visible: "Escolha o ingrediente"
@@ -170,16 +198,25 @@ onFlowComplete:
 - inputText: "100"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
-    element: "Quantidade flexível"
+    element: "Quantidade flexível(, .*)?"
     direction: DOWN
-- assertVisible: "Quantidade flexível"
-- assertNotVisible:
-    checked: true
-    containsChild: "Quantidade flexível"
+- runFlow:
+    file: ../../subflows/conferir-quantidade-flexivel.yaml
+    env:
+      MARCADA: "false"
 - tapOn: "Adicionar"
 - extendedWaitUntil:
     visible: "Nova receita"
     timeout: 15000
+# Com dois ingredientes na lista, o botão fica atrás do "Salvar receita" no iPhone, e o toque salvaria a receita.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
 - runFlow:
     file: ../../subflows/adicionar-ingrediente.yaml
     env:
@@ -193,7 +230,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "${output.frango}"
     direction: DOWN
-- assertNotVisible: "Flexível"
+- assertNotVisible: "(.*, )?Flexível(, .*)?"
 - tapOn: "Voltar"
 
 # O primeiro cardápio nasce sem ingrediente flexível: ninguém tem quantidade própria.
@@ -204,6 +241,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -240,13 +285,13 @@ onFlowComplete:
     element: "Nutrientes por porção"
     direction: DOWN
 - scrollUntilVisible:
-    element: "Flexível"
+    element: "(.*, )?Flexível(, .*)?"
     direction: UP
 - scrollUntilVisible:
     element: "O cardápio ajusta os flexíveis à meta de cada pessoa\\. Aqui estão as quantidades da receita\\."
     direction: UP
 - assertNotVisible:
-    text: "Flexível"
+    text: "(.*, )?Flexível(, .*)?"
     index: 1
 - takeScreenshot: ${PLAT}-e2e-02-19-receita
 - tapOn: "Voltar"
@@ -297,10 +342,26 @@ onFlowComplete:
     element: "Preparar \\d+ g no total"
     direction: DOWN
 - assertVisible: "${output.arroz} para Lia, em gramas"
-- tapOn: "${output.arroz} para Você, em gramas"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "${output.arroz} para Você, em gramas"
+# No iPhone o campo é estreito e o número fica à esquerda: o toque no fim põe o cursor depois dele.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "${output.arroz} para Você, em gramas"
+      - tapOn:
+          text: "${output.arroz} para Você, em gramas"
+          point: "92%,50%"
 - eraseText: 10
 - inputText: "333"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "Preparar 383 g no total"
     direction: DOWN
@@ -414,7 +475,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "${output.frango}"
     direction: DOWN
-- assertNotVisible: "Flexível"
+- assertNotVisible: "(.*, )?Flexível(, .*)?"
 - tapOn: "Voltar"
 - extendedWaitUntil:
     visible: "Buscar receita"
