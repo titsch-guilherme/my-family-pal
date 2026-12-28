@@ -67,6 +67,20 @@ class RfSauExecucao013ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-013) C02 Registrar em libras - correcting a set in the summary says and takes lb (DIV-520)`() {
+        x.summary(
+            x.prepare {
+                val s = sessions.goTo(start(PULL1), pullover)
+                logAll(sessions.edit(s, pullover, 0, 12, 14.0), pullover)
+            },
+        )
+        compose.runOnIdle { x.summary.editSet(pullover, 0) }
+        x.type("Série 1 · lb", "135")
+        x.tap("Pronto")
+        assertEquals(61.23, x.summary.ui!!.session.exercises[pullover].sets[0].loadKg)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-013) C03 Botões de passo em libras`() {
         x.w.store.history[GUILHERME to PULLOVER] = (0..2).map { i ->
             ExerciseSession("s-h$i", LocalDate.of(2026, 12, 1 + i), "Puxar 1", List(3) { LoggedSet(12, 14.0) })
