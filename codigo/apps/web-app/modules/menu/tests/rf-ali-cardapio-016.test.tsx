@@ -44,6 +44,16 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     expect(await screen.findByText('Dia 1 de 7')).toBeTruthy();
   });
 
+  it('[RF-ALI-CARDAPIO-016] C02 Gerar direto, sem o passo a passo: monta a semana inteira sem pedir nenhuma escolha', async () => {
+    const h = await open(`/menu?week=${NEXT_WEEK}`);
+    await click('Gerar cardápio');
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Gerar cardápio · 14 a 20 dez' })).getByRole('button', { name: 'Gerar' }));
+    await click('Ver agora');
+    expect(await screen.findByText('14 a 20 de dezembro · rascunho')).toBeTruthy();
+    expect(h.calls.generateMenu).toHaveBeenCalledWith('familia-exemplo', NEXT_WEEK, { replaceExisting: false, includeLateSnack: false });
+    expect(kept()).toBeNull();
+  });
+
   it('[RF-ALI-CARDAPIO-016] C03 Escolher as refeições de um dia: 3 sugestões, a próxima refeição abre e "Próximo dia" leva à terça', async () => {
     keep(plan());
     const h = await open(at(MON));
