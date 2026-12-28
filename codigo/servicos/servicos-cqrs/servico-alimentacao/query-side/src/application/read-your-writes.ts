@@ -6,7 +6,7 @@
 // exists. A removed document is caught up as soon as its tombstone is there.
 import type { Actor } from '@mfp/service-kit';
 import { ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors';
-import { NUTRITION_READ_SCOPES, type NutritionDocKind, type ProjectionQueryName, type NutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
+import { NUTRITION_READ_SCOPES, type NutritionDocKind, type NutritionQueryName, type NutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { memberOf, type ReadPolicy } from '../domain/access.ts';
 import type { DirectoryStore, ProgressSource } from '../ports/read-model.ts';
 
@@ -66,13 +66,13 @@ export const assertCaughtUp = async (views: Views, scope: NutritionReadScope, q:
  * table: a handler with no entry there does not compile. The test `adr-0078-versoes` reads every query through a
  * recording read model and fails when a kind is missing in the table.
  */
-export const waitingForVersions = <H extends Record<Uncapitalize<ProjectionQueryName>, (q: never) => Promise<unknown>>>(
+export const waitingForVersions = <H extends Record<Uncapitalize<NutritionQueryName>, (q: never) => Promise<unknown>>>(
   views: Views,
-  handlers: H & Record<Exclude<keyof H, Uncapitalize<ProjectionQueryName>>, never>,
+  handlers: H & Record<Exclude<keyof H, Uncapitalize<NutritionQueryName>>, never>,
 ): H =>
   Object.fromEntries(
     Object.entries(handlers as Record<string, (q: Asked) => Promise<unknown>>).map(([name, handle]) => {
-      const scope = NUTRITION_READ_SCOPES[`${name.charAt(0).toUpperCase()}${name.slice(1)}` as ProjectionQueryName];
+      const scope = NUTRITION_READ_SCOPES[`${name.charAt(0).toUpperCase()}${name.slice(1)}` as NutritionQueryName];
       return [
         name,
         async (q: Asked) => {
