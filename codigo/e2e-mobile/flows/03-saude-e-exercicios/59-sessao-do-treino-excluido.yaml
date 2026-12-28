@@ -91,7 +91,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Barra fixa"
 - extendedWaitUntil:
-    visible: "Adicionar ao treino"
+    visible: "Duplicar como exercício da família"
     timeout: 20000
 - scrollUntilVisible:
     element: "Ver histórico"
