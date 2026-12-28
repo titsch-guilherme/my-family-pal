@@ -38,7 +38,8 @@ struct FeatureModules {
 /// What the end of the session erases besides the cache. The session provider is made before the modules, so they arrive here later.
 @MainActor private final class SignOutCleanup {
     var workouts: WorkoutsModule?
-    var home: (@MainActor () -> Void)?
+    /// What the modules keep in memory while the app runs (DIV-1995, DIV-2100).
+    var memory: @MainActor () -> Void = {}
 }
 
 /// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual). Cada variante
@@ -90,12 +91,19 @@ final class AppDependencies {
         // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
         let cleanup = SignOutCleanup()
-        let session = AppSession(inner: inner) {
+        let session = AppSession(inner: inner, onEnd: {
             await cache.removeAll()
             await cleanup.workouts?.signedOut()
-            await cleanup.home?()
+            await cleanup.memory()
             await router.sessionEnded()
-        }
+        }, onBlocked: {
+            // Several requests can be refused at once; the first one does it all.
+            guard await router.entry != .accountBlocked else { return }
+            await router.sessionBlocked()
+            await cache.removeAll()
+            await cleanup.workouts?.accountBlocked()
+            await cleanup.memory()
+        })
         self.config = config
         self.session = session
         // Redaction at the source before any adapter (ADR-0014); Firebase goes behind the port (PQ-088).
@@ -117,6 +125,10 @@ final class AppDependencies {
         }
         let built = modules(apiClient, session, FamilyDataEnvironment(connectivity: connectivity, cache: cache))
         account = built.account
+        built.account.savedProfile = SavedProfile(memberId: { await built.family.savedOwnMember() },
+                                                          hasFamily: { await built.family.hasSavedFamily() },
+                                                          remember: { await built.family.rememberFamily($0) },
+                                                          forget: { await cache.removeAll() })
         family = built.family
         home = built.home
         foods = built.foods
@@ -127,15 +139,23 @@ final class AppDependencies {
         cleanup.workouts = built.workouts
         goals = built.goals
         assistant = built.assistant
-        cleanup.home = { [weak self] in
+        cleanup.memory = { [weak self] in
             self?.homeModel.reset()
             self?.homeModel.sessionName = nil
+            built.family.signedOut()
+            built.foods.signedOut()
+            built.recipes.signedOut()
+            built.menu.signedOut()
         }
-        // Another family on the same account (DIV-2101): neither the Home nor the device keeps the previous one (ADR-0038).
+        // Another family on the same account (DIV-2101): neither the modules nor the device keep the previous one (ADR-0038).
         router.onFamilyChange = { [weak self] in
+            // Only an accepted invite gets here, and it has just kept whether the app may open without a connection
+            // (not with new terms to accept, RF-IDF-AUTH-011 C03): erasing the rest does not take that (DIV-2210).
+            let mayOpen = await self?.family.hasSavedFamily() ?? false
             await cache.removeAll()
             guard let self else { return }
-            homeModel.reset()
+            await family.rememberFamily(mayOpen)
+            await leftMainArea()
             Task { await self.family.refreshBadge() }
         }
     }
@@ -161,6 +181,17 @@ final class AppDependencies {
         guard store.member != member else { return }
         await store.configure(preferencesBackend, member: member).value
         store.reportSystemLanguage()
+    }
+
+    /// The main area closed without signing out: the person left the family (or was removed) and goes to "Criar família".
+    /// Nothing the modules keep of that family is shown in the next one (DIV-1998). Family keeps the name of the family
+    /// that was left, which that screen shows.
+    func leftMainArea() async {
+        homeModel.reset()
+        foods.signedOut()
+        recipes.signedOut()
+        menu.signedOut()
+        await workouts.leftFamily()
     }
 
     func handle(url: URL) {

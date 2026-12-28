@@ -416,6 +416,16 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Gerar cardápio"
     direction: DOWN
+# No iPhone o botão pode parar atrás da barra de baixo: vai ao meio da tela antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          centerElement: true
+          timeout: 30000
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Usa as receitas da família.*"
