@@ -253,7 +253,17 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "1 × 20:00.·.2:00"
     timeout: 10000
-- runFlow: ../../subflows/voltar.yaml
+# A folha das ações: no Android o Voltar do sistema a fecha; no iPhone, o botão dela.
+- runFlow:
+    when:
+      platform: Android
+    file: ../../subflows/voltar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"
+      - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Visão geral"
     direction: UP
