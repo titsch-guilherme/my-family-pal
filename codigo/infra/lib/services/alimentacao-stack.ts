@@ -25,7 +25,7 @@ import { catalogFilesParameter } from '../backoffice-web-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
-import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
+import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory, type ServiceSides } from './cqrs-service.ts';
 import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 
@@ -77,6 +77,8 @@ export const assertOpenCopy = (manifest = BRANDED_MANIFEST): void => {
 };
 
 export class AlimentacaoStack extends Stack {
+  readonly sides: ServiceSides;
+
   constructor(scope: Construct, id: string, config: EnvConfig, props: AlimentacaoStackProps) {
     super(scope, id, props);
     const prefix = `mfp-${config.name}-${SERVICE}`;
@@ -179,6 +181,7 @@ export class AlimentacaoStack extends Stack {
     }
 
     // Routes (ADR-0018 paths), behind the JWT authorizer.
+    this.sides = { slug: SLUG, command, query };
     const { commands, queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     // The preview of a day of the menu is a query by POST, answered by the side that generates the menu (ADR-0092).
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/PreviewMenuDay`, methods: [apigw.HttpMethod.POST], integration: commands, authorizer: props.authorizer });

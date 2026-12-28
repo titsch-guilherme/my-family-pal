@@ -74,7 +74,8 @@ export const admitMcpSignIn = (user: UserAccount | undefined, family: Family | u
   const member = family?.members.find(({ memberId, userId }) => memberId === user?.memberId && userId === user?.userId);
   if (!user || !access || !family || user.block || family.block || member?.kind !== 'adult' || member.status !== 'active') return { state: 'not_granted' };
   const since = Date.parse(access.signInsSince ?? access.grantedAt);
-  if (signIn.signedInAt * 1000 < since || user.mcpClosedConnections?.some(({ connectionId }) => connectionId === signIn.connectionId)) return { state: 'ended' };
+  // Written so that a login with no time is refused too.
+  if (!(signIn.signedInAt * 1000 >= since) || user.mcpClosedConnections?.some(({ connectionId }) => connectionId === signIn.connectionId)) return { state: 'ended' };
   if (user.mcpNotice?.version !== noticeVersion) return { state: 'consent_required' };
   return { state: 'granted', familyId: family.familyId, ...(user.mcpNotice.timeZone ? { timeZone: user.mcpNotice.timeZone } : {}) };
 };
