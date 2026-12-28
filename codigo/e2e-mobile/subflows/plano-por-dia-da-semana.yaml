@@ -57,7 +57,8 @@ name: "montar um plano por dia da semana com um treino"
       - runFlow:
           when:
             platform: Android
-          file: fechar-teclado.yaml
+          commands:
+            - runFlow: fechar-teclado.yaml
       - runFlow:
           when:
             platform: iOS

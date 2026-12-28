@@ -207,6 +207,9 @@ onFlowComplete:
           element: "Chegar a 80 kg.*"
           direction: DOWN
       - tapOn: "Criar objetivo"
+      - extendedWaitUntil:
+          visible: "Peso · sem prazo"
+          timeout: 20000
 - runFlow:
     when:
       platform: iOS
@@ -217,9 +220,6 @@ onFlowComplete:
             PARTIDA: "90"
             ALVO: "80"
             UNIDADE: "kg"
-- extendedWaitUntil:
-    visible: "Peso.·.sem prazo|Chegar a 80 kg: 0% concluído"
-    timeout: 20000
 - runFlow:
     file: ../../subflows/registrar-peso.yaml
     env:
