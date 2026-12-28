@@ -10594,6 +10594,48 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "ios-excluir-conta-recusada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-excluir-conta-recusada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-membro-adulto-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -14591,9 +14633,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:09:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17032)",
+      "sha": "037c05567",
+      "capturado_em": "2026-12-28T06:42:31",
       "origem": "playwright"
     },
     {
@@ -14717,9 +14759,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:09:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17032)",
+      "sha": "037c05567",
+      "capturado_em": "2026-12-28T06:42:34",
       "origem": "playwright"
     },
     {
@@ -14776,9 +14818,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta, sem família",
       "roteiro": "criar-familia-sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:12:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17032)",
+      "sha": "037c05567",
+      "capturado_em": "2026-12-28T06:42:38",
       "origem": "playwright"
     },
     {
@@ -17178,9 +17220,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:07:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17032)",
+      "sha": "037c05567",
+      "capturado_em": "2026-12-28T06:42:17",
       "origem": "playwright"
     },
     {
@@ -17231,9 +17273,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:07:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17032)",
+      "sha": "037c05567",
+      "capturado_em": "2026-12-28T06:42:20",
       "origem": "playwright"
     },
     {
@@ -17477,9 +17519,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:09:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17032)",
+      "sha": "037c05567",
+      "capturado_em": "2026-12-28T06:42:28",
       "origem": "playwright"
     },
     {
@@ -18699,48 +18741,6 @@
       "sha": "3737e3869e",
       "capturado_em": "2026-12-26T18:16:53",
       "origem": "playwright"
-    },
-    {
-      "arquivo": "ios-excluir-conta-recusada-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "reautenticacaoRecusada",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [
-        "RF-IDF-AUTH-010:C08"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "De volta do Google com outra conta: nada foi excluído",
-      "roteiro": "excluir-conta-recusada",
-      "dados": "app com adaptadores simulados",
-      "sha": "178650638c",
-      "capturado_em": "2026-12-28T00:01:47",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-excluir-conta-recusada-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "reautenticacaoRecusada",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [
-        "RF-IDF-AUTH-010:C08"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "De volta do Google com outra conta: nada foi excluído",
-      "roteiro": "excluir-conta-recusada",
-      "dados": "app com adaptadores simulados",
-      "sha": "178650638c",
-      "capturado_em": "2026-12-28T00:01:47",
-      "origem": "swift-snapshot-testing"
     }
   ]
 }

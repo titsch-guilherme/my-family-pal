@@ -2,7 +2,7 @@
 id: AUD-DEV-01-identidade-e-familia
 status: gerado
 deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/01-identidade-e-familia, 11-especificacoes/01-identidade-e-familia]
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Auditoria de desenvolvimento — 01-identidade-e-familia
@@ -11,6 +11,7 @@ Gerado por `auditoria_dev.py auditar 01-identidade-e-familia` (não edite à mã
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
+| 2026-12-28 | `037c05567` | 0/66 | 185/250 | 834 | [2026-12-28-auditoria-dev.html](2026-12-28-auditoria-dev.html) |
 | 2026-12-26 | `aa736fc0f0` | 0/66 | 177/246 | 683 | [2026-12-26-auditoria-dev.html](2026-12-26-auditoria-dev.html) |
 | 2026-12-25 | `2d59423619` | 0/66 | 177/246 | 536 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
 | 2026-12-24 | `7d9ed00eb0` | 0/66 | 176/244 | 508 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
