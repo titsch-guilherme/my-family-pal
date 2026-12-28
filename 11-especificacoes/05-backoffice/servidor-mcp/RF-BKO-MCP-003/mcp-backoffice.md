@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-003-mcp-backoffice
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-003
@@ -8,7 +8,7 @@ componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
 base: 6a15b53d9f56566b
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # RF-BKO-MCP-003 · mcp-backoffice — Ferramentas conforme o papel
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a fazer → em implementação |  |
 | 2026-12-25 | base alterada; status em implementação → a atualizar | Cenário `Papel muda` (6d8d3fbd→c4ff0aff); RN `RN-BKO-MCP-003` (e1f07217→5f22d69d) |
 | 2026-12-25 | status a atualizar → em implementação |  |
+| 2026-12-28 | status em implementação → implementada |  |

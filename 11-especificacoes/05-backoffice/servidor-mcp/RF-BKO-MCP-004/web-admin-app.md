@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-MCP-004-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-004
@@ -193,3 +193,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Cenário `Aprovação recusada, vencida ou de outra pessoa` (novo); Cenário `Irreversível pede a pessoa` (5c727285→c3d9ad60); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Field` (novo); Componente `Sheet` (novo); RN `RN-BKO-MCP-004` (53f1cdc8→2107245e); Tela `backoffice/Entrar` (novo) |
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |
 | 2026-12-28 | base alterada | Tela `backoffice/Entrar` (537eeb11→14855a16) |
+| 2026-12-28 | status a fazer → implementada |  |

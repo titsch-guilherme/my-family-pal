@@ -61,6 +61,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Motivo pedido uma vez por atendimento | sau | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
 | C03 Papel sem acesso | ali | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
 | C03 Papel sem acesso | sau | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
+| C01 Ficha | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/06-atender-uma-familia.spec.mjs` | dev (Playwright) | E5 | passou |
+| C02 Motivo pedido uma vez por atendimento | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/06-atender-uma-familia.spec.mjs` | dev (Playwright) | E5 | passou |
+| C03 Papel sem acesso | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/06-atender-uma-familia.spec.mjs` | dev (Playwright) | E5 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `a7d74a89d` | Local (Vitest) | passou | PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-24 | `c4bf648f6` | Local (Vitest) | passou | PR das telas da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E4 | 2026-12-28 | `19da5e92c2e469762321fbe4af734aa0b349b50e` | Local (Vitest) | passou | PR do motivo que atravessa a passkey (`DIV-1473`): o prazo continua o mesmo e outro operador não o recebe |
+| E5 | 2026-12-28 | `8375844da03536b45f21021e77778202eae72862` | dev (Playwright, deploy de `8f6a74e71`) | passou | PR do fechamento do MCP do backoffice: `06-atender-uma-familia`, com o Cognito real; cobre C01, C02 e C03 |
 
 ## 3. RNF verificados junto
 

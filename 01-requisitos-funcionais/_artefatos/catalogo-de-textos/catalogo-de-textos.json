@@ -7270,6 +7270,7 @@
       "en-US": "Remaining",
       "pt-BR": "Restam",
       "destinos": [
+        "android:menu",
         "android:foods",
         "ios:foods",
         "web:foods",
@@ -7280,6 +7281,7 @@
       "en-US": "Over",
       "pt-BR": "Acima",
       "destinos": [
+        "android:menu",
         "android:foods",
         "ios:foods",
         "web:foods",
@@ -7774,6 +7776,7 @@
       "en-US": "Amount",
       "pt-BR": "Quantidade",
       "destinos": [
+        "android:menu",
         "android:foods",
         "ios:foods",
         "web:foods",
@@ -9559,7 +9562,6 @@
       "en-US": "Servings",
       "pt-BR": "Porções",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ]
     },
@@ -9567,7 +9569,6 @@
       "en-US": "Calculated from each person's target. Changing them here recalculates the day's coverage.",
       "pt-BR": "Calculadas pela meta de cada um. Mudar aqui recalcula a cobertura do dia.",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ]
     },
@@ -10649,6 +10650,7 @@
         "target"
       ],
       "destinos": [
+        "android:menu",
         "android:foods",
         "android:home",
         "ios:foods",
@@ -10666,6 +10668,7 @@
         "target"
       ],
       "destinos": [
+        "android:menu",
         "android:foods",
         "ios:foods",
         "web:foods",
@@ -15806,7 +15809,6 @@
       "en-US": "set by hand",
       "pt-BR": "ajustada à mão",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -16018,7 +16020,6 @@
       "en-US": "Flexible ingredients",
       "pt-BR": "Ingredientes flexíveis",
       "destinos": [
-        "android:menu",
         "web:foods",
         "ios:menu"
       ],
@@ -16031,7 +16032,6 @@
         "unit"
       ],
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -16043,7 +16043,6 @@
         "amount"
       ],
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -16055,7 +16054,6 @@
         "amount"
       ],
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -16069,7 +16067,6 @@
         "unit"
       ],
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -16078,7 +16075,6 @@
       "en-US": "Enter an amount, such as 60.",
       "pt-BR": "Informe uma quantidade, como 60.",
       "destinos": [
-        "android:menu",
         "ios:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -16114,6 +16110,7 @@
       "en-US": "Adjust for",
       "pt-BR": "Ajustar para",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16124,6 +16121,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16135,6 +16133,7 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16142,6 +16141,7 @@
       "en-US": "Effect on the day",
       "pt-BR": "Impacto no dia",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16152,6 +16152,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16164,6 +16165,7 @@
         "difference"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16171,6 +16173,7 @@
       "en-US": "Drag to see the day change.",
       "pt-BR": "Arraste para ver o dia mudar.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16178,6 +16181,7 @@
       "en-US": "No change in the day's calories.",
       "pt-BR": "Sem mudança nas calorias do dia.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16185,6 +16189,7 @@
       "en-US": "No target: only the day's total.",
       "pt-BR": "Sem meta: só o total do dia.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16195,6 +16200,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:foods"
       ]
@@ -16207,6 +16213,7 @@
         "reference"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:foods"
       ]
@@ -16219,6 +16226,7 @@
         "unit"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:foods"
       ]
@@ -16227,6 +16235,7 @@
       "en-US": "Left out",
       "pt-BR": "Não entra",
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:foods"
       ]
@@ -16238,6 +16247,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:foods"
       ]
@@ -16250,6 +16260,7 @@
         "people"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16257,6 +16268,7 @@
       "en-US": "The other ingredients follow the serving.",
       "pt-BR": "Os outros ingredientes seguem a porção.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16264,6 +16276,7 @@
       "en-US": "Back to calculated",
       "pt-BR": "Voltar ao calculado",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16271,6 +16284,7 @@
       "en-US": "Serving",
       "pt-BR": "Porção",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16278,6 +16292,7 @@
       "en-US": "Suggested to keep the calories of the previous recipe.",
       "pt-BR": "Sugerida para manter as calorias da receita anterior.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -16285,6 +16300,7 @@
       "en-US": "Calculated from each person's target.",
       "pt-BR": "Calculada pela meta de cada um.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },

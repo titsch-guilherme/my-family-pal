@@ -6038,6 +6038,20 @@
           "hash": "4c4864be41234b3f",
           "hash_anterior": "c60ce73861ecbef8",
           "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2366"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos já aprovados, só com o destino do Android",
+          "divergencias": [
+            "DIV-2366"
+          ],
+          "hash": "22bd9fdcdb7f5cd3",
+          "hash_anterior": "4c4864be41234b3f",
+          "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do Android); DIV-2366"
         }
       ],
       "decisao": "aprovado",
@@ -6045,7 +6059,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4c4864be41234b3f"
+      "hash": "22bd9fdcdb7f5cd3"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

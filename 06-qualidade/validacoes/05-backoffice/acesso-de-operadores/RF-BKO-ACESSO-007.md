@@ -56,6 +56,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 API recusa mesmo sem a tela | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/04-cliente-mcp.spec.mjs` | dev (Playwright) | E2 | passou |
 | C03 MCP lista só as ferramentas do papel | admin | — | N/A — a lista de ferramentas é do servidor MCP (DEC-1203) | — | — | — |
 | C03 MCP lista só as ferramentas do papel | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/04-cliente-mcp.spec.mjs` | dev (Playwright) | E2 | passou |
+| C01 Frontend esconde o que o papel não permite | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/06-atender-uma-familia.spec.mjs` | dev (Playwright) | E3 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `be4516f3c` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#502; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-28 | `17a748f1443ee6cae3cbb6c8efb56aaa63a8a707` | dev (Playwright, deploy de `7ef8f29bb`) | passou | PR da jornada do cliente MCP: `04-cliente-mcp`, com o cliente oficial do MCP e o Cognito real; cobre C02 e C03 |
+| E3 | 2026-12-28 | `8375844da03536b45f21021e77778202eae72862` | dev (Playwright, deploy de `8f6a74e71`) | passou | PR do fechamento do MCP do backoffice: `06-atender-uma-familia`, com o Cognito real; cobre C01 |
 
 ## 3. RNF verificados junto
 

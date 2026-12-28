@@ -72,6 +72,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Suporte não pausa | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
 | C06 Suporte não pausa | admin | screenshot (Chromium, captura `bko-ficha-familia-pausa-suporte`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C06 Suporte não pausa | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Pausar uma família com prazo | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/09-pausar-o-assistente.spec.mjs` | dev (Playwright) | E4 | passou |
+| C02 Pausar só uma pessoa | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/09-pausar-o-assistente.spec.mjs` | dev (Playwright) | E4 | passou |
+| C03 Retomar antes do prazo | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/09-pausar-o-assistente.spec.mjs` | dev (Playwright) | E4 | passou |
+| C06 Suporte não pausa | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/09-pausar-o-assistente.spec.mjs` | dev (Playwright) | E4 | passou |
 
 ## 2. Execuções
 
@@ -82,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-25 | `453da5a1e` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#648 |
 | E2 | 2026-12-25 | `453da5a1e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#648 |
 | E3 | 2026-12-28 | `19da5e92c2e469762321fbe4af734aa0b349b50e` | Local (Vitest) | passou | PR do motivo que atravessa a passkey (`DIV-1473`) |
+| E4 | 2026-12-28 | `8375844da03536b45f21021e77778202eae72862` | dev (Playwright, deploy de `8f6a74e71`) | passou | PR do fechamento do MCP do backoffice: `09-pausar-o-assistente`, com o Cognito real; cobre C01, C02, C03 e C06 |
 
 ## 3. RNF verificados junto
 
@@ -104,4 +109,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-A `api-agente` prova a pausa no pedido seguinte e o fim dela na data final. Falta escrever na trilha o fim por data como ação do sistema (C04), que vem num PR próprio, com a autoria "Sistema" na trilha, e o alerta de conteúdo de terceiros (`SIN-IA-04`), que o serviço ainda não detecta. Faltam a prova em dev e a jornada E2E.
+A `api-agente` prova a pausa no pedido seguinte e o fim dela na data final. Falta escrever na trilha o fim por data como ação do sistema (C04), que vem num PR próprio, com a autoria "Sistema" na trilha, e o alerta de conteúdo de terceiros (`SIN-IA-04`), que o serviço ainda não detecta. A jornada `09-pausar-o-assistente` prova em `dev` C01, C02, C03 e C06, com o aviso no app dos dois adultos da família.

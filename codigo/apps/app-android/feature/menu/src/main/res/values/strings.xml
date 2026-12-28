@@ -59,6 +59,10 @@
     <string name="nutrition_yesterday">Yesterday</string>
     <string name="nutrition_tomorrow">Tomorrow</string>
 
+    <string name="diary_remaining">Remaining</string>
+    <string name="diary_above">Over</string>
+    <string name="diary_quantity">Amount</string>
+
     <string name="menu_this_week">This week</string>
     <string name="menu_past_week">Last week</string>
     <string name="menu_status_approved">Approved</string>
@@ -99,8 +103,6 @@
     <string name="menu_approve_body">The family will see this menu. After approval you can still adjust it: it stays approved and the change is recorded.</string>
     <string name="menu_approved">Menu for %1$s approved.</string>
     <string name="menu_adjust_meal">Adjust meal</string>
-    <string name="menu_servings">Servings</string>
-    <string name="menu_servings_hint">Calculated from each person\'s target. Changing them here recalculates the day\'s coverage.</string>
     <string name="menu_swap_recipe">Swap the recipe</string>
     <string name="menu_repeat_other_days">Repeat on other days</string>
     <string name="menu_leave_empty">Leave the meal empty</string>
@@ -125,6 +127,8 @@
     <string name="foods_error_adult_required">Only an adult in the family can change the catalog.</string>
 
     <string name="diary_diet_warning">Doesn\'t fit %2$s\'s %1$s diet</string>
+    <string name="diary_macro_of">%1$s: %2$s of %3$s g</string>
+    <string name="diary_kcal_of">%1$s of %2$s kcal</string>
 
     <string name="menu_range_same_month">%3$s %1$s to %2$s</string>
     <string name="menu_range_two_months">%2$s %1$s to %4$s %3$s</string>
@@ -187,7 +191,6 @@
     <string name="menu_incompatible_title">Use “%1$s” for %2$s?</string>
     <string name="menu_incompatible_meal">The recipe is for %1$s: the category does not match %2$s.</string>
     <string name="menu_use_anyway">Use anyway</string>
-    <string name="menu_manual_serving">set by hand</string>
     <string name="menu_member_serving">%1$s: %2$s %3$s</string>
     <string name="menu_save">Save</string>
     <string name="menu_meal_not_found">This meal is no longer in the menu.</string>
@@ -205,14 +208,28 @@
     <string name="menu_fewer_warnings">Show less</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Week of %1$s</string>
-    <string name="menu_flexible_ingredients">Flexible ingredients</string>
-    <string name="menu_flexible_hint">In %1$s, adjusted to each person\'s target. Changing them here recalculates the day\'s coverage.</string>
-    <string name="menu_flexible_in_recipe">In the recipe: %1$s per serving</string>
-    <string name="menu_flexible_total">Prepare %1$s in total</string>
-    <string name="menu_flexible_for">%1$s for %2$s, in %3$s</string>
-    <string name="menu_flexible_invalid">Enter an amount, such as 60.</string>
     <string name="menu_own_amounts">For you: %1$s</string>
     <string name="menu_amount_of_food">%1$s of %2$s</string>
+    <string name="menu_adjust_for">Adjust for</string>
+    <string name="menu_your_day">%1$s, your day</string>
+    <string name="menu_day_of_member">%1$s, %2$s\'s day</string>
+    <string name="menu_day_impact">Effect on the day</string>
+    <string name="menu_day_total_kcal">%1$s kcal for the day</string>
+    <string name="menu_kcal_change">Before %1$s kcal, now %2$s kcal (%3$s)</string>
+    <string name="menu_drag_to_see">Drag to see the day change.</string>
+    <string name="menu_same_kcal">No change in the day\'s calories.</string>
+    <string name="menu_no_target_total">No target: only the day\'s total.</string>
+    <string name="menu_in_recipe">In the recipe: %1$s</string>
+    <string name="menu_bar_value">%1$s, in the recipe: %2$s</string>
+    <string name="menu_food_in_unit">%1$s, in %2$s</string>
+    <string name="menu_not_included">Left out</string>
+    <string name="menu_kcal_amount">%1$s kcal</string>
+    <string name="menu_to_prepare">Prepare %1$s in total: %2$s</string>
+    <string name="menu_others_follow">The other ingredients follow the serving.</string>
+    <string name="menu_back_to_calculated">Back to calculated</string>
+    <string name="menu_portion">Serving</string>
+    <string name="menu_serving_suggested">Suggested to keep the calories of the previous recipe.</string>
+    <string name="menu_serving_calculated">Calculated from each person\'s target.</string>
 
     <string name="shopping_title">Shopping list</string>
     <string name="shopping_view_list">View list</string>
