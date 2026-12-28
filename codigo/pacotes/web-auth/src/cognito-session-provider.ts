@@ -7,6 +7,7 @@
 // The password sign-in goes through the handler too (`/password`, DEC-355); without it, straight to the Cognito API.
 // The PKCE pair + state stay in sessionStorage only during the redirect (not a token) and are deleted in the callback.
 
+import { accountOf, sameAccount, type Account } from './account.ts';
 import { createInMemorySessionStore } from './in-memory-session-store.ts';
 import { buildAuthorizeUrl, createPkcePair, decodeJwtPayload, generateState } from './pkce.ts';
 import type { Session, SessionProvider, SignInOptions } from './session.ts';
@@ -67,12 +68,6 @@ interface PendingLogin {
   readonly addPasskey?: true;
   /** A reauthentication: the only account that may come back. */
   readonly account?: Account;
-}
-
-/** Whose token it is. `userId` is the same in every way of signing in; an old token may have only the `subject`. */
-interface Account {
-  readonly userId?: string;
-  readonly subject?: string;
 }
 
 interface TokenResponse {
@@ -542,17 +537,5 @@ function linkedToGoogle(identities: unknown): boolean {
     return false;
   }
 }
-
-function accountOf(accessToken: string): Account {
-  try {
-    const { sub, 'mfp:uid': userId } = decodeJwtPayload(accessToken);
-    return { ...(typeof userId === 'string' ? { userId } : {}), ...(typeof sub === 'string' ? { subject: sub } : {}) };
-  } catch {
-    return {};
-  }
-}
-
-const sameAccount = (a: Account, b: Account): boolean =>
-  (a.userId !== undefined && a.userId === b.userId) || (a.subject !== undefined && a.subject === b.subject);
 
 const subjectOf = (accessToken: string): string => accountOf(accessToken).subject ?? 'unknown';

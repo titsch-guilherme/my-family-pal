@@ -1,3 +1,5 @@
+import { sameAccount, type Account } from '@mfp/web-auth';
+
 // What this browser keeps of the family between visits (RN-IDF-AUTH-007 and -015, ADR-0038): the `mfp.` entries of the
 // storages (drafts, changes not sent yet, state of a workout). Choices of the browser itself stay.
 
@@ -15,11 +17,41 @@ const storages = (): Storage[] => {
   }
 };
 
+const forgetIn = (storage: Storage): void => {
+  for (const key of Object.keys(storage)) {
+    if (key.startsWith('mfp.') && !OF_THE_BROWSER.some((kept) => key.startsWith(kept))) storage.removeItem(key);
+  }
+};
+
 /** Erases from this browser's storages what the modules kept of the family. */
 export function forgetFamilyStorage(): void {
+  storages().forEach(forgetIn);
+}
+
+/** Whose entries a storage has. Erased with them. */
+const OWNER = 'mfp.account';
+
+const ownerOf = (storage: Storage): Account | null => {
+  try {
+    return JSON.parse(storage.getItem(OWNER) ?? 'null') as Account | null;
+  } catch {
+    return {}; // not readable: nobody's
+  }
+};
+
+/**
+ * The account that signed in takes the storages: what another one left there is erased (ADR-0038 item 3), also after a page
+ * load, as when it comes back from Google. Each storage has its own owner, because another tab may have changed only the
+ * shared one. Entries without an owner are from before it was written, and stay.
+ */
+export function claimFamilyStorage(account: Account): void {
   for (const storage of storages()) {
-    for (const key of Object.keys(storage)) {
-      if (key.startsWith('mfp.') && !OF_THE_BROWSER.some((kept) => key.startsWith(kept))) storage.removeItem(key);
+    const owner = ownerOf(storage);
+    if (owner && !sameAccount(owner, account)) forgetIn(storage);
+    try {
+      storage.setItem(OWNER, JSON.stringify(account));
+    } catch {
+      // storage full or blocked: only the change of account within this page is noticed
     }
   }
 }
