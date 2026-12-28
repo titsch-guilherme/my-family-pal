@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-001-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: de446fb30c55bf6e
-atualizado: 2026-12-24
+base: befce20f2ad14c98
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-EXECUCAO-001 · servico-saude — Iniciar sessão guiada
@@ -94,9 +94,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino livre` | `49d4a0f89f8472b0` |
 | RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` |
 | RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` |
-| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `e6dc7951a24a4acd` |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `ce795f28c836ae18` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `b83463a6528ec41e` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6d984d273edf072b` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -119,3 +119,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (eaa0a11b→509a342b); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (969fd7a4→e189f1fb) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (e189f1fb→6f96ab9e) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (509a342b→e6dc7951); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (6f96ab9e→b83463a6) |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (e6dc7951→ce795f28); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (b83463a6→6d984d27) |
+| 2026-12-28 | status a atualizar → implementada |  |

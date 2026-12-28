@@ -3,8 +3,8 @@ id: ESP-RF-SAU-PROGRESSO-009
 status: gerado
 rf: RF-SAU-PROGRESSO-009
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
-afeta: []
-atualizado: 2026-12-24
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-PROGRESSO-009 — Peso e medidas na unidade do usuário
@@ -17,14 +17,17 @@ Requisito: [RF-SAU-PROGRESSO-009](../../../../01-requisitos-funcionais/03-saude-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
-—
+sem contrato próprio (o serviço só guarda kg e cm; a unidade é da preferência de quem usa o app)
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes () são independentes entre si.
+Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independentes entre si.
 
 ## Design
 
