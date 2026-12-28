@@ -253,7 +253,27 @@ object MenuRules {
     sealed interface Conflict {
         data class Allergen(val allergen: String, val sources: List<String>, val restriction: String?, val memberId: String) : Conflict
         data class Diet(val diet: String, val memberId: String) : Conflict
+
+        /** The code the service sent of a restriction whose member is not known: the restrictions could not be read. */
+        data class Unnamed(val code: String) : Conflict
     }
+
+    /**
+     * What to ask about before a dish goes into a meal (RF-ALI-RESTRICAO-004 C04). The service already says in the list that it
+     * conflicts: without its details, or without someone's restrictions, that alone is enough to ask.
+     */
+    fun conflicts(dish: Dish, recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> =
+        conflicts(recipe, restrictions, restrictionOf).ifEmpty {
+            dish.warnings.flatMap { code ->
+                val id = code.substringAfter(':')
+                val named = if (code.startsWith("diet:")) {
+                    restrictions.filter { it.diet == id }.map { Conflict.Diet(id, it.memberId) }
+                } else {
+                    restrictions.filter { id in it.excludedAllergens }.map { Conflict.Allergen(id, emptyList(), restrictionOf(id, it.restrictions), it.memberId) }
+                }
+                named.ifEmpty { listOf(Conflict.Unnamed(code)) }
+            }
+        }
 
     fun conflicts(recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
         if (recipe == null) return emptyList()

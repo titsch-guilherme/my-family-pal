@@ -140,7 +140,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
     confirm?.let { c ->
         val reasons = listOfNotNull(
             c.otherMeals?.let { stringResource(R.string.menu_incompatible_meal, it.joinToString(", ") { m -> MenuFormat.mealInText(res, m) }, MenuFormat.mealInText(res, s.meal.meal)) },
-        ) + conflictTexts(c.conflicts, s).ifEmpty { listOfNotNull(MenuFormat.dishNotice(res, c.dish, null, s.context.members, s.restrictions)) }
+        ) + conflictTexts(c.conflicts, s)
         MfpDialog(
             title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, s.meal.meal)),
             body = reasons.joinToString(" "),
@@ -166,6 +166,7 @@ private fun conflictTexts(conflicts: List<MenuRules.Conflict>, s: MenuMealViewMo
             val name = s.context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
             stringResource(R.string.diary_diet_warning, MenuFormat.dietName(c.diet), name)
         }
+        is MenuRules.Conflict.Unnamed -> "${MenuFormat.restrictionCodeName(c.code)}.".replaceFirstChar { it.uppercase() }
     }
 }
 
