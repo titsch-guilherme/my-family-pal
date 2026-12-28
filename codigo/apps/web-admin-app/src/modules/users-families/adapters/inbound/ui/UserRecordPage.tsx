@@ -1,6 +1,7 @@
 import { Avatar, avatarToneFor, Card } from '@mfp/ui';
 import { useId, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
 import type { Reason } from '../../../domain/reason.ts';
 import type { Device, LoginProvider, UserRecord } from '../../../domain/records.ts';
 import { lastAccess, shortDate } from './dates.ts';
@@ -29,6 +30,7 @@ const languageName = (locale: string | null): string => {
 function Record({ user, reason }: { readonly user: UserRecord; readonly reason: Reason }) {
   const [tab, open] = useState<'record' | 'timeline'>('record');
   const tabs = useId();
+  const { mcpAccessCard } = useUsersFamiliesHost();
   const now = new Date();
   const [latest] = user.sessions;
   const { family, block } = user;
@@ -94,13 +96,16 @@ function Record({ user, reason }: { readonly user: UserRecord; readonly reason: 
               </Card>
             ) : null}
           </div>
+          {family && mcpAccessCard ? (
+            <div className="admin-record__column">{mcpAccessCard({ userId: user.id, name: user.name, dependent: family.role === 'dependent', blocked: user.status === 'blocked', reason })}</div>
+          ) : null}
         </div>
       )}
     </>
   );
 }
 
-/** RF-BKO-VISAO-002. The actions come with RF-BKO-ACAO, and the access to the MCP with RF-BKO-ACMCP. */
+/** RF-BKO-VISAO-002. The actions come with RF-BKO-ACAO. */
 export function UserRecordPage() {
   const { userId = '' } = useParams();
   const navigate = useNavigate();
