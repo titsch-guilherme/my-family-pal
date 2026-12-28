@@ -81,8 +81,9 @@ import XCTest
         XCTAssertLessThanOrEqual(name.frame.maxY, keyboardTop() + 1)
         let action = app.buttons["Compartilhar convite"].firstMatch
         scroll(to: action)
+        // Dragging the form closes the keyboard, and the action goes back to its fixed place.
         XCTAssertTrue(hittable(action))
-        XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop() + 1)
+        XCTAssertLessThanOrEqual(action.frame.maxY, app.keyboards.firstMatch.exists ? keyboardTop() + 1 : app.frame.maxY)
     }
 
     /// In the sheet of the sets. The set of the running workout gets its fields with stage B of module 03.
@@ -339,8 +340,11 @@ import XCTest
         // `isHittable` alone is true for a field under the button at the bottom.
         let floor = app.frame.height * 0.8
         for _ in 0..<10 where !(element.exists && element.isHittable && element.frame.maxY < floor) {
-            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
-            from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)),
+            // A drag that starts on the keyboard does not scroll the form behind it.
+            let keyboard = app.keyboards.firstMatch
+            let start = keyboard.exists ? min(0.55, keyboard.frame.minY / app.frame.height * 0.8) : 0.55
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start))
+            from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: min(0.25, start / 2))),
                        withVelocity: .default, thenHoldForDuration: 0.1)
         }
     }
