@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/hist
 afeta: [app-android, app-ios, web-app, servico-saude]
 rf: RF-INI-PASSOS-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-INI-PASSOS-004 Guia por módulo no Início
@@ -63,18 +63,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Um guia por módulo na família nova | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E12 | passou |
 | C01 Um guia por módulo na família nova | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/SetupGuideTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C01 Um guia por módulo na família nova | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeViewModelTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C01 Um guia por módulo na família nova | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/SetupGuideTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Um guia por módulo na família nova | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Um guia por módulo na família nova | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C02 Guia de Alimentação | and, ios, web |  |  |  |  |  |
 | C02 Guia de Alimentação | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Guia de Alimentação | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Guia de Alimentação | sau | — | N/A — passos de Alimentação, do `servico-alimentacao` | — | — | — |
 | C02 Guia de Alimentação | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Guia de Alimentação | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/SetupGuideTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C02 Guia de Alimentação | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/SetupGuideTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C03 Guia de Saúde | and, ios, web |  |  |  |  |  |
 | C03 Guia de Saúde | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Guia de Saúde | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Guia de Saúde | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Guia de Saúde | ali | — | N/A — passos de Saúde, do `servico-saude` | — | — | — |
 | C03 Guia de Saúde | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/SetupGuideTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C03 Guia de Saúde | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/SetupGuideTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C04 Cada passo leva à tela certa | and, ios, web |  |  |  |  |  |
 | C04 Cada passo leva à tela certa | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Cada passo leva à tela certa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/01-inicio-do-adulto.spec.mjs` | dev | E4 | passou |
@@ -82,17 +87,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Cada passo leva à tela certa | ali | — | N/A — acontece no app | — | — | — |
 | C04 Cada passo leva à tela certa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E12 | passou |
 | C04 Cada passo leva à tela certa | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C04 Cada passo leva à tela certa | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C04 Cada passo leva à tela certa | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C05 Módulo pronto sai do guia | and, ios, web |  |  |  |  |  |
 | C05 Módulo pronto sai do guia | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Módulo pronto sai do guia | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Módulo pronto sai do guia | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
 | C05 Módulo pronto sai do guia | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Módulo pronto sai do guia | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/SetupGuideTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C05 Módulo pronto sai do guia | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/SetupGuideTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C06 Mesmo guia do cardápio | and, ios, web |  |  |  |  |  |
 | C06 Mesmo guia do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
 | C06 Mesmo guia do cardápio | sau | — | N/A — passos de Alimentação, do `servico-alimentacao` | — | — | — |
 | C06 Mesmo guia do cardápio | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Mesmo guia do cardápio | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/SetupGuideTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C06 Mesmo guia do cardápio | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/SetupGuideTests.swift` | Local (swift test, macOS) | E15 | passou |
 
 ## 2. Execuções
 
@@ -114,6 +123,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-26 | `cf8bde52d9` | dev | passou | PR titsch-guilherme/my-family-pal#804; jornada 07/01 do Android no emulador `MFP_E2E`, com o app de dev do PR |
 | E13 | 2026-12-26 | `215938f155` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E14 | 2026-12-26 | `783ffa472f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E15 | 2026-12-27 | `951ce7b6a5` | Local (swift test, macOS) | passou | branch `claude/project-thread-b7bvto`, PR a abrir; Home 141 e Core 172 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 

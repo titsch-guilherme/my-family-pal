@@ -3,6 +3,7 @@ name: "[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-006][RF-INI-PAINEL-0
 tags:
   - 07-inicio
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -25,8 +26,8 @@ onFlowComplete:
 #   RF-INI-ATALHO-001 · C01 Atalho abre o destino; C02 Atalho para uma seção; C03 Sem atalhos
 #   RF-INI-ATALHO-002 · C01 Escolher atalhos; C02 Limite de atalhos
 #   RF-INI-ATALHO-003 · C02 Cinco destinos ou menos; C03 Restaurar padrão
-# Fora desta lista: o passo e a entrada do assistente (não lançado no app de dev). Só Android: o iPhone ainda não tem o
-# painel de widgets, e entra nesta jornada quando tiver. Cada widget é um botão com uma frase só: título, estado e ação.
+# Fora desta lista: o passo e a entrada do assistente (não lançado no app de dev). Cada widget é um botão
+# com uma frase só: título, estado e ação.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -126,6 +127,15 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar: Adicionar membros"
     direction: UP
+# No iPhone a rolagem para cima pode parar com o guia atrás do cabeçalho fixo, que recebe o toque: desce mais um pouco.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%, 35%"
+          end: "50%, 65%"
+      - waitForAnimationToEnd
 - takeScreenshot: ${PLAT}-e2e-07-01-familia-nova
 
 # O passo "Adicionar membros" abre Família, com a ação de adicionar.
@@ -163,6 +173,15 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Medidas"
     direction: DOWN
+# No iPhone a rolagem pode parar com os atalhos atrás da barra de baixo, que recebe o toque: vai até o fim da tela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%, 75%"
+          end: "50%, 25%"
+      - waitForAnimationToEnd
 - assertVisible:
     text: "Receitas"
     leftOf: "Medidas"
@@ -262,6 +281,15 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Prepare a sua família"
     direction: UP
+# No iPhone a rolagem para cima pode parar com o guia atrás do cabeçalho fixo, que recebe o toque: desce mais um pouco.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%, 35%"
+          end: "50%, 65%"
+      - waitForAnimationToEnd
 
 # O passo "Criar um objetivo" abre a criação de objetivo em Saúde.
 - tapOn:
@@ -318,6 +346,16 @@ onFlowComplete:
     element: "Gerar cardápio"
     direction: DOWN
     timeout: 30000
+# No iPhone o botão pode parar atrás da barra de baixo: vai ao meio da tela antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          centerElement: true
+          timeout: 30000
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"
@@ -351,6 +389,15 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Primeiros passos"
     direction: UP
+# No iPhone a rolagem para cima pode parar com o guia atrás do cabeçalho fixo, que recebe o toque: desce mais um pouco.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%, 35%"
+          end: "50%, 65%"
+      - waitForAnimationToEnd
 - tapOn:
     text: "Dispensar"
     index: 0

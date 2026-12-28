@@ -629,7 +629,9 @@
       "cenario": "C01",
       "titulo": "Família recém-criada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-001",
@@ -654,7 +656,9 @@
       "cenario": "C02",
       "titulo": "Cada passo leva à tela certa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-001",
@@ -679,7 +683,9 @@
       "cenario": "C03",
       "titulo": "Membro que entra numa família já organizada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-001",
@@ -704,7 +710,9 @@
       "cenario": "C01",
       "titulo": "Passo concluído",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -729,7 +737,9 @@
       "cenario": "C02",
       "titulo": "Treino cadastrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -754,7 +764,9 @@
       "cenario": "C03",
       "titulo": "Todos os passos concluídos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -963,7 +975,9 @@
       "cenario": "C07",
       "titulo": "Cardápio ainda em rascunho",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-RESUMO-003",
@@ -988,7 +1002,9 @@
       "cenario": "C08",
       "titulo": "Semana sem cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-RESUMO-003",
@@ -1013,7 +1029,9 @@
       "cenario": "C01",
       "titulo": "Próximo treino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-RESUMO-004",
@@ -1038,7 +1056,9 @@
       "cenario": "C02",
       "titulo": "Sem plano de treino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-RESUMO-004",
@@ -1063,7 +1083,9 @@
       "cenario": "C03",
       "titulo": "Só o próprio treino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No iPhone o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-RESUMO-004",
@@ -1088,7 +1110,9 @@
       "cenario": "C01",
       "titulo": "Abrir o assistente pelo Início",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O assistente ainda não foi lançado no app iOS de dev: o repositório dele não está ligado (`LiveDependencies`). Quem trouxer o módulo 04 ao iPhone escreve a jornada; volta a a-cobrir quando ele for lançado no app de dev."
     },
     {
       "rf": "RF-INI-RESUMO-005",

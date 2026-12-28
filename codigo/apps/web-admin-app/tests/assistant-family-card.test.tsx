@@ -310,7 +310,8 @@ describe('the passkey', () => {
     await waitFor(() => expect(signIn).toHaveBeenCalledWith(expect.objectContaining({ returnTo: '/families/fam_g?confirmed=conf-1', reauthenticate: true })));
     expect(calls).toHaveLength(1);
     cleanup();
-    await openRecord(answer, { path: '/families/fam_g?confirmed=conf-1' });
+    // Without the question about the reason: it crossed the sign-in too (RN-BKO-VISAO-002).
+    await open('/families/fam_g?confirmed=conf-1', (url, init) => (url.includes('AdminGetMyOperator') ? operator(['platform-admin'], { name: 'Rafa' }) : answer(url, init)), createDevSessionProvider());
     expect(await screen.findByText('Assistente pausado, sem data final')).toBeTruthy();
     expect(calls.at(-1)).toMatchObject({ body: { confirmationId: 'conf-1' }, key: 'conf-1' });
   });

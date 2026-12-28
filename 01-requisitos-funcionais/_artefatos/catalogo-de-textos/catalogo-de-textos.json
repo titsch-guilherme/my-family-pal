@@ -5069,14 +5069,6 @@
         "android:home"
       ]
     },
-    "home.placeholderBody": {
-      "en-US": "The family's daily dashboard.",
-      "pt-BR": "Painel do dia da família.",
-      "destinos": [
-        "ios:home"
-      ],
-      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
-    },
     "menu.title": {
       "en-US": "Weekly menu",
       "pt-BR": "Cardápio da semana",
@@ -5758,6 +5750,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -5775,6 +5768,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -5792,6 +5786,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -6197,7 +6192,6 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "ios:home",
         "web:home"
       ]
     },
@@ -13500,13 +13494,6 @@
         "web:home"
       ]
     },
-    "home.stepFirstRecipe": {
-      "en-US": "Add your first recipe",
-      "pt-BR": "Cadastrar a primeira receita",
-      "destinos": [
-        "ios:home"
-      ]
-    },
     "home.stepFirstWorkout": {
       "en-US": "Add your first workout",
       "pt-BR": "Cadastrar o primeiro treino",
@@ -13620,17 +13607,6 @@
         "web:home"
       ]
     },
-    "home.nextMeal": {
-      "en-US": "Next meal · {meal}",
-      "pt-BR": "Próxima refeição · {meal}",
-      "parametros": [
-        "meal"
-      ],
-      "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
-      "destinos": [
-        "ios:home"
-      ]
-    },
     "home.mealLoadError": {
       "en-US": "Couldn't load the meal",
       "pt-BR": "Não foi possível carregar a refeição",
@@ -13640,13 +13616,6 @@
         "web:home"
       ]
     },
-    "home.workoutLoadError": {
-      "en-US": "Couldn't load the workout",
-      "pt-BR": "Não foi possível carregar o treino",
-      "destinos": [
-        "ios:home"
-      ]
-    },
     "home.noticesLoadError": {
       "en-US": "Couldn't load the notices",
       "pt-BR": "Não foi possível carregar os avisos",
@@ -13654,13 +13623,6 @@
         "android:home",
         "ios:home",
         "web:home"
-      ]
-    },
-    "home.stepsLoadError": {
-      "en-US": "Couldn't load the getting started steps",
-      "pt-BR": "Não foi possível carregar os primeiros passos",
-      "destinos": [
-        "ios:home"
       ]
     },
     "home.shortcutsTitle": {
@@ -14942,7 +14904,6 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home",
         "web:tasks",
         "web:calendar"
       ],
@@ -14965,7 +14926,6 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home",
         "web:tasks",
         "web:calendar"
       ],
@@ -15457,6 +15417,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ],
       "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
@@ -18735,7 +18696,6 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
-        "ios:home",
         "web:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
