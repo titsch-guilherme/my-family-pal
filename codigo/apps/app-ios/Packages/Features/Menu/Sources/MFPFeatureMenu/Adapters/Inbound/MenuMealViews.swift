@@ -22,9 +22,9 @@ func confirmTexts(_ c: MenuMealModel.Confirm, _ s: MenuMealModel.State) -> (titl
 /// "Repetir o jantar de segunda em".
 func repeatMealTitle(_ meal: MenuMeal) -> String { T.menuRepeatMealIn(MFmt.mealInText(meal.meal), MFmt.weekdayInText(meal.date)) }
 
-/// "Repetir em 1 dia", "Repetir em 2 dias".
+/// "Repetir em 1 dia", "Repetir em 2 dias". With no day chosen yet it is "1 dia", as on Android.
 func repeatButtonText(_ count: Int) -> String {
-    count == 1 ? T.menuRepeatInDays("1") : T.menuRepeatInDaysPlural(String(max(1, count)))
+    count <= 1 ? T.menuRepeatInDays("1") : T.menuRepeatInDaysPlural(String(count))
 }
 
 struct MenuMealView: View {

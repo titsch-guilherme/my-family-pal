@@ -52,7 +52,7 @@ private fun itemMeta(res: Resources, food: DailyFood): String {
 
 @Composable
 fun DailyFoodsRoute(memberId: String, viewModel: DailyFoodsViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId) { viewModel.load(memberId) }
+    LaunchedEffect(memberId) { viewModel.load(memberId, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()

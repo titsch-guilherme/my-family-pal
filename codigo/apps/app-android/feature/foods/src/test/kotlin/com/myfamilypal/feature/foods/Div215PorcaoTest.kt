@@ -38,4 +38,31 @@ class Div215PorcaoTest {
         assertEquals("serving", DiaryFormat.measureLabel(r, "serving", 1.0).lowercase())
         assertEquals("servings", DiaryFormat.measureLabel(r, "serving", 1.5))
     }
+
+    @Test @Config(qualifiers = "pt-rBR")
+    fun `(RF-ALI-ALIMENTO-021) DIV-2032 a medida do alimento com o nome de uma medida conhecida vai para o plural`() {
+        val r = res("pt-BR")
+        assertEquals("colher de chá", DiaryFormat.measureLabel(r, "colher de chá", 1.5))
+        assertEquals("colheres de chá", DiaryFormat.measureLabel(r, "colher de chá", 2.0))
+        assertEquals("colheres de chá", DiaryFormat.measureLabel(r, "teaspoon", 2.0))
+        // A name the family made up stays as written.
+        assertEquals("pote da vó", DiaryFormat.measureLabel(r, "pote da vó", 2.0))
+        // A whole word takes the plural and an abbreviation does not (DIV-2035).
+        assertEquals(listOf("escumadeiras", "un"), listOf("escumadeira", "un").map { DiaryFormat.measureLabel(r, it, 2.0) })
+    }
+
+    @Test @Config(qualifiers = "pt-rBR")
+    fun `(RF-ALI-ALIMENTO-010) DIV-2033 a onca fluida vai para o plural`() {
+        val r = res("pt-BR")
+        assertEquals("onça fluida", DiaryFormat.measureLabel(r, "fluid-ounce", 1.5))
+        assertEquals("onças fluidas", DiaryFormat.measureLabel(r, "fluid-ounce", 2.0))
+        assertEquals("grandes", DiaryFormat.measureLabel(r, "large", 2.0))
+    }
+
+    @Test @Config(qualifiers = "en-rUS")
+    fun `(RF-ALI-ALIMENTO-010) DIV-2033 fluid ounces and sizes in en-US`() {
+        val r = res("en-US")
+        assertEquals("fluid ounces", DiaryFormat.measureLabel(r, "fluid-ounce", 2.0))
+        assertEquals("large", DiaryFormat.measureLabel(r, "large", 2.0))
+    }
 }

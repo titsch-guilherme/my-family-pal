@@ -309,7 +309,18 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                 return@launch
             }
             val ctx = (r as MfpResult.Success).value
-            val member = diary.memberOf(ctx, memberId)
+            val member = when (val m = diary.memberOf(ctx, memberId)) {
+                is MfpResult.Failure -> {
+                    _state.value = Load.Failed(m.error)
+                    return@launch
+                }
+                is MfpResult.Success -> m.value
+            }
+            if (diary.left(ctx, memberId, member)) {
+                // They left the family: the food would be logged to the user, and this screen does not say whose it is (DIV-2148).
+                emit(FoodsEffect.Back)
+                return@launch
+            }
             val day = runCatching { LocalDate.parse(date) }.getOrDefault(diary.today())
             when (val d = diary.day(ctx, member, day)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(d.error)

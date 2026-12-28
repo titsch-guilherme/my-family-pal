@@ -16,8 +16,9 @@ import ViewInspector
         let s = try #require(m.content)
         #expect(repeatMealTitle(s.meal) == "Repetir o jantar de segunda em")
         #expect(m.repeatOptions.map(MFmt.dayLong).contains("Terça, 15"))
+        #expect(m.repeatDays.isEmpty && repeatButtonText(m.repeatDays.count) == "Repetir em 1 dia")  // nothing chosen yet
         m.toggleRepeatDay(tue)
-        #expect(repeatButtonText(m.repeatDays.count) == "Repetir em 1 dia")
+        #expect(repeatButtonText(m.repeatDays.count) == "Repetir em 1 dia" && repeatButtonText(2) == "Repetir em 2 dias")
         let notice = await m.repeatMeal()
         #expect(notice.map(noticeText) == "Refeição repetida em 1 dia.")
         return m

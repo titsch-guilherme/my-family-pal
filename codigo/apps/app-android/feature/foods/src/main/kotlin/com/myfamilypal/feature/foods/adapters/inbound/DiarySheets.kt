@@ -65,7 +65,7 @@ private fun scale(m: Macros, k: Double) = Macros(m.kcal * k, m.proteinG * k, m.c
 /** "Alterar registro" of one entry (RF-ALI-DIARIO-008 C01, C02): its own route, without the tab bar (prototype Diario `editar`). */
 @Composable
 fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: DiaryViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId, date) { viewModel.load(memberId, date) }
+    LaunchedEffect(memberId, date) { viewModel.load(memberId, date, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
@@ -90,10 +90,12 @@ fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: D
         }
         return
     }
-    val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.memberNames[entry.recordedBy] ?: entry.recordedBy
+    val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.authorName(entry.recordedBy)
+    val meal = DiaryFormat.mealName(LocalContext.current.resources, entry.meal)
+    val time = DiaryFormat.timeOf(entry.recordedAt)
     EditEntryScreen(
         entry,
-        stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(LocalContext.current.resources, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
+        if (who != null) stringResource(R.string.diary_entry_logged_by, meal, who, time) else "$meal · $time",
         editFood,
         busy,
         error,

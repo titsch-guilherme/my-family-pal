@@ -14,7 +14,7 @@ import Testing
         #expect(marina.macros.map(\.text) == ["Prot. 95%", "Carb. 82%", "Gord. 127%"])
         #expect(marina.macros.map(\.met) == [true, false, false])
         #expect(!marina.met)  // the calories are met, but not every macro (DEC-1954)
-        #expect(T.menuMacroMet == "Atendido")
+        #expect(spokenMacros(marina.macros) == "Atendido Prot. 95% · Carb. 82% · Gord. 127%")
     }
 
     @Test("[RF-ALI-CARDAPIO-003] C01 Cobertura do dia - Meta atendida só com as calorias e todos os macros da meta na faixa")
