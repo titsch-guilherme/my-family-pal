@@ -9395,6 +9395,164 @@
         "web:menu"
       ]
     },
+    "menu.clearNamedDay": {
+      "en-US": "Clear {day}",
+      "pt-BR": "Limpar {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.clearDayHint": {
+      "en-US": "Takes out the {count} meals of the day",
+      "pt-BR": "Tira as {count} refeições do dia",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.clearDayHintOne": {
+      "en-US": "Takes out the meal of the day",
+      "pt-BR": "Tira a refeição do dia",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.dayCleared": {
+      "en-US": "{day} has no meals now.",
+      "pt-BR": "{day} ficou sem refeições.",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.discardMenu": {
+      "en-US": "Discard the menu",
+      "pt-BR": "Descartar o cardápio",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.discardMenuHint": {
+      "en-US": "Deletes the week of {range}",
+      "pt-BR": "Apaga a semana de {range}",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.discarded": {
+      "en-US": "Menu for {range} discarded.",
+      "pt-BR": "Cardápio de {range} descartado.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.noMeal": {
+      "en-US": "No meal",
+      "pt-BR": "Sem refeição",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.chooseMeal": {
+      "en-US": "Choose",
+      "pt-BR": "Escolher",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.chooseMealNamed": {
+      "en-US": "Choose {meal}",
+      "pt-BR": "Escolher {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.clearDayTitle": {
+      "en-US": "Clear {day}?",
+      "pt-BR": "Limpar {day}?",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu",
+        "web:assistant"
+      ]
+    },
+    "menu.clearDayBody": {
+      "en-US": "The {count} meals of this day leave the family's menu. What is already in the diary stays there.",
+      "pt-BR": "As {count} refeições desse dia saem do cardápio da família. O que já está no diário continua lá.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.clearDayBodyOne": {
+      "en-US": "The meal of this day leaves the family's menu. What is already in the diary stays there.",
+      "pt-BR": "A refeição desse dia sai do cardápio da família. O que já está no diário continua lá.",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
+    "menu.clearDay": {
+      "en-US": "Clear the day",
+      "pt-BR": "Limpar o dia",
+      "destinos": [
+        "android:menu",
+        "web:menu",
+        "web:assistant"
+      ]
+    },
+    "menu.discardTitle": {
+      "en-US": "Discard the menu for {range}?",
+      "pt-BR": "Descartar o cardápio de {range}?",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu",
+        "web:assistant"
+      ]
+    },
+    "menu.discardBody": {
+      "en-US": "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.",
+      "pt-BR": "Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ]
+    },
     "menu.discard": {
       "en-US": "Discard",
       "pt-BR": "Descartar",

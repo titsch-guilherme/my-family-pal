@@ -46,6 +46,7 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
@@ -69,9 +70,12 @@ import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
 
 // The family's weekly menu (prototype Cardapio, states semana, vazio, gerar, gerando, rascunho, avisos, aprovar,
-// aprovado, duplicarSemana and semanaPassada) and today's menu (state hoje), as the web's WeekPage and TodayPage.
+// aprovado, duplicarSemana, semanaPassada, maisAcoes, limparDia, diaLimpo, descartar and descartado) and today's menu (state hoje), as the web's WeekPage and TodayPage.
 
 private enum class WeekSheet { Generate, Repeat, More }
+
+/** What is about to be taken out, and waits for the confirmation. */
+private enum class Removal { Day, Week }
 
 @Composable
 fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
@@ -102,6 +106,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
     val replace by vm.replace.collectAsStateWithLifecycle()
     var sheet by rememberSaveable { mutableStateOf<WeekSheet?>(null) }
     var approveOpen by rememberSaveable { mutableStateOf(false) }
+    var removing by rememberSaveable { mutableStateOf<Removal?>(null) }
     // While the scene of the wait is on, the week shows neither the menu before nor the one that arrived.
     val menu = (s?.menu as? Load.Ready)?.value?.takeIf { !s.generating }
     val actions = @Composable {
@@ -195,6 +200,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
         if (s == null || (s.menu is Load.Loading && !s.generating)) MenuLoading(MenuShape.Week)
     }
     if (s == null) return
+    val mealsToday = MenuRules.mealsOf(menu, s.day).size
 
     when (sheet) {
         WeekSheet.Generate -> GenerateSheet(s, menu, vm, onClose = { sheet = null }, onPlan = { sheet = null; vm.planWeek() }) { replaceIt, lateSnack ->
@@ -206,10 +212,37 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
             vm.repeatWeek(source, s.weekStart, false)
         }
         WeekSheet.More -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.nutrition_more_actions), closeLabel = stringResource(R.string.common_close)) {
-            SheetAction(MenuIcons.Swap, stringResource(R.string.menu_generate)) { sheet = WeekSheet.Generate }
-            SheetAction(MenuIcons.Copy, stringResource(R.string.menu_repeat_week)) { vm.loadPastWeeks(); sheet = WeekSheet.Repeat }
+            MfpList {
+                SheetAction(null, stringResource(R.string.menu_generate)) { sheet = WeekSheet.Generate }
+                SheetAction(null, stringResource(R.string.menu_repeat_week)) { vm.loadPastWeeks(); sheet = WeekSheet.Repeat }
+                if (mealsToday > 0) {
+                    SheetAction(
+                        null,
+                        stringResource(R.string.menu_clear_named_day, MenuFormat.dayInText(res, s.day)),
+                        meta = if (mealsToday == 1) stringResource(R.string.menu_clear_day_hint_one) else stringResource(R.string.menu_clear_day_hint, mealsToday.toString()),
+                    ) { sheet = null; removing = Removal.Day }
+                }
+                SheetAction(null, stringResource(R.string.menu_discard_menu), meta = stringResource(R.string.menu_discard_menu_hint, MenuFormat.weekRangeShort(res, s.weekStart)), danger = true) { sheet = null; removing = Removal.Week }
+            }
         }
         null -> Unit
+    }
+    removing?.let { what ->
+        val day = what == Removal.Day
+        MfpDialog(
+            title = if (day) stringResource(R.string.menu_clear_day_title, MenuFormat.dayInText(res, s.day)) else stringResource(R.string.menu_discard_title, MenuFormat.weekRangeShort(res, s.weekStart)),
+            body = when {
+                !day -> stringResource(R.string.menu_discard_body)
+                mealsToday == 1 -> stringResource(R.string.menu_clear_day_body_one)
+                else -> stringResource(R.string.menu_clear_day_body, mealsToday.toString())
+            },
+            confirm = stringResource(if (day) R.string.menu_clear_day else R.string.menu_discard),
+            dismiss = stringResource(R.string.common_cancel),
+            danger = true,
+            busy = busy,
+            onConfirm = { if (day) vm.clearDay { removing = null } else vm.discardMenu { removing = null } },
+            onDismiss = { removing = null },
+        )
     }
     if (approveOpen) {
         MfpDialog(
@@ -302,8 +335,22 @@ private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekV
     val dayMeals: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().semantics { contentDescription = MenuFormat.dayLong(res, s.day) }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             GroupHeading(if (relative != null && s.day != s.today) stringResource(R.string.menu_day_group, relative, MenuFormat.dayLong(res, s.day)) else dayLabel)
-            if (meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))
+            if (meals.isEmpty() && !s.canEdit) Note(stringResource(R.string.menu_no_meals_day))
             meals.forEach { m -> FamilyMealCard(m, s.context, onAdjust = if (s.canEdit) ({ vm.adjust(m) }) else null) }
+            // RN-ALI-CARDAPIO-024: a meal without a dish can be chosen again, whatever emptied it.
+            val empty = if (s.canEdit) MenuRules.plannedMeals(menu) - meals.map { it.meal }.toSet() else emptyList()
+            if (empty.isNotEmpty()) {
+                MfpList {
+                    empty.forEach { m ->
+                        val choose = stringResource(R.string.menu_choose_meal_named, MenuFormat.mealInText(res, m))
+                        MfpListItem(
+                            title = MenuFormat.mealName(res, m),
+                            meta = stringResource(R.string.menu_no_meal),
+                            trailing = { MfpButton(stringResource(R.string.menu_choose_meal), { vm.choose(m) }, Modifier.semantics { contentDescription = choose }, style = MfpButtonStyle.Text) },
+                        )
+                    }
+                }
+            }
         }
     }
     if (LocalConfiguration.current.screenWidthDp >= 840) {
