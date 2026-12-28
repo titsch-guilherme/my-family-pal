@@ -105,7 +105,7 @@ internal fun PlanDay(s: MenuPlanViewModel.State, plan: MenuPlan, vm: MenuPlanVie
                         meta = stringResource(if (choice != null) R.string.menu_plan_skipped else R.string.menu_plan_to_choose),
                         onClick = { if (choice != null) vm.swap(meal) else vm.openMeal(meal) },
                     )
-                    else -> OpenMeal(s, meal, copyFrom = sourceDay.takeIf { source != null }, onCopy = { sheet = DaySheet.Copy }, onAll = { sheet = DaySheet.All }, onPick = { vm.pick(meal, it) })
+                    else -> OpenMeal(s, meal, copyFrom = sourceDay.takeIf { source != null }, onCopy = { vm.refresh(); sheet = DaySheet.Copy }, onAll = { vm.refresh(); sheet = DaySheet.All }, onPick = { vm.pick(meal, it) })
                 }
             }
         }

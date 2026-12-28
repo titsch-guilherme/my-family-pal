@@ -281,9 +281,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Repetir café da manhã de segunda em"
     timeout: 15000
-- tapOn: "Terça, \\d+"
-- tapOn: "Quarta, \\d+"
-- tapOn: "Quinta, \\d+"
+- tapOn:
+    text: "Terça, \\d+"
+    below: "Repetir café da manhã de segunda em"
+- tapOn:
+    text: "Quarta, \\d+"
+    below: "Repetir café da manhã de segunda em"
+- tapOn:
+    text: "Quinta, \\d+"
+    below: "Repetir café da manhã de segunda em"
 - scrollUntilVisible:
     element: "Repetir em 3 dias"
     direction: DOWN
