@@ -2,7 +2,7 @@
 // params the scope relies on: `versions` always, `minVersion` and the item param for one item.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { NUTRITION_READ_SCOPES, nutritionReadScope } from '../nutrition/read-scopes.ts';
+import { COMMAND_SIDE_QUERIES, NUTRITION_READ_SCOPES, nutritionReadScope } from '../nutrition/read-scopes.ts';
 
 const DIR = new URL('../nutrition/queries/', import.meta.url);
 type Contract = { title: string; 'x-contract'?: { status?: string }; properties: { params: { properties: Record<string, unknown> } } };
@@ -15,7 +15,8 @@ const contracts = readdirSync(DIR)
 
 describe('ADR-0078 escopos de leitura das queries da alimentação (DEC-900)', () => {
   it('[ADR-0078] uma entrada por contrato de query, e nenhuma a mais', () => {
-    expect(Object.keys(NUTRITION_READ_SCOPES).sort()).toEqual(contracts.map((c) => c.title).sort());
+    // A query of the command side does not read the projection (ADR-0092).
+    expect([...Object.keys(NUTRITION_READ_SCOPES), ...COMMAND_SIDE_QUERIES].sort()).toEqual(contracts.map((c) => c.title).sort());
   });
 
   it.each(contracts.map((c) => [c.title, c] as const))('[ADR-0078] %s aceita os parâmetros de que o escopo depende', (title, contract) => {
