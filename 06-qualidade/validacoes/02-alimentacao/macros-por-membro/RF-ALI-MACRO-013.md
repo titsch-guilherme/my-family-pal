@@ -72,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 O cardápio desconta da meta | ios | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o app só mostra o que ele devolve | — | — | — |
 | C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C04 Tirar um alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E9 | passou |
 
 ## 2. Execuções
 
@@ -87,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-25 | `67cca4d92` | Local (Vitest) | passou | revisão do PR 686, com a main dos PRs 444, 673, 675, 677 e 679: command-side (405) e query-side (333) do `servico-alimentacao`, módulos `foods` (217) e `menu` (101) do web-app |
 | E7 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E8 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
+| E9 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

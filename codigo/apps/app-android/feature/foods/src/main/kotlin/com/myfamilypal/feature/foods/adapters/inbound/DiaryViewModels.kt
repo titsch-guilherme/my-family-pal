@@ -90,7 +90,8 @@ class DiaryViewModel @Inject constructor(
         return false
     }
 
-    fun load(memberId: String?, date: String?) {
+    /** [onlyThisMember]: the screen does not let choose whose diary it is, so it closes when that member left the family (DIV-2148). */
+    fun load(memberId: String?, date: String?, onlyThisMember: Boolean = false) {
         val logged = changes.takeDay()
         if (asked == memberId to date) {
             val day = current()
@@ -101,19 +102,41 @@ class DiaryViewModel @Inject constructor(
             }
             // Back on the diary: the menu, the targets or another member may have changed the day meanwhile (as the web).
             refresh(quiet = true)
+            if (!onlyThisMember) checkMember()
             return
         }
         asked = memberId to date
         _state.value = Load.Loading
         viewModelScope.launch {
-            when (val r = useCases.context()) {
+            val r = useCases.context()
+            // Another member or day was asked for meanwhile: this answer is late (DIV-2123).
+            if (asked != memberId to date) return@launch
+            when (r) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val today = diary.today()
                     val day = runCatching { date?.let(LocalDate::parse) }.getOrNull() ?: today
-                    open(Day(r.value, diary.memberOf(r.value, memberId), day, today, diary.now(), Load.Loading))
+                    when (val member = diary.memberOf(r.value, memberId)) {
+                        is MfpResult.Failure -> _state.value = Load.Failed(member.error)
+                        is MfpResult.Success -> if (onlyThisMember && diary.left(r.value, memberId, member.value)) {
+                            emit(FoodsEffect.Back)
+                        } else {
+                            open(Day(r.value, member.value, day, today, diary.now(), Load.Loading))
+                        }
+                    }
                 }
             }
+        }
+    }
+
+    /** Another member's diary, back on the screen: when they left the family meanwhile, the user's own opens (DIV-2148). */
+    private fun checkMember() {
+        val day = current()?.takeIf { !it.self } ?: return
+        viewModelScope.launch {
+            val context = (useCases.context() as? MfpResult.Success)?.value ?: return@launch
+            val member = (diary.memberOf(context, day.memberId) as? MfpResult.Success)?.value ?: return@launch
+            val now = current()?.takeIf { it.memberId == day.memberId } ?: return@launch
+            if (member != day.memberId) open(now.copy(context = context, memberId = member, diary = Load.Loading, favorites = emptySet()))
         }
     }
 
@@ -132,7 +155,11 @@ class DiaryViewModel @Inject constructor(
     fun go(date: LocalDate? = null, memberId: String? = null) {
         val day = current() ?: return
         clearError()
-        val member = memberId?.let { diary.memberOf(day.context, it) } ?: day.memberId
+        val member = when (val m = diary.memberOf(day.context, memberId ?: day.memberId)) {
+            is MfpResult.Success -> m.value
+            // The list of members was not read with the diary: read it again instead of showing the wrong person.
+            is MfpResult.Failure -> return load(memberId, (date ?: day.date).toString())
+        }
         // The favorites are of one member: another one starts without them until their own answer.
         val favorites = if (member == day.memberId) day.favorites else emptySet()
         open(day.copy(date = date ?: day.date, memberId = member, diary = Load.Loading, favorites = favorites))

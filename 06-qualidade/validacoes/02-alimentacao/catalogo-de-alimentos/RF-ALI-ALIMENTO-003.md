@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento003Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento003Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-003.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Detalhes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/WhoLeftTheFamilyTest.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -74,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

@@ -97,7 +97,6 @@ export const PT_BR = {
     previousEntries: (count: number, measure: string) => `Os ${count} registros anteriores de ${measure} aparecem no histórico do objetivo.`,
     create: 'Criar objetivo',
     created: (name: string) => `Objetivo criado: ${name}.`,
-    updated: 'Objetivo atualizado.',
     editTitle: 'Editar objetivo',
     actionEdit: 'Editar nome, alvo ou prazo',
     complete: 'Concluir',
@@ -204,7 +203,6 @@ export const PT_BR = {
     deleteBody: (value: string) => `${value} sai do histórico, e o andamento do objetivo é recalculado.`,
     recorded: (value: string) => `Registro salvo. Faltam ${value} para o alvo.`,
     recordedNoGoal: 'Registro salvo.',
-    entryDeleted: 'Registro excluído.',
     goalOverline: (type: string) => `Objetivo · ${type}`,
   },
   assessment: {
@@ -381,7 +379,6 @@ export const EN_US: Texts = {
     previousEntries: (count: number, measure: string) => `The ${count} earlier ${measure} entries appear in the goal's history.`,
     create: 'Create goal',
     created: (name: string) => `Goal created: ${name}.`,
-    updated: 'Goal updated.',
     editTitle: 'Edit goal',
     actionEdit: 'Edit name, target or deadline',
     complete: 'Complete',
@@ -488,7 +485,6 @@ export const EN_US: Texts = {
     deleteBody: (value: string) => `${value} will be removed from the history, and the goal's progress will be recalculated.`,
     recorded: (value: string) => `Entry saved. ${value} to go.`,
     recordedNoGoal: 'Entry saved.',
-    entryDeleted: 'Entry deleted.',
     goalOverline: (type: string) => `Goal · ${type}`,
   },
   assessment: {

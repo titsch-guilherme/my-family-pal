@@ -89,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Lista vazia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C04 Dependente com conta usa a lista | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C05 Sem conexão | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C05 Sem conexão | and | unidade | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/session/ForgettingFamilyGatewayTest.kt` | Local (JVM, Gradle) | E11 | passou |
 
 ## 2. Execuções
 
@@ -106,6 +107,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-25 | `f5f123be5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#741; suíte `unit-jvm` do 02 com 2792 testes; teste novo da cópia apagada para quem trocou de família. O protótipo do Cardápio só ganhou as marcas de meta atendida (rodada r28), sem mudar a lista |
 | E9 | 2026-12-25 | `579f91213` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#741; módulo `menu` do web-app 112 de 112, com o protótipo do Cardápio da rodada r28 |
 | E10 | 2026-12-25 | `671c8f345` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; pacote `Menu` do app-ios 96 de 96 |
+| E11 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

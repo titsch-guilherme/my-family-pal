@@ -434,7 +434,7 @@ enum T {
     static var summaryUpdateAction: String { pick("Atualizar treino", "Update workout") }
     static var summarySaveNewAction: String { pick("Salvar treino novo", "Save new workout") }
     static var summaryWorkoutUpdated: String { pick("Treino atualizado.", "Workout updated.") }
-    static var summaryWorkoutChanged: String { pick("O treino mudou depois que esta sessão começou. Nada foi atualizado.", "The workout changed after this session started. Nothing was updated.") }
+    static var summaryWorkoutChanged: String { pick("O treino mudou depois desta sessão. Nada foi atualizado.", "The workout changed after this session. Nothing was updated.") }
     static var summarySaveAsNew: String { pick("Salvar como treino novo", "Save as a new workout") }
     static var summarySaveAsNewHelp: String { pick("Entra na sua lista de treinos com os exercícios e as séries de hoje", "It's added to your workouts with today's exercises and sets") }
     static var datePickerToday: String { pick("Hoje", "Today") }
