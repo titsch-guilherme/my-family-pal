@@ -26,9 +26,10 @@ const NotFound = () => <EmptyState title={t.ops.notFoundTitle} body={t.ops.notFo
 function ModuleHosts(props: { readonly children?: ReactNode }) {
   const operator = useOperator();
   const canChange = hasAnyRole(operator, ['platform-admin']);
-  const assistantCard = ({ familyId, name, reason, members }: OpenFamily) => (
+  const assistantCard = ({ familyId, name, reason, keepReason, members }: OpenFamily) => (
     <AssistantFamilyCard
       canChange={canChange}
+      onLeaving={keepReason}
       family={{
         familyId,
         familyName: name,
@@ -37,9 +38,11 @@ function ModuleHosts(props: { readonly children?: ReactNode }) {
       }}
     />
   );
-  const mcpAccessCard = ({ reason, ...user }: OpenUser) => <MemberMcpAccessCard canChange={canChange} by={operator.name} user={{ ...user, reason: { category: reason.kind, text: reason.text } }} />;
+  const mcpAccessCard = ({ reason, keepReason, ...user }: OpenUser) => (
+    <MemberMcpAccessCard canChange={canChange} by={operator.name} onLeaving={keepReason} user={{ ...user, reason: { category: reason.kind, text: reason.text } }} />
+  );
   return (
-    <UsersFamiliesHostProvider readOnly={!hasAnyRole(operator, ['platform-admin', 'support'])} assistantCard={assistantCard} mcpAccessCard={mcpAccessCard}>
+    <UsersFamiliesHostProvider operatorId={operator.id} readOnly={!hasAnyRole(operator, ['platform-admin', 'support'])} assistantCard={assistantCard} mcpAccessCard={mcpAccessCard}>
       {props.children}
     </UsersFamiliesHostProvider>
   );
