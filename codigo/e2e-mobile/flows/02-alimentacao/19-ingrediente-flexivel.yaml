@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014] 19 ingrediente flexível"
+name: "[RF-ALI-RECEITA-012][RF-ALI-CARDAPIO-014][RF-ALI-CARDAPIO-015][RF-ALI-CARDAPIO-017] 19 ingrediente flexível"
 tags:
   - 02-alimentacao
   - and
@@ -15,6 +15,7 @@ onFlowComplete:
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-ALI-RECEITA-012 · C01, C02, C03, C04 e C05
 #   RF-ALI-CARDAPIO-014 · C01, C07, C08, C09 e C10
+# O nome cita também RF-ALI-CARDAPIO-015 e 017, que a jornada prova no Android com o PR 976. A matriz diz o que vale em cada um.
 #
 # A receita rende 2 porções: 50 g de arroz e 120 g de frango em cada uma.
 
@@ -104,7 +105,7 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Frango com arroz"
 - runFlow: ../../subflows/fechar-teclado.yaml
-# No iPhone o toque já caiu na categoria de baixo, "Lanches": espera a tela parar e, se ela ficou marcada, troca.
+# No iPhone o toque já caiu na categoria de baixo, "Lanches": espera a tela parar e, se ela ficou marcada, registra e troca.
 - runFlow:
     when:
       platform: iOS
@@ -118,6 +119,8 @@ onFlowComplete:
         text: "Lanches"
         checked: true
     commands:
+      - takeScreenshot: ${PLAT}-e2e-02-19-contorno-lanches
+      - evalScript: ${console.log('CONTORNO DA CATEGORIA, o toque em Almoço e jantar marcou Lanches, categoria trocada')}
       - waitForAnimationToEnd
       - tapOn: "Lanches"
       - tapOn: "Almoço e jantar"

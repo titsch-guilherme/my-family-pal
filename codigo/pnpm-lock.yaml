@@ -1869,6 +1869,9 @@ importers:
 
   servicos/mcp-membros:
     dependencies:
+      '@aws-sdk/client-lambda':
+        specifier: 3.1185.0
+        version: 3.1185.0
       '@aws-sdk/lib-dynamodb':
         specifier: 3.1185.0
         version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
@@ -2143,6 +2146,9 @@ importers:
         specifier: 3.1185.0
         version: 3.1185.0
       '@aws-sdk/client-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/client-kms':
         specifier: 3.1185.0
         version: 3.1185.0
       '@aws-sdk/client-secrets-manager':
@@ -2538,6 +2544,10 @@ packages:
 
   '@aws-sdk/client-kms@3.1185.0':
     resolution: {integrity: sha512-EmpIbNXuXozgynXKSJXZEBLQqHGIj47Q4jhHKyopl0DqWOJc6WLeclxzS4K9tX5IYDHMO2AAsONnHkJakCJOIg==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/client-lambda@3.1185.0':
+    resolution: {integrity: sha512-vRb8EsnyOgc6HPB9c3x/Zi9aCac+xDMz0G0I62GonvGAhLo4ckWwNW2Iomb2BIRDNHaaicwecx+1FZ2+5rNVvg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-s3@3.1185.0':
@@ -5669,6 +5679,17 @@ snapshots:
       tslib: 2.9.1
 
   '@aws-sdk/client-kms@3.1185.0':
+    dependencies:
+      '@aws-sdk/core': 3.982.2
+      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.43.3
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
+      tslib: 2.9.1
+
+  '@aws-sdk/client-lambda@3.1185.0':
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/credential-provider-node': 3.972.101

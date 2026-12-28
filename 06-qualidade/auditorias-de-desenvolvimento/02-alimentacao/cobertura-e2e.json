@@ -1936,8 +1936,7 @@
       "cenario": "C02",
       "titulo": "Já adicionado",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "28-alimento-no-cardapio"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
@@ -2723,8 +2722,7 @@
       "cenario": "C01",
       "titulo": "Marcar as refeições de um alimento da família",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "28-alimento-no-cardapio"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -2747,8 +2745,7 @@
       "cenario": "C02",
       "titulo": "Marcar um alimento do catálogo base",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "28-alimento-no-cardapio"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -2771,8 +2768,7 @@
       "cenario": "C03",
       "titulo": "O cardápio usa o alimento nas refeições marcadas",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "28-alimento-no-cardapio"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-019",
@@ -4380,8 +4376,7 @@
       "cenario": "C05",
       "titulo": "Trocar um item (decidido em 2026-12-16, DEC-526)",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "28-alimento-no-cardapio"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -6781,8 +6776,7 @@
       "cenario": "C01",
       "titulo": "Marcar um alimento do dia a dia",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "25-alimentos-do-dia-a-dia"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -6829,8 +6823,7 @@
       "cenario": "C03",
       "titulo": "Membro sem meta",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "25-alimentos-do-dia-a-dia"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-MACRO-013",
