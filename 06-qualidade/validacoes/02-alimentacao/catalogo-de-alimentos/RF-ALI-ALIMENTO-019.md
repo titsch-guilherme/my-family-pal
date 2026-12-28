@@ -115,7 +115,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2026-12-25 | `5981b695` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#755, sobre o contrato do PR 754 (aviso `targets-changed`): `servico-alimentacao` com 423 testes no command-side e 345 no query-side; web, foods 242 e menu 123 |
 | E20 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço, RF-ALI-ALIMENTO-021): os contratos do composto ganharam o campo opcional `servings`; command-side (430) e query-side (346) do `servico-alimentacao` |
 | E21 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 e `Menu` 101 de 101 do app-ios |
-| E22 | 2026-12-28 | `9a91fa2a6` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#NUMERO-DO-PR; serviço com o ingrediente flexível e a prévia do dia: command-side 481 e query-side 357 |
+| E22 | 2026-12-28 | `9a91fa2a6` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#966; serviço com o ingrediente flexível e a prévia do dia: command-side 481 e query-side 357 |
 
 ## 3. RNF verificados junto
 
