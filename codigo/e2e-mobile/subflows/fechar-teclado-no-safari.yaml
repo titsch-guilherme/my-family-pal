@@ -1,0 +1,23 @@
+# iOS: espera o teclado do Safari voltar, se ele sumiu enquanto o Maestro digitava, e o fecha pela tecla "OK" da barra dele.
+# O "OK" tocado com o teclado ainda subindo não o fecha (README, "Login pelo Safari no iOS"): toca mais uma única vez.
+appId: ${APP_ID}
+name: fechar o teclado no Safari
+---
+- extendedWaitUntil:
+    visible: "OK"
+    timeout: 3000
+    optional: true
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "OK"
+    commands:
+      - tapOn: "OK"
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "OK"
+    commands:
+      - evalScript: ${console.log('CONTORNO DO TECLADO, o OK não fechou o teclado no Safari, novo toque (1 vez)')}
+      - tapOn: "OK"
+      - waitForAnimationToEnd
