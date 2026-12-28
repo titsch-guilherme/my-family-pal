@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -121,15 +123,28 @@ internal fun FoodDiary.menuOf(entry: DiaryEntry): Dish? = plannedMeals.takeIf { 
 /** Where the last ingredient was about to leave the dish, which it cannot (RF-ALI-DIARIO-019 C13). */
 private enum class Refused { Bars, Others }
 
+private class LatestDish(var dish: Dish)
+
 /** [inSheet]: one after the other; on a page, a panel for the bars and one for the others. */
 @Composable
 internal fun DishIngredients(dish: Dish, onChange: (Dish) -> Unit, inSheet: Boolean = false, planned: PlannedDish? = null) {
     var refused by remember { mutableStateOf<Refused?>(null) }
-    fun change(from: Refused, foodId: String, amount: Double) {
-        val next = dish.withAmounts(listOf(IngredientAmount(foodId, amount)))
-        refused = if (next == null) from else null
-        if (next != null) onChange(next)
+    val focus = LocalFocusManager.current
+    // One tap may bring two changes before the screen is drawn again: the zero of the field that loses the focus and the
+    // tap itself. The second starts from the first.
+    val latest = remember { LatestDish(dish) }.also { it.dish = dish }
+    fun update(next: Dish) {
+        if (next == latest.dish) return
+        latest.dish = next
+        onChange(next)
     }
+    fun change(from: Refused, foodId: String, amount: Double) {
+        val next = latest.dish.withAmounts(listOf(IngredientAmount(foodId, amount)))
+        refused = if (next == null) from else null
+        update(next ?: latest.dish.copy(leaving = null))
+    }
+    // The field that said zero left the screen with the dish, as when "Trocar" opens over it.
+    LaunchedEffect(Unit) { update(latest.dish.settled) }
     val refusal: @Composable (Refused) -> Unit = { from ->
         if (refused == from) {
             Note(stringResource(if (inSheet) R.string.diary_uncheck_dish_instead else R.string.diary_keep_one_ingredient), Modifier.semantics { liveRegion = LiveRegionMode.Assertive })
@@ -151,9 +166,12 @@ internal fun DishIngredients(dish: Dish, onChange: (Dish) -> Unit, inSheet: Bool
             ingredients = others,
             refusal = { refusal(Refused.Others) },
             onAmount = { foodId, amount -> change(Refused.Others, foodId, amount) },
+            onZero = { foodId, zero -> if (zero) update(latest.dish.copy(leaving = foodId)) else if (latest.dish.leaving == foodId) update(latest.dish.copy(leaving = null)) },
             onReset = {
+                // What is being typed goes too: the fields show the recipe again.
+                focus.clearFocus()
                 refused = null
-                onChange(dish.backToRecipe())
+                update(latest.dish.backToRecipe())
             },
         )
     }
@@ -213,10 +231,16 @@ private fun changesText(res: Resources, ingredients: List<DishIngredient>): Stri
 }
 
 @Composable
-private fun OtherIngredients(title: String, ingredients: List<DishIngredient>, refusal: @Composable () -> Unit, onAmount: (String, Double) -> Unit, onReset: () -> Unit) {
+private fun OtherIngredients(title: String, ingredients: List<DishIngredient>, refusal: @Composable () -> Unit, onAmount: (String, Double) -> Unit, onZero: (String, Boolean) -> Unit, onReset: () -> Unit) {
     val res = LocalContext.current.resources
     val c = MfpTheme.colors
     var open by remember { mutableStateOf(false) }
+    val focus = LocalFocusManager.current
+    // Closing leaves the field, so the closed line counts the zero typed in it.
+    val show = { next: Boolean ->
+        if (!next) focus.clearFocus()
+        open = next
+    }
     val changes = changesText(res, ingredients)
     val turn by animateFloatAsState(if (open) 180f else 0f, label = "others")
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -224,8 +248,8 @@ private fun OtherIngredients(title: String, ingredients: List<DishIngredient>, r
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
-                .clickable(role = Role.Button) { open = !open }
-                .semantics { if (open) collapse { open = false; true } else expand { open = true; true } }
+                .clickable(role = Role.Button) { show(!open) }
+                .semantics { if (open) collapse { show(false); true } else expand { show(true); true } }
                 .padding(vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -238,7 +262,7 @@ private fun OtherIngredients(title: String, ingredients: List<DishIngredient>, r
         }
         if (open) {
             Column {
-                ingredients.forEach { i -> key(i.foodId, FoodUnits.us) { OtherIngredient(i) { onAmount(i.foodId, it) } } }
+                ingredients.forEach { i -> key(i.foodId, FoodUnits.us) { OtherIngredient(i, onZero = { onZero(i.foodId, it) }) { onAmount(i.foodId, it) } } }
             }
             Note(stringResource(R.string.diary_only_this_entry))
         }
@@ -251,7 +275,7 @@ private fun OtherIngredients(title: String, ingredients: List<DishIngredient>, r
 }
 
 @Composable
-private fun OtherIngredient(i: DishIngredient, onAmount: (Double) -> Unit) {
+private fun OtherIngredient(i: DishIngredient, onZero: (Boolean) -> Unit, onAmount: (Double) -> Unit) {
     val res = LocalContext.current.resources
     Box(Modifier.fillMaxWidth().height(1.dp).background(MfpTheme.colors.borderDefault))
     Row(Modifier.fillMaxWidth().heightIn(min = 51.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -272,6 +296,7 @@ private fun OtherIngredient(i: DishIngredient, onAmount: (Double) -> Unit) {
                 unit = format.unit(i.amount),
                 label = stringResource(R.string.diary_amount_of_ingredient, FoodsFormat.lowerFirst(i.name)),
                 onValueChange = onAmount,
+                onZero = onZero,
             )
         }
     }

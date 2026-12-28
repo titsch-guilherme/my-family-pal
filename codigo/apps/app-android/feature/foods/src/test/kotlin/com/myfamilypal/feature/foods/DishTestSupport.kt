@@ -10,6 +10,7 @@ import java.time.LocalDate
 
 internal const val CURRY = "receita-frango-ao-curry-com-arroz"
 internal const val RICE = "alimento-arroz-branco-cru"
+internal const val COCONUT = "alimento-leite-de-coco"
 internal const val CREAM = "alimento-creme-de-leite"
 internal const val SUGAR = "alimento-acucar"
 

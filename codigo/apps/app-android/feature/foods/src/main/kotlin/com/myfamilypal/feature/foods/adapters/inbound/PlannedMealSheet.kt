@@ -30,6 +30,7 @@ import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.MfpTrackChanged
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryRules
@@ -90,6 +91,10 @@ private data class Line(
         get() = if (amount == null) adjusted else adjusted?.at(amount * (swap?.measures?.firstOrNull { it.measureId == measureId }?.baseAmount ?: 1.0))
     val values get() = dish?.takeIf { amount != null }?.values ?: Macros(kcalPerUnit * (amount ?: 0.0), 0.0, 0.0, 0.0)
     val kcal get() = values.kcal
+
+    /** Whether it is no longer what the menu brought (RN-APP-TELA-006). */
+    val touched get() = swap != null || !checked || amount != plan.portion || changes.isNotEmpty()
+    private val changes get() = start?.let { dish?.settled?.changesFrom(it) }.orEmpty()
     val valid get() = if (swap != null) amount != null && amount <= MAX_QUANTITY else DiaryRules.validServings(amount)
 
     fun typed(text: String) = copy(quantity = text, amount = DiaryFormat.parseQuantity(text)?.let { FoodUnits.storedQuantity(it, measureId) })
@@ -111,7 +116,7 @@ private data class Line(
 
     fun record(res: Resources): PlannedRecord {
         val q = amount ?: 0.0
-        val changed = start?.let { dish?.changesFrom(it) }.orEmpty()
+        val changed = changes
         return when {
             swap == null -> PlannedRecord(name, DiaryFormat.plannedPortion(res, q, plan.serving), servings = q.takeIf { it != plan.portion }, ingredientAmounts = changed)
             !swap.food -> PlannedRecord(name, DiaryFormat.plannedPortion(res, q), replacement = LogItem.Recipe(swap.id, q), ingredientAmounts = changed)
@@ -166,7 +171,7 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (chosen.any { it.adjusted?.hasFlexible == true }) DaySummaryCompact(chosen.fold(diary) { day, line -> day.with(line.values) }, inSheet = true)
             if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-            lines.forEachIndexed { i, line -> PlannedLine(line, memberName, tried, onChange = { next -> change(i) { next } }, onSwap = { swapping = i }) }
+            lines.forEachIndexed { i, line -> PlannedLine(line, memberName, tried, onChange = { next -> change(i, next) }, onSwap = { swapping = i }) }
             MfpButton(stringResource(R.string.diary_log_all), {
                 tried = true
                 if (chosen.all { it.valid }) actions.logPlanned(meal, chosen.map { it.record(res) }, onClose)
@@ -176,14 +181,15 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
 }
 
 @Composable
-private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChange: (Line) -> Unit, onSwap: () -> Unit) {
+private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChange: ((Line) -> Line) -> Unit, onSwap: () -> Unit) {
     val res = LocalContext.current.resources
     val swap = line.swap
     val kcal = DiaryFormat.kcal(line.kcal)
+    MfpTrackChanged(line.touched)
     MfpCheckbox(
         line.name,
         line.checked,
-        { onChange(line.copy(checked = it)) },
+        { checked -> onChange { it.copy(checked = checked) } },
         description = if (swap != null) stringResource(R.string.diary_instead_of, line.plan.recipeName, kcal) else stringResource(R.string.diary_from_menu_item, kcal),
     )
     if (!line.checked) return
@@ -192,7 +198,7 @@ private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChang
         MfpField(
             label = stringResource(R.string.diary_quantity),
             value = line.quantity,
-            onValueChange = { onChange(line.typed(it)) },
+            onValueChange = { text -> onChange { it.typed(text) } },
             kind = MfpFieldKind.Decimal,
             error = if (tried && !line.valid) stringResource(if (swap != null) R.string.add_food_quantity_invalid else R.string.diary_servings_invalid) else null,
             modifier = Modifier.width(120.dp),
@@ -202,12 +208,12 @@ private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChang
         } else {
             listOf(SERVING to DiaryFormat.plannedUnit(res, if (swap == null) line.plan.serving else null))
         }
-        PickerField(stringResource(R.string.nutrition_measure), line.measureId, options, onPick = { onChange(line.measuredIn(it)) }, Modifier.weight(1f))
+        PickerField(stringResource(R.string.nutrition_measure), line.measureId, options, onPick = { measure -> onChange { it.measuredIn(measure) } }, Modifier.weight(1f))
     }
     if (swap != null) Note(stringResource(R.string.diary_swap_suggested))
     line.dish?.let { dish ->
         key(swap?.id) {
-            DishIngredients(dish, { onChange(line.copy(adjusted = it)) }, inSheet = true, planned = line.start?.takeIf { swap == null }?.let { PlannedDish(it, memberName) })
+            DishIngredients(dish, { next -> onChange { it.copy(adjusted = next) } }, inSheet = true, planned = line.start?.takeIf { swap == null }?.let { PlannedDish(it, memberName) })
         }
     }
     val swapFor = stringResource(R.string.diary_swap_for, line.name)

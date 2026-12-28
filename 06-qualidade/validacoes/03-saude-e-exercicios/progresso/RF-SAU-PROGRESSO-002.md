@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-PROGRESSO-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-PROGRESSO-002 Ver histórico e gráfico de progresso
@@ -24,8 +24,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Lista` | `248f27e82b2b2638` | E2 |
 | Cenário | `Poucos dados` | `6d144b6286f740be` | E2 |
 | RN | `RN-SAU-PROGRESSO-005` | `150ab7132407c802` | E2 |
-| Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `d0f2c8a6a6515653` | E19 |
-| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` | E19 |
+| Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `f3935e3109010ee7` | E24 |
+| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E24 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -51,24 +51,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Gráfico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
-| C01 Gráfico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C01 Gráfico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E17 | passou |
-| C02 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
-| C02 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C02 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E17 | passou |
-| C03 Poucos dados | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
-| C03 Poucos dados | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C01 Gráfico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
-| C02 Lista | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
-| C03 Poucos dados | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
-| C03 Poucos dados | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E17 | passou |
-| C01 Gráfico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E20 | passou |
-| C02 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E20 | passou |
-| C03 Poucos dados | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E20 | passou |
-| C01 Gráfico | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
-| C02 Lista | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
-| C03 Poucos dados | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
+| C01 Gráfico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E21 | passou |
+| C01 Gráfico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C01 Gráfico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E22 | passou |
+| C02 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E21 | passou |
+| C02 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C02 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E22 | passou |
+| C03 Poucos dados | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E21 | passou |
+| C03 Poucos dados | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C01 Gráfico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C02 Lista | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C03 Poucos dados | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C03 Poucos dados | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E22 | passou |
+| C01 Gráfico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Poucos dados | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E23 | passou |
+| C01 Gráfico | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Lista | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C03 Poucos dados | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
 
 ## 2. Execuções
 
@@ -96,6 +96,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-26 | `d42ec084b` | CI ci-app-android (JVM, na `main`) | passou | [run 51869303169](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51869303169); todos os módulos, antes deste PR, que não muda o Android |
 | E19 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262, Goals 104; os contratos, a tela e os componentes deste RF não mudaram desde então; o app teve só ajustes de leitura (ADR-0078) e não foi rodado de novo |
 | E20 | 2026-12-26 | `e51367787` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 165, core 134, snapshots 94; 328 capturas da tela refeitas e comparadas com o protótipo |
+| E21 | 2026-12-28 | `7c43b2fb9b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#974, na revisão: servico-saude query-side 185, com `goalIds` em GetProgressHistory |
+| E22 | 2026-12-28 | `626b44ff87` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#981, na revisão: web goals 179, com `goalIds` e a tela da r41 |
+| E23 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
+| E24 | 2026-12-28 | `bfd18e1b2f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#988: app-android unit-jvm 1206; capturas de objetivos e progresso refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -117,6 +121,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-26 | só sau: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/Progresso` falta em and, ios; Componente `Card` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em and, ios | C01, C02, C03 | — | E16 |
 | V8 | 2026-12-26 | só and: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios; Componente `Card` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em and, ios | C01, C02, C03 | — | E18 |
 | V9 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em ios; Tela `saude-e-exercicios/Progresso` falta em ios; Componente `Card` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E19 |
+| V10 | 2026-12-28 | só sau: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` d0f2c8a6→f3935e31; Tela `saude-e-exercicios/Progresso` 9f43ec4e→9c383552 | C01, C02, C03 | — | E21 |
+| V11 | 2026-12-28 | só web: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02, C03 | — | E22 |
+| V12 | 2026-12-28 | só ios: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | — | C01: a tela da r41 passou neste app na E23, do PR 955, e o contrato só ganhou goalIds, campo opcional que a leitura do histórico no iPhone ainda ignora; C02: a tela da r41 passou neste app na E23, do PR 955, e o contrato só ganhou goalIds, campo opcional que a leitura do histórico no iPhone ainda ignora; C03: a tela da r41 passou neste app na E23, do PR 955, e o contrato só ganhou goalIds, campo opcional que a leitura do histórico no iPhone ainda ignora | E23 |
+| V13 | 2026-12-28 | só and: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and; Tela `saude-e-exercicios/Progresso` falta em and | C01, C02, C03 | — | E24 |
 
 ## 5. Critérios retirados
 

@@ -45,8 +45,12 @@ data class IngredientAmount(val foodId: String, val amount: Double)
 /** The ingredients a dish lists: the first [shown] always, the others after "Mais N ingredientes". */
 data class ListedIngredients(val list: List<DishIngredient>, val shown: Int)
 
-/** [portion] is what the ingredients are for: the servings of a recipe, or the g or mL of a composite food. */
-data class Dish(val portion: Double, val ingredients: List<DishIngredient>) {
+/**
+ * [portion] is what the ingredients are for: the servings of a recipe, or the g or mL of a composite food. [leaving] is the
+ * ingredient whose field says zero while it is still being typed: it may be the start of "0,5", so it only leaves the dish
+ * when the field is left or the dish is saved ([settled]).
+ */
+data class Dish(val portion: Double, val ingredients: List<DishIngredient>, val leaving: String? = null) {
     val values get() = ingredients.fold(Macros.Zero) { sum, i -> sum + i.values }
     val hasFlexible get() = ingredients.any { it.flexible }
 
@@ -54,17 +58,20 @@ data class Dish(val portion: Double, val ingredients: List<DishIngredient>) {
     fun at(portion: Double): Dish {
         if (portion == this.portion) return this
         val k = portion / this.portion
-        return Dish(portion, ingredients.map { it.copy(recipeAmount = it.recipeAmount * k, amount = it.amount * k, recipeValues = it.recipeValues * k) })
+        return copy(portion = portion, ingredients = ingredients.map { it.copy(recipeAmount = it.recipeAmount * k, amount = it.amount * k, recipeValues = it.recipeValues * k) })
     }
 
     /** The dish with these amounts, or null when nothing would be left in it (RN-ALI-DIARIO-022). */
     fun withAmounts(amounts: List<IngredientAmount>): Dish? {
         val next = ingredients.map { i -> i.copy(amount = amounts.firstOrNull { it.foodId == i.foodId }?.amount ?: i.amount) }
-        return copy(ingredients = next).takeIf { next.any { it.eaten } }
+        return copy(ingredients = next, leaving = leaving?.takeIf { id -> amounts.none { it.foodId == id } }).takeIf { next.any { it.eaten } }
     }
 
+    /** What is saved: a button does not take the focus from the field, so the zero in it counts here. The last ingredient stays. */
+    val settled: Dish get() = if (leaving == null) this else withAmounts(listOf(IngredientAmount(leaving, 0.0))) ?: copy(leaving = null)
+
     /** "Voltar à receita": the ingredients that are not flexible, each back to the recipe's amount. */
-    fun backToRecipe() = copy(ingredients = ingredients.map { if (it.flexible) it else it.copy(amount = it.recipeAmount) })
+    fun backToRecipe() = copy(ingredients = ingredients.map { if (it.flexible) it else it.copy(amount = it.recipeAmount) }, leaving = null)
 
     /** What to send: the ingredients that differ from what the service would record on its own, which is [start] at this portion. */
     fun changesFrom(start: Dish): List<IngredientAmount> = ingredients.zip(start.at(portion).ingredients)

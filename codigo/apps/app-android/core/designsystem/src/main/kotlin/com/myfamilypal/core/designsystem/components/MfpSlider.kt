@@ -254,7 +254,8 @@ fun MfpSlider(
 
 /**
  * The amount of the slider on its own, for a list where the bar does not fit ("Outros ingredientes" of a dish). Zero counts
- * only when the field loses the focus: it may be the start of "0,5".
+ * only when the field loses the focus: it may be the start of "0,5". Until then [onZero] says whether the field reads zero,
+ * for a caller that saves with the focus still there: a button does not take it.
  */
 @Composable
 fun MfpAmountField(
@@ -265,6 +266,7 @@ fun MfpAmountField(
     label: String,
     onValueChange: (Double) -> Unit,
     enabled: Boolean = true,
+    onZero: (Boolean) -> Unit = {},
 ) {
     var draft by remember { mutableStateOf<TextFieldValue?>(null) }
     NumberField(draft, format(value), unit, label, enabled) { typed ->
@@ -273,6 +275,7 @@ fun MfpAmountField(
         val untouched = typed?.text == format(value)
         draft = typed
         if (amount != null && !untouched && amount != value && (if (typed == null) amount == 0.0 else amount > 0)) onValueChange(amount)
+        else onZero(typed != null && !untouched && amount == 0.0)
     }
 }
 

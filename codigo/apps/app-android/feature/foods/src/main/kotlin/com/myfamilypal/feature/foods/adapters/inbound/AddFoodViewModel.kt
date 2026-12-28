@@ -111,6 +111,9 @@ interface BarcodeScanner {
     fun closeScanner()
 }
 
+/** How "Registrar" of "Quanto?" ends: logged, asking about a restriction, or given up because the person left. */
+private enum class Registering { Logged, Asking, Left }
+
 sealed interface Scan {
     /** The camera (or, without access, the explanation and the alternatives). */
     data object Camera : Scan
@@ -182,12 +185,16 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     private var asked: Triple<String, String, String>? = null
     private var recipeAsked: String? = null
 
+    /** Counts what "Quanto?" opened and closed: details asked for another item are late. */
+    private var opened = 0
+
     fun openRecipe(recipeId: String?) {
         if (recipeId.isNullOrEmpty() || recipeAsked == recipeId) return
         recipeAsked = recipeId
         viewModelScope.launch {
             val ctx = (useCases.context() as? MfpResult.Success)?.value ?: return@launch
             (diary.gateway.getRecipe(ctx.familyId, recipeId) as? MfpResult.Success)?.value?.let {
+                opened++
                 _detailRecipe.value = it
                 _opening.value = Chosen.of(it)
             }
@@ -285,6 +292,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
             if (step != asked) return@run
             when {
                 food != null -> {
+                    opened++
                     _detailFood.value = food
                     update { it.copy(scan = null, found = food.foodId to code) }
                     _opening.value = Chosen.per100(food)
@@ -396,12 +404,19 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     fun choose(c: Chosen) = update { s -> s.copy(chosen = if (s.isChosen(c.key)) s.chosen.map { if (it.key == c.key) c else it } else s.chosen + c) }
 
     fun openDetail(c: Chosen) {
+        opened++
         _detailFood.value = null
         _detailRecipe.value = null
         _asking.value = null
         clearError()
         val s = current() ?: return
         viewModelScope.launch { readAllergens(s, c) }
+    }
+
+    fun closeDetail() {
+        opened++
+        _asking.value = null
+        clearError()
     }
 
     /** The allergens the member avoids, kept for the screen; a failure leaves them unread. */
@@ -411,29 +426,34 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
             r.excludedAllergens
         }
 
-    /** The allergens of the item, from its detail, kept for "Quanto?". */
-    private suspend fun readAllergens(s: State, c: Chosen): MfpResult<List<String>> =
-        if (c.kind == ItemKind.Food) {
+    /** The allergens of the item, from its detail, kept for "Quanto?" unless it already shows another one. */
+    private suspend fun readAllergens(s: State, c: Chosen): MfpResult<List<String>> {
+        val asked = opened
+        return if (c.kind == ItemKind.Food) {
             useCases.food(s.context, c.id).map { food ->
-                _detailFood.value = food
+                if (asked == opened) _detailFood.value = food
                 food.allergens
             }
         } else {
             diary.gateway.getRecipe(s.context.familyId, c.id).map { recipe ->
-                _detailRecipe.value = recipe
+                if (asked == opened) _detailRecipe.value = recipe
                 recipe.allergens
             }
         }
+    }
 
     private fun allergensRead(c: Chosen): List<String>? =
         if (c.kind == ItemKind.Food) _detailFood.value?.takeIf { it.foodId == c.id }?.allergens else _detailRecipe.value?.takeIf { it.recipeId == c.id }?.allergens
 
     /**
      * "Registrar" of "Quanto?": asks first when the item has something the member avoids. What was not read yet is read
-     * now, and without an answer nothing is logged: the person sees the error and tries again (DIV-2471).
+     * now, and without an answer nothing is logged: the person sees the error and tries again (DIV-2471). Leaving "Quanto?"
+     * before the answer gives up.
      */
     fun register(c: Chosen) {
         val s = current() ?: return
+        val asked = opened
+        var logging = false
         run({
             val excluded = s.excluded ?: when (val r = readExcluded(s.context.familyId, s.memberId)) {
                 is MfpResult.Failure -> return@run r
@@ -446,8 +466,21 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                     is MfpResult.Success -> r.value
                 }
             }
-            if (allergens.any { it in excluded }) MfpResult.Success(false) else diary.log(s.context, s.memberId, s.date, s.meal, listOf(c.toLogItem())).map { true }
-        }) { logged -> if (logged) done(s, 1, c.name, listOf(c)) else _asking.value = c }
+            when {
+                asked != opened -> MfpResult.Success(Registering.Left)
+                allergens.any { it in excluded } -> MfpResult.Success(Registering.Asking)
+                else -> {
+                    logging = true
+                    diary.log(s.context, s.memberId, s.date, s.meal, listOf(c.toLogItem())).map { Registering.Logged }
+                }
+            }
+        }, handled = { asked != opened && !logging }) { r ->
+            when (r) {
+                Registering.Logged -> done(s, 1, c.name, listOf(c))
+                Registering.Asking -> _asking.value = c
+                Registering.Left -> Unit
+            }
+        }
     }
 
     fun cancelRegister() {

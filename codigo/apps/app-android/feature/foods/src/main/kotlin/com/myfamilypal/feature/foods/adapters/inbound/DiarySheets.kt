@@ -169,7 +169,7 @@ internal fun EditEntryScreen(
             MfpActionDock(nutri = true) {
                 MfpButton(
                     stringResource(R.string.common_save),
-                    { onSave(meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, start?.let { dish?.changesFrom(it) }.orEmpty()) },
+                    { onSave(meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, start?.let { dish?.settled?.changesFrom(it) }.orEmpty()) },
                     modifier = Modifier.fillMaxWidth(),
                     large = true,
                     enabled = !hasQuantity || q != null,

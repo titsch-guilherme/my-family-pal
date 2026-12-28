@@ -27,7 +27,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /** RF-SAU-EXERCICIO-001: search and filter the library (BibliotecaExercicios · lista, filtro, vazio). */
@@ -193,5 +195,17 @@ class RfSauExercicio001Test {
         advanceUntilIdle()
         val created = world.store.workouts.values.single { it.id !in known }
         assertEquals(listOf("plank"), created.exercises.map { it.exerciseId })
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C01 Buscar por nome - the results are searched once for each state, however often the screen reads them (DIV-2411)`() = runTest(main.dispatcher) {
+        val vm = library(HealthWorld())
+        advanceUntilIdle()
+        vm.setQuery("remada")
+        val state = ui(vm)
+        val rows = state.rows
+        assertSame(rows, state.rows)
+        vm.setQuery("agachamento")
+        assertNotEquals(rows, ui(vm).rows)
     }
 }

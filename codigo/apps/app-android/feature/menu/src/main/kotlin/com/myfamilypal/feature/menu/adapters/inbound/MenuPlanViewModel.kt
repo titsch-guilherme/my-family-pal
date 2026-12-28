@@ -50,6 +50,8 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         /** The open meal someone picked; otherwise the first one. */
         val picked: Meal? = null,
         val dishes: Load<List<Dish>> = Load.Loading,
+        /** The last reading of [dishes] failed: they still name what is chosen, but their warnings may be old. */
+        val dishesError: MfpError? = null,
         /** The menu the week already has. */
         val menu: Load<WeeklyMenu?> = Load.Loading,
         /** The meals of the week before, for the first day to copy from. */
@@ -75,6 +77,9 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 val waitingFor = date?.let { plan?.openMeals(it) }.orEmpty()
                 return picked?.takeIf { it in waitingFor } ?: waitingFor.firstOrNull()
             }
+
+        /** What there is to choose from: without the warnings of now there is no list, as in "Trocar a receita" (DIV-2470). */
+        val toChoose: Load<List<Dish>> get() = dishesError?.let { Load.Failed(it) } ?: dishes
 
         fun dishOf(id: String?): Dish? = (dishes as? Load.Ready)?.value?.firstOrNull { it.recipeId == id }
 
@@ -183,8 +188,11 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private suspend fun readDishes() {
         val ctx = current()?.context ?: return
         val r = useCases.dishes(ctx)
-        // Reading again keeps the list on screen when it fails.
-        update { copy(dishes = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> dishes as? Load.Ready ?: Load.Failed(r.error) }) }
+        // Reading again keeps the names on screen when it fails.
+        when (r) {
+            is MfpResult.Success -> update { copy(dishes = Load.Ready(r.value), dishesError = null) }
+            is MfpResult.Failure -> return update { copy(dishes = dishes as? Load.Ready ?: Load.Failed(r.error), dishesError = r.error) }
+        }
         checkPlan()
     }
 
@@ -342,7 +350,11 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val plan = s.plan ?: return
         run(
             { writing.withLock { useCases.createPlanned(s.context, plan, s.days, replaceExisting) } },
-            onError = { code -> update { copy(replacing = code == "menu-exists") } },
+            onError = { code ->
+                update { copy(replacing = code == "menu-exists") }
+                // C12: a dish someone deleted meanwhile opens its meal again; the days already calculated do not ask for it.
+                if (code != "menu-exists") refresh()
+            },
         ) {
             changes.openWeek(s.weekStart)
             changes.changed(MenuNotice.Planned(s.weekStart))

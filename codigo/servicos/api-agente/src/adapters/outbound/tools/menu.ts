@@ -50,6 +50,7 @@ interface Change {
   readonly weekStart: string;
   /** Why the dish may not suit who eats it: with any of them, it only changes after a touch, also in a draft. */
   readonly conflicts?: readonly Conflict[];
+  readonly mentions?: Card['mentions'];
 }
 
 export const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
@@ -107,7 +108,7 @@ const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<C
     portions.push(`${ingredient.name} (${nameOf(memberId)}) ${from && from !== to ? `${from} → ` : ''}${to}`);
   }
   const swap = before?.recipeName && !isSame ? `${before.recipeName} → ${name}` : name;
-  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, conflicts: dish?.conflicts ?? [], lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
+  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, conflicts: dish?.conflicts ?? [], ...(dish ? { mentions: dish.mentions } : {}), lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
 };
 
 const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Change | Refusal> => {
@@ -151,7 +152,7 @@ const confirmed = (changeOf: ChangeOf) =>
   card(async (read, args, context): Promise<Card | Refusal> => {
     const change = await changeOf(read, args, context);
     if (isRefusal(change)) return change;
-    const { conflicts = [] } = change;
+    const { conflicts = [], mentions } = change;
     const status = textOf(change.isApproved ? 'menu.statusApproved' : 'menu.statusDraft', context.locale);
     return {
       level: 'simple',
@@ -159,6 +160,7 @@ const confirmed = (changeOf: ChangeOf) =>
       details: [['data', joined(textOf('menu.title', context.locale), status)], ...change.lines(dateLabel).map((line) => ['change', line] as const), ...conflicts.map(({ text }) => ['effect', text] as const)],
       note: [...change.lines(dateLabel), ...conflicts.map(({ short }) => short)].join('; '),
       recorded: { note: change.lines(dayLabel).join('; ') },
+      ...(mentions ? { mentions } : {}),
     };
   });
 

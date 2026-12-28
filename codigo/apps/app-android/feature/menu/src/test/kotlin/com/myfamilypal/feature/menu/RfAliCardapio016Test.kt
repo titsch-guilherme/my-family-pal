@@ -162,6 +162,31 @@ class RfAliCardapio016Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-016) C05 sem a lista de agora, Ver todas e Copiar não oferecem pratos sem o aviso (DIV-2470)`() {
+        var failing = false
+        val world = MenuWorld(FakeMenuPersona.Planning) { real ->
+            object : MenuGateway by real {
+                override suspend fun listDishes(familyId: String, date: LocalDate) =
+                    if (failing) MfpResult.Failure(MfpError.Network()) else real.listDishes(familyId, date)
+            }
+        }
+        val plan = planOf(dayOf(NEXT_WEEK) + MenuChoice(TUE, Meal.Breakfast, PORRIDGE))
+        val s = open(plan, world = world.also { it.withPlan(plan) })
+        failing = true
+        s.click("Ver todas")
+        s.exists("Não foi possível carregar", substring = true)
+        s.absent("Frango ao curry com arroz")
+        s.tap("Fechar")
+        s.click("Copiar de segunda")
+        s.exists("Não foi possível carregar", substring = true)
+        s.absent("Copiar o dia inteiro")
+        s.tap("Fechar")
+        failing = false
+        s.click("Copiar de segunda")
+        s.exists("Copiar o dia inteiro")
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-016) C06 Repetir em outros dias - pergunta antes de trocar o que já foi escolhido`() {
         val s = open(planOf(dayOf(NEXT_WEEK) + MenuChoice(WED, Meal.Breakfast, PORRIDGE)), day = 0)
         fun repeat() {
@@ -257,6 +282,26 @@ class RfAliCardapio016Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-016) C11 Continuar aparece ao voltar da montagem mesmo sem conexão`() {
+        var down = false
+        val world = MenuWorld(FakeMenuPersona.Planning) { real ->
+            object : MenuGateway by real {
+                override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate) =
+                    if (down) MfpResult.Failure(MfpError.Network()) else real.getWeeklyMenu(familyId, weekStart)
+            }
+        }
+        val s = screens(world)
+        val vm = s.week(NEXT_WEEK)
+        s.absent("Continuar")
+        world.withPlan(planOf(dayOf(NEXT_WEEK)))
+        down = true
+        vm.shown()
+        s.idle()
+        s.exists("Você começou a montar esta semana. 1 de 7 dias prontos.")
+        s.exists("Continuar")
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-016) C11 Descartar esquece a montagem`() {
         val s = screens(world(planOf(dayOf(NEXT_WEEK))))
         s.week(NEXT_WEEK)
@@ -296,6 +341,28 @@ class RfAliCardapio016Test : MenuScreenTest() {
         val s = open(planOf(dayOf(NEXT_WEEK) + dayOf(TUE, listOf(BREAD, TOFU, FRUIT, "receita-excluida"))))
         assertEquals(listOf(Meal.Dinner), s.world.kept()?.openMeals(TUE))
         assertEquals(emptyList(), s.world.kept()?.openMeals(NEXT_WEEK))
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-016) C12 Receita excluída com o resumo aberto - criar falha e a refeição volta a ficar sem escolha`() {
+        var deleted = false
+        val world = MenuWorld(FakeMenuPersona.Planning) { real ->
+            object : MenuGateway by real {
+                override suspend fun listDishes(familyId: String, date: LocalDate) =
+                    real.listDishes(familyId, date).map { all -> if (deleted) all.filter { it.recipeId != OMELETTE } else all }
+                override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean, choices: List<MenuChoice>?) =
+                    if (choices.orEmpty().any { it.recipeId == OMELETTE }) MfpResult.Failure(MfpError.NotFound("recipe-not-found"))
+                    else real.generateMenu(familyId, weekStart, replaceExisting, includeLateSnack, choices)
+            }
+        }
+        val plan = planOf(dayOf(NEXT_WEEK))
+        val s = open(plan, day = 7, world = world.also { it.withPlan(plan) })
+        deleted = true
+        s.click("Criar cardápio")
+        s.exists("25 refeições sem escolha.")
+        assertEquals(listOf(Meal.Dinner), s.world.kept()?.openMeals(NEXT_WEEK))
+        s.click("Criar cardápio")
+        assertEquals(1, s.world.navigator.backs)
     }
 
     @Test

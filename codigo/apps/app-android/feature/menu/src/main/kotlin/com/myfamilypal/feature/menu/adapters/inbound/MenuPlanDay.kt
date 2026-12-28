@@ -139,7 +139,7 @@ internal fun PlanDay(s: MenuPlanViewModel.State, plan: MenuPlan, vm: MenuPlanVie
     }
 
     if (open != null && sheet == DaySheet.All) {
-        DishSheet(stringResource(R.string.menu_plan_all_title, MenuFormat.mealName(res, open)), open, s.dishes, onClose = { sheet = null }, noticeOf = { noticeOf(it, open) }) {
+        DishSheet(stringResource(R.string.menu_plan_all_title, MenuFormat.mealName(res, open)), open, s.toChoose, onClose = { sheet = null }, noticeOf = { noticeOf(it, open) }) {
             sheet = null
             vm.pick(open, it.recipeId)
         }
@@ -281,6 +281,7 @@ private fun CopySheet(s: MenuPlanViewModel.State, source: CopySource, sourceDay:
                     color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
                 )
             }
+            if (s.toChoose is Load.Failed) return@Stack Note(stringResource(R.string.common_load_error))
             Note(stringResource(R.string.menu_plan_copy_for, MenuFormat.mealInText(res, open), MenuFormat.weekdayInText(date)))
             MfpList {
                 source.meals.forEach { (meal, id) ->
