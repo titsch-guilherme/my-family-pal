@@ -1,13 +1,12 @@
 import { DomainError, UnauthorizedError } from '@mfp/service-kit/errors';
 import { CognitoJwtVerifier } from 'aws-jwt-verify';
 import { FetchError, JwtBaseError, WaitPeriodNotYetEndedJwkError } from 'aws-jwt-verify/error';
+import type { AiClients } from '../../../ports/ai-clients.ts';
 import type { Connection, MemberAuthenticator } from '../../../ports/member-authenticator.ts';
 
 export interface MemberTokenRules {
   readonly userPoolId: string;
-  /** Accepted clients, by the address of their document (CIMD). */
-  readonly clients: Readonly<Record<string, { readonly name: string; readonly site: string }>>;
-  /** The one of them that the E2E uses, in dev (RF-IA-MCP-009). */
+  /** The client that the E2E uses, in dev (RF-IA-MCP-009). */
   readonly testClientId?: string | undefined;
   /** Address of this server: the audience of the token (RFC 8707). */
   readonly resource: string;
@@ -17,13 +16,15 @@ export interface MemberTokenRules {
 /** Signature, issuer, expiry and `token_use`; the other rules are below. */
 export const createMemberTokenVerifier = (userPoolId: string) => CognitoJwtVerifier.create({ userPoolId, tokenUse: 'access', clientId: null });
 
-/** Only a token issued for this server, to a client of the list (RNF-MCPMEM-SEG-002). */
+/** Only a token issued for this server, to any AI client: the person is who allows each one (RNF-MCPMEM-SEG-002, RN-IA-MCP-013). */
 export class CognitoMemberAuthenticator implements MemberAuthenticator {
   readonly #verifier: ReturnType<typeof createMemberTokenVerifier>;
   readonly #rules: MemberTokenRules;
+  readonly #clients: AiClients;
 
-  constructor(rules: MemberTokenRules, verifier = createMemberTokenVerifier(rules.userPoolId)) {
+  constructor(rules: MemberTokenRules, clients: AiClients, verifier = createMemberTokenVerifier(rules.userPoolId)) {
     this.#rules = rules;
+    this.#clients = clients;
     this.#verifier = verifier;
   }
 
@@ -31,13 +32,13 @@ export class CognitoMemberAuthenticator implements MemberAuthenticator {
     const token = /^Bearer ([^\s]+)$/i.exec(authorization ?? '')?.[1];
     if (!token) throw new UnauthorizedError();
     const { sub, aud, scope, client_id: clientId, origin_jti: connectionId, auth_time: signedInAt } = await this.#claims(token);
-    const { clients, testClientId, resource, scope: required } = this.#rules;
+    const { testClientId, resource, scope: required } = this.#rules;
     if (![aud].flat().includes(resource) || !String(scope ?? '').split(' ').includes(required)) throw new UnauthorizedError();
-    const client = Object.hasOwn(clients, clientId) ? clients[clientId] : undefined;
-    if (!client) throw new DomainError('client_not_allowed', 'This AI client is not in the accepted list.', 401);
     // Without them, nobody could end this connection, nor tell that it is older than the access.
     if (typeof connectionId !== 'string' || !connectionId || typeof signedInAt !== 'number') throw new UnauthorizedError();
-    return { personId: sub, clientId, clientName: client.name, clientSite: client.site, connectionId, signedInAt: new Date(signedInAt * 1_000), ...(clientId === testClientId ? { testAccountsOnly: true as const } : {}) };
+    const client = await this.#clients.find(clientId);
+    if (!client) throw new DomainError('client_not_allowed', 'This AI client is not registered.', 401);
+    return { personId: sub, clientId, clientName: client.name, ...(client.site ? { clientSite: client.site } : {}), connectionId, signedInAt: new Date(signedInAt * 1_000), ...(clientId === testClientId ? { testAccountsOnly: true as const } : {}) };
   }
 
   async #claims(token: string) {

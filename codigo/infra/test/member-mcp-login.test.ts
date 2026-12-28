@@ -11,7 +11,6 @@ import { ApiStack } from '../lib/api-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { FlagsStack } from '../lib/flags-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
-import { memberMcpClients, memberMcpDocuments } from '../lib/member-mcp-login.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 
 const ACCOUNT = '111111111111';
@@ -41,52 +40,14 @@ const clientId = (template: Template, name: string): string => {
 };
 
 describe('login of the member MCP server', () => {
-  it('[RF-IA-MCP-002] Cliente fora da lista: only the documents of Claude and the one of Muse are accepted, with no wildcard', () => {
-    const { identity } = synth(devConfig);
-    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 1);
-    identity.hasResourceProperties('AWS::Cognito::CIMDPolicy', {
-      ClientId: { Ref: clientId(identity, 'mcp-members') },
-      URLPatterns: ['https://claude.ai/oauth/mcp-oauth-client-metadata', 'https://claude.ai/oauth/claude-code-client-metadata', 'https://dev.my-family-pal.com/mcp-clients/muse.json'],
+  it.each([['dev', devConfig, MCP], ['prod', prodConfig, 'https://my-family-pal.com/mcp']] as const)('[RF-IA-MCP-002] Qualquer cliente de IA: in %s any of them registers itself, only for a person who signs in and only for this server', (_, config, server) => {
+    const { identity } = synth(config);
+    identity.hasResourceProperties('AWS::Cognito::UserPool', {
+      DcrConfiguration: { EnableStatus: 'Enabled', OpenDcrEnabled: true, OpenDcrGrantTypes: ['authorization_code'], AllowedScopes: [`${server}/use`] },
     });
-    const accepting = (url: string) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clients: { [url]: 'Claude' } } } });
-    expect(accepting('https://claude.ai/oauth/*')).toThrow(/no wildcard/);
-    expect(accepting('http://claude.ai/oauth/x')).toThrow(/https/);
-  });
-
-  it('publishes the document of Muse, whose address is its client id and which only answers to Meta (DEC-2458)', () => {
-    expect(memberMcpDocuments(prodConfig)).toEqual({
-      'mcp-clients/muse.json': {
-        client_id: 'https://my-family-pal.com/mcp-clients/muse.json',
-        client_name: 'Muse',
-        redirect_uris: ['https://agent.meta.ai/api/hatch/oauth/callback'],
-        grant_types: ['authorization_code', 'refresh_token'],
-        response_types: ['code'],
-        token_endpoint_auth_method: 'none',
-      },
-    });
-    expect(memberMcpClients(prodConfig)).toEqual({
-      ...Object.fromEntries(Object.entries(memberMcp.clients).map(([url, name]) => [url, { name, site: 'claude.ai' }])),
-      'https://my-family-pal.com/mcp-clients/muse.json': { name: 'Muse', site: 'agent.meta.ai' },
-    });
-    const hosting = (file: string, callback: string) => () =>
-      validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clients: memberMcp.clients, hostedClients: { [file]: { name: 'X', callbacks: [callback] } } } } });
-    expect(hosting('x', 'https://example.com/callback')).not.toThrow();
-    expect(hosting('x', 'https://example.com/*')).toThrow(/exact https callbacks/);
-    expect(hosting('x', 'http://example.com/callback')).toThrow(/exact https callbacks/);
-    expect(hosting('../x', 'https://example.com/callback')).toThrow(/simple file name/);
-  });
-
-  it('[RF-IA-MCP-002] Conta de e-mail e senha: members sign in with Google only, and the token only opens this server', () => {
-    const { identity } = synth(devConfig);
-    identity.hasResourceProperties('AWS::Cognito::UserPoolResourceServer', { Identifier: MCP, Scopes: [Match.objectLike({ ScopeName: 'use' })] });
-    identity.hasResourceProperties('AWS::Cognito::UserPoolClient', {
-      ClientName: 'mcp-members',
-      SupportedIdentityProviders: ['Google'],
-      ExplicitAuthFlows: ['ALLOW_REFRESH_TOKEN_AUTH'],
-      AllowedOAuthFlows: ['code'],
-      AllowedOAuthScopes: [{ 'Fn::Join': ['', [Match.anyValue(), '/use']] }],
-      GenerateSecret: false,
-    });
+    identity.hasResourceProperties('AWS::Cognito::UserPoolResourceServer', { Identifier: server, Scopes: [Match.objectLike({ ScopeName: 'use' })] });
+    // With a policy of these, the clients would be told to use it, and one that is not in the list would be refused.
+    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
   });
 
   it('[RF-IA-MCP-002] O token do cliente não abre o resto: the authorizer of /api only accepts the three apps', () => {
@@ -96,18 +57,20 @@ describe('login of the member MCP server', () => {
     expect(JSON.stringify(authorizer)).not.toMatch(/mcp/i);
   });
 
-  it('tells the trigger which scope is of an AI client, so that its token has no personal data', () => {
+  it('[RF-IA-MCP-002] O token não leva dados pessoais: the trigger knows the three apps, and takes any other client for an AI one', () => {
     const { identity } = synth(devConfig);
+    identity.hasResourceProperties('AWS::SSM::Parameter', {
+      Name: '/mfp/dev/auth/app-client-ids',
+      Value: { 'Fn::Join': ['', [{ Ref: clientId(identity, 'web-app') }, ',', { Ref: clientId(identity, 'android') }, ',', { Ref: clientId(identity, 'ios') }]] },
+    });
     identity.hasResourceProperties('AWS::Lambda::Function', {
       FunctionName: 'mfp-dev-identidade-familia-pretoken',
-      Environment: { Variables: Match.objectLike({ MCP_SCOPE: `${MCP}/use` }) },
+      Environment: { Variables: Match.objectLike({ APP_CLIENTS_PARAMETER: '/mfp/dev/auth/app-client-ids' }) },
     });
   });
 
-  it('prod trusts the same AI clients as dev, and only with the managed pages (DEC-947)', () => {
-    const { identity } = synth(prodConfig);
-    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 1);
-    expect(prodConfig.auth.memberMcp).toEqual({ clients: memberMcp.clients, hostedClients: memberMcp.hostedClients });
+  it('prod has it as dev, and only with the managed pages (DEC-947)', () => {
+    expect(prodConfig.auth.memberMcp).toEqual({});
     expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, loginPages: 'classic' } })).toThrow(/managed login/);
   });
 

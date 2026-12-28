@@ -34,7 +34,7 @@ const localAccess = (apiBaseUrl: string): AppParts['access'] => ({
 export const createLocalParts = (config: Config): AppParts => {
   assertLocalEnv(config.env);
   return {
-    authenticator: localAuthenticator(Object.keys(config.clients)[0] as string, Object.values(config.clients)[0]?.name as string),
+    authenticator: localAuthenticator('local-client', 'Claude'),
     access: localAccess(config.apiBaseUrl),
     controls: { read: () => Promise.resolve({ paused: false, levels: {} }) },
     tokens: { issue: ({ personId }) => Promise.resolve(personId) },

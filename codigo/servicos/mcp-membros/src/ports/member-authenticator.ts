@@ -3,9 +3,9 @@ export interface Connection {
   readonly personId: string;
   /** The AI client, which the person allows once (RN-IA-MCP-013). */
   readonly clientId: string;
-  /** Of the accepted list, such as `Claude`: goes on the record of what it did. */
+  /** What it calls itself, such as `Claude`: goes on the record of what it did. */
   readonly clientName: string;
-  /** Domain where the login of this client goes back to, for the person to know it. Absent: their own device. */
+  /** Domains where the login of this client goes back to, for the person to know it. Absent: their own device. */
   readonly clientSite?: string;
   /** The login of this client: the same after each renewal of the token. */
   readonly connectionId: string;

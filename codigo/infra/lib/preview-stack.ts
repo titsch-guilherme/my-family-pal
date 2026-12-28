@@ -12,7 +12,7 @@ import type { EnvConfig } from '../envs/_schema.ts';
 import { amplifyApexDomain } from './amplify-apex-domain.ts';
 import { publishSite, siteBucket } from './amplify-site.ts';
 import type { ApexZoneRef } from './apex-zone.ts';
-import { MEMBER_MCP_PATHS, memberMcpDocuments } from './member-mcp-login.ts';
+import { MEMBER_MCP_PATHS } from './member-mcp-login.ts';
 import { webDist } from './paths.ts';
 import { amplifyCustomHeaders, NO_INDEX_ROBOTS, noIndex } from './web-headers.ts';
 
@@ -92,7 +92,6 @@ export class PreviewStack extends Stack {
       const sources = [s3deploy.Source.asset(dir, { exclude: ['config.json', ...(robots ? ['robots.txt', 'sitemap.xml'] : [])] })];
       if (robots) sources.push(s3deploy.Source.data('robots.txt', NO_INDEX_ROBOTS));
       if (runtimeConfig) sources.push(s3deploy.Source.jsonData('config.json', runtimeConfig));
-      if (prefix === '') for (const [path, document] of Object.entries(memberMcpDocuments(config))) sources.push(s3deploy.Source.jsonData(path, document));
       deployments.push(new s3deploy.BucketDeployment(this, name, {
         destinationBucket: bucket,
         destinationKeyPrefix: `site/${prefix}`,

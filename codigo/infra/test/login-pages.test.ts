@@ -28,7 +28,7 @@ describe('login pages of the families\' pool (ADR-0084)', () => {
     const template = identityOf(dev);
     template.hasResourceProperties('AWS::Cognito::UserPoolDomain', { Domain: 'mfp-dev-auth', ManagedLoginVersion: 2 });
     const clients = Object.keys(template.findResources('AWS::Cognito::UserPoolClient'));
-    expect(clients).toHaveLength(5);
+    expect(clients).toHaveLength(4);
     template.resourceCountIs('AWS::Cognito::ManagedLoginBranding', clients.length);
     for (const client of clients) {
       template.hasResourceProperties('AWS::Cognito::ManagedLoginBranding', { ClientId: { Ref: client }, UseCognitoProvidedValues: true, UserPoolId: Match.anyValue() });

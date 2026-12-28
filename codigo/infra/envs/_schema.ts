@@ -35,19 +35,12 @@ export interface EnvConfig {
      */
     readonly codeEmail: 'cognito' | 'ses';
     /**
-     * Login page of the families' pool domain (ADR-0084): only `managed` accepts the metadata document of an MCP
-     * client (CIMD) and writes the requested resource as the token audience. The apps go straight to Google.
+     * Login page of the families' pool domain (ADR-0084): only `managed` lets an MCP client register itself
+     * (DCR) and writes the requested resource as the token audience. The apps go straight to Google.
      */
     readonly loginPages: 'classic' | 'managed';
-    /** Login of the member MCP server (ADR-0084). Absent = the environment has no client of it. Needs the `managed` pages. */
+    /** Login of the member MCP server (ADR-0084). Absent = no AI client can register itself. Needs the `managed` pages. */
     readonly memberMcp?: {
-      /** AI clients that may authorize (RN-IA-MCP-003): exact address of the metadata document of each one, up to five, and the name the person reads. */
-      readonly clients: Readonly<Record<string, string>>;
-      /**
-       * AI clients that publish no document of their own and ask the person for a client id: this environment publishes one for
-       * each, by the name of its file, and its address is the client id (DEC-2458). They count towards the five of `clients`.
-       */
-      readonly hostedClients?: Readonly<Record<string, { readonly name: string; readonly callbacks: readonly string[] }>>;
       /** Callbacks of the client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
       readonly testClientCallbacks?: readonly string[];
     };
@@ -192,13 +185,6 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && memberMcp?.testClientCallbacks) throw new Error('prod never has the test client of the member MCP (RF-IA-MCP-009).');
   if (memberMcp && config.auth.loginPages !== 'managed') throw new Error('The member MCP needs the managed login pages (DEC-947).');
   if (memberMcp?.testClientCallbacks && !config.auth.testAccounts) throw new Error('The test client of the member MCP only takes test accounts, which are off.');
-  if (memberMcp && !Object.keys(memberMcp.clients).every((url) => /^https:\/\/[^*]+$/.test(url))) {
-    throw new Error('The member MCP accepts exact https addresses of metadata documents, with no wildcard (RN-IA-MCP-003).');
-  }
-  if (Object.entries(memberMcp?.hostedClients ?? {}).some(([file, { callbacks }]) => !/^[a-z0-9-]+$/.test(file) || callbacks.length === 0 || !callbacks.every((url) => /^https:\/\/[^*]+$/.test(url)))) {
-    throw new Error('A hosted client of the member MCP needs a simple file name and exact https callbacks (DEC-2458).');
-  }
-  if (memberMcp && Object.keys({ ...memberMcp.clients, ...memberMcp.hostedClients }).length > 5) throw new Error('Cognito takes up to five clients of the member MCP in a policy.');
   if (memberMcp && !config.assistant) throw new Error('The member MCP needs the assistant: its record and its pause are there (ADR-0084).');
   if (config.name === 'prod' && config.ciRunners) throw new Error('CI runners stay out of prod (DEC-1652).');
   if (!config.auth.googleClientId) {

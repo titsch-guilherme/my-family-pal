@@ -364,7 +364,9 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(functions).not.toContain('*');
     expect(statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map((s) => s.Condition)).toEqual([{ StringEquals: { 'events:source': 'mfp/mcp-membros' } }]);
     expect(of('kms:').flatMap(([names]) => names)).not.toContain('kms:Sign');
-    expect([...of('cognito-idp:'), ...of('bedrock:'), ...of('s3:')]).toEqual([]);
+    // Of the pool, only the name and the callbacks each AI client registered (ADR-0093).
+    expect(of('cognito-idp:').map(([names]) => names)).toEqual([['cognito-idp:DescribeUserPoolClient']]);
+    expect([...of('bedrock:'), ...of('s3:')]).toEqual([]);
   });
 
   it('[RF-IA-MCP-009] the E2E of the MCP reads its key and its client, only from the Environment of this account', () => {

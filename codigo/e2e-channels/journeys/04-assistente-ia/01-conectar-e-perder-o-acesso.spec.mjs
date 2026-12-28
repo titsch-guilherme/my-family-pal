@@ -4,7 +4,7 @@
 // Covers (requirement · case):
 //   RF-IA-MCP-001 · C01 Nasce desligado; C02 Liberar um membro não libera a família; C04 Acesso retirado; C05 Dependente
 //   não entra; C06 Saída da família
-//   RF-IA-MCP-002 · C01 Conectar; C04 Sem login; C05 Cliente fora da lista; C06 Token de outro lugar; C07 O token do cliente
+//   RF-IA-MCP-002 · C01 Conectar; C04 Sem login; C05 Qualquer cliente de IA; C06 Token de outro lugar; C07 O token do cliente
 //   não abre o resto; C08 O token não leva dados pessoais
 //   RF-IA-MCP-003 · C02 Sem aceite não funciona; C04 Voltar atrás
 //   RF-IA-MCP-007 · C02 Desconectar
@@ -45,7 +45,7 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
     await join(ana.app, familyId, lia.app, 'CreateAccountLinkInvite', { memberId: items.find(({ kind }) => kind === 'dependent').memberId });
   });
 
-  await test.step('sem login o servidor recusa e diz onde entrar; o token do app não serve, e um cliente fora da lista não chega ao login (RF-IA-MCP-002 C04, C05 e C06)', async () => {
+  await test.step('sem login o servidor recusa e diz onde entrar; o token do app não serve; qualquer cliente se cadastra sozinho, sempre com PKCE (RF-IA-MCP-002 C04, C05 e C06)', async () => {
     const refused = await knock(env);
     expect(refused.status).toBe(401);
     const place = /resource_metadata="([^"]+)"/.exec(refused.headers.get('www-authenticate'))?.[1];
@@ -54,10 +54,22 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
     expect((await knock(env, ana.app.token)).status).toBe(401);
 
     const issuer = await (await fetch(`${metadata.authorization_servers[0]}/.well-known/openid-configuration`)).json();
-    const address = new URL(issuer.authorization_endpoint);
-    address.search = new URLSearchParams({ response_type: 'code', client_id: 'https://example.com/client.json', redirect_uri: env.mcpReturn, scope: metadata.scopes_supported[0], resource: env.mcpUrl, state: 's', code_challenge: 'x'.repeat(43), code_challenge_method: 'S256' }).toString();
-    const other = await fetch(address, { redirect: 'manual' });
-    expect(other.status >= 400 || /error/.test(other.headers.get('location') ?? '')).toBe(true);
+    const registered = await fetch(issuer.registration_endpoint, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ client_name: 'E2E que se cadastra', redirect_uris: ['https://example.com/callback'], grant_types: ['authorization_code'], token_endpoint_auth_method: 'none', scope: metadata.scopes_supported[0] }),
+    });
+    expect(registered.status).toBe(201);
+    const { client_id: clientId, client_secret: secret } = await registered.json();
+    expect(secret).toBeUndefined();
+    const authorize = async (challenge) => {
+      const address = new URL(issuer.authorization_endpoint);
+      address.search = new URLSearchParams({ response_type: 'code', client_id: clientId, redirect_uri: 'https://example.com/callback', scope: metadata.scopes_supported[0], resource: env.mcpUrl, state: 's', ...challenge }).toString();
+      const { headers } = await fetch(address, { redirect: 'manual' });
+      return headers.get('location') ?? '';
+    };
+    expect(await authorize({ code_challenge: 'x'.repeat(43), code_challenge_method: 'S256' })).toContain('/login');
+    expect(await authorize({})).toMatch(/error/);
   });
 
   await test.step('Ana entra com a própria conta, mas ninguém a liberou (RF-IA-MCP-001 C01)', async () => {
@@ -106,7 +118,8 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
 
   await test.step('o cliente novo já funciona, e o pedido espera a Ana, com o nome, o site e o prazo (RF-IA-MCP-010 C01)', async () => {
     const request = await requestOf(ana.app);
-    expect(request).toMatchObject({ name: 'E2E', site: new URL(env.mcpUrl).hostname });
+    expect(request).toMatchObject({ name: 'mcp-e2e' });
+    expect(request.site, 'um app no aparelho da pessoa não tem site').toBeUndefined();
     expect(Date.parse(request.worksUntil) - Date.parse(request.requestedAt)).toBe(24 * 60 * 60 * 1000);
   });
 
@@ -132,7 +145,7 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
 
   await test.step('Ana desconecta o cliente: ele é recusado, e um login novo funciona sem outra liberação, com a permissão dela (RF-IA-MCP-007 C02)', async () => {
     const { clients } = await ana.app.query('family', 'GetMyMcpAccess', {}, (mine) => mine.clients?.length === 1 && mine.clients[0].lastUsedAt);
-    expect(clients[0]).toMatchObject({ name: 'E2E' });
+    expect(clients[0]).toMatchObject({ name: 'mcp-e2e' });
     await ana.app.command('family', 'DisconnectMcpClient', { connectionId: clients[0].connectionId });
     expect((await knock(env, ofAna.token())).status).toBe(401);
     expect((await knock(env, await ofAna.renew())).status, 'renovar o token não traz a conexão de volta').toBe(401);
