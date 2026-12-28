@@ -10,7 +10,7 @@ import { addDays } from '../domain/dates.ts';
 import { localDateOf } from '../domain/local-date.ts';
 import type { DirectoryStore, RecordMirror } from '../ports/read-model.ts';
 import type { Clock } from './member-queries.ts';
-import type { MenuRecord } from './menu-queries.ts';
+import { listMenus } from './menu-queries.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
 
 export const RECIPE_PAGE_SIZE = 50;
@@ -59,7 +59,7 @@ export function createRecipeQueries(views: RecordMirror & Pick<DirectoryStore, '
       // RF-ALI-RECEITA-004 C02 and -005 C02: the weeks not over yet whose menu uses the recipe (Sunday on or after the
       // client's today, as the past-week rule), so editing and deleting can say so.
       const today = localDateOf(clock.now(), q.timeZone);
-      const menus = await views.listRecords<MenuRecord>(q.familyId, 'menu', '');
+      const menus = await listMenus(views, q.familyId);
       const menuWeeks = menus
         .filter((m) => addDays(m.weekStart, 6) >= today && m.meals.some((x) => x.recipe.recipeId === q.recipeId))
         .map((m) => m.weekStart)
