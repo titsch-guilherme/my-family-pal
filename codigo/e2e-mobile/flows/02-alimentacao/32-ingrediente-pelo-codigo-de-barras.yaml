@@ -55,6 +55,13 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Tigela da manhã"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+# O teclado do simulador volta sozinho por cima da tela (esperar-teclado): espera a volta e fecha de novo antes do próximo toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
 - runFlow:
     file: ../../subflows/digitar-codigo-de-barras.yaml
@@ -155,9 +162,24 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Iogurte com granola"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+# O teclado do simulador volta sozinho por cima da tela (esperar-teclado): espera a volta e fecha de novo antes do próximo toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "Pelos ingredientes"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Pelos ingredientes"
 - tapOn: "Pelos ingredientes"
 - runFlow: ../../subflows/abrir-escolha-do-ingrediente.yaml
 - runFlow:
@@ -236,6 +258,13 @@ onFlowComplete:
       CAMPO: "Nome da porção"
 - inputText: "1 tigela"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+# O teclado do simulador volta sozinho por cima da tela (esperar-teclado): espera a volta e fecha de novo antes do próximo toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
+      - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: ".*1 tigela \\(150 g\\).*"
     direction: DOWN
@@ -266,6 +295,12 @@ onFlowComplete:
       CAMPO: "Nome"
 - inputText: "Iogurte batido"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+# O teclado do simulador volta sozinho por cima da tela (esperar-teclado): espera a volta antes do próximo toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-teclado.yaml
 - tapOn: "Café da manhã"
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
