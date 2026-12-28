@@ -10,6 +10,7 @@ packages:
   - apps/landing-page
   - servicos/api-agente
   - servicos/mcp-backoffice
+  - servicos/mcp-membros
   - servicos/servicos-cqrs/*/command-side
   - servicos/servicos-cqrs/*/query-side
   # Domain shared by both sides of a service (ADR-0086).

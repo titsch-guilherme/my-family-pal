@@ -432,6 +432,12 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
   });
 };
 
+/**
+ * What the assistant only proposes on a card. A channel without cards, as the MCP of the members, creates it at once with
+ * the tool of the contract (RN-IA-MCP-005). `SetWorkoutPlan` is a tool of the assistant too.
+ */
+const CREATED_WITHOUT_CARD = new Set(['LogFood', 'CreateRecipe']);
+
 const proposalOf = (service: string, contract: CommandContract) => {
   const { tool, description, params } = PROPOSALS[contract.title] as (typeof PROPOSALS)[string];
   const { properties, required = [] } = params(contract);
@@ -476,6 +482,9 @@ export const generate = (): string => {
       .filter((contract) => contract.title in PROPOSALS)
       .map((contract) => proposalOf(service, contract)),
   ]).toSorted((a, b) => (a.name < b.name ? -1 : 1));
+  const creations = contractsIn<CommandContract>('nutrition/commands/')
+    .filter((contract) => isReady(contract) && CREATED_WITHOUT_CARD.has(contract.title))
+    .flatMap((contract) => toolsOf('nutrition', 'command', contract, contract));
   const body = JSON.stringify(tools, withoutCitations, 2);
   const version = createHash('sha256').update(body).digest('hex').slice(0, 12);
   return [
@@ -485,6 +494,9 @@ export const generate = (): string => {
     `export const CATALOG_VERSION = '${version}';`,
     '',
     `export const TOOL_DEFINITIONS: readonly ToolDefinition[] = ${body};`,
+    '',
+    '/** Made at once, by a channel that has no card to propose them (RN-IA-MCP-005). The assistant never gets these. */',
+    `export const CREATION_DEFINITIONS: readonly ToolDefinition[] = ${JSON.stringify(creations, withoutCitations, 2)};`,
     '',
   ].join('\n');
 };
