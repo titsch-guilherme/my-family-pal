@@ -1,9 +1,16 @@
 import type { CognitoAuthConfig } from '../adapters/outbound/auth/cognito-authenticator.ts';
 import type { BedrockConfig } from '../adapters/outbound/llm/bedrock-language-model.ts';
+import type { ClaudeConfig } from '../adapters/outbound/llm/claude-language-model.ts';
 import { DEFAULT_OUTPUT_TOKENS, type ModelPrices } from '../domain/limits.ts';
 import type { RequestQuota } from '../ports/usage-repository.ts';
 
 export type StoreKind = 'memory' | 'dynamodb';
+
+/** Who runs the model (ADR-0093). The content filter is the same with both. */
+export type ModelConfig = (
+  | ({ readonly provider: 'bedrock' } & BedrockConfig)
+  | ({ readonly provider: 'claude-platform'; readonly workspaceId: string; readonly guardrail: BedrockConfig['guardrail'] } & ClaudeConfig)
+) & { readonly prices: ModelPrices };
 
 export interface Config {
   /** `local` | `test` | `dev` | `prod` (the environment is a parameter). */
@@ -23,7 +30,7 @@ export interface Config {
   /** Required outside local/test. */
   readonly cognito: CognitoAuthConfig | undefined;
   /** `undefined`: no model in this environment, and the assistant answers nobody. */
-  readonly model: (BedrockConfig & { readonly prices: ModelPrices }) | undefined;
+  readonly model: ModelConfig | undefined;
   readonly outputTokensPerCall: number;
   readonly quota: RequestQuota;
   readonly version: string;
@@ -51,10 +58,17 @@ const numberIn = (vars: Vars, name: string, fallback: number, [min, max]: readon
 /** Inference profile of the United States. `global.` and the other geographies would take conversations out of it (DEC-1001). */
 const US_PROFILE = /^us\.[a-z0-9.:-]+$/;
 
+/** Claude Platform on AWS takes the plain id; the adapter asks for the United States in every call. */
+const CLAUDE_ID = /^claude-[a-z0-9-]+$/;
+const WORKSPACE_ID = /^wrkspc_[A-Za-z0-9]+$/;
+
 const modelOf = (vars: Vars, local: boolean): Config['model'] => {
   const modelId = vars.MODEL_ID;
   if (!modelId) return undefined;
-  if (!US_PROFILE.test(modelId)) throw new Error('MODEL_ID must be an inference profile that stays in the United States (us.…).');
+  const provider = vars.MODEL_PROVIDER || 'bedrock';
+  if (provider !== 'bedrock' && provider !== 'claude-platform') throw new Error(`Invalid MODEL_PROVIDER: ${provider}`);
+  if (provider === 'bedrock' && !US_PROFILE.test(modelId)) throw new Error('MODEL_ID must be an inference profile that stays in the United States (us.…).');
+  if (provider === 'claude-platform' && !CLAUDE_ID.test(modelId)) throw new Error('MODEL_ID must be the id of a Claude model without a prefix (claude-…).');
   if (vars.AWS_REGION && !vars.AWS_REGION.startsWith('us-')) throw new Error('The model is only called from a region of the United States.');
 
   const prices = (vars.MODEL_PRICES ?? '').split(',').map((price) => (price.trim() === '' ? Number.NaN : Number(price)));
@@ -63,12 +77,16 @@ const modelOf = (vars: Vars, local: boolean): Config['model'] => {
 
   const { GUARDRAIL_ID: id, GUARDRAIL_VERSION: version } = vars;
   if (!local && !(id && version)) throw new Error('GUARDRAIL_ID and GUARDRAIL_VERSION are required with a model outside local/test.');
-  return {
+  const model = {
     modelId,
     prices: { input, output, cacheRead, cacheWrite },
     guardrail: id && version ? { id, version } : undefined,
     fields: vars.MODEL_FIELDS ? (JSON.parse(vars.MODEL_FIELDS) as Record<string, unknown>) : undefined,
   };
+  if (provider === 'bedrock') return { provider, ...model };
+  const workspaceId = vars.MODEL_WORKSPACE_ID ?? '';
+  if (!WORKSPACE_ID.test(workspaceId)) throw new Error('MODEL_WORKSPACE_ID must be the workspace of Claude Platform on AWS (wrkspc_…).');
+  return { provider, workspaceId, ...model };
 };
 
 /** Reads the environment configuration (set in IaC) and refuses dangerous combinations. */

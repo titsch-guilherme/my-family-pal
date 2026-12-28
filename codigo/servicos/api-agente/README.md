@@ -88,7 +88,9 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
 | `REQUIRED_SCOPE` | `mfp-agent/chat` na AWS. Vazia, o escopo não é cobrado |
 | `ALLOWED_ORIGINS` (separadas por vírgula) | Só na Lambda: origens do web-app que podem ler as respostas |
-| `MODEL_ID` | Perfil de inferência `us.…`; outro valor impede o serviço de subir. Vazio: assistente indisponível |
+| `MODEL_PROVIDER` | Quem opera o modelo (ADR-0093): `bedrock` (padrão) ou `claude-platform` (Claude Platform on AWS) |
+| `MODEL_ID` | No Bedrock, perfil de inferência `us.…`; na Claude Platform, id sem prefixo (`claude-…`). Outro valor impede o serviço de subir. Vazio: assistente indisponível |
+| `MODEL_WORKSPACE_ID` | Espaço de trabalho da Claude Platform (`wrkspc_…`), obrigatório com esse provedor. Não é segredo: o acesso é pela role da função |
 | `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
 | `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
 | `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo: lê o pedido atual e a resposta, não o histórico. Obrigatório com um modelo fora do ambiente local |

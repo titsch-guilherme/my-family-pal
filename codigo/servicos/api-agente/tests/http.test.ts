@@ -48,7 +48,16 @@ describe('model configuration', () => {
     });
   });
 
+  const claude = { MODEL_PROVIDER: 'claude-platform', MODEL_ID: 'claude-haiku-5-5', MODEL_WORKSPACE_ID: 'wrkspc_01Ab' };
+  it('reads a model of Claude Platform on AWS (ADR-0093)', () => {
+    expect(loadConfig({ ...aws, ...claude }).model).toMatchObject({ provider: 'claude-platform', modelId: 'claude-haiku-5-5', workspaceId: 'wrkspc_01Ab', guardrail: { id: 'g', version: '1' } });
+  });
+
   it.each([
+    ['a provider it does not know', { MODEL_PROVIDER: 'other' }],
+    ['a profile of Bedrock in the other provider', { ...claude, MODEL_ID: model.MODEL_ID }],
+    ['no workspace', { ...claude, MODEL_WORKSPACE_ID: undefined }],
+    ['no content filter in the other provider', { ...claude, GUARDRAIL_ID: undefined }],
     ['a model called from anywhere in the world (DEC-1001)', { MODEL_ID: 'global.anthropic.claude-haiku-5-5' }],
     ['a model of another geography', { MODEL_ID: 'eu.anthropic.claude-haiku-5-5' }],
     ['a profile that does not say where it runs', { MODEL_ID: 'arn:aws:bedrock:us-east-1:111122223333:application-inference-profile/abc' }],
