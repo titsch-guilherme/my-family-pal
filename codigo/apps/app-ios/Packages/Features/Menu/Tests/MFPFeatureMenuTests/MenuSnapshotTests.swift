@@ -177,6 +177,14 @@ import UIKit
         try await passo("cardapio-montar-copiar-primeiro", m)
     }
 
+    /// Monday's dinner is Tuesday's lunch.
+    @Test("[RF-ALI-CARDAPIO-016] C14 cardapio-montar-copiado")
+    func montarCopiado() async throws {
+        let tue = nextWeek.adding(days: 1), monday = dia(nextWeek)
+        let dinner = try #require(monday.last)
+        try await passo("cardapio-montar-copiado", await MenuWorld(.planning).keep(monday + dia(tue, 1) + [MealChoice(tue, .lunch, dinner.recipeId)]).plan(.day(tue)))
+    }
+
     @Test("[RF-ALI-CARDAPIO-016] C06 cardapio-montar-repetir")
     func montarRepetir() async throws {
         let m = await MenuWorld(.planning).keep(dia(nextWeek)).plan(.day(nextWeek))
