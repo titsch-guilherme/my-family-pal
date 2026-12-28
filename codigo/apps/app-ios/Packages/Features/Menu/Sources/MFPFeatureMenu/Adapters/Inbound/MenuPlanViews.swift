@@ -138,7 +138,7 @@ struct MenuPlanView: View {
         if let e = model.previewError { retryBanner(planErrorText(e)) { Task { await model.loadPreviews() } } }
         MenuViewport { viewport in
             let coverage = VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                if let c = model.preview?.coverage, !c.isEmpty { PlanCoverage(context: s.context, coverage: c, complete: plan.isReady(day)) }
+                if let c = model.preview?.coverage, !c.isEmpty { PlanCoverage(context: s.context, coverage: c, complete: model.isDayCalculated) }
                 if !plan.isReady(day) { Note(T.menuPlanPartial) }
             }
             let meals = VStack(alignment: .leading, spacing: MfpSpace.s3) { ForEach(plan.meals, id: \.self) { slot(s, plan, day, $0) } }

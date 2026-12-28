@@ -144,6 +144,25 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
         #expect(opened.warnings.contains { $0.id == "empty-meals" })
     }
 
+    @Test("[RF-ALI-CARDAPIO-016] C08 só com escolhas de refeições que saíram da montagem não há cardápio para criar")
+    func c08WithoutChoices() async throws {
+        let m = await MenuWorld(.planning).keep([MealChoice(mon, .breakfast, bread)]).plan()
+        m.toggle(.breakfast)
+        await m.begin()
+        m.go(.summary)
+        #expect(!m.canCreate)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C04 a cobertura de antes fica na tela, sem dizer que o dia fechou, até a conta nova chegar")
+    func c04WhileCalculating() async throws {
+        let m = await MenuWorld(.planning).keep(Array(day(mon).prefix(3))).plan(.day(mon))
+        let before = try #require(m.preview)
+        await m.choose(.dinner, omelette)
+        #expect(m.preview == before && !m.isDayCalculated)
+        await m.loadPreviews()
+        #expect(m.preview != before && m.isDayCalculated)
+    }
+
     @Test("[RF-ALI-CARDAPIO-016] C09 Semana que já tem cardápio - confirma antes, e cancelar não muda nada")
     func c09() async throws {
         let w = await MenuWorld(.planning).withDraft().keep(day(mon))

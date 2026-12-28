@@ -171,6 +171,8 @@ public struct FakeMenuState: Sendable {
     public var failWith: MenuError?
     /// When set, only the calculation of a day fails (the step by step without a connection).
     public var failPreviewWith: MenuError?
+    /// When set, only the details of a dish fail (its allergens by ingredient).
+    public var failDetailsWith: MenuError?
 
     public init(_ persona: FakeMenuPersona = .adult) {
         self.persona = persona
@@ -308,12 +310,14 @@ public actor FakeMenuGateway: MenuGateway {
 
     public func recipe(familyId: String, recipeId: String) async throws -> RecipeInfo {
         try check()
+        if let e = state.failDetailsWith { throw e }
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refuse("recipe-not-found") }
         return RecipeInfo(recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources: r.allergenSources)
     }
 
     public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
         try check()
+        if let e = state.failDetailsWith { throw e }
         if let f = state.foods.first(where: { $0.recipeId == foodId }) {
             return RecipeInfo(recipeId: f.recipeId, name: f.name, meals: f.meals, allergens: f.allergens, notForDiets: f.notForDiets, allergenSources: [:])
         }

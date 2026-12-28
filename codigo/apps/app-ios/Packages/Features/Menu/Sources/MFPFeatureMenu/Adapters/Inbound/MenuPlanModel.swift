@@ -233,6 +233,11 @@ public final class MenuPlanModel: MenuCommandModel {
 
     /// What is known of the day on screen.
     public var preview: DayPreview? { questions.first.flatMap { answers[$0] } ?? lastOfDay }
+    /// Every meal is chosen and the amounts on screen are of these choices: only then the day can say "Meta atendida".
+    public var isDayCalculated: Bool {
+        guard let day, let plan, plan.isReady(day), let q = questions.first else { return false }
+        return answers[q] != nil
+    }
     /// Nil while they are being calculated.
     public var suggestions: [Suggestion]? { openMeal == nil ? nil : questions.first.flatMap { answers[$0]?.suggestions } }
     /// The amounts of a chosen meal.
@@ -325,10 +330,10 @@ public final class MenuPlanModel: MenuCommandModel {
         go(.summary)
     }
 
-    /// Nothing chosen: there is no menu to create.
+    /// Nothing chosen, or only in meals that left the plan: there is no menu to create.
     public var canCreate: Bool {
         guard let s = content, let plan = s.plan, s.menu != .loading else { return false }
-        return plan.choices.contains { $0.recipeId != nil && s.days.contains($0.date) }
+        return plan.toSend(s.days).contains { $0.recipeId != nil }
     }
 
     /// A week with a menu asks first. True: the draft is made, and the screen is over.
