@@ -1292,14 +1292,22 @@
           "hash": "277dd7c82ff9c878",
           "hash_anterior": "3ecc97b18d3ccc42",
           "feedback": "correção mecânica (DEC-1021: Preferências tem cinco itens, nesta ordem); DIV-524, DIV-526"
+        },
+        {
+          "rodada": "2026-12-28-r21",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c80090f4133ecc44"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r15",
-      "data": "2026-12-17",
+      "rodada": "2026-12-28-r21",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "277dd7c82ff9c878",
+      "hash": "c80090f4133ecc44",
       "rfs_hash": {
         "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",
@@ -1311,9 +1319,7 @@
         "RF-APP-NAV-007": "4cae2b6a8d293005",
         "RF-APP-NAV-008": "cbcaa365c3320001",
         "RF-APP-NAV-009": "bee3688d7887a070",
-        "RF-APP-NAV-010": "bf5a26f9b0383cf8",
-        "RF-INI-ATALHO-002": null,
-        "RF-INI-ATALHO-003": null
+        "RF-APP-NAV-010": "bf5a26f9b0383cf8"
       }
     },
     "CT:RF-APP-DADOS-001": {
@@ -2577,7 +2583,15 @@
       "rodada": "2026-12-28-r21",
       "gerada_em": "2026-12-28T10:46:24",
       "itens": 93,
-      "registrada_em": null
+      "registrada_em": "2026-12-28T12:18:14",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 1,
+      "propagado": {
+        "em": "2026-12-28T12:18:14",
+        "confirmado_por": "Guilherme, \"Aprovado todas as decisões\", chat do projeto, 2026-12-28 12:16 UTC"
+      }
     }
   ],
   "auditorias": [
