@@ -20,11 +20,16 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     public var allergens: [String] = []
     /// Servings a recipe makes ("rende 4 porções").
     public var servings: Int?
+    /// What the member changed in the ingredients; `unitValues` already has it (RF-ALI-DIARIO-019).
+    public var ingredientAmounts: [IngredientAmount] = []
 
     public var id: String { "\(kind.rawValue)#\(itemId)" }
     public var values: Macros { unitValues * quantity }
 
-    public var logItem: LogItem { kind == .food ? .food(foodId: itemId, measureId: measureId, quantity: quantity) : .recipe(recipeId: itemId, quantity: quantity) }
+    public var logItem: LogItem {
+        kind == .food ? .food(foodId: itemId, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts)
+            : .recipe(recipeId: itemId, quantity: quantity, ingredientAmounts: ingredientAmounts)
+    }
 
     private static func per(_ m: Macros, _ q: Double) -> Macros { m * (q > 0 ? 1 / q : 1) }
 
@@ -67,8 +72,13 @@ public struct HowMuch: Sendable {
     public let values: Macros
     public let conflicts: [String]
     public let chosen: Chosen
+    /// The ingredients of a recipe or composite food in this quantity, with what was changed; nil in a plain food.
+    public let dish: Dish?
+    public var adjusted: Bool { !chosen.ingredientAmounts.isEmpty }
 
-    public init(_ item: Chosen, food: FoodDetail?, measureId picked: String = "", quantity text: String, excluded: [String] = []) {
+    /// `recipe`: QRY-GetRecipe, for its ingredients; `changed`: them as the member left them.
+    public init(_ item: Chosen, food: FoodDetail?, recipe: RecipeHit? = nil, measureId picked: String = "", quantity text: String, excluded: [String] = [],
+                changed: Dish? = nil) {
         measures = food.map(DiaryFmt.recordableMeasures) ?? []
         let initial = item.measureId
             ?? measures.first { $0.name == item.measureName || $0.kind == item.measureName }?.measureId
@@ -83,10 +93,25 @@ public struct HowMuch: Sendable {
             : DiaryFmt.parseQuantity(text).flatMap { FoodUnits.storedQuantity($0, chosenId) }
         quantity = q
         let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? item.unitValues
-        values = unitValues * (q ?? 0)
+        // The ingredients follow the quantity, with what the member changed (RN-ALI-DIARIO-022).
+        let start = recipe.flatMap(Dish.init(recipe:)) ?? food.flatMap(Dish.init(food:))
+        func portion(_ q: Double, _ m: Measure?) -> Double { item.kind == .food ? q * (m?.baseAmount ?? 1) : q }
+        let own = measures.first { $0.measureId == item.measureId }
+        let kept = changed ?? (item.ingredientAmounts.isEmpty ? start : start?.at(portion: portion(item.quantity, own)).with(item.ingredientAmounts))
+        let made = q.flatMap { q in kept?.at(portion: portion(q, measure)) } ?? kept
+        let amounts = made.flatMap { made in start.map { made.changes(from: $0) } } ?? []
+        dish = made
+        let eaten = q == nil || amounts.isEmpty ? nil : made?.values
+        values = eaten ?? unitValues * (q ?? 0)
         conflicts = (food?.allergens ?? item.allergens).filter { excluded.contains($0) }
         var c = item
-        c.unitValues = unitValues
+        // While the ingredients are still being read, what was changed before stays.
+        if start != nil {
+            c.unitValues = eaten.flatMap { v in q.map { v * (1 / $0) } } ?? unitValues
+            c.ingredientAmounts = amounts
+        } else {
+            c.unitValues = unitValues
+        }
         c.quantity = q ?? item.quantity
         c.measureId = measure?.measureId ?? item.measureId
         c.measureName = measure.map { $0.name ?? $0.kind } ?? item.measureName
@@ -182,6 +207,8 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public private(set) var state: Load<State> = .loading
     /// The food of "Quanto?", for its measures and allergens.
     public private(set) var detailFood: FoodDetail?
+    /// The recipe of "Quanto?", for its ingredients (RF-ALI-DIARIO-019 C02).
+    public private(set) var detailRecipe: RecipeHit?
     /// "Quanto?" to open: the product found by its code, or the recipe of "Registrar no diário" (RF-ALI-RECEITA-002).
     public var opening: Chosen?
     /// Set once items are logged.
@@ -239,7 +266,10 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
             await refreshQuick()
             if let r = try? await useCases.restrictions(context, member: member) { update { $0.excluded = r.excludedAllergens; $0.restrictions = r.restrictions } }
-            if let recipeId, !recipeId.isEmpty, let recipe = try? await useCases.recipe(context, recipeId) { opening = .of(recipe) }
+            if let recipeId, !recipeId.isEmpty, let recipe = try? await useCases.recipe(context, recipeId) {
+                detailRecipe = recipe
+                opening = .of(recipe)
+            }
         } catch {
             state = .failed(asFoodsError(error))
         }
@@ -310,9 +340,10 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     public func openDetail(_ c: Chosen) async {
         detailFood = nil
+        detailRecipe = nil
         clearError()
-        guard let s = current, c.kind == .food else { return }
-        detailFood = try? await useCases.food(s.context, c.itemId)
+        guard let s = current else { return }
+        if c.kind == .food { detailFood = try? await useCases.food(s.context, c.itemId) } else { detailRecipe = try? await useCases.recipe(s.context, c.itemId) }
     }
 
     /// RF-ALI-DIARIO-009 C01: the heart of "Quanto?".

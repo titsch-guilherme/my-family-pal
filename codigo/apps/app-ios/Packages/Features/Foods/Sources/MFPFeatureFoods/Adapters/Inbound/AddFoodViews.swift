@@ -162,7 +162,7 @@ private struct AddFoodContent: View {
     @State private var pickingMeal = false
 
     var body: some View {
-        CompactSummary(s: s)
+        DaySummaryCompact(targets: s.diary.targets, totals: s.diary.totals)
         // A choice drawn as the editable field (select.mfp-field__input in the prototype), without the chevron.
         PickerField(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }, chevron: false) { pickingMeal = true }
         MfpSearchField(T.addFoodSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.addFoodSearchPlaceholder)
@@ -294,35 +294,6 @@ private struct ChooseButton: View {
     }
 }
 
-/// RF-ALI-DIARIO-014 C05: the compact summary at the top.
-private struct CompactSummary: View {
-    let s: AddFoodModel.State
-    var body: some View {
-        let d = s.diary
-        let n = DiaryFmt.summaryNumbers(d.targets, d.totals)
-        if let target = n.target {
-            let remaining = n.remaining ?? 0
-            let word = n.over ? T.diaryAbove : T.diaryRemaining
-            MfpEnergySummaryCompact(
-                label: T.diaryDaySummary,
-                progress: target > 0 ? n.consumed / target : 0,
-                main: AttributedString("\(word) ") + MfpEnergySummaryCompact.strong(n.over ? "+\(DiaryFmt.kcal(-remaining))" : DiaryFmt.kcal(remaining))
-                    + AttributedString(" kcal"),
-                ringLabel: T.diaryConsumedOf(DiaryFmt.kcal(n.consumed), DiaryFmt.kcal(target)),
-                sub: T.diaryKcalOf(DiaryFmt.kcal(n.consumed), DiaryFmt.kcal(target)),
-                over: n.over,
-                macros: DiaryFmt.macroLines(d.targets, d.totals).map { m in
-                    MfpEnergyMacro(m.kind, label: m.label, text: "", percent: m.percent,
-                                   description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
-                }
-            )
-        } else {
-            MfpEnergySummaryCompact(label: T.diaryDaySummary, progress: 0,
-                                    main: AttributedString("\(T.diaryConsumed) ") + MfpEnergySummaryCompact.strong(DiaryFmt.kcal(n.consumed)) + AttributedString(" kcal"))
-        }
-    }
-}
-
 /// "Quanto?" of one item, a screen of its own as the prototype AdicionarAlimento (detalhe, liquido, receita): the meal above
 /// the name, the heart, quantity and measure, the calories with the split and, for a food, its nutrition facts.
 private struct HowMuchPage: View {
@@ -335,6 +306,8 @@ private struct HowMuchPage: View {
     @State private var quantity: String
     @State private var confirm = false
     @State private var picking = false
+    /// The ingredients as the member changed them; nil until then (RF-ALI-DIARIO-019).
+    @State private var changed: Dish?
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
@@ -345,7 +318,8 @@ private struct HowMuchPage: View {
 
     var body: some View {
         let food = model.detailFood.flatMap { item.kind == .food && $0.foodId == item.itemId ? $0 : nil }
-        let h = HowMuch(item, food: food, measureId: measureId, quantity: quantity, excluded: s.excluded)
+        let recipe = model.detailRecipe.flatMap { item.kind == .recipe && $0.recipeId == item.itemId ? $0 : nil }
+        let h = HowMuch(item, food: food, recipe: recipe, measureId: measureId, quantity: quantity, excluded: s.excluded, changed: changed)
         let measures = h.measures, chosenMeasureId = h.measureId, q = h.quantity, values = h.values, conflicts = h.conflicts
         let conflictNames = Fmt.lower(Fmt.joinNames(conflicts.map(Fmt.allergenName)))
         let favorite = s.isFavorite(item.id)
@@ -371,6 +345,7 @@ private struct HowMuchPage: View {
         }()
         func next() -> Chosen { h.chosen }
         return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, spacing: MfpSpace.s3, snackbar: snackbar) {
+            if h.dish != nil { DaySummaryCompact(targets: s.diary.targets, totals: s.diary.totals.with(values)) }
             HStack(spacing: 6) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
@@ -409,7 +384,8 @@ private struct HowMuchPage: View {
                     PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(item.measureName, 1))], chevron: false) {}
                 }
             }
-            HowMuchCalories(values: values, split: food.map(\.split).flatMap { $0.any ? $0 : nil } ?? FoodRules.calorieSplit(values),
+            if let dish = h.dish { DishIngredients(dish: dish) { changed = $0 } }
+            HowMuchCalories(values: values, split: (h.adjusted ? nil : food?.split).flatMap { $0.any ? $0 : nil } ?? FoodRules.calorieSplit(values),
                             line: measures.first { $0.measureId == chosenMeasureId }.map { m in
                                 // The measure is the unit itself: only the amount, "250 mL" (no "250 mililitros · 250 mL").
                                 FoodUnits.plainBase(m.measureId) != nil ? Fmt.amount(m.baseAmount * (q ?? 0), Fmt.unit(liquid)) :

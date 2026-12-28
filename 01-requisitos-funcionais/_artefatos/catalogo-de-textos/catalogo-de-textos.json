@@ -15686,7 +15686,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
@@ -15724,7 +15725,8 @@
       "destinos": [
         "android:menu",
         "web:menu",
-        "ios:menu"
+        "ios:menu",
+        "ios:foods"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -38404,6 +38406,197 @@
       "destinos": [
         "web:calendar",
         "web:tasks"
+      ]
+    },
+    "diary.plannedForYou": {
+      "en-US": "In the menu for you: {amount}",
+      "pt-BR": "No cardápio para você: {amount}",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.plannedForMember": {
+      "en-US": "In the menu for {member}: {amount}",
+      "pt-BR": "No cardápio para {member}: {amount}",
+      "parametros": [
+        "member",
+        "amount"
+      ],
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.otherIngredients": {
+      "en-US": "Other ingredients",
+      "pt-BR": "Outros ingredientes",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.ingredientMissing": {
+      "en-US": "Missing one? Take it out or change the amount.",
+      "pt-BR": "Faltou algum? Tire ou mude a quantidade.",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.withoutIngredients": {
+      "en-US": "Without {names}",
+      "pt-BR": "Sem {names}",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.ingredientChanged": {
+      "en-US": "{name} in another amount",
+      "pt-BR": "{name} em outra quantidade",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.ingredientsChanged": {
+      "en-US": "{names} in other amounts",
+      "pt-BR": "{names} com outra quantidade",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.notUsed": {
+      "en-US": "Not used",
+      "pt-BR": "Não usei",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.amountOfIngredient": {
+      "en-US": "Amount of {food}",
+      "pt-BR": "Quantidade de {food}",
+      "parametros": [
+        "food"
+      ],
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.onlyThisEntry": {
+      "en-US": "Changes only this entry. The menu and the recipe stay as they are.",
+      "pt-BR": "Muda só este registro. O cardápio e a receita ficam como estão.",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.backToRecipe": {
+      "en-US": "Back to the recipe",
+      "pt-BR": "Voltar à receita",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.keepOneIngredient": {
+      "en-US": "At least one ingredient stays in the dish.",
+      "pt-BR": "Fica pelo menos um ingrediente no prato.",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.uncheckDishInstead": {
+      "en-US": "At least one ingredient stays. To not log the dish, uncheck it.",
+      "pt-BR": "Fica pelo menos um ingrediente. Para não registrar o prato, desmarque o prato.",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.moreIngredient": {
+      "en-US": "1 more ingredient",
+      "pt-BR": "Mais 1 ingrediente",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.moreIngredients": {
+      "en-US": "{count} more ingredients",
+      "pt-BR": "Mais {count} ingredientes",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.inRecipe": {
+      "en-US": "In the recipe: {amount}",
+      "pt-BR": "Na receita: {amount}",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "ios:foods"
+      ]
+    },
+    "menu.barValue": {
+      "en-US": "{amount}, in the recipe: {reference}",
+      "pt-BR": "{amount}, na receita: {reference}",
+      "parametros": [
+        "amount",
+        "reference"
+      ],
+      "destinos": [
+        "ios:foods"
+      ]
+    },
+    "menu.foodInUnit": {
+      "en-US": "{food}, in {unit}",
+      "pt-BR": "{food}, em {unit}",
+      "parametros": [
+        "food",
+        "unit"
+      ],
+      "destinos": [
+        "ios:foods"
+      ]
+    },
+    "menu.notIncluded": {
+      "en-US": "Left out",
+      "pt-BR": "Não entra",
+      "destinos": [
+        "ios:foods"
+      ]
+    },
+    "menu.kcalAmount": {
+      "en-US": "{kcal} kcal",
+      "pt-BR": "{kcal} kcal",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "ios:foods"
       ]
     }
   }
