@@ -56,4 +56,28 @@ import Testing
         #expect(await !m.confirmPick())
         #expect(m.content?.shown?.recipeName == "Frango ao curry com arroz")
     }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - a restrição mudou depois da lista, e os detalhes do prato ainda pedem confirmação")
+    func rfAliRestricao004C04StaleList() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.staleDishes = true }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let c = try #require(m.confirm)
+        #expect(confirmTexts(c, m.mealSlot, try #require(m.content).context).body.contains("Não combina com a dieta vegetariana de Marina"))
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - abrir a lista de novo traz as restrições de agora")
+    func rfAliRestricao004C04ReadsAgain() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.staleDishes = true }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        func warnings() -> [String]? { m.dishes.value?.first { $0.name == "Frango ao curry com arroz" }?.warnings }
+        await m.openSwap()
+        #expect(warnings() == [])
+        await w.edit { $0.staleDishes = false }
+        await m.openSwap()
+        #expect(warnings()?.isEmpty == false)
+    }
 }
