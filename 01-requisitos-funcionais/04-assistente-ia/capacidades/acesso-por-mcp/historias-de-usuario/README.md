@@ -439,7 +439,7 @@ Cenário: Aviso no Início
   E "Ver pedido" abre a tela do MCP
 
 Cenário: Período terminado
-  Dado que passaram 24 horas da primeira chamada e "Guilherme" não respondeu
+  Dado que passaram 24 horas do login e "Guilherme" não respondeu
   Quando o cliente chama qualquer ferramenta
   Então recebe "client_approval_required" com o caminho da tela no app, e nada é lido nem alterado
   E entrar de novo por esse cliente não abre outro período

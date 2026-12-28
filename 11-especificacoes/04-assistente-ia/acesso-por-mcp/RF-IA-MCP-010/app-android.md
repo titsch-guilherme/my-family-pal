@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IA-MCP-010-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-010
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
-base: 62970af93d8d955d
+base: d4b26532d08db049
 atualizado: 2026-12-28
 ---
 
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-28-r26 (2026-12-28) |
-| Auditoria de prontidão do RF | ⛔ | ADRs aprovados: ADR-0093 (proposto) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-28-r27 (2026-12-28) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ConexaoMcp |
 | Componentes do design system em `3-aprovado` | ✅ | 10 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -177,14 +177,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-IA-MCP-013` | **Permissão por cliente:** um cliente que a pessoa ainda não permitiu vira um pedido no app na primeira chamada, com o nome, o site para onde o login volta e a hora. **Período de acesso liberado:** para a primeira conexão não travar, ele funciona por 24 horas a partir dessa chamada, com as mesmas permissões e confirmações de qualquer cliente. Depois disso, para até a pessoa tocar em "Permitir". O período é um só por cliente: entrar de novo não o renova. O pedido é o primeiro aviso da pilha do Início (`RN-INI-RESUMO-002`), com a ação "Ver pedido". O nome é informado pelo próprio cliente, e a tela diz isso. A permissão vale para aquele cliente até a pessoa desconectá-lo, recusá-lo, retirar o aceite ou perder a liberação; um cliente que se cadastra de novo pede de novo. Terminado o período, o pedido ainda espera resposta por 7 dias; depois vence, e a conexão é encerrada, e ficam no máximo 5 em espera por pessoa. Conexão que já existia quando a regra entrou continua valendo. |
+| `RN-IA-MCP-013` | **Permissão por cliente:** um cliente que a pessoa ainda não permitiu vira um pedido no app na primeira chamada, com o nome, o site para onde o login volta e a hora. **Período de acesso liberado:** para a primeira conexão não travar, ele funciona por 24 horas a partir do login, com as mesmas permissões e confirmações de qualquer cliente. Depois disso, para até a pessoa tocar em "Permitir". O período é um só por cliente: entrar de novo não o renova, e apps autorizados no mesmo login dividem as mesmas 24 horas. Se a primeira chamada vem depois delas, o cliente já espera a permissão. O pedido é o primeiro aviso da pilha do Início (`RN-INI-RESUMO-002`), com a ação "Ver pedido". O nome é informado pelo próprio cliente, e a tela diz isso. A permissão vale para aquele cliente até a pessoa desconectá-lo, recusá-lo, retirar o aceite ou perder a liberação; um cliente que se cadastra de novo pede de novo. Terminado o período, o pedido ainda espera resposta por 7 dias; depois vence, e a conexão é encerrada, e ficam no máximo 5 em espera por pessoa. Conexão que já existia quando a regra entrou continua valendo. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/regras-de-negocio/README.md).
 
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-MCPMEM-SEG-002](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-QUAL-001](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0084](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) (aprovado), [ADR-0093](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0093-mcp-de-membros-aberto-a-qualquer-cliente.md) (proposto).
+- **ADRs:** [ADR-0084](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) (aprovado), [ADR-0093](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0093-mcp-de-membros-aberto-a-qualquer-cliente.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
 
@@ -216,11 +216,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Aviso no Início` | `11f696941771efa4` |
 | Cenário | `Pedido vencido` | `4ba895d179207078` |
 | Cenário | `Permitir` | `44e1c9ea89ba98f0` |
-| Cenário | `Período terminado` | `9ab49f844eabcdbf` |
+| Cenário | `Período terminado` | `a12247222021bf09` |
 | Cenário | `Primeira conexão sem atrito` | `5da66dccb42e32da` |
 | Cenário | `Recusar` | `f8d52e0d42fe4f8a` |
 | Cenário | `Só na primeira vez` | `c99b6f931dc707f5` |
-| RN | `RN-IA-MCP-013` | `8756a7d8aed5bc75` |
+| RN | `RN-IA-MCP-013` | `d519608a2ae2671a` |
 | Contrato | `codigo/contratos/family/commands/AllowMcpClient.v1.json` | `06a015a5ec8e61d9` |
 | Contrato | `codigo/contratos/family/commands/RefuseMcpClient.v1.json` | `e78eb6d5d2b520a2` |
 | Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `206063dced22f3fa` |
@@ -248,3 +248,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-28 | criada | gerada a partir do RF aprovado |
+| 2026-12-28 | base alterada | Cenário `Período terminado` (9ab49f84→a1224722); RN `RN-IA-MCP-013` (8756a7d8→d519608a) |
