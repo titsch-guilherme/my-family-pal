@@ -340,6 +340,13 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Você"
     direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          direction: DOWN
+      - waitForAnimationToEnd
 - tapOn: "Você"
 - waitForAnimationToEnd
 - runFlow:
@@ -366,7 +373,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Voltar ao calculado"
     direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Voltar ao calculado"
 - tapOn: "Voltar ao calculado"
+- runFlow: ../../subflows/esperar-calculo-no-iphone.yaml
 - scrollUntilVisible:
     element: "Você"
     direction: UP
@@ -492,6 +504,10 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Trocar a receita"
 - tapOn: "Trocar a receita"
 - extendedWaitUntil:
     visible: "Escolher a receita"
@@ -502,9 +518,18 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Trocar a receita"
     timeout: 15000
-- scrollUntilVisible:
-    element: "Sugerida para manter as calorias da receita anterior\\."
-    direction: DOWN
+- runFlow:
+    file: ../../subflows/esperar-calculo-no-iphone.yaml
+    env:
+      RECEITA: "Frango com arroz"
+# No iPhone a frase é da barra da porção e só aparece na receita sem ingrediente flexível, em que a porção é a sugerida.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Sugerida para manter as calorias da receita anterior\\."
+          direction: DOWN
 - runFlow:
     file: ../../subflows/ler-quantidade-da-refeicao.yaml
     env:

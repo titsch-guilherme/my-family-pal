@@ -339,7 +339,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Ajustar Banana amassada"
 - extendedWaitUntil:
-    visible: ".* · Café da manhã"
+    visible: ".* · Café da manhã( · .*)?"
     timeout: 15000
 - runFlow:
     file: ../../subflows/ler-quantidade-da-refeicao.yaml
@@ -381,6 +381,10 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Trocar a receita"
 - tapOn: "Trocar a receita"
 - extendedWaitUntil:
     visible: "Escolher a receita"
@@ -391,6 +395,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Trocar a receita"
     timeout: 15000
+- runFlow:
+    file: ../../subflows/esperar-calculo-no-iphone.yaml
+    env:
+      RECEITA: "${output.outra}"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -466,11 +474,15 @@ onFlowComplete:
     text: "Ajustar (Frango grelhado|Arroz branco)"
     index: 0
 - extendedWaitUntil:
-    visible: ".* · Almoço"
+    visible: ".* · Almoço( · .*)?"
     timeout: 15000
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Trocar a receita"
 - tapOn: "Trocar a receita"
 - extendedWaitUntil:
     visible: "Escolher a receita"
@@ -483,6 +495,10 @@ onFlowComplete:
     timeout: 15000
 - assertVisible: ".*a categoria não combina com o almoço\\..*"
 - tapOn: "Usar mesmo assim"
+- runFlow:
+    file: ../../subflows/esperar-calculo-no-iphone.yaml
+    env:
+      RECEITA: "Iogurte com aveia"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Refeição salva\\."
@@ -699,11 +715,15 @@ onFlowComplete:
     direction: UP
 - tapOn: "Ajustar Iogurte com aveia"
 - extendedWaitUntil:
-    visible: ".* · Lanche da tarde"
+    visible: ".* · Lanche da tarde( · .*)?"
     timeout: 15000
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Trocar a receita"
 - tapOn: "Trocar a receita"
 - extendedWaitUntil:
     visible: "Escolher a receita"

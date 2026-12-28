@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: "esperar o cálculo da refeição, no iPhone"
+---
+# Em "Ajustar refeição": trocar a receita e "Voltar ao calculado" pedem a conta ao serviço, e "Salvar" fica desabilitado até a
+# resposta. No iPhone o toque num botão desabilitado passa em silêncio. No Android não faz nada.
+# env: RECEITA (opcional, em regex: a que acabou de ser escolhida, já no título da tela).
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof RECEITA !== 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          notVisible: "Escolher a receita"
+          timeout: 15000
+      - extendedWaitUntil:
+          visible: ${RECEITA}
+          timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible:
+            text: "Salvar"
+            enabled: true
+          timeout: 20000

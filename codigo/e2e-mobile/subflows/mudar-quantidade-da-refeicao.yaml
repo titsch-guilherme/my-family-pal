@@ -6,8 +6,20 @@ name: "mudar uma quantidade em Ajustar refeição"
 - scrollUntilVisible:
     element: ${PESSOA}
     direction: UP
+# No iPhone a pessoa conta como visível atrás da barra do app: volta ao começo da tela antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          direction: DOWN
+      - waitForAnimationToEnd
 - tapOn: ${PESSOA}
 - waitForAnimationToEnd
+- runFlow:
+    file: centralizar-no-iphone.yaml
+    env:
+      ALVO: ${CAMPO}
 - runFlow:
     file: preencher-numero.yaml
     env:
