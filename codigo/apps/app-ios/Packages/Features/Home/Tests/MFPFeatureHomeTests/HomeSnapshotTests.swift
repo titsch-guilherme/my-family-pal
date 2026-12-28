@@ -26,7 +26,7 @@ import UIKit
     private func capturar(_ id: String, estado: String? = nil, hora: LocalDateTime? = nil, pessoa: HomeContext? = nil, offline: Bool = false,
                           aba: GuideTabId? = nil, atalhos: [ShortcutOption] = [], snackbar: String? = nil, carregando: Bool = false,
                           tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases, rolar: Bool = false,
-                          agir: (HomeModel, (LocalDateTime) -> Void) async -> Void = { _, _ in }) async throws {
+                          agir: @MainActor (HomeModel, @MainActor (LocalDateTime) -> Void) async -> Void = { _, _ in }) async throws {
         let preferences = MemberPreferencesStore()
         if let recorde = FakeHomeGateway.bestStreak[estado ?? ""] { _ = preferences.update(homeBestStreak: recorde) }
         let connectivity = FixedConnectivity(online: true)
