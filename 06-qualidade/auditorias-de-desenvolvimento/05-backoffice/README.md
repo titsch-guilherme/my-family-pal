@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 05-backoffice` (não edite à mão). Proces
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-28 | `69f52386f` | 0/63 | 125/222 | 200 | [2026-12-28-auditoria-dev.html](2026-12-28-auditoria-dev.html) |
+| 2026-12-28 | `ec4f0c200` | 0/63 | 127/222 | 200 | [2026-12-28-auditoria-dev.html](2026-12-28-auditoria-dev.html) |
 | 2026-12-25 | `2d67f7df7b` | 0/63 | 112/222 | 180 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
 | 2026-12-24 | `fe1c00ff1` | 0/63 | 48/221 | 80 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 

@@ -18,7 +18,7 @@ Requisito: [RF-BKO-MCPMEM-002](../../../../01-requisitos-funcionais/05-backoffic
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | implementada | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

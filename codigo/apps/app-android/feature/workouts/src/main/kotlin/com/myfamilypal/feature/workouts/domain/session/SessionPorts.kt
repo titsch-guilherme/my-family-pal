@@ -24,7 +24,11 @@ interface SessionDrafts {
 }
 
 /** Where a finished session goes; [synced] is false when it stays on the device until the network is back. */
-data class SaveReceipt(val synced: Boolean)
+data class SaveReceipt(
+    val synced: Boolean,
+    /** Whether the workout took what was asked with the session; null when the service did not say. */
+    val workoutUpdated: Boolean? = null,
+)
 
 /**
  * Finished sessions (outbound port, the health service). Offline, the session is kept as "Não sincronizada" and sent
