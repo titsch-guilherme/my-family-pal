@@ -105,4 +105,20 @@ class RfSauProgresso005Test {
             assertEquals(80.0, GoalRules.progress(first, counted).current)
         }
     }
+
+    /** The read of the goal's own history failed: its list and "Atual" still agree (review of PR 988). */
+    @Test
+    fun `(RF-SAU-PROGRESSO-005) without the goal's own read, its history leaves out what does not count for it`() = runTest(main.dispatcher) {
+        val s = World().snapshot()
+        val first = s.goal("g-weight")!!
+        val own = s.history(first)
+        val start = own.first { it.id == first.initialEntryId }
+        val before = start.copy(id = "e-before", date = start.date.minusDays(3), goalIds = emptySet())
+        val otherStart = own.first().copy(id = "e-other", value = 80.0, createdAt = s.now, goalIds = setOf("g-other"))
+        val after = s.copy(entries = s.entries.map { it.copy(goalIds = setOf(first.id)) } + before + otherStart)
+        assertEquals(own.map { it.id } + "e-before", after.history(first).map { it.id })
+        assertEquals(GoalRules.progress(first, after).current, after.history(first).first().value)
+        // The goal's own read, when there is one, decides.
+        assertEquals(listOf("e-other"), after.copy(goalEntries = mapOf(first.id to setOf("e-other"))).history(first).map { it.id })
+    }
 }
