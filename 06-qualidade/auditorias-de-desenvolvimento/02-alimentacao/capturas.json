@@ -3030,6 +3030,132 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-adicionar-alimento-receita-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -12534,6 +12660,132 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-diario-editar-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:22",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-diario-editar-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -13219,6 +13471,408 @@
       "dados": "app com adaptadores simulados",
       "sha": "22181fe94a",
       "capturado_em": "2026-12-27T21:12:48",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
       "origem": "roborazzi"
     },
     {
@@ -15014,6 +15668,258 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-diario-registrar-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-diario-registrar-planejado-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -15187,6 +16093,132 @@
       "dados": "app com adaptadores simulados",
       "sha": "22181fe94a",
       "capturado_em": "2026-12-27T21:12:49",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "cf0436ff7b",
+      "capturado_em": "2026-12-28T03:59:24",
       "origem": "roborazzi"
     },
     {

@@ -101,6 +101,7 @@ fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: D
         (day.diary as Load.Ready).value,
         if (who != null) stringResource(R.string.diary_entry_logged_by, where, who, time) else "$where · $time",
         editFood,
+        day.memberName.takeUnless { day.self },
         busy,
         error,
         snackbar,
@@ -119,6 +120,8 @@ internal fun EditEntryScreen(
     diary: FoodDiary,
     meta: String,
     food: FoodDetail?,
+    /** Null in the person's own diary. */
+    memberName: String?,
     busy: Boolean,
     error: ActionError?,
     snackbar: SnackbarHostState,
@@ -229,7 +232,7 @@ internal fun EditEntryScreen(
                 )
             }
         }
-        if (dish != null) DishIngredients(dish, { changed = it })
+        if (dish != null) DishIngredients(dish, { changed = it }, planned = diary.menuOf(entry)?.let { PlannedDish(it, memberName) })
     }
 }
 

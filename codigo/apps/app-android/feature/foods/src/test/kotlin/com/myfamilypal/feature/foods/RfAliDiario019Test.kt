@@ -192,6 +192,16 @@ class RfAliDiario019Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-019) C06 Alterar um registro do cardápio lembra a quantidade que ele tinha`() {
+        s.world.state.diary.beforeLunch()
+        runBlocking { s.world.gateway.logPlannedMeal("f", "guilherme", DIARY_TODAY, Meal.Lunch, ingredientAmounts = listOf(IngredientAmount(RICE, 60.0))) }
+        s.editEntry(s.world.state.diary.entries.last().entry.entryId)
+        assertEquals("60 g, na receita: 46 g", spoken("Arroz branco cru"))
+        s.exists("No cardápio para você: 80 g")
+        assertEquals(1, s.count("No cardápio para você", substring = true))
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-019) C08 Registro rápido - sem mexer nas barras, vai só a refeição`() {
         openLunch()
         s.click("Registrar tudo")

@@ -126,7 +126,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             antesDoAlmoco()
             runBlocking { world.gateway.logPlannedMeal("f", "guilherme", DIARY_TODAY, Meal.Lunch, ingredientAmounts = changes.toList()) }
             val day = world.state.diary
-            day.entries = day.entries.dropLast(1) + day.entries.last().let { it.copy(entry = it.entry.copy(recordedAt = "2026-12-12T12:40:00-03:00")) }
+            day.entries = day.entries.dropLast(1) + day.entries.last().let { it.copy(entry = it.entry.copy(recordedAt = "2026-12-12T12:40:00Z")) }
             diary()
         }
 
@@ -208,10 +208,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             diario("RF-ALI-DIARIO-019", "diario-ingredientes-sem-um") { almocoRegistrado(IngredientAmount("alimento-creme-de-leite", 0.0)) },
             diario("RF-ALI-DIARIO-019", "diario-editar-flexivel", abas = false) {
-                almocoRegistrado()
+                almocoRegistrado(IngredientAmount("alimento-arroz-branco-cru", 60.0))
                 editEntry(world.state.diary.entries.last().entry.entryId)
-                type("Arroz branco cru, em gramas", "60")
-                top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
                 diary()

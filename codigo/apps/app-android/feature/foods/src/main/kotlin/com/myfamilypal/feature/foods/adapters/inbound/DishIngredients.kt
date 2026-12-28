@@ -52,6 +52,7 @@ import com.myfamilypal.core.designsystem.components.mfpEnergyCompactStrong
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
+import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.DishIngredient
 import com.myfamilypal.feature.foods.domain.FoodDiary
@@ -111,6 +112,11 @@ internal fun FoodDiary.with(added: Macros, before: Macros = Macros.Zero): FoodDi
 
 /** What the menu has for the member, for the note of a bar whose amount is not the recipe's; [memberName] null in the person's own diary. */
 internal data class PlannedDish(val dish: Dish, val memberName: String?)
+
+/** What the menu has of the dish of an entry logged from it. */
+internal fun FoodDiary.menuOf(entry: DiaryEntry): Dish? = plannedMeals.takeIf { entry.fromMenu }
+    ?.firstOrNull { it.meal == entry.meal && it.recipeId == entry.sourceId }
+    ?.let { p -> p.ingredients?.let { Dish(p.portion, it) } }
 
 /** Where the last ingredient was about to leave the dish, which it cannot (RF-ALI-DIARIO-019 C13). */
 private enum class Refused { Bars, Others }
