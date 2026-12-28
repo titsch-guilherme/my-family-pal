@@ -364,6 +364,18 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect([...of('cognito-idp:'), ...of('bedrock:'), ...of('s3:')]).toEqual([]);
   });
 
+  it('[RF-IA-MCP-009] the E2E of the MCP reads its key and its client, only from the Environment of this account', () => {
+    const roles = stacks.flatMap((s) => ofType(s, 'AWS::IAM::Role').map(([id, role]) => ({ id, stack: s, role }))).filter(({ role }) => String(role.Properties?.['RoleName']).endsWith('-ci-e2e'));
+    expect(roles.map(({ role }) => role.Properties?.['RoleName'])).toEqual(env === 'dev' ? ['mfp-dev-ci-e2e'] : []);
+    for (const { id, stack, role } of roles) {
+      const subjects = (role.Properties as { AssumeRolePolicyDocument: { Statement: Array<{ Condition: { StringEquals: Record<string, unknown> } }> } }).AssumeRolePolicyDocument.Statement.map(({ Condition }) => Condition.StringEquals['token.actions.githubusercontent.com:sub']);
+      expect(subjects.flat()).toEqual([expect.stringMatching(/^repo:[\w-]+\/[\w-]+:environment:dev$/), expect.stringMatching(/^repo:[\w-]+@\d+\/[\w-]+@\d+:environment:dev$/)]);
+      const reach = ofType(stack, 'AWS::IAM::Policy').filter(([, policy]) => JSON.stringify(policy.Properties?.['Roles']).includes(id));
+      const allowed = reach.flatMap(([, policy]) => (policy.Properties as { PolicyDocument: { Statement: Array<{ Action: string | string[] }> } }).PolicyDocument.Statement.flatMap(({ Action }) => Action));
+      expect(allowed.sort()).toEqual(['secretsmanager:DescribeSecret', 'secretsmanager:GetSecretValue', 'ssm:DescribeParameters', 'ssm:GetParameter', 'ssm:GetParameterHistory', 'ssm:GetParameters']);
+    }
+  });
+
   it.runIf(env === 'dev')('DEC-2453: one function signs the token for the services, and another only reads the public key', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-identidade-familia')!;
     const [[keyId, key], ...others] = ofType(stack, 'AWS::KMS::Key') as [[string, Resource]];
@@ -372,6 +384,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const uses = statements(stack).filter((s) => JSON.stringify(s.Resource).includes(keyId)).map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s)]);
     expect(uses.sort()).toEqual([['McpAuthorizer', ['kms:GetPublicKey']], ['McpToken', ['kms:Sign']]]);
     expect(statements(stack).filter((s) => s.id.startsWith('McpTokenServiceRole') && actions(s).some((a) => a.startsWith('dynamodb:'))).map(actions)).toEqual([['dynamodb:GetItem', 'dynamodb:Query']]);
+    // By their keys: it writes items and removes none, and nothing here goes through the table.
+    expect(statements(stack).filter((s) => s.id.startsWith('McpGateServiceRole') && JSON.stringify(s.Resource).includes('WriteTable')).map(actions)).toEqual([['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem']]);
     // Of what this service has, the gate only adds the last use of a client to the read table.
     const gate = statements(stack).filter((s) => s.id.startsWith('McpGate') && JSON.stringify(s.Resource).includes('ReadTable'));
     expect(gate.map((s) => [actions(s), s.Condition])).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*'] } }]]);

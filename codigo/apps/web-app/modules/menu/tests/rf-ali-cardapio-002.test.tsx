@@ -9,6 +9,7 @@ describe('RF-ALI-CARDAPIO-002 Gerar o cardápio da semana', () => {
     await click('Gerar cardápio');
     const sheet = await screen.findByRole('dialog', { name: 'Gerar cardápio · 14 a 20 dez' });
     fireEvent.click(within(sheet).getByRole('button', { name: 'Gerar' }));
+    await click('Ver agora');
     await waitFor(() => expect(screen.getByText('14 a 20 de dezembro · rascunho')).toBeTruthy());
     expect(h.calls.generateMenu).toHaveBeenCalledWith('familia-exemplo', NEXT_WEEK, { replaceExisting: false, includeLateSnack: false });
     const menu = h.state.menus[NEXT_WEEK]!;

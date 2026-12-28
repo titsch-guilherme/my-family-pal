@@ -8,7 +8,7 @@ import { localDateOf } from '../domain/local-date.ts';
 import { hiddenFrom, isOpen, type Viewer } from '../domain/reveal.ts';
 import type { ReadModel } from '../ports/read-model.ts';
 import type { Clock } from './member-queries.ts';
-import { mondayOf, type MenuRecord } from './menu-queries.ts';
+import { listMenus, mondayOf } from './menu-queries.ts';
 
 export interface MemberDataQuery {
   readonly familyId: string;
@@ -28,7 +28,7 @@ export const createMemberDataQuery = (views: ReadModel, clock: Clock) => async (
   const today = localDateOf(now, timeZone);
   const week = mondayOf(today);
   const [menus, recipes, foods, reveal] = await Promise.all([
-    views.listRecords<MenuRecord>(familyId, 'menu', ''),
+    listMenus(views, familyId),
     views.listRecords(familyId, 'recipe', ''),
     views.listFamilyFoods(familyId),
     views.getReveal(familyId, memberId, viewer.operatorId),
