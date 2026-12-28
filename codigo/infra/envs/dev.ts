@@ -29,6 +29,10 @@ export const dev: EnvConfig = {
         'https://claude.ai/oauth/mcp-oauth-client-metadata': 'Claude',
         'https://claude.ai/oauth/claude-code-client-metadata': 'Claude Code',
       },
+      hostedClients: {
+        // Meta shows the same callback to everyone who connects a server.
+        muse: { name: 'Muse', callbacks: ['https://agent.meta.ai/api/hatch/oauth/callback'] },
+      },
       testClientCallbacks: ['http://localhost:4180/callback'],
     },
     callbacks: {

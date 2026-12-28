@@ -59,10 +59,10 @@ Provado em `dev` em 2026-12-22 (`PQ-424`), com um pool separado e já apagado. P
 |---|---|
 | Páginas de login | Gerenciadas (*managed login*, `auth.loginPages: 'managed'`). Nas clássicas, o Cognito recusa CIMD e descarta o destino pedido |
 | Recurso | *Resource server* do pool cujo identificador é o endereço do MCP, com o escopo `<endereço do MCP>/use`. Escopo de outro recurso é recusado |
-| Clientes aceitos | Política CIMD só com os documentos `https://claude.ai/oauth/mcp-oauth-client-metadata` (claude.ai, Desktop e celular) e `https://claude.ai/oauth/claude-code-client-metadata` (Claude Code) |
+| Clientes aceitos | Política CIMD só com os documentos `https://claude.ai/oauth/mcp-oauth-client-metadata` (claude.ai, Desktop e celular) e `https://claude.ai/oauth/claude-code-client-metadata` (Claude Code), e com o do Muse, da Meta, que não tem documento próprio: cada ambiente publica o dele em `<origem>/mcp-clients/muse.json`, e esse endereço é o client ID que a pessoa cola no Muse (`DEC-2458`) |
 | Claims do token | `aud` = endereço do MCP, `scope` = `<endereço do MCP>/use`, `client_id` = endereço do documento do cliente. A renovação mantém o `aud` |
 | Sem dados pessoais | O gatilho `preTokenGeneration` reconhece o cliente de IA pelo endereço do documento (`client_id` começa com `https://`) ou pelo escopo do MCP, e não põe nada no token: nem dados do Google, nem famílias, nem `mfp:uid`, nem o escopo do assistente. Tira também `cognito:groups`. O Cognito não deixa tirar o `username` (`DEC-2450`) |
-| Onde está | `codigo/infra/lib/member-mcp-login.ts`, ligado por `auth.memberMcp` em `codigo/infra/envs` (só `dev`; exige as páginas gerenciadas) |
+| Onde está | `codigo/infra/lib/member-mcp-login.ts`, ligado por `auth.memberMcp` em `codigo/infra/envs` (exige as páginas gerenciadas) |
 | Ainda não provado | Conta Google e páginas gerenciadas no mesmo pool, e o que o evento do gatilho traz para um cliente CIMD, na conexão e na renovação: é a primeira conferência em `dev`, antes de liberar alguém |
 
 ## Camadas (hexagonal, como os serviços)

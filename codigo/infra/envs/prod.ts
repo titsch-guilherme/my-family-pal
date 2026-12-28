@@ -32,6 +32,10 @@ export const prod: EnvConfig = {
         'https://claude.ai/oauth/mcp-oauth-client-metadata': 'Claude',
         'https://claude.ai/oauth/claude-code-client-metadata': 'Claude Code',
       },
+      hostedClients: {
+        // Meta shows the same callback to everyone who connects a server.
+        muse: { name: 'Muse', callbacks: ['https://agent.meta.ai/api/hatch/oauth/callback'] },
+      },
     },
     // Never in prod: `validate` fails the synth if this is turned on (ADR-0066).
     testAccounts: false,
