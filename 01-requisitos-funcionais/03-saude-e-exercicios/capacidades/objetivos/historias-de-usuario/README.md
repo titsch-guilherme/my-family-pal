@@ -3,7 +3,7 @@ id: HU-SAU-OBJETIVO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-27
 ---
 
 # historias-de-usuario — objetivos
@@ -42,7 +42,7 @@ Cenário: Outro adulto
 
 **Como** membro adulto, **quero** criar um objetivo com valor atual, alvo e prazo, **para** acompanhar meu avanço.
 
-- Origem: pedido (iteração 1), protótipo `Objetivo.dc.html`; (decidido em 2026-12-09, SAU-P-06). Regras: `RN-SAU-OBJETIVO-001` a `-004`. Fluxo: `FL-SAU-OBJETIVO-02`.
+- Origem: pedido (iteração 1), protótipo `Objetivo.dc.html`; (decidido em 2026-12-09, SAU-P-06). Regras: `RN-SAU-OBJETIVO-001` a `-004`, `RN-SAU-PROGRESSO-008`. Fluxo: `FL-SAU-OBJETIVO-02`.
 
 ```gherkin
 Cenário: Objetivo de peso
@@ -65,6 +65,12 @@ Cenário: Alvo igual ao valor atual
 Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada
   Então "Novo objetivo" é oferecido só para o próprio perfil (revisto em 2026-12-08, revisão r01)
+
+Cenário: Outro objetivo da mesma medida
+  Dado um objetivo de peso ativo, com 82,4 kg no último registro
+  Quando o usuário cria outro objetivo de peso com valor atual 81 kg
+  Então os dois objetivos mostram 81 kg como valor atual
+  E, se o valor informado fosse 82,4 kg, o histórico do primeiro objetivo não ganharia um registro repetido
 ```
 
 **Casos de teste**
@@ -76,6 +82,7 @@ Cenário: Dependente com conta vinculada
 | C03 Desempenho | — | and, ios, web | — | and, ios, web |
 | C04 Alvo igual ao valor atual | sau | and, ios, web | — | and, ios, web |
 | C05 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
+| C06 Outro objetivo da mesma medida | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-OBJETIVO-003 — Ver andamento do objetivo
 
@@ -117,6 +124,7 @@ Cenário: Alterar alvo
   Dado o objetivo 86 → 78 kg
   Quando o dono altera o alvo para 80 kg
   Então o % concluído é recalculado com o novo alvo
+  E o app mostra "Objetivo atualizado."
   E o histórico de registros não muda
 
 Cenário: Tipo e unidade
@@ -188,7 +196,7 @@ Cenário: Objetivo com histórico
 
 **Como** responsável, **quero** criar, editar e excluir os objetivos do dependente, **para** gerenciá-lo com total autonomia.
 
-- Origem: pedido (iteração 3); (decidido em 2026-12-09, SAU-P-11). Regras: `RN-SAU-OBJETIVO-002`, `-009`; `RN-IDF-MEMBRO-005`.
+- Origem: pedido (iteração 3); (decidido em 2026-12-09, SAU-P-11). Regras: `RN-SAU-OBJETIVO-002`, `-008`, `-009`; `RN-IDF-MEMBRO-005`.
 
 ```gherkin
 Cenário: Responsável cria o objetivo
@@ -203,6 +211,7 @@ Cenário: Aviso de saúde
 Cenário: Dependente com conta vinculada
   Dado que "Theo" tem conta vinculada
   Então ele vê e altera os objetivos dele (revisto em 2026-12-08, revisão r01)
+  E a escolha "De quem são os dados" não aparece, porque só há uma pessoa
 ```
 
 **Casos de teste**

@@ -1,0 +1,82 @@
+appId: ${APP_ID}
+name: "[RF-IDF-SENHA-003] 11 entrar com e-mail e senha a partir do convite"
+tags:
+  - 01-identidade-e-familia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 11 — Aceitar o convite entrando com e-mail e senha (módulo 01, Android). Caixa preta contra dev (ADR-0066): duas
+# contas de teste vazias num aparelho só. O link sai da folha de compartilhamento, como a pessoa convidada o recebe.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-SENHA-003 · C07 Entrar a partir do convite
+# Só Android: no iPhone de dev o link abre no Safari (PQ-182).
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+      CONTA: ana
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Rui Teste"
+      CONTA: rui
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Rui"
+- runFlow:
+    file: ../../subflows/sair-da-conta.yaml
+    env:
+      NOME: "Ana Teste"
+
+# Sem sessão, o convite oferece os dois jeitos de entrar.
+- openLink: ${output.link}
+- extendedWaitUntil:
+    visible: "Entre na família de Ana"
+    timeout: 30000
+- assertVisible: "Entrar com Google e aceitar"
+- assertVisible: "Entrar com e-mail e aceitar"
+- takeScreenshot: ${PLAT}-e2e-01-11-convite
+- tapOn: "Entrar com e-mail e aceitar"
+- extendedWaitUntil:
+    visible: "Entre para aceitar o convite de Ana."
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-01-11-entrar-pelo-convite
+
+# Como depois do Google: a conta nova entra direto na família, sem tocar de novo no convite nem criar outra família.
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 60000
+- tapOn:
+    text: "Família"
+    index: -1
+- extendedWaitUntil:
+    visible: "Rui \\(você\\)"
+    timeout: 30000
+- assertVisible: "Ana Teste"
+- assertVisible: "Família de Ana"
+- assertNotVisible: "Pendente"
+- takeScreenshot: ${PLAT}-e2e-01-11-na-familia

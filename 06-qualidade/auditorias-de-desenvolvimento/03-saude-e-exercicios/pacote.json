@@ -4,12 +4,12 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "58de67c3d1be6f39",
-    "TELA:ExecucaoTreino": "7b01c7a73dd195f0",
-    "TELA:Objetivos": "e4afdde17756968e",
-    "TELA:Progresso": "35fa431d143251b0",
+    "TELA:BibliotecaExercicios": "c8624991c57f8903",
+    "TELA:ExecucaoTreino": "4f45a62daa6212c3",
+    "TELA:Objetivos": "82fec64309777655",
+    "TELA:Progresso": "82a67e8f87a35795",
     "TELA:ResumoTreino": "d51c2d68b8474ca1",
-    "TELA:TreinosPlano": "17e3ff6063a73260",
+    "TELA:TreinosPlano": "e59a94652200c4ef",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "7504fadfe9ef8126",
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
@@ -9828,6 +9828,51 @@
       "sha": "1ff3e53795",
       "de": "9e6fd4d0027fdbd6",
       "para": "a9a1333d41f442b2"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "mecanica",
+      "ref": "DIV-2107",
+      "em": "2026-12-27T21:20:29",
+      "sha": "ea6420fe3b",
+      "de": "7b01c7a73dd195f0",
+      "para": "4f45a62daa6212c3"
+    },
+    {
+      "item": "TELA:Objetivos",
+      "classe": "decisao",
+      "ref": "DEC-2295",
+      "em": "2026-12-27T21:20:32",
+      "sha": "ea6420fe3b",
+      "de": "e4afdde17756968e",
+      "para": "82fec64309777655"
+    },
+    {
+      "item": "TELA:Progresso",
+      "classe": "decisao",
+      "ref": "DEC-2295",
+      "em": "2026-12-27T21:20:34",
+      "sha": "ea6420fe3b",
+      "de": "35fa431d143251b0",
+      "para": "82a67e8f87a35795"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "mecanica",
+      "ref": "DIV-2117",
+      "em": "2026-12-27T23:30:00",
+      "sha": "063cc85b6c",
+      "de": "58de67c3d1be6f39",
+      "para": "c8624991c57f8903"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "mecanica",
+      "ref": "DIV-2150",
+      "em": "2026-12-27T23:30:03",
+      "sha": "063cc85b6c",
+      "de": "17e3ff6063a73260",
+      "para": "e59a94652200c4ef"
     }
   ]
 }
