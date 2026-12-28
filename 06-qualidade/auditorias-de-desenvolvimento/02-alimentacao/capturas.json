@@ -8949,8 +8949,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:12",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:19",
       "origem": "roborazzi"
     },
     {
@@ -8973,8 +8973,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:12",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:19",
       "origem": "roborazzi"
     },
     {
@@ -8997,8 +8997,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:12",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:19",
       "origem": "roborazzi"
     },
     {
@@ -9021,8 +9021,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:12",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:19",
       "origem": "roborazzi"
     },
     {
@@ -9045,8 +9045,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:12",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:19",
       "origem": "roborazzi"
     },
     {
@@ -9069,8 +9069,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:12",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:19",
       "origem": "roborazzi"
     },
     {
@@ -9370,132 +9370,6 @@
       "origem": "roborazzi"
     },
     {
-      "arquivo": "and-cardapio-gerando-demorado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoDemorado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Gerando há mais de 15 segundos",
-      "roteiro": "cardapio-gerando-demorado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:01",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-demorado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoDemorado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Gerando há mais de 15 segundos",
-      "roteiro": "cardapio-gerando-demorado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:01",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-demorado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoDemorado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Gerando há mais de 15 segundos",
-      "roteiro": "cardapio-gerando-demorado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-demorado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoDemorado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Gerando há mais de 15 segundos",
-      "roteiro": "cardapio-gerando-demorado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-demorado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoDemorado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Gerando há mais de 15 segundos",
-      "roteiro": "cardapio-gerando-demorado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-demorado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoDemorado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Gerando há mais de 15 segundos",
-      "roteiro": "cardapio-gerando-demorado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
       "arquivo": "and-cardapio-gerando-expanded-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -9578,132 +9452,6 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-movimento-reduzido-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoMovimentoReduzido",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Gerando com o movimento reduzido: a cena parada",
-      "roteiro": "cardapio-gerando-movimento-reduzido",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-movimento-reduzido-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoMovimentoReduzido",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Gerando com o movimento reduzido: a cena parada",
-      "roteiro": "cardapio-gerando-movimento-reduzido",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-movimento-reduzido-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoMovimentoReduzido",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Gerando com o movimento reduzido: a cena parada",
-      "roteiro": "cardapio-gerando-movimento-reduzido",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-movimento-reduzido-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoMovimentoReduzido",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Gerando com o movimento reduzido: a cena parada",
-      "roteiro": "cardapio-gerando-movimento-reduzido",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-movimento-reduzido-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoMovimentoReduzido",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Gerando com o movimento reduzido: a cena parada",
-      "roteiro": "cardapio-gerando-movimento-reduzido",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:02",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-movimento-reduzido-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerandoMovimentoReduzido",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Gerando com o movimento reduzido: a cena parada",
-      "roteiro": "cardapio-gerando-movimento-reduzido",
       "dados": "app com adaptadores simulados",
       "sha": "8dbc8ac843",
       "capturado_em": "2026-12-28T05:17:02",
@@ -10376,1524 +10124,6 @@
       "origem": "roborazzi"
     },
     {
-      "arquivo": "and-cardapio-montar-completando-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCompletando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: completando com o app, com a mesma cena",
-      "roteiro": "cardapio-montar-completando",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-completando-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCompletando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: completando com o app, com a mesma cena",
-      "roteiro": "cardapio-montar-completando",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-completando-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCompletando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: completando com o app, com a mesma cena",
-      "roteiro": "cardapio-montar-completando",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-completando-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCompletando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: completando com o app, com a mesma cena",
-      "roteiro": "cardapio-montar-completando",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-completando-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCompletando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: completando com o app, com a mesma cena",
-      "roteiro": "cardapio-montar-completando",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-completando-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCompletando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-018"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: completando com o app, com a mesma cena",
-      "roteiro": "cardapio-montar-completando",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-continuar-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarContinuar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C11"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Montagem parada no meio: continuar ou descartar",
-      "roteiro": "cardapio-montar-continuar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-continuar-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarContinuar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C11"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Montagem parada no meio: continuar ou descartar",
-      "roteiro": "cardapio-montar-continuar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-continuar-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarContinuar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C11"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Montagem parada no meio: continuar ou descartar",
-      "roteiro": "cardapio-montar-continuar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-continuar-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarContinuar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C11"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Montagem parada no meio: continuar ou descartar",
-      "roteiro": "cardapio-montar-continuar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-continuar-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarContinuar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C11"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Montagem parada no meio: continuar ou descartar",
-      "roteiro": "cardapio-montar-continuar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:03",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-continuar-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarContinuar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C11"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Montagem parada no meio: continuar ou descartar",
-      "roteiro": "cardapio-montar-continuar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
-      "roteiro": "cardapio-montar-copiado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
-      "roteiro": "cardapio-montar-copiado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
-      "roteiro": "cardapio-montar-copiado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
-      "roteiro": "cardapio-montar-copiado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
-      "roteiro": "cardapio-montar-copiado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
-      "roteiro": "cardapio-montar-copiado",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: copiar do dia anterior",
-      "roteiro": "cardapio-montar-copiar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: copiar do dia anterior",
-      "roteiro": "cardapio-montar-copiar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: copiar do dia anterior",
-      "roteiro": "cardapio-montar-copiar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: copiar do dia anterior",
-      "roteiro": "cardapio-montar-copiar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: copiar do dia anterior",
-      "roteiro": "cardapio-montar-copiar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C14"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: copiar do dia anterior",
-      "roteiro": "cardapio-montar-copiar",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-primeiro-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiarPrimeiro",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C15"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
-      "roteiro": "cardapio-montar-copiar-primeiro",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-primeiro-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiarPrimeiro",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C15"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
-      "roteiro": "cardapio-montar-copiar-primeiro",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-primeiro-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiarPrimeiro",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C15"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
-      "roteiro": "cardapio-montar-copiar-primeiro",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:04",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-primeiro-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiarPrimeiro",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C15"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
-      "roteiro": "cardapio-montar-copiar-primeiro",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-primeiro-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiarPrimeiro",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C15"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
-      "roteiro": "cardapio-montar-copiar-primeiro",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-copiar-primeiro-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarCopiarPrimeiro",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C15"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
-      "roteiro": "cardapio-montar-copiar-primeiro",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C03",
-        "C05"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
-      "roteiro": "cardapio-montar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C03",
-        "C05"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
-      "roteiro": "cardapio-montar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C03",
-        "C05"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
-      "roteiro": "cardapio-montar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C03",
-        "C05"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
-      "roteiro": "cardapio-montar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C03",
-        "C05"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
-      "roteiro": "cardapio-montar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C03",
-        "C05"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
-      "roteiro": "cardapio-montar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-pronto-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDiaPronto",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
-      "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-pronto-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDiaPronto",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
-      "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-pronto-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDiaPronto",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
-      "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-pronto-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDiaPronto",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
-      "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-pronto-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDiaPronto",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
-      "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:05",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-dia-pronto-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarDiaPronto",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
-      "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-inicio-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarInicio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: semana e refeições para planejar",
-      "roteiro": "cardapio-montar-inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-inicio-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarInicio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: semana e refeições para planejar",
-      "roteiro": "cardapio-montar-inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-inicio-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarInicio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: semana e refeições para planejar",
-      "roteiro": "cardapio-montar-inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-inicio-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarInicio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: semana e refeições para planejar",
-      "roteiro": "cardapio-montar-inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-inicio-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarInicio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: semana e refeições para planejar",
-      "roteiro": "cardapio-montar-inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-inicio-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarInicio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: semana e refeições para planejar",
-      "roteiro": "cardapio-montar-inicio",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-repetir-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarRepetir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: repetir uma refeição em outros dias",
-      "roteiro": "cardapio-montar-repetir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-repetir-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarRepetir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: repetir uma refeição em outros dias",
-      "roteiro": "cardapio-montar-repetir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-repetir-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarRepetir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: repetir uma refeição em outros dias",
-      "roteiro": "cardapio-montar-repetir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-repetir-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarRepetir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: repetir uma refeição em outros dias",
-      "roteiro": "cardapio-montar-repetir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-repetir-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarRepetir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: repetir uma refeição em outros dias",
-      "roteiro": "cardapio-montar-repetir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-repetir-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarRepetir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: repetir uma refeição em outros dias",
-      "roteiro": "cardapio-montar-repetir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-resumo-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarResumo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: resumo da semana",
-      "roteiro": "cardapio-montar-resumo",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-resumo-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarResumo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: resumo da semana",
-      "roteiro": "cardapio-montar-resumo",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-resumo-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarResumo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: resumo da semana",
-      "roteiro": "cardapio-montar-resumo",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:06",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-resumo-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarResumo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: resumo da semana",
-      "roteiro": "cardapio-montar-resumo",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-resumo-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarResumo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: resumo da semana",
-      "roteiro": "cardapio-montar-resumo",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-resumo-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarResumo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C08"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: resumo da semana",
-      "roteiro": "cardapio-montar-resumo",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-substituir-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarSubstituir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: a semana já tem cardápio",
-      "roteiro": "cardapio-montar-substituir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-substituir-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarSubstituir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: a semana já tem cardápio",
-      "roteiro": "cardapio-montar-substituir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-substituir-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarSubstituir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: a semana já tem cardápio",
-      "roteiro": "cardapio-montar-substituir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-substituir-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarSubstituir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: a semana já tem cardápio",
-      "roteiro": "cardapio-montar-substituir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-substituir-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarSubstituir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: a semana já tem cardápio",
-      "roteiro": "cardapio-montar-substituir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-substituir-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarSubstituir",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: a semana já tem cardápio",
-      "roteiro": "cardapio-montar-substituir",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-todas-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarTodas",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-todas-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarTodas",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-todas-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarTodas",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-todas-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarTodas",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-todas-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarTodas",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:07",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-montar-todas-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "montarTodas",
-      "rfs": [
-        "RF-ALI-CARDAPIO-016"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "app com adaptadores simulados",
-      "sha": "8dbc8ac843",
-      "capturado_em": "2026-12-28T05:17:08",
-      "origem": "roborazzi"
-    },
-    {
       "arquivo": "and-cardapio-rascunho-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -12051,8 +10281,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:13",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:20",
       "origem": "roborazzi"
     },
     {
@@ -12075,8 +10305,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:13",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:20",
       "origem": "roborazzi"
     },
     {
@@ -12099,8 +10329,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:13",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:20",
       "origem": "roborazzi"
     },
     {
@@ -12123,8 +10353,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:13",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:20",
       "origem": "roborazzi"
     },
     {
@@ -12651,8 +10881,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:13",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:20",
       "origem": "roborazzi"
     },
     {
@@ -12675,8 +10905,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "8215989b42",
-      "capturado_em": "2026-12-28T04:51:13",
+      "sha": "7aa6787b59",
+      "capturado_em": "2026-12-28T05:05:20",
       "origem": "roborazzi"
     },
     {
@@ -63768,6 +61998,1776 @@
       "sha": "b02eefcc54",
       "capturado_em": "2026-12-26T02:10:58",
       "origem": "playwright"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-demorado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoDemorado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Gerando há mais de 15 segundos",
+      "roteiro": "cardapio-gerando-demorado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:01",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-demorado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoDemorado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Gerando há mais de 15 segundos",
+      "roteiro": "cardapio-gerando-demorado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:01",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-demorado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoDemorado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Gerando há mais de 15 segundos",
+      "roteiro": "cardapio-gerando-demorado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-demorado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoDemorado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gerando há mais de 15 segundos",
+      "roteiro": "cardapio-gerando-demorado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-demorado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoDemorado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Gerando há mais de 15 segundos",
+      "roteiro": "cardapio-gerando-demorado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-demorado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoDemorado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Gerando há mais de 15 segundos",
+      "roteiro": "cardapio-gerando-demorado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-movimento-reduzido-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoMovimentoReduzido",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Gerando com o movimento reduzido: a cena parada",
+      "roteiro": "cardapio-gerando-movimento-reduzido",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-movimento-reduzido-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoMovimentoReduzido",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Gerando com o movimento reduzido: a cena parada",
+      "roteiro": "cardapio-gerando-movimento-reduzido",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-movimento-reduzido-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoMovimentoReduzido",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Gerando com o movimento reduzido: a cena parada",
+      "roteiro": "cardapio-gerando-movimento-reduzido",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-movimento-reduzido-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoMovimentoReduzido",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gerando com o movimento reduzido: a cena parada",
+      "roteiro": "cardapio-gerando-movimento-reduzido",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-movimento-reduzido-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoMovimentoReduzido",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Gerando com o movimento reduzido: a cena parada",
+      "roteiro": "cardapio-gerando-movimento-reduzido",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-gerando-movimento-reduzido-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "gerandoMovimentoReduzido",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Gerando com o movimento reduzido: a cena parada",
+      "roteiro": "cardapio-gerando-movimento-reduzido",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:02",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-completando-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCompletando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: completando com o app, com a mesma cena",
+      "roteiro": "cardapio-montar-completando",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-completando-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCompletando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: completando com o app, com a mesma cena",
+      "roteiro": "cardapio-montar-completando",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-completando-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCompletando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: completando com o app, com a mesma cena",
+      "roteiro": "cardapio-montar-completando",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-completando-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCompletando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: completando com o app, com a mesma cena",
+      "roteiro": "cardapio-montar-completando",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-completando-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCompletando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: completando com o app, com a mesma cena",
+      "roteiro": "cardapio-montar-completando",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-completando-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCompletando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-018"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: completando com o app, com a mesma cena",
+      "roteiro": "cardapio-montar-completando",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-continuar-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarContinuar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C11"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Montagem parada no meio: continuar ou descartar",
+      "roteiro": "cardapio-montar-continuar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-continuar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarContinuar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C11"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Montagem parada no meio: continuar ou descartar",
+      "roteiro": "cardapio-montar-continuar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-continuar-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarContinuar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C11"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Montagem parada no meio: continuar ou descartar",
+      "roteiro": "cardapio-montar-continuar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-continuar-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarContinuar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C11"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Montagem parada no meio: continuar ou descartar",
+      "roteiro": "cardapio-montar-continuar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-continuar-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarContinuar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C11"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Montagem parada no meio: continuar ou descartar",
+      "roteiro": "cardapio-montar-continuar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:03",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-continuar-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarContinuar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C11"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Montagem parada no meio: continuar ou descartar",
+      "roteiro": "cardapio-montar-continuar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+      "roteiro": "cardapio-montar-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+      "roteiro": "cardapio-montar-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+      "roteiro": "cardapio-montar-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+      "roteiro": "cardapio-montar-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+      "roteiro": "cardapio-montar-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: o jantar de segunda copiado no almoço de terça",
+      "roteiro": "cardapio-montar-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: copiar do dia anterior",
+      "roteiro": "cardapio-montar-copiar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: copiar do dia anterior",
+      "roteiro": "cardapio-montar-copiar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: copiar do dia anterior",
+      "roteiro": "cardapio-montar-copiar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: copiar do dia anterior",
+      "roteiro": "cardapio-montar-copiar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: copiar do dia anterior",
+      "roteiro": "cardapio-montar-copiar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C14"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: copiar do dia anterior",
+      "roteiro": "cardapio-montar-copiar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-primeiro-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiarPrimeiro",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C15"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+      "roteiro": "cardapio-montar-copiar-primeiro",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-primeiro-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiarPrimeiro",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C15"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+      "roteiro": "cardapio-montar-copiar-primeiro",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-primeiro-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiarPrimeiro",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C15"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+      "roteiro": "cardapio-montar-copiar-primeiro",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-primeiro-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiarPrimeiro",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C15"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+      "roteiro": "cardapio-montar-copiar-primeiro",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-primeiro-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiarPrimeiro",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C15"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+      "roteiro": "cardapio-montar-copiar-primeiro",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-copiar-primeiro-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarCopiarPrimeiro",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C15"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: no primeiro dia, copiar do cardápio da semana anterior",
+      "roteiro": "cardapio-montar-copiar-primeiro",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+      "roteiro": "cardapio-montar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+      "roteiro": "cardapio-montar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+      "roteiro": "cardapio-montar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+      "roteiro": "cardapio-montar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+      "roteiro": "cardapio-montar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C03",
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: escolher as refeições do dia, com sugestões e a cobertura",
+      "roteiro": "cardapio-montar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-pronto-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDiaPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+      "roteiro": "cardapio-montar-dia-pronto",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-pronto-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDiaPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+      "roteiro": "cardapio-montar-dia-pronto",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-pronto-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDiaPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+      "roteiro": "cardapio-montar-dia-pronto",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-pronto-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDiaPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+      "roteiro": "cardapio-montar-dia-pronto",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-pronto-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDiaPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+      "roteiro": "cardapio-montar-dia-pronto",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-dia-pronto-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarDiaPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: dia pronto, com a quantidade de cada um",
+      "roteiro": "cardapio-montar-dia-pronto",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-inicio-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarInicio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: semana e refeições para planejar",
+      "roteiro": "cardapio-montar-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-inicio-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarInicio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: semana e refeições para planejar",
+      "roteiro": "cardapio-montar-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-inicio-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarInicio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: semana e refeições para planejar",
+      "roteiro": "cardapio-montar-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-inicio-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarInicio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: semana e refeições para planejar",
+      "roteiro": "cardapio-montar-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-inicio-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarInicio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: semana e refeições para planejar",
+      "roteiro": "cardapio-montar-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-inicio-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarInicio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: semana e refeições para planejar",
+      "roteiro": "cardapio-montar-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-repetir-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarRepetir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: repetir uma refeição em outros dias",
+      "roteiro": "cardapio-montar-repetir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-repetir-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarRepetir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: repetir uma refeição em outros dias",
+      "roteiro": "cardapio-montar-repetir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-repetir-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarRepetir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: repetir uma refeição em outros dias",
+      "roteiro": "cardapio-montar-repetir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-repetir-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarRepetir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: repetir uma refeição em outros dias",
+      "roteiro": "cardapio-montar-repetir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-repetir-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarRepetir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: repetir uma refeição em outros dias",
+      "roteiro": "cardapio-montar-repetir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-repetir-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarRepetir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: repetir uma refeição em outros dias",
+      "roteiro": "cardapio-montar-repetir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-resumo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarResumo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: resumo da semana",
+      "roteiro": "cardapio-montar-resumo",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-resumo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarResumo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: resumo da semana",
+      "roteiro": "cardapio-montar-resumo",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-resumo-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarResumo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: resumo da semana",
+      "roteiro": "cardapio-montar-resumo",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-resumo-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarResumo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: resumo da semana",
+      "roteiro": "cardapio-montar-resumo",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-resumo-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarResumo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: resumo da semana",
+      "roteiro": "cardapio-montar-resumo",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-resumo-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarResumo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: resumo da semana",
+      "roteiro": "cardapio-montar-resumo",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-substituir-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarSubstituir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: a semana já tem cardápio",
+      "roteiro": "cardapio-montar-substituir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-substituir-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarSubstituir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: a semana já tem cardápio",
+      "roteiro": "cardapio-montar-substituir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-substituir-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarSubstituir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: a semana já tem cardápio",
+      "roteiro": "cardapio-montar-substituir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-substituir-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarSubstituir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: a semana já tem cardápio",
+      "roteiro": "cardapio-montar-substituir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-substituir-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarSubstituir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: a semana já tem cardápio",
+      "roteiro": "cardapio-montar-substituir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-substituir-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarSubstituir",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: a semana já tem cardápio",
+      "roteiro": "cardapio-montar-substituir",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-todas-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarTodas",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+      "roteiro": "cardapio-montar-todas",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-todas-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarTodas",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+      "roteiro": "cardapio-montar-todas",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-todas-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarTodas",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+      "roteiro": "cardapio-montar-todas",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-todas-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarTodas",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+      "roteiro": "cardapio-montar-todas",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-todas-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarTodas",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+      "roteiro": "cardapio-montar-todas",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:07",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-montar-todas-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "montarTodas",
+      "rfs": [
+        "RF-ALI-CARDAPIO-016"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: todas as receitas, com aviso de restrição",
+      "roteiro": "cardapio-montar-todas",
+      "dados": "app com adaptadores simulados",
+      "sha": "8dbc8ac843",
+      "capturado_em": "2026-12-28T05:17:08",
+      "origem": "roborazzi"
     }
   ]
 }
