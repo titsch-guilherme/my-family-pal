@@ -1,4 +1,4 @@
-import { FAMILY, MEMBERS, type makeHarness } from './helpers.ts';
+import { FAMILY, MEMBERS, PEOPLE, type makeHarness } from './helpers.ts';
 
 type Harness = Awaited<ReturnType<typeof makeHarness>>;
 
@@ -37,3 +37,18 @@ export const historyOf = (h: Harness, memberId: string) =>
   [...h.store.records.entries()].filter(([k]) => k.startsWith(`${FAMILY}#targetsversion#${memberId}#`)).map(([, r]) => r.data as Record<string, any>);
 export const restrictionsOf = (h: Harness, memberId: string) => h.store.records.get(`${FAMILY}#restrictions#${memberId}`)?.data as Record<string, any> | undefined;
 export const grams = (proteinG: number | null, carbsG: number | null = null, fatG: number | null = null) => ({ proteinG, carbsG, fatG, mode: 'grams' });
+
+const food = (h: Harness, name: string, kcal: number, state = 'solid') =>
+  h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { familyId: FAMILY, name, state, basis: { kind: 'per100' }, values: { kcal, proteinG: 0, carbsG: kcal / 4, fatG: 0 } }).then((r) => r.foodId);
+
+/** 150 mL of coffee, 50 mL of milk and 10 g of sugar: 73 kcal a cup, as in the scenario. */
+export const coffeeWithMilk = async (h: Harness) => {
+  const [coffee, milk, sugar] = [await food(h, 'Café coado', 2, 'liquid'), await food(h, 'Leite integral', 62, 'liquid'), await food(h, 'Açúcar', 390)];
+  const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateCompositeFood', {
+    familyId: FAMILY,
+    name: 'Café com leite',
+    servingName: 'xícara',
+    ingredients: [{ foodId: coffee, measureId: 'milliliter', quantity: 150 }, { foodId: milk, measureId: 'milliliter', quantity: 50 }, { foodId: sugar, measureId: 'gram', quantity: 10 }],
+  });
+  return { foodId, coffee, milk, sugar };
+};

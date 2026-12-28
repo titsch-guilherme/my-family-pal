@@ -24,7 +24,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 - **Privacidade:** eventos não levam valores nutricionais, nomes de alimentos, metas, dietas nem alergias, só referências (`RNF-PRIV-004`, `RNF-PRIV-008`). Dados do serviço são excluídos ao consumir `EVT-MemberRemoved`, `EVT-MemberLeft`, `EVT-FamilyDeleted` e `EVT-UserAccountDeleted`; `EVT-MemberJoined` alimenta a projeção de membros usada nas porções.
 - **Peso, altura, sexo e nascimento:** `QRY-CalculateSuggestedMacroTargets` lê a cópia mínima que o projetor guarda dos eventos do `servico-saude` (DEC-744); sem esses dados, devolve `missingProfile` e não calcula.
 - **Confirmação condicional:** `CMD-GenerateWeeklyMenu` e `CMD-DuplicateWeeklyMenu` (simples só quando substituem um cardápio), `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` (simples só em cardápio aprovado).
-- **Lista de compras:** `CMD-ApproveWeeklyMenu`, `CMD-UpdateMenuMeal`, `CMD-DuplicateMeal`, `CMD-ClearMenuDay` e `CMD-DiscardWeeklyMenu` recalculam a lista na mesma transação do cardápio (`RN-ALI-COMPRAS-003`, `-007`), sem evento próprio: o projetor relê a lista ao receber o evento do cardápio. A lista é um registro só por família; `CMD-PrepareShoppingList` a cria no primeiro uso.
+- **Lista de compras:** `CMD-ApproveWeeklyMenu`, `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` recalculam a lista na mesma transação do cardápio (`RN-ALI-COMPRAS-003`, `-007`), sem evento próprio: o projetor relê a lista ao receber o evento do cardápio. A lista é um registro só por família; `CMD-PrepareShoppingList` a cria no primeiro uso.
 
 ## Commands
 
@@ -35,10 +35,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-DuplicateMeal` | adulto da família | `menuId`, `from`, `to` | `EVT-WeeklyMenuUpdated` | `duplicate_meal` | condicional | RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
 | `CMD-ApproveWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuApproved` | `approve_weekly_menu` | simples | RF-ALI-CARDAPIO-005 |
-| `CMD-ClearMenuDay` | adulto da família | `menuId`, `date` | `EVT-WeeklyMenuUpdated` | `clear_menu_day` | simples | RF-ALI-CARDAPIO-019 |
-| `CMD-DiscardWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuDiscarded` | `discard_weekly_menu` | simples | RF-ALI-CARDAPIO-020 |
-| `CMD-DismissMenuSetupGuide` | adulto da família (o próprio guia) | — | `EVT-WeeklyMenuDiscarded` | Cardápio da semana descartado. O registro da semana fica sem o cardápio, só com a versão, para o próximo continuar dela. | `menuId`, `weekStart` | projeções, Início (07) |
-| `EVT-MenuSetupGuideDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-013 |
+| `CMD-DismissMenuSetupGuide` | adulto da família (o próprio guia) | — | `EVT-MenuSetupGuideDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-013 |
 | `CMD-DismissMenuWarnings` | qualquer membro da família (os próprios avisos) | `menuId`, `warnings` | `EVT-MenuWarningsDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-009 |
 | `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional), `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008, RF-ALI-RECEITA-012 |
 | `CMD-AddRecipeToFamily` | adulto da família | `baseRecipeId`, `locale` (opcional) | `EVT-RecipeCreated` | não exposto | nenhuma | RF-ALI-RECEITA-010 |
@@ -100,7 +97,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | ID (`type` = `mfp.nutrition.<Nome>.v1`) | Quando | Campos principais de `data` | Consumidores previstos |
 |---|---|---|---|
 | `EVT-WeeklyMenuGenerated` | Cardápio gerado ou replicado (Rascunho). | `menuId`, `weekStart`, `replaced`, `mealCount` | projeções, Início (07) |
-| `EVT-WeeklyMenuUpdated` | Refeição do cardápio trocada, ajustada ou replicada, ou dia limpo. | `menuId`, `weekStart`, `changed` | projeções, Início (07) |
+| `EVT-WeeklyMenuUpdated` | Refeição do cardápio trocada, ajustada ou replicada. | `menuId`, `weekStart`, `changed` | projeções, Início (07) |
 | `EVT-WeeklyMenuApproved` | Cardápio aprovado. | `menuId`, `weekStart` | projeções, Início (07) |
 | `EVT-MenuSetupGuideDismissed` | Guia de primeiro uso do cardápio dispensado por um membro. | `memberId` | projeções |
 | `EVT-MenuWarningsDismissed` | Avisos do cardápio de uma semana dispensados por um membro. | `memberId`, `weekStart` | projeções |

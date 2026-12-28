@@ -18,16 +18,13 @@ export interface NutritionReadScope {
   readonly item?: { readonly kind: NutritionDocKind; readonly param: string };
 }
 
-/** Every query of `nutrition/queries`, by contract title. */
+/** Every query of `nutrition/queries` answered from the projection, by contract title. */
 export const NUTRITION_READ_SCOPES = SCOPES.queries as Readonly<Record<keyof typeof SCOPES.queries, NutritionReadScope>>;
 
 export type NutritionQueryName = keyof typeof NUTRITION_READ_SCOPES;
 
-/** Queries answered from the write table, by the side that generates the menu (ADR-0092): they never wait. */
-export type CommandSideQueryName = 'PreviewMenuDay';
-
-/** Queries answered from the projection. */
-export type ProjectionQueryName = Exclude<NutritionQueryName, CommandSideQueryName>;
+/** Queries answered from the write table, by the side that generates the menu (ADR-0092): they never wait, so they have no scope. */
+export const COMMAND_SIDE_QUERIES: ReadonlyArray<string> = ['PreviewMenuDay'];
 
 /** The scope of a query by name; a name not in the table reads nothing to wait for. */
 export const nutritionReadScope = (name: string): NutritionReadScope => (NUTRITION_READ_SCOPES as Record<string, NutritionReadScope>)[name] ?? { kinds: [] };

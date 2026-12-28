@@ -152,9 +152,10 @@ const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'r
 
 /**
  * Hidden only of one command: a workout done is logged without its sets, as on the screen; and the measures of a food are
- * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one).
+ * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one); and the choices of the menu
+ * planned step by step come from its screen, while a conversation fixes a recipe with `pin_recipe` (ADR-0092).
  */
-const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
+const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { GenerateWeeklyMenu: ['plan'], LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
 
 /** Of the ones that only find what the command is about. */
 const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];

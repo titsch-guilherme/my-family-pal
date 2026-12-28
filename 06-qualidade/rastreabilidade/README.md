@@ -349,6 +349,12 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | and, ios, web, ali | CMD-DismissMenuSetupGuide, QRY-GetMenuSetupGuide, EVT-MenuSetupGuideDismissed | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | and, ios, web, ali | CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, QRY-GetWeeklyMenu, CMD-LogPlannedMeal | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
+| RF-ALI-CARDAPIO-015 | Ajustar a refeição pela barra e ver o impacto no dia de cada pessoa | and, ios, web, ali | CMD-UpdateMenuMeal, QRY-GetWeeklyMenu | RNF-DESEMP-001, RNF-PRIV-002 | ADR-0018, ADR-0050, ADR-0092 | R1 Cardapio |
+| RF-ALI-CARDAPIO-016 | Montar o cardápio passo a passo | and, ios, web, ali | CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu, prévia do dia (nova, ADR-0092) | RNF-DESEMP-001, RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050, ADR-0092 | R1 Cardapio |
+| RF-ALI-CARDAPIO-017 | Mudar os ingredientes flexíveis no lugar da porção | and, ios, web, ali | CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, QRY-GetWeeklyMenu | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050, ADR-0092 | R1 Cardapio |
+| RF-ALI-CARDAPIO-018 | Acompanhar a geração do cardápio | and, ios, web | CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu | RNF-DESEMP-008 | ADR-0050, ADR-0080, ADR-0092 | R1 Cardapio |
+| RF-ALI-CARDAPIO-019 | Limpar o planejamento de um dia | and, ios, web, ali | limpar o dia (comando novo), CMD-UpdateMenuMeal, QRY-GetWeeklyMenu | RNF-DESEMP-001, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
+| RF-ALI-CARDAPIO-020 | Descartar o cardápio da semana | and, ios, web, ali | descartar o cardápio (comando novo), QRY-GetWeeklyMenu | RNF-DESEMP-001, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
 
 #### Lista de compras (`lista-de-compras`)
 
@@ -384,6 +390,8 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | and, ios, web, ali | CMD-LogFood | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 Diario |
 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | and, ios, web, ali | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 Diario |
 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | and, ios, web, ali | CMD-LogFood, QRY-ListRecentAndFavoriteItems | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 AdicionarAlimento |
+| RF-ALI-DIARIO-018 | Ver no diário os ingredientes de cada prato | and, ios, web, ali | CMD-LogFood, CMD-LogPlannedMeal, QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0092 | R1 Diario |
+| RF-ALI-DIARIO-019 | Ajustar os ingredientes ao registrar | and, ios, web, ali | CMD-LogFood, CMD-LogPlannedMeal, CMD-UpdateDiaryEntry | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0092 | R1 Diario, AdicionarAlimento |
 
 #### Preferências e restrições (`preferencias-e-restricoes`)
 

@@ -26,6 +26,7 @@ export interface RouteInput {
   readonly site: 'main' | 'admin';
   /** Path and query, as received. */
   readonly url: string;
+  readonly method?: string | undefined;
 }
 
 export const resolveRoute = (
@@ -43,7 +44,8 @@ export const resolveRoute = (
     const service = match && services.find((candidate) => candidate.slug === match[1]);
     if (!match || !service) return { kind: 'not-found', reason: 'unknown-api-route' };
     const offset = port('gateway', env) - 4000;
-    const target = match[2] === 'commands' ? service.commandPort : service.queryPort;
+    // A query by POST is answered by the command side (ADR-0092).
+    const target = match[2] === 'commands' || input.method === 'POST' ? service.commandPort : service.queryPort;
     return { kind: 'proxy', target: local(target + offset), path: input.url, api: true };
   }
 

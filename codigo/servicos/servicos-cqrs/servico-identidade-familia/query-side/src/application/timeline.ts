@@ -1,5 +1,5 @@
 import type { AuditReader, AuditRecord, Session } from '@mfp/admin-kit/core';
-import { isTestOperator } from '@mfp/admin-kit/core';
+import { SYSTEM_OPERATOR, isTestOperator } from '@mfp/admin-kit/core';
 import type { CloudEvent } from '@mfp/contracts';
 import { NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { ENTRY_TYPES, entryOf, eventName, timelineStart, type EntryType, type TimelineEntry, type TimelineOwner } from '../domain/timeline.ts';
@@ -180,16 +180,16 @@ const ofEntry = (entry: TimelineEntry, nameOf: ReadonlyMap<string, string>, devi
 };
 
 /** The team signs as one: which operator it was is for the audit trail, which has its own rule (RN-BKO-AUDIT-003). */
-const ofRecord = ({ id, at, operation, target, channel, reason }: AuditRecord, nameOf: ReadonlyMap<string, string>): Item => ({
+const ofRecord = ({ id, at, operatorId, operation, target, channel, reason }: AuditRecord, nameOf: ReadonlyMap<string, string>): Item => ({
   key: keyOf(at.toISOString(), id),
   about: [target?.id],
-  types: ACCESS_OPERATIONS.has(operation) ? ['team', 'account'] : ['team'],
+  types: operatorId === SYSTEM_OPERATOR ? ['account'] : ACCESS_OPERATIONS.has(operation) ? ['team', 'account'] : ['team'],
   view: {
     at: at.toISOString(),
-    type: 'team',
+    type: operatorId === SYSTEM_OPERATOR ? 'account' : 'team',
     event: operation,
     summaryKey: `timeline.${operation}`,
-    actor: { type: 'operator', name: null },
+    actor: { type: operatorId === SYSTEM_OPERATOR ? 'system' : 'operator', name: null },
     channel: channel ?? null,
     subjectMemberId: target?.type === 'member' ? target.id : null,
     subjectName: (target?.type === 'member' && nameOf.get(target.id)) || null,
