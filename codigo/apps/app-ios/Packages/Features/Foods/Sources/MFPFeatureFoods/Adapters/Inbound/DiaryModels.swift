@@ -164,7 +164,10 @@ public final class DiaryModel: FoodsCommandModel {
         public let servings: Double?, replacement: PlannedReplacement?
         /// What the Snackbar names: the item and its amount ("Omelete de legumes", "1,25 porção").
         public let name: String, amount: String
-        public init(servings: Double? = nil, replacement: PlannedReplacement? = nil, name: String, amount: String) {
+        /// What the member changed in the dish (RF-ALI-DIARIO-019).
+        public let ingredientAmounts: [IngredientAmount]
+        public init(servings: Double? = nil, replacement: PlannedReplacement? = nil, name: String, amount: String, ingredientAmounts: [IngredientAmount] = []) {
+            self.ingredientAmounts = ingredientAmounts
             self.servings = servings; self.replacement = replacement; self.name = name; self.amount = amount
         }
     }
@@ -181,7 +184,8 @@ public final class DiaryModel: FoodsCommandModel {
         var ids: [String] = []
         guard await run({
             for p in picks {
-                ids += try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: meal, servings: p.servings, replacement: p.replacement).entryIds
+                ids += try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: meal, servings: p.servings, replacement: p.replacement,
+                                                     ingredientAmounts: p.ingredientAmounts).entryIds
             }
         }) else {
             if !ids.isEmpty { await changed() }
@@ -205,12 +209,21 @@ public final class DiaryModel: FoodsCommandModel {
         onNotice(.itemRemoved, again.map { item in
             { [weak self] in Task { @MainActor in
                 guard let self else { return }
-                if await self.run({ try await self.useCases.log(d.context, member: d.memberId, date: d.date, meal: entry.meal, items: [item]) }) {
+                if await self.run({ try await self.restore(item, d, entry.meal) }) {
                     await self.changed()
                     self.onNotice(.entryRestored, nil)
                 }
             } }
         })
+    }
+
+    /// The recipe may no longer have an ingredient that was changed: the dish comes back as the recipe is now.
+    private func restore(_ item: LogItem, _ d: Day, _ meal: Meal) async throws {
+        do {
+            try await useCases.log(d.context, member: d.memberId, date: d.date, meal: meal, items: [item])
+        } catch let e as FoodsError where e.code == "ingredient-not-in-dish" {
+            try await useCases.log(d.context, member: d.memberId, date: d.date, meal: meal, items: [item.asRecipe])
+        }
     }
 
     /// RF-ALI-DIARIO-009 C01 from an entry of the day.
@@ -227,14 +240,16 @@ public final class DiaryModel: FoodsCommandModel {
         editFood = try? await useCases.food(d.context, foodId)
     }
 
-    /// RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. Returns true to close.
-    public func saveEdit(_ entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?) async -> Bool {
+    /// RF-ALI-DIARIO-008 C01, C02 and RF-ALI-DIARIO-019 C06: quantity, measure, meal and ingredients; nothing changed closes without a command. Returns true to close.
+    public func saveEdit(_ entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, ingredientAmounts: [IngredientAmount] = []) async -> Bool {
         guard let d = day, canChange() else { return false }
         let newMeal = meal != entry.meal ? meal : nil
         let newQuantity = entry.kind != .quick && quantity != entry.quantity ? quantity : nil
         let newMeasure = measureId.flatMap { $0.isEmpty || $0 == entry.measureId ? nil : $0 }
-        if newMeal == nil, newQuantity == nil, newMeasure == nil { return true }
-        guard await run({ try await useCases.update(d.context, entryId: entry.entryId, meal: newMeal, measureId: newMeasure, quantity: newQuantity) }) else { return false }
+        if newMeal == nil, newQuantity == nil, newMeasure == nil, ingredientAmounts.isEmpty { return true }
+        guard await run({
+            try await useCases.update(d.context, entryId: entry.entryId, meal: newMeal, measureId: newMeasure, quantity: newQuantity, ingredientAmounts: ingredientAmounts)
+        }) else { return false }
         await changed()
         return true
     }
