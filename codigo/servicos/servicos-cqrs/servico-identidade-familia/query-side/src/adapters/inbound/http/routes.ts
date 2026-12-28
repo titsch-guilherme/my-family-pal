@@ -4,6 +4,7 @@ import GetInviteShareLink from '@mfp/contracts/family/queries/GetInviteShareLink
 import GetInvitePreview from '@mfp/contracts/family/queries/GetInvitePreview.v1.json' with { type: 'json' };
 import GetMemberProfile from '@mfp/contracts/family/queries/GetMemberProfile.v1.json' with { type: 'json' };
 import GetMyContext from '@mfp/contracts/family/queries/GetMyContext.v1.json' with { type: 'json' };
+import GetMyMcpAccess from '@mfp/contracts/family/queries/GetMyMcpAccess.v1.json' with { type: 'json' };
 import GetMyPreferences from '@mfp/contracts/family/queries/GetMyPreferences.v1.json' with { type: 'json' };
 import ListFamilyMembers from '@mfp/contracts/family/queries/ListFamilyMembers.v1.json' with { type: 'json' };
 import ListPendingInvites from '@mfp/contracts/family/queries/ListPendingInvites.v1.json' with { type: 'json' };
@@ -29,6 +30,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers, fl
   // `minVersion` (ADR-0078): the version a command returned in `versions`; 409 `projection-behind` until it is projected.
   query<{ minVersion?: number }>('GetMyContext', GetMyContext, handlers.getMyContext);
   query<{ minVersion?: number }>('GetMyPreferences', GetMyPreferences, handlers.getMyPreferences);
+  query<{ minVersion?: number }>('GetMyMcpAccess', GetMyMcpAccess, handlers.getMyMcpAccess);
   query<{ familyId: string; minVersion?: number }>('GetFamily', GetFamily, handlers.getFamily);
   query<{ familyId: string; limit?: number; nextToken?: string; minVersion?: number }>('ListFamilyMembers', ListFamilyMembers, handlers.listFamilyMembers);
   query<{ familyId: string; memberId: string; minVersion?: number }>('GetMemberProfile', GetMemberProfile, handlers.getMemberProfile);

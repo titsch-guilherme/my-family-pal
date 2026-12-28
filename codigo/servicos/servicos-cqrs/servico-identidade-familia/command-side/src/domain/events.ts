@@ -63,6 +63,10 @@ export interface EventDataMap {
   readonly MemberRemoved: { readonly memberId: string; readonly kind: MemberKind };
   readonly MemberLeft: { readonly memberId: string; readonly kind: MemberKind };
   readonly SensitiveDataRevealed: Reveal;
+  readonly McpNoticeAccepted: McpAccessMember & { readonly noticeVersion: number };
+  readonly McpNoticeWithdrawn: McpAccessMember;
+  readonly McpClientConnected: McpAccessMember & { readonly connectionId: string };
+  readonly McpClientDisconnected: McpAccessMember & { readonly connectionId: string; readonly cause: 'member' | 'notice_withdrawn' | 'access_revoked' };
   readonly MemberMcpAccessGranted: McpAccessMember;
   readonly MemberMcpAccessRevoked: McpAccessMember & { readonly cause: McpAccessCause };
 }
