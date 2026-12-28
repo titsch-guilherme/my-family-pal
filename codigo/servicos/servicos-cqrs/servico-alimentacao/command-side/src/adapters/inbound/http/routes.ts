@@ -19,6 +19,8 @@ import SetFoodMenuMeals from '@mfp/contracts/nutrition/commands/SetFoodMenuMeals
 import DismissMenuWarnings from '@mfp/contracts/nutrition/commands/DismissMenuWarnings.v1.json' with { type: 'json' };
 import DismissMenuSetupGuide from '@mfp/contracts/nutrition/commands/DismissMenuSetupGuide.v1.json' with { type: 'json' };
 import DuplicateMeal from '@mfp/contracts/nutrition/commands/DuplicateMeal.v1.json' with { type: 'json' };
+import ClearMenuDay from '@mfp/contracts/nutrition/commands/ClearMenuDay.v1.json' with { type: 'json' };
+import DiscardWeeklyMenu from '@mfp/contracts/nutrition/commands/DiscardWeeklyMenu.v1.json' with { type: 'json' };
 import DuplicateWeeklyMenu from '@mfp/contracts/nutrition/commands/DuplicateWeeklyMenu.v1.json' with { type: 'json' };
 import GenerateWeeklyMenu from '@mfp/contracts/nutrition/commands/GenerateWeeklyMenu.v1.json' with { type: 'json' };
 import UpdateMenuMeal from '@mfp/contracts/nutrition/commands/UpdateMenuMeal.v1.json' with { type: 'json' };
@@ -52,7 +54,7 @@ import type {
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
 import type { MemberCommands, MemberRef, SetDailyFoodBody, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
 import type { AddRecipeToFamilyBody, CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
-import type { DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
+import type { ClearMenuDayBody, DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
 import type {
   AddShoppingItemsBody,
   RemoveShoppingItemBody,
@@ -118,6 +120,8 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<{ familyId: string }>('DismissMenuSetupGuide', DismissMenuSetupGuide, handlers.dismissMenuSetupGuide);
   command<DismissMenuWarningsBody>('DismissMenuWarnings', DismissMenuWarnings, handlers.dismissMenuWarnings);
   command<DuplicateMealBody>('DuplicateMeal', DuplicateMeal, handlers.duplicateMeal);
+  command<ClearMenuDayBody>('ClearMenuDay', ClearMenuDay, handlers.clearMenuDay);
+  command<MenuRef>('DiscardWeeklyMenu', DiscardWeeklyMenu, handlers.discardWeeklyMenu);
   command<DuplicateWeeklyMenuBody>('DuplicateWeeklyMenu', DuplicateWeeklyMenu, handlers.duplicateWeeklyMenu);
   command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
   command<ShoppingListRef>('PrepareShoppingList', PrepareShoppingList, handlers.prepareShoppingList);

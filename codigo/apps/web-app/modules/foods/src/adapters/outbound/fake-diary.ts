@@ -63,6 +63,13 @@ export interface FakeDiaryState {
   nextId: number;
 }
 
+/** The dish without the changes to its ingredients, which are only of that entry (RN-ALI-DIARIO-022). */
+const wholeDish = ({ values, ingredients = [] }: Pick<DiaryEntry, 'values' | 'ingredients'>): Macros =>
+  ingredients.reduce((sum, { recipeValues: whole, amount, recipeAmount }) => {
+    const back = recipeAmount > 0 ? 1 - amount / recipeAmount : 0;
+    return { kcal: sum.kcal + whole.kcal * back, proteinG: sum.proteinG + whole.proteinG * back, carbsG: sum.carbsG + whole.carbsG * back, fatG: sum.fatG + whole.fatG * back };
+  }, values);
+
 export function createFakeDiaryState(): FakeDiaryState {
   return {
     today: DIARY_TODAY,
@@ -323,7 +330,7 @@ export function fakeDiaryMethods(
           itemKind,
           itemId: e.sourceId!,
           name: e.name,
-          values: e.values,
+          values: wholeDish(e),
           ...(food ? { verified: food.verified } : {}),
           ...(e.quantity !== undefined ? { lastQuantity: e.quantity } : {}),
           ...(e.measureId ? { lastMeasureId: e.measureId } : {}),

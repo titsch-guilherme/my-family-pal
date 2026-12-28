@@ -10,6 +10,7 @@ export const DEFAULT_ADMIN_URL = 'https://admin.dev.my-family-pal.com';
 /** App client `claude-code` of the operators' pool in dev and its return address: public, in the outputs of the stack. */
 const DEFAULT_MCP_CLIENT_ID = 'od0gncg7cj5bcqnaeo6tjoeoh';
 const MCP_RETURN = 'http://localhost:8765/callback'; // black-box-ok: return address registered for the MCP client, not a target
+const MEMBER_MCP_RETURN = 'http://localhost:4180/callback'; // black-box-ok: return address registered for the test client of the members, not a target
 /** Hosts the journeys never touch: prod has no test sign-in and no test accounts (RNF-SEG-019). */
 const FORBIDDEN_HOSTS = new Set(['my-family-pal.com', 'www.my-family-pal.com', 'admin.my-family-pal.com']);
 
@@ -66,4 +67,13 @@ export const loadAdminEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.en
   const read = reader(vars, dotenvPath);
   const adminUrl = addressOf(read, 'MFP_E2E_ADMIN_URL', DEFAULT_ADMIN_URL);
   return { adminUrl, mcpUrl: `${adminUrl}/mcp`, mcpClientId: read('MFP_E2E_MCP_CLIENT_ID') || DEFAULT_MCP_CLIENT_ID, mcpReturn: MCP_RETURN, testKey: testKeyOf(read) };
+};
+
+/** The MCP server of the members (ADR-0085). Its test client is an app client of the families' pool, only in dev (RF-IA-MCP-009). */
+export const loadMemberMcpEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => {
+  const read = reader(vars, dotenvPath);
+  const site = siteOf(read);
+  const mcpClientId = read('MFP_E2E_MEMBER_MCP_CLIENT_ID');
+  if (!mcpClientId) throw new Error('MFP_E2E_MEMBER_MCP_CLIENT_ID is missing. It is in the parameter /mfp/dev/auth/mcp-test-client-id of the dev account (codigo/e2e-channels/README.md).');
+  return { ...site, mcpUrl: `${site.baseUrl}/mcp`, mcpClientId, mcpReturn: MEMBER_MCP_RETURN, testKey: testKeyOf(read) };
 };

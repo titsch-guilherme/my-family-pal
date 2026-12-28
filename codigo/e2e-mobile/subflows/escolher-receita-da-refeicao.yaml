@@ -5,6 +5,14 @@ name: "trocar a receita da refeição aberta e salvar"
 - scrollUntilVisible:
     element: "Trocar a receita"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Trocar a receita"
 - tapOn: "Trocar a receita"
 - extendedWaitUntil:
     visible: "Escolher a receita"

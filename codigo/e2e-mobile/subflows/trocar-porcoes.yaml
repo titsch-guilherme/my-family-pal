@@ -14,3 +14,10 @@ name: "trocar quantas porções o alimento composto rende"
 - eraseText: 5
 - inputText: ${VALOR}
 - runFlow: fechar-teclado-da-folha.yaml
+# O teclado do simulador volta sozinho por cima da tela (esperar-teclado): espera a volta e fecha de novo antes do próximo toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: esperar-teclado.yaml
+      - runFlow: fechar-teclado-da-folha.yaml

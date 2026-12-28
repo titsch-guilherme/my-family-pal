@@ -5,7 +5,7 @@ import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
 import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
-import type { Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
+import type { DayPreview, MacroTargets, Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
 import type { ShoppingList } from '../../domain/shopping.ts';
 
@@ -17,12 +17,6 @@ interface MemberItem {
   readonly displayName: string;
   readonly kind: 'adult' | 'dependent';
   readonly status?: string;
-}
-interface RecipeItem {
-  readonly recipeId: string;
-  readonly name: string;
-  readonly meals: RecipeOption['meals'];
-  readonly perServing: { readonly kcal: number };
 }
 interface FoodDetail {
   readonly foodId: string;
@@ -39,6 +33,12 @@ interface RecipeDetail {
   readonly notForDiets: ReadonlyArray<string>;
   readonly ingredients: ReadonlyArray<{ readonly name: string; readonly allergens?: ReadonlyArray<string> }>;
 }
+
+/** The refusal of the service by its code, or the error as it came. */
+const refusal = (error: unknown): unknown => {
+  const code = isHttpError(error) ? (error.problem?.code as string | undefined) : undefined;
+  return code ? new MenuError(code) : error;
+};
 
 export function createHttpMenuGateway(client: HttpClient): MenuGateway {
   const http = withTimeZone(client);
@@ -65,8 +65,7 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       versions.record(accepted.versions);
       return (accepted.result ?? {}) as T;
     } catch (error) {
-      const code = isHttpError(error) ? (error.problem?.code as string | undefined) : undefined;
-      throw code ? new MenuError(code) : error;
+      throw refusal(error);
     }
   };
 
@@ -91,8 +90,8 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     },
     getWeeklyMenu: async (familyId, weekStart, call) => (await get<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { familyId, weekStart }, call)).menu,
     generateMenu: (familyId, weekStart, options) =>
-      send<{ menuId: string; warnings: string[] }>('GenerateWeeklyMenu', { familyId, weekStart, replaceExisting: options.replaceExisting, options: { includeLateSnack: options.includeLateSnack }, locale: uiLocale() }),
-    updateMeal: async (familyId, menuId, input) => void (await send('UpdateMenuMeal', { familyId, menuId, ...input })),
+      send<{ menuId: string; warnings: string[] }>('GenerateWeeklyMenu', { familyId, weekStart, replaceExisting: options.replaceExisting, options: { includeLateSnack: options.includeLateSnack }, ...(options.choices ? { plan: { choices: options.choices, missing: 'empty' } } : {}), locale: uiLocale() }),
+    updateMeal: async (familyId, menuId, input) => void (await send('UpdateMenuMeal', { familyId, menuId, ...input, ...(input.recipeId ? { locale: uiLocale() } : {}) })),
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
     getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),
     dismissSetupGuide: async (familyId) => void (await send('DismissMenuSetupGuide', { familyId })),
@@ -108,18 +107,21 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     restoreShoppingItems: async (familyId, itemIds) => void (await send('RestoreShoppingItems', { familyId, itemIds })),
     dismissWarnings: async (familyId, menuId, warnings) => void (await send('DismissMenuWarnings', { familyId, menuId, warnings: [...warnings] })),
     duplicateMeal: async (familyId, menuId, from, to) => void (await send('DuplicateMeal', { familyId, menuId, from, to })),
+    clearDay: async (familyId, menuId, date) => void (await send('ClearMenuDay', { familyId, menuId, date })),
+    discardMenu: async (familyId, menuId) => void (await send('DiscardWeeklyMenu', { familyId, menuId })),
     duplicateWeek: async (familyId, sourceWeekStart, targetWeekStart, replaceExisting) =>
       void (await send('DuplicateWeeklyMenu', { familyId, sourceWeekStart, targetWeekStart, replaceExisting })),
-    async listRecipes(familyId, call) {
-      const out: RecipeOption[] = [];
-      let cursor: string | undefined;
-      do {
-        const page = await get<{ items: RecipeItem[]; nextCursor: string | null }>('nutrition', 'SearchRecipes', cursor ? { familyId, cursor } : { familyId }, call);
-        out.push(...page.items.map((r) => ({ recipeId: r.recipeId, name: r.name, meals: r.meals, kcal: r.perServing.kcal })));
-        cursor = page.nextCursor ?? undefined;
-      } while (cursor && out.length < 500);
-      return out;
+    // The only read by POST (ADR-0092): the choices of a week do not fit in the query string. It reads the write table, so
+    // it needs no version of what this session wrote.
+    previewDay: async (familyId, input, call) => {
+      try {
+        const answer = await http.request<DayPreview>({ method: 'POST', path: '/api/nutrition/v1/queries/PreviewMenuDay', body: { familyId, ...input, locale: uiLocale() }, ...signal(call) });
+        return answer.data;
+      } catch (error) {
+        throw refusal(error);
+      }
     },
+    getTargets: async (familyId, memberId, call) => (await get<{ targets: MacroTargets | null }>('nutrition', 'GetMemberMacroTargets', { familyId, memberId }, call)).targets,
     async getRecipe(familyId, recipeId, call) {
       const r = await get<RecipeDetail>('nutrition', 'GetRecipe', { familyId, recipeId }, call);
       const allergenSources: Record<string, string[]> = {};

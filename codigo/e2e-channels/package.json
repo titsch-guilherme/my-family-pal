@@ -1,0 +1,17 @@
+{
+  "name": "@mfp/e2e-channels",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Black-box E2E of the channels without an app, against the real dev environment (ADR-0085). No mocks.",
+  "scripts": {
+    "e2e:mcp": "playwright test journeys/",
+    "lint": "node ../e2e-web/scripts/check-black-box.mjs journeys support",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@mfp/e2e-web": "workspace:*",
+    "@playwright/test": "1.66.0"
+  }
+}
