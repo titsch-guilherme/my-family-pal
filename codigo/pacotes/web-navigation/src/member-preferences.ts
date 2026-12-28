@@ -360,7 +360,8 @@ const toUpdate = (p: MemberPreferences): PreferencesUpdate => ({
 
 /**
  * Connects the store to the service (the shell does it when the session starts) and sends what waited. `null`
- * disconnects and forgets the preferences (sign out: they belong to the account).
+ * disconnects and forgets the preferences (sign out: they belong to the account); `keepUnsent` leaves on the device the
+ * changes still to be sent, for the same member to come back to.
  */
 export function configureMemberPreferences(
   next: PreferencesBackend | null,
@@ -369,11 +370,12 @@ export function configureMemberPreferences(
     /** The member the session belongs to: their unsent changes are kept on the device under this id. */
     readonly member?: string;
     readonly storage?: PendingStorage | null;
+    readonly keepUnsent?: boolean;
   } = {},
 ): void {
   const changed = next !== backend;
   if (options.now) clock = options.now;
-  if (!next && pendingKey && storage) {
+  if (!next && !options.keepUnsent && pendingKey && storage) {
     // Sign-out: what this member had not sent stays with the account, not with the device.
     try {
       storage.removeItem(pendingKey);
