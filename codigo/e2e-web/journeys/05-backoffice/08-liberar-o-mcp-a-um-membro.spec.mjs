@@ -84,8 +84,7 @@ test('[RF-BKO-MCPMEM-001][RF-BKO-MCPMEM-002][RF-BKO-MCPMEM-003] 08 liberar o MCP
     await change('Liberar MCP', `Liberar o MCP para ${name}?`, REASON);
     // The first access signs in with the password and the code, which do not count as a recent passkey.
     await answerWithPasskey(page, env, rafa);
-    // The sign-in reloads the dashboard, which keeps the reason in memory only: it asks again, and then finishes the grant (DIV-1473).
-    await sayWhy(page);
+    // The record opens again by itself, with the reason already given (RN-BKO-VISAO-002).
     await expect(page.getByText(`MCP liberado para ${name}.`)).toBeVisible(ARRIVES);
     for (const text of ['MCP liberado', 'Rafa Teste', REASON, 'ainda não usou']) await expect(card(page)).toContainText(text);
   });

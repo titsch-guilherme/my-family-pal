@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-VISAO-002-web-admin-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar busca e fichas do backoffice
 rf: RF-BKO-VISAO-002
@@ -219,3 +219,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Componente `Chip` (novo); Tela `backoffice/FichaUsuario` (14dd3083→b81ded37) |
 | 2026-12-24 | status a atualizar → em implementação | Implementar busca e fichas do backoffice |
 | 2026-12-28 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetUser.v1.json` (da78677d→789752d2); Tela `backoffice/FichaUsuario` (b81ded37→58b42902) |
+| 2026-12-28 | status a atualizar → implementada |  |
