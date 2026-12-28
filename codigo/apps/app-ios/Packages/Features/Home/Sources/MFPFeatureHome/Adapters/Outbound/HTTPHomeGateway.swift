@@ -11,8 +11,9 @@ public struct HTTPHomeGateway: HomeGateway {
     /// without the family, and the Home took the admin for a member without one (DIV-1616). The first read says whose
     /// account it is.
     public func myContext() async throws -> HomeContext {
+        let mark = await client.written.mark()
         let first: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
-        let c = await client.written.minVersion(first.userId) == nil ? first : try await client.written.read(first.userId) { [client] minVersion in
+        let c = await !client.written.mayBeOld(first.userId, since: mark) ? first : try await client.written.read(first.userId) { [client] minVersion in
             let params = [String: String]().withMinVersion(minVersion)
             return try await client.send(.query(FamilyContracts.getMyContextPath, queryItems: params.map { URLQueryItem(name: $0.key, value: $0.value) }))
         }

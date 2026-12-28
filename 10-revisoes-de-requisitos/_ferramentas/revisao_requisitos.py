@@ -1041,7 +1041,8 @@ def auditar_inv(inv: dict, est: dict) -> dict:
             if pq_decidida_feedback(chave):
                 return f"decidida na {onde(chave)} com outra resposta (no feedback); falta registrar no módulo"
             return ""
-        if invalidada(chave) or rejeitado_rev(chave):
+        # rejeitado e refeito continua pedindo decisão, mesmo que o documento ainda esteja na casa dos aprovados
+        if invalidada(chave) or sit.get(chave, {}).get("decisao") == "rejeitado":
             return ""
         if v["tipo"] == "ART" and v.get("erros"):
             return ""

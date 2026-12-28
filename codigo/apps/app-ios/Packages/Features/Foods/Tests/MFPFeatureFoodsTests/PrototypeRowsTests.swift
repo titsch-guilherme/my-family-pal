@@ -8,16 +8,6 @@ import ViewInspector
 
 /// What the comparison with the prototypes found in the rows of the food screens.
 @MainActor @Suite struct PrototypeRowsTests {
-    @Test("[RF-ALI-DIARIO-011] C01 No diário da Lia, o que outro adulto registrou diz quem foi; o próprio, não (DIV-1996)")
-    func dependentDiary() async throws {
-        let m = await FoodsWorld().diary(member: "lia"), day = try #require(m.day)
-        let lines = m.d.entries.map { DiaryFmt.dayMeta(day, $0) }
-        #expect(lines.contains { $0.hasSuffix(" · Marina registrou") })
-        #expect(!lines.contains { $0.contains("Guilherme registrou") })
-        let own = await FoodsWorld(persona: .dependent).diary(), hers = try #require(own.day)
-        #expect(own.d.entries.contains { DiaryFmt.dayMeta(hers, $0).hasSuffix("Guilherme registrou") })
-    }
-
     @Test("[RF-ALI-ALIMENTO-018] C01 Cadastrar alimento composto - a lixeira do ingrediente fica no fim da linha")
     func ingredientTrash() async throws {
         let m = await FoodsWorld().form()

@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 
 // The family's weekly menu (RF-ALI-CARDAPIO-*), as the Android `Menu.kt` and the web's menu domain: weeks from Monday
 // to Sunday, meals with each member's serving, the coverage of the targets and the service's warning codes (DEC-104).
@@ -65,6 +66,31 @@ public struct MenuServing: Equatable, Sendable {
     public init(_ memberId: String, _ servings: Double, manual: Bool = false) { self.memberId = memberId; self.servings = servings; self.manual = manual }
 }
 
+/// A flexible ingredient of the recipe in this meal: what each member eats of it, in g or mL (RN-ALI-CARDAPIO-017, -018).
+public struct FlexibleIngredient: Equatable, Sendable {
+    public struct Share: Equatable, Sendable {
+        public var memberId: String, amount: Double
+        /// Different from what the recipe gives for the member's servings.
+        public var adjusted: Bool
+        /// Set by hand.
+        public var manual: Bool
+        public init(_ memberId: String, _ amount: Double, adjusted: Bool = false, manual: Bool = false) {
+            self.memberId = memberId; self.amount = amount; self.adjusted = adjusted; self.manual = manual
+        }
+    }
+
+    public var foodId: String, name: String, liquid: Bool, amountPerServing: Double, members: [Share]
+    public init(foodId: String, name: String, liquid: Bool = false, amountPerServing: Double, members: [Share]) {
+        self.foodId = foodId; self.name = name; self.liquid = liquid; self.amountPerServing = amountPerServing; self.members = members
+    }
+}
+
+/// An amount changed by hand, in g or mL.
+public struct IngredientAmount: Equatable, Sendable {
+    public let memberId: String, foodId: String, amount: Double
+    public init(_ memberId: String, _ foodId: String, _ amount: Double) { self.memberId = memberId; self.foodId = foodId; self.amount = amount }
+}
+
 /// One serving of a food of the menu, in its default measure: 1 "cup", 100 "gram".
 public struct FoodServing: Equatable, Sendable {
     public let quantity: Double, measureName: String
@@ -73,10 +99,12 @@ public struct FoodServing: Equatable, Sendable {
 
 public struct MenuMeal: Equatable, Sendable {
     public var date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros
+    public var flexible: [FlexibleIngredient]
     /// Only in a food (RF-ALI-ALIMENTO-019), whose id is in `recipeId`: what one serving is.
     public var serving: FoodServing?
-    public init(date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros, serving: FoodServing? = nil) {
-        self.serving = serving
+    public init(date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros,
+                flexible: [FlexibleIngredient] = [], serving: FoodServing? = nil) {
+        self.flexible = flexible; self.serving = serving
         self.date = date; self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.servings = servings; self.perServing = perServing
     }
 }
@@ -164,6 +192,14 @@ public enum MenuWarning: Equatable, Sendable {
     case repeatedRecipes
     case restrictions([String])
     case low(memberId: String, date: MenuDay, macro: String, percent: Double)
+
+    /// Whom the warning is about, when it is about one member.
+    var memberId: String? {
+        switch self {
+        case let .targetsChanged(id), let .low(id, _, _, _): id
+        default: nil
+        }
+    }
 }
 
 /// "Contém leite: atenção à intolerância à lactose de Guilherme" and the diet conflicts, per member (RN-ALI-RESTRICAO-006).
@@ -233,6 +269,14 @@ public enum MenuRules {
         guard let n = Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")) else { return nil }
         guard n >= servingMin, n <= servingMax, (n * 4).rounded() / 4 == n else { return nil }
         return n
+    }
+
+    /// An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018).
+    public static let amountMax = 10_000.0
+
+    public static func parseAmount(_ text: String, portuguese: Bool = false) -> Double? {
+        guard let n = Double(TypedNumber.normalized(text, portuguese: portuguese)), n >= 0, n <= amountMax else { return nil }
+        return (n * 100).rounded() / 100
     }
 
     public static func conflicts(_ recipe: RecipeInfo?, _ restrictions: [MemberRestrictions],

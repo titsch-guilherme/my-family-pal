@@ -43,7 +43,8 @@ import MFPFeatureAccountFakes
         let vault = Vault(Tokens(accessToken: jwt(#"{"sub":"s-1","mfp:uid":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1",
                                  expiresAt: Date(timeIntervalSince1970: 1)))
         let ended = Vault(nil)
-        let session = AppSession(inner: cognito.provider(vault)) { ended.save(vault.value ?? Tokens(accessToken: "", idToken: nil, refreshToken: nil, expiresAt: .now)) }
+        let session = AppSession(inner: cognito.provider(vault), onEnd: { ended.save(vault.value ?? Tokens(accessToken: "", idToken: nil, refreshToken: nil, expiresAt: .now)) },
+                                 onBlocked: { Issue.record("a failure that passes is not a block") })
         #expect(await session.accessToken() == nil)
         #expect(vault.value?.refreshToken == "r-1")
         #expect(await session.currentSession()?.userId == "u-1")

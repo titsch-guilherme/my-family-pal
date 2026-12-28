@@ -3,7 +3,7 @@ id: DS-COMP-MEALLOG
 status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar (RF-ALI-DIARIO-001, -006, -013, -016), 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-27
 aprovado_em: 2026-12-12
 ---
 
@@ -18,6 +18,7 @@ Referência de funcionalidade: as refeições do diário do Lifesum ("Recommende
 | Variante / estado | Como aparece |
 |---|---|
 | Com itens | Lista de itens (nome, quantidade e medida, kcal); tocar abre as ações do item |
+| Com ingredientes | Receita, refeição do cardápio ou alimento composto: abaixo do item, uma linha por ingrediente (nome, quantidade, kcal), recuada, com um fio à esquerda (`__ingredients`, `__ingredient`). Até 4 linhas e "Mais N ingredientes" (`__more`), que abre a lista no próprio cartão (`RN-ALI-DIARIO-021`, proposto em 2026-12-27) |
 | Vazia | Só cabeçalho e "Adicionar" |
 | Com o planejado | Faixa tracejada "No cardápio: …" com "Comi o planejado" |
 | Item planejado | Dia futuro: meta do item termina com "· Planejado"; a refeição não tem ações (ALI-P-31) |
@@ -28,7 +29,8 @@ Referência de funcionalidade: as refeições do diário do Lifesum ("Recommende
 
 - O cabeçalho é um link para o detalhe da refeição, com o nome como título (`h3`).
 - A situação é texto, não só cor; o total tem a unidade ("412 kcal").
-- Alvos de toque de 48 px nos itens.
+- Alvos de toque de 48 px nos itens e de 44 px em "Mais N ingredientes", que tem `aria-expanded`.
+- Os ingredientes são uma lista dentro do item, e o leitor de tela lê "Arroz branco cru, 80 g, 290 kcal". Não são tocáveis: quem abre as ações é o prato.
 
 ## Mapeamento
 
