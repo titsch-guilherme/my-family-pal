@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+name: "conferir o texto digitado no iPhone"
+---
+# Com o Mac carregado, o simulador pode perder letras do que a jornada digita ("xícara" entrou como "xi"). Lê o campo e, se o
+# texto ficou diferente, apaga e digita de novo. Quando o rótulo e o campo são dois elementos com o mesmo texto, o campo é o segundo.
+# Só para o iPhone: quem chama põe este subfluxo num bloco com `platform: iOS`, logo depois de digitar.
+# env: CAMPO (em regex) e TEXTO.
+- waitForAnimationToEnd
+- evalScript: ${output.posicaoDoCampo = 0}
+- runFlow:
+    when:
+      visible:
+        text: ${CAMPO}
+        index: 1
+    commands:
+      - evalScript: ${output.posicaoDoCampo = 1}
+- copyTextFrom:
+    text: ${CAMPO}
+    index: ${output.posicaoDoCampo}
+- repeat:
+    times: 2
+    while:
+      true: ${maestro.copiedText.trim() != TEXTO}
+    commands:
+      # No fim do campo, para o cursor ficar depois do texto e tudo sair ao apagar.
+      - tapOn:
+          text: ${CAMPO}
+          index: ${output.posicaoDoCampo}
+          point: "97%,50%"
+      - eraseText: 60
+      - inputText: ${TEXTO}
+      - waitForAnimationToEnd
+      - copyTextFrom:
+          text: ${CAMPO}
+          index: ${output.posicaoDoCampo}
