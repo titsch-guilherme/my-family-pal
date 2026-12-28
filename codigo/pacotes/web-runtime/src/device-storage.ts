@@ -29,31 +29,45 @@ export function forgetFamilyStorage(): void {
 }
 
 /** Whose entries a storage has. Erased with them. */
-const OWNER = 'mfp.account';
+export const STORAGE_OWNER = 'mfp.account';
 
-const ownerOf = (storage: Storage): Account | null => {
+/** The account written in `STORAGE_OWNER`; `null` when none was. */
+export const readOwner = (value: string | null): Account | null => {
   try {
-    return JSON.parse(storage.getItem(OWNER) ?? 'null') as Account | null;
+    return JSON.parse(value ?? 'null') as Account | null;
   } catch {
     return {}; // not readable: nobody's
+  }
+};
+
+const own = (storage: Storage, account: Account): void => {
+  try {
+    storage.setItem(STORAGE_OWNER, JSON.stringify(account));
+  } catch {
+    // storage full or blocked: only the change of account within this page is noticed
   }
 };
 
 /**
  * The account that signed in takes the storages: what another one left there is erased (ADR-0038 item 3), also after a page
  * load, as when it comes back from Google. Each storage has its own owner, because another tab may have changed only the
- * shared one. Entries without an owner are from before it was written, and stay.
+ * shared one: what the new account already kept there stays. Entries without an owner are from before it was written, and
+ * stay. Returns how to erase again only what was erased here, for what the previous person's screens write as they close.
  */
-export function claimFamilyStorage(account: Account): void {
-  for (const storage of storages()) {
-    const owner = ownerOf(storage);
-    if (owner && !sameAccount(owner, account)) forgetIn(storage);
-    try {
-      storage.setItem(OWNER, JSON.stringify(account));
-    } catch {
-      // storage full or blocked: only the change of account within this page is noticed
+export function claimFamilyStorage(account: Account): () => void {
+  const taken = storages().filter((storage) => {
+    const owner = readOwner(storage.getItem(STORAGE_OWNER));
+    return owner !== null && !sameAccount(owner, account);
+  });
+  const erase = () => {
+    for (const storage of taken) {
+      forgetIn(storage);
+      own(storage, account);
     }
-  }
+  };
+  erase();
+  for (const storage of storages()) own(storage, account);
+  return erase;
 }
 
 /**

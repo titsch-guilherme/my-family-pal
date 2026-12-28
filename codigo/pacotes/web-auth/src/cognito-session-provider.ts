@@ -7,7 +7,7 @@
 // The password sign-in goes through the handler too (`/password`, DEC-355); without it, straight to the Cognito API.
 // The PKCE pair + state stay in sessionStorage only during the redirect (not a token) and are deleted in the callback.
 
-import { accountOf, sameAccount, type Account } from './account.ts';
+import { accountOf, accountOfSession, sameAccount, type Account } from './account.ts';
 import { createInMemorySessionStore } from './in-memory-session-store.ts';
 import { buildAuthorizeUrl, createPkcePair, decodeJwtPayload, generateState } from './pkce.ts';
 import type { Session, SessionProvider, SignInOptions } from './session.ts';
@@ -180,6 +180,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   // Tokens of the password sign-in come from the Cognito API and are refreshed through it, not through /oauth2/token.
   let refreshThroughApi = false;
   let refreshing: Promise<string | null> | null = null;
+  let withheld = false;
   const handlerUrl = options.tokenHandlerUrl?.replace(/\/+$/, '');
   // Set when the sign-in had to bypass the handler: the session then renews with the refresh token in memory.
   let renewInMemory = false;
@@ -384,12 +385,19 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
 
     async getAccessToken() {
       const { session } = store.getSnapshot();
-      if (!session) return null;
+      if (!session || withheld) return null;
       if (session.expiresAt - skew > now()) return session.accessToken;
       refreshing ??= refresh().finally(() => {
         refreshing = null;
       });
-      return refreshing;
+      const token = await refreshing;
+      // Someone else signed in on another tab, which shares the cookie: what the previous person asked does not go as them.
+      const renewed = store.getSnapshot().session;
+      return renewed && !withheld && sameAccount(accountOfSession(session), accountOfSession(renewed)) ? token : null;
+    },
+
+    withholdTokens() {
+      withheld = true;
     },
 
     signIn,

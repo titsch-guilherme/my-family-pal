@@ -3,10 +3,10 @@ import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } fro
 import { SessionContextProvider, useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
-import { forgetFamilyData, forgettingOnSignOut, watchAccount } from '../auth/device-data.ts';
+import { forgettingOnSignOut, watchAccount } from '../auth/device-data.ts';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
 import { PasswordFlowProvider } from '../auth/password-flow.tsx';
 import { ConfirmEmailPage, CreateAccountPage, ForgotPasswordPage, NewPasswordPage, PasswordRoute } from '../auth/password-pages.tsx';
@@ -108,11 +108,8 @@ export function App(props: {
   // In the first render, before any screen subscribes to the session; the app lasts as long as the page.
   const [account] = useState(() => watchAccount(provider, queryClient));
   const { reload = reloadPage } = props;
-  const startOver = useCallback(() => {
-    // Again: something still on its way when the account changed may have been written after it.
-    forgetFamilyData(queryClient);
-    reload();
-  }, [queryClient, reload]);
+  const accountChanged = useSyncExternalStore(account.subscribe, account.changed);
+  const startOver = useCallback(() => account.startOver(reload), [account, reload]);
   const [consentDecided, setConsentDecided] = useState(() => props.consentStore.read() !== null);
   return (
     <SessionContextProvider provider={session}>
@@ -126,7 +123,7 @@ export function App(props: {
               {blocked ? (
                 <BlockedAccountPage key={language} />
               ) : (
-                <PageOfOneAccount changed={account.changed()} reload={startOver}>
+                <PageOfOneAccount changed={accountChanged} reload={startOver}>
                   <AppRoutes key={language} />
                 </PageOfOneAccount>
               )}

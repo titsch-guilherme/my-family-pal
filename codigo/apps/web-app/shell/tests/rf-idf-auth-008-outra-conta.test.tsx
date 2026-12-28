@@ -4,7 +4,7 @@
 import { createCognitoSessionProvider } from '@mfp/web-auth';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import type { ConsentStore } from '@mfp/web-consent';
-import type { ModuleId } from '@mfp/web-navigation';
+import { updateMemberPreferences, type ModuleId } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createWebRuntime } from '@mfp/web-runtime';
@@ -56,7 +56,7 @@ const modules: Partial<Record<ModuleId, FeatureModule>> = {
 
 /** The token handler and the API: `cookie` is whose session the browser has. */
 function server(cookie: ReturnType<typeof tokens> | null) {
-  const state = { cookie, next: tokens('bia') };
+  const state = { cookie, next: tokens('bia'), onCommand: (_token: string | null): unknown => undefined };
   const fetch: typeof globalThis.fetch = async (input, init) => {
     const { pathname } = new URL(String(input instanceof Request ? input.url : input), 'http://localhost');
     if (pathname.endsWith('/v1/refresh')) return state.cookie ? Response.json(state.cookie) : new Response('{}', { status: 401 });
@@ -66,6 +66,7 @@ function server(cookie: ReturnType<typeof tokens> | null) {
       const token = new Headers(init?.headers).get('authorization');
       return token ? Response.json({ names: `família de ${claimsOf(token)['mfp:uid']}` }) : new Response('{}', { status: 401 });
     }
+    if (pathname.includes('/commands/')) state.onCommand(new Headers(init?.headers).get('authorization'));
     return Response.json({ dismissedNotices: [] });
   };
   return { state, fetch };
@@ -99,9 +100,9 @@ async function load({ state, fetch }: ReturnType<typeof server>, path = '/app/ho
     </WebRuntimeProvider>,
   );
   /** The access token reaches its end and the service answers `state.cookie` to the refresh. */
-  const tokenEnds = async () => {
+  const tokenEnds = async (ask: () => Promise<unknown> = session.getAccessToken) => {
     late += 3_600_000;
-    await act(() => session.getAccessToken());
+    await act(ask);
   };
   const expire = async () => {
     state.cookie = null;
@@ -195,16 +196,74 @@ describe('[RF-IDF-AUTH-008] Outra conta depois de a sessão expirar', () => {
     expect((window.history.state as { usr: unknown }).usr).toEqual({ termsAccepted: true });
   });
 
-  it('[RF-IDF-AUTH-008] C01 outra conta entrou noutra aba: esta sai da tela da anterior quando a sessão se renova', async () => {
+  /** Bia signed in on another tab: the storage both share is hers, with what she already kept there. */
+  const HERS = { 'mfp.menu.plan.f.bia.w': '{"bia":1}', 'mfp.workouts.session.bia': '{"revision":7}' };
+  const signInOnAnotherTab = (state: ReturnType<typeof server>['state']) => {
+    state.cookie = tokens('bia');
+    localStorage.removeItem(WORKOUT);
+    for (const [key, value] of Object.entries(HERS)) localStorage.setItem(key, value);
+    const owner = JSON.stringify({ subject: 'bia', userId: 'bia' });
+    localStorage.setItem('mfp.account', owner);
+    return owner;
+  };
+
+  it('[RF-IDF-AUTH-008] C01 outra conta entrou noutra aba: esta recomeça na hora e não apaga o que a outra já guardou', async () => {
     const backend = server(tokens('ana'));
-    const { reload, tokenEnds } = await load(backend);
+    const { session, reload } = await load(backend);
     await screen.findByText('Pessoas: família de ana');
     keepOnTheBrowser();
-    backend.state.cookie = tokens('bia');
-    await tokenEnds();
+    const owner = signInOnAnotherTab(backend.state);
+    act(() => void window.dispatchEvent(new StorageEvent('storage', { key: 'mfp.account', newValue: owner })));
 
-    await waitFor(() => expect(reload).toHaveBeenCalled());
+    expect(reload).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(/família de ana/)).toBeNull();
-    expect(kept()).toEqual([null, null, '{"v":1}']);
+    expect(sessionStorage.getItem(DRAFT)).toBeNull();
+    expect({ ...localStorage }).toMatchObject(HERS);
+    // Nothing of Ana goes out any more.
+    expect(await session.getAccessToken()).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-008] C01 outra conta entrou noutra aba e a sessão se renova: o pedido da anterior não sai como a nova', async () => {
+    const backend = server(tokens('ana'));
+    const { runtime, reload, tokenEnds } = await load(backend);
+    await screen.findByText('Pessoas: família de ana');
+    keepOnTheBrowser();
+    signInOnAnotherTab(backend.state);
+    const sent: Array<string | null> = [];
+    backend.state.onCommand = (token) => sent.push(token);
+    await tokenEnds(() => runtime.http.api.request({ method: 'POST', path: '/api/family/v1/commands/UpdateMyPreferences', body: {} }));
+
+    await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
+    expect(sent).toEqual([null]);
+    expect(screen.queryByText(/família de ana/)).toBeNull();
+    expect(sessionStorage.getItem(DRAFT)).toBeNull();
+    expect({ ...localStorage }).toMatchObject(HERS);
+  });
+
+  it('[RF-IDF-AUTH-008] C01 um aviso de saída da pessoa anterior não segura a página', async () => {
+    const { reload, expire } = await load(server(tokens('ana')));
+    await screen.findByText('Pessoas: família de ana');
+    const warn = (event: Event) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    let held: boolean | undefined;
+    reload.mockImplementation(() => {
+      held = !window.dispatchEvent(new Event('beforeunload', { cancelable: true }));
+    });
+    await expire();
+    signInWithPassword();
+    await waitFor(() => expect(held).toBe(false));
+    window.removeEventListener('beforeunload', warn);
+  });
+
+  it('[RF-IDF-AUTH-008] C01 a mesma conta volta: a preferência que não tinha sido enviada continua no navegador (DIV-2501)', async () => {
+    const backend = server(tokens('ana'));
+    const { expire } = await load(backend);
+    await screen.findByText('Pessoas: família de ana');
+    backend.state.onCommand = () => {
+      throw new TypeError('offline');
+    };
+    act(() => updateMemberPreferences({ firstStepsDismissed: true }));
+    await expire();
+    expect(localStorage.getItem('mfp.preferences.pending.ana')).toContain('firstStepsDismissed');
   });
 });
