@@ -143,6 +143,11 @@ onFlowComplete:
             - tapOn:
                 text: "Salvar registro"
                 optional: true
+            # O segundo toque só vem se a folha ficou: com ela saindo, ele cairia em "Registrar peso" e a abriria de novo.
+            - extendedWaitUntil:
+                notVisible: "Salvar registro"
+                timeout: 8000
+                optional: true
             - waitForAnimationToEnd
       # A página do peso mostra o registro que acabou de salvar (DIV-241); depois, a lista de medidas também.
       - extendedWaitUntil:

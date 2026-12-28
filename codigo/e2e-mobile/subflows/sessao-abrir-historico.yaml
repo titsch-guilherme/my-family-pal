@@ -11,7 +11,7 @@ name: "abrir o detalhe de um exercício já feito, pela biblioteca"
 - tapOn: "Buscar por nome"
 - inputText: ${BUSCA}
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: fechar-teclado.yaml
 - extendedWaitUntil:
     visible: ${EXERCICIO}
     timeout: 20000

@@ -122,7 +122,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         guard let a = try? JSONDecoder().decode(FinishWorkoutSessionAccepted.self, from: data) else {
             throw WorkoutsError(.network, "FinishWorkoutSession sem CommandAccepted")
         }
-        return SessionFinish(nextWorkoutId: a.result?.nextWorkoutId, createdWorkoutId: a.result?.createdWorkoutId)
+        return SessionFinish(nextWorkoutId: a.result?.nextWorkoutId, createdWorkoutId: a.result?.createdWorkoutId, workoutUpdated: a.result?.workoutUpdated)
     }
 
     // MARK: Mapeamento (valores desconhecidos caem em `other`/peso e repetições)
@@ -371,7 +371,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             }
             out.append(Workout(id: d.workoutId, memberId: d.memberId, name: d.name,
                                manualMinutes: d.estimatedMinutesSource == "manual" ? d.estimatedMinutes : nil, items: items,
-                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom))
+                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom, updatedAt: Self.date(d.updatedAt)))
         }
         return out
     }

@@ -150,7 +150,7 @@ public actor FakeGoalsGateway: GoalsGateway {
             var g = goal
             let measure = entries.filter { $0.memberId == goal.memberId && $0.measure.same(as: goal.measure) }
             if let current = ProgressRules.current(measure) { g.currentValue = current.value }
-            let mine = measure.filter { $0.initialOfGoalId == goal.goalId || ($0.initialOfGoalId == nil && $0.date >= goal.createdOn) }
+            let mine = ProgressRules.history(of: goal, in: measure).filter { $0.initialOfGoalId == goal.goalId || $0.date >= goal.createdOn }
             g.entryCount = max(1, mine.count)
             return g
         }
