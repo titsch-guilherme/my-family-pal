@@ -40,6 +40,16 @@ const people = (): readonly UserDto[] => {
   ];
 };
 
+/** A dependent with an account of their own, for the access to the MCP; the family of the prototype shows Lia without one. */
+const dependent = (): UserDto => ({
+  ...people()[1]!,
+  userId: 'usr_L1A0',
+  name: 'Lia',
+  email: 'lia@exemplo.com',
+  createdAt: '2026-12-04T18:00:00-03:00',
+  family: { ...FAMILY, role: 'dependent', joinedAt: '2026-12-02T18:00:00-03:00' },
+});
+
 const family = (): FamilyDto => {
   const invited = { role: 'member', status: 'pending', accountStatus: null, userId: null, guardians: [] } as const;
   return {
@@ -74,7 +84,7 @@ const family = (): FamilyDto => {
 export function createFakeRecordDirectory(): RecordDirectory {
   return {
     async user(id) {
-      const found = people().find((p) => p.userId === id);
+      const found = [...people(), dependent()].find((p) => p.userId === id);
       return found ? userOf(found) : null;
     },
     async family(id) {

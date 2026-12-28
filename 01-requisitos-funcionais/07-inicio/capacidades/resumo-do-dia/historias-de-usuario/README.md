@@ -121,9 +121,9 @@ Cenário: Nada pendente
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Cardápio da semana em rascunho | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Pilha com mais de um aviso | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Dispensar mostra o próximo | — | and, ios, web | and, ios, web | and, ios, web |
-| C04 Resolver mostra o próximo | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Pilha com mais de um aviso | — | and, ios, web | and, ios, web | — |
+| C03 Dispensar mostra o próximo | — | and, ios, web | and, ios, web | — |
+| C04 Resolver mostra o próximo | — | and, ios, web | and, ios, web | — |
 | C05 Aviso dispensado não volta enquanto o item for o mesmo (decidido em 2026-12-10, INI-P-07) | — | and, ios, web | and, ios, web | — |
 | C06 Nada pendente | — | and, ios, web | and, ios, web | and, ios, web |
 

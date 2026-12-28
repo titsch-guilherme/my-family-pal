@@ -100,6 +100,7 @@ describe('management operations of the identity service', () => {
     expect(triggers.filter((f) => f.Environment?.Variables.TIMELINE_TABLE).map((f) => f.Handler)).toEqual(['index.preTokenGeneration']);
     // Both writers look for the mark of a deletion in the transaction that writes the entry (DEC-1413).
     expect(actionsOn(identity, 'PreToken', 'TimelineTable').sort()).toEqual(['dynamodb:ConditionCheckItem', 'dynamodb:PutItem']);
+    expect(statementsOf(template, 'Timeline').filter((s) => /tables:.*Audit/.test(JSON.stringify(s.Resource))).map((s) => s.Action)).toEqual(['dynamodb:PutItem']);
     expect(actionsOn(template, 'Timeline', 'TimelineTable').sort()).toEqual(['dynamodb:BatchWriteItem', 'dynamodb:ConditionCheckItem', 'dynamodb:PutItem', 'dynamodb:Query']);
   });
 

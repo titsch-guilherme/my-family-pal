@@ -105,7 +105,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `QRY-AdminGetFamily` | Admin da plataforma, Suporte, Leitura | `familyId` | sim | não | `get_family` | RF-BKO-VISAO-003, RF-BKO-API-002 |
 | `QRY-AdminGetFamilyTimeline` | Admin da plataforma, Suporte, Leitura | `familyId`, `userId`, `types`, `cursor` | sim | não | `get_family_timeline` | RF-BKO-VISAO-006 |
 | `QRY-AdminGetUserDataExport` | Admin da plataforma | `exportId` | sim | não | `get_user_data_export` | RF-BKO-ACAO-007, RF-BKO-MCP-006 |
-| `QRY-AdminListMemberMcpAccess` | Admin da plataforma, Suporte, Leitura | `memberId`, `cursor` | não | não | `list_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-003 |
+| `QRY-AdminListMemberMcpAccess` | Admin da plataforma, Suporte, Leitura | `memberId`, `userId`, `cursor` | não | não | `list_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-003 |
 
 #### Eventos
 
@@ -129,8 +129,8 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-AdminGenerateWeeklyMenu` (espelho de `CMD-GenerateWeeklyMenu`) | Admin da plataforma, Suporte | `familyId`, `weekStart`, `replaceExisting`, `options`, `locale` | `EVT-WeeklyMenuGenerated` | duas etapas | `admin_generate_weekly_menu` | RF-BKO-API-003 |
-| `CMD-AdminUpdateMenuMeal` (espelho de `CMD-UpdateMenuMeal`) | Admin da plataforma, Suporte | `familyId`, `menuId`, `date`, `meal`, `recipeId`, `servings`, `ingredientAmounts`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | duas etapas | `admin_update_menu_meal` | RF-BKO-API-003 |
+| `CMD-AdminGenerateWeeklyMenu` (espelho de `CMD-GenerateWeeklyMenu`) | Admin da plataforma, Suporte | `familyId`, `weekStart`, `replaceExisting`, `options`, `locale`, `plan` | `EVT-WeeklyMenuGenerated` | duas etapas | `admin_generate_weekly_menu` | RF-BKO-API-003 |
+| `CMD-AdminUpdateMenuMeal` (espelho de `CMD-UpdateMenuMeal`) | Admin da plataforma, Suporte | `familyId`, `menuId`, `date`, `meal`, `recipeId`, `servings`, `ingredientAmounts`, `recalculate`, `locale`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | duas etapas | `admin_update_menu_meal` | RF-BKO-API-003 |
 | `CMD-AdminCreateRecipe` (espelho de `CMD-CreateRecipe`) | Admin da plataforma, Suporte | `familyId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeCreated` | duas etapas | `admin_create_recipe` | RF-BKO-API-004 |
 | `CMD-AdminUpdateRecipe` (espelho de `CMD-UpdateRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes`, `locale` | `EVT-RecipeUpdated` | duas etapas | `admin_update_recipe` | RF-BKO-API-004 |
 | `CMD-AdminDeleteRecipe` (espelho de `CMD-DeleteRecipe`) | Admin da plataforma, Suporte | `familyId`, `recipeId` | `EVT-RecipeDeleted` | duas etapas | `admin_delete_recipe` | RF-BKO-API-004 |

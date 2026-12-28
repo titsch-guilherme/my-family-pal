@@ -3,6 +3,7 @@ name: "[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004] 51 exe
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -37,7 +38,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "remada"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     notVisible: "Supino reto com barra"
     timeout: 20000
@@ -49,7 +50,7 @@ onFlowComplete:
 - eraseText: 20
 - inputText: "serrote"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Escolher Remada unilateral com halter"
     timeout: 20000
@@ -59,7 +60,7 @@ onFlowComplete:
 - eraseText: 20
 - inputText: "Subida com remada renegada"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Nenhum exercício com esse nome"
     timeout: 20000
@@ -70,7 +71,10 @@ onFlowComplete:
 - assertVisible: "Subida com remada renegada"
 - tapOn: "Quadríceps"
 # Nada vem escolhido em "Como registrar" (EXERCICIO-003 C02).
-- tapOn: "Como registrar"
+# No iPhone o rótulo e o campo têm o mesmo nome; o campo é o último.
+- tapOn:
+    text: "Como registrar"
+    index: -1
 - waitForAnimationToEnd
 - tapOn: "Carga e repetições"
 - tapOn: "Salvar e adicionar"
@@ -78,18 +82,21 @@ onFlowComplete:
     visible: "Adicionar 1"
     timeout: 20000
 - assertVisible: "Da família"
-- tapOn: "Buscar por nome"
+# No iPhone o toque no meio do campo deixa o cursor no meio do texto; no fim do campo, apaga tudo.
+- tapOn:
+    text: "Buscar por nome"
+    point: "95%,50%"
 - eraseText: 40
 - inputText: "supino reto com"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Escolher Supino reto com barra"
     timeout: 20000
 - tapOn: "Escolher Supino reto com barra"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
-    visible: "2 exercícios · .*"
+    visible: "2 exercícios.· .*"
     timeout: 30000
 
 # Nos treinos do Leo: o exercício está disponível, com o selo, e vem depois dos que começam com o termo buscado.
@@ -108,7 +115,7 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "remada renegada"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Escolher Subida com remada renegada"
     direction: DOWN
@@ -123,51 +130,61 @@ onFlowComplete:
 - eraseText: 30
 - inputText: "supino reto com"
 - waitForAnimationToEnd
-- hideKeyboard
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Escolher Supino reto com barra"
     timeout: 20000
 - tapOn: "Escolher Supino reto com barra"
 - tapOn: "Adicionar 2"
 - extendedWaitUntil:
-    visible: "2 exercícios · .*"
+    visible: "Treinos do Leo.*"
+    timeout: 30000
+# O aviso do responsável empurra a lista: o treino novo pode ficar abaixo da dobra.
+- scrollUntilVisible:
+    element: "2 exercícios.· .*"
+    direction: DOWN
     timeout: 30000
 
 # Excluir em uso: a confirmação diz de quantos treinos ele sai (EXERCICIO-004 C02).
+# No iPhone, editar e excluir o exercício da família ficam na jornada 09.
 - runFlow:
     when:
-      notVisible: "Biblioteca de exercícios"
+      platform: Android
     commands:
+      - runFlow:
+          when:
+            notVisible: "Biblioteca de exercícios"
+          commands:
+            - tapOn: "Voltar"
+      - tapOn: "Biblioteca de exercícios"
+      - extendedWaitUntil:
+          visible: "Buscar por nome"
+          timeout: 20000
+      - tapOn: "Buscar por nome"
+      - inputText: "subida com rem"
+      - waitForAnimationToEnd
+      - runFlow: ../../subflows/fechar-teclado.yaml
+      - extendedWaitUntil:
+          visible: "Subida com remada renegada.*"
+          timeout: 20000
+      - tapOn: "Subida com remada renegada.*"
+      - extendedWaitUntil:
+          visible: "Exercício da família"
+          timeout: 20000
+      - tapOn: "Excluir"
+      - extendedWaitUntil:
+          visible: "Ele sai de 2 treinos\\. As sessões já registradas ficam\\."
+          timeout: 20000
+      - takeScreenshot: ${PLAT}-e2e-03-51-excluir-em-uso
+      - tapOn: "Excluir"
+      - extendedWaitUntil:
+          visible: "Exercícios"
+          timeout: 20000
+      - extendedWaitUntil:
+          visible: "Nenhum exercício com esse nome"
+          timeout: 20000
       - tapOn: "Voltar"
-- tapOn: "Biblioteca de exercícios"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 20000
-- tapOn: "Buscar por nome"
-- inputText: "subida com rem"
-- waitForAnimationToEnd
-- hideKeyboard
-- extendedWaitUntil:
-    visible: "Subida com remada renegada.*"
-    timeout: 20000
-- tapOn: "Subida com remada renegada.*"
-- extendedWaitUntil:
-    visible: "Exercício da família"
-    timeout: 20000
-- tapOn: "Excluir"
-- extendedWaitUntil:
-    visible: "Ele sai de 2 treinos\\. As sessões já registradas ficam\\."
-    timeout: 20000
-- takeScreenshot: ${PLAT}-e2e-03-51-excluir-em-uso
-- tapOn: "Excluir"
-- extendedWaitUntil:
-    visible: "Exercícios"
-    timeout: 20000
-- extendedWaitUntil:
-    visible: "Nenhum exercício com esse nome"
-    timeout: 20000
-- tapOn: "Voltar"
-- extendedWaitUntil:
-    visible: "1 exercício · .*"
-    timeout: 30000
-- takeScreenshot: ${PLAT}-e2e-03-51-treino-sem-o-exercicio
+      - extendedWaitUntil:
+          visible: "1 exercício.· .*"
+          timeout: 30000
+      - takeScreenshot: ${PLAT}-e2e-03-51-treino-sem-o-exercicio

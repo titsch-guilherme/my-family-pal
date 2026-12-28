@@ -487,7 +487,7 @@
     "TEXTO:summary.saveAsNewHelp": "c15c4cef2308ff91",
     "TEXTO:summary.saveOrDiscard": "54073b8bab34b0a4",
     "TEXTO:summary.saved": "3ed217c816a3ec21",
-    "TEXTO:summary.savedPlain": "7beb38685b16b6f6",
+    "TEXTO:summary.savedPlain": "28515250c7b5c4a6",
     "TEXTO:summary.setWeight": "f64b1923766228f9",
     "TEXTO:summary.sets": "c37ff49c832d1464",
     "TEXTO:summary.subtitle": "3aa3a00153f8058b",
@@ -605,7 +605,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "b063c20dded242fd",
+    "ROTEIRO": "8b02883edf1ac6c8",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "2d3181208cde3a98",
@@ -720,7 +720,7 @@
     "TEXTO:summary.bringToWorkout": "d3afa5f4911939dd",
     "TEXTO:summary.saveNewAction": "a5432b2324aa45af",
     "TEXTO:summary.updateAction": "6c1747640cfb7fff",
-    "TEXTO:summary.workoutChanged": "33871c2e0871354f",
+    "TEXTO:summary.workoutChanged": "76d3adec0dd266df",
     "TEXTO:summary.workoutUpdated": "e21eca8b033c29fc",
     "TEXTO:exercises.logTypeCountdown": "824792b6a814466a",
     "TEXTO:exercises.logTypeCountdownHint": "2ad2a1295025443a",
@@ -755,9 +755,9 @@
     "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
     "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0",
     "TEXTO:exercises.deleteOnlyExercise": "6eb6561895bbe1a7",
-    "TEXTO:goals.updated": "af87287d91ecf117",
-    "TEXTO:progress.entryDeleted": "b72a18611d45169e",
-    "TEXTO:summary.workoutEdited": "e020322dfffe8d61"
+    "TEXTO:goals.updated": "7416cf66becb70e6",
+    "TEXTO:progress.entryDeleted": "77276abef09bd4a4",
+    "TEXTO:summary.workoutEdited": "2aeb8b9585ecaefa"
   },
   "mudancas": [
     {
@@ -9833,6 +9833,78 @@
       "para": "a9a1333d41f442b2"
     },
     {
+      "item": "TEXTO:goals.updated",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T18:32:18",
+      "sha": "c1b5444251",
+      "de": "",
+      "para": "3092f49c7e5db718"
+    },
+    {
+      "item": "TEXTO:progress.entryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T18:32:21",
+      "sha": "c1b5444251",
+      "de": "",
+      "para": "4527244d0e32e76d"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T18:32:24",
+      "sha": "c1b5444251",
+      "de": "11e8308f7dfeec5b",
+      "para": "f4be414914a4f52e"
+    },
+    {
+      "item": "TEXTO:summary.savedPlain",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T18:32:27",
+      "sha": "c1b5444251",
+      "de": "988faacd82dd54f3",
+      "para": "63aeca82dc8ffc68"
+    },
+    {
+      "item": "TEXTO:goals.updated",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T18:55:33",
+      "sha": "fedf5e46e7",
+      "de": "3092f49c7e5db718",
+      "para": "125a8095a170f24f"
+    },
+    {
+      "item": "TEXTO:progress.entryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T18:55:35",
+      "sha": "fedf5e46e7",
+      "de": "4527244d0e32e76d",
+      "para": "9eca2c6c6670110c"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T18:55:37",
+      "sha": "fedf5e46e7",
+      "de": "f4be414914a4f52e",
+      "para": "effd1b69573c6551"
+    },
+    {
+      "item": "TEXTO:summary.workoutEdited",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T18:55:39",
+      "sha": "fedf5e46e7",
+      "de": "",
+      "para": "aca3fe863337128c"
+    },
+    {
       "item": "TELA:ExecucaoTreino",
       "classe": "mecanica",
       "ref": "DIV-2107",
@@ -9858,6 +9930,24 @@
       "sha": "ea6420fe3b",
       "de": "35fa431d143251b0",
       "para": "82a67e8f87a35795"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "mecanica",
+      "ref": "DIV-2117",
+      "em": "2026-12-27T23:30:00",
+      "sha": "063cc85b6c",
+      "de": "58de67c3d1be6f39",
+      "para": "c8624991c57f8903"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "mecanica",
+      "ref": "DIV-2150",
+      "em": "2026-12-27T23:30:03",
+      "sha": "063cc85b6c",
+      "de": "17e3ff6063a73260",
+      "para": "e59a94652200c4ef"
     },
     {
       "item": "TEXTO:goals.updated",
@@ -9914,22 +10004,58 @@
       "para": "e020322dfffe8d61"
     },
     {
-      "item": "TELA:BibliotecaExercicios",
-      "classe": "mecanica",
-      "ref": "DIV-2117",
-      "em": "2026-12-27T23:30:00",
-      "sha": "063cc85b6c",
-      "de": "58de67c3d1be6f39",
-      "para": "c8624991c57f8903"
+      "item": "TEXTO:goals.updated",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T20:30:01",
+      "sha": "04fcdb873e",
+      "de": "af87287d91ecf117",
+      "para": "7416cf66becb70e6"
     },
     {
-      "item": "TELA:TreinosPlano",
-      "classe": "mecanica",
-      "ref": "DIV-2150",
-      "em": "2026-12-27T23:30:03",
-      "sha": "063cc85b6c",
-      "de": "17e3ff6063a73260",
-      "para": "e59a94652200c4ef"
+      "item": "TEXTO:progress.entryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-2296",
+      "em": "2026-12-27T20:30:03",
+      "sha": "04fcdb873e",
+      "de": "b72a18611d45169e",
+      "para": "77276abef09bd4a4"
+    },
+    {
+      "item": "TEXTO:summary.savedPlain",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T20:30:04",
+      "sha": "04fcdb873e",
+      "de": "7beb38685b16b6f6",
+      "para": "28515250c7b5c4a6"
+    },
+    {
+      "item": "TEXTO:summary.workoutChanged",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T20:30:06",
+      "sha": "04fcdb873e",
+      "de": "33871c2e0871354f",
+      "para": "76d3adec0dd266df"
+    },
+    {
+      "item": "TEXTO:summary.workoutEdited",
+      "classe": "decisao",
+      "ref": "DEC-2293",
+      "em": "2026-12-27T20:30:08",
+      "sha": "04fcdb873e",
+      "de": "e020322dfffe8d61",
+      "para": "2aeb8b9585ecaefa"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2351",
+      "em": "2026-12-27T22:13:25",
+      "sha": "5850f88a3a",
+      "de": "b063c20dded242fd",
+      "para": "8b02883edf1ac6c8"
     }
   ]
 }

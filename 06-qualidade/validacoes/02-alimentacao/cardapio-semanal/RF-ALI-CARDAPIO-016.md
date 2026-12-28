@@ -1,0 +1,127 @@
+---
+id: VAL-RF-ALI-CARDAPIO-016
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario]
+afeta: []
+rf: RF-ALI-CARDAPIO-016
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
+---
+
+# Validação — RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo
+
+Requisito: [RF-ALI-CARDAPIO-016](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md#rf-ali-cardapio-016--montar-o-cardápio-passo-a-passo) · capacidade `cardapio-semanal` · matriz: [RF-ALI-CARDAPIO-016](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-CARDAPIO-016` | `c4568248f8853d10` | E1 |
+| Cenário | `Começar pelo passo a passo` | `911c2419ba998ac7` | E1 |
+| Cenário | `Gerar direto, sem o passo a passo` | `d885c0b683f3b476` | E1 |
+| Cenário | `Escolher as refeições de um dia` | `096502b94f0f0ebd` | E1 |
+| Cenário | `Proporções calculadas a cada escolha` | `0c6ebd02f455e08b` | E1 |
+| Cenário | `Sugestões respeitam as restrições` | `22259e24cd751092` | E1 |
+| Cenário | `Repetir em outros dias` | `35bb43f4997ac474` | E1 |
+| Cenário | `Completar com o app` | `9ecd2cbe5f96a229` | E1 |
+| Cenário | `Criar o rascunho` | `9b644f3744a5148d` | E1 |
+| Cenário | `Semana que já tem cardápio` | `5f53f9ca03473607` | E1 |
+| Cenário | `Deixar uma refeição sem planejar` | `b3992434a7933e50` | E1 |
+| Cenário | `Parar e continuar depois` | `b5cb80a00b5f590f` | E1 |
+| Cenário | `Receita excluída enquanto a montagem estava parada` | `ee41eea44fea0b15` | E1 |
+| Cenário | `Sem permissão` | `bbb64bbf85cad0df` | E1 |
+| Cenário | `Copiar o jantar de ontem no almoço` | `eaa53ccabef0fc48` | E1 |
+| Cenário | `Copiar no primeiro dia` | `e85de0fb6aa8a1ea` | E1 |
+| Cenário | `Copiar o dia inteiro` | `994f4b07266d18f5` | E1 |
+| Cenário | `Sem dia anterior` | `a6738140ff69728c` | E1 |
+| RN | `RN-ALI-CARDAPIO-021` | `e89c753af509e982` | E1 |
+| RN | `RN-ALI-CARDAPIO-022` | `a0fa2e6190218a10` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `9fdac01a11e78534` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `e57a82df85c85cdf` | E1 |
+| Tela | `alimentacao/Cardapio` | `ba6f6f1012a76ffd` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-CARDAPIO-016` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Começar pelo passo a passo | ali | N/A | N/A — a entrada da montagem é só da tela | — | — | — |
+| C02 Gerar direto, sem o passo a passo | ali | N/A | N/A — o atalho é da tela; a geração direta está no RF-ALI-CARDAPIO-002 | — | — | — |
+| C03 Escolher as refeições de um dia | ali | N/A | N/A — escolher e avançar é da tela; o cálculo do dia está nos C04 a C09 | — | — | — |
+| C04 Proporções calculadas a cada escolha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Sugestões respeitam as restrições | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Repetir em outros dias | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Completar com o app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C08 Criar o rascunho | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C09 Semana que já tem cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C10 Deixar uma refeição sem planejar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C11 Parar e continuar depois | ali | N/A | N/A — o que ficou pela metade é guardado no aparelho (RN-ALI-CARDAPIO-022) | — | — | — |
+| C12 Receita excluída enquanto a montagem estava parada | ali | N/A | N/A — o que ficou pela metade é conferido no aparelho | — | — | — |
+| C13 Sem permissão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E1 | passou |
+| C14 Copiar o jantar de ontem no almoço | ali | N/A | N/A — copiar é escolher de novo no aparelho; o serviço recebe só as escolhas | — | — | — |
+| C15 Copiar no primeiro dia | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
+| C16 Copiar o dia inteiro | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
+| C17 Sem dia anterior | ali | N/A | N/A — a oferta de copiar é da tela | — | — | — |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-28 | `9a91fa2a6` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#966; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

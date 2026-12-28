@@ -2,9 +2,9 @@ import { EmptyState, ThemeProvider } from '@mfp/ui';
 import { featureModuleRouteObjects } from '@mfp/web-navigation/react';
 import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, useRoutes, type RouteObject } from 'react-router';
-import { AssistantFamilyCard } from '../modules/assistant-monitoring/index.ts';
+import { AssistantFamilyCard, MemberMcpAccessCard } from '../modules/assistant-monitoring/index.ts';
 import { hasAnyRole, OperatorAccessProvider } from '../modules/operator-access/index.ts';
-import { UsersFamiliesHostProvider, type OpenFamily } from '../modules/users-families/index.ts';
+import { UsersFamiliesHostProvider, type OpenFamily, type OpenUser } from '../modules/users-families/index.ts';
 import { ADMIN_MODULES, adminNavEntries, type AdminModuleRegistration } from './admin-modules.ts';
 import { APPROVE_PATH, ApproveActionPage } from './ApproveActionPage.tsx';
 import { ACCOUNT_PATH, AccountPage } from './AccountPage.tsx';
@@ -37,8 +37,9 @@ function ModuleHosts(props: { readonly children?: ReactNode }) {
       }}
     />
   );
+  const mcpAccessCard = ({ reason, ...user }: OpenUser) => <MemberMcpAccessCard canChange={canChange} by={operator.name} user={{ ...user, reason: { category: reason.kind, text: reason.text } }} />;
   return (
-    <UsersFamiliesHostProvider readOnly={!hasAnyRole(operator, ['platform-admin', 'support'])} assistantCard={assistantCard}>
+    <UsersFamiliesHostProvider readOnly={!hasAnyRole(operator, ['platform-admin', 'support'])} assistantCard={assistantCard} mcpAccessCard={mcpAccessCard}>
       {props.children}
     </UsersFamiliesHostProvider>
   );

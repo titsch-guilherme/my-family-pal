@@ -23,6 +23,8 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case copied(member: String)
     /// "Treino salvo. Próximo: Dia 3, Pernas 1."
     case saved(nextDay: Int?, nextName: String?)
+    /// "Treino salvo. O treino mudou depois que esta sessão começou. Nada foi atualizado."
+    case savedWorkoutChanged
     /// Série removida na execução, com "Desfazer".
     case setRemoved
     /// "Pernas 1 registrado hoje. O próximo é o Dia 5."; no `nextDay` outside a plan by structure.
@@ -432,6 +434,15 @@ public final class TrainingModel {
     }
 
     public func refresh() async { await refresh(catchingUp: false) }
+
+    /// With Treinos on screen: a session that went up after being saved without network, whose workout was not updated
+    /// (RF-SAU-EXECUCAO-008 C07).
+    public func followNotUpdatedNotices() async {
+        let changes = useCases.sessionChanges.stream()
+        await tellNotUpdated()
+        for await _ in changes { await tellNotUpdated() }
+    }
+    func tellNotUpdated() async { if await useCases.takeNotUpdatedNotice() { flow.flash = .savedWorkoutChanged } }
 
     private func refresh(catchingUp: Bool) async {
         rememberTaken()
@@ -1586,7 +1597,9 @@ public final class ExerciseModel {
 @Observable @MainActor
 public final class SessionModel {
     public enum Sheet: Equatable, Sendable {
-        case menu, history, swap([Exercise]), permission, add
+        case menu, history, swap([Exercise]), permission, add, note, rest
+        /// A set already done, to be corrected (RF-SAU-EXECUCAO-002 C07).
+        case editSet
         /// "Iniciar treino" com a sessão de outro treino em andamento.
         case conflict(WorkoutSession)
     }
@@ -1595,7 +1608,21 @@ public final class SessionModel {
     public private(set) var found: [Exercise] = []
     /// Na folha de troca, a busca no lugar das sugestões.
     public var swapSearching = false
-    public var sheet: Sheet?
+    public var sheet: Sheet? {
+        didSet {
+            if sheet == nil { sheetExerciseId = nil } else if oldValue == nil { sheetExerciseId = session?.current?.id }
+        }
+    }
+    /// What is typed in the sheets of the note and of the set being corrected, until "Salvar".
+    public var noteText = ""
+    public var setEdit: SummaryModel.Edit?
+    /// The exercise that was on the screen when the sheet opened, also for the sheets that come from its menu. The clock
+    /// of a set can end with the sheet open and make another exercise the current one: the sheet stays on this one.
+    private var sheetExerciseId: String?
+    public var sheetExercise: SessionExercise? { session?.exercises.first { $0.id == sheetExerciseId } }
+    private var sheetExerciseIndex: Int? { session?.exercises.firstIndex { $0.id == sheetExerciseId } }
+    /// The exercise that the actions of the menu change: the one of the open sheet, or the current one.
+    private var target: Int? { sheetExerciseIndex ?? session?.currentIndex }
     /// Série removida (para "Desfazer").
     private var removed: (exercise: SessionExercise, set: Int, value: SessionSet)?
     public let useCases: WorkoutsUseCases
@@ -1729,7 +1756,8 @@ public final class SessionModel {
 
     /// Primeira série da primeira sessão guiada: pede a permissão de notificação (nunca antes).
     public func askPermissionIfNeeded() async {
-        if await !useCases.alerts.notificationsDecided() { sheet = .permission }
+        // Never over a sheet in use (the clock logs a set by itself): the next set asks.
+        if await !useCases.alerts.notificationsDecided(), sheet == nil { sheet = .permission }
     }
 
     public func answerPermission(_ allow: Bool) async {
@@ -1996,6 +2024,47 @@ public final class SessionModel {
         }
     }
 
+    // MARK: Folhas da nota, do descanso e da série já feita
+
+    public func openNote() {
+        guard let e = session?.current else { return }
+        noteText = e.note
+        sheet = .note
+    }
+
+    public func saveNote() {
+        if let i = sheetExerciseIndex { mutate { SessionRules.setNote(&$0, exercise: i, noteText) } }
+        sheet = nil
+    }
+
+    public func openRest() { if session?.current != nil { sheet = .rest } }
+
+    public func changeRest(by seconds: Int) {
+        guard let i = sheetExerciseIndex else { return }
+        let t = now
+        mutate { SessionRules.changeRest(&$0, exercise: i, by: seconds, at: t) }
+    }
+
+    /// Tap on a set already done: volume and records are counted again when it is saved (RF-SAU-EXECUCAO-002 C07).
+    public func openSet(_ set: Int) {
+        guard !isPreview, let e = session?.current, e.sets.indices.contains(set), e.sets[set].done else { return }
+        setEdit = SummaryModel.Edit(e, set: set)
+        sheet = .editSet
+    }
+
+    /// Nil with a field that is empty or that the service refuses ("Salvar" is not available).
+    public var editedSet: LoggedSet? {
+        guard let x = setEdit, let e = session?.exercises.first(where: { $0.id == x.exerciseId }) else { return nil }
+        return x.value(in: e)
+    }
+
+    public func saveSet() {
+        guard let x = setEdit, let v = editedSet, let i = session?.exercises.firstIndex(where: { $0.id == x.exerciseId }) else { return }
+        edit(exercise: i, set: x.set, value: v)
+        setEdit = nil
+        sheet = nil
+    }
+
     public func adjustRest(by seconds: Int) { let t = now; mutate(behindPreview: true) { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
     public func skipRest() { mutate(behindPreview: true) { SessionRules.skipRest(&$0) } }
 
@@ -2053,13 +2122,15 @@ public final class SessionModel {
     }
 
     /// "Fazer em superset com o próximo" ou "Desfazer superset", só nesta sessão (RF-SAU-EXECUCAO-005 C07).
-    public var inSuperset: Bool { session.map { SessionRules.group(of: $0.currentIndex, in: $0).count > 1 } ?? false }
-    public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: $0.currentIndex) } ?? false }
+    public var inSuperset: Bool { session.map { SessionRules.group(of: target ?? $0.currentIndex, in: $0).count > 1 } ?? false }
+    public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: target ?? $0.currentIndex) } ?? false }
     public func toggleSuperset() {
+        guard let i = target else { return }
+        let linked = inSuperset
         sheet = nil
         let t = now
-        if inSuperset { mutate { SessionRules.unlinkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
-        else { mutate { SessionRules.linkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
+        if linked { mutate { SessionRules.unlinkSuperset(&$0, exercise: i, at: t) } }
+        else { mutate { SessionRules.linkSuperset(&$0, exercise: i, at: t) } }
     }
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
@@ -2080,20 +2151,20 @@ public final class SessionModel {
     }
 
     public func skipExercise() { sheet = nil; mutate { SessionRules.skip(&$0) } }
-    public func setNote(_ text: String) { mutate { SessionRules.setNote(&$0, exercise: $0.currentIndex, text) } }
 
     public func openSwap() async {
-        guard let ex = session?.current else { return }
-        guard !ex.isReplaced else { return }
+        guard let ex = sheetExercise ?? session?.current, !ex.isReplaced else { return }
         // Os que já estão na sessão não entram (trocar por um deles repetiria o exercício hoje).
         let out = session.map(SessionRules.swapExcluded) ?? []
         let original = ex.swappedFrom ?? ex.exercise
         var list = (try? await useCases.swapSuggestions(for: original, excluding: out, language: flow.language)) ?? []
         // O que acabou de ser trocado vem primeiro: escolhê-lo desfaz a troca (RF-SAU-EXECUCAO-005 C11).
-        if let s = session, s.currentIndex > 0, let back = Optional(s.exercises[s.currentIndex - 1].exercise), !out.contains(back.id) {
-            list = [back] + list.filter { $0.id != back.id }
+        if let s = session, let i = s.exercises.firstIndex(where: { $0.id == ex.id }), i > 0 {
+            let back = s.exercises[i - 1].exercise
+            if !out.contains(back.id) { list = [back] + list.filter { $0.id != back.id } }
         }
         sheet = .swap(list)
+        sheetExerciseId = ex.id
     }
 
     /// "Adicionar exercício depois deste" (RF-SAU-EXECUCAO-005): folha com a busca.
@@ -2112,11 +2183,18 @@ public final class SessionModel {
     }
 
     public func addAfterCurrent(_ exercise: Exercise) async {
+        backToTheSheetExercise()
         sheet = nil
         await add(exercise)
     }
 
+    /// The two actions below change the exercise on the screen and stay on it: it comes back when the clock went on.
+    private func backToTheSheetExercise() {
+        if let i = sheetExerciseIndex, i != session?.currentIndex { mutate { $0.currentIndex = i } }
+    }
+
     public func swap(to exercise: Exercise) async {
+        backToTheSheetExercise()
         sheet = nil
         swapSearching = false
         mutate { SessionRules.swap(&$0, to: exercise, history: nil) }
@@ -2130,6 +2208,8 @@ public final class SessionModel {
     /// "Concluir treino": vai para o resumo (a confirmação de séries faltando fica no resumo).
     public func finish() {
         guard !isPreview else { return }
+        // The clock of the last set can end the workout while the person types: what is there is kept.
+        if sheet == .note { saveNote() } else if sheet == .editSet { saveSet() }
         sheet = nil
         let t = now
         mutate { $0.endedAt = t; $0.rest = nil }
@@ -2188,7 +2268,9 @@ public final class SummaryModel {
     public func load() async {
         members = (try? await useCases.gateway.members()) ?? []
         viewerId = try? await useCases.gateway.viewer().memberId
-        if let m = flow.session?.memberId, let next = try? await useCases.overview(memberId: m).next { discardDay = next.position + 1 }
+        guard let s = flow.session, let overview = try? await useCases.overview(memberId: s.memberId) else { return }
+        if let next = overview.next { discardDay = next.position + 1 }
+        if let edited = overview.workouts.first(where: { $0.id == s.workoutId })?.updatedAt { workoutChanged = edited > s.startedAt }
     }
 
     public var summary: SessionSummary? {
@@ -2220,9 +2302,13 @@ public final class SummaryModel {
         announce(T.sessionSetTimeUpNotification(t.set + 1, s.exercises[t.exercise].exercise.name(flow.language)))
     }
 
+    /// Someone edited the workout after the session started: taking today's changes to it would undo that edit, so nothing is
+    /// offered (RN-SAU-EXECUCAO-006). Unknown until it is read; the service refuses what comes late.
+    public private(set) var workoutChanged = false
+
     /// Mostra "Atualizar o treino com essas mudanças" só quando a estrutura mudou.
     public var structureChanged: Bool {
-        guard let s = flow.session else { return false }
+        guard let s = flow.session, !workoutChanged else { return false }
         return SessionRules.structureChanged(s, original: flow.sessionWorkout)
     }
 
@@ -2249,29 +2335,13 @@ public final class SummaryModel {
     public func editSet(_ exerciseId: String, _ set: Int) {
         guard canCorrect, let e = flow.session?.exercises.first(where: { $0.id == exerciseId }), e.sets.indices.contains(set), e.sets[set].done else { return }
         if edit?.exerciseId == exerciseId, edit?.set == set { edit = nil; return }
-        let v = e.sets[set].value
-        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.loadField) ?? "", reps: v.durationSeconds.map(Fmt.setTime) ?? v.reps.map(String.init) ?? "")
+        edit = Edit(e, set: set)
     }
 
     /// Os valores digitados; nil com um campo vazio ou que não serve ("Pronto" fica indisponível).
     public var editedValue: LoggedSet? {
-        guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }), e.sets.indices.contains(x.set),
-              let count = e.exercise.logType.hasDuration ? Fmt.parseSetTime(x.reps) : Int(x.reps.trimmingCharacters(in: .whitespaces)) else { return nil }
-        var v = e.sets[x.set].value
-        if e.exercise.logType.hasDuration {
-            v.durationSeconds = count
-        } else {
-            guard SessionModel.repsAccepted.contains(count) else { return nil }
-            v.reps = count
-        }
-        // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
-        if e.exercise.logType.hasLoad, x.load != v.loadKg.map(Fmt.loadField) ?? "" {
-            guard let typed = SessionModel.load(x.load) else { return nil }
-            let kg = Fmt.storedLoad(typed)
-            guard SessionModel.loadAccepted.contains(kg) else { return nil }
-            v.loadKg = kg
-        }
-        return v
+        guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }) else { return nil }
+        return x.value(in: e)
     }
 
     /// "Pronto": volume, recordes e 1RM do resumo saem da série corrigida, que fica guardada no aparelho.
@@ -2325,7 +2395,9 @@ public final class SummaryModel {
         edit = nil
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
-        let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
+        // Marked before the edit was known: the session is saved without it, and the person is told.
+        let late = workoutChanged && !s.isFree && (updateWorkout || useTodayLoads)
+        let options = late ? SaveOptions() : SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
                                   newWorkoutName: s.isFree && updateWorkout ? Self.workoutName(newWorkoutName, fallback: s.workoutName) : nil)
         do {
             let closing = s
@@ -2336,14 +2408,18 @@ public final class SummaryModel {
                 s.synced = false
                 s.pendingOptions = options
                 flow.session = s
+                // The upload goes without the option, so the service has nothing to answer about it.
+                if late { await useCases.leaveNotUpdatedNotice() }
                 return false
             }
-            if options.updateWorkout || options.useTodayLoads { flow.taken = (closing, options, flow.sessionWorkout) }
+            let changed = late || result == .savedWorkoutChanged
+            if !changed, options.updateWorkout || options.useTodayLoads { flow.taken = (closing, options, flow.sessionWorkout) }
             if options.newWorkoutName != nil { flow.changedByService = useCases.now }
             // Salvo: a tela fecha já; o próximo treino do aviso vem depois, se a rede deixar.
             flow.session = nil
             flow.sessionWorkout = nil
             flow.reset()
+            if changed { flow.flash = .savedWorkoutChanged; return true }
             let overview = try? await useCases.overview(memberId: s.memberId)
             flow.flash = .saved(nextDay: overview?.next.map { $0.position + 1 }, nextName: overview?.next?.workout?.name)
             return true
@@ -2373,5 +2449,36 @@ public final class SummaryModel {
         flow.sessionWorkout = nil
         flow.reset()
         return true
+    }
+}
+
+/// The fields of a set already done, corrected during the workout or in the summary.
+extension SummaryModel.Edit {
+    init(_ e: SessionExercise, set: Int) {
+        let v = e.sets[set].value
+        exerciseId = e.id; self.set = set
+        load = v.loadKg.map(Fmt.loadField) ?? ""
+        reps = v.durationSeconds.map(Fmt.setTime) ?? v.reps.map(String.init) ?? ""
+    }
+
+    /// Os valores digitados; nil com um campo vazio ou que não serve.
+    @MainActor func value(in e: SessionExercise) -> LoggedSet? {
+        guard e.sets.indices.contains(set),
+              let count = e.exercise.logType.hasDuration ? Fmt.parseSetTime(reps) : Int(reps.trimmingCharacters(in: .whitespaces)) else { return nil }
+        var v = e.sets[set].value
+        if e.exercise.logType.hasDuration {
+            v.durationSeconds = count
+        } else {
+            guard SessionModel.repsAccepted.contains(count) else { return nil }
+            v.reps = count
+        }
+        // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
+        if e.exercise.logType.hasLoad, load != v.loadKg.map(Fmt.loadField) ?? "" {
+            guard let typed = SessionModel.load(load) else { return nil }
+            let kg = Fmt.storedLoad(typed)
+            guard SessionModel.loadAccepted.contains(kg) else { return nil }
+            v.loadKg = kg
+        }
+        return v
     }
 }

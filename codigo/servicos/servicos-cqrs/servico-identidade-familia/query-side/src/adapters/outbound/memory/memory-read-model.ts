@@ -1,4 +1,4 @@
-import type { AccessView, FamilyView, InvitePreviewView, UserView } from '../../../domain/views.ts';
+import type { AccessView, FamilyView, InvitePreviewView, McpUseView, UserView } from '../../../domain/views.ts';
 import type { AccessLog, AccountDirectory, ReadModelRepository, WriteModelSource } from '../../../ports/read-model.ts';
 
 /** Same rule as the DynamoDB adapter: a document without `createdAt` is rewritten once at the same version. */
@@ -11,9 +11,10 @@ export class MemoryReadModel implements ReadModelRepository, AccountDirectory, A
   readonly users = new Map<string, UserView>();
   readonly previews = new Map<string, InvitePreviewView>();
   readonly accesses = new Map<string, AccessView>();
+  mcpUses: McpUseView[] = [];
 
   listAccounts() {
-    return Promise.resolve({ families: [...this.families.values()], users: [...this.users.values()], accesses: [...this.accesses.values()] });
+    return Promise.resolve({ families: [...this.families.values()], users: [...this.users.values()], accesses: [...this.accesses.values()], mcpUses: this.mcpUses });
   }
 
   listAccesses(userId: string) {
@@ -55,7 +56,12 @@ export class MemoryReadModel implements ReadModelRepository, AccountDirectory, A
   deleteUser(userId: string) {
     this.users.delete(userId);
     for (const [key, access] of this.accesses) if (access.userId === userId) this.accesses.delete(key);
+    this.mcpUses = this.mcpUses.filter((use) => use.userId !== userId);
     return Promise.resolve();
+  }
+
+  listMcpUses(userId: string) {
+    return Promise.resolve(this.mcpUses.filter((use) => use.userId === userId));
   }
 
   getPreview(tokenHash: string) {

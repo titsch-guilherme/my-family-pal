@@ -3,10 +3,10 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "ebcc17faa91ec410",
+    "TELA:AdicionarAlimento": "87ebfbf9dcef7743",
     "TELA:Alimentos": "b1a25b5eb2768f37",
-    "TELA:Cardapio": "9cd802da564338d8",
-    "TELA:Diario": "586985585eccc725",
+    "TELA:Cardapio": "fe2cd69d1c95735e",
+    "TELA:Diario": "de63d9f57db6668c",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "ddfe0cb13628b140",
     "TELA:Restricoes": "291913cf9d8d80a7",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "bde427de87752e49",
+    "ROTEIRO": "e6ce624cf1bf0cb5",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -583,7 +583,7 @@
     "TEXTO:foods.menuMealsTitle": "838f1fdd320871f9",
     "TEXTO:menu.foodPerServing": "d1cab0f9cfb52edd",
     "TEXTO:menu.closeWarning": "55d4e25d7733e38c",
-    "TEXTO:menu.fewerWarnings": "8bc02a1e5a68ffc6",
+    "TEXTO:menu.fewerWarnings": "67d625146faf8354",
     "TEXTO:menu.moreWarnings": "e2aa4461704cdcfe",
     "TEXTO:menu.oneMoreWarning": "cdfe684acf6e8cc6",
     "TELA:ListaDeCompras": "390266441cad9a22",
@@ -650,7 +650,7 @@
     "TEXTO:menu.flexibleFor": "0d27d0341a7d9e1f",
     "TEXTO:menu.flexibleHint": "0560fc11184f235f",
     "TEXTO:menu.flexibleInRecipe": "258e8a7d5f5de4fc",
-    "TEXTO:menu.flexibleIngredients": "1888a23c36864c71",
+    "TEXTO:menu.flexibleIngredients": "865bc3be5ac9b437",
     "TEXTO:menu.flexibleInvalid": "b16cbf543824d143",
     "TEXTO:menu.flexibleTotal": "1b2f8a91557590b3",
     "TEXTO:menu.ownAmounts": "868a68bd8c777159",
@@ -658,7 +658,27 @@
     "TEXTO:menu.targetChangedBody": "e59289418d9bbba1",
     "TEXTO:menu.macroMet": "d3ce2e9b8adf1892",
     "TEXTO:menu.targetMet": "738df6e09561f641",
-    "TEXTO:foods.compositeServingsHelp": "5f0924200b4aadca"
+    "TEXTO:foods.compositeServingsHelp": "5f0924200b4aadca",
+    "TEXTO:diary.amountOfIngredient": "e3d4f39f83daa7ef",
+    "TEXTO:diary.backToRecipe": "38c47ffd1e0f83c0",
+    "TEXTO:diary.ingredientChanged": "940d69a0fd9f6e48",
+    "TEXTO:diary.ingredientMissing": "0941ae7dcc865085",
+    "TEXTO:diary.ingredientsChanged": "33b74407fcbc3440",
+    "TEXTO:diary.keepOneIngredient": "8a15b957f285cfa6",
+    "TEXTO:diary.moreIngredient": "3e7e4716c8c21e89",
+    "TEXTO:diary.moreIngredients": "4623c6581127ce46",
+    "TEXTO:diary.notUsed": "7de11c9c2273dd59",
+    "TEXTO:diary.onlyThisEntry": "8a00322b021d6b54",
+    "TEXTO:diary.otherIngredients": "13c8aba235e32b3b",
+    "TEXTO:diary.plannedForMember": "91966cda95a14730",
+    "TEXTO:diary.plannedForYou": "73e827593c201b4d",
+    "TEXTO:diary.uncheckDishInstead": "feb26254a0ffd468",
+    "TEXTO:diary.withoutIngredients": "94d79aff486d5ae8",
+    "TEXTO:menu.barValue": "82ed25f1716bdcec",
+    "TEXTO:menu.foodInUnit": "f5f0246a3d9a414a",
+    "TEXTO:menu.inRecipe": "ccd4656c0ed1c493",
+    "TEXTO:menu.kcalAmount": "7d18a06c686f9618",
+    "TEXTO:menu.notIncluded": "6fb70f228a9209b9"
   },
   "mudancas": [
     {
@@ -10211,6 +10231,33 @@
       "para": "f02cdab9757492b3"
     },
     {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-27T13:50:25",
+      "sha": "ef064db1d",
+      "de": "ebcc17faa91ec410",
+      "para": "4d62202df06e0b1d"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-27T13:50:27",
+      "sha": "ef064db1d",
+      "de": "9cd802da564338d8",
+      "para": "e082f82afd886d79"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-27T13:50:29",
+      "sha": "ef064db1d",
+      "de": "586985585eccc725",
+      "para": "d7b61feb955dec6e"
+    },
+    {
       "item": "TEXTO:common.back",
       "classe": "mecanica",
       "ref": "DIV-2241",
@@ -10218,6 +10265,258 @@
       "sha": "1ff3e53795",
       "de": "9e6fd4d0027fdbd6",
       "para": "a9a1333d41f442b2"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-2364",
+      "em": "2026-12-27T16:21:48",
+      "sha": "bd47fa02c",
+      "de": "e082f82afd886d79",
+      "para": "ea54daf0fd14fb1f"
+    },
+    {
+      "item": "TEXTO:diary.amountOfIngredient",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:05",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "e3d4f39f83daa7ef"
+    },
+    {
+      "item": "TEXTO:diary.backToRecipe",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:07",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "38c47ffd1e0f83c0"
+    },
+    {
+      "item": "TEXTO:diary.ingredientChanged",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:08",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "940d69a0fd9f6e48"
+    },
+    {
+      "item": "TEXTO:diary.ingredientMissing",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:10",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "0941ae7dcc865085"
+    },
+    {
+      "item": "TEXTO:diary.ingredientsChanged",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:12",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "33b74407fcbc3440"
+    },
+    {
+      "item": "TEXTO:diary.keepOneIngredient",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:13",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "8a15b957f285cfa6"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredient",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:15",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "3e7e4716c8c21e89"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredients",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:16",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "4623c6581127ce46"
+    },
+    {
+      "item": "TEXTO:diary.notUsed",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:18",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "7de11c9c2273dd59"
+    },
+    {
+      "item": "TEXTO:diary.onlyThisEntry",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:20",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "8a00322b021d6b54"
+    },
+    {
+      "item": "TEXTO:diary.otherIngredients",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:21",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "13c8aba235e32b3b"
+    },
+    {
+      "item": "TEXTO:diary.plannedForMember",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:23",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "91966cda95a14730"
+    },
+    {
+      "item": "TEXTO:diary.plannedForYou",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:25",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "73e827593c201b4d"
+    },
+    {
+      "item": "TEXTO:diary.uncheckDishInstead",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:27",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "feb26254a0ffd468"
+    },
+    {
+      "item": "TEXTO:diary.withoutIngredients",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:28",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "94d79aff486d5ae8"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:30",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "82ed25f1716bdcec"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:31",
+      "sha": "d8021c0699",
+      "de": "8bc02a1e5a68ffc6",
+      "para": "67d625146faf8354"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:33",
+      "sha": "d8021c0699",
+      "de": "1888a23c36864c71",
+      "para": "865bc3be5ac9b437"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:35",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "f5f0246a3d9a414a"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:36",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "ccd4656c0ed1c493"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:38",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "7d18a06c686f9618"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:40",
+      "sha": "d8021c0699",
+      "de": "",
+      "para": "6fb70f228a9209b9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:17:41",
+      "sha": "d8021c0699",
+      "de": "bde427de87752e49",
+      "para": "b3f1640248401279"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "mecanica",
+      "ref": "DIV-2365",
+      "em": "2026-12-28T02:17:43",
+      "sha": "d8021c0699",
+      "de": "d7b61feb955dec6e",
+      "para": "de63d9f57db6668c"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "mecanica",
+      "ref": "DIV-2365",
+      "em": "2026-12-28T02:17:44",
+      "sha": "d8021c0699",
+      "de": "4d62202df06e0b1d",
+      "para": "87ebfbf9dcef7743"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "mecanica",
+      "ref": "DIV-2364",
+      "em": "2026-12-28T02:17:46",
+      "sha": "d8021c0699",
+      "de": "ea54daf0fd14fb1f",
+      "para": "fe2cd69d1c95735e"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2360",
+      "em": "2026-12-28T02:45:01",
+      "sha": "081863c858",
+      "de": "b3f1640248401279",
+      "para": "e6ce624cf1bf0cb5"
     }
   ]
 }

@@ -179,7 +179,9 @@ export class AlimentacaoStack extends Stack {
     }
 
     // Routes (ADR-0018 paths), behind the JWT authorizer.
-    const { queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+    const { commands, queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+    // The preview of a day of the menu is a query by POST, answered by the side that generates the menu (ADR-0092).
+    props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/PreviewMenuDay`, methods: [apigw.HttpMethod.POST], integration: commands, authorizer: props.authorizer });
     if (branded) this.openCopyRoute(props.api, queries);
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).

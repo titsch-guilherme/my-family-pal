@@ -306,7 +306,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Visão geral"
     timeout: 20000
-- assertVisible: ".*hoje"
+# O app volta ao treino que estava aberto (DIV-1615); o "hoje" fica na visão geral, e de lá o "voltar" vai ao Início.
+- tapOn: "Visão geral"
+- extendedWaitUntil:
+    visible: ".*hoje"
+    timeout: 15000
 - back
 # A saudação do Início muda com a hora: "Bom dia", "Boa tarde", "Boa noite".
 - extendedWaitUntil:

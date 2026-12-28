@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slider — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>Slider</h1>
+  <p>Barra de ajuste compacta: arrastar muda a quantidade, a marca mostra a receita e o valor pode ser digitado.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div class="pv-group pv-narrow"><h3>Ingrediente flexível</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.571;--mfp-slider-mark:0.329"><div class="mfp-slider__head"><label class="mfp-slider__label" for="la">Arroz branco cru</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="80" aria-label="Arroz branco cru, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="la" type="range" min="0" max="100" value="57" aria-valuetext="80 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 46 g</span><span>290 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Porção</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.3;--mfp-slider-mark:0.2"><div class="mfp-slider__head"><label class="mfp-slider__label" for="lb">Porção</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="1,25" aria-label="Porção, digitar"><span>porção</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="lb" type="range" min="0" max="100" value="30" aria-valuetext="1,25 porção"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 1 porção</span><span>513 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Na quantidade da receita</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.333;--mfp-slider-mark:0.333"><div class="mfp-slider__head"><label class="mfp-slider__label" for="lc">Peito de frango</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="125" aria-label="Peito de frango, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="lc" type="range" min="0" max="100" value="33" aria-valuetext="125 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 125 g</span><span>206 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Zero: não entra no registro</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0;--mfp-slider-mark:0.333"><div class="mfp-slider__head"><label class="mfp-slider__label" for="ld">Creme de leite</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="0" aria-label="Creme de leite, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="ld" type="range" min="0" max="100" value="0" aria-valuetext="0 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 50 g</span><span>Não entra</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Digitado acima do fim da barra</h3>
+<div class="mfp-slider" style="--mfp-slider-value:1;--mfp-slider-mark:0.329"><div class="mfp-slider__head"><label class="mfp-slider__label" for="le">Arroz branco cru</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="150" aria-label="Arroz branco cru, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="le" type="range" min="0" max="100" value="100" aria-valuetext="150 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 46 g</span><span>543 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Desativado</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.571;--mfp-slider-mark:0.329"><div class="mfp-slider__head"><label class="mfp-slider__label" for="lf">Arroz branco cru</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="80" aria-label="Arroz branco cru, digitar" disabled><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="lf" type="range" min="0" max="100" value="57" aria-valuetext="80 g" disabled><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 46 g</span><span>290 kcal</span></p></div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+    <div class="pv-group pv-narrow"><h3>Ingrediente flexível</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.571;--mfp-slider-mark:0.329"><div class="mfp-slider__head"><label class="mfp-slider__label" for="da">Arroz branco cru</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="80" aria-label="Arroz branco cru, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="da" type="range" min="0" max="100" value="57" aria-valuetext="80 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 46 g</span><span>290 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Porção</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.3;--mfp-slider-mark:0.2"><div class="mfp-slider__head"><label class="mfp-slider__label" for="db">Porção</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="1,25" aria-label="Porção, digitar"><span>porção</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="db" type="range" min="0" max="100" value="30" aria-valuetext="1,25 porção"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 1 porção</span><span>513 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Na quantidade da receita</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.333;--mfp-slider-mark:0.333"><div class="mfp-slider__head"><label class="mfp-slider__label" for="dc">Peito de frango</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="125" aria-label="Peito de frango, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="dc" type="range" min="0" max="100" value="33" aria-valuetext="125 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 125 g</span><span>206 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Zero: não entra no registro</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0;--mfp-slider-mark:0.333"><div class="mfp-slider__head"><label class="mfp-slider__label" for="dd">Creme de leite</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="0" aria-label="Creme de leite, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="dd" type="range" min="0" max="100" value="0" aria-valuetext="0 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 50 g</span><span>Não entra</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Digitado acima do fim da barra</h3>
+<div class="mfp-slider" style="--mfp-slider-value:1;--mfp-slider-mark:0.329"><div class="mfp-slider__head"><label class="mfp-slider__label" for="de">Arroz branco cru</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="150" aria-label="Arroz branco cru, digitar"><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="de" type="range" min="0" max="100" value="100" aria-valuetext="150 g"><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 46 g</span><span>543 kcal</span></p></div>
+    </div>
+    <div class="pv-group pv-narrow"><h3>Desativado</h3>
+<div class="mfp-slider" style="--mfp-slider-value:0.571;--mfp-slider-mark:0.329"><div class="mfp-slider__head"><label class="mfp-slider__label" for="df">Arroz branco cru</label><span class="mfp-slider__value"><input class="mfp-slider__number" type="text" inputmode="decimal" value="80" aria-label="Arroz branco cru, digitar" disabled><span>g</span></span></div><div class="mfp-slider__control"><input class="mfp-slider__input" id="df" type="range" min="0" max="100" value="57" aria-valuetext="80 g" disabled><span class="mfp-slider__mark" aria-hidden="true"></span></div><p class="mfp-slider__hint"><span>Na receita: 46 g</span><span>290 kcal</span></p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

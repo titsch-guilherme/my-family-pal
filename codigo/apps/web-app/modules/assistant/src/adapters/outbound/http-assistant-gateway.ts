@@ -1,8 +1,8 @@
 // api-agente over HTTP (contracts in codigo/contratos/agent). The routes are `/agent/v1/...`, apart from the `/api` ones.
 
 import type { CommandAccepted } from '@mfp/contracts';
-import { isHttpError, newIdempotencyKey, query, type HttpClient, type StreamingHttpClient } from '@mfp/web-networking';
-import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary, type SharedInvite } from '../../domain/assistant-gateway.ts';
+import { command as sendCommand, isHttpError, newIdempotencyKey, query, readYourWritesOf, type AggregateVersion, type HttpClient, type StreamingHttpClient } from '@mfp/web-networking';
+import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary, type McpAccess, type SharedInvite } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, DeviceActionPart, Message, MessagePart, PickPhotoPart, Resolution } from '../../domain/conversation.ts';
 
 const PATH = '/agent/v1';
@@ -41,6 +41,14 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
   const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | number | boolean>>): Promise<T> => {
     const { data } = await http.request<CommandAccepted<T>>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
     return (data?.result ?? {}) as T;
+  };
+
+  const written = readYourWritesOf(api);
+  /** The account of the person, the only aggregate the commands of the MCP change (ADR-0078). */
+  let account: string | undefined;
+  const changeMcp = async (name: string, body: object): Promise<void> => {
+    const { versions } = (await sendCommand(api, { service: 'family', name, body })) as { readonly versions?: ReadonlyArray<AggregateVersion> };
+    if (written.record(versions)) account = versions?.[0]?.aggregateId;
   };
 
   const everyPage = async <T>(name: string, options?: { readonly signal?: AbortSignal }): Promise<readonly T[]> => {
@@ -153,6 +161,20 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       if (!invite) throw new Error('The invite is no longer pending');
       return { url, expiresAt, name: invite.invitedName, type: invite.type };
     },
+
+    mcpAccess: ({ signal } = {}) =>
+      written.read(
+        account,
+        (minVersion) => query<McpAccess>(api, { service: 'family', name: 'GetMyMcpAccess', params: minVersion === undefined ? {} : { minVersion }, ...(signal ? { signal } : {}) }),
+        signal,
+      ),
+    acceptMcpNotice: (noticeVersion) => changeMcp('AcceptMcpNotice', { noticeVersion }),
+    withdrawMcpNotice: () => changeMcp('WithdrawMcpNotice', {}),
+    disconnectMcpClient: (connectionId) =>
+      changeMcp('DisconnectMcpClient', { connectionId }).catch((error: unknown) => {
+        // Already gone, from another device or by the team: it is what the person asked for.
+        if (!isProblem(error, 'mcp-client-not-found')) throw error;
+      }),
 
     async *send({ text, photo, dictated, ...request }, { onUploaded, ...options } = {}) {
       const attachmentId = photo && (await sendPhoto(photo, options.signal));
