@@ -72,7 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | 18fe53f4e | Local (Vitest) | 251 passou / 0 falhou / 0 pulou (web, módulo do assistente) | PR das telas web do MCP, a abrir |
 | E2 | 2026-12-28 | 9863d5507 | Local Node 24 | 686 passou / 0 falhou / 0 pulou (assistente); 108 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 980](https://github.com/titsch-guilherme/my-family-pal/pull/980) |
-| E3 | 2026-12-28 | 1e03f83c8 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
+| E3 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `02-consultar-e-alterar`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 
 ## 3. RNF verificados junto
 
