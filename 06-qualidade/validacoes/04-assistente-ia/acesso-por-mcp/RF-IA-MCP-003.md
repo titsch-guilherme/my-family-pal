@@ -1,0 +1,98 @@
+---
+id: VAL-RF-IA-MCP-003
+status: rascunho
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario]
+afeta: [app-android, app-ios, web-app, mcp-membros, servico-identidade-familia]
+rf: RF-IA-MCP-003
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
+---
+
+# Validação — RF-IA-MCP-003 Aviso e aceite antes de conectar
+
+Requisito: [RF-IA-MCP-003](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario/README.md#rf-ia-mcp-003--aviso-e-aceite-antes-de-conectar) · capacidade `acesso-por-mcp` · matriz: [RF-IA-MCP-003](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IA-MCP-003` | `e3228999b11da54b` | — |
+| Cenário | `Aviso` | `d399f8f55c1f7fea` | — |
+| Cenário | `Sem aceite não funciona` | `43567bcb95d9052f` | — |
+| Cenário | `Aceite registrado` | `9de05a2a14e0b482` | — |
+| Cenário | `Voltar atrás` | `d9341582bb855d7f` | — |
+| Cenário | `Texto novo` | `8fa0b49733eb3612` | — |
+| RN | `RN-IA-MCP-004` | `80a595eb550193da` | — |
+| Contrato | `codigo/contratos/family/commands/AcceptMcpNotice.v1.json` | `e665d22e275dcba3` | — |
+| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` | — |
+| Contrato | `codigo/contratos/family/commands/WithdrawMcpNotice.v1.json` | `666132ef965217cd` | — |
+| Tela | `assistente-ia/ConexaoMcp` | `5252676fd158b6df` | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IA-MCP-003` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Aviso | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Aviso | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C01 Aviso | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C02 Sem aceite não funciona | mcp-mem | unitário e mockado | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C03 Aceite registrado | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Aceite registrado | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Aceite registrado | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Aceite registrado | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Voltar atrás | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Voltar atrás | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Voltar atrás | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C04 Voltar atrás | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/access.test.ts` | CI ci-mcp-membros | E1 | passou |
+| C04 Voltar atrás | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Texto novo | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Texto novo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Texto novo | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Texto novo | id-fam | unitário | N/A — ainda não implementado neste componente | — | — | pendente |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-28 | 3153c61d3 | Local Node 22 | 82 passou / 0 falhou / 0 pulou (servidor do MCP) | PR do servidor, a abrir |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+- Só o servidor. A conferência do acesso, a pausa, as exigências da equipe e o registro das ações são simulados nos testes: os adaptadores de verdade vêm nos próximos PRs, e o servidor não é publicado antes deles.
+- O E2E em `dev` do `mcp-mem` ainda não existe: depende do cliente de teste do `RF-IA-MCP-009`.
