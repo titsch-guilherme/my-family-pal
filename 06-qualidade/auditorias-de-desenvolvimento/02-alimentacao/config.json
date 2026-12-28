@@ -915,66 +915,6 @@
       "regioes": []
     },
     {
-      "arquivo": "ios-adicionar-alimento-cadastrar-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "cadastrar",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.948,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-cadastrar-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "cadastrar",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9323,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-cadastrar-expanded-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "cadastrar",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9409,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-cadastrar-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "cadastrar",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9477,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-cadastrar-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "cadastrar",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9294,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-adicionar-alimento-resultados-medium-nativo.png",
       "decisao": "DEC-1981",
       "tela": "AdicionarAlimento",

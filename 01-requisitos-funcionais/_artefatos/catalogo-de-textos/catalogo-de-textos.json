@@ -5070,14 +5070,6 @@
         "android:home"
       ]
     },
-    "home.placeholderBody": {
-      "en-US": "The family's daily dashboard.",
-      "pt-BR": "Painel do dia da família.",
-      "destinos": [
-        "ios:home"
-      ],
-      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
-    },
     "menu.title": {
       "en-US": "Weekly menu",
       "pt-BR": "Cardápio da semana",
@@ -5759,6 +5751,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -5776,6 +5769,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -5793,6 +5787,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ]
     },
@@ -6198,7 +6193,6 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "ios:home",
         "web:home"
       ]
     },
@@ -10702,7 +10696,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10715,7 +10710,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10724,7 +10720,8 @@
       "pt-BR": "Outros ingredientes",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10733,7 +10730,8 @@
       "pt-BR": "Faltou algum? Tire ou mude a quantidade.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10745,7 +10743,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10757,7 +10756,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10769,7 +10769,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10778,7 +10779,8 @@
       "pt-BR": "Não usei",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10790,7 +10792,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10799,7 +10802,8 @@
       "pt-BR": "Muda só este registro. O cardápio e a receita ficam como estão.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10808,7 +10812,8 @@
       "pt-BR": "Voltar à receita",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10817,7 +10822,8 @@
       "pt-BR": "Fica pelo menos um ingrediente no prato.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10826,7 +10832,8 @@
       "pt-BR": "Fica pelo menos um ingrediente. Para não registrar o prato, desmarque o prato.",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10835,7 +10842,8 @@
       "pt-BR": "Mais 1 ingrediente",
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -10847,7 +10855,8 @@
       ],
       "destinos": [
         "android:foods",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Ingredientes no diário (RF-ALI-DIARIO-018, -019; protótipos Diario e AdicionarAlimento). Android e iPhone entram no PR de cada plataforma."
     },
@@ -13688,13 +13697,6 @@
         "web:home"
       ]
     },
-    "home.stepFirstRecipe": {
-      "en-US": "Add your first recipe",
-      "pt-BR": "Cadastrar a primeira receita",
-      "destinos": [
-        "ios:home"
-      ]
-    },
     "home.stepFirstWorkout": {
       "en-US": "Add your first workout",
       "pt-BR": "Cadastrar o primeiro treino",
@@ -13808,17 +13810,6 @@
         "web:home"
       ]
     },
-    "home.nextMeal": {
-      "en-US": "Next meal · {meal}",
-      "pt-BR": "Próxima refeição · {meal}",
-      "parametros": [
-        "meal"
-      ],
-      "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
-      "destinos": [
-        "ios:home"
-      ]
-    },
     "home.mealLoadError": {
       "en-US": "Couldn't load the meal",
       "pt-BR": "Não foi possível carregar a refeição",
@@ -13828,13 +13819,6 @@
         "web:home"
       ]
     },
-    "home.workoutLoadError": {
-      "en-US": "Couldn't load the workout",
-      "pt-BR": "Não foi possível carregar o treino",
-      "destinos": [
-        "ios:home"
-      ]
-    },
     "home.noticesLoadError": {
       "en-US": "Couldn't load the notices",
       "pt-BR": "Não foi possível carregar os avisos",
@@ -13842,13 +13826,6 @@
         "android:home",
         "ios:home",
         "web:home"
-      ]
-    },
-    "home.stepsLoadError": {
-      "en-US": "Couldn't load the getting started steps",
-      "pt-BR": "Não foi possível carregar os primeiros passos",
-      "destinos": [
-        "ios:home"
       ]
     },
     "home.shortcutsTitle": {
@@ -15130,7 +15107,6 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home",
         "web:tasks",
         "web:calendar"
       ],
@@ -15153,7 +15129,6 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home",
         "web:tasks",
         "web:calendar"
       ],
@@ -15645,6 +15620,7 @@
         "android:home",
         "ios:menu",
         "web:menu",
+        "ios:home",
         "web:home"
       ],
       "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
@@ -16018,7 +15994,8 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
@@ -16056,7 +16033,8 @@
       "destinos": [
         "android:foods",
         "web:foods",
-        "ios:menu"
+        "ios:menu",
+        "ios:foods"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -16238,7 +16216,8 @@
         "android:foods",
         "android:menu",
         "web:menu",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ]
     },
     "menu.barValue": {
@@ -16252,7 +16231,8 @@
         "android:foods",
         "android:menu",
         "web:menu",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ]
     },
     "menu.foodInUnit": {
@@ -16266,7 +16246,8 @@
         "android:foods",
         "android:menu",
         "web:menu",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ]
     },
     "menu.notIncluded": {
@@ -16276,7 +16257,8 @@
         "android:foods",
         "android:menu",
         "web:menu",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ]
     },
     "menu.kcalAmount": {
@@ -16289,7 +16271,8 @@
         "android:foods",
         "android:menu",
         "web:menu",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ]
     },
     "menu.toPrepare": {
@@ -19749,7 +19732,6 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
-        "ios:home",
         "web:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."

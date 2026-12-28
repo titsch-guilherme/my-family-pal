@@ -19,6 +19,9 @@ public struct GoalsRootView: View {
     let section: Section
     let sectionNav: AnyView
     let onDepthChange: (Bool) -> Void
+    /// The Home asked for the creation of one's own goal; `onCreating` says it was opened.
+    let creating: Bool
+    let onCreating: () -> Void
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
     @State private var session: GoalsSession
@@ -32,7 +35,8 @@ public struct GoalsRootView: View {
     @State private var afterNotice: GoalsScreen?
 
     public init(useCases: GoalsUseCases, section: Section, session: GoalsSession = GoalsSession(), sectionNav: AnyView,
-                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                onDepthChange: @escaping (Bool) -> Void = { _ in }, creating: Bool = false, onCreating: @escaping () -> Void = {}) {
+        self.creating = creating; self.onCreating = onCreating
         self.useCases = useCases; self.section = section; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
         _session = State(initialValue: session)
         _list = State(initialValue: GoalsListModel(useCases: useCases, session: session))
@@ -46,6 +50,13 @@ public struct GoalsRootView: View {
             // The member left the family: the inner screens were theirs, and the section shows "Você" (DIV-2116).
             .onChange(of: session.departures) { _, _ in list.closeOpen(); afterNotice = nil; if !stack.isEmpty { stack = [] } }
             .onAppear { prepare(); onDepthChange(!stack.isEmpty) }
+            // "Criar objetivo" of the Home (RF-INI-PASSOS-004 C04).
+            .onChange(of: creating, initial: true) { _, asked in
+                guard asked else { return }
+                session.chooseSelf()
+                stack = [.create(nil)]
+                onCreating()
+            }
             // Objetivos asks over its own list; Medidas has no list, so it asks here.
             .mfpDialog(item: Binding(get: { section == .measurements ? list.deleting : nil }, set: { list.deleting = $0 })) { g in
                 goalDeleteDialog(g, model: list) { prepare() }

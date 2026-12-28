@@ -382,6 +382,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Refeições do cardápio salvas\\."
     timeout: 20000
+# No iPhone o detalhe volta ao topo depois de salvar, e a banana tem muitas medidas antes do cartão "No cardápio".
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "(.*, )?Lanches"
+          direction: DOWN
+          timeout: 30000
 - extendedWaitUntil:
     visible: "(.*, )?Lanches"
     timeout: 15000

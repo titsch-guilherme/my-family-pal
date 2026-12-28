@@ -57,8 +57,9 @@ public final class FamilyModule {
     /// Aba Família: lista e, na pilha, perfis de membro e "Adicionar membro" (`path` vem do app); a partir de 840 pt de
     /// janela, lista-detalhe (FamiliaAdaptativa) com a mesma `path`.
     /// `preferences`: the member's own (language, units, navigation), shown and changed in Preferências.
-    public func makeStack(path: Binding<[Route]>, navigator: any Navigator, preferences: MemberPreferencesStore) -> some View {
-        FamilyRootView(module: self, path: path, navigator: navigator, preferences: preferences)
+    /// `entries`: changes when the app asks for a screen from outside Família; the stack is built again (DIV-2381).
+    public func makeStack(path: Binding<[Route]>, entries: Int = 0, navigator: any Navigator, preferences: MemberPreferencesStore) -> some View {
+        FamilyRootView(module: self, path: path, entries: entries, navigator: navigator, preferences: preferences)
     }
 
     /// Onde o selo de Família é publicado (a navegação lê `DestinationBadges.shared`; os testes trocam).
