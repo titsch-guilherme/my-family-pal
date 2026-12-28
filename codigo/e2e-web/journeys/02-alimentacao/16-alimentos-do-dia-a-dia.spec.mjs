@@ -67,8 +67,8 @@ const generate = async (page, first) => {
 /** The portion of lunch that the menu calculated for the member, as the adjust screen shows it. */
 const lunchPortion = async (page) => {
   await meal(page, 'Almoço').getByRole('link', { name: /^Ajustar / }).click();
-  await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(/\d/);
-  const portion = Number((await page.getByRole('textbox', { name: 'Você' }).inputValue()).replace(',', '.'));
+  await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(/\d/);
+  const portion = Number((await page.getByRole('textbox', { name: 'Porção, em porções' }).inputValue()).replace(',', '.'));
   await page.getByRole('link', { name: 'Voltar' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Cardápio' })).toBeVisible();
   return portion;
