@@ -258,6 +258,13 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(collects.flatMap(actions).filter((action) => WRITE_ACTIONS.includes(action))).toEqual([]);
   });
 
+  it('RNF-ESCAL-005: the public API takes the requests per second of its environment', () => {
+    const stages = ofType(stacks.find((s) => s.name === `mfp-${env}-api`)!, 'AWS::ApiGatewayV2::Stage');
+    expect(stages.map(([, r]) => r.Properties?.['DefaultRouteSettings'])).toEqual([
+      env === 'dev' ? { ThrottlingBurstLimit: 200, ThrottlingRateLimit: 100 } : { ThrottlingBurstLimit: 50, ThrottlingRateLimit: 20 },
+    ]);
+  });
+
   it('RN-IDF-SOBRE-009: the public file of ~46 MB has a low limit of its own, where there are branded products', () => {
     const limits = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Stage')).map(([, r]) => (r.Properties?.['RouteSettings'] ?? {}) as Record<string, unknown>);
     const limit = limits.map((settings) => settings['GET /api/nutrition/v1/open-data/open-food-facts']).filter(Boolean);
