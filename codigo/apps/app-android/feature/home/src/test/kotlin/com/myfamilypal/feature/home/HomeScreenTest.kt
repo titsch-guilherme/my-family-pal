@@ -151,6 +151,22 @@ class HomeScreenTest {
         assertEquals(listOf<MfpRoute>(MfpRoute.FamilyMember("m-ana3")), navigated)
     }
 
+    @Test fun `RF-INI-RESUMO-002 C04 o convite reenviado sai da pilha na volta ao Início`() {
+        var resent = false
+        val gateway = object : HomeGateway by FakeHomeGateway() {
+            override suspend fun failedInvites(familyId: String) =
+                if (resent) MfpResult.Success(emptyList()) else FakeHomeGateway().failedInvites(familyId)
+        }
+        val vm = show(gateway = gateway)
+        text("Ver convite").performClick()
+        resent = true
+        runBlocking { vm.open(HomeLaunched()) }
+        compose.waitForIdle()
+        text("O rascunho do cardápio está pronto para você revisar").assertIsDisplayed()
+        compose.onAllNodesWithText("O convite para Ana não foi entregue", useUnmergedTree = true).assertCountEquals(0)
+        compose.onAllNodesWithText("1 DE 2", useUnmergedTree = true).assertCountEquals(0)
+    }
+
     @Test fun `RF-INI-RESUMO-005 C01 a entrada do assistente abre o Assistente`() {
         show()
         compose.onNodeWithTag(HomeTags.ASSISTANT).performScrollTo().performClick()
