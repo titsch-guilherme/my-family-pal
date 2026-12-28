@@ -18,6 +18,13 @@ name: "montar a panela de carne moída"
       CAMPO: "Nome"
 - inputText: ${NOME}
 - runFlow: fechar-teclado-da-folha.yaml
+# O teclado do simulador volta sozinho por cima da tela (esperar-teclado): espera a volta e fecha de novo antes do próximo toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: esperar-teclado.yaml
+      - runFlow: fechar-teclado-da-folha.yaml
 - scrollUntilVisible:
     element: "Pelos ingredientes"
     direction: DOWN
@@ -52,3 +59,10 @@ name: "montar a panela de carne moída"
       CAMPO: "Nome da porção"
 - inputText: "1 porção"
 - runFlow: fechar-teclado-da-folha.yaml
+# O teclado do simulador volta sozinho por cima da tela (esperar-teclado): espera a volta e fecha de novo antes do próximo toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: esperar-teclado.yaml
+      - runFlow: fechar-teclado-da-folha.yaml
