@@ -87,7 +87,7 @@ Cenário: Convite vencido
 Cenário: MCP com a sessão já aberta
   Dado que "Bia" está conectada ao frontend do backoffice
   Quando conecta o Claude Code ao servidor MCP do backoffice
-  Então o navegador abre a autorização, que reconhece a sessão dela e pede só para confirmar o cliente
+  Então o navegador abre a autorização, que reconhece a sessão dela e conecta sem pedir mais nada
   E o Claude Code recebe um token próprio, com os papéis de "Bia"
 
 Cenário: API por um script
@@ -107,8 +107,8 @@ Cenário: Sair de tudo
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 MCP com a sessão já aberta | mcp | admin | — | admin |
-| C02 API por um script | mcp | admin | — | admin |
+| C01 MCP com a sessão já aberta | mcp | — | — | admin |
+| C02 API por um script | — | — | — | admin |
 | C03 Sessão vencida em todos os canais | — | admin | — | admin |
 | C04 Sair de tudo | mcp | admin | — | admin |
 
