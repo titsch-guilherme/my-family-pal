@@ -123,13 +123,29 @@ class PasswordViewModelsTest {
         assertEquals(PasswordFlow.State(), w.flow.state.value, "nothing of what was typed is left")
 
         val gateway = FakeAccountGateway(context = null).apply { failNext = null }
-        val session = FakeSessionProvider(Session("u-ana", null, null))
-        val start = AccountStartViewModel(AccountUseCases(gateway), StoredFamily.None, w.flow, session)
+        val start = AccountStartViewModel(AccountUseCases(gateway), StoredFamily.None, w.flow, w.entered)
         val opened = navsOf(start)
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
         assertEquals(listOf(AccountNav(MfpRoute.FamilyCreate, reset = true)), opened)
-        assertFalse(w.flow.registersAccount)
+        assertFalse(w.flow.registersAccount("u-ana"))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 the terms accepted by who came from an invite are not of the next account on the device`() = runTest(main.dispatcher) {
+        val w = PasswordWorld()
+        val vm = w.confirm()
+        vm.setCode("482913")
+        vm.submit()
+        advanceUntilIdle()
+        assertTrue(w.flow.registersAccount("u-ana"))
+        // The invite registers her account, without the account start. She signs out, and someone else signs in.
+        val gateway = FakeAccountGateway(context = null)
+        val start = AccountStartViewModel(AccountUseCases(gateway), StoredFamily.None, w.flow, FakeSessionProvider(Session("u-bia", null, null)))
+        val opened = navsOf(start)
+        advanceUntilIdle()
+        assertNull(gateway.acceptedVersion)
+        assertEquals(listOf(AccountNav(MfpRoute.AccountTerms, reset = true)), opened)
     }
 
     @Test
@@ -139,7 +155,7 @@ class PasswordViewModelsTest {
         vm.setCode("482913")
         vm.submit()
         advanceUntilIdle()
-        assertFalse(w.flow.registersAccount)
+        assertFalse(w.flow.registersAccount("u-ana"))
         // "Criar conta" left halfway, and then Google: that account did not accept anything.
         w.confirm()
         w.intro().signIn()
@@ -330,7 +346,7 @@ class PasswordViewModelsTest {
         advanceUntilIdle()
         assertEquals("enter $ANA $GOOD_PASSWORD", w.calls.last())
         assertEquals(listOf(AccountNav(MfpRoute.AccountStart, reset = true)), navs)
-        assertFalse(w.flow.registersAccount)
+        assertFalse(w.flow.registersAccount("u-ana"))
     }
 
     @Test
@@ -376,7 +392,7 @@ class PasswordViewModelsTest {
     @Test
     fun `(RF-IDF-SENHA-002, RF-IDF-SENHA-009) C01 a screen opened again without its code, or with the toggle off, starts over`() = runTest(main.dispatcher) {
         val w = PasswordWorld()
-        assertEquals(listOf(AccountNav(MfpRoute.Intro, reset = true)), navsOf(ConfirmEmailViewModel(w, w, w.flow)))
+        assertEquals(listOf(AccountNav(MfpRoute.Intro, reset = true)), navsOf(ConfirmEmailViewModel(w, w, w.flow, FakeSessionProvider(session = null))))
         assertEquals(listOf(AccountNav(MfpRoute.PasswordForgot)), navsOf(NewPasswordViewModel(w, w, w.flow, FakeSessionProvider(session = null))))
         val off = PasswordWorld(on = false)
         assertEquals(listOf(AccountNav(MfpRoute.Intro, reset = true)), navsOf(off.create()))
@@ -387,7 +403,7 @@ class PasswordViewModelsTest {
     fun `(RF-IDF-SENHA-002) C01 without a connection the new account is registered on the next try`() = runTest(main.dispatcher) {
         val w = PasswordWorld()
         w.confirm()
-        w.flow.signedIn()
+        w.flow.signedIn("u-ana")
         val gateway = FakeAccountGateway(context = null).apply { failNext = MfpError.Network() }
         val start = AccountStartViewModel(AccountUseCases(gateway), StoredFamily.None, w.flow, FakeSessionProvider(Session("u-ana", null, null)))
         val opened = navsOf(start)

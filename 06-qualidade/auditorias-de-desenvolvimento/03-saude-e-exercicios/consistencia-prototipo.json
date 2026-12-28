@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "a7fc5fe9c7",
-  "base": "e2c1df03e2efff6695a8c9a63d5d1246b3c3b71c",
-  "gerado_em": "2026-12-26T03:23:42",
+  "sha": "e74258f744",
+  "base": "origin/main",
+  "gerado_em": "2026-12-27T23:36:23",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "58de67c3d1be6f39",
+      "hash": "c8624991c57f8903",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -70,10 +70,17 @@
           "estados_diferentes": 4
         }
       },
-      "mudou": {}
+      "mudou": {
+        "filtros": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "ExecucaoTreino": {
-      "hash": "7b01c7a73dd195f0",
+      "hash": "4f45a62daa6212c3",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -104,71 +111,10 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "contagem": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "contagemPreparo": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "contagemCorrendo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "contagemPausada": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "contagemFim": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "contagemLado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "cronometro": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "cronometroCorrendo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "cronometroAlvo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "tempoSegundoPlano": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Objetivos": {
-      "hash": "e4afdde17756968e",
+      "hash": "82fec64309777655",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -202,7 +148,7 @@
       "mudou": {}
     },
     "Progresso": {
-      "hash": "35fa431d143251b0",
+      "hash": "82a67e8f87a35795",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -270,7 +216,7 @@
       "mudou": {}
     },
     "TreinosPlano": {
-      "hash": "17e3ff6063a73260",
+      "hash": "e59a94652200c4ef",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -301,48 +247,104 @@
           "estados_diferentes": 12
         }
       },
-      "mudou": {}
+      "mudou": {
+        "registrado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     }
   },
   "escopo": {
-    "ExecucaoTreino": {
+    "BibliotecaExercicios": {
       "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-EXERCICIO-002",
+        "RF-SAU-EXERCICIO-003",
+        "RF-SAU-EXERCICIO-004",
         "RF-SAU-EXERCICIO-005",
-        "RF-SAU-EXECUCAO-001",
-        "RF-SAU-EXECUCAO-002",
-        "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-004",
-        "RF-SAU-EXECUCAO-005",
-        "RF-SAU-EXECUCAO-006",
-        "RF-SAU-EXECUCAO-007",
-        "RF-SAU-EXECUCAO-009",
-        "RF-SAU-EXECUCAO-010",
-        "RF-SAU-EXECUCAO-011",
-        "RF-SAU-EXECUCAO-012",
-        "RF-SAU-EXECUCAO-013",
-        "RF-SAU-EXECUCAO-016"
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-EXERCICIO-007",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-014",
+        "RF-SAU-EXECUCAO-013"
       ],
       "capacidades": [
         "exercicios",
+        "treinos",
         "execucao-de-treino"
       ],
       "telas_sem_mudanca": [
-        "BibliotecaExercicios",
+        "Dependente",
+        "ExecucaoTreino",
         "Objetivos",
         "Preferencias",
-        "ResumoTreino",
-        "TreinosPlano"
+        "ResumoTreino"
+      ]
+    },
+    "TreinosPlano": {
+      "rfs": [
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-007",
+        "RF-SAU-TREINO-008",
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-012",
+        "RF-SAU-TREINO-013",
+        "RF-SAU-TREINO-014",
+        "RF-SAU-TREINO-015",
+        "RF-SAU-TREINO-016",
+        "RF-SAU-TREINO-017",
+        "RF-SAU-TREINO-018",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-013"
+      ],
+      "capacidades": [
+        "treinos",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "Dependente",
+        "ExecucaoTreino",
+        "Objetivos",
+        "Preferencias",
+        "ResumoTreino"
       ]
     }
   },
-  "achados": [],
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "TreinosPlano",
+      "detalhe": "`mfp-button` \"Iniciar treino · Dia 2\": saiu em TreinosPlano: registrado@compact, registrado@expanded, registrado@large, registrado@medium; continua como era em TreinosPlano: copiado@compact, copiado@expanded, copiado@large, copiado@medium, visaoGeral@compact, visaoGeral@expanded (+2)",
+      "onde": [
+        "TreinosPlano:copiado@compact",
+        "TreinosPlano:copiado@expanded",
+        "TreinosPlano:copiado@large",
+        "TreinosPlano:copiado@medium",
+        "TreinosPlano:visaoGeral@compact",
+        "TreinosPlano:visaoGeral@expanded",
+        "TreinosPlano:visaoGeral@large",
+        "TreinosPlano:visaoGeral@medium"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 544,
-    "telas_mudadas": 1,
+    "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 1,
     "aceitos": 0
   }
 }
