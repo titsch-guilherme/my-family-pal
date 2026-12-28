@@ -100,7 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-25 | `c832f59f2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; a sugestão entra no campo sem separador de milhar e a troca acima de 10.000 pede outra quantidade; pacote `Foods` do app-ios 192 de 192 |
 | E12 | 2026-12-25 | `e373f1814` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; com a main depois dos PRs 752 e 756; pacote `Foods` do app-ios 198 de 198 |
 | E13 | 2026-12-28 | `9709dda5ba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#969; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E14 | 2026-12-28 | `7ab327633f` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; o alimento registrado no lugar do planejado vai com o idioma do app (DIV-2135); pacote `Foods` do app-ios 281 de 281 |
+| E14 | 2026-12-28 | `3c0307b525` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; o alimento registrado no lugar do planejado vai com o idioma do app (DIV-2135); pacote `Foods` do app-ios 281 de 281 |
 
 ## 3. RNF verificados junto
 
