@@ -3,6 +3,13 @@ import { mcpClient } from '@mfp/e2e-web/support/mcp-client.mjs';
 
 const CONNECTED = /You can close this page/;
 
+/** Playwright writes what it was typing in the error of a field that takes nothing, and the error goes to the log. */
+export const typeSecret = async (field, secret) => {
+  await field.fill(secret).catch(() => {
+    throw new Error('The sign-in page did not take the password.');
+  });
+};
+
 /** Types the e-mail and password on the sign-in page of the families' pool, which Cognito serves in English. */
 const answerWith = (browser, account) => async (address) => {
   const context = await browser.newContext({ locale: 'en-US' });
@@ -14,7 +21,7 @@ const answerWith = (browser, account) => async (address) => {
     const next = page.getByRole('button', { name: 'Next' });
     // One page or two, by what the pool offers.
     if (!(await password.isVisible())) await next.click();
-    await password.fill(account.password);
+    await typeSecret(password, account.password);
     await page.getByRole('button', { name: /^(Sign in|Continue)$/ }).click();
     await page.getByText(CONNECTED).waitFor();
   } finally {

@@ -384,8 +384,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const uses = statements(stack).filter((s) => JSON.stringify(s.Resource).includes(keyId)).map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s)]);
     expect(uses.sort()).toEqual([['McpAuthorizer', ['kms:GetPublicKey']], ['McpToken', ['kms:Sign']]]);
     expect(statements(stack).filter((s) => s.id.startsWith('McpTokenServiceRole') && actions(s).some((a) => a.startsWith('dynamodb:'))).map(actions)).toEqual([['dynamodb:GetItem', 'dynamodb:Query']]);
-    // By their keys: a command writes and removes items, and nothing here goes through the table.
-    expect(statements(stack).filter((s) => s.id.startsWith('McpGateServiceRole') && JSON.stringify(s.Resource).includes('WriteTable')).map(actions)).toEqual([['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem']]);
+    // By their keys: it writes items and removes none, and nothing here goes through the table.
+    expect(statements(stack).filter((s) => s.id.startsWith('McpGateServiceRole') && JSON.stringify(s.Resource).includes('WriteTable')).map(actions)).toEqual([['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem']]);
     // Of what this service has, the gate only adds the last use of a client to the read table.
     const gate = statements(stack).filter((s) => s.id.startsWith('McpGate') && JSON.stringify(s.Resource).includes('ReadTable'));
     expect(gate.map((s) => [actions(s), s.Condition])).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*'] } }]]);

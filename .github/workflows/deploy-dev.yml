@@ -171,7 +171,8 @@ jobs:
         if: always()
         run: python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://admin.dev.my-family-pal.com --env dev --site backoffice
 
-  # The MCP server of the members, end to end (ADR-0085, suite A), when this push changed what it goes through.
+  # The MCP server of the members, end to end (ADR-0085, suite A), when what it goes through changed since the last run of
+  # this workflow that passed: a run that waited and gave its place to a newer merge never tested its own changes.
   e2e-mcp:
     name: e2e-mcp (dev)
     needs: [smoke]
@@ -179,6 +180,7 @@ jobs:
     timeout-minutes: 30
     environment: dev
     permissions:
+      actions: read
       contents: read
       id-token: write
     # The sign-ins share one return address and the live test accounts have a cap.
@@ -192,10 +194,14 @@ jobs:
       - id: changes
         name: What changed
         env:
-          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # A manual run, or a push whose base is not here, always runs.
-          if ! git cat-file -e "${BEFORE:-none}^{commit}" 2>/dev/null || ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- \
+          passed=""
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-dev.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""' || true)
+          fi
+          # A manual run, or one with no base to compare with, always runs.
+          if ! git cat-file -e "${passed:-none}^{commit}" 2>/dev/null || ! git diff --quiet "$passed" "$GITHUB_SHA" -- \
             codigo/servicos/mcp-membros codigo/servicos/api-agente codigo/servicos/servicos-cqrs/servico-identidade-familia \
             codigo/contratos codigo/infra codigo/e2e-channels codigo/e2e-web/support; then
             echo "run=true" >> "$GITHUB_OUTPUT"

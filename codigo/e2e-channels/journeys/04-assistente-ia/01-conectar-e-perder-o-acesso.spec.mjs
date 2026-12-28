@@ -76,7 +76,8 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
   await test.step('o token do cliente não abre a API do app e não leva dados pessoais, nem depois de renovado (RF-IA-MCP-002 C07 e C08)', async () => {
     const first = ofAna.token();
     const renewed = await ofAna.renew();
-    expect(renewed).not.toBe(first);
+    // Compared here, and not by `expect`, which would write a token in the log.
+    expect(renewed !== first, 'o token renovado é outro').toBe(true);
     for (const token of [first, renewed]) {
       const claims = claimsOf(token);
       expect([claims.aud].flat()).toContain(env.mcpUrl);

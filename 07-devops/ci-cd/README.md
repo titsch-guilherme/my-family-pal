@@ -90,7 +90,7 @@ Regras de cache e SPA fallback: [`frontends-s3-cloudfront.md`](../../03-arquitet
 
 Igual aos serviços, com três diferenças:
 - **CI com LLM `mock`:** testes determinísticos da política do agente (filtro de ferramentas por papel, confirmação imposta pelo agente, propagação do token, limites) e contrato de cada ferramenta; build da imagem arm64 sem publicar.
-- **E2E do MCP para membros** ([`codigo/e2e-channels`](../../codigo/e2e-channels/README.md)): job `e2e-mcp` do `deploy-dev.yml`, depois da fumaça, quando o push mudou o que ele percorre. Lê a chave de teste com a role `mfp-dev-ci-e2e` (`DEC-2454`).
+- **E2E do MCP para membros** ([`codigo/e2e-channels`](../../codigo/e2e-channels/README.md)): job `e2e-mcp` do `deploy-dev.yml`, depois da fumaça, quando o que ele percorre mudou desde o último `deploy-dev` que passou. Lê a chave de teste com a role `mfp-dev-ci-e2e` (`DEC-2454`).
 - **Portão do assistente com o modelo real** ([`06-qualidade/avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md)): roda no `deploy-dev.yml` contra `dev` (G2), **antes** de o SHA poder ir a `prod`, e semanalmente (agendado). Regressão bloqueia a promoção. Opcionalmente, o desenvolvedor roda a suíte no ambiente local com `--llm dev` e anexa o relatório ao PR.
 - Artefato é uma imagem de container (AgentCore) ou pacote Lambda (plano B), conforme [ADR-0007](../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md); deploy gradual por versão/endpoint.
 

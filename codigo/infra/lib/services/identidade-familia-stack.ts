@@ -234,8 +234,8 @@ export class IdentidadeFamiliaStack extends Stack {
 
     if (config.auth.memberMcp) {
       const gate = fn('McpGate', serviceDist(SERVICE, 'command-side', 'mcp-gate'), 'index.handler', { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName });
-      // Puts the client in the list of the person, or ends an access that is over, with its event in the same transaction.
-      props.writeTable.grant(gate, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem');
+      // Puts the client in the list of the person, with its event in the same transaction, and removes nothing.
+      props.writeTable.grant(gate, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem');
       props.key.grantEncryptDecrypt(gate);
       gate.addToRolePolicy(
         new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [props.readTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*'] } } }),

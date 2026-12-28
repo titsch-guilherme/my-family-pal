@@ -60,7 +60,7 @@ test('[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consult
   await test.step('o convite é criado, e o link fica no app (RF-IA-MCP-004 C07)', async () => {
     const answer = await ofAna.call('create_invite', { invitedName: 'Bia' });
     expect(answer).toMatchObject({ kind: 'done', data: { openInApp: { path: expect.stringContaining('Share') } } });
-    expect(JSON.stringify(answer)).not.toContain('/invite/');
+    expect(JSON.stringify(answer).includes('/invite/'), 'a resposta não leva o link do convite').toBe(false);
     await ana.app.query('family', 'ListPendingInvites', { familyId }, ({ items }) => items.some(({ invitedName }) => invitedName === 'Bia'));
   });
 
