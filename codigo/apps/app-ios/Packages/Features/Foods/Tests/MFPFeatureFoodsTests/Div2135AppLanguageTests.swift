@@ -34,7 +34,7 @@ import Testing
     func plannedMeal(locale: String) async throws {
         let transport = RecordingTransport(#"{"result":{"entryIds":["e-1"]},"version":1}"#)
         _ = try await gateway(transport, locale).logPlannedMeal(familyId: "f-1", memberId: "m-1", date: DiaryDay(2026, 12, 21), meal: .breakfast, servings: nil,
-                                                                replacement: .food(foodId: "base-1", measureId: "g", quantity: 100))
+                                                                replacement: .food(foodId: "base-1", measureId: "g", quantity: 100), ingredientAmounts: [])
         let sent = try #require(transport.last?.httpBody)
         let body = try #require(try JSONSerialization.jsonObject(with: sent) as? [String: Any])
         #expect(body["locale"] as? String == locale)
