@@ -3,7 +3,6 @@ name: "[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-006][RF-INI-PAINEL-0
 tags:
   - 07-inicio
   - and
-  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -26,8 +25,8 @@ onFlowComplete:
 #   RF-INI-ATALHO-001 · C01 Atalho abre o destino; C02 Atalho para uma seção; C03 Sem atalhos
 #   RF-INI-ATALHO-002 · C01 Escolher atalhos; C02 Limite de atalhos
 #   RF-INI-ATALHO-003 · C02 Cinco destinos ou menos; C03 Restaurar padrão
-# Fora desta lista: o passo e a entrada do assistente (não lançado no app de dev). Cada widget é um botão
-# com uma frase só: título, estado e ação.
+# Fora desta lista: o passo e a entrada do assistente (não lançado no app de dev). Só Android: o iPhone ainda não tem o
+# painel de widgets, e entra nesta jornada quando tiver. Cada widget é um botão com uma frase só: título, estado e ação.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:

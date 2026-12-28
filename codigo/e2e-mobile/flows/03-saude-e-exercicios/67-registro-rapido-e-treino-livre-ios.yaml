@@ -1,0 +1,180 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-003][RF-SAU-TREINO-007] 67 registro rápido e treino livre no iPhone"
+tags:
+  - 03-saude-e-exercicios
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 67 no iPhone — Registro rápido e treino livre (módulo 03). Caixa preta contra dev (ADR-0066): uma conta vazia
+# monta um plano de dois dias e um treino livre e registra os dois dias sem passar pela execução, um hoje e outro ontem.
+# Nada é simulado. É outro arquivo porque o iPhone lê as linhas inteiras e escolhe a data no calendário do sistema.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-003 · C08 Treino livre
+#   RF-SAU-TREINO-007 · C04 Registro rápido sem a execução; C05 Registro rápido de um dia anterior
+# Fora desta lista: TREINO-003 C03 (Treino sem exercícios), que espera o texto do app (DIV-2442).
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow:
+    file: ../../subflows/plano-criar-plano.yaml
+    env:
+      PLANO: "Dois dias"
+      BUSCA: "barra fix"
+      EXERCICIO: "Barra fixa"
+      NOME: "A costas"
+- runFlow:
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
+- tapOn: "Adicionar treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino.yaml
+    env:
+      BUSCA: "flexão de br"
+      EXERCICIO: "Flexão de braços"
+      NOME: "B peito"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de 2 dias.·.2 treinos, 0 folgas.·.próximo: Dia 1, A costas"
+
+# Com "Treino livre" marcado, o treino fica fora do plano e aparece em "Treinos livres" (TREINO-003 C08).
+- runFlow:
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
+- tapOn: "Adicionar treino"
+- runFlow:
+    file: ../../subflows/plano-criar-treino-livre.yaml
+    env:
+      BUSCA: "agachamento liv"
+      EXERCICIO: "Agachamento livre"
+      NOME: "Pernas de vez em quando"
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "Por estrutura.·.Ciclo de 2 dias.*"
+- scrollUntilVisible:
+    element: "Adicionar treino"
+    direction: DOWN
+- assertNotVisible: "(.*, )?Pernas de vez em quando.*"
+- runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: ".*Guardados da família e treinos livres.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: ".*Guardados da família e treinos livres.*"
+- extendedWaitUntil:
+    visible: "Plano de treino ativo"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Pernas de vez em quando.*"
+    direction: DOWN
+- assertVisible:
+    text: "Pernas de vez em quando.*"
+    below: "Treinos livres"
+- takeScreenshot: ${PLAT}-e2e-03-67-treino-livre
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Ações do plano de treino"
+    timeout: 30000
+
+# "Registrar como feito" com a data, a hora e a duração já preenchidas: o Dia 1 fica feito e o próximo é o Dia 2
+# (TREINO-007 C04).
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "A costas"
+- tapOn: "Ações do treino"
+- waitForAnimationToEnd
+- tapOn: "Registrar como feito.*"
+- extendedWaitUntil:
+    visible: "Registrar treino feito"
+    timeout: 10000
+- assertVisible: "A costas.·.sem as séries\\. O Dia 1 conta como feito, e o próximo passa a ser o Dia 2\\."
+- assertVisible: "Hoje.·.*"
+- assertVisible:
+    text: "[0-2][0-9]:[0-5][0-9]"
+    below: "Registrar treino feito"
+- assertVisible: "A estimada do treino\\. Ajuste se foi diferente\\."
+- takeScreenshot: ${PLAT}-e2e-03-67-registrar-feito
+- waitForAnimationToEnd
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "A costas registrado hoje\\. O próximo é o Dia 2\\."
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible: "Registrar treino feito"
+    timeout: 25000
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: ".*próximo: Dia 2, B peito"
+- scrollUntilVisible:
+    element: "A costas, .*hoje.*"
+    direction: DOWN
+
+# O segundo dia, com outra data: nem amanhã nem 31 dias atrás entram, e ontem às 18:00 entra (TREINO-007 C05). No
+# calendário do iPhone esses dias ficam apagados: tocar neles não muda a data nem fecha o calendário, que se fecha
+# sozinho quando a data vale. Se o dia que não vale é de um mês que o calendário não deixa abrir, não há o que tocar.
+- runFlow:
+    file: ../../subflows/plano-abrir-treino.yaml
+    env:
+      NOME: "B peito"
+- tapOn: "Ações do treino"
+- waitForAnimationToEnd
+- tapOn: "Registrar como feito.*"
+- extendedWaitUntil:
+    visible: "Registrar treino feito"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Hoje.·.*"
+- waitForAnimationToEnd
+- evalScript: ${var a = new Date(); var b = new Date(); b.setDate(b.getDate() + 1); output.amanhaNoMes = a.getMonth() == b.getMonth(); var c = new Date(); c.setDate(c.getDate() - 30); var d = new Date(); d.setDate(d.getDate() - 31); output.limiteNoMes = c.getMonth() == d.getMonth()}
+- runFlow:
+    when:
+      true: ${output.amanhaNoMes}
+    file: ../../subflows/escolher-data-ios.yaml
+    env:
+      DIAS: "1"
+- assertVisible: "Hoje.·.*"
+- runFlow:
+    when:
+      true: ${output.limiteNoMes}
+    file: ../../subflows/escolher-data-ios.yaml
+    env:
+      DIAS: "-31"
+- assertVisible: "Hoje.·.*"
+- runFlow:
+    file: ../../subflows/escolher-data-ios.yaml
+    env:
+      DIAS: "-1"
+- extendedWaitUntil:
+    visible: "Ontem.·.*"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Hora"
+      TEXTO: "18:00"
+- runFlow: ../../subflows/esperar-teclado.yaml
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- assertVisible: "18:00"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "B peito registrado ontem\\..*"
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible: "Registrar treino feito"
+    timeout: 25000
+- runFlow:
+    file: ../../subflows/plano-reler-ate-ver.yaml
+    env:
+      TEXTO: "B peito, .*ontem.*"
+- takeScreenshot: ${PLAT}-e2e-03-67-feito-ontem
