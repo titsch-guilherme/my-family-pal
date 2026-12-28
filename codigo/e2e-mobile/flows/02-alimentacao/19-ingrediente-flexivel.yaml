@@ -522,14 +522,6 @@ onFlowComplete:
     file: ../../subflows/esperar-calculo-no-iphone.yaml
     env:
       RECEITA: "Frango com arroz"
-# No iPhone a frase é da barra da porção e só aparece na receita sem ingrediente flexível, em que a porção é a sugerida.
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - scrollUntilVisible:
-          element: "Sugerida para manter as calorias da receita anterior\\."
-          direction: DOWN
 - runFlow:
     file: ../../subflows/ler-quantidade-da-refeicao.yaml
     env:
