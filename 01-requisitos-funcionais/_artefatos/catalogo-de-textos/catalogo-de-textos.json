@@ -9398,6 +9398,173 @@
         "web:menu"
       ]
     },
+    "menu.clearNamedDay": {
+      "en-US": "Clear {day}",
+      "pt-BR": "Limpar {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.clearDayHint": {
+      "en-US": "Takes out the {count} meals of the day",
+      "pt-BR": "Tira as {count} refeições do dia",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.clearDayHintOne": {
+      "en-US": "Takes out the meal of the day",
+      "pt-BR": "Tira a refeição do dia",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.dayCleared": {
+      "en-US": "{day} has no meals now.",
+      "pt-BR": "{day} ficou sem refeições.",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.discardMenu": {
+      "en-US": "Discard the menu",
+      "pt-BR": "Descartar o cardápio",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.discardMenuHint": {
+      "en-US": "Deletes the week of {range}",
+      "pt-BR": "Apaga a semana de {range}",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.discarded": {
+      "en-US": "Menu for {range} discarded.",
+      "pt-BR": "Cardápio de {range} descartado.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.noMeal": {
+      "en-US": "No meal",
+      "pt-BR": "Sem refeição",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.chooseMeal": {
+      "en-US": "Choose",
+      "pt-BR": "Escolher",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.chooseMealNamed": {
+      "en-US": "Choose {meal}",
+      "pt-BR": "Escolher {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.clearDayTitle": {
+      "en-US": "Clear {day}?",
+      "pt-BR": "Limpar {day}?",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu",
+        "web:assistant",
+        "ios:menu"
+      ]
+    },
+    "menu.clearDayBody": {
+      "en-US": "The {count} meals of this day leave the family's menu. What is already in the diary stays there.",
+      "pt-BR": "As {count} refeições desse dia saem do cardápio da família. O que já está no diário continua lá.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.clearDayBodyOne": {
+      "en-US": "The meal of this day leaves the family's menu. What is already in the diary stays there.",
+      "pt-BR": "A refeição desse dia sai do cardápio da família. O que já está no diário continua lá.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.clearDay": {
+      "en-US": "Clear the day",
+      "pt-BR": "Limpar o dia",
+      "destinos": [
+        "web:menu",
+        "web:assistant",
+        "ios:menu"
+      ]
+    },
+    "menu.discardTitle": {
+      "en-US": "Discard the menu for {range}?",
+      "pt-BR": "Descartar o cardápio de {range}?",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "web:menu",
+        "web:assistant",
+        "ios:menu"
+      ]
+    },
+    "menu.discardBody": {
+      "en-US": "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.",
+      "pt-BR": "Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.discard": {
+      "en-US": "Discard",
+      "pt-BR": "Descartar",
+      "destinos": [
+        "web:menu",
+        "web:assistant",
+        "ios:menu"
+      ]
+    },
     "menu.adjustMeal": {
       "en-US": "Adjust meal",
       "pt-BR": "Ajustar refeição",
@@ -15973,6 +16140,93 @@
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
+    "menu.adjustFor": {
+      "en-US": "Adjust for",
+      "pt-BR": "Ajustar para",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.yourDay": {
+      "en-US": "{day}, your day",
+      "pt-BR": "{day}, seu dia",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.dayOfMember": {
+      "en-US": "{day}, {name}'s day",
+      "pt-BR": "{day}, dia de {name}",
+      "parametros": [
+        "day",
+        "name"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.dayImpact": {
+      "en-US": "Effect on the day",
+      "pt-BR": "Impacto no dia",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.dayTotalKcal": {
+      "en-US": "{kcal} kcal for the day",
+      "pt-BR": "{kcal} kcal no dia",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.kcalChange": {
+      "en-US": "Before {before} kcal, now {after} kcal ({difference})",
+      "pt-BR": "Antes {before} kcal, agora {after} kcal ({difference})",
+      "parametros": [
+        "before",
+        "after",
+        "difference"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.dragToSee": {
+      "en-US": "Drag to see the day change.",
+      "pt-BR": "Arraste para ver o dia mudar.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.sameKcal": {
+      "en-US": "No change in the day's calories.",
+      "pt-BR": "Sem mudança nas calorias do dia.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.noTargetTotal": {
+      "en-US": "No target: only the day's total.",
+      "pt-BR": "Sem meta: só o total do dia.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
     "menu.inRecipe": {
       "en-US": "In the recipe: {amount}",
       "pt-BR": "Na receita: {amount}",
@@ -16035,6 +16289,689 @@
         "web:foods",
         "ios:foods",
         "ios:menu"
+      ]
+    },
+    "menu.toPrepare": {
+      "en-US": "Prepare {amount} in total: {people}",
+      "pt-BR": "Preparar {amount} no total: {people}",
+      "parametros": [
+        "amount",
+        "people"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.othersFollow": {
+      "en-US": "The other ingredients follow the serving.",
+      "pt-BR": "Os outros ingredientes seguem a porção.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.backToCalculated": {
+      "en-US": "Back to calculated",
+      "pt-BR": "Voltar ao calculado",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.portion": {
+      "en-US": "Serving",
+      "pt-BR": "Porção",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.servingSuggested": {
+      "en-US": "Suggested to keep the calories of the previous recipe.",
+      "pt-BR": "Sugerida para manter as calorias da receita anterior.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.servingCalculated": {
+      "en-US": "Calculated from each person's target.",
+      "pt-BR": "Calculada pela meta de cada um.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.emptyMealTitle": {
+      "en-US": "Empty meal",
+      "pt-BR": "Refeição vazia",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.emptyMealBody": {
+      "en-US": "{day}: nothing planned for {meal}.",
+      "pt-BR": "O {meal} de {day} ficou sem prato.",
+      "parametros": [
+        "day",
+        "meal"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.emptyMealsTitle": {
+      "en-US": "Empty meals",
+      "pt-BR": "Refeições vazias",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.emptyMealsBody": {
+      "en-US": "{count} meals were left empty. The first is {meal} on {day}.",
+      "pt-BR": "{count} refeições ficaram vazias. A primeira é o {meal} de {day}.",
+      "parametros": [
+        "count",
+        "meal",
+        "day"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.recipes": {
+      "en-US": "Opening the recipe book",
+      "pt-BR": "Abrindo o caderno de receitas",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.broccoli": {
+      "en-US": "Talking the broccoli into joining in",
+      "pt-BR": "Convencendo o brócolis a participar",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.rice": {
+      "en-US": "Weighing the rice, almost grain by grain",
+      "pt-BR": "Pesando o arroz, quase grão por grão",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.seconds": {
+      "en-US": "Asking who will want seconds",
+      "pt-BR": "Perguntando quem vai querer repetir",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.pot": {
+      "en-US": "Giving the pot a stir",
+      "pt-BR": "Dando uma mexida na panela",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.dessert": {
+      "en-US": "Hiding the dessert until Sunday",
+      "pt-BR": "Escondendo a sobremesa até domingo",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.bread": {
+      "en-US": "Negotiating the last piece of bread",
+      "pt-BR": "Negociando o último pedaço de pão",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.protein": {
+      "en-US": "Doing the protein math",
+      "pt-BR": "Fazendo a conta das proteínas",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.different": {
+      "en-US": "Looking for something different for Wednesday",
+      "pt-BR": "Procurando algo diferente para a quarta",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.seasoning": {
+      "en-US": "Tasting the seasoning, just to be sure",
+      "pt-BR": "Provando o tempero, só para garantir",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.lunchbox": {
+      "en-US": "Packing everyone's lunchbox",
+      "pt-BR": "Separando a marmita de cada um",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.table": {
+      "en-US": "Setting the table for the week",
+      "pt-BR": "Arrumando a mesa da semana",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.slow": {
+      "en-US": "It is taking longer than usual. We are still putting it together.",
+      "pt-BR": "Está demorando mais que o normal. Ainda estamos montando.",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.seeNow": {
+      "en-US": "See it now",
+      "pt-BR": "Ver agora",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.waiting.ready": {
+      "en-US": "Menu ready",
+      "pt-BR": "Cardápio pronto",
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.plan.start": {
+      "en-US": "Plan step by step",
+      "pt-BR": "Montar passo a passo",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.emptyBody": {
+      "en-US": "Choose the meals day by day and the app works out each person's amounts. In a hurry, it generates the whole week by itself.",
+      "pt-BR": "Escolha as refeições dia a dia e o app calcula as quantidades de cada um. Com pressa, ele gera a semana inteira sozinho.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.stopped": {
+      "en-US": "You started planning this week. {ready} of {total} days ready.",
+      "pt-BR": "Você começou a montar esta semana. {ready} de {total} dias prontos.",
+      "parametros": [
+        "ready",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.continue": {
+      "en-US": "Continue",
+      "pt-BR": "Continuar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.title": {
+      "en-US": "Plan the menu",
+      "pt-BR": "Montar cardápio",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.begin": {
+      "en-US": "Start",
+      "pt-BR": "Começar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.intro": {
+      "en-US": "You choose the meals of each day. The app suggests, works out each person's amount and shows whether the day meets the target.",
+      "pt-BR": "Você escolhe as refeições de cada dia. O app sugere, calcula a quantidade de cada pessoa e mostra se o dia fecha a meta.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.mealsToPlan": {
+      "en-US": "Meals to plan",
+      "pt-BR": "Refeições para planejar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.considered": {
+      "en-US": "What the app already takes into account",
+      "pt-BR": "O que o app já considera",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.targetsOf": {
+      "en-US": "Targets of {names}.",
+      "pt-BR": "Metas de {names}.",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.daysOfWeek": {
+      "en-US": "Days of the week",
+      "pt-BR": "Dias da semana",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.dayCount": {
+      "en-US": "Day {day} of {total}",
+      "pt-BR": "Dia {day} de {total}",
+      "parametros": [
+        "day",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.currentDay": {
+      "en-US": "{day} (current)",
+      "pt-BR": "{day} (atual)",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.readyDay": {
+      "en-US": "{day}, ready",
+      "pt-BR": "{day}, pronto",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.weekSummary": {
+      "en-US": "Week summary",
+      "pt-BR": "Resumo da semana",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.complete": {
+      "en-US": "Complete with the app",
+      "pt-BR": "Completar com o app",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.dayCoverage": {
+      "en-US": "Coverage of the day",
+      "pt-BR": "Cobertura do dia",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.partial": {
+      "en-US": "The amounts adjust as you choose the rest of the day.",
+      "pt-BR": "As quantidades se ajustam conforme você escolhe o resto do dia.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.suggestions": {
+      "en-US": "Suggestions for everyone's targets and restrictions.",
+      "pt-BR": "Sugestões para a meta e as restrições de todos.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.noSuggestions": {
+      "en-US": "No recipe for this meal suits everyone.",
+      "pt-BR": "Nenhuma receita desta refeição serve para todos.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.best": {
+      "en-US": "Best for the day",
+      "pt-BR": "Melhor para o dia",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.macrosLine": {
+      "en-US": "{kcal} kcal · P {protein} g · C {carbs} g · F {fat} g",
+      "pt-BR": "{kcal} kcal · P {protein} g · C {carbs} g · G {fat} g",
+      "parametros": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.seeAll": {
+      "en-US": "See all",
+      "pt-BR": "Ver todas",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.skip": {
+      "en-US": "Don't plan",
+      "pt-BR": "Não planejar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.skipped": {
+      "en-US": "Not planned",
+      "pt-BR": "Sem planejar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.toChoose": {
+      "en-US": "To choose",
+      "pt-BR": "A escolher",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.swapNamed": {
+      "en-US": "Swap {meal}",
+      "pt-BR": "Trocar {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.repeatNamed": {
+      "en-US": "Repeat {meal} on other days",
+      "pt-BR": "Repetir {meal} em outros dias",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.copyFrom": {
+      "en-US": "Copy from {day}",
+      "pt-BR": "Copiar de {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.toSummary": {
+      "en-US": "See the summary",
+      "pt-BR": "Ver o resumo",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.allTitle": {
+      "en-US": "{meal}: all recipes",
+      "pt-BR": "{meal}: todas as receitas",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.dietOf": {
+      "en-US": "Not suitable for the diet of {names}.",
+      "pt-BR": "Não combina com a dieta de {names}.",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.plan.containsFor": {
+      "en-US": "Contains {allergen}: {names}.",
+      "pt-BR": "Contém {allergen}: {names}.",
+      "parametros": [
+        "allergen",
+        "names"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.plan.otherMeal": {
+      "en-US": "Recipe for {meals}.",
+      "pt-BR": "Receita de {meals}.",
+      "parametros": [
+        "meals"
+      ],
+      "destinos": [
+        "web:menu",
+        "ios:menu"
+      ]
+    },
+    "menu.plan.fromLastWeek": {
+      "en-US": "From last week's menu",
+      "pt-BR": "Do cardápio da semana anterior",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.fromThisWeek": {
+      "en-US": "From this week's menu",
+      "pt-BR": "Do cardápio desta semana",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.copyFor": {
+      "en-US": "For {meal} on {day}. The amounts are worked out for this day.",
+      "pt-BR": "Para o {meal} de {day}. As quantidades são calculadas para este dia.",
+      "parametros": [
+        "meal",
+        "day"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.copyDay": {
+      "en-US": "Copy the whole day",
+      "pt-BR": "Copiar o dia inteiro",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.copyDayHint": {
+      "en-US": "The whole day only fills in the meals you have not chosen yet.",
+      "pt-BR": "O dia inteiro só preenche as refeições que você ainda não escolheu.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.repeatTitle": {
+      "en-US": "Repeat {meal} of {day} on",
+      "pt-BR": "Repetir {meal} de {day} em",
+      "parametros": [
+        "meal",
+        "day"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.repeatBody": {
+      "en-US": "{name}. The amounts are worked out for each day.",
+      "pt-BR": "{name}. As quantidades são calculadas para cada dia.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.changeTitle": {
+      "en-US": "Change what was already chosen?",
+      "pt-BR": "Trocar o que já foi escolhido?",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.changeBody": {
+      "en-US": "There is already another choice for {meal} on {days}.",
+      "pt-BR": "Já há outra escolha para {meal} em {days}.",
+      "parametros": [
+        "meal",
+        "days"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.keepChosen": {
+      "en-US": "Keep",
+      "pt-BR": "Manter",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.weekTitle": {
+      "en-US": "Your week",
+      "pt-BR": "Sua semana",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.weekHint": {
+      "en-US": "{range}. Tap a day to change it.",
+      "pt-BR": "{range}. Toque num dia para mudar.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.missingOne": {
+      "en-US": "1 meal not chosen.",
+      "pt-BR": "1 refeição sem escolha.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.missing": {
+      "en-US": "{count} meals not chosen.",
+      "pt-BR": "{count} refeições sem escolha.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.noChoice": {
+      "en-US": "Not chosen",
+      "pt-BR": "Sem escolha",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.changeDay": {
+      "en-US": "Change {day}",
+      "pt-BR": "Mudar {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.legend": {
+      "en-US": "Percentage of the calorie target. The ✓ marks the day with calories and macros within range.",
+      "pt-BR": "Porcentagem da meta de calorias. O ✓ marca o dia com calorias e macros na faixa.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.create": {
+      "en-US": "Create menu",
+      "pt-BR": "Criar cardápio",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.replaceTitle": {
+      "en-US": "Replace this week's menu?",
+      "pt-BR": "Substituir o cardápio desta semana?",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.replaceBody": {
+      "en-US": "There is already a menu for {range}. Creating this one replaces it, and it cannot be brought back.",
+      "pt-BR": "Já existe um cardápio para {range}. Criar este substitui o atual, que não volta.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.created": {
+      "en-US": "Menu for {range} created as a draft.",
+      "pt-BR": "Cardápio de {range} criado em rascunho.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plan.offline": {
+      "en-US": "No connection to work out the day. Your choices are still kept on this device.",
+      "pt-BR": "Sem conexão para calcular o dia. Suas escolhas continuam guardadas neste aparelho.",
+      "destinos": [
+        "web:menu"
       ]
     },
     "shopping.title": {
@@ -38547,943 +39484,6 @@
       "destinos": [
         "web:calendar",
         "web:tasks"
-      ]
-    },
-    "menu.clearNamedDay": {
-      "en-US": "Clear {day}",
-      "pt-BR": "Limpar {day}",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.clearDayHint": {
-      "en-US": "Takes out the {count} meals of the day",
-      "pt-BR": "Tira as {count} refeições do dia",
-      "parametros": [
-        "count"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.clearDayHintOne": {
-      "en-US": "Takes out the meal of the day",
-      "pt-BR": "Tira a refeição do dia",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.dayCleared": {
-      "en-US": "{day} has no meals now.",
-      "pt-BR": "{day} ficou sem refeições.",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.discardMenu": {
-      "en-US": "Discard the menu",
-      "pt-BR": "Descartar o cardápio",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.discardMenuHint": {
-      "en-US": "Deletes the week of {range}",
-      "pt-BR": "Apaga a semana de {range}",
-      "parametros": [
-        "range"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.discarded": {
-      "en-US": "Menu for {range} discarded.",
-      "pt-BR": "Cardápio de {range} descartado.",
-      "parametros": [
-        "range"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.noMeal": {
-      "en-US": "No meal",
-      "pt-BR": "Sem refeição",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.chooseMeal": {
-      "en-US": "Choose",
-      "pt-BR": "Escolher",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.chooseMealNamed": {
-      "en-US": "Choose {meal}",
-      "pt-BR": "Escolher {meal}",
-      "parametros": [
-        "meal"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.clearDayTitle": {
-      "en-US": "Clear {day}?",
-      "pt-BR": "Limpar {day}?",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu",
-        "web:assistant",
-        "ios:menu"
-      ]
-    },
-    "menu.clearDayBody": {
-      "en-US": "The {count} meals of this day leave the family's menu. What is already in the diary stays there.",
-      "pt-BR": "As {count} refeições desse dia saem do cardápio da família. O que já está no diário continua lá.",
-      "parametros": [
-        "count"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.clearDayBodyOne": {
-      "en-US": "The meal of this day leaves the family's menu. What is already in the diary stays there.",
-      "pt-BR": "A refeição desse dia sai do cardápio da família. O que já está no diário continua lá.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.clearDay": {
-      "en-US": "Clear the day",
-      "pt-BR": "Limpar o dia",
-      "destinos": [
-        "web:menu",
-        "web:assistant",
-        "ios:menu"
-      ]
-    },
-    "menu.discardTitle": {
-      "en-US": "Discard the menu for {range}?",
-      "pt-BR": "Descartar o cardápio de {range}?",
-      "parametros": [
-        "range"
-      ],
-      "destinos": [
-        "web:menu",
-        "web:assistant",
-        "ios:menu"
-      ]
-    },
-    "menu.discardBody": {
-      "en-US": "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.",
-      "pt-BR": "Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.discard": {
-      "en-US": "Discard",
-      "pt-BR": "Descartar",
-      "destinos": [
-        "web:menu",
-        "web:assistant",
-        "ios:menu"
-      ]
-    },
-    "menu.adjustFor": {
-      "en-US": "Adjust for",
-      "pt-BR": "Ajustar para",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.yourDay": {
-      "en-US": "{day}, your day",
-      "pt-BR": "{day}, seu dia",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.dayOfMember": {
-      "en-US": "{day}, {name}'s day",
-      "pt-BR": "{day}, dia de {name}",
-      "parametros": [
-        "day",
-        "name"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.dayImpact": {
-      "en-US": "Effect on the day",
-      "pt-BR": "Impacto no dia",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.dayTotalKcal": {
-      "en-US": "{kcal} kcal for the day",
-      "pt-BR": "{kcal} kcal no dia",
-      "parametros": [
-        "kcal"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.kcalChange": {
-      "en-US": "Before {before} kcal, now {after} kcal ({difference})",
-      "pt-BR": "Antes {before} kcal, agora {after} kcal ({difference})",
-      "parametros": [
-        "before",
-        "after",
-        "difference"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.dragToSee": {
-      "en-US": "Drag to see the day change.",
-      "pt-BR": "Arraste para ver o dia mudar.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.sameKcal": {
-      "en-US": "No change in the day's calories.",
-      "pt-BR": "Sem mudança nas calorias do dia.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.noTargetTotal": {
-      "en-US": "No target: only the day's total.",
-      "pt-BR": "Sem meta: só o total do dia.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.toPrepare": {
-      "en-US": "Prepare {amount} in total: {people}",
-      "pt-BR": "Preparar {amount} no total: {people}",
-      "parametros": [
-        "amount",
-        "people"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.othersFollow": {
-      "en-US": "The other ingredients follow the serving.",
-      "pt-BR": "Os outros ingredientes seguem a porção.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.backToCalculated": {
-      "en-US": "Back to calculated",
-      "pt-BR": "Voltar ao calculado",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.portion": {
-      "en-US": "Serving",
-      "pt-BR": "Porção",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.servingSuggested": {
-      "en-US": "Suggested to keep the calories of the previous recipe.",
-      "pt-BR": "Sugerida para manter as calorias da receita anterior.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.servingCalculated": {
-      "en-US": "Calculated from each person's target.",
-      "pt-BR": "Calculada pela meta de cada um.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.emptyMealTitle": {
-      "en-US": "Empty meal",
-      "pt-BR": "Refeição vazia",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.emptyMealBody": {
-      "en-US": "{day}: nothing planned for {meal}.",
-      "pt-BR": "O {meal} de {day} ficou sem prato.",
-      "parametros": [
-        "day",
-        "meal"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.emptyMealsTitle": {
-      "en-US": "Empty meals",
-      "pt-BR": "Refeições vazias",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.emptyMealsBody": {
-      "en-US": "{count} meals were left empty. The first is {meal} on {day}.",
-      "pt-BR": "{count} refeições ficaram vazias. A primeira é o {meal} de {day}.",
-      "parametros": [
-        "count",
-        "meal",
-        "day"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.recipes": {
-      "en-US": "Opening the recipe book",
-      "pt-BR": "Abrindo o caderno de receitas",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.broccoli": {
-      "en-US": "Talking the broccoli into joining in",
-      "pt-BR": "Convencendo o brócolis a participar",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.rice": {
-      "en-US": "Weighing the rice, almost grain by grain",
-      "pt-BR": "Pesando o arroz, quase grão por grão",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.seconds": {
-      "en-US": "Asking who will want seconds",
-      "pt-BR": "Perguntando quem vai querer repetir",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.pot": {
-      "en-US": "Giving the pot a stir",
-      "pt-BR": "Dando uma mexida na panela",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.dessert": {
-      "en-US": "Hiding the dessert until Sunday",
-      "pt-BR": "Escondendo a sobremesa até domingo",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.bread": {
-      "en-US": "Negotiating the last piece of bread",
-      "pt-BR": "Negociando o último pedaço de pão",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.protein": {
-      "en-US": "Doing the protein math",
-      "pt-BR": "Fazendo a conta das proteínas",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.different": {
-      "en-US": "Looking for something different for Wednesday",
-      "pt-BR": "Procurando algo diferente para a quarta",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.seasoning": {
-      "en-US": "Tasting the seasoning, just to be sure",
-      "pt-BR": "Provando o tempero, só para garantir",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.lunchbox": {
-      "en-US": "Packing everyone's lunchbox",
-      "pt-BR": "Separando a marmita de cada um",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.table": {
-      "en-US": "Setting the table for the week",
-      "pt-BR": "Arrumando a mesa da semana",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.slow": {
-      "en-US": "It is taking longer than usual. We are still putting it together.",
-      "pt-BR": "Está demorando mais que o normal. Ainda estamos montando.",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.seeNow": {
-      "en-US": "See it now",
-      "pt-BR": "Ver agora",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.waiting.ready": {
-      "en-US": "Menu ready",
-      "pt-BR": "Cardápio pronto",
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.plan.start": {
-      "en-US": "Plan step by step",
-      "pt-BR": "Montar passo a passo",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.emptyBody": {
-      "en-US": "Choose the meals day by day and the app works out each person's amounts. In a hurry, it generates the whole week by itself.",
-      "pt-BR": "Escolha as refeições dia a dia e o app calcula as quantidades de cada um. Com pressa, ele gera a semana inteira sozinho.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.stopped": {
-      "en-US": "You started planning this week. {ready} of {total} days ready.",
-      "pt-BR": "Você começou a montar esta semana. {ready} de {total} dias prontos.",
-      "parametros": [
-        "ready",
-        "total"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.continue": {
-      "en-US": "Continue",
-      "pt-BR": "Continuar",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.title": {
-      "en-US": "Plan the menu",
-      "pt-BR": "Montar cardápio",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.begin": {
-      "en-US": "Start",
-      "pt-BR": "Começar",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.intro": {
-      "en-US": "You choose the meals of each day. The app suggests, works out each person's amount and shows whether the day meets the target.",
-      "pt-BR": "Você escolhe as refeições de cada dia. O app sugere, calcula a quantidade de cada pessoa e mostra se o dia fecha a meta.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.mealsToPlan": {
-      "en-US": "Meals to plan",
-      "pt-BR": "Refeições para planejar",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.considered": {
-      "en-US": "What the app already takes into account",
-      "pt-BR": "O que o app já considera",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.targetsOf": {
-      "en-US": "Targets of {names}.",
-      "pt-BR": "Metas de {names}.",
-      "parametros": [
-        "names"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.daysOfWeek": {
-      "en-US": "Days of the week",
-      "pt-BR": "Dias da semana",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.dayCount": {
-      "en-US": "Day {day} of {total}",
-      "pt-BR": "Dia {day} de {total}",
-      "parametros": [
-        "day",
-        "total"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.currentDay": {
-      "en-US": "{day} (current)",
-      "pt-BR": "{day} (atual)",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.readyDay": {
-      "en-US": "{day}, ready",
-      "pt-BR": "{day}, pronto",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.weekSummary": {
-      "en-US": "Week summary",
-      "pt-BR": "Resumo da semana",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.complete": {
-      "en-US": "Complete with the app",
-      "pt-BR": "Completar com o app",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.dayCoverage": {
-      "en-US": "Coverage of the day",
-      "pt-BR": "Cobertura do dia",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.partial": {
-      "en-US": "The amounts adjust as you choose the rest of the day.",
-      "pt-BR": "As quantidades se ajustam conforme você escolhe o resto do dia.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.suggestions": {
-      "en-US": "Suggestions for everyone's targets and restrictions.",
-      "pt-BR": "Sugestões para a meta e as restrições de todos.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.noSuggestions": {
-      "en-US": "No recipe for this meal suits everyone.",
-      "pt-BR": "Nenhuma receita desta refeição serve para todos.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.best": {
-      "en-US": "Best for the day",
-      "pt-BR": "Melhor para o dia",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.macrosLine": {
-      "en-US": "{kcal} kcal · P {protein} g · C {carbs} g · F {fat} g",
-      "pt-BR": "{kcal} kcal · P {protein} g · C {carbs} g · G {fat} g",
-      "parametros": [
-        "kcal",
-        "protein",
-        "carbs",
-        "fat"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.seeAll": {
-      "en-US": "See all",
-      "pt-BR": "Ver todas",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.skip": {
-      "en-US": "Don't plan",
-      "pt-BR": "Não planejar",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.skipped": {
-      "en-US": "Not planned",
-      "pt-BR": "Sem planejar",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.toChoose": {
-      "en-US": "To choose",
-      "pt-BR": "A escolher",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.swapNamed": {
-      "en-US": "Swap {meal}",
-      "pt-BR": "Trocar {meal}",
-      "parametros": [
-        "meal"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.repeatNamed": {
-      "en-US": "Repeat {meal} on other days",
-      "pt-BR": "Repetir {meal} em outros dias",
-      "parametros": [
-        "meal"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.copyFrom": {
-      "en-US": "Copy from {day}",
-      "pt-BR": "Copiar de {day}",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.toSummary": {
-      "en-US": "See the summary",
-      "pt-BR": "Ver o resumo",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.allTitle": {
-      "en-US": "{meal}: all recipes",
-      "pt-BR": "{meal}: todas as receitas",
-      "parametros": [
-        "meal"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.dietOf": {
-      "en-US": "Not suitable for the diet of {names}.",
-      "pt-BR": "Não combina com a dieta de {names}.",
-      "parametros": [
-        "names"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.plan.containsFor": {
-      "en-US": "Contains {allergen}: {names}.",
-      "pt-BR": "Contém {allergen}: {names}.",
-      "parametros": [
-        "allergen",
-        "names"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.plan.otherMeal": {
-      "en-US": "Recipe for {meals}.",
-      "pt-BR": "Receita de {meals}.",
-      "parametros": [
-        "meals"
-      ],
-      "destinos": [
-        "web:menu",
-        "ios:menu"
-      ]
-    },
-    "menu.plan.fromLastWeek": {
-      "en-US": "From last week's menu",
-      "pt-BR": "Do cardápio da semana anterior",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.fromThisWeek": {
-      "en-US": "From this week's menu",
-      "pt-BR": "Do cardápio desta semana",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.copyFor": {
-      "en-US": "For {meal} on {day}. The amounts are worked out for this day.",
-      "pt-BR": "Para o {meal} de {day}. As quantidades são calculadas para este dia.",
-      "parametros": [
-        "meal",
-        "day"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.copyDay": {
-      "en-US": "Copy the whole day",
-      "pt-BR": "Copiar o dia inteiro",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.copyDayHint": {
-      "en-US": "The whole day only fills in the meals you have not chosen yet.",
-      "pt-BR": "O dia inteiro só preenche as refeições que você ainda não escolheu.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.repeatTitle": {
-      "en-US": "Repeat {meal} of {day} on",
-      "pt-BR": "Repetir {meal} de {day} em",
-      "parametros": [
-        "meal",
-        "day"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.repeatBody": {
-      "en-US": "{name}. The amounts are worked out for each day.",
-      "pt-BR": "{name}. As quantidades são calculadas para cada dia.",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.changeTitle": {
-      "en-US": "Change what was already chosen?",
-      "pt-BR": "Trocar o que já foi escolhido?",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.changeBody": {
-      "en-US": "There is already another choice for {meal} on {days}.",
-      "pt-BR": "Já há outra escolha para {meal} em {days}.",
-      "parametros": [
-        "meal",
-        "days"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.keepChosen": {
-      "en-US": "Keep",
-      "pt-BR": "Manter",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.weekTitle": {
-      "en-US": "Your week",
-      "pt-BR": "Sua semana",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.weekHint": {
-      "en-US": "{range}. Tap a day to change it.",
-      "pt-BR": "{range}. Toque num dia para mudar.",
-      "parametros": [
-        "range"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.missingOne": {
-      "en-US": "1 meal not chosen.",
-      "pt-BR": "1 refeição sem escolha.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.missing": {
-      "en-US": "{count} meals not chosen.",
-      "pt-BR": "{count} refeições sem escolha.",
-      "parametros": [
-        "count"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.noChoice": {
-      "en-US": "Not chosen",
-      "pt-BR": "Sem escolha",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.changeDay": {
-      "en-US": "Change {day}",
-      "pt-BR": "Mudar {day}",
-      "parametros": [
-        "day"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.legend": {
-      "en-US": "Percentage of the calorie target. The ✓ marks the day with calories and macros within range.",
-      "pt-BR": "Porcentagem da meta de calorias. O ✓ marca o dia com calorias e macros na faixa.",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.create": {
-      "en-US": "Create menu",
-      "pt-BR": "Criar cardápio",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.replaceTitle": {
-      "en-US": "Replace this week's menu?",
-      "pt-BR": "Substituir o cardápio desta semana?",
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.replaceBody": {
-      "en-US": "There is already a menu for {range}. Creating this one replaces it, and it cannot be brought back.",
-      "pt-BR": "Já existe um cardápio para {range}. Criar este substitui o atual, que não volta.",
-      "parametros": [
-        "range"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.created": {
-      "en-US": "Menu for {range} created as a draft.",
-      "pt-BR": "Cardápio de {range} criado em rascunho.",
-      "parametros": [
-        "range"
-      ],
-      "destinos": [
-        "web:menu"
-      ]
-    },
-    "menu.plan.offline": {
-      "en-US": "No connection to work out the day. Your choices are still kept on this device.",
-      "pt-BR": "Sem conexão para calcular o dia. Suas escolhas continuam guardadas neste aparelho.",
-      "destinos": [
-        "web:menu"
       ]
     }
   }
