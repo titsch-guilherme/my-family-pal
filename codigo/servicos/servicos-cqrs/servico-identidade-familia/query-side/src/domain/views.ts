@@ -116,6 +116,7 @@ export interface UserView {
   /** Copies of the data the holder asked for (RF-BKO-ACAO-007). */
   readonly dataExports?: ReadonlyArray<DataExportView> | undefined;
   readonly mcpAccess?: McpAccessView | undefined;
+  readonly mcpNotice?: { readonly version: number; readonly acceptedAt: string } | undefined;
   /** Newest last; only the backoffice shows it (RF-BKO-MCPMEM-003). */
   readonly mcpAccessHistory?: ReadonlyArray<McpAccessChangeView> | undefined;
   readonly version: number;
