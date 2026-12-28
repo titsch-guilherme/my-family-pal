@@ -517,9 +517,23 @@ public struct MfpEnergySummaryCompact: View {
 /// One item of a MealLog: name, meta ("2 fatias · 100 g"), calories; `action` opens the item actions.
 public struct MfpMealLogItem: Identifiable {
     public let id: String, name: String, kcal: String, meta: String?
+    /// What the dish is made of, under it (RF-ALI-DIARIO-018).
+    public let ingredients: MfpMealLogIngredients?
     public let action: (() -> Void)?
-    public init(id: String, name: String, kcal: String, meta: String? = nil, action: (() -> Void)? = nil) {
-        self.id = id; self.name = name; self.kcal = kcal; self.meta = meta; self.action = action
+    public init(id: String, name: String, kcal: String, meta: String? = nil, ingredients: MfpMealLogIngredients? = nil, action: (() -> Void)? = nil) {
+        self.id = id; self.name = name; self.kcal = kcal; self.meta = meta; self.ingredients = ingredients; self.action = action
+    }
+}
+
+/// The ingredients of an item of a MealLog; past `shown`, the rest is behind `more` ("Mais 3 ingredientes").
+public struct MfpMealLogIngredients: Equatable, Sendable {
+    public struct Row: Hashable, Sendable {
+        public let id: String, name: String, amount: String, kcal: String
+        public init(id: String, name: String, amount: String, kcal: String) { self.id = id; self.name = name; self.amount = amount; self.kcal = kcal }
+    }
+    public let label: String, items: [Row], shown: Int, more: String, less: String
+    public init(label: String, items: [Row], shown: Int, more: String, less: String) {
+        self.label = label; self.items = items; self.shown = shown; self.more = more; self.less = less
     }
 }
 
@@ -631,8 +645,9 @@ public struct MfpMealLogItems: View {
     public var body: some View {
         VStack(spacing: 0) {
             ForEach(items, id: \.id) { item in
-                Group {
+                VStack(spacing: 0) {
                     if let action = item.action { Button(action: action) { row(item) }.buttonStyle(.plain) } else { row(item) }
+                    if let ingredients = item.ingredients { IngredientRows(dish: item.name, ingredients) }
                 }
             }
         }
@@ -651,6 +666,43 @@ public struct MfpMealLogItems: View {
         .frame(minHeight: 52)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// `mfp-meal-log__ingredients`: indented under the item, with a line on the left.
+private struct IngredientRows: View {
+    let dish: String
+    let ingredients: MfpMealLogIngredients
+    @State private var open = false
+    init(dish: String, _ ingredients: MfpMealLogIngredients) { self.dish = dish; self.ingredients = ingredients }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array((open ? ingredients.items : Array(ingredients.items.prefix(ingredients.shown))).enumerated()), id: \.offset) { _, i in
+                HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s2) {
+                    Text(i.name).foregroundStyle(MfpColor.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(i.amount)
+                    Text(i.kcal).frame(minWidth: 68, alignment: .trailing)
+                }
+                .font(sans(13)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                .padding(.vertical, 3)
+                .accessibilityElement(children: .combine)
+            }
+            if ingredients.items.count > ingredients.shown {
+                let text = open ? ingredients.less : ingredients.more
+                Button { open.toggle() } label: {
+                    Text(text).font(sans(13, .semibold)).underline().foregroundStyle(MfpColor.textLink)
+                        .frame(minHeight: 44, alignment: .leading).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(dish): \(text)")
+            }
+        }
+        .padding(.leading, 12)
+        .overlay(alignment: .leading) { Rectangle().fill(MfpColor.borderDefault).frame(width: 2) }
+        .padding(.horizontal, MfpSpace.s4).padding(.bottom, 10)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(ingredients.label)
     }
 }
 

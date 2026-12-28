@@ -19,6 +19,7 @@ public enum NutritionReadScopes {
         "GetMenuSetupGuide": ["menu", "guide", "recipe", "targets"],
         "GetShoppingList": ["shopping"],
         "GetHomeNutritionSummary": ["entry", "targets", "menu", "recipe"],
+        "PreviewMenuDay": [],
     ]
 
     /// The kinds of the query at a contract path; one that is not in the table waits for nothing.
