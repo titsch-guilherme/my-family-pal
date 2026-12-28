@@ -491,7 +491,7 @@ struct EditEntryPage: View {
         let measureOptions = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
         let total = BigCalories(value: DiaryFmt.kcal(values.kcal))
-        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close, top: 7) {
+        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close, spacing: MfpSpace.s3, top: 7) {
             if edit.dish != nil, let diary = model.day?.diary.value {
                 DaySummaryCompact(targets: diary.targets, totals: diary.totals.with(values, without: entry.values))
             }

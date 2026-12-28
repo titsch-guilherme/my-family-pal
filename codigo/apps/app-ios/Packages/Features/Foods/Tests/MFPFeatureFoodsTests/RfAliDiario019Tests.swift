@@ -25,10 +25,10 @@ import Testing
         #expect(try log.bar(Curry.chicken).valueText == "125 g, na receita: 125 g")
         #expect(try log.bar(Curry.chicken).note == nil)
         #expect(log.kcal == "743")
-        // 2.200 of target, 462 of the breakfast.
-        #expect(log.remaining == "995")
+        // 2.200 of target, 445 of the breakfast.
+        #expect(log.remaining == "1.012")
         try log.change(Curry.rice, 60)
-        #expect(log.kcal == "671" && log.remaining == "1.067")
+        #expect(log.kcal == "671" && log.remaining == "1.085")
         #expect(await log.logAll())
         let lunch = try #require(m.d.entries(of: .lunch).first)
         #expect(DiaryFmt.kcal(lunch.values.kcal) == "671" && lunch.fromMenu)

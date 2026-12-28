@@ -121,14 +121,15 @@ public struct MfpSlider: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(MfpColor.progressTrack).frame(height: 8)
                 Capsule().fill(MfpColor.actionPrimaryBg).frame(width: at, height: 8)
-                if let mark = scale.mark {
-                    RoundedRectangle(cornerRadius: 1).fill(MfpColor.textSecondary).frame(width: 2, height: 18)
-                        .offset(x: Self.thumb / 2 + track * scale.part(mark) - 1)
-                }
                 Circle().fill(MfpColor.bgSurface).overlay { Circle().strokeBorder(MfpColor.actionPrimaryBg, lineWidth: 3) }
                     .frame(width: Self.thumb, height: Self.thumb)
                     .overlay { if onBar { Circle().stroke(MfpColor.borderFocus, lineWidth: 2).padding(-4) } }
                     .offset(x: at - Self.thumb / 2)
+                // Over the thumb, as in the prototype: with the amount of the recipe, the mark is still seen.
+                if let mark = scale.mark {
+                    RoundedRectangle(cornerRadius: 1).fill(MfpColor.textSecondary).frame(width: 2, height: 18)
+                        .offset(x: Self.thumb / 2 + track * scale.part(mark) - 1)
+                }
             }
             .frame(maxHeight: .infinity)
             .contentShape(.rect)

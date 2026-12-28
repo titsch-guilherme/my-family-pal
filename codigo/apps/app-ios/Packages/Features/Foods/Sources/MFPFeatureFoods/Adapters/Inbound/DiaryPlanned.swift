@@ -214,8 +214,9 @@ struct PlannedMealSheet: View {
                     MfpButton(T.diaryLogAll, busy: log.diary.busy) { Task { if await log.logAll() { close() } } }
                         .disabled(log.chosen.isEmpty)
                 }
-                // The prototype's 36 pt from the edge for the items and the button (sheet body plus the list's inset).
-                .padding(.horizontal, MfpSpace.s4 + MfpSpace.s5).padding(.bottom, MfpSpace.s4)
+                // The prototype's 36 pt from the edge for the items and the button (sheet body plus the list's inset), 16 pt below
+                // the title: the sheet leaves the first 8.
+                .padding(.horizontal, MfpSpace.s4 + MfpSpace.s5).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
             }
         }
     }

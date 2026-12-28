@@ -25,9 +25,9 @@ import UIKit
 
     // MARK: Montagem
 
-    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false) async throws {
+    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false, rolarAte texto: String? = nil) async throws {
         let mostrar = aviso(notice, undo: undo)
-        try await Captura.gravar(id, moldura: .destino, secao: 0) {
+        try await Captura.gravar(id, moldura: .destino, secao: 0, rolarAteTexto: texto) {
             let _ = mostrar()
             DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
         }
@@ -141,14 +141,14 @@ import UIKit
     func diarioIngredientes() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         #expect(await log.logAll())
-        try await dia("diario-ingredientes", m)
+        try await dia("diario-ingredientes", m, rolarAte: "Peito de frango")
     }
 
     @Test("[RF-ALI-DIARIO-018] C02 diario-ingredientes-abertos")
     func diarioIngredientesAbertos() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         #expect(await log.logAll())
-        try await Captura.gravar("diario-ingredientes-abertos", moldura: .destino, secao: 0) {
+        try await Captura.gravar("diario-ingredientes-abertos", moldura: .destino, secao: 0, rolarAteTexto: "Cebola") {
             DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in })
                 .environment(\.mfpIngredientsOpen, true)
         }
@@ -159,7 +159,7 @@ import UIKit
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         try log.change(Curry.cream, 0)
         #expect(await log.logAll())
-        try await dia("diario-ingredientes-sem-um", m)
+        try await dia("diario-ingredientes-sem-um", m, rolarAte: "Leite de coco")
     }
 
     @Test("[RF-ALI-DIARIO-019] diario-editar-flexivel")

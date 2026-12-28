@@ -23,10 +23,26 @@ func ingredientLines(_ entry: DiaryEntry?) -> (first: [String], rest: [String])?
     return (Array(lines.prefix(i.shown)), Array(lines.dropFirst(i.shown)))
 }
 
+extension FakeFoodsState {
+    /// The coffee with milk of the breakfast as the composite food it is in the prototype (Diario, `antesDoAlmoco`): 73 kcal.
+    mutating func compositeCoffee() {
+        guard let i = entries.firstIndex(where: { $0.entry.entryId == "registro-003" }) else { return }
+        entries[i].entry.sourceId = "alimento-cafe-com-leite"
+        entries[i].entry.baseAmount = 210; entries[i].entry.liquid = false
+        let ingredients = [
+            DishIngredient(foodId: "alimento-acucar", name: "Açúcar", recipeAmount: 10, recipeValues: Macros(38.7, 0, 10, 0)),
+            DishIngredient(foodId: "alimento-leite-integral", name: "Leite integral", liquid: true, recipeAmount: 50, recipeValues: Macros(31, 1.6, 2.4, 1.7)),
+            DishIngredient(foodId: "alimento-cafe-coado", name: "Café coado", liquid: true, recipeAmount: 150, recipeValues: Macros(3, 0.2, 0.5, 0)),
+        ]
+        entries[i].entry.ingredients = ingredients
+        entries[i].entry.values = Dish(portion: 210, ingredients: ingredients).values
+    }
+}
+
 @MainActor extension FoodsWorld {
     /// The diary with only the breakfast, and the sheet of the planned lunch: 80 g of rice for Guilherme.
     static func beforeLunch() async throws -> (w: FoodsWorld, diary: DiaryModel, log: PlannedLog) {
-        let w = FoodsWorld(edit: { $0.beforeLunch() })
+        let w = FoodsWorld(edit: { $0.beforeLunch(); $0.compositeCoffee() })
         let m = await w.diary()
         let day = try #require(m.day)
         let plan = try #require(DiaryFmt.offered(day, m.d, .lunch))
