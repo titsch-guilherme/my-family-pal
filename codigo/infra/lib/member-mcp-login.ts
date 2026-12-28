@@ -1,7 +1,7 @@
 // Login of the member MCP server in the families' pool (ADR-0084 item 4, DEC-947): the server is a resource of the pool, and
 // one app client answers for every accepted AI client, which Cognito knows by the address of its metadata document (CIMD).
 // These clients are not in `IdentityStack.clients`: the authorizers of `/api` and `/agent` never accept them (RN-IA-MCP-003).
-import { CfnResource, Duration } from 'aws-cdk-lib';
+import { CfnOutput, CfnResource, Duration } from 'aws-cdk-lib';
 import * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { Construct } from 'constructs';
@@ -69,6 +69,8 @@ export class MemberMcpLogin extends Construct {
         description: 'App client of the E2E of the member MCP: only takes test accounts (RF-IA-MCP-009).',
         stringValue: test.userPoolClientId,
       });
+      // In the log of the deploy, for who runs the E2E without access to the account. It is not a secret.
+      new CfnOutput(this, 'McpTestClientId', { value: test.userPoolClientId });
     }
   }
 }
