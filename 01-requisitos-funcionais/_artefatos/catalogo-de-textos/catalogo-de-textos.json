@@ -19917,7 +19917,8 @@
       "pt-BR": "Escolha ao menos um exercício.",
       "destinos": [
         "web:workouts",
-        "android:workouts"
+        "android:workouts",
+        "ios:workouts"
       ],
       "nota": "RN-SAU-TREINO-004."
     },
