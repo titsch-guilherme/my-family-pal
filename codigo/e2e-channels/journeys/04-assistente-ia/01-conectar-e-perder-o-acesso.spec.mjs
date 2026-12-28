@@ -15,7 +15,7 @@ import { claimsOf, connect, knock } from '../../support/mcp.mjs';
 import { acceptNotice, join, startFamily } from '../../support/member.mjs';
 
 const WHO = 'get_current_user_context';
-const TOKEN_CLAIMS = ['sub', 'iss', 'version', 'client_id', 'origin_jti', 'event_id', 'token_use', 'scope', 'auth_time', 'exp', 'iat', 'jti', 'username', 'aud'];
+const TOKEN_CLAIMS = ['sub', 'amr', 'acr', 'iss', 'version', 'client_id', 'origin_jti', 'event_id', 'token_use', 'scope', 'auth_time', 'exp', 'iat', 'jti', 'username', 'aud'];
 
 test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP-009] 01 conectar e perder o acesso', async ({ env, people, browser }) => {
   test.setTimeout(480_000);
@@ -81,7 +81,7 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
       const claims = claimsOf(token);
       expect([claims.aud].flat()).toContain(env.mcpUrl);
       expect(claims.client_id).toBe(env.mcpClientId);
-      // What Cognito always puts, and nothing else: the ids say nothing of the person (DEC-2450).
+      // What Cognito always puts, and nothing else: ids and how the sign-in was, nothing of the person (DEC-2450).
       expect(TOKEN_CLAIMS).toEqual(expect.arrayContaining(Object.keys(claims)));
       for (const own of [ana.email, ana.displayName]) expect(JSON.stringify(claims)).not.toContain(own);
       for (const address of [`${env.baseUrl}/api/family/v1/queries/GetMyContext`, `${env.baseUrl}/api/nutrition/v1/queries/SearchFoods?text=ovo`, `${env.agentUrl}/agent/v1/queries/ListMyAssistantActions`]) {
