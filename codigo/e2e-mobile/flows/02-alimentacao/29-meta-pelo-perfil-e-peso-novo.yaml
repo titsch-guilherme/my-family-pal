@@ -16,8 +16,8 @@ onFlowComplete:
 #   RF-ALI-MACRO-010 · C01 Perder peso; C07 Piso de segurança; C09 Dependente
 #   RF-ALI-MACRO-012 · C01 Peso mudou; C02 Meta manual
 #
-# No iPhone a tela da conta chega com o PR 402. O que falta para a marca `ios`: escolher a data de nascimento no
-# calendário dela, que está em português (o escolher-data-ios lê os meses em inglês).
+# No iPhone a data de nascimento passa pelo escolher-nascimento-ios: o calendário da tela está em português, e o
+# escolher-data-ios lê os meses em inglês.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e acrescenta a dependente Lia.
 - runScript:
