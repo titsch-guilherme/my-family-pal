@@ -18,7 +18,7 @@ import { Loading, MenuBar } from './MenuBar.tsx';
 import { MemberShare } from './menu-view.tsx';
 import { PlanDay } from './PlanDay.tsx';
 import { t } from './texts.ts';
-import { menuKeys, useDishes, useMenuAction, useMenuContext, usePlanPreview, useRestrictions, useWeeklyMenu, useWeekParams } from './use-menu.ts';
+import { menuKeys, useDishes, useMenuAction, useMenuContext, usePlanPreviews, useRestrictions, useWeeklyMenu, useWeekParams } from './use-menu.ts';
 
 const SUMMARY = 'summary';
 
@@ -174,7 +174,7 @@ function Plan({ context, weekStart, today, step }: { readonly context: MenuConte
   }
 
   const missing = missingCount(plan, days);
-  const nothing = !plan.choices.some((c) => c.recipeId !== null && days.includes(c.date));
+  const nothing = !choicesToSend(plan, days).some((c) => c.recipeId !== null);
   return (
     <Screen
       centered
@@ -296,7 +296,7 @@ function PlanStart(props: { readonly context: MenuContext; readonly weekStart: s
 
 /** A card for each day: its dishes and how much of each target it covers. */
 function WeekSummary({ context, plan, days, nameOf }: { readonly context: MenuContext; readonly plan: PlanDraft; readonly days: ReadonlyArray<string>; readonly nameOf: (recipeId: string) => string }) {
-  const previews = usePlanPreview(context, plan, days, days.map((date) => ({ date })));
+  const previews = usePlanPreviews(context, plan, days);
   const chosen = (date: string, meal: Meal) => {
     const id = choiceOf(plan, date, meal);
     return id === undefined ? t.menu.plan.noChoice : id === null ? t.menu.plan.skipped : nameOf(id);

@@ -83,6 +83,24 @@ describe('RF-ALI-CARDAPIO-016 Montar o cardápio passo a passo', () => {
     expect(h.calls.previewDay).toHaveBeenCalledWith('familia-exemplo', { date: MON, choices: day(MON), includeLateSnack: false }, expect.anything());
   });
 
+  it('[RF-ALI-CARDAPIO-016] C04 enquanto o serviço recalcula, a cobertura e as quantidades de antes continuam na tela', async () => {
+    keep(plan(day(MON).slice(0, 1)));
+    const state = createFakeMenuState('planning');
+    const fake = createFakeMenuGateway(state);
+    let held = false;
+    const never = new Promise<never>(() => {});
+    const h = await renderMenu(at(MON), { state, gateway: { previewDay: (familyId, input, call) => (held && !input.listDishes ? never : fake.previewDay(familyId, input, call)) } });
+    await screen.findByRole('region', { name: 'Cobertura do dia' });
+    const tofu = await within(await lunchPanel()).findByRole('button', { name: /Tofu xadrez/ });
+    held = true;
+    const asked = h.calls.previewDay.mock.calls.length;
+    fireEvent.click(tofu);
+    await waitFor(() => expect(h.calls.previewDay.mock.calls.length).toBeGreaterThan(asked));
+    expect(screen.getByRole('button', { name: 'Trocar almoço' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Cobertura do dia' })).toBeTruthy();
+    expect(screen.getAllByText(/g de pão/).length).toBeGreaterThan(0);
+  });
+
   it('[RF-ALI-CARDAPIO-016] C05 "Ver todas" traz o que não combina com o aviso, e deixa escolher', async () => {
     keep(plan(day(MON).slice(0, 1)));
     await open(at(MON));

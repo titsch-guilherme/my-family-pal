@@ -14,7 +14,7 @@ import { CheckIcon, CopyIcon, PlusIcon } from './icons.tsx';
 import { Loading } from './MenuBar.tsx';
 import { MacroLine, toneOf, useMemberUnits } from './menu-view.tsx';
 import { t } from './texts.ts';
-import { usePlanPreview, useRestrictions, useWeeklyMenu } from './use-menu.ts';
+import { useDayPreview, useRestrictions, useWeeklyMenu } from './use-menu.ts';
 
 export function PlanDay(props: {
   readonly context: MenuContext;
@@ -41,14 +41,14 @@ export function PlanDay(props: {
 
   const waitingFor = openMeals(plan, date);
   const open = picked && waitingFor.includes(picked) ? picked : (waitingFor[0] ?? null);
-  const [preview] = usePlanPreview(context, plan, days, [{ date, ...(open ? { suggestFor: open } : {}) }]);
-  const data = preview?.data;
+  const preview = useDayPreview(context, plan, days, { date, ...(open ? { suggestFor: open } : {}) });
+  const data = preview.data;
   const suggestions = data && open && data.suggestedFor === open && !preview.isPlaceholderData ? data.suggestions : null;
   // Shown while the day is calculated again: the amounts of before stay until the new ones arrive.
   const planned = (meal: Meal): PreviewMeal | undefined => data?.meals.find((m) => m.meal === meal && m.recipeId === choiceOf(plan, date, meal));
 
   // C12: a dish that left the catalog in the middle of the plan opens its meal again.
-  const lost = preview?.isPlaceholderData ? [] : (data?.unavailable ?? []).filter((u) => typeof choiceOf(plan, u.date, u.meal) === 'string');
+  const lost = preview.isPlaceholderData ? [] : (data?.unavailable ?? []).filter((u) => typeof choiceOf(plan, u.date, u.meal) === 'string');
   const lostKey = lost.map((u) => `${u.date}:${u.meal}`).join();
   useEffect(() => {
     if (lostKey) onChange(reopen(plan, lost));
@@ -125,7 +125,7 @@ export function PlanDay(props: {
             {t.menu.plan.copyFrom(sourceDay)}
           </Button>
         ) : null}
-        {suggestions ? <p className="mfp-nutri-note">{suggestions.length > 0 ? t.menu.plan.suggestions : t.menu.plan.noSuggestions}</p> : preview?.isError ? null : <Loading shape="list" what={t.nav.recipes} />}
+        {suggestions ? <p className="mfp-nutri-note">{suggestions.length > 0 ? t.menu.plan.suggestions : t.menu.plan.noSuggestions}</p> : preview.isError ? null : <Loading shape="list" what={t.nav.recipes} />}
         {suggestions && suggestions.length > 0 ? (
           <ul className="mfp-list">
             {suggestions.map((s, i) => (
@@ -175,7 +175,7 @@ export function PlanDay(props: {
       dock={
         <ActionDock>
           <div className="mfp-nutri-dock">
-            <Button disabled={!!preview?.isError} onClick={props.next.go}>
+            <Button disabled={preview.isError} onClick={props.next.go}>
               {props.next.label}
             </Button>
           </div>
@@ -191,7 +191,7 @@ export function PlanDay(props: {
           </Button>
         </div>
         {props.failed}
-        {preview?.isError ? (
+        {preview.isError ? (
           <Banner tone="danger" role="alert" actions={<Button variant="text" onClick={() => void preview.refetch()}>{t.common.retry}</Button>}>
             {preview.code === 'network' ? t.menu.plan.offline : commandErrorText(preview.code)}
           </Banner>
@@ -199,7 +199,7 @@ export function PlanDay(props: {
       </div>
       <div className="mfp-nutri-split">
         <div className="mfp-nutri-stack">
-          {data && data.coverage.length > 0 ? <DayCoverage context={context} coverage={data.coverage} complete={ready} /> : null}
+          {data && data.coverage.length > 0 ? <DayCoverage context={context} coverage={data.coverage} complete={ready && !data.partial} /> : null}
           {ready ? null : <p className="mfp-nutri-note">{t.menu.plan.partial}</p>}
         </div>
         <div className="mfp-nutri-stack">
