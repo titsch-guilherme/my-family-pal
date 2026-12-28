@@ -25,6 +25,8 @@ public struct FakeFoodsState: Sendable {
     public var nextId = 1
     /// How long the diary read waits, for the tests of what the screen does while the day is read again.
     public var diaryDelay: Duration = .zero
+    /// No ingredient of the recipes was marked as flexible (prototype AdicionarAlimento `receita`).
+    public var nothingFlexible = false
     /// Time the favorites take to answer.
     public var favoritesDelay: Duration = .zero
 
@@ -61,6 +63,12 @@ public struct FakeFoodsState: Sendable {
 
     /// Marina past her target (prototype Diario, state `acima`): lunch out, pizza, juice and ice cream.
     public mutating func aboveTarget() { entries += FakeFoodsData.aboveTargetEntries }
+
+    /// Only the breakfast is logged, and the menu has a lunch with flexible ingredients (RF-ALI-DIARIO-019 C01).
+    public mutating func beforeLunch() {
+        entries.removeAll { $0.memberId == "guilherme" && $0.date == FakeFoodsData.today && $0.entry.meal != .breakfast }
+        planned["guilherme", default: [:]][FakeFoodsData.today, default: []].insert(FakeFoodsData.plannedLunch, at: 0)
+    }
 }
 
 /// Page size of QRY-SearchFoods in the service (`queries.ts`).
@@ -146,6 +154,26 @@ public actor FakeFoodsGateway: FoodsGateway {
         heldLookups = []
         waiting.forEach { $0.resume() }
     }
+    /// The next reads of the restrictions, of a recipe or of a food that fail, by the id asked.
+    public private(set) var failing: [String: Int] = [:]
+    public func failReads(of id: String, times: Int = .max) { failing[id] = times }
+    /// The reads of these ids wait for `answerReads`.
+    private var heldIds: Set<String> = []
+    private var heldReads: [String: [CheckedContinuation<Void, Never>]] = [:]
+    public func holdReads(of id: String) { heldIds.insert(id) }
+    /// How many reads of it are waiting.
+    public func waitingReads(of id: String) -> Int { heldReads[id]?.count ?? 0 }
+    public func answerReads(of id: String) {
+        heldIds.remove(id)
+        heldReads.removeValue(forKey: id)?.forEach { $0.resume() }
+    }
+    private func read(_ id: String) async throws {
+        if heldIds.contains(id) { await withCheckedContinuation { heldReads[id, default: []].append($0) } }
+        if let left = failing[id], left > 0 {
+            failing[id] = left - 1
+            throw FoodsError(.network, "offline")
+        }
+    }
     private var searchHangs = false
     public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
     /// A search is waiting for the answer that does not come.
@@ -187,6 +215,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func food(familyId: String, foodId: String) async throws -> FoodDetail {
+        try await read(foodId)
         try check()
         let marked = state.menuMeals[foodId] ?? []
         if let f = familyFood(foodId) { var d = f.detail(.family); d.menuMeals = marked; return d }
@@ -367,19 +396,23 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     private func entry(_ item: LogItem, member: String, date: DiaryDay, meal: Meal, by: String) throws -> FakeEntry {
         let e: DiaryEntry
+        var composite: FoodDetail?, amounts: [IngredientAmount] = []
         switch item {
         case .quick(let values, let name):
             guard values.kcal >= 1, values.kcal <= 5000 else { throw refused("invalid-quick-calories") }
             let n = name?.trimmingCharacters(in: .whitespaces)
             e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .quick, name: n?.isEmpty == false ? n! : "Calorias rápidas", values: values,
                            recordedBy: by, recordedAt: recordedAt)
-        case .recipe(let recipeId, let quantity):
+        case .recipe(let recipeId, let quantity, let changed):
+            amounts = changed
             guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
             guard quantity > 0 else { throw refused("invalid-quantity") }
             e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .recipe, name: r.name, values: scale(r.perServing, quantity), recordedBy: by,
                            recordedAt: recordedAt, sourceId: r.recipeId, quantity: quantity, measureName: "serving")
-        case .food(let foodId, let measureId, let quantity):
+        case .food(let foodId, let measureId, let quantity, let changed):
             guard let food = foods.first(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
+            composite = food.detail(.family)
+            amounts = changed
             let measures = recordableMeasures(food)
             let measure = measureId != nil ? measures.first { $0.measureId == measureId } : (food.measures.first ?? measures.first)
             guard let measure else { throw refused("invalid-measure") }
@@ -390,7 +423,7 @@ public actor FakeFoodsGateway: FoodsGateway {
                            recordedAt: recordedAt, sourceId: food.foodId, quantity: q, measureName: measure.name ?? measure.kind, measureId: measure.measureId,
                            nutrients: food.nutrientsPer100.mapValues { round2($0 * amount / 100) }, baseAmount: round2(amount), liquid: food.liquid)
         }
-        return FakeEntry(memberId: member, date: date, entry: e)
+        return FakeEntry(memberId: member, date: date, entry: try FakeDishes.fill(e, food: composite, amounts))
     }
 
     /// Planned totals of 13 December (`PLANNED_TOMORROW_TOTALS` of the web fake).
@@ -451,7 +484,10 @@ public actor FakeFoodsGateway: FoodsGateway {
             guard !seen.contains(key), recent.count < 20 else { continue }
             seen.insert(key)
             let food = kind == .food ? foods.first { $0.foodId == e.sourceId } : nil
-            recent.append(QuickItem(itemKind: kind, itemId: e.sourceId!, name: e.name, values: e.values, verified: food?.verified == true,
+            // Logging it again takes the item as it is, without the ingredients changed that time (RN-ALI-DIARIO-009).
+            let changed = e.ingredients?.contains(where: \.isChanged) == true
+            let values = changed ? (e.ingredients ?? []).reduce(Macros.zero) { $0 + $1.recipeValues } : e.values
+            recent.append(QuickItem(itemKind: kind, itemId: e.sourceId!, name: e.name, values: values, verified: food?.verified == true,
                                     lastQuantity: e.quantity, lastMeasureId: e.measureId, measureName: e.measureName, baseAmount: e.baseAmount,
                                     liquid: e.liquid, nutrients: e.nutrients))
         }
@@ -471,7 +507,8 @@ public actor FakeFoodsGateway: FoodsGateway {
         return LogResult(entryIds: created.map(\.entry.entryId), warnings: w)
     }
 
-    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?) async throws -> LogResult {
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?,
+                               ingredientAmounts: [IngredientAmount]) async throws -> LogResult {
         let me = try access(memberId)
         try assertNotFuture(date)
         guard let plan = state.planned[memberId]?[date]?.first(where: { $0.meal == meal }) else { throw refused("planned-meal-not-found") }
@@ -479,8 +516,8 @@ public actor FakeFoodsGateway: FoodsGateway {
         // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
         if let replacement {
             let item: LogItem = switch replacement {
-            case .food(let foodId, let measureId, let quantity): .food(foodId: foodId, measureId: measureId, quantity: quantity)
-            case .recipe(let recipeId, let servings): .recipe(recipeId: recipeId, quantity: servings)
+            case .food(let foodId, let measureId, let quantity): .food(foodId: foodId, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts)
+            case .recipe(let recipeId, let servings): .recipe(recipeId: recipeId, quantity: servings, ingredientAmounts: ingredientAmounts)
             }
             var swapped = try entry(item, member: memberId, date: date, meal: meal, by: me.memberId)
             if swapped.entry.kind == .recipe { swapped.entry.kind = .planned }
@@ -493,11 +530,14 @@ public actor FakeFoodsGateway: FoodsGateway {
         let per = state.recipes.first { $0.recipeId == plan.recipeId }?.perServing ?? Macros(plan.kcal / plan.portion, 0, 0, 0)
         let e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .planned, name: plan.recipeName, values: scale(per, quantity), recordedBy: me.memberId,
                            recordedAt: recordedAt, sourceId: plan.recipeId, quantity: quantity, measureName: "serving")
-        state.entries.append(FakeEntry(memberId: memberId, date: date, entry: e))
+        // The menu's own amounts, in the quantity eaten, and then what the member changed (RN-ALI-DIARIO-022).
+        let made = try FakeDishes.fill(e, planned: plan.ingredients.map { Dish(portion: plan.portion, ingredients: $0) }, ingredientAmounts)
+        state.entries.append(FakeEntry(memberId: memberId, date: date, entry: made))
         return LogResult(entryIds: [e.entryId])
     }
 
-    public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) async throws {
+    public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?,
+                            ingredientAmounts: [IngredientAmount]) async throws {
         let fe = try findEntry(entryId)
         try access(fe.memberId)
         let e = fe.entry
@@ -520,7 +560,9 @@ public actor FakeFoodsGateway: FoodsGateway {
                 next.baseAmount = e.baseAmount.map { round2($0 * k) }
                 next.nutrients = e.nutrients.mapValues { round2($0 * k) }
             }
+            next = try FakeDishes.rescaled(next, from: e)
         }
+        next = try FakeDishes.change(next, ingredientAmounts)
         if let i = state.entries.firstIndex(where: { $0.entry.entryId == entryId }) { state.entries[i].entry = next }
     }
 
@@ -695,12 +737,15 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func recipe(familyId: String, recipeId: String) async throws -> RecipeHit {
+        try await read(recipeId)
         try check()
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
-        return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens)
+        return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens,
+                         ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible))
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {
+        try await read(memberId)
         try access(memberId)
         return restrictionsOf(memberId)
     }

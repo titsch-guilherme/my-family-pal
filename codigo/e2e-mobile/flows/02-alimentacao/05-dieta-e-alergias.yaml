@@ -249,6 +249,22 @@ onFlowComplete:
 - inputText: "Vitamina de iogurte"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Lanches"
+# No iPhone, Enter no nome passa o foco para "Rende (porções)" e a tela rola: o toque na caixa pode cair no meio disso.
+# Confere a marca e toca de novo, como em nova-receita.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - repeat:
+          times: 2
+          while:
+            notVisible:
+              text: "Lanches"
+              checked: true
+          commands:
+            - tapOn: "Lanches"
+            - waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
     env:
