@@ -13,6 +13,8 @@ data class FoodIngredient(
     val values: Macros,
     val baseAmount: Double,
     val liquid: Boolean = false,
+    /** Marked in the recipe as the one that varies (RN-ALI-RECEITA-014); a composite food has none. */
+    val flexible: Boolean = false,
 )
 
 /** What a composite food is made of; [servingAmount] is one of the [servings] that the ingredients make. */
