@@ -84,9 +84,9 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
       // What Cognito always puts, and nothing else: the ids say nothing of the person (DEC-2450).
       expect(TOKEN_CLAIMS).toEqual(expect.arrayContaining(Object.keys(claims)));
       for (const own of [ana.email, ana.displayName]) expect(JSON.stringify(claims)).not.toContain(own);
-      for (const path of ['/api/family/v1/queries/GetMyContext', '/api/nutrition/v1/queries/SearchFoods?text=ovo', '/agent/v1/queries/ListMyAssistantActions']) {
-        const { status } = await fetch(`${env.baseUrl}${path}`, { headers: { authorization: `Bearer ${token}` } });
-        expect([401, 403], path).toContain(status);
+      for (const address of [`${env.baseUrl}/api/family/v1/queries/GetMyContext`, `${env.baseUrl}/api/nutrition/v1/queries/SearchFoods?text=ovo`, `${env.agentUrl}/agent/v1/queries/ListMyAssistantActions`]) {
+        const { status } = await fetch(address, { headers: { authorization: `Bearer ${token}` } });
+        expect([401, 403], address).toContain(status);
       }
     }
     expect(await ofAna.call(WHO)).toMatchObject({ kind: 'result' });

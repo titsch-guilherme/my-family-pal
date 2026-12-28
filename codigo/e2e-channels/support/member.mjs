@@ -8,6 +8,9 @@ const { acceptanceVersion } = JSON.parse(readFileSync(new URL('../../contratos/l
 const PATIENCE = { tries: 20, everyMs: 1_000 };
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
+/** Where the assistant answers: an address of its own, that the app reads from its public configuration. */
+export const agentUrlOf = async ({ baseUrl }, fetchImpl = fetch) => (await (await fetchImpl(`${baseUrl}/app/config.json`)).json()).agentBaseUrl || baseUrl;
+
 /** Signs in with a test account. Errors carry the step and the status only: never a token, a password or an invite. */
 export const signedIn = async (env, account, fetchImpl = fetch) => {
   const entry = await fetchImpl(`${env.baseUrl}/api/auth/v1/password`, {
@@ -20,8 +23,8 @@ export const signedIn = async (env, account, fetchImpl = fetch) => {
   const authorization = `Bearer ${token}`;
 
   /** `{ status, body }`, for the steps that expect a refusal. */
-  const ask = async (path, params = {}) => {
-    const response = await fetchImpl(`${env.baseUrl}${path}?${new URLSearchParams(params)}`, { headers: { authorization } });
+  const ask = async (path, params = {}, origin = env.baseUrl) => {
+    const response = await fetchImpl(`${origin}${path}?${new URLSearchParams(params)}`, { headers: { authorization } });
     return { status: response.status, body: await response.json().catch(() => undefined) };
   };
   const send = async (service, name, payload = {}) => {
@@ -38,18 +41,18 @@ export const signedIn = async (env, account, fetchImpl = fetch) => {
     return body;
   };
   /** Asks until the answer is the expected one: the reads come a little after the commands. */
-  const until = async (path, params, isReady, { tries, everyMs } = PATIENCE) => {
+  const until = async (path, params, isReady, { tries, everyMs, origin } = PATIENCE) => {
     let last;
     for (let attempt = 0; attempt < tries; attempt += 1) {
       if (attempt > 0) await pause(everyMs);
-      last = await ask(path, params);
+      last = await ask(path, params, origin);
       if (last.status === 200 && isReady(last.body)) return last.body;
     }
     throw new Error(`${path} did not get to what was expected; it last answered ${last.status}.`);
   };
   const query = (service, name, params, isReady = () => true) => until(`/api/${service}/v1/queries/${name}`, params, isReady);
 
-  return { token, send, command, query, actions: (isReady) => until('/agent/v1/queries/ListMyAssistantActions', { limit: 50 }, isReady) };
+  return { token, send, command, query, actions: (isReady) => until('/agent/v1/queries/ListMyAssistantActions', { limit: 50 }, isReady, { ...PATIENCE, origin: env.agentUrl }) };
 };
 
 const contextOf = async (member) => (await member.query('family', 'GetMyContext', {}, ({ family }) => family)).family;
