@@ -459,6 +459,16 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Lia"
     direction: UP
+# No iPhone a rolagem pode parar com o nome ainda atrás do cabeçalho: leva o nome para longe dele antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Lia"
+          direction: UP
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn: "Lia"
 - extendedWaitUntil:
     visible: "Diário da Lia\\. .* pode registrar o que ela comeu\\."
@@ -511,20 +521,21 @@ onFlowComplete:
       - extendedWaitUntil:
           notVisible: "Alterar registro"
           timeout: 15000
+# No iPhone, como no web, a linha diz também que veio do cardápio (RF-ALI-DIARIO-006).
 - runFlow:
     when:
       platform: iOS
     commands:
       - runFlow:
           when:
-            notVisible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+            notVisible: ".*Almoço.· (do cardápio · )?registrado por você.às.\\d{1,2}:\\d{2}"
           commands:
             - tapOn: "Alterar quantidade, medida ou refeição"
             - extendedWaitUntil:
                 visible: "Alterar registro"
                 timeout: 15000
             - extendedWaitUntil:
-                visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+                visible: ".*Almoço.· (do cardápio · )?registrado por você.às.\\d{1,2}:\\d{2}"
                 timeout: 15000
             - runFlow: ../../subflows/voltar.yaml
             - extendedWaitUntil:
@@ -532,7 +543,7 @@ onFlowComplete:
                 timeout: 15000
       - runFlow:
           when:
-            visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+            visible: ".*Almoço.· (do cardápio · )?registrado por você.às.\\d{1,2}:\\d{2}"
           commands:
             - tapOn: "Fechar"
 - scrollUntilVisible:
@@ -541,6 +552,15 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Você"
     direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Você"
+          direction: UP
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn: "Você"
 - extendedWaitUntil:
     notVisible: "Diário da Lia.*"
@@ -571,6 +591,15 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Lia"
     direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Lia"
+          direction: UP
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn: "Lia"
 - extendedWaitUntil:
     visible: "Diário da Lia.*"

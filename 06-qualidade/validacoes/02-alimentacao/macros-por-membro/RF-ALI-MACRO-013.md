@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membr
 afeta: []
 rf: RF-ALI-MACRO-013
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-ALI-MACRO-013 Alimentos do dia a dia, descontados da meta no cardápio
@@ -27,10 +27,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-ALI-MACRO-017` | `1d6330e1f998bad1` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` | E1 |
 | Contrato | `codigo/contratos/nutrition/events/DailyFoodSet.v1.json` | `9bd5580a0b257c24` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` | E4 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `dcec9ebec07ea31a` | E11 |
 | Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `77fecef80bfbe2ce` | E3 |
 | Contrato | `codigo/contratos/nutrition/commands/SetDailyFood.v1.json` | `733470abd7f8741e` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` | E6 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E11 |
 | Tela | `alimentacao/MetaNutricional` | `8159be00175bf881` | E2 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
@@ -54,25 +54,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Marcar um alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 O cardápio desconta da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E11 | passou |
+| C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E11 | passou |
+| C01 Marcar um alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 O cardápio desconta da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E11 | passou |
 | C02 O cardápio desconta da meta | web | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o web só mostra o que ele devolve | — | — | — |
 | C02 O cardápio desconta da meta | and | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o app só mostra o que ele devolve | — | — | — |
-| C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E6 | passou |
-| C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
-| C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
-| C04 Tirar um alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E6 | passou |
-| C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C04 Tirar um alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C01 Marcar um alimento do dia a dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E11 | passou |
+| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E11 | passou |
+| C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E11 | passou |
+| C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E11 | passou |
+| C04 Tirar um alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C04 Tirar um alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C01 Marcar um alimento do dia a dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C02 O cardápio desconta da meta | ios | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o app só mostra o que ele devolve | — | — | — |
-| C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C04 Tirar um alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C04 Tirar um alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro013Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/MemberLeftWithScreenOpenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 
 ## 2. Execuções
 
@@ -89,6 +89,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E8 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 | E9 | 2026-12-27 | `3eab62add` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#942; Android unit-jvm do 02: 3642 testes, nenhuma falha |
+| E10 | 2026-12-28 | `3c0307b525` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; a lista de "Alimentos do dia a dia" pede os nomes no idioma do app (DIV-2135); pacote `Foods` do app-ios 281 de 281 |
+| E11 | 2026-12-28 | `125d3fdd52` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#984, com a main dos PRs 966, 976 e 983: os testes deste RF no command-side (6) e no query-side (4) do `servico-alimentacao` e no módulo `foods` do web-app (5) |
+| E12 | 2026-12-28 | `568a69ec92` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#976, com a main do PR 983: suíte do módulo 02 inteira no Android, 3.911 testes; `feature/foods`, `feature/menu` e os contratos não mudaram depois dela |
 
 ## 3. RNF verificados junto
 
@@ -106,6 +109,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-24 | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` 05ea85b3→77fecef8 | C01, C02, C03, C04 | — | E3 |
 | V4 | 2026-12-25 | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` ef9f23e8→3a8813e2 | C01, C02, C03, C04 | — | E4 |
 | V5 | 2026-12-25 | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` ea8f8908→1bfd1439 | C01, C02, C03, C04 | — | E6 |
+| V6 | 2026-12-28 | só ios: Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` 3a8813e2→dcec9ebe; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` 1bfd1439→3e17a70a | C01, C03, C04 | C02: N/A no iPhone, porque quem calcula é o serviço | E10 |
+| V7 | 2026-12-28 | só and: Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ali, and, web; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em ali, and, web | C01, C03, C04 | C02: N/A no Android, porque quem calcula é o serviço | E12 |
+| V8 | 2026-12-28 | só ali, web: Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ali, web; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` falta em ali, web | C01, C02, C03, C04 | — | E11 |
 
 ## 5. Critérios retirados
 

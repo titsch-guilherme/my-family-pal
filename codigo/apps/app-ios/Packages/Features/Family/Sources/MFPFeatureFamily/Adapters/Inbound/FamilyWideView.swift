@@ -9,6 +9,7 @@ import SwiftUI
 struct FamilyRootView: View {
     let module: FamilyModule
     @Binding var path: [Route]
+    var entries = 0
     let navigator: any Navigator
     let preferences: MemberPreferencesStore
     @State private var wide = false
@@ -62,6 +63,7 @@ struct FamilyRootView: View {
                             }
                         }
                 }
+                .id(entries)
             }
         }
         .onGeometryChange(for: Bool.self, of: { $0.size.width >= Self.wideWidth }) { wide = $0 }
