@@ -72,6 +72,8 @@ describe('two steps', () => {
     world.controls.levels = { log_food: 'simple', delete_recipe: 'none' };
     const { confirmation_id } = (await call(client, 'log_food', args)).data;
     expect(world.services.commands()).toEqual([]);
+    // The level was known before: the preview could not write.
+    expect(world.issued).toEqual([{}]);
     expect(await call(client, 'delete_recipe', RECIPE)).toMatchObject({ kind: 'preview' });
     expect(await call(client, 'log_food', { ...args, confirmation_id })).toMatchObject({ kind: 'done' });
     world.controls.levels = { log_food: 'reinforced' };

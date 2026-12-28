@@ -29,6 +29,15 @@ describe('access to the server, on every call', () => {
     expect(await call(client, 'get_family')).toMatchObject({ code: 'access_not_granted' });
   });
 
+  it('[RF-IA-MCP-001] C06 the access does not go to another family', async () => {
+    const world = makeWorld();
+    const client = await connect(world);
+    world.access.set('guilherme', { state: 'granted', familyId: 'the-family-before' });
+    expect(await call(client, 'get_family')).toMatchObject({ code: 'access_not_granted' });
+    await expect(client.listTools()).rejects.toThrow('does not have access');
+    expect(world.services.received.map(({ operation }) => operation)).not.toContain('GetFamily');
+  });
+
   it('[RF-IA-MCP-001] C05 Dependente não entra, even if the access were on record', async () => {
     const world = makeWorld();
     const client = await connect(world, 'lia');

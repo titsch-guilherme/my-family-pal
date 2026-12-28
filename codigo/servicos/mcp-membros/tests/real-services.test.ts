@@ -10,7 +10,8 @@ const TODAY = '2026-12-08';
 const setup = async () => {
   const world = await makeServices(new ScriptedModel());
   const person = (name: string): string => PEOPLE[name as 'guilherme'].userId;
-  const mcp = makeWorld({}, { fetcher: world.fetcher, tokens: { issue: ({ personId }) => Promise.resolve(`token-of-${person(personId)}`) }, now: () => NOW });
+  const access = { check: () => Promise.resolve({ state: 'granted', familyId: world.family.familyId } as const) };
+  const mcp = makeWorld({}, { fetcher: world.fetcher, access, tokens: { issue: ({ personId }) => Promise.resolve(`token-of-${person(personId)}`) }, now: () => NOW });
   return { ...world, mcp, guilherme: await connect(mcp), marina: await connect(mcp, 'marina') };
 };
 
