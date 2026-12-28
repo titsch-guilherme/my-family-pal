@@ -71,6 +71,30 @@ class RfAliRestricao004Test : MenuScreenTest() {
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
     }
 
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 uma restrição cadastrada depois de a refeição abrir também pergunta antes de trocar`() {
+        var set = false
+        val world = MenuWorld { real ->
+            object : MenuGateway by real {
+                // The list never tells it: it may come from before the restriction.
+                override suspend fun listDishes(familyId: String, date: LocalDate) =
+                    (real.listDishes(familyId, date) as MfpResult.Success).let { r -> MfpResult.Success(r.value.map { it.copy(warnings = emptyList()) }) }
+                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
+                    if (set) real.getRestrictions(familyId, memberId) else MfpResult.Success(null)
+            }
+        }
+        val s = screens(world.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.tap("Fechar")
+        set = true
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+    }
+
     /** The dinner being swapped for the curry while the service does not give the recipe nor, with [restrictions], who has which. */
     private fun swappingWithout(restrictions: Boolean): MenuScreens {
         val world = MenuWorld { real ->
