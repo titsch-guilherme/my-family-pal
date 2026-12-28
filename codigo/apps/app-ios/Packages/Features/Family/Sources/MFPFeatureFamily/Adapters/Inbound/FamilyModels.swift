@@ -317,7 +317,7 @@ public class FamilyActionModel {
             await settleSleep(delay)
             data = try await useCases.loadFamily(opening: opening)
         }
-        if data != nil { flash.familyRead() } else if flash.hasJustCreatedFamily() { throw FamilyError(.notFound, "family-not-projected") }
+        if data != nil { flash.familyRead() } else if flash.hasJustCreatedFamily() { throw FamilyError.familyNotProjected }
         return data
     }
 
@@ -516,9 +516,9 @@ public final class MemberModel: FamilyActionModel {
             refreshFailed = false
             if let env { savedAt = await env.write(content.data, profile: content.profile) }
         } catch {
-            // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003).
+            // A failure that passes keeps the profile on screen, with the notice (RF-APP-DADOS-003, APP-P-10).
             let e = asFamilyError(error)
-            if state.value == nil || e.kind != .network { state = .failed(e) } else { refreshFailed = true }
+            if state.value == nil || e.memberIsGone { state = .failed(e) } else { refreshFailed = true }
         }
     }
 

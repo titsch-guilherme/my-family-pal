@@ -16,13 +16,13 @@ private final class TestClock: @unchecked Sendable {
     var now = World.now
 }
 
-/// Serviço que fica sem conexão quando o teste pede: toda chamada falha com erro de rede.
-private final class Connection: @unchecked Sendable { var offline = false }
+/// Serviço que falha quando o teste pede: toda chamada responde com `failure`.
+final class Connection: @unchecked Sendable { var failure: FamilyError? }
 
-private struct FlakyGateway: FamilyGateway {
+struct FlakyGateway: FamilyGateway {
     let base: FakeFamilyGateway
     let connection = Connection()
-    private func check() throws { if connection.offline { throw FamilyError(.network) } }
+    private func check() throws { if let failure = connection.failure { throw failure } }
 
     func getMyContext() async throws -> MyContext? { try check(); return try await base.getMyContext() }
     func getFamily(_ f: String) async throws -> FamilySummary { try check(); return try await base.getFamily(f) }
@@ -396,7 +396,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         let base = FakeFamilyGateway(now: { World.now })
         let gateway = FlakyGateway(base: base)
         let before = try await base.listMembers("f-1").count
-        gateway.connection.offline = true
+        gateway.connection.failure = FamilyError(.network)
         let model = AddMemberModel(useCases: FamilyUseCases(gateway: gateway), flash: FamilyFlash())
         model.name = "Rafa"
         #expect(await model.submit() == nil)
