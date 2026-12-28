@@ -166,6 +166,23 @@ enum MFmt {
     /// "1,25 porção".
     static func portionText(_ servings: Double) -> String { "\(servingText(servings)) \(servingUnit(servings))" }
 
+    /// What to know before choosing a dish: "Não combina com a dieta de Marina. Contém leite: Guilherme.", and the meals it
+    /// is for when it is not for this one (RN-ALI-CARDAPIO-021). `meal` nil: only the restrictions. Nil without anything to say.
+    static func dishNotice(_ dish: Dish, _ meal: Meal?, _ members: [Member], _ restrictions: [MemberRestrictions]) -> String? {
+        let codes = dish.warnings.filter { $0.hasPrefix("diet:") } + dish.warnings.filter { !$0.hasPrefix("diet:") }
+        var notices = codes.map { code -> String in
+            let parts = code.split(separator: ":", maxSplits: 1).map(String.init)
+            let id = parts.count == 2 ? parts[1] : "", diet = parts.first == "diet"
+            let who = members.filter { m in restrictions.contains { $0.memberId == m.memberId && (diet ? $0.diet == id : $0.excludedAllergens.contains(id)) } }
+            // The restrictions may still be loading: the code alone already says what the dish has.
+            guard !who.isEmpty else { return "\(restrictionCodeName(code))." }
+            let names = listText(who.map(\.displayName))
+            return diet ? T.menuPlanDietOf(names) : T.menuPlanContainsFor(allergenName(id), names)
+        }
+        if let meal, !dish.meals.isEmpty, !dish.serves(meal) { notices.append(T.menuPlanOtherMeal(listText(dish.meals.map(mealInText)))) }
+        return notices.isEmpty ? nil : notices.joined(separator: " ")
+    }
+
     static func servingText(_ servings: Double) -> String { num(servings) }
     /// Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app).
     static func servingUnit(_ servings: Double) -> String { (pt ? servings < 2 : servings == 1) ? T.nutritionServing : T.nutritionServings }

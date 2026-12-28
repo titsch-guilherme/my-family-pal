@@ -393,6 +393,8 @@ public final class MenuMealModel: MenuCommandModel {
         public let dish: Dish
         public let otherMeals: [Meal]?
         public let conflicts: [Conflict]
+        /// What the list already says of the dish, when its details or the restrictions could not be read.
+        public var notice: String?
     }
 
     public let date: MenuDay
@@ -507,8 +509,10 @@ public final class MenuMealModel: MenuCommandModel {
         let info = dish.warnings.isEmpty ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
         let other = !dish.meals.isEmpty && !dish.serves(mealSlot) ? dish.meals : nil
         let conflicts = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
-        if other == nil, conflicts.isEmpty { return await use(dish) }
-        confirm = Confirm(dish: dish, otherMeals: other, conflicts: conflicts)
+        // A known restriction always asks, also when the details did not load (DIV-2136).
+        let notice = conflicts.isEmpty ? MFmt.dishNotice(dish, nil, s.context.members, s.restrictions) : nil
+        if other == nil, conflicts.isEmpty, notice == nil { return await use(dish) }
+        confirm = Confirm(dish: dish, otherMeals: other, conflicts: conflicts, notice: notice)
         return false
     }
 

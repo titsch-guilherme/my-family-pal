@@ -16761,7 +16761,8 @@
         "names"
       ],
       "destinos": [
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "menu.plan.containsFor": {
@@ -16772,7 +16773,8 @@
         "names"
       ],
       "destinos": [
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "menu.plan.otherMeal": {
@@ -16782,7 +16784,8 @@
         "meals"
       ],
       "destinos": [
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "menu.plan.fromLastWeek": {

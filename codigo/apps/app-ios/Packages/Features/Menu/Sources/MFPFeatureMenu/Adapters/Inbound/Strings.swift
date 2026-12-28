@@ -262,6 +262,9 @@ enum T {
     static var menuWaitingSlow: String { pick("Está demorando mais que o normal. Ainda estamos montando.", "It is taking longer than usual. We are still putting it together.") }
     static var menuWaitingSeeNow: String { pick("Ver agora", "See it now") }
     static var menuWaitingReady: String { pick("Cardápio pronto", "Menu ready") }
+    static func menuPlanDietOf(_ names: String) -> String { pick("Não combina com a dieta de \(names).", "Not suitable for the diet of \(names).") }
+    static func menuPlanContainsFor(_ allergen: String, _ names: String) -> String { pick("Contém \(allergen): \(names).", "Contains \(allergen): \(names).") }
+    static func menuPlanOtherMeal(_ meals: String) -> String { pick("Receita de \(meals).", "Recipe for \(meals).") }
     static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
     static var shoppingViewList: String { pick("Ver lista", "View list") }
     static var shoppingViewMenu: String { pick("Ver cardápio", "View menu") }

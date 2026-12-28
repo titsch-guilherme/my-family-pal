@@ -41,4 +41,19 @@ import Testing
         #expect(await !m.confirmPick())
         #expect(m.content?.shown?.recipeName == "Frango ao curry com arroz")
     }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - pergunta com o que a lista já sabe quando os detalhes do prato não carregam (DIV-2136)")
+    func rfAliRestricao004C04WithoutDetails() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failDetailsWith = MenuError(.network) }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let c = try #require(m.confirm)
+        let body = confirmTexts(c, m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains("Não combina com a dieta de Marina."))
+        #expect(body.contains("Contém leite: Guilherme."))
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+        #expect(await !m.confirmPick())
+        #expect(m.content?.shown?.recipeName == "Frango ao curry com arroz")
+    }
 }
