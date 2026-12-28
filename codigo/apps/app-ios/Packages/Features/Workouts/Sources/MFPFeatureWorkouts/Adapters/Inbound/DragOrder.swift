@@ -97,9 +97,9 @@ extension View {
     }
 
     /// The part of a row that opens its item, for a slow touch to find it (`DragOrder.release`).
-    func dragRow(_ order: DragOrder, id: String) -> some View {
+    func dragRow(_ order: DragOrder, id: String?) -> some View {
         background(GeometryReader { g in
-            Color.clear.onChange(of: g.frame(in: .named(DragOrder.space)), initial: true) { _, f in order.row(id, frame: f) }
+            Color.clear.onChange(of: g.frame(in: .named(DragOrder.space)), initial: true) { _, f in if let id { order.row(id, frame: f) } }
         })
     }
 

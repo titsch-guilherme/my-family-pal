@@ -586,14 +586,18 @@ public struct TrainingView: View {
                 Group {
                     switch blocks[i] {
                     case .single(let item):
-                        if lifted {
-                            // tp-drop: o tracejado do lugar novo, com a linha solta por cima.
-                            Color.clear.frame(height: 73).dropSlot()
-                                .overlay(alignment: .topLeading) { exerciseRow(item, handle: true, lifted: true).liftedRow() }
-                                .zIndex(1)
-                        } else {
-                            exerciseRow(item, handle: true, drag: count > 1 ? (i, count, move) : nil)
+                        // A linha tocada continua na tela, invisível: sem ela, o sistema cancela o gesto uns 2 s depois e o
+                        // arrasto pela alça nunca termina (DIV-2335).
+                        ZStack(alignment: .topLeading) {
+                            exerciseRow(item, handle: true, drag: count > 1 ? (i, count, move) : nil).opacity(lifted ? 0 : 1)
+                            if lifted {
+                                // tp-drop: o tracejado do lugar novo, com a linha solta por cima.
+                                Color.clear.dropSlot()
+                                    .overlay(alignment: .topLeading) { exerciseRow(item, handle: true, lifted: true).liftedRow() }
+                                    .allowsHitTesting(false)
+                            }
                         }
+                        .zIndex(lifted ? 1 : 0)
                     case .superset(let id, let group):
                         // O superset não tem alça no protótipo (`.tp-ss .tp-ex__item`): move-se depois de tocar e segurar.
                         superset(id, group)
@@ -644,7 +648,7 @@ public struct TrainingView: View {
                 // Um toque, e não um Button: o Button tomaria o "tocar e segurar" que move o superset (RF-SAU-TREINO-012).
                 exerciseText(item)
                     .contentShape(.rect)
-                    .dragRow(order, id: item.id)
+                    .dragRow(order, id: lifted ? nil : item.id)
                     .simultaneousGesture(TapGesture().onEnded { open(item) })
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isButton)
