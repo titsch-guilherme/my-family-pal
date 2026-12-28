@@ -180,7 +180,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E38 | 2026-12-28 | `ffd3225ee2` | Local (swift test, macOS e simulador) | passou | PR titsch-guilherme/my-family-pal#933, com a r41 do PR 955: Core 176, Workouts 608 e Goals 201; no simulador, 138 testes de tela do 03 e 35 do Core. Nenhuma falha |
 | E39 | 2026-12-28 | `cc986b4cc5` | CI ci-app-android (JVM, na `main`) | passou | [run 52204035401](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52204035401); o PR 933 não muda o Android. Local, em `86df9ba54b` (PR 960, com a main e o 933): 03 unit-jvm 1195/0 e 136 capturas de ExecucaoTreino e TreinosPlano contra os protótipos atuais, mínimo de 95,1% |
 | E40 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957; web e serviço depois da r41 (DIV-2117, DIV-2187): workouts 505, goals 176, ui-web 135, command-side 329, query-side 184 |
-| E41 | 2026-12-28 | `5850f88a3a` | Local (Vitest) | passou | api-agente `tests/conversations/workout.test.ts`: 57 testes; a `RN-SAU-EXECUCAO-006` só mudou quando o resumo oferece atualizar o treino (SAU-P-39), fora deste RF |
+| E41 | 2026-12-28 | `5850f88a3a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#933; api-agente `tests/conversations/workout.test.ts`: 57 testes; a `RN-SAU-EXECUCAO-006` só mudou quando o resumo oferece atualizar o treino (SAU-P-39), fora deste RF |
 
 ## 3. RNF verificados junto
 
