@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, web-app]
 rf: RF-SAU-EXECUCAO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já salvo
@@ -55,17 +55,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C05 Nada a levar | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
-| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E10 | passou |
+| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C05 Nada a levar | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
+| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
 | C01 Abrir o resumo do treino salvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
 | C02 Levar as mudanças para o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
 | C03 Usar as cargas de hoje | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
@@ -124,6 +124,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-27 | `37da6c0910` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 918](https://github.com/titsch-guilherme/my-family-pal/pull/918): Workouts 468 e capturas do 03 130; o plano relê depois de levar as mudanças ao treino (DIV-2302) |
 | E10 | 2026-12-27 | `89c3d9073f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 328 e query-side 184, com a r41 |
 | E11 | 2026-12-27 | `89c3d9073f` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#957: web workouts 505; capturas do resumo do treino refeitas, de 99% a 100% do protótipo |
+| E12 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957: servico-saude command-side 329 e query-side 184, com a correção da revisão (a repetição do pedido responde como a primeira) |
 
 ## 3. RNF verificados junto
 

@@ -29837,9 +29837,9 @@
       "tema": "claro",
       "descricao": "Filtros abertos: grupos musculares e equipamentos",
       "roteiro": "biblioteca-exercicios-filtros",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19330)",
-      "sha": "33ebb5c2d8",
-      "capturado_em": "2026-12-27T10:35:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "56fcabdd43",
+      "capturado_em": "2026-12-28T00:30:30",
       "origem": "playwright"
     },
     {
@@ -34835,9 +34835,9 @@
       "tema": "claro",
       "descricao": "Treino registrado, com o próximo dia no aviso",
       "roteiro": "treinos-plano-registrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31327)",
-      "sha": "f99e44c937",
-      "capturado_em": "2026-12-27T23:42:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10146)",
+      "sha": "56fcabdd43",
+      "capturado_em": "2026-12-28T00:30:33",
       "origem": "playwright"
     },
     {
