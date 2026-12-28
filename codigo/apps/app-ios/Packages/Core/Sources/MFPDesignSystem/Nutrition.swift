@@ -461,12 +461,15 @@ public struct MfpEnergySummaryCompact: View {
     let sub: String?
     let over: Bool
     let macros: [MfpEnergyMacro]
+    /// 28 pt on the Home panel, among the widgets.
+    let corner: CGFloat
     private var plain = false
     private var padY: CGFloat = 10
 
     public init(label: String, progress: Double, main: AttributedString, ringLabel: String? = nil, sub: String? = nil, over: Bool = false,
-                macros: [MfpEnergyMacro] = []) {
+                macros: [MfpEnergyMacro] = [], corner: CGFloat = MfpRadius.lg) {
         self.label = label; self.progress = progress; self.main = main; self.ringLabel = ringLabel; self.sub = sub; self.over = over; self.macros = macros
+        self.corner = corner
     }
 
     /// Width of the grid (the content box), for the macros' `minmax(88px, 34%)`.
@@ -523,8 +526,9 @@ public struct MfpEnergySummaryCompact: View {
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
         .padding(.horizontal, plain ? 0 : MfpSpace.s3).padding(.vertical, plain ? 0 : padY)
-        .background { if !plain { RoundedRectangle(cornerRadius: MfpRadius.lg).fill(MfpColor.bgSurface) } }
-        .overlay { if !plain { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) } }
+        // Circular, as the CSS: with 28 pt the continuous curve does not fit the height of the card and draws a line outside it.
+        .background { if !plain { RoundedRectangle(cornerRadius: corner, style: .circular).fill(MfpColor.bgSurface) } }
+        .overlay { if !plain { RoundedRectangle(cornerRadius: corner, style: .circular).strokeBorder(MfpColor.borderDefault) } }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }

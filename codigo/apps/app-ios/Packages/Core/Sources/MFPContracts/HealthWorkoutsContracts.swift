@@ -14,6 +14,7 @@ public enum HealthWorkoutsContracts {
     public static let listWorkoutsPath = q("ListWorkouts")
     public static let getWorkoutPath = q("GetWorkout")
     public static let getWorkoutPlanPath = q("GetWorkoutPlan")
+    public static let getHomeHealthSummaryPath = q("GetHomeHealthSummary")
     public static let getTrainingDefaultsPath = q("GetTrainingDefaults")
     public static let createCustomExercisePath = c("CreateCustomExercise")
     public static let updateCustomExercisePath = c("UpdateCustomExercise")
