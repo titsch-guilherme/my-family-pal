@@ -80,4 +80,29 @@ import Testing
         await m.openSwap()
         #expect(warnings()?.isEmpty == false)
     }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - as restrições de uma pessoa não carregam, e a pergunta ainda diz o que a lista avisa")
+    func rfAliRestricao004C04WithoutOneMember() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failRestrictionsOf = ["marina"] }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme"))
+        #expect(body.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))."))
+        #expect(!body.contains("Contém leite: Guilherme."))  // already said, with the ingredient
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - sem as restrições de ninguém, o aviso da lista ainda pede confirmação")
+    func rfAliRestricao004C04WithoutRestrictions() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failRestrictionsOf = Set(fakeMenuRestrictions.keys) }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let c = try #require(m.confirm)
+        #expect(c.conflicts.isEmpty)
+        #expect(c.notice?.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))") == true)
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
 }

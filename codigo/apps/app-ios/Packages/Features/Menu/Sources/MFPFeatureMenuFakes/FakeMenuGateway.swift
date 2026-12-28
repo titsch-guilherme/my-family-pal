@@ -173,6 +173,8 @@ public struct FakeMenuState: Sendable {
     public var failPreviewWith: MenuError?
     /// When set, only the details of a dish fail (its allergens by ingredient).
     public var failDetailsWith: MenuError?
+    /// Members whose restrictions fail to load.
+    public var failRestrictionsOf: Set<String> = []
     /// The list of dishes is from before the restrictions were set: it warns of nothing.
     public var staleDishes = false
 
@@ -329,6 +331,7 @@ public actor FakeMenuGateway: MenuGateway {
 
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions? {
         try check()
+        if state.failRestrictionsOf.contains(memberId) { throw MenuError(.network) }
         return fakeMenuRestrictions[memberId]
     }
 
