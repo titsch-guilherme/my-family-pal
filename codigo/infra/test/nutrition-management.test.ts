@@ -36,25 +36,35 @@ const synth = (withBackoffice: boolean) => {
   const flags = new FlagsStack(app, 'flags', config, { env });
   const family = new IdentidadeFamiliaDataStack(app, 'family-data', config, key, { env });
   const { userPool, clients } = new IdentityStack(app, 'identity', config, { env, key, readTable: family.readTable, writeTable: family.writeTable, flags });
-  const { api, authorizer } = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
+  const families = new ApiStack(app, 'api', config, { env, userPool, clients: Object.values(clients) });
+  const { api, authorizer } = families;
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const { controlTable, auditTable, exportBucket } = new BackofficeDataStack(app, 'tables', config, key, { env, alarms });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, { env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable, auditTable, exportBucket, version: 'test' });
   const { writeTable, readTable } = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });
   const nutrition = new AlimentacaoStack(app, 'nutrition', config, { env, key, bus, api, authorizer, version: 'test', alarms, writeTable, readTable, management: withBackoffice ? backoffice.management : undefined });
-  return { nutrition: Template.fromStack(nutrition), management: Template.fromStack(backoffice) };
+  return { nutrition: Template.fromStack(nutrition), management: Template.fromStack(backoffice), families: Template.fromStack(families) };
 };
 
 const adminFunctions = (template: Template) => Object.keys(template.findResources('AWS::Lambda::Function')).filter((id) => id.startsWith('Admin'));
 
 describe('management functions of the nutrition service', () => {
-  const { nutrition, management } = synth(true);
+  const { nutrition, management, families } = synth(true);
   const accessOf = (role: string, table: string) =>
     Object.entries(nutrition.findResources('AWS::IAM::Policy'))
       .filter(([id]) => id.startsWith(role))
       .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as Statement[])
       .filter(({ Resource }) => JSON.stringify(Resource).includes(table))
       .map(({ Action, Condition }) => ({ actions: [Action].flat(), keys: Condition?.['ForAllValues:StringLike']?.['dynamodb:LeadingKeys'] }));
+
+  it('sends the preview of a day of the menu, a query by POST, to the side that generates it (ADR-0092)', () => {
+    const targetOf = (key: string) => {
+      const [route] = Object.values(families.findResources('AWS::ApiGatewayV2::Route', { Properties: { RouteKey: key } }));
+      expect(route!['Properties'].AuthorizationType).toBe('JWT');
+      return route!['Properties'].Target;
+    };
+    expect(targetOf('POST /api/nutrition/v1/queries/PreviewMenuDay')).toEqual(targetOf('POST /api/nutrition/v1/commands/{name}'));
+  });
 
   it('answers behind the sign-in of the operators, with exact routes beside the generic ones', () => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
