@@ -95,7 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-26 | `cb7844ef6` | Local Linux (nuvem): Vitest | passou | PR que substitui o #695 (quem montou o plano, quem registrou); command-side 302, query-side 179 |
 | E16 | 2026-12-26 | `cb7844ef6` | Local Linux (nuvem): Vitest | passou | PR que substitui o #695 (quem montou o plano, quem registrou); workouts 410, goals 127, ui-web 135; capturas das telas refeitas |
 | E17 | 2026-12-27 | `e8ffad2e1` | Local (swift test, macOS) | passou | [PR 910](https://github.com/titsch-guilherme/my-family-pal/pull/910); Workouts 412; casos na tela de Treinos e volta para "Você" quando o membro sai da família |
-| E18 | 2026-12-28 | `f03e76a17d` | Local (JVM, Gradle) | passou | DIV-2441 no Android: app-android unit-jvm 1196; 72 capturas de `TreinosPlano` contra o protótipo atual, mínimo de 95,1% |
+| E18 | 2026-12-28 | `f03e76a17d` | Local (JVM, Gradle) | passou | [PR 986](https://github.com/titsch-guilherme/my-family-pal/pull/986) (DIV-2441 no Android): app-android unit-jvm 1196; 72 capturas de `TreinosPlano` contra o protótipo atual, mínimo de 95,1% |
 
 ## 3. RNF verificados junto
 
