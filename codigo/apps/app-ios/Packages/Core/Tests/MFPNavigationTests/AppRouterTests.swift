@@ -348,6 +348,25 @@ import Testing
         #expect(Tab.of(.familyPreferences) == .family)
     }
 
+    @Test("[RF-INI-RESUMO-001] C08 (DIV-2381) a Family screen asked from outside starts a new stack, and one from inside does not")
+    func familyEntries() {
+        let r = router()
+        r.go(to: .family)
+        r.select(.home)
+        #expect(r.familyEntries == 0)
+        r.go(to: .account)
+        r.go(to: .familyMember(id: "m-guilherme"))
+        #expect(r.familyEntries == 1 && !r.showingAccount && r.familyPath == [.familyMember(id: "m-guilherme")])
+        // From inside: pushed over the profile, as always, and coming back to the destination keeps the stack.
+        r.go(to: .familyPreferences)
+        r.select(.home)
+        r.select(.family)
+        #expect(r.familyEntries == 1)
+        r.select(.home)
+        r.go(to: .familyPreferences)
+        #expect(r.familyEntries == 2)
+    }
+
     @Test("[RF-SAU-EXECUCAO-015] C01 the card shows on the main screens, whatever the form of the navigation")
     func sessionBarOnMainScreens() {
         let r = router()

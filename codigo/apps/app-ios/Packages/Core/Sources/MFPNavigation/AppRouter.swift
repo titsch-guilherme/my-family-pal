@@ -86,6 +86,10 @@ public final class AppRouter: Navigator {
     /// seção), não ao trocar de destino, para não descartar a tela em uso (RN-APP-NAV-004).
     public private(set) var nutritionEntries = 0
 
+    /// Goes up at each screen of Família asked for from outside it: the stack is built again with that screen already in
+    /// it. Pushed onto a stack that is off screen, it can stay blank and leave `familyPath` empty (DIV-2381).
+    public private(set) var familyEntries = 0
+
     /// The saved workout whose summary was asked for, and the destination that asked: "Voltar" returns there.
     public private(set) var savedWorkout: String?
     private var savedWorkoutOrigin: Tab?
@@ -158,6 +162,8 @@ public final class AppRouter: Navigator {
         // Saindo do destino da conta (abertura com sessão), um convite recebido na abertura (link frio) continua na
         // frente; nas demais navegações (inclusive as do próprio convite) ele fecha.
         if entry != .accountStart { pendingInviteToken = nil }
+        // Asked from another destination or from the profile cover, and not from Família itself.
+        let outsideFamily = selectedTab != .family || showingAccount
         entry = nil
         showingAccount = false
         switch route {
@@ -201,11 +207,13 @@ public final class AppRouter: Navigator {
         case .familyMember, .familyAdd, .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
             selectedTab = .family
             familyPath = route.familyStack
+            if outsideFamily { familyEntries += 1 }
         case .familyPreferences:
             // Over the own profile when it is open (back returns to it); else on its own, over the Family list.
             let onTop = selectedTab == .family && familyPath.last.map { if case .familyMember = $0 { true } else { false } } == true
             selectedTab = .family
             familyPath = onTop ? familyPath + [route] : [route]
+            if outsideFamily { familyEntries += 1 }
         default: break
         }
     }
