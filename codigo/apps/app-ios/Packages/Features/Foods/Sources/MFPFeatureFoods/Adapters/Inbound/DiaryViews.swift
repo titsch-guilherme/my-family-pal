@@ -523,7 +523,10 @@ struct EditEntryPage: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            if let dish = edit.dish { DishIngredients(dish: dish) { changed = $0 } }
+            if let dish = edit.dish {
+                let member = model.day.flatMap { $0.isSelf ? nil : $0.memberName }
+                DishIngredients(dish: dish, planned: PlannedDish(entry, in: model.day?.diary.value, memberName: member)) { changed = $0 }
+            }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: {
             FoodsDock(title: T.commonSave, busy: model.busy) {

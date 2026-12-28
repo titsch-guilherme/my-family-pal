@@ -165,6 +165,8 @@ import UIKit
     @Test("[RF-ALI-DIARIO-019] diario-editar-flexivel")
     func diarioEditarFlexivel() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
+        // Less rice than the menu has, so the bar says what the menu had, as in the prototype.
+        try log.change(Curry.rice, 60)
         #expect(await log.logAll())
         let e = try #require(m.d.entries(of: .lunch).first), day = try #require(m.day)
         await m.startEdit(e)

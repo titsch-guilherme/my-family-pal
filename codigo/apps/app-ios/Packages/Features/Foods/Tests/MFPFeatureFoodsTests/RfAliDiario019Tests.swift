@@ -121,6 +121,28 @@ import Testing
         #expect(double.dish?.amount(Curry.rice) == 120 && double.ingredientAmounts.isEmpty)
     }
 
+    @Test("[RF-ALI-DIARIO-019] C06 Alterar um registro do cardápio diz quanto o cardápio tinha") func c06FromTheMenu() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        try log.change(Curry.rice, 60)
+        #expect(await log.logAll())
+        let lunch = try #require(m.d.entries(of: .lunch).first)
+        func note(_ e: DiaryEntry, _ foodId: String, portion: Double = 1) throws -> String? {
+            let dish = try #require(EntryEdit(e, food: nil, measureId: e.measureId ?? "", quantity: "1").dish)
+            return IngredientBarTexts(dish[foodId], portion: portion, planned: PlannedDish(e, in: m.d, memberName: nil)).note
+        }
+        #expect(try note(lunch, Curry.rice) == "No cardápio para você: 80 g")
+        #expect(try note(lunch, Curry.rice, portion: 2) == "No cardápio para você: 160 g")
+        // As in the recipe: nothing to say.
+        #expect(try note(lunch, Curry.chicken) == nil)
+        // In another meal, or logged by hand, the menu says nothing.
+        var other = lunch
+        other.meal = .dinner
+        #expect(try note(other, Curry.rice) == nil)
+        other = lunch
+        other.fromMenu = false
+        #expect(try note(other, Curry.rice) == nil)
+    }
+
     @Test("[RF-ALI-DIARIO-019] C08 Registro rápido: sem mexer nas barras, vai só a refeição") func c08() async throws {
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         #expect(log.dish(log.lines[0]).flatMap { d in log.lines[0].start.map(d.changes) } == [])
