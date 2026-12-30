@@ -113,9 +113,9 @@ test('[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consult
   await test.step('as ações aparecem para cada uma com o nome do cliente, a recusada como recusada e o peso sem o valor (RF-IA-MCP-006 C01, C03 e C04)', async () => {
     const by = (tool, outcome) => (action) => action.tool === tool && action.outcome === outcome;
     const { items } = await ana.app.actions((list) => list.items.some(by('delete_recipe', 'done')));
-    expect(items.find(by('delete_recipe', 'done'))).toMatchObject({ client: { name: 'E2E' }, confirmation: 'confirmed' });
+    expect(items.find(by('delete_recipe', 'done'))).toMatchObject({ client: { name: 'mcp-e2e' }, confirmation: 'confirmed' });
     const hers = (await marina.app.actions((list) => list.items.some(by('record_progress', 'done')) && list.items.some(by('rename_family', 'declined')))).items;
-    expect(hers.find(by('rename_family', 'declined'))).toMatchObject({ client: { name: 'E2E' } });
+    expect(hers.find(by('rename_family', 'declined'))).toMatchObject({ client: { name: 'mcp-e2e' } });
     expect(JSON.stringify(hers)).not.toMatch(/71[.,]37/);
   });
 

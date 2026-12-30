@@ -53,7 +53,7 @@ object MfpHttpClient {
             this.timeZone = timeZone
             this.traceObserver = traceObserver
         }
-        install(ThrottledCommands) { this.pause = pause }
+        install(ThrottledRequests) { this.pause = pause }
 
         defaultRequest {
             url(config.baseUrl)

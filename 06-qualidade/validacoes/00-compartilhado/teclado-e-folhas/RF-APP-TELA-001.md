@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folh
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-TELA-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-APP-TELA-001 Teclado aberto: campo e ação principal visíveis
@@ -60,13 +60,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Passar para o próximo campo | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Fonte grande e tela baixa | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C06 Avançar no teclado numérico do iPhone | web | — | N/A — o caso é só do iPhone: o teclado numérico do iOS não tem tecla de avançar (APP-P-16 e tabela de casos aprovada) | — | — | — |
-| C01 Campo no fim do formulário | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Ação principal com o teclado aberto | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Série do treino durante o descanso | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C04 Passar para o próximo campo | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Campo no fim do formulário | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Ação principal com o teclado aberto | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Série do treino durante o descanso | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 Passar para o próximo campo | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C06 Avançar no teclado numérico do iPhone | and | — | N/A — o caso é só do iPhone: o teclado numérico do Android já tem a tecla de avançar (APP-P-16 e tabela de casos aprovada) | — | — | — |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppTela001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | ios |  |  |  |  |  |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -79,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E4 | 2026-12-17 | `c851fd8da` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm neste SHA: módulo 00 com 903 testes e 01 com 1834; módulo 03 com 492 no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
 | E5 | 2026-12-17 | `44f1de305` | Local macOS: Xcode, simulador de iPhone e swift test | passou | PR titsch-guilherme/my-family-pal#266; testes de interface do teclado, da folha e da navegação, telas hospedadas e swift test dos pacotes |
+| E6 | 2026-12-30 | `bd82ec969` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1028; todas as suítes do Android neste SHA, com o comando da `ci-app-android`; C05 e C07 com a ação fora do rodapé (`RN-APP-TELA-002`) |
 
 ## 3. RNF verificados junto
 

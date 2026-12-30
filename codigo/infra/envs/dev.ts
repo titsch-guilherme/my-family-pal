@@ -82,7 +82,11 @@ export const dev: EnvConfig = {
   },
   ciRunners: {
     repository: 'titsch-guilherme/my-family-pal',
-    workflow: 'ci-app-android.yml',
+    // Every ci-*.yml: the suites deploy-dev calls run inside it, on GitHub's runners.
+    workflows: [
+      'ci-api-agente.yml', 'ci-app-android.yml', 'ci-contratos.yml', 'ci-docs.yml', 'ci-e2e.yml', 'ci-infra.yml', 'ci-landing-page.yml',
+      'ci-mcp-backoffice.yml', 'ci-mcp-membros.yml', 'ci-servicos.yml', 'ci-web-admin-app.yml', 'ci-web-app.yml',
+    ],
     label: 'mfp-ci',
     // Each machine lives for one job, so more of them empty the queue sooner at the same cost per job.
     max: 6,

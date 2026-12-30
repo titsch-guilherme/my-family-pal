@@ -25,7 +25,7 @@ import { catalogFilesParameter } from '../backoffice-web-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
-import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory, type ServiceSides } from './cqrs-service.ts';
+import { DIRECT_FAMILY_EVENTS, dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory, type ServiceSides } from './cqrs-service.ts';
 import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 
@@ -162,7 +162,7 @@ export class AlimentacaoStack extends Stack {
     const projectorRule = new events.Rule(this, 'NutritionEvents', {
       ruleName: `${prefix}-projector`,
       eventBus: props.bus,
-      eventPattern: { source: [SOURCE, IDENTITY_SOURCE, HEALTH_SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }, { prefix: 'mfp.family.' }, { prefix: 'mfp.health.' }] as unknown as string[] },
+      eventPattern: { source: [SOURCE, IDENTITY_SOURCE, HEALTH_SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }, { prefix: 'mfp.family.' }, { prefix: 'mfp.health.' }, ...DIRECT_FAMILY_EVENTS.map((prefix) => ({ prefix }))] as unknown as string[] },
       targets: [new targets.SqsQueue(queue)],
     });
 

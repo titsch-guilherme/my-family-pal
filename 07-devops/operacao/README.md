@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-24
+atualizado: 2026-12-30
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -102,11 +102,11 @@ O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-pró
 
 1. **Token:** o responsável cria no GitHub um *fine-grained token* só do repositório `my-family-pal`, com **Administration: Read and write** (registra a máquina) e **Actions: Read** (lê a fila), e o guarda no segredo `mfp/dev/ci-runners/github-token` do Secrets Manager, na conta `mfp-dev`. O token não passa por chat, PR nem log. Ele vence: a troca é um valor novo no mesmo segredo, sem deploy.
 2. **PRs de fork:** em Settings → Actions → General, pedir aprovação para todo colaborador externo (`all_external_contributors`).
-3. **Ligar:** `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Vale para os jobs que ainda não começaram a esperar um runner.
+3. **Ligar:** para a fila do Android, `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Quando o GitHub não entrega runner nenhum, `gh variable set MFP_CI_RUNNER --body mfp-ci`, que leva todos os jobs dos `ci-*.yml`, menos o `drift` ([`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652)). Vale para as rodadas criadas depois: as que já esperam precisam ser canceladas e disparadas de novo.
 4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
-5. **Desligar:** `gh variable delete MFP_ANDROID_RUNNER`. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo.
+5. **Desligar:** `gh variable delete` com o nome da variável ligada. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo. **Cancelar é obrigatório para parar o gasto:** enquanto houver job à espera do rótulo, o lançador liga máquinas, mesmo sem a variável e mesmo que o GitHub não entregue job nenhum. Cada uma se apaga depois de uns 5 minutos sem job, e outra entra no lugar: seis ligadas sem parar, até US$ 1,60 por hora. Conferir no EC2 que não sobrou nenhuma `mfp-dev-ci-runner`.
 
-Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
+Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. `machines left without a job` quer dizer que uma máquina esperou 5 minutos e o GitHub não lhe entregou job: até um job rodar, o lançador tenta com uma máquina por vez. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
 
 ### 3.5 Primeiro deploy do serviço de tarefas e calendário numa conta
 

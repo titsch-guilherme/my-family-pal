@@ -245,6 +245,13 @@ describe('event consumer (SQS -> projection)', () => {
     for (const forbidden of [FAMILY, 'Pedro', 'pedro@example.com']) expect(all).not.toContain(forbidden);
   });
 
+  it('an event the projection already had, from its earlier copy, does not count in the lag (ADR-0019)', async () => {
+    const { lines, consumer } = build(async () => 'skipped');
+    await consumer({ Records: [{ messageId: 'm-1', body: JSON.stringify(event()) }] });
+    expect(logLines(lines).find((l) => l.message === 'event processed')).toMatchObject({ result: 'skipped', lag_seconds: 1.5 });
+    expect(metricLines(lines)).toEqual([]);
+  });
+
   it('a failure goes back to the queue, is counted and logs no exception message', async () => {
     const { lines, consumer } = build(async () => {
       throw new TypeError('cannot project Pedro');

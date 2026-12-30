@@ -10,14 +10,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.flow.collectLatest
@@ -34,14 +37,17 @@ fun Modifier.mfpKeepInView(focused: Boolean): Modifier {
     val requester = remember { BringIntoViewRequester() }
     val ime = WindowInsets.ime
     val density = LocalDensity.current
-    if (focused) LaunchedEffect(requester, ime, density) {
-        snapshotFlow { ime.getBottom(density) }.collectLatest {
+    val room = LocalMfpTypingRoom.current
+    var height by remember { mutableIntStateOf(0) }
+    if (focused && room != null) LaunchedEffect(room, height) { if (height > 0) room.field = height }
+    if (focused) LaunchedEffect(requester, ime, density, room) {
+        snapshotFlow { ime.getBottom(density) to room?.actionAtTheEnd }.collectLatest {
             // The frame resizes first; then the block is scrolled into what is left of the screen.
             withFrameNanos { }
             requester.bringIntoView()
         }
     }
-    return bringIntoViewRequester(requester)
+    return bringIntoViewRequester(requester).onSizeChanged { height = it.height }
 }
 
 /** RN-APP-TELA-003: how a panel over the main action (the rest of the workout) shows with the keyboard open. */

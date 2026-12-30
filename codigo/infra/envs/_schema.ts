@@ -128,8 +128,8 @@ export interface EnvConfig {
   /** Disposable GitHub Actions runners in EC2 (DEC-1652). Only in dev: jobs run the code of pull requests. */
   readonly ciRunners?: {
     readonly repository: string;
-    /** Only this workflow is looked at, so a job of another one never waits for a machine. */
-    readonly workflow: string;
+    /** Only these workflows get a machine: a job of another one that asks for the label waits forever. */
+    readonly workflows: readonly string[];
     readonly label: string;
     readonly max: number;
     /** In order of preference, x86_64. */
