@@ -26,7 +26,8 @@ export const prod: EnvConfig = {
     // The pages the AI clients sign in on need it (DEC-947). The apps go straight to Google and do not show these pages.
     loginPages: 'managed',
     // No `testClientCallbacks`: `validate` refuses the test client in prod (RF-IA-MCP-009).
-    memberMcp: {},
+    // The servers of an AI company register the clients of everyone who uses it from a few addresses.
+    memberMcp: { registrationsPerAddress: 20 },
     // Never in prod: `validate` fails the synth if this is turned on (ADR-0066).
     testAccounts: false,
     callbacks: {

@@ -43,6 +43,8 @@ export interface EnvConfig {
     readonly memberMcp?: {
       /** Callbacks of the client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
       readonly testClientCallbacks?: readonly string[];
+      /** Registrations of clients that one address may make in ten minutes. Paid (AWS WAF, about US$ 7 a month). */
+      readonly registrationsPerAddress?: number;
     };
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
@@ -194,6 +196,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
   const { memberMcp } = config.auth;
   if (config.name === 'prod' && memberMcp?.testClientCallbacks) throw new Error('prod never has the test client of the member MCP (RF-IA-MCP-009).');
+  if (config.name === 'prod' && memberMcp && !memberMcp.registrationsPerAddress) throw new Error('prod limits who registers AI clients (ADR-0093): set registrationsPerAddress.');
   if (memberMcp && config.auth.loginPages !== 'managed') throw new Error('The member MCP needs the managed login pages (DEC-947).');
   if (memberMcp?.testClientCallbacks && !config.auth.testAccounts) throw new Error('The test client of the member MCP only takes test accounts, which are off.');
   if (memberMcp && !config.assistant) throw new Error('The member MCP needs the assistant: its record and its pause are there (ADR-0084).');

@@ -137,6 +137,14 @@ export class IdentityStack extends Stack {
       const appClients = appClientsParameter(config);
       preToken.addEnvironment('APP_CLIENTS_PARAMETER', appClients);
       ssm.StringParameter.fromStringParameterName(this, 'PreTokenAppClients', appClients).grantRead(preToken);
+      // Who the client is, until the deploy that creates the parameter gets to it. As in the pre sign-up: only the families' pool.
+      preToken.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ['cognito-idp:DescribeUserPoolClient'],
+          resources: [this.formatArn({ service: 'cognito-idp', resource: 'userpool', resourceName: '*' })],
+          conditions: { StringEquals: { [`aws:ResourceTag/${USER_POOL_TAG}`]: USER_POOL_TAG_VALUE } },
+        }),
+      );
       if (memberMcp.testClientCallbacks) {
         const parameterName = memberMcpTestClientParameter(config);
         preToken.addEnvironment('MCP_TEST_CLIENT_PARAMETER', parameterName);
