@@ -132,3 +132,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Landing, web-app, config and API of prod
         run: python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://my-family-pal.com --env prod
+      - name: Backoffice of prod
+        if: always()
+        run: python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://admin.my-family-pal.com --env prod --site backoffice

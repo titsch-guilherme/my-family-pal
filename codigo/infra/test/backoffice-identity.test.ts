@@ -89,7 +89,9 @@ describe("operators' pool (ADR-0060)", () => {
     poolOf('').resourceCountIs('AWS::Cognito::UserPoolUser', 0);
   });
 
-  it('is only in dev until the sign-in is proven', () => {
-    expect(prod.backoffice).toBeUndefined();
+  it('has its own host, pool and copy of the trail in prod', () => {
+    expect(prod.backoffice).toMatchObject({ origin: 'https://admin.my-family-pal.com', cognitoPrefix: 'mfp-prod-backoffice' });
+    expect(prod.backoffice?.mcpClients).toEqual(dev.backoffice?.mcpClients);
+    expect(prod.backoffice?.auditArchiveAccount).toMatch(/^\d{12}$/);
   });
 });

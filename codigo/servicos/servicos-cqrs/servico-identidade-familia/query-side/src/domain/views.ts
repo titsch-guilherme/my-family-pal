@@ -55,7 +55,19 @@ export interface McpAccessView {
   readonly grantId: string;
   readonly grantedAt: string;
   readonly grantedBy: string;
-  readonly clients: ReadonlyArray<{ readonly connectionId: string; readonly name: string; readonly connectedAt: string }>;
+  readonly clients: ReadonlyArray<{ readonly connectionId: string; readonly name: string; readonly connectedAt: string; readonly clientId?: string | undefined }>;
+  /** What the person said of each AI client (ADR-0093). */
+  readonly approvals?:
+    | ReadonlyArray<{
+        readonly clientId: string;
+        readonly connectionId: string;
+        readonly name: string;
+        readonly site?: string | undefined;
+        readonly requestedAt: string;
+        readonly worksUntil?: string | undefined;
+        readonly status: 'waiting' | 'allowed' | 'closed';
+      }>
+    | undefined;
 }
 
 export interface McpAccessChangeView {
