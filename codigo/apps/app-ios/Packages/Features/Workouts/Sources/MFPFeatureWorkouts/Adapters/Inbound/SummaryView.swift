@@ -38,7 +38,7 @@ public struct SummaryView: View {
                     }
                     .safeAreaInset(edge: .bottom, spacing: 0) { dock(s, regular: sizeClass == .regular) }
                     // Deslizar para a direita volta ao último exercício, sem perder nada (RF-SAU-EXECUCAO-007 C05).
-                    .onSidewaysSwipe { side in if side == .right { model.backToWorkout() } }
+                    .mfpSwipePages(.workout, onPrevious: { model.backToWorkout() }, onNext: nil)
                 }
                 .background(MfpColor.bgApp)
             }
