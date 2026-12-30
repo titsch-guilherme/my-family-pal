@@ -40,6 +40,8 @@ data class Workout(
     val lastSessionOn: LocalDate? = null,
     /** The last edit, by anyone; null when the service did not say. */
     val updatedAt: Instant? = null,
+    /** Grows with every edit; null when the service did not say (DIV-2349). */
+    val version: Int? = null,
 )
 
 /** How the targets of an exercise read (RN-SAU-TREINO-011). */

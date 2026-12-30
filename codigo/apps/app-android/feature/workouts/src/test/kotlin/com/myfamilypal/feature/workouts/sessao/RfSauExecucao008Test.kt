@@ -150,4 +150,40 @@ class RfSauExecucao008Test {
         assertFalse(w.sessions.save(s).ok().workoutChanged)
         assertTrue(w.sessions.save(w.logAll(w.start(PULL1), 0).also { w.clock.advance(60); w.editWorkout() }, SaveOptions(updateWorkout = true)).ok().workoutChanged)
     }
+
+    /** What another device or person does: the service raises the version and dates the edit with its own clock. */
+    private fun SessionWorld.version(version: Int, at: java.time.Instant) {
+        store.workouts[PULL1] = store.workouts.getValue(PULL1).copy(version = version, updatedAt = at)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - aparelho atrasado não vê edição onde não houve (DIV-2349)`() = runTest {
+        val w = SessionWorld()
+        // Saved before the start, but the clock of the service is 22 s ahead of the device.
+        w.version(3, w.clock.instant().plusSeconds(22))
+        val s = w.logAll(w.start(PULL1), pullover)
+        assertEquals(3, s.workoutVersion)
+        assertTrue(w.sessions.offer(s).open, "nobody edited it after the start")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - aparelho adiantado vê a edição feita depois (DIV-2349)`() = runTest {
+        val w = SessionWorld()
+        w.version(3, w.clock.instant().minusSeconds(600))
+        val s = w.logAll(w.start(PULL1), pullover)
+        // Edited after the start, in a service whose clock is behind the start of the device.
+        w.version(4, w.clock.instant().minusSeconds(300))
+        assertFalse(w.sessions.offer(s).open, "the version grew")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - sem uma das versões valem as horas (DIV-2349)`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), pullover)
+        assertNull(s.workoutVersion, "a service that does not say it")
+        w.version(4, s.startedAt.minusSeconds(60))
+        assertTrue(w.sessions.offer(s).open)
+        w.version(4, s.startedAt.plusSeconds(60))
+        assertFalse(w.sessions.offer(s).open)
+    }
 }
