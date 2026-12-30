@@ -35468,9 +35468,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11793)",
-      "sha": "35b7b0847d",
-      "capturado_em": "2026-12-28T08:56:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14133)",
+      "sha": "fc0be0b754",
+      "capturado_em": "2026-12-30T17:05:21",
       "origem": "playwright"
     },
     {
@@ -35530,9 +35530,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11793)",
-      "sha": "35b7b0847d",
-      "capturado_em": "2026-12-28T08:56:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14133)",
+      "sha": "fc0be0b754",
+      "capturado_em": "2026-12-30T17:05:27",
       "origem": "playwright"
     },
     {
@@ -35592,9 +35592,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11793)",
-      "sha": "35b7b0847d",
-      "capturado_em": "2026-12-28T08:56:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14133)",
+      "sha": "fc0be0b754",
+      "capturado_em": "2026-12-30T17:05:29",
       "origem": "playwright"
     },
     {
@@ -35654,9 +35654,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11793)",
-      "sha": "35b7b0847d",
-      "capturado_em": "2026-12-28T08:56:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14133)",
+      "sha": "fc0be0b754",
+      "capturado_em": "2026-12-30T17:05:24",
       "origem": "playwright"
     }
   ]
