@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "esperar o cardápio gerado aparecer na tela"
+---
+# No iPhone, depois de "Gerar": o cabeçalho da semana já diz "rascunho" enquanto a cena de espera ainda está na tela (ela mostra pelo
+# menos algumas frases). Quem rola nesse meio-tempo passa do aviso que ainda vai aparecer. Espera a cena sair e volta ao topo.
+- extendedWaitUntil:
+    notVisible: "Gerando o cardápio|Cardápio pronto|Ver agora"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP

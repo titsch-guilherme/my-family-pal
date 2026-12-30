@@ -267,6 +267,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - scrollUntilVisible:
     element: "Jantar"
     direction: DOWN
