@@ -370,7 +370,11 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const stack = stacks.find((s) => s.name === `mfp-${env}-mcp-membros`)!;
     const reach = statements(stack).map((s) => [actions(s), JSON.stringify(s.Resource)] as const);
     const of = (prefix: string) => reach.filter(([names]) => names.some((name) => name.startsWith(prefix)));
-    expect(of('dynamodb:')).toEqual([[['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem'], expect.stringMatching(/^{"Fn::GetAtt":\["Table/)]]);
+    expect(of('dynamodb:')).toEqual([
+      [['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem'], expect.stringMatching(/^{"Fn::GetAtt":\["Table/)],
+      // The removal of the clients nobody uses only asks which ones are in use.
+      [['dynamodb:GetItem'], expect.stringMatching(/^{"Fn::GetAtt":\["Table/)],
+    ]);
     const [[invoke, functions], ...more] = of('lambda:') as [readonly [string[], string]];
     expect([invoke, more]).toEqual([['lambda:InvokeFunction'], []]);
     expect([...functions.matchAll(/FnGetAtt(Mcp[A-Z][a-z]+)/g)].map(([, name]) => name).sort()).toEqual(['McpControls', 'McpGate', 'McpToken']);
@@ -378,7 +382,11 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map((s) => s.Condition)).toEqual([{ StringEquals: { 'events:source': 'mfp/mcp-membros' } }]);
     expect(of('kms:').flatMap(([names]) => names)).not.toContain('kms:Sign');
     // Of the pool, only the name and the callbacks each AI client registered (ADR-0093).
-    expect(of('cognito-idp:').map(([names]) => names)).toEqual([['cognito-idp:DescribeUserPoolClient']]);
+    // The removal is of a function apart, which has no route.
+    expect(of('cognito-idp:').map(([names]) => names)).toEqual([
+      ['cognito-idp:DescribeUserPoolClient'],
+      ['cognito-idp:ListUserPoolClients', 'cognito-idp:DescribeUserPoolClient', 'cognito-idp:DeleteUserPoolClient'],
+    ]);
     expect([...of('bedrock:'), ...of('s3:')]).toEqual([]);
   });
 

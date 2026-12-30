@@ -182,6 +182,7 @@ const ASSISTANT_SCOPE = 'mfp-agent/chat';
 export interface PreTokenEvent {
   readonly triggerSource: string;
   readonly userName?: string;
+  readonly userPoolId?: string;
   readonly callerContext?: { readonly clientId?: string };
   readonly request: { readonly userAttributes: UserAttributes; readonly scopes?: ReadonlyArray<string> };
   response: {
@@ -194,8 +195,8 @@ export interface PreTokenEvent {
 
 /** Login of the member MCP server (ADR-0084). Absent where the environment does not have it. */
 export interface MemberMcpLogin {
-  /** The clients of the apps. Whoever else has a client in the pool registered it by itself (ADR-0093). */
-  readonly appClientIds: () => Promise<ReadonlySet<string>>;
+  /** Whether it is the client of one of the apps. Whoever else has a client in the pool registered it by itself (ADR-0093). */
+  readonly isApp: (userPoolId: string, clientId: string) => Promise<boolean>;
   /** App client of the E2E (RF-IA-MCP-009); `undefined`: the environment has none. */
   readonly testClientId: () => Promise<string | undefined>;
 }
@@ -224,7 +225,7 @@ const PERSONAL_CLAIMS = ['email', 'email_verified', 'name', 'picture', 'phone_nu
  * Whether the token goes to an AI client: to any client that is not one of the apps (ADR-0093). Where the pool has no member
  * MCP, no other client exists. An event that does not say the client is of none of the apps.
  */
-const isOfAiClient = async (event: PreTokenEvent, login: MemberMcpLogin | undefined): Promise<boolean> => login !== undefined && !(await login.appClientIds()).has(event.callerContext?.clientId ?? '');
+const isOfAiClient = async (event: PreTokenEvent, login: MemberMcpLogin | undefined): Promise<boolean> => login !== undefined && !(await login.isApp(event.userPoolId ?? '', event.callerContext?.clientId ?? ''));
 
 const allowed = async (allowlist: AllowlistSource, email: string | undefined): Promise<boolean> => {
   const list = await allowlist();
