@@ -3030,6 +3030,174 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-adicionar-alimento-receita-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AdicionarAlimento",
+      "estado": "receitaFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Registrar uma receita com ingredientes flexíveis",
+      "roteiro": "adicionar-alimento-receita-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:10",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-adicionar-alimento-receita-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -9074,6 +9242,396 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-cardapio-descartado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
+      "roteiro": "cardapio-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:11",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
+      "roteiro": "cardapio-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:11",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
+      "roteiro": "cardapio-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
+      "roteiro": "cardapio-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
+      "roteiro": "cardapio-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
+      "roteiro": "cardapio-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartar-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmação de descartar o cardápio",
+      "roteiro": "cardapio-descartar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de descartar o cardápio",
+      "roteiro": "cardapio-descartar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartar-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Confirmação de descartar o cardápio",
+      "roteiro": "cardapio-descartar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartar-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação de descartar o cardápio",
+      "roteiro": "cardapio-descartar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartar-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Confirmação de descartar o cardápio",
+      "roteiro": "cardapio-descartar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-descartar-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "descartar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação de descartar o cardápio",
+      "roteiro": "cardapio-descartar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-dia-limpo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "diaLimpo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Dia limpo, com o aviso",
+      "roteiro": "cardapio-dia-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-dia-limpo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "diaLimpo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Dia limpo, com o aviso",
+      "roteiro": "cardapio-dia-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-dia-limpo-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "diaLimpo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Dia limpo, com o aviso",
+      "roteiro": "cardapio-dia-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-dia-limpo-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "diaLimpo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Dia limpo, com o aviso",
+      "roteiro": "cardapio-dia-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-dia-limpo-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "diaLimpo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Dia limpo, com o aviso",
+      "roteiro": "cardapio-dia-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-dia-limpo-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "diaLimpo",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Dia limpo, com o aviso",
+      "roteiro": "cardapio-dia-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:12",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-cardapio-duplicar-refeicao-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -10391,6 +10949,276 @@
       "dados": "app com adaptadores simulados",
       "sha": "078887d463",
       "capturado_em": "2026-12-28T06:27:05",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-limpar-dia-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "limparDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmação de limpar o dia",
+      "roteiro": "cardapio-limpar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-limpar-dia-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "limparDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de limpar o dia",
+      "roteiro": "cardapio-limpar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-limpar-dia-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "limparDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Confirmação de limpar o dia",
+      "roteiro": "cardapio-limpar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-limpar-dia-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "limparDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação de limpar o dia",
+      "roteiro": "cardapio-limpar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-limpar-dia-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "limparDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Confirmação de limpar o dia",
+      "roteiro": "cardapio-limpar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-limpar-dia-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "limparDia",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação de limpar o dia",
+      "roteiro": "cardapio-limpar-dia",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-mais-acoes-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019",
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-019:C01",
+        "RF-ALI-CARDAPIO-020:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
+      "roteiro": "cardapio-mais-acoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-mais-acoes-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019",
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-019:C01",
+        "RF-ALI-CARDAPIO-020:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
+      "roteiro": "cardapio-mais-acoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-mais-acoes-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019",
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-019:C01",
+        "RF-ALI-CARDAPIO-020:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
+      "roteiro": "cardapio-mais-acoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-mais-acoes-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019",
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-019:C01",
+        "RF-ALI-CARDAPIO-020:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
+      "roteiro": "cardapio-mais-acoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:14",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-mais-acoes-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019",
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-019:C01",
+        "RF-ALI-CARDAPIO-020:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
+      "roteiro": "cardapio-mais-acoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:15",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-mais-acoes-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-CARDAPIO-019",
+        "RF-ALI-CARDAPIO-020"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-019:C01",
+        "RF-ALI-CARDAPIO-020:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
+      "roteiro": "cardapio-mais-acoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:15",
       "origem": "roborazzi"
     },
     {
@@ -14406,6 +15234,174 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-diario-editar-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-editar-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "editarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alterar um registro com ingredientes flexíveis",
+      "roteiro": "diario-editar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:23",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-diario-editar-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -15091,6 +16087,542 @@
       "dados": "app com adaptadores simulados",
       "sha": "a842d013ad",
       "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-abertos-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesAbertos",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Lista de ingredientes aberta no cartão",
+      "roteiro": "diario-ingredientes-abertos",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:24",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientes",
+      "rfs": [
+        "RF-ALI-DIARIO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Prato registrado com os ingredientes",
+      "roteiro": "diario-ingredientes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-ingredientes-sem-um-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "ingredientesSemUm",
+      "rfs": [
+        "RF-ALI-DIARIO-018",
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-018:C01",
+        "RF-ALI-DIARIO-019:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "O prato no diário sem o ingrediente que foi tirado",
+      "roteiro": "diario-ingredientes-sem-um",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:25",
       "origem": "roborazzi"
     },
     {
@@ -16886,6 +18418,342 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-diario-registrar-flexivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-flexivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarFlexivel",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
+      "roteiro": "diario-registrar-flexivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:27",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-outros-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarOutros",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C10"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Outros ingredientes abertos na folha do planejado",
+      "roteiro": "diario-registrar-outros",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-diario-registrar-planejado-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -17075,6 +18943,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "a842d013ad",
       "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:28",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:29",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-diario-registrar-sem-ingrediente-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Diario",
+      "estado": "registrarSemIngrediente",
+      "rfs": [
+        "RF-ALI-DIARIO-019"
+      ],
+      "criterios": [
+        "C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Registrar o almoço sem o creme de leite",
+      "roteiro": "diario-registrar-sem-ingrediente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a842d013ad",
+      "capturado_em": "2026-12-28T07:25:29",
       "origem": "roborazzi"
     },
     {
@@ -54216,9 +56252,9 @@
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:03:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:04",
       "origem": "playwright"
     },
     {
@@ -54268,9 +56304,9 @@
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:03:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:11",
       "origem": "playwright"
     },
     {
@@ -54320,9 +56356,9 @@
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:03:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:15",
       "origem": "playwright"
     },
     {
@@ -54372,9 +56408,9 @@
       "tema": "claro",
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:03:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:08",
       "origem": "playwright"
     },
     {
@@ -54715,9 +56751,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:19:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:40",
       "origem": "playwright"
     },
     {
@@ -54738,9 +56774,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:19:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:03",
       "origem": "playwright"
     },
     {
@@ -54761,9 +56797,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:20:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:14",
       "origem": "playwright"
     },
     {
@@ -54784,9 +56820,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:19:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:52",
       "origem": "playwright"
     },
     {
@@ -58074,9 +60110,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:13:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:19",
       "origem": "playwright"
     },
     {
@@ -58132,9 +60168,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:13:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:26",
       "origem": "playwright"
     },
     {
@@ -58286,9 +60322,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:13:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:29",
       "origem": "playwright"
     },
     {
@@ -58344,9 +60380,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:13:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:09:22",
       "origem": "playwright"
     },
     {
@@ -59994,9 +62030,9 @@
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:43",
       "origem": "playwright"
     },
     {
@@ -60056,9 +62092,9 @@
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:50",
       "origem": "playwright"
     },
     {
@@ -60118,9 +62154,9 @@
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:54",
       "origem": "playwright"
     },
     {
@@ -60180,9 +62216,9 @@
       "tema": "claro",
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:47",
       "origem": "playwright"
     },
     {
@@ -63277,9 +65313,9 @@
       "tema": "claro",
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:32",
       "origem": "playwright"
     },
     {
@@ -63298,9 +65334,9 @@
       "tema": "claro",
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:40",
       "origem": "playwright"
     },
     {
@@ -63319,9 +65355,9 @@
       "tema": "claro",
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:44",
       "origem": "playwright"
     },
     {
@@ -63340,9 +65376,9 @@
       "tema": "claro",
       "descricao": "Escrever um item",
       "roteiro": "compras-adicionar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:36",
       "origem": "playwright"
     },
     {
@@ -63362,9 +65398,9 @@
       "tema": "claro",
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:22",
       "origem": "playwright"
     },
     {
@@ -63384,9 +65420,9 @@
       "tema": "claro",
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:30",
       "origem": "playwright"
     },
     {
@@ -63406,9 +65442,9 @@
       "tema": "claro",
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:34",
       "origem": "playwright"
     },
     {
@@ -63428,9 +65464,9 @@
       "tema": "claro",
       "descricao": "Comprados abertos",
       "roteiro": "compras-comprados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:26",
       "origem": "playwright"
     },
     {
@@ -63449,9 +65485,9 @@
       "tema": "claro",
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:48",
       "origem": "playwright"
     },
     {
@@ -63470,9 +65506,9 @@
       "tema": "claro",
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:55",
       "origem": "playwright"
     },
     {
@@ -63491,9 +65527,9 @@
       "tema": "claro",
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:59",
       "origem": "playwright"
     },
     {
@@ -63512,9 +65548,9 @@
       "tema": "claro",
       "descricao": "Editar ou remover um item",
       "roteiro": "compras-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:52",
       "origem": "playwright"
     },
     {
@@ -63533,9 +65569,9 @@
       "tema": "claro",
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:38",
       "origem": "playwright"
     },
     {
@@ -63554,9 +65590,9 @@
       "tema": "claro",
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:47",
       "origem": "playwright"
     },
     {
@@ -63575,9 +65611,9 @@
       "tema": "claro",
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:52",
       "origem": "playwright"
     },
     {
@@ -63596,9 +65632,9 @@
       "tema": "claro",
       "descricao": "Comprados apagados, com Desfazer",
       "roteiro": "compras-limpo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:43",
       "origem": "playwright"
     },
     {
@@ -63621,9 +65657,9 @@
       "tema": "claro",
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "3dffbd038c",
-      "capturado_em": "2026-12-28T10:06:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:18",
       "origem": "playwright"
     },
     {
@@ -63646,9 +65682,9 @@
       "tema": "claro",
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "3dffbd038c",
-      "capturado_em": "2026-12-28T10:06:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:25",
       "origem": "playwright"
     },
     {
@@ -63671,9 +65707,9 @@
       "tema": "claro",
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "3dffbd038c",
-      "capturado_em": "2026-12-28T10:06:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:28",
       "origem": "playwright"
     },
     {
@@ -63696,9 +65732,9 @@
       "tema": "claro",
       "descricao": "O que falta comprar",
       "roteiro": "compras-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "3dffbd038c",
-      "capturado_em": "2026-12-28T10:06:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:10:21",
       "origem": "playwright"
     },
     {
@@ -63717,9 +65753,9 @@
       "tema": "claro",
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:56",
       "origem": "playwright"
     },
     {
@@ -63738,9 +65774,9 @@
       "tema": "claro",
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:03",
       "origem": "playwright"
     },
     {
@@ -63759,9 +65795,9 @@
       "tema": "claro",
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:07",
       "origem": "playwright"
     },
     {
@@ -63780,9 +65816,9 @@
       "tema": "claro",
       "descricao": "Mover sem arrastar",
       "roteiro": "compras-mover",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:00",
       "origem": "playwright"
     },
     {
@@ -63801,9 +65837,9 @@
       "tema": "claro",
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:28:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:04",
       "origem": "playwright"
     },
     {
@@ -63822,9 +65858,9 @@
       "tema": "claro",
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:13",
       "origem": "playwright"
     },
     {
@@ -63843,9 +65879,9 @@
       "tema": "claro",
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:18",
       "origem": "playwright"
     },
     {
@@ -63864,9 +65900,9 @@
       "tema": "claro",
       "descricao": "Item removido, com Desfazer",
       "roteiro": "compras-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:29:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:11:09",
       "origem": "playwright"
     },
     {
@@ -63885,9 +65921,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:26",
       "origem": "playwright"
     },
     {
@@ -63906,9 +65942,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:35",
       "origem": "playwright"
     },
     {
@@ -63927,9 +65963,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:40",
       "origem": "playwright"
     },
     {
@@ -63948,9 +65984,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, só leitura",
       "roteiro": "compras-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:31",
       "origem": "playwright"
     },
     {
@@ -63969,9 +66005,9 @@
       "tema": "claro",
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:11",
       "origem": "playwright"
     },
     {
@@ -63990,9 +66026,9 @@
       "tema": "claro",
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:18",
       "origem": "playwright"
     },
     {
@@ -64011,9 +66047,9 @@
       "tema": "claro",
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:21",
       "origem": "playwright"
     },
     {
@@ -64032,9 +66068,9 @@
       "tema": "claro",
       "descricao": "Nada para comprar",
       "roteiro": "compras-vazia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:30:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:14",
       "origem": "playwright"
     },
     {
@@ -66790,9 +68826,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:54:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:12:57",
       "origem": "playwright"
     },
     {
@@ -66816,9 +68852,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:54:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:13:04",
       "origem": "playwright"
     },
     {
@@ -66842,9 +68878,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:54:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:13:07",
       "origem": "playwright"
     },
     {
@@ -66868,9 +68904,9 @@
       "tema": "claro",
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:54:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
+      "sha": "64e7e97e46",
+      "capturado_em": "2026-12-30T17:13:01",
       "origem": "playwright"
     },
     {
@@ -67404,2042 +69440,6 @@
       "sha": "72645509cf",
       "capturado_em": "2026-12-28T09:49:50",
       "origem": "playwright"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-adicionar-alimento-receita-flexivel-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AdicionarAlimento",
-      "estado": "receitaFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Registrar uma receita com ingredientes flexíveis",
-      "roteiro": "adicionar-alimento-receita-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:10",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
-      "roteiro": "cardapio-descartado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:11",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
-      "roteiro": "cardapio-descartado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:11",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
-      "roteiro": "cardapio-descartado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
-      "roteiro": "cardapio-descartado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
-      "roteiro": "cardapio-descartado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Cardápio descartado: a semana volta a ficar sem cardápio",
-      "roteiro": "cardapio-descartado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartar-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Confirmação de descartar o cardápio",
-      "roteiro": "cardapio-descartar",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartar-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Confirmação de descartar o cardápio",
-      "roteiro": "cardapio-descartar",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartar-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Confirmação de descartar o cardápio",
-      "roteiro": "cardapio-descartar",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartar-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Confirmação de descartar o cardápio",
-      "roteiro": "cardapio-descartar",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartar-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Confirmação de descartar o cardápio",
-      "roteiro": "cardapio-descartar",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-descartar-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "descartar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Confirmação de descartar o cardápio",
-      "roteiro": "cardapio-descartar",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-dia-limpo-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "diaLimpo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Dia limpo, com o aviso",
-      "roteiro": "cardapio-dia-limpo",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-dia-limpo-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "diaLimpo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Dia limpo, com o aviso",
-      "roteiro": "cardapio-dia-limpo",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-dia-limpo-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "diaLimpo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Dia limpo, com o aviso",
-      "roteiro": "cardapio-dia-limpo",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-dia-limpo-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "diaLimpo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Dia limpo, com o aviso",
-      "roteiro": "cardapio-dia-limpo",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-dia-limpo-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "diaLimpo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Dia limpo, com o aviso",
-      "roteiro": "cardapio-dia-limpo",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-dia-limpo-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "diaLimpo",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Dia limpo, com o aviso",
-      "roteiro": "cardapio-dia-limpo",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:12",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-limpar-dia-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "limparDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Confirmação de limpar o dia",
-      "roteiro": "cardapio-limpar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-limpar-dia-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "limparDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Confirmação de limpar o dia",
-      "roteiro": "cardapio-limpar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-limpar-dia-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "limparDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Confirmação de limpar o dia",
-      "roteiro": "cardapio-limpar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-limpar-dia-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "limparDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Confirmação de limpar o dia",
-      "roteiro": "cardapio-limpar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-limpar-dia-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "limparDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Confirmação de limpar o dia",
-      "roteiro": "cardapio-limpar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-limpar-dia-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "limparDia",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Confirmação de limpar o dia",
-      "roteiro": "cardapio-limpar-dia",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-mais-acoes-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019",
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-019:C01",
-        "RF-ALI-CARDAPIO-020:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
-      "roteiro": "cardapio-mais-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-mais-acoes-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019",
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-019:C01",
-        "RF-ALI-CARDAPIO-020:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
-      "roteiro": "cardapio-mais-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-mais-acoes-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019",
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-019:C01",
-        "RF-ALI-CARDAPIO-020:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
-      "roteiro": "cardapio-mais-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-mais-acoes-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019",
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-019:C01",
-        "RF-ALI-CARDAPIO-020:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
-      "roteiro": "cardapio-mais-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:14",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-mais-acoes-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019",
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-019:C01",
-        "RF-ALI-CARDAPIO-020:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
-      "roteiro": "cardapio-mais-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:15",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-mais-acoes-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-CARDAPIO-019",
-        "RF-ALI-CARDAPIO-020"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-019:C01",
-        "RF-ALI-CARDAPIO-020:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Mais ações: gerar, repetir, limpar o dia e descartar",
-      "roteiro": "cardapio-mais-acoes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:15",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-editar-flexivel-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "editarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C06"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Alterar um registro com ingredientes flexíveis",
-      "roteiro": "diario-editar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:23",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-abertos-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesAbertos",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Lista de ingredientes aberta no cartão",
-      "roteiro": "diario-ingredientes-abertos",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:24",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientes",
-      "rfs": [
-        "RF-ALI-DIARIO-018"
-      ],
-      "criterios": [
-        "C01",
-        "C03",
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Prato registrado com os ingredientes",
-      "roteiro": "diario-ingredientes",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-ingredientes-sem-um-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "ingredientesSemUm",
-      "rfs": [
-        "RF-ALI-DIARIO-018",
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-018:C01",
-        "RF-ALI-DIARIO-019:C09"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "O prato no diário sem o ingrediente que foi tirado",
-      "roteiro": "diario-ingredientes-sem-um",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:25",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-flexivel-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarFlexivel",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Comi o planejado com uma barra para cada ingrediente flexível",
-      "roteiro": "diario-registrar-flexivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:27",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-outros-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarOutros",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C10"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Outros ingredientes abertos na folha do planejado",
-      "roteiro": "diario-registrar-outros",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:28",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:28",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:28",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:28",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:28",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:28",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:28",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:29",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-diario-registrar-sem-ingrediente-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Diario",
-      "estado": "registrarSemIngrediente",
-      "rfs": [
-        "RF-ALI-DIARIO-019"
-      ],
-      "criterios": [
-        "C09"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Registrar o almoço sem o creme de leite",
-      "roteiro": "diario-registrar-sem-ingrediente",
-      "dados": "app com adaptadores simulados",
-      "sha": "a842d013ad",
-      "capturado_em": "2026-12-28T07:25:29",
-      "origem": "roborazzi"
     }
   ]
 }
