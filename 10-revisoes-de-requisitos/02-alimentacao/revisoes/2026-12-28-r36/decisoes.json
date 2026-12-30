@@ -1,0 +1,75 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-28-r36",
+  "gerado_em": "2026-12-28T12:24:12",
+  "exportado_em": "2026-12-28T12:30:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "\"aprovado\" (mensagem na thread, 2026-12-28 12:30 UTC), sobre a página \"Avisos e teclado: aprovar textos\", com as opções recomendadas",
+  "itens": {
+    "RF:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "13863d4de74887ee",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-006",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "RF:RF-ALI-DIARIO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ba5b82171390cf18",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-017",
+      "titulo": "Adicionar vários alimentos de uma vez"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "58ee66cbe91bd4d1",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "CT:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4628f69e64e02d25",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-006 · casos de teste",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "CT:RF-ALI-DIARIO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0a487cd05c149cbe",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-017 · casos de teste",
+      "titulo": "Adicionar vários alimentos de uma vez"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "617ea22a64726e37",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aebc955c4f175a2c",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "FLUXO:alimentacao/01-registrar-no-diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fc01a89d981d57d8",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "titulo": "Fluxo 01. Registrar o que comeu"
+    }
+  }
+}

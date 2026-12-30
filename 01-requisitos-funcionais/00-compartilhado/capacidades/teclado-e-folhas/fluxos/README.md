@@ -3,7 +3,7 @@ id: FL-APP-TELA
 status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-28
 ---
 
 # fluxos
@@ -23,6 +23,7 @@ atualizado: 2026-12-16
 **Caminhos alternativos**
 - A1 — no passo 1, há um painel no rodapé (descanso do treino): ele vira uma linha e a contagem continua.
 - A2 — no passo 3, o membro avança para o próximo campo: volta ao passo 2.
+- A3 — no passo 1, o campo e a ação não cabem juntos acima do teclado: a ação vai para o fim do conteúdo e o membro rola até ela (`RN-APP-TELA-002`).
 
 **Erros**
 - E1 — no passo 3, o campo é inválido: a mensagem aparece junto do campo, também acima do teclado.
