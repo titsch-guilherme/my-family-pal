@@ -377,7 +377,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(functions).not.toContain('*');
     expect(statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map((s) => s.Condition)).toEqual([{ StringEquals: { 'events:source': 'mfp/mcp-membros' } }]);
     expect(of('kms:').flatMap(([names]) => names)).not.toContain('kms:Sign');
-    // Of the pool, only the name and the callbacks each AI client registered (ADR-0094).
+    // Of the pool, only the name and the callbacks each AI client registered (ADR-0093).
     expect(of('cognito-idp:').map(([names]) => names)).toEqual([['cognito-idp:DescribeUserPoolClient']]);
     expect([...of('bedrock:'), ...of('s3:')]).toEqual([]);
   });
