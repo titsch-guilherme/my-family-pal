@@ -117,7 +117,7 @@ Runbook da distribuição e das chaves: [`distribuicao-dos-apps.md`](distribuica
 | Merge | `deploy-dev.yml` sintetiza o `cdk.out` uma vez por SHA (de `dev` e, quando `envs/prod.ts` existir, de `prod`), guarda-o como artefato **cifrado** (tem IDs de conta e o repositório é público; chave `MFP_ARTIFACT_KEY`, 30 dias) e implanta em `dev` via `_cdk-deploy.yml` |
 | Prod | `deploy-prod.yml`: aprovação manual com change sets visíveis; `cdk deploy` em `prod` do **mesmo** `cdk.out` |
 | Organização | Apps `org` e `platform` fora dos deploys de ambiente: `deploy-platform.yml` (`workflow_dispatch`) faz synth, mostra o `cdk diff` no resumo da execução e implanta depois da aprovação no Environment `org` (conta de gerenciamento) ou `platform` (`mfp-security`, `mfp-shared`). O primeiro `cdk import` e o bootstrap da conta de gerenciamento são manuais, com SSO ([`infra-como-codigo` §4.1](../infra-como-codigo/README.md#41-adoção-da-organização-criada-à-mão-e-ordem-de-deploy)). SCP/RCP sobem por estágio (`detached` → `nonprod` → `all`), cada um num PR com ok |
-| Agendado | `cdk drift` semanal (`schedule` do `ci-infra.yml`); hoje só `dev`, `prod` entra com o primeiro deploy |
+| Agendado | `cdk drift` semanal (`schedule` do `ci-infra.yml`), lido por `codigo/infra/scripts/drift-report.ts`; hoje só `dev`. Falha só com diferença real: o que a AWS devolve escrito de outro jeito não conta (`DEC-2463`). O resumo da execução diz também quantos recursos o CloudFormation não compara, por tipo |
 
 Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região única: `us-east-1` ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md)).
 
