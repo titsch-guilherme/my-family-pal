@@ -18,6 +18,17 @@ name: "registrar um alimento no diário"
 - extendedWaitUntil:
     visible: "Quanto\\?(, .+)?"
     timeout: 15000
+# No iPhone o campo Medida só ganha a medida quando o alimento chega; antes disso, escolher-gramas não vê "gramas" e abre a
+# folha à toa. A informação nutricional chega junto com o alimento.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Informação nutricional.*"
+          timeout: 15000
+          optional: true
+      - waitForAnimationToEnd
 - runFlow: escolher-gramas.yaml
 - runFlow:
     file: trocar-quantidade.yaml

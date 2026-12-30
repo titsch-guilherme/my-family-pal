@@ -50,8 +50,8 @@ describe('dependency rules (hexagonal, ADR-0033)', () => {
     }
   });
 
-  it('only the store, the questions to other services and the record have the AWS SDK: the data of the family comes from the services (ADR-0084)', () => {
-    for (const file of files(SRC).filter((each) => !/\/outbound\/(dynamodb|eventbridge|functions)\//.test(each))) expect(imports(file).some((s) => s.includes('@aws-sdk/')), file).toBe(false);
+  it('only the store, the questions to other services, the record and the clients of the login have the AWS SDK: the data of the family comes from the services (ADR-0084)', () => {
+    for (const file of files(SRC).filter((each) => !/\/outbound\/(dynamodb|eventbridge|functions)\/|\/cognito-ai-clients\.ts$/.test(each))) expect(imports(file).some((s) => s.includes('@aws-sdk/')), file).toBe(false);
   });
 
   it('takes from the assistant only its tools, and nothing from a CQRS service (invariant 4)', () => {

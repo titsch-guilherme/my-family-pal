@@ -151,6 +151,14 @@ export class ScriptedGateway implements AssistantGateway {
     this.mcpCommands.push(['disconnect', connectionId]);
     return this.mcpResult();
   };
+  allowMcpClient = (connectionId: string) => {
+    this.mcpCommands.push(['allow', connectionId]);
+    return this.mcpResult();
+  };
+  refuseMcpClient = (connectionId: string) => {
+    this.mcpCommands.push(['refuse', connectionId]);
+    return this.mcpResult();
+  };
   readonly decisions: [string, Decision][] = [];
   resolution: Promise<Resolution> = Promise.resolve('confirmed');
   decide = (pendingActionId: string, decision: Decision) => {

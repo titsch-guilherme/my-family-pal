@@ -525,6 +525,18 @@ onFlowComplete:
       below: "Café da manhã"
     timeout: 15000
 - waitForAnimationToEnd
+# No iPhone o botão pode parar atrás do flutuante "Adicionar", e o toque abriria a folha dele: sobe ao meio da tela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: "Copiar de outro dia"
+            below: "Café da manhã"
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn:
     text: "Copiar de outro dia"
     below: "Café da manhã"

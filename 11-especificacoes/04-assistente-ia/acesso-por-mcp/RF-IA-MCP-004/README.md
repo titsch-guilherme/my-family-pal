@@ -17,7 +17,7 @@ Requisito: [RF-IA-MCP-004](../../../../01-requisitos-funcionais/04-assistente-ia
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | pronta |
 | `mcp-membros` | [mcp-membros.md](mcp-membros.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)

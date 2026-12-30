@@ -7,6 +7,7 @@ import { CognitoMemberAuthenticator } from '../adapters/outbound/auth/cognito-me
 import { createCallTool } from '../application/call-tool.ts';
 import { createListTools } from '../application/list-tools.ts';
 import type { ActionRecords } from '../ports/action-records.ts';
+import type { AiClients } from '../ports/ai-clients.ts';
 import type { AssistantControlsReader } from '../ports/assistant-controls.ts';
 import type { MemberAccess } from '../ports/member-access.ts';
 import type { MemberAuthenticator } from '../ports/member-authenticator.ts';
@@ -29,7 +30,9 @@ export interface AppParts {
   readonly tokens: ServiceTokens;
   readonly store: MemberStore;
   readonly records: ActionRecords;
+  /** One of the two: who signed in by which client, or the clients that the one of Cognito asks for. */
   readonly authenticator?: MemberAuthenticator;
+  readonly clients?: AiClients;
   readonly fetcher?: Fetch;
   readonly now?: () => Date;
   readonly logStream?: { write(message: string): void };
@@ -48,8 +51,10 @@ export const buildApp = (config: Config, parts: AppParts): ServiceApp => {
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(parts.logStream ? { logStream: parts.logStream } : {}),
   });
-  const { userPoolId, clients, testClientId, resourceUrl } = config;
+  const { userPoolId, testClientId, resourceUrl } = config;
   const scope = mcpScope(resourceUrl);
+  const authenticator = parts.authenticator ?? (parts.clients && new CognitoMemberAuthenticator({ userPoolId, testClientId, resource: resourceUrl, scope }, parts.clients));
+  if (!authenticator) throw new Error('The server needs to know who signed in.');
   const toolbox = createAssistantToolbox({ apiBaseUrl: config.apiBaseUrl, fetcher, now });
   const deps = { access, controls, tokens, toolbox, store, records, now, newId: () => ulid(), appOrigin: new URL(resourceUrl).origin };
   const mcp = createMembersMcp({
@@ -62,7 +67,7 @@ export const buildApp = (config: Config, parts: AppParts): ServiceApp => {
   });
   registerMcpRoutes(app, {
     resource: { url: resourceUrl, issuer: `https://cognito-idp.${userPoolId.split('_')[0]}.amazonaws.com/${userPoolId}`, scope },
-    authenticator: parts.authenticator ?? new CognitoMemberAuthenticator({ userPoolId, clients, testClientId, resource: resourceUrl, scope }),
+    authenticator,
     mcp,
   });
   return app;

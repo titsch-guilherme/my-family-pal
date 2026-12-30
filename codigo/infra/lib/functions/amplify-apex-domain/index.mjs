@@ -1,7 +1,7 @@
 // Custom domain of an Amplify app whose DNS zone is in another account (prod on the apex of `mfp-shared`, ADR-0003).
 // `AWS::Amplify::Domain` only writes records in a zone of its own account, so this provider (CDK Provider framework:
 // onEvent + isComplete) creates the domain association with an Amplify-managed certificate, then writes the
-// certificate validation CNAME and the apex/www records in the apex zone through `mfp-dns-prod-writer`, and completes
+// certificate validation CNAME and the records of the names (apex and www, or admin) in the apex zone through `mfp-dns-prod-writer`, and completes
 // when the domain is AVAILABLE. Deleting removes the association and its records. Uses the SDK of the Lambda runtime.
 import { AmplifyClient, CreateDomainAssociationCommand, DeleteDomainAssociationCommand, GetDomainAssociationCommand, UpdateDomainAssociationCommand } from '@aws-sdk/client-amplify';
 import { ChangeResourceRecordSetsCommand, ListHostedZonesByNameCommand, Route53Client } from '@aws-sdk/client-route-53';
@@ -10,8 +10,8 @@ import { recordSets } from './records.mjs';
 
 const amplify = new AmplifyClient({});
 const props = (event) => {
-  const { AppId, DomainName, BranchName, Prefixes, WriterRoleArn } = event.ResourceProperties;
-  return { appId: AppId, domain: DomainName, branch: BranchName, prefixes: Prefixes ?? [''], role: WriterRoleArn };
+  const { AppId, DomainName, ZoneName, BranchName, Prefixes, WriterRoleArn } = event.ResourceProperties;
+  return { appId: AppId, domain: DomainName, zone: ZoneName ?? DomainName, branch: BranchName, prefixes: Prefixes ?? [''], role: WriterRoleArn };
 };
 
 const route53 = async (role) => {
@@ -26,10 +26,10 @@ const zoneId = async (client, domain) => {
   return zone.Id;
 };
 
-const change = async (role, domain, action, sets) => {
+const change = async (role, zone, action, sets) => {
   if (sets.length === 0) return;
   const client = await route53(role);
-  const HostedZoneId = await zoneId(client, domain);
+  const HostedZoneId = await zoneId(client, zone);
   for (const set of sets) {
     try {
       await client.send(new ChangeResourceRecordSetsCommand({ HostedZoneId, ChangeBatch: { Changes: [{ Action: action, ResourceRecordSet: set }] } }));
@@ -54,7 +54,7 @@ export const onEvent = async (event) => {
   if (event.RequestType === 'Delete') {
     const current = await get(p.appId, p.domain);
     if (current) {
-      await change(p.role, p.domain, 'DELETE', recordSets(current, p.domain));
+      await change(p.role, p.zone, 'DELETE', recordSets(current, p.domain));
       await amplify.send(new DeleteDomainAssociationCommand({ appId: p.appId, domainName: p.domain }));
     }
     return { PhysicalResourceId };
@@ -76,7 +76,7 @@ export const isComplete = async (event) => {
   if (!current) throw new Error(`Domain association ${p.domain} disappeared`);
   if (current.domainStatus === 'FAILED') throw new Error(`Amplify domain ${p.domain} failed: ${current.statusReason ?? 'no reason'}`);
   // UPSERT is idempotent: the records are written as soon as Amplify shows them and kept while it verifies.
-  await change(p.role, p.domain, 'UPSERT', recordSets(current, p.domain));
+  await change(p.role, p.zone, 'UPSERT', recordSets(current, p.domain));
   console.log(JSON.stringify({ level: 'INFO', message: 'amplify domain status', domain: p.domain, status: current.domainStatus }));
   // The Provider framework only accepts `Data` together with `IsComplete: true`.
   return current.domainStatus === 'AVAILABLE' ? { IsComplete: true, Data: { Status: current.domainStatus } } : { IsComplete: false };

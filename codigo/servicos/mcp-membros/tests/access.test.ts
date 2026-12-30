@@ -69,6 +69,14 @@ describe('access to the server, on every call', () => {
     expect(world.services.received).toEqual([]);
   });
 
+  it('[RF-IA-MCP-010] C03 Período terminado: says where the person allows this client', async () => {
+    const world = makeWorld();
+    const client = await connect(world);
+    world.access.set('guilherme', { state: 'approval_required' });
+    expect(await call(client, 'get_food_diary', { date: '2026-12-28' })).toMatchObject({ code: 'client_approval_required', nextStep: 'open-app', openInApp: { url: 'http://localhost:4030/app/assistant/mcp' } });
+    expect(world.services.received).toEqual([]);
+  });
+
   it.each(['[RF-IA-MCP-003] C04 Voltar atrás', '[RF-IA-MCP-007] C02 Desconectar'])('%s: an ended connection has to sign in again', async () => {
     const access = new Map<string, Access>([['phone', { state: 'ended' }]]);
     const world = makeWorld({}, { access: { check: ({ connectionId }) => Promise.resolve(access.get(connectionId) ?? { state: 'granted', familyId: 'f1' }) } });

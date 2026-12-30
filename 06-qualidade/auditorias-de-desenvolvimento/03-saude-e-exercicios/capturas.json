@@ -10594,8 +10594,8 @@
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:07",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -13498,8 +13498,8 @@
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:21",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14737,8 +14737,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "fdeefaf190",
-      "capturado_em": "2026-12-28T01:48:17",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -15131,8 +15131,8 @@
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:28",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -15371,8 +15371,8 @@
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:29",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -15539,8 +15539,8 @@
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:29",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -15707,8 +15707,8 @@
       "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
       "roteiro": "execucao-treino-ultimo",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:30",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21611,8 +21611,8 @@
       "descricao": "Corrigir uma série no resumo",
       "roteiro": "resumo-treino-corrigir",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:17:58",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21947,8 +21947,8 @@
       "descricao": "Concluir com séries por fazer",
       "roteiro": "resumo-treino-incompleto",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:18:01",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -22821,8 +22821,8 @@
       "descricao": "Última página com séries por fazer",
       "roteiro": "resumo-treino-por-fazer",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:18:06",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23005,8 +23005,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:18:06",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -23227,8 +23227,8 @@
       "descricao": "Treino salvo",
       "roteiro": "resumo-treino-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "5850f88a3a",
-      "capturado_em": "2026-12-27T22:18:07",
+      "sha": "af6a6e084b",
+      "capturado_em": "2026-12-28T07:38:26",
       "origem": "swift-snapshot-testing"
     },
     {

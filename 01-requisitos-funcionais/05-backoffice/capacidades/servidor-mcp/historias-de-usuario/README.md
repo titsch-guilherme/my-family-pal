@@ -39,9 +39,9 @@ Cenário: Token de outro lugar
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Conectar | — | admin, mcp | — | — | cliente MCP real fora do E2E; o login no navegador é o do backoffice |
+| C01 Conectar | — | mcp | — | — | cliente MCP real fora do E2E; o login no navegador é o do backoffice |
 | C02 Sem token | — | mcp | — | — | — |
-| C03 Cliente não cadastrado | mcp | mcp | admin | — | — |
+| C03 Cliente não cadastrado | mcp | mcp | — | — | — |
 | C04 Token de outro lugar | mcp | mcp | — | — | — |
 
 ### RF-BKO-MCP-002 — Toda operação do backoffice é uma ferramenta

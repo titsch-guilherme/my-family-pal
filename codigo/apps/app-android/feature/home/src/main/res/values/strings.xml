@@ -63,6 +63,8 @@
     <string name="home_notice_draft_menu_action">Review menu</string>
     <string name="home_notice_no_menu">There\'s no menu for this week yet</string>
     <string name="home_notice_no_menu_action">Generate menu</string>
+    <string name="home_notice_mcp_request">%1$s is using your account</string>
+    <string name="home_notice_mcp_request_action">See request</string>
     <string name="home_notice_failed_invite">The invite for %1$s wasn\'t delivered</string>
     <string name="home_notice_failed_invite_action">View invite</string>
     <string name="home_meal_load_error">Couldn\'t load the meal</string>

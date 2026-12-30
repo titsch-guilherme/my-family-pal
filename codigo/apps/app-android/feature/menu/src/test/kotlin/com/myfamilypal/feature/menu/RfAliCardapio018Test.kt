@@ -50,6 +50,19 @@ class RfAliCardapio018Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-018) C01 em outra semana enquanto gera - ela aparece como está, e o fim só avisa`() {
+        val s = asking()
+        s.tap("Semana anterior")
+        s.exists("7 a 13 de dezembro · aprovado")
+        slow.answer.complete(null)
+        s.idle()
+        s.exists("Cardápio de 14 a 20 dez gerado", substring = true)
+        s.tap("Próxima semana")
+        s.exists("14 a 20 de dezembro · rascunho")
+        s.absent("Ver agora")
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-018) C01 a ordem é sorteada, começa pelo caderno de receitas e passa por todas as frases`() {
         val orders = List(20) { phraseOrder() }
         orders.forEach { order ->

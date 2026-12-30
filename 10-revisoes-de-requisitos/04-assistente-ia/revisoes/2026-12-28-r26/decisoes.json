@@ -1,0 +1,75 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-28-r26",
+  "gerado_em": "2026-12-28T16:19:33",
+  "exportado_em": "2026-12-28T16:20:06Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Respondido em mensagens na thread 'Implementar o MCP para membros', em 2026-12-28, ao cartão que pedia para aprovar as telas e as regras: 16:19 UTC 'Por 24hrs' e 'E tudo, escrita e leitura'; 16:20 UTC 'Telas aprovadas'. Ele viu as imagens com 15 minutos; o tempo foi trocado por 24 horas nos textos, como pediu. Escolhas da thread, não dele: o pedido espera mais 7 dias depois do período. O ADR-0093 não estava no cartão e fica sem decisão.",
+  "itens": {
+    "RF:RF-IA-MCP-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8dfab25b38f38a38",
+      "tipo": "RF",
+      "id": "RF-IA-MCP-002",
+      "titulo": "Conectar um cliente de IA com a conta do app"
+    },
+    "RF:RF-IA-MCP-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "469ac55091b01624",
+      "tipo": "RF",
+      "id": "RF-IA-MCP-010",
+      "titulo": "Permitir cada cliente de IA na primeira conexão"
+    },
+    "CAP:acesso-por-mcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9225257831ecd1d8",
+      "tipo": "CAP",
+      "id": "CAP-IA-MCP",
+      "titulo": "acesso-por-mcp"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1649200a7f90338f",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "58c4701909ff75d3",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "CT:RF-IA-MCP-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "711a3d3180bcc2d3",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-002 · casos de teste",
+      "titulo": "Conectar um cliente de IA com a conta do app"
+    },
+    "CT:RF-IA-MCP-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b4fb117807975aa",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-010 · casos de teste",
+      "titulo": "Permitir cada cliente de IA na primeira conexão"
+    },
+    "TELA:assistente-ia/ConexaoMcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a363874904e08d73",
+      "tipo": "TELA",
+      "id": "assistente-ia/ConexaoMcp",
+      "titulo": "Conectar outra IA"
+    }
+  }
+}

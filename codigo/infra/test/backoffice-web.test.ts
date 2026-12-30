@@ -5,7 +5,9 @@ import { Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
 import type { EnvConfig } from '../envs/_schema.ts';
 import { dev } from '../envs/dev.ts';
+import { prod } from '../envs/prod.ts';
 import { BackofficeWebStack } from '../lib/backoffice-web-stack.ts';
+import { recordSets } from '../lib/functions/amplify-apex-domain/records.mjs';
 
 const config: EnvConfig = { ...dev, account: '111111111111' };
 const { backoffice } = config;
@@ -59,5 +61,21 @@ describe('dashboard of the backoffice', () => {
     expect(publish).toHaveLength(1);
     expect(publish[0]).toContain('startDeployment');
     expect(publish[0]).toContain('main-v1');
+  });
+
+  it('in prod writes the records of admin in the apex zone of mfp-shared, with the writer role', () => {
+    const writerRoleArn = 'arn:aws:iam::222222222222:role/mfp-dns-prod-writer';
+    const apex = Template.fromStack(
+      new BackofficeWebStack(new App(), 'web', { ...prod, account: config.account }, prod.backoffice!, {
+        env: { account: config.account, region: config.region },
+        domain: 'admin.my-family-pal.com',
+        apexZone: { name: 'my-family-pal.com', writerRoleArn },
+        version: 'v1',
+      }),
+    );
+    // Amplify cannot write in a zone of another account: this resource would wait for its certificate forever.
+    apex.resourceCountIs('AWS::Amplify::Domain', 0);
+    apex.hasResourceProperties('Custom::AmplifyApexDomain', { DomainName: 'admin.my-family-pal.com', ZoneName: 'my-family-pal.com', Prefixes: [''], WriterRoleArn: writerRoleArn });
+    expect(recordSets({ subDomains: [{ dnsRecord: ' CNAME d111.cloudfront.net' }] }, 'admin.my-family-pal.com')).toMatchObject([{ Name: 'admin.my-family-pal.com', Type: 'A' }]);
   });
 });

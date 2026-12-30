@@ -29,7 +29,7 @@ export const createMcpTokenIssuer = ({ repo, clock, signer, place, noticeVersion
     const user = await repo.getUser(userId);
     const family = user?.familyId ? await repo.getFamily(user.familyId) : undefined;
     const member = family?.members.find((each) => each.memberId === user?.memberId);
-    if (!member?.role || !family || admitMcpLogin(user, family, signIn, noticeVersion).state !== 'granted' || !isMcpClientKnown(user, signIn.connectionId)) {
+    if (!member?.role || !family || admitMcpLogin(user, family, signIn, noticeVersion, clock.now()).state !== 'granted' || !isMcpClientKnown(user, signIn.connectionId)) {
       throw new ForbiddenError('This login has no access to the MCP.', 'mcp-access-not-granted');
     }
     const text = mcpTokenText(place, { userId, familyId: family.familyId, role: member.role, clientName: signIn.clientName, writes }, clock.now());

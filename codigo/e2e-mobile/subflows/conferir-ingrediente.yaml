@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "conferir um ingrediente do prato no diário"
+---
+# Embaixo do prato, no diário. No Android o nome, a quantidade e as calorias são textos da mesma linha; no iPhone a linha é
+# um texto só. env: NOME, QUANTIDADE ("80 g") e KCAL ("290 kcal").
+- scrollUntilVisible:
+    element: "(.*, )?${NOME}(, .*)?"
+    direction: DOWN
+    centerElement: true
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: conferir-linha.yaml
+          env:
+            LINHA: ${NOME}
+            VALOR: ${QUANTIDADE}
+      - runFlow:
+          file: conferir-linha.yaml
+          env:
+            LINHA: ${NOME}
+            VALOR: ${KCAL}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "(.*, )?${NOME}, ${QUANTIDADE}, ${KCAL}(, .*)?"

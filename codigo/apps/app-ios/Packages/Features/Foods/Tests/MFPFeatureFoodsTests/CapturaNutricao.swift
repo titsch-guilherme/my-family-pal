@@ -64,7 +64,9 @@ enum Captura {
 
     /// `secao`: a seção de Alimentação da tela (0 Diário, 1 Cardápio, 2 Receitas, 3 Alimentos), em destaque na gaveta.
     /// `rolarAte`: the field whose label stops in the middle of the screen, as `rolar_ate` of the roteiro does in the prototype.
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil, rolarAte: ((UITextField) -> Bool)? = nil,
+    /// `rolarAteAltura`: the same for what is this many points from the top of the screen before it scrolls, by size. SwiftUI
+    /// has no view for a text, and in a package test the accessibility tree does not go inside a scroll view.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil, rolarAte: ((UITextField) -> Bool)? = nil, rolarAteAltura: [Tamanho: CGFloat]? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
         // The family of the prototype is in Brazil: times read in São Paulo ("às 7:42"), whatever the Mac's time zone.
         setenv("TZ", "America/Sao_Paulo", 1); tzset(); NSTimeZone.resetSystemTimeZone()
@@ -109,8 +111,16 @@ enum Captura {
                 // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda. Com `rolarAte`, repete
                 // até o rótulo parar no lugar.
                 var imagem = UIImage(), falta: CGFloat = 0
-                for vez in 0..<(rolarAte == nil ? 2 : 6) {
-                    if vez > 0, let rolarAte {
+                let altura = rolarAteAltura?[tamanho]
+                var noConteudo: CGFloat?
+                for vez in 0..<(rolarAte == nil && altura == nil ? 2 : 6) {
+                    if vez > 0, let altura {
+                        let rolagem = try rolagemDoConteudo(vc.view)
+                        let y = noConteudo ?? rolagem.convert(CGPoint(x: 0, y: altura), from: vc.view).y
+                        noConteudo = y
+                        falta = rolar(rolagem, tela: tamanho.tela, centro: rolagem.convert(CGPoint(x: 0, y: y), to: vc.view).y)
+                        if vez > 1, abs(falta) < 1 { break }
+                    } else if vez > 0, let rolarAte {
                         falta = try rolar(vc.view, tela: tamanho.tela, ate: rolarAte)
                         if vez > 1, abs(falta) < 1 { break }
                     }
@@ -138,12 +148,23 @@ enum Captura {
         while let v = pai, !(v is UIScrollView) { pai = v.superview }
         let rolagem = try #require(pai as? UIScrollView)
         // The label is above the 48 pt box, 6 pt apart, and is 18 pt high: its center is 39 pt above the center of the box.
-        let rotulo = campo.convert(CGPoint(x: 0, y: campo.bounds.midY), to: raiz).y - 39
+        return rolar(rolagem, tela: tela, centro: campo.convert(CGPoint(x: 0, y: campo.bounds.midY), to: raiz).y - 39)
+    }
+
+    /// Scrolls what is at `centro`, in the view of the image, to the middle of `tela` and returns how far it was.
+    private static func rolar(_ rolagem: UIScrollView, tela: CGSize, centro: CGFloat) -> CGFloat {
         let fim = max(0, rolagem.contentSize.height + rolagem.adjustedContentInset.bottom - rolagem.bounds.height)
         let antes = rolagem.contentOffset.y
-        rolagem.contentOffset.y = min(max(antes + rotulo - tela.height / 2, -rolagem.adjustedContentInset.top), fim)
+        rolagem.contentOffset.y = min(max(antes + centro - tela.height / 2, -rolagem.adjustedContentInset.top), fim)
         // At either end of the content there is nothing more to scroll, as in the browser.
         return rolagem.contentOffset.y - antes
+    }
+
+    private static func rolagens(_ v: UIView) -> [UIScrollView] { ((v as? UIScrollView).map { [$0] } ?? []) + v.subviews.flatMap(rolagens) }
+
+    /// The scroll of the screen's content: the tallest one (the side navigation of `large` scrolls too).
+    private static func rolagemDoConteudo(_ raiz: UIView) throws -> UIScrollView {
+        try #require(rolagens(raiz).max { $0.contentSize.height < $1.contentSize.height })
     }
 }
 #endif
