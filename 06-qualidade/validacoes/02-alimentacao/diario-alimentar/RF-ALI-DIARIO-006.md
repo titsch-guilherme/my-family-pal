@@ -82,6 +82,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E13 | passou |
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | and |  |  |  |  |  |
+| C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
+| C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web |  |  |  |  |  |
 
 ## 2. Execuções
 
