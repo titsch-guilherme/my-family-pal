@@ -67,6 +67,11 @@ const actions = (s: Statement) => (Array.isArray(s.Action) ? s.Action : [s.Actio
 /** Routes with no authorizer: sign-in and token handler, invite preview, flags, waitlist; dev adds the E2E test accounts. */
 const PUBLIC_ROUTES = {
   prod: [
+    // The two MCP servers check the token themselves: their 401 says where to sign in (ADR-0062, ADR-0084).
+    'ANY /mcp',
+    'ANY /mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
     'GET /api/family/v1/queries/GetFeatureFlags',
     'GET /api/family/v1/queries/GetInvitePreview',
     // The open copy of the branded products (RN-IDF-SOBRE-009).
@@ -83,11 +88,6 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
-    // The two MCP servers check the token themselves: their 401 says where to sign in (ADR-0062, ADR-0084).
-    'ANY /mcp',
-    'ANY /mcp',
-    'GET /.well-known/oauth-protected-resource/mcp',
-    'GET /.well-known/oauth-protected-resource/mcp',
     'POST /api/auth/v1/session',
     'POST /api/backoffice/v1/commands/CreateTestOperator',
     'POST /api/backoffice/v1/commands/DeleteTestOperator',
@@ -114,8 +114,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
 
   it('synthesizes with cdk-nag and has the service stacks', () => {
     expect(services.map((s) => s.name.replace(`mfp-${env}-`, '')).sort()).toEqual([
-      // Only in dev until the assistant opens in prod.
-      ...(env === 'dev' ? ['svc-agente'] : []),
+      'svc-agente',
       'svc-alimentacao',
       'svc-identidade-familia',
       'svc-lista-de-espera',
@@ -153,8 +152,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(routes.filter((r) => r.auth === 'JWT').length).toBeGreaterThan(5);
   });
 
-  it.runIf(env === 'dev')('svc-agente: streams the answers and refuses who has no session or scope', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('svc-agente: streams the answers and refuses who has no session or scope', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const methods = ofType(stack, 'AWS::ApiGateway::Method').map(([, { Properties: p }]) => p as Record<string, unknown> & { Integration: Record<string, unknown> });
     const open = methods.filter((m) => m['AuthorizationType'] === 'NONE');
     expect(new Set(open.map((m) => `${String(m['HttpMethod'])} ${String(m.Integration['Type'])}`))).toEqual(new Set(['OPTIONS MOCK']));
@@ -173,19 +172,19 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(chat[1].Properties?.['Timeout']).toBe(150);
   });
 
-  it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('svc-agente: reaches its own table and nothing of the other services', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     // The operators' side has a case of its own.
     const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')) && !s.id.startsWith('Admin'));
     expect(tables.length).toBeGreaterThan(0);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
-      expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
+      expect(new Set(JSON.stringify(table.Resource).match(/mfp-(?:dev|prod)-[a-z-]+/g))).toEqual(new Set([`mfp-${env}-svc-agente-data`]));
     }
   });
 
-  it.runIf(env === 'dev')('svc-agente: no function reads what a person sent to the team (ADR-0053 §5)', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('svc-agente: no function reads what a person sent to the team (ADR-0053 §5)', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const onCopies = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('SharedTable') && actions(s).some((action) => action.startsWith('dynamodb:')));
     const reads = onCopies.filter((s) => !actions(s).every((action) => ['dynamodb:PutItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'].includes(action)));
     // The answers and the erasure of a deleted account look for the copies to delete.
@@ -203,8 +202,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(writesOfOne[0]!.Condition).toEqual({ StringEqualsIfExists: { 'dynamodb:ReturnValues': 'NONE' } });
   });
 
-  it.runIf(env === 'dev')('svc-agente: a photo is private, short-lived and only of the chat (ADR-0055)', () => {
-    const data = services.concat(stacks).find((s) => s.name === 'mfp-dev-svc-agente-data')!;
+  it('svc-agente: a photo is private, short-lived and only of the chat (ADR-0055)', () => {
+    const data = services.concat(stacks).find((s) => s.name === `mfp-${env}-svc-agente-data`)!;
     const [[, photos], ...others] = ofType(data, 'AWS::S3::Bucket') as [[string, Resource]];
     expect(others).toEqual([]);
     expect(photos.Properties).toMatchObject({
@@ -216,7 +215,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(photos.Properties).not.toHaveProperty('VersioningConfiguration');
     expect(JSON.stringify(photos.Properties?.['CorsConfiguration'])).not.toContain('"*"');
 
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const reach = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('s3:')));
     expect(reach.map((s) => [s.id.startsWith('ChatServiceRole'), actions(s)])).toEqual([
       [true, ['s3:PutObject', 's3:GetObject', 's3:DeleteObject']],
@@ -225,7 +224,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       [false, ['s3:PutObject']],
     ]);
     expect(JSON.stringify(reach[0]?.Resource)).toContain('/photos/*');
-    expect(JSON.stringify(ofType(stack, 'AWS::Lambda::Function'))).toContain('"DEPENDENT_PHOTOS":"true"');
+    // Off in prod (RN-IA-CONVERSA-024).
+    expect(JSON.stringify(ofType(stack, 'AWS::Lambda::Function')).includes('"DEPENDENT_PHOTOS":"true"')).toBe(env === 'dev');
     // The other wildcards of the function are the ones of the tracing and of the environment key.
     const wild = statements(stack).filter((s) => s.id.startsWith('ChatServiceRole') && JSON.stringify(s.Resource).includes('*'));
     expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
@@ -239,8 +239,6 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     // The operators' batches have a bucket of their own (RF-BKO-CATBASE), so only the load bucket counts here.
     const reach = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('load-artifacts'));
     const functions = ofType(stack, 'AWS::Lambda::Function').filter(([id]) => id.startsWith('BrandedCatalogLoad'));
-    // The operators have no functions in prod yet.
-    const here = (name: string) => env === 'dev' || !/^(Admin|Management|BaseFoodRecipes|FoodSuggestions)/.test(name);
     expect(branded).toHaveLength(1);
     expect(branded[0]).not.toHaveProperty('StreamSpecification');
     expect(functions).toHaveLength(1);
@@ -248,21 +246,19 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       ['AdminQuery', ['s3:GetObject']],
       ['BrandedCatalogLoad', ['s3:GetObject']],
       ['Query', ['s3:GetObject']],
-    ].filter(([name]) => here(String(name))));
+    ]);
     for (const s of reach) expect(JSON.stringify(s.Resource)).toContain('/alimentos-de-marca/*');
     // Whoever reads the ingredients of a family's records finds the branded ones too, and a branded code is no suggestion.
     const readers = ofType(stack, 'AWS::Lambda::Function').filter(([, r]) => JSON.stringify(r.Properties?.['Environment'] ?? {}).includes('BRANDED_TABLE_NAME')).map(([id]) => id.replace(/[0-9A-F]{8}$/, ''));
-    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'FoodSuggestions', 'ManagementCommand', 'ManagementQuery', 'Query'].filter(here));
+    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'FoodSuggestions', 'ManagementCommand', 'ManagementQuery', 'Query']);
     const collects = statements(stack).filter((s) => /^(FoodSuggestions|Management)/.test(s.id) && JSON.stringify(s.Resource).includes('Branded'));
-    expect(collects.length > 0).toBe(env === 'dev');
+    expect(collects.length).toBeGreaterThan(0);
     expect(collects.flatMap(actions).filter((action) => WRITE_ACTIONS.includes(action))).toEqual([]);
   });
 
   it('RNF-ESCAL-005: the public API takes the requests per second of its environment', () => {
     const stages = ofType(stacks.find((s) => s.name === `mfp-${env}-api`)!, 'AWS::ApiGatewayV2::Stage');
-    expect(stages.map(([, r]) => r.Properties?.['DefaultRouteSettings'])).toEqual([
-      env === 'dev' ? { ThrottlingBurstLimit: 200, ThrottlingRateLimit: 100 } : { ThrottlingBurstLimit: 50, ThrottlingRateLimit: 20 },
-    ]);
+    expect(stages.map(([, r]) => r.Properties?.['DefaultRouteSettings'])).toEqual([{ ThrottlingBurstLimit: 200, ThrottlingRateLimit: 100 }]);
   });
 
   it('RN-IDF-SOBRE-009: the public file of ~46 MB has a low limit of its own, where there are branded products', () => {
@@ -271,8 +267,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(limit).toEqual([{ ThrottlingBurstLimit: 5, ThrottlingRateLimit: 0.1 }]);
   });
 
-  it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('svc-agente: calls one model, through its US profile, always with the content filter', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const calls = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('bedrock:')));
     const text = JSON.stringify(calls);
     expect(text).not.toContain('*');
@@ -280,7 +276,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const direct = calls.filter((s) => JSON.stringify(s.Resource).includes('foundation-model'));
     expect(direct).toMatchObject([{ Condition: { StringEquals: { 'bedrock:InferenceProfileArn': expect.stringContaining('inference-profile/us.anthropic.') } } }]);
 
-    const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === 'mfp-dev-agente-chat')!;
+    const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === `mfp-${env}-agente-chat`)!;
     expect(chat['Environment'].Variables).toMatchObject({ MODEL_ID: expect.stringMatching(/^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
     const [[, guardrail]] = ofType(stack, 'AWS::Bedrock::Guardrail') as [[string, Resource]];
     const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string; InputModalities?: string[] }[]; ContentFiltersTierConfig: unknown };
@@ -290,21 +286,21 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
   });
 
-  it.runIf(env === 'dev')('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const [, filter] = ofType(stack, 'AWS::Logs::MetricFilter')[0]!;
     expect(filter.Properties).toMatchObject({ FilterPattern: '{ $.event = "proposal.not_undone" }', MetricTransformations: [{ MetricName: 'ProposalNotUndone', MetricValue: '1' }] });
     expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
   });
 
-  it.runIf(env === 'dev')('svc-agente: a deleted account or family, and no other event, reaches the erasure of the history', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('svc-agente: a deleted account or family, and no other event, reaches the erasure of the history', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const rules = ofType(stack, 'AWS::Events::Rule').filter(([id]) => !/^(DataExport|McpActionRecorded)/.test(id));
     expect(rules.map(([, rule]) => rule.Properties?.['EventPattern'])).toEqual([{ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] }]);
   });
 
-  it.runIf(env === 'dev').each(['svc-alimentacao', 'svc-saude', 'svc-tarefas-e-calendario', 'svc-agente'])('[RF-BKO-ACAO-007] %s: writes its part of an export, and only reads its own tables', (service) => {
-    const stack = services.find((s) => s.name === `mfp-dev-${service}`)!;
+  it.each(['svc-alimentacao', 'svc-saude', 'svc-tarefas-e-calendario', 'svc-agente'])('[RF-BKO-ACAO-007] %s: writes its part of an export, and only reads its own tables', (service) => {
+    const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
     const [[, rule]] = ofType(stack, 'AWS::Events::Rule').filter(([id]) => id.startsWith('DataExport')) as [[string, Resource]];
     expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserDataExportRequested.' }] });
     const reach = statements(stack).filter((s) => s.id.startsWith('DataExportServiceRole') && actions(s).some((action) => /^(s3|dynamodb):/.test(action)));
@@ -313,8 +309,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(JSON.stringify(reach[1]?.Resource)).not.toContain('*');
   });
 
-  it.runIf(env === 'dev')('[RF-BKO-ACAO-007] the files of the exports are private and last little more than the 7 days', () => {
-    const data = services.concat(stacks).find((s) => s.name === 'mfp-dev-svc-identidade-familia-data')!;
+  it('[RF-BKO-ACAO-007] the files of the exports are private and last little more than the 7 days', () => {
+    const data = services.concat(stacks).find((s) => s.name === `mfp-${env}-svc-identidade-familia-data`)!;
     const [[, bucket]] = ofType(data, 'AWS::S3::Bucket') as [[string, Resource]];
     expect(bucket.Properties).toMatchObject({
       LifecycleConfiguration: { Rules: [{ ExpirationInDays: 8, Status: 'Enabled' }] },
@@ -324,10 +320,10 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(bucket.Properties).not.toHaveProperty('VersioningConfiguration');
   });
 
-  it.runIf(env === 'dev')('svc-agente: the operators reach the counts and the settings, never a conversation, and the chat cannot change the settings', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('svc-agente: the operators reach the counts and the settings, never a conversation, and the chat cannot change the settings', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const keys = (statement: Statement): string => JSON.stringify(statement.Condition ?? 'every key');
-    const onTable = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('mfp-dev-svc-agente-data'));
+    const onTable = statements(stack).filter((s) => JSON.stringify(s.Resource).includes(`mfp-${env}-svc-agente-data`));
     const operators = onTable.filter(({ id }) => id.startsWith('Admin'));
     for (const statement of operators) {
       if (JSON.stringify(statement.Resource).includes('/index/')) expect(JSON.stringify(statement.Resource)).toContain('/index/byMonth');
@@ -339,13 +335,13 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(denied.map((s) => [s.id.startsWith('Chat'), keys(s)])).toEqual([[true, '{"ForAnyValue:StringLike":{"dynamodb:LeadingKeys":["SETTINGS*"]}}']]);
   });
 
-  it('mcp-membros: only where the login of the AI clients is', () => {
-    expect(stacks.some((s) => s.name === `mfp-${env}-mcp-membros`)).toBe(env === 'dev');
-    expect(JSON.stringify(stacks)).toMatch(env === 'dev' ? /MCP_SERVER_URL/ : /^(?!.*(MCP_SERVER_URL|McpGate|McpToken|McpActions|McpControls))/s);
+  it('mcp-membros: in both environments, with the gate of the token', () => {
+    expect(stacks.some((s) => s.name === `mfp-${env}-mcp-membros`)).toBe(true);
+    expect(JSON.stringify(stacks)).toMatch(/MCP_SERVER_URL/);
   });
 
-  it.runIf(env === 'dev')('[RF-IA-MCP-002] C03 O token do cliente não abre o resto: the services take the token of the server on an API apart', () => {
-    const stack = stacks.find((s) => s.name === 'mfp-dev-mcp-membros')!;
+  it('[RF-IA-MCP-002] C03 O token do cliente não abre o resto: the services take the token of the server on an API apart', () => {
+    const stack = stacks.find((s) => s.name === `mfp-${env}-mcp-membros`)!;
     const [[authorizerId, authorizer], ...others] = ofType(stack, 'AWS::ApiGatewayV2::Authorizer') as [[string, Resource]];
     expect(others).toEqual([]);
     // Kept, the answer about one operation would be given to the others of the same route.
@@ -357,8 +353,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(routes.filter(({ own }) => !own).map(({ key }) => key).sort()).toEqual(['ANY /mcp', 'GET /.well-known/oauth-protected-resource/mcp']);
   });
 
-  it.runIf(env === 'dev')('mcp-membros: reaches its own table, three functions and the bus, and cannot sign', () => {
-    const stack = stacks.find((s) => s.name === 'mfp-dev-mcp-membros')!;
+  it('mcp-membros: reaches its own table, three functions and the bus, and cannot sign', () => {
+    const stack = stacks.find((s) => s.name === `mfp-${env}-mcp-membros`)!;
     const reach = statements(stack).map((s) => [actions(s), JSON.stringify(s.Resource)] as const);
     const of = (prefix: string) => reach.filter(([names]) => names.some((name) => name.startsWith(prefix)));
     expect(of('dynamodb:')).toEqual([[['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem'], expect.stringMatching(/^{"Fn::GetAtt":\["Table/)]]);
@@ -368,7 +364,9 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(functions).not.toContain('*');
     expect(statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map((s) => s.Condition)).toEqual([{ StringEquals: { 'events:source': 'mfp/mcp-membros' } }]);
     expect(of('kms:').flatMap(([names]) => names)).not.toContain('kms:Sign');
-    expect([...of('cognito-idp:'), ...of('bedrock:'), ...of('s3:')]).toEqual([]);
+    // Of the pool, only the name and the callbacks each AI client registered (ADR-0093).
+    expect(of('cognito-idp:').map(([names]) => names)).toEqual([['cognito-idp:DescribeUserPoolClient']]);
+    expect([...of('bedrock:'), ...of('s3:')]).toEqual([]);
   });
 
   it('[RF-IA-MCP-009] the E2E of the MCP reads its key and its client, only from the Environment of this account', () => {
@@ -383,8 +381,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     }
   });
 
-  it.runIf(env === 'dev')('DEC-2453: one function signs the token for the services, and another only reads the public key', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-identidade-familia')!;
+  it('DEC-2453: one function signs the token for the services, and another only reads the public key', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-identidade-familia`)!;
     const [[keyId, key], ...others] = ofType(stack, 'AWS::KMS::Key') as [[string, Resource]];
     expect(others).toEqual([]);
     expect(key.Properties).toMatchObject({ KeySpec: 'RSA_2048', KeyUsage: 'SIGN_VERIFY' });
@@ -398,8 +396,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(gate.map((s) => [actions(s), s.Condition])).toEqual([[['dynamodb:PutItem'], { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['USER#*'] } }]]);
   });
 
-  it.runIf(env === 'dev')('[RF-IA-MCP-006] C01 Ação com o nome do cliente: the record comes by a queue, from this server only, to the log of the actions', () => {
-    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+  it('[RF-IA-MCP-006] C01 Ação com o nome do cliente: the record comes by a queue, from this server only, to the log of the actions', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const rules = ofType(stack, 'AWS::Events::Rule').filter(([id]) => id.startsWith('McpActionRecorded'));
     expect(rules.map(([, r]) => r.Properties?.['EventPattern'])).toEqual([{ source: ['mfp/mcp-membros'], 'detail-type': [{ prefix: 'mfp.mcp.MemberActionRecorded.' }] }]);
     const queue = ofType(stack, 'AWS::SQS::Queue').find(([id]) => id.startsWith('McpActionsQueue'))!;
@@ -413,13 +411,15 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it('the web origin sends the MCP server and its metadata to the API before any page', () => {
     const [[, amplify]] = ofType(stacks.find((s) => s.name === `mfp-${env}-preview`)!, 'AWS::Amplify::App') as [[string, Resource]];
     const sources = (amplify.Properties?.['CustomRules'] as Array<{ Source: string; Status: string }>).map(({ Source, Status }) => `${Source} ${Status}`);
-    expect(sources.slice(0, env === 'dev' ? 4 : 2)).toEqual(['/api/<*> 200', ...(env === 'dev' ? ['/mcp 200', '/.well-known/oauth-protected-resource/mcp 200'] : []), '/invite/<*> 200']);
+    expect(sources.slice(0, 4)).toEqual(['/api/<*> 200', '/mcp 200', '/.well-known/oauth-protected-resource/mcp 200', '/invite/<*> 200']);
   });
 
-  it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {
-    const preview = stacks.find((s) => s.name === 'mfp-dev-preview')!;
+  it('the web origin lets the web-app call the API of the assistant', () => {
+    const preview = stacks.find((s) => s.name === `mfp-${env}-preview`)!;
     const [[, amplify]] = ofType(preview, 'AWS::Amplify::App') as [[string, Resource]];
-    expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid[^;]*mfp-dev-agente-photos-444444444444\.s3\.us-east-1/i);
+    expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(
+      new RegExp(`connect-src[^;]*dataplane[^;]*mfp${env}agentapiid[^;]*mfp-${env}-agente-photos-\\d{12}\\.s3\\.us-east-1`, 'i'),
+    );
   });
 
   it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
@@ -435,36 +435,32 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     },
   );
 
-  it('RN-BKO-CATBASE-001: the operators reach only the base catalog of the nutrition tables, where there is a backoffice', () => {
+  it('RN-BKO-CATBASE-001: the operators reach only the base catalog of the nutrition tables', () => {
     const tables = statements(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!).filter((s) => /^(Management|CatalogBatch)/.test(s.id) && /WriteTable|ReadTable/.test(JSON.stringify(s.Resource)));
     const reach = tables.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s), s.Condition]);
     const partitions = (...keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } });
-    expect(reach).toEqual(
-      env === 'dev'
-        ? [
-            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
-            ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
-            ['CatalogBatch', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*')],
-          ]
-        : [],
-    );
+    expect(reach).toEqual([
+      ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
+      ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
+      ['CatalogBatch', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*')],
+    ]);
   });
 
   it('RF-BKO-CATBASE-002: the files of the batches are private, kept for 30 days and sent only from the dashboard', () => {
     const buckets = ofType(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!, 'AWS::S3::Bucket');
-    expect(buckets).toHaveLength(env === 'dev' ? 1 : 0);
+    expect(buckets).toHaveLength(1);
     for (const [, { Properties }] of buckets) {
       expect(Properties).toMatchObject({
         PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
         LifecycleConfiguration: { Rules: [{ ExpirationInDays: 30, Status: 'Enabled' }] },
         CorsConfiguration: { CorsRules: [{ AllowedMethods: ['PUT'] }] },
       });
-      expect(JSON.stringify(Properties?.['CorsConfiguration'])).toContain('https://admin.dev.my-family-pal.com');
+      expect(JSON.stringify(Properties?.['CorsConfiguration'])).toContain(`"https://admin.${env === 'dev' ? 'dev.' : ''}my-family-pal.com"`);
       expect(JSON.stringify(Properties?.['CorsConfiguration'])).not.toContain('"*"');
     }
   });
 
-  it.runIf(env === 'dev')('ADR-0061: every operation of the base catalog has its own route on the management API', () => {
+  it('ADR-0061: every operation of the base catalog has its own route on the management API', () => {
     const served = (side: string) =>
       [...readFileSync(new URL(`../../servicos/servicos-cqrs/servico-alimentacao/${side}/src/adapters/inbound/http/management-routes.ts`, import.meta.url), 'utf8').matchAll(/admin\.(?:command|query)\((\w+)/g)].map(([, name]) => name);
     const routes = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Route')).map(([, r]) => String(r.Properties?.['RouteKey']));

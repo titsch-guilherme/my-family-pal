@@ -288,6 +288,15 @@ onFlowComplete:
     element: "Cardápio"
     direction: UP
 - tapOn: "Cardápio"
+# No Android "Montar passo a passo" vem antes, e o botão pode ficar abaixo da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          timeout: 20000
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000
@@ -501,26 +510,17 @@ onFlowComplete:
     when:
       platform: Android
     commands:
-      - runFlow:
-          when:
-            notVisible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
-          commands:
-            - tapOn: "Alterar quantidade, medida ou refeição"
-            - extendedWaitUntil:
-                visible: "Alterar registro"
-                timeout: 15000
-            - extendedWaitUntil:
-                visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
-                timeout: 15000
-            - runFlow: ../../subflows/voltar.yaml
-            - extendedWaitUntil:
-                notVisible: "Alterar registro"
-                timeout: 15000
-      - runFlow:
-          when:
-            visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
-          commands:
-            - tapOn: "Fechar"
+      - tapOn: "Alterar quantidade, medida ou refeição"
+      - extendedWaitUntil:
+          visible: "Alterar registro"
+          timeout: 15000
+      - extendedWaitUntil:
+          visible: ".*Almoço.· do cardápio.· registrado por você.às.\\d{1,2}:\\d{2}"
+          timeout: 15000
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          notVisible: "Alterar registro"
+          timeout: 15000
 # No iPhone, como no web, a linha diz também que veio do cardápio (RF-ALI-DIARIO-006).
 - runFlow:
     when:

@@ -65,6 +65,9 @@ internal object MenuFormat {
     /** "Sábado, 12" (day group, the adjust note and the repeat list). */
     fun dayLong(res: Resources, date: LocalDate) = res.getString(R.string.menu_day_group, capital(weekday(date, TextStyle.FULL)), date.dayOfMonth.toString())
 
+    /** "sábado, 12" (inside a sentence). */
+    fun dayInText(res: Resources, date: LocalDate) = lower(dayLong(res, date))
+
     /** "terça" (inside a sentence). */
     fun weekdayInText(date: LocalDate) = lower(weekday(date, TextStyle.FULL))
 

@@ -140,7 +140,7 @@ const byStack: Record<string, Ack[]> = {
       reason: 'The MCP server checks the token itself: its 401 has to say where to sign in, which the authorizer cannot (ADR-0084); the metadata is public. The list is asserted in test/environment-stacks.test.ts.',
     },
   ],
-  'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
+  'backoffice-web': AMPLIFY_SITE,
 };
 
 /** Objects of the bucket of the exports (RF-BKO-ACAO-007). The finding names the environment, so it cannot be told by id. */

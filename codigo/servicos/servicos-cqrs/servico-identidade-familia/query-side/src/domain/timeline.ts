@@ -57,7 +57,7 @@ const TYPE_OF = new Map(
 /** Preferences of a screen and what the timeline has no words for yet; the end of an account or family erases its timeline. */
 export const LEFT_OUT: readonly string[] = [
   'FavoriteItemSet', 'FoodMenuMealsSet', 'DailyFoodSet', 'ShoppingListUpdated', 'ExerciseVideoSet', 'MenuSetupGuideDismissed', 'MenuWarningsDismissed', 'WeeklyMenuDiscarded', 'FamilyDeleted', 'UserAccountDeleted',
-  'McpClientConnected',
+  'McpClientConnected', 'McpClientAllowed',
   // From the trail, also when it was the system.
   'MemberMcpAccessGranted', 'MemberMcpAccessRevoked',
 ];

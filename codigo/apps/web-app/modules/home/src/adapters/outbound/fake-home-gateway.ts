@@ -55,6 +55,7 @@ export function createFakeHomeGateway(latency = 150, variant: string | null = nu
         ? never()
         : delay({ userId: me.memberId.replace('M-', 'U-'), displayName: me.displayName, family: { familyId: 'F-SILVA', memberId: me.memberId, ...(own ? { kind: 'dependent' as const, role: null } : { kind: 'adult' as const, role: 'admin' as const }) } }, latency),
     failedInvites: () => delay(INVITE_FAILED.includes(state) ? [{ inviteId: 'I-ANA', invitedName: 'Ana', targetMemberId: 'M-ANA' }] : [], latency),
+    mcpRequests: () => delay([], latency),
     weekMenu: (_familyId, weekStart) => own ? card(weekStart === '2026-12-07' && !bare ? FAKE_OWN_MENU : null) : delay(weekStart === '2026-12-07' ? menu : null, latency),
     members: () => delay(alone ? FAKE_MEMBERS.slice(0, 1) : [...FAKE_MEMBERS], latency),
     nutritionSummary: (_familyId, period: SummaryPeriod) => delay(fakeNutritionSummary(period, state), latency),
