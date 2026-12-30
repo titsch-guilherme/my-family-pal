@@ -1,0 +1,16 @@
+---
+status: ativo
+data: 2026-12-30
+resumo: "iPhone: campo visível com o celular deitado, leitura recusada repetida, conta que espera a gravação, perfil mantido na falha passageira e jornada 07/02"
+pedido: 98-prompt/2026-12-30-ajustes-do-inicio-e-teclado-no-iphone.md
+atualizado: 2026-12-30
+---
+# 2026-12-30: ajustes do Início e teclado no iPhone
+
+- **Teclado (`DIV-1981`, `RN-APP-TELA-002`):** com pouca altura acima do teclado, a ação vai para o fim da rolagem (`MfpActionPlace`). A tela ao lado do trilho lateral fica alinhada ao topo: deitado, no iPhone 18 Pro, o trilho a empurrava para baixo.
+- **Leitura recusada (`DIV-2492`, `DEC-2545`):** a consulta que o gateway recusa com 429 volta até duas vezes. O 429 de um serviço (com `code`) não se repete.
+- **Conta (`DIV-2346`):** Treinos, Objetivos, a abertura e o perfil esperam a versão gravada, por `client.myContext()`.
+- **Perfil do membro (`DIV-2490`):** a falha passageira mantém o perfil ou oferece nova tentativa; o perfil recusado sai da tela e do aparelho.
+- **Jornada 07/02:** roda também no iPhone.
+- **Sem causa provada:** em parte das rodadas do teste do teclado, o XCUITest espera 60 s pelo fim das animações. As contagens estão no PR.
+- **Falta:** testes nativos depois da `main`, jornadas do iPhone, capturas e portão.
