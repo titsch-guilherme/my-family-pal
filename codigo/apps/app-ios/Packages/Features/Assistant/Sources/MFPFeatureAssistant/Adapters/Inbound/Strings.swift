@@ -138,12 +138,23 @@ enum T {
     static var assistantMcpAddress: String { pick("Endereço do servidor (MCP)", "Server address (MCP)") }
     static var assistantMcpCopy: String { pick("Copiar endereço", "Copy address") }
     static var assistantMcpCopied: String { pick("Endereço copiado", "Address copied") }
-    static var assistantMcpStep1: String { pick("No Claude, no computador, abra a página de conectores.", "In Claude, on a computer, open the connectors page.") }
-    static var assistantMcpStep2: String { pick("Adicione um conector personalizado e cole o endereço.", "Add a custom connector and paste the address.") }
+    static var assistantMcpStep1: String { pick("No seu app de IA, abra a página de conectores ou de servidores MCP.", "In your AI app, open the page for connectors or MCP servers.") }
+    static var assistantMcpStep2: String { pick("Adicione um conector novo e cole o endereço.", "Add a new connector and paste the address.") }
     static var assistantMcpStep3: String { pick("Entre com a conta que você usa no My Family Pal.", "Sign in with the account you use in My Family Pal.") }
+    static var assistantMcpStep4: String { pick("Depois, volte aqui e toque em Permitir, para ele não parar em 24 horas.", "Then come back here and tap Allow, so it does not stop after 24 hours.") }
     static var assistantMcpClientsTitle: String { pick("Apps conectados", "Connected apps") }
     static var assistantMcpClientsEmpty: String { pick("Nenhum app conectado", "No connected apps") }
     static var assistantMcpClientsEmptyBody: String { pick("Siga os passos acima para conectar o primeiro.", "Follow the steps above to connect your first one.") }
+    static func assistantMcpRequestTitle(_ client: String) -> String { pick("\(client) quer se conectar", "\(client) wants to connect") }
+    static func assistantMcpRequestMeta(_ site: String, _ date: String) -> String { pick("Site: \(site) · pedido: \(date)", "Site: \(site) · request: \(date)") }
+    static var assistantMcpRequestLocal: String { pick("um app no seu computador", "an app on your computer") }
+    static var assistantMcpRequestBody: String { pick("Só permita se foi você que pediu essa conexão. Ele vê e altera os seus dados e os da sua família, com as suas permissões. O nome foi informado pelo próprio app.", "Only allow it if you asked for this connection. It sees and changes your data and your family’s, with your permissions. The app itself gave this name.") }
+    static func assistantMcpRequestGrace(_ time: String) -> String { pick("Funciona sem permissão até \(time).", "It works without permission until \(time).") }
+    static var assistantMcpRequestPaused: String { pick("Ele parou e espera a sua permissão.", "It stopped and is waiting for your permission.") }
+    static var assistantMcpAllow: String { pick("Permitir", "Allow") }
+    static var assistantMcpRefuse: String { pick("Recusar", "Refuse") }
+    static func assistantMcpAllowed(_ client: String) -> String { pick("\(client) conectado", "\(client) connected") }
+    static var assistantMcpRefused: String { pick("Pedido recusado", "Request refused") }
     static func assistantMcpClientMeta(_ date: String, _ lastUse: String) -> String { pick("Conectado em \(date) · último uso: \(lastUse)", "Connected on \(date) · last used \(lastUse)") }
     static var assistantMcpDisconnect: String { pick("Desconectar", "Disconnect") }
     static func assistantMcpDisconnectTitle(_ client: String) -> String { pick("Desconectar \(client)?", "Disconnect \(client)?") }

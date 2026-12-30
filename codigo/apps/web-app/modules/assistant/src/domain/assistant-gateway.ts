@@ -45,7 +45,18 @@ export interface McpClient {
   readonly lastUsedAt?: string;
 }
 
-/** What the person may do with other AI apps (RF-IA-MCP-002, -003, -007). Whoever was not granted learns nothing else. */
+/** An AI app the person has not allowed yet (RF-IA-MCP-010). Its name is what the app says of itself. */
+export interface McpRequest {
+  readonly connectionId: string;
+  readonly name: string;
+  /** Where its sign-in goes back to. Missing: an app on the device of the person. */
+  readonly site?: string;
+  readonly requestedAt: string;
+  /** Works without permission until then. Missing or past: it stopped, and waits for the person. */
+  readonly worksUntil?: string;
+}
+
+/** What the person may do with other AI apps (RF-IA-MCP-002, -003, -007, -010). Whoever was not granted learns nothing else. */
 export type McpAccess =
   | { readonly access: 'not_granted' }
   | {
@@ -54,6 +65,8 @@ export type McpAccess =
       /** To be accepted when `acceptedVersion` is missing or behind `currentVersion`. */
       readonly notice: { readonly currentVersion: number; readonly acceptedVersion?: number; readonly acceptedAt?: string };
       readonly clients: readonly McpClient[];
+      /** Missing when nothing waits for the person. */
+      readonly requests?: readonly McpRequest[];
     };
 
 export interface AssistantRequest {
@@ -123,11 +136,14 @@ export interface AssistantGateway {
   stop(conversationId: string, messageId: string): Promise<void>;
   /** The invite as it is now, from the family service. Fails when it is no longer open. Never kept: the link lets someone in. */
   invite(inviteId: string): Promise<SharedInvite>;
-  /** From the family service, like the three commands below. After one of them, waits until the answer has the change. */
+  /** From the family service, like the commands below. After one of them, waits until the answer has the change. */
   mcpAccess(options?: { readonly signal?: AbortSignal }): Promise<McpAccess>;
   /** The version of the text that was on the screen. Goes with the time zone of the device: it is what "today" means over MCP (DEC-2452). */
   acceptMcpNotice(noticeVersion: number): Promise<void>;
   /** Also disconnects every AI app of the person. */
   withdrawMcpNotice(): Promise<void>;
   disconnectMcpClient(connectionId: string): Promise<void>;
+  allowMcpClient(connectionId: string): Promise<void>;
+  /** Also ends its connection. */
+  refuseMcpClient(connectionId: string): Promise<void>;
 }

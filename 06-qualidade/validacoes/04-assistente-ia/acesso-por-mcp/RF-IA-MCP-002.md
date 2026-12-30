@@ -24,7 +24,6 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Endereço à mão no app` | `78d622f125c71465` | — |
 | Cenário | `Quem não foi liberado não vê a opção` | `9e1a67778c9a8a8e` | — |
 | Cenário | `Sem login` | `eb03a4b97eef7bcc` | — |
-| Cenário | `Cliente fora da lista` | `e1e9df0abc52bdf6` | — |
 | Cenário | `Token de outro lugar` | `9202bbd39444e290` | — |
 | Cenário | `O token do cliente não abre o resto` | `2724e66d5f2276e2` | — |
 | Cenário | `O token não leva dados pessoais` | `c76dd31cfec9e4cf` | — |
@@ -71,11 +70,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Sem login | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
 | C04 Sem login | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E6 | passou |
 | C04 Sem login | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C05 Cliente fora da lista | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
-| C05 Cliente fora da lista | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
-| C05 Cliente fora da lista | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
-| C05 Cliente fora da lista | mcp-mem | E2E | `codigo/e2e-channels/journeys/04-assistente-ia/01-conectar-e-perder-o-acesso.spec.mjs` | dev (cliente MCP de teste) | E6 | passou |
-| C05 Cliente fora da lista | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C05 Qualquer cliente de IA | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
+| C05 Qualquer cliente de IA | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E8 | passou |
+| C05 Qualquer cliente de IA | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E8 | passou |
+| C05 Qualquer cliente de IA | mcp-mem | E2E | N/A — jornada `01-conectar-e-perder-o-acesso` já escrita; roda em `dev` depois da publicação | dev (cliente MCP de teste) | — | pendente |
+| C05 Qualquer cliente de IA | web | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C06 Token de outro lugar | id-fam | N/A | N/A — sem caso neste componente (tabela de casos de teste do RF) | — | — | N/A |
 | C06 Token de outro lugar | mcp-mem | unitário | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
 | C06 Token de outro lugar | mcp-mem | mockado | `codigo/servicos/mcp-membros/tests/sign-in.test.ts` | CI ci-mcp-membros | E3 | passou |
@@ -104,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-28 | f33399f6e | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 | E6 | 2026-12-28 | 82b6515bc | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 992](https://github.com/titsch-guilherme/my-family-pal/pull/992) |
 | E7 | 2026-12-28 | f4ef2e225 | dev (Playwright) | 1 passou / 0 falhou / 0 pulou (jornada `03-conectar-outra-ia`) | [PR 996](https://github.com/titsch-guilherme/my-family-pal/pull/996) |
+| E8 | 2026-12-28 | 7c97d8f48 | Local Node 24 | 502 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP); 441 passou / 0 falhou / 0 pulou (web, assistente e Início) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
 
 ## 3. RNF verificados junto
 
@@ -123,10 +123,11 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 | Critério retirado | Retirado em | Rodada | Última execução | Resultado |
 |---|---|---|---|---|
+| C05 Cliente fora da lista | 2026-12-28 | r26 (`DEC-2459`) | E6 | passou |
 
 ## 6. Desvios e observações
 
 - O primeiro PR traz só o login: o cliente de IA no pool das famílias e o token sem dados pessoais. O segundo traz o servidor (C01, C04, C05, C06 e C09 no `mcp-mem`). As telas e o E2E entram nos próximos.
-- C05 no login: quem recusa é o Cognito, pela lista de documentos aceitos; a lista e o login só com o Google têm teste em `codigo/infra/test/member-mcp-login.test.ts`.
-- C08: o token ainda leva o `username` do Cognito, que não pode ser tirado (`DEC-2450`). O que o evento do gatilho traz para o cliente CIMD só se confirma em `dev`, na conexão e na renovação.
+- C05: até a r26 era "Cliente fora da lista". Agora qualquer cliente se cadastra sozinho (`ADR-0093`); o pool que liga o cadastro tem teste em `codigo/infra/test/member-mcp-login.test.ts`, e a jornada em `dev` cadastra um cliente e confere que ele chega ao login só com PKCE.
+- C08: o token ainda leva o `username` do Cognito, que não pode ser tirado (`DEC-2450`). O que o evento do gatilho traz para o cliente que se cadastra só se confirma em `dev`, na conexão e na renovação.
 - Web: a tela é provada com o serviço simulado. As jornadas contra `dev` esperam o serviço responder `GetMyMcpAccess`.

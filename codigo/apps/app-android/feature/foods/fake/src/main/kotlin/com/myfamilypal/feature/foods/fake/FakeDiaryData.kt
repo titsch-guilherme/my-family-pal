@@ -6,6 +6,7 @@ import com.myfamilypal.feature.foods.domain.DailyFood
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
@@ -44,7 +45,7 @@ internal val DIARY_ENTRIES: List<FakeEntry> = listOf(
     FakeEntry("guilherme", LocalDate.parse("2026-12-12"), DiaryEntry(
         entryId = "registro-005", meal = Meal.Lunch, kind = EntryKind.Planned, name = "Frango ao curry com arroz", values = Macros(620.0, 43.0, 65.0, 19.0),
         recordedBy = "guilherme", recordedAt = "2026-12-12T12:35:00-03:00", sourceId = "receita-frango-ao-curry-com-arroz", quantity = 1.0, measureName = "porção", measureId = null,
-        nutrients = mapOf("fiber" to 2.1, "saturated-fat" to 11.0, "sodium" to 310.0), baseAmount = null, liquid = false,
+        nutrients = mapOf("fiber" to 2.1, "saturated-fat" to 11.0, "sodium" to 310.0), baseAmount = null, liquid = false, ingredients = plannedIngredients("receita-frango-ao-curry-com-arroz", 1.0),
     )),
     FakeEntry("guilherme", LocalDate.parse("2026-12-12"), DiaryEntry(
         entryId = "registro-006", meal = Meal.Lunch, kind = EntryKind.Food, name = "Salada de folhas com azeite", values = Macros(70.0, 1.0, 5.0, 5.0),
@@ -179,13 +180,15 @@ internal val ABOVE_TARGET_ENTRIES: List<FakeEntry> = listOf(
 )
 
 internal val PLANNED_TODAY: List<PlannedMeal> = listOf(
-    PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.25, 512.5),
+    PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.25, 512.5, ingredients = plannedIngredients("receita-omelete-de-legumes", 1.25)),
 )
+/** The lunch still ahead, with 80 g of rice for Guilherme instead of the recipe's 46 g (prototype Diario, state `registrarFlexivel`). */
+internal val PLANNED_LUNCH: PlannedMeal = PlannedMeal(Meal.Lunch, "receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", 1.0, 743.1, ingredients = plannedIngredients("receita-frango-ao-curry-com-arroz", 1.0, listOf(IngredientAmount("alimento-arroz-branco-cru", 80.0))))
 internal val PLANNED_TODAY_MARINA: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Lunch, "receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", 1.0, 620.0),
 )
 internal val PLANNED_TODAY_LIA: List<PlannedMeal> = listOf(
-    PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.0, 410.0),
+    PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.0, 410.0, ingredients = plannedIngredients("receita-omelete-de-legumes", 1.0)),
 )
 internal val PLANNED_TOMORROW: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Breakfast, "receita-pao-integral-com-ovos-mexidos", "Pão integral com ovos mexidos", 1.0, 410.0),

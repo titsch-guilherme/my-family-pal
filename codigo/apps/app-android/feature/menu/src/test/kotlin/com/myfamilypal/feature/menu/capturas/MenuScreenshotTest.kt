@@ -71,7 +71,7 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             val field = MenuWeekViewModel::class.java.getDeclaredField("_state").apply { isAccessible = true }
             val flow = field.get(this) as MutableStateFlow<Load<MenuWeekViewModel.State>>
             val ready = flow.value as Load.Ready<MenuWeekViewModel.State>
-            flow.value = Load.Ready(ready.value.copy(generating = true))
+            flow.value = Load.Ready(ready.value.copy(generatingWeek = ready.value.weekStart))
         }
 
         private fun montar(id: String, espera: Long = 2_000, rf: String = "RF-ALI-CARDAPIO-016", roteiro: MenuScreens.() -> Unit) =
@@ -157,6 +157,32 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             semana("RF-ALI-CARDAPIO-012", "cardapio-duplicar-semana") {
                 week(NEXT_WEEK)
                 click("Repetir uma semana")
+            },
+            semana("RF-ALI-CARDAPIO-019", "cardapio-mais-acoes") {
+                week()
+                tap("Mais ações")
+            },
+            semana("RF-ALI-CARDAPIO-019", "cardapio-limpar-dia") {
+                week()
+                tap("Mais ações")
+                click("Limpar sábado, 12")
+            },
+            semana("RF-ALI-CARDAPIO-019", "cardapio-dia-limpo") {
+                week()
+                tap("Mais ações")
+                click("Limpar sábado, 12")
+                click("Limpar o dia")
+            },
+            semana("RF-ALI-CARDAPIO-020", "cardapio-descartar") {
+                week()
+                tap("Mais ações")
+                click("Descartar o cardápio")
+            },
+            semana("RF-ALI-CARDAPIO-020", "cardapio-descartado") {
+                week()
+                tap("Mais ações")
+                click("Descartar o cardápio")
+                click("Descartar")
             },
             semana("RF-ALI-CARDAPIO-008", "cardapio-semana-passada") { week(LocalDate.of(2026, 11, 30)) },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },

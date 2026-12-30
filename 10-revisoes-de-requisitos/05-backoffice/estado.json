@@ -3334,14 +3334,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e221392f8fb98807"
+        },
+        {
+          "rodada": "2026-12-28-r54",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cfbfef15e527137b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r53",
+      "rodada": "2026-12-28-r54",
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e221392f8fb98807"
+      "hash": "cfbfef15e527137b"
     },
     "CT:RF-BKO-ACESSO-004": {
       "tipo": "CT",
@@ -4022,14 +4030,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "58c3ee42f7a1b737"
+        },
+        {
+          "rodada": "2026-12-28-r54",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2d4f6bb937dae636"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r03",
-      "data": "2026-12-14",
+      "rodada": "2026-12-28-r54",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "58c3ee42f7a1b737"
+      "hash": "2d4f6bb937dae636"
     },
     "CT:RF-BKO-MCP-002": {
       "tipo": "CT",
@@ -8481,6 +8497,20 @@
       "propagado": {
         "em": "2026-12-28T02:34:21",
         "confirmado_por": "Guilherme, cartão da r53, thread Fechar o MCP do backoffice, 2026-12-28 02:34 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-28-r54",
+      "gerada_em": "2026-12-28T12:03:03",
+      "itens": 196,
+      "registrada_em": "2026-12-28T12:03:06",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-28T12:03:06",
+        "confirmado_por": "Guilherme, cartão da thread \"Fechar o MCP do backoffice\", 2026-12-28 12:01 UTC"
       }
     }
   ],
