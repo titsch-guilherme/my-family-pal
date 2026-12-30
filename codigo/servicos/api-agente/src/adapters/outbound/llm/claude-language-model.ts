@@ -10,7 +10,7 @@ import type {
   ThinkingBlockParam,
   Tool,
 } from '@anthropic-ai/sdk/resources/messages';
-import { GetWebIdentityTokenCommand, STSClient } from '@aws-sdk/client-sts';
+import { GetWebIdentityTokenCommand, STSClient, STSServiceException } from '@aws-sdk/client-sts';
 import type { Photo } from '../../../domain/photo.ts';
 import {
   ModelError,
@@ -79,9 +79,15 @@ const STOPS: Readonly<Record<string, StopReason>> = {
   refusal: 'filtered',
 };
 
+const statusOf = (error: unknown): number | null | undefined => {
+  if (error instanceof STSServiceException) return error.$metadata.httpStatusCode;
+  if (error instanceof WorkloadIdentityError) return error.statusCode;
+  return error instanceof APIError ? error.status : undefined;
+};
+
 /** Errors that come inside the stream have no status, and neither has a failure of the network. */
 const isTemporary = (error: unknown): boolean => {
-  const status = error instanceof WorkloadIdentityError ? error.statusCode : error instanceof APIError ? error.status : undefined;
+  const status = statusOf(error);
   if (typeof status === 'number') return status === 408 || status === 429 || status >= 500;
   return !(error instanceof APIError && error.type === 'invalid_request_error');
 };
