@@ -66,7 +66,9 @@ public struct MenuUseCases: Sendable {
     }
 
     /// Restrictions of every member, or nil when one could not be read: a screen that says "no restrictions" has to know (DIV-2581).
+    /// A context without members is a list of the family that failed (there is always who is asking): nobody was read.
     public func restrictionsOfEveryone(_ ctx: MenuContext) async -> [MemberRestrictions]? {
+        guard !ctx.members.isEmpty else { return nil }
         let read = await restrictions(ctx)
         return read.count == ctx.members.count ? read : nil
     }

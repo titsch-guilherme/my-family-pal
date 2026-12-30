@@ -30,6 +30,21 @@ import Testing
         await w.edit { $0.failRestrictionsOf = [] }
         await m.loadRestrictions()  // opened again, the sheet reads what was missing
         #expect(generateNote(ctx, m.restrictions)?.contains("dieta vegetariana para Marina") == true)
+        // The list of the family failed: nobody was read, so there is nothing to say.
+        let nobody = MenuContext(familyId: ctx.familyId, memberId: ctx.memberId, canEdit: true, members: [])
+        #expect(await w.useCases.restrictionsOfEveryone(nobody) == nil)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] A folha Gerar cardápio lê as restrições de novo a cada abertura (DIV-2581)")
+    func generateSheetReadsAgain() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = await w.week(nextWeek)
+        await m.loadRestrictions()
+        #expect(m.restrictions != nil)
+        // Opened again without being able to read: what was read before may no longer be true.
+        await w.edit { $0.failRestrictionsOf = ["marina"] }
+        await m.loadRestrictions()
+        #expect(m.restrictions == nil)
     }
 
     @Test("[RF-ALI-RESTRICAO-004] C02 Dieta de um membro - todas as refeições geradas são compatíveis com a dieta vegetariana")

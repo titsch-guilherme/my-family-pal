@@ -1,5 +1,6 @@
 import Foundation
 import MFPContracts
+import MFPDesignSystem
 import MFPNetworking
 import MFPTesting
 import Testing
@@ -63,18 +64,46 @@ import Testing
         #expect(scale.min == 0 && scale.max == 210 && scale.step == 5)
     }
 
-    @Test("[RF-ALI-CARDAPIO-015] C04 Membro sem meta - só o total do dia")
+    @Test("[RF-ALI-CARDAPIO-015] C03 Ajustar a porção pela barra - de 0,25 em 0,25, a refeição e o dia mudam")
+    func serving() async throws {
+        let m = await MenuWorld(.flexible).adjust(sat, .dinner)
+        let bar = MfpSliderScale(min: BarScale.serving.min, max: BarScale.serving.max, step: BarScale.serving.step, mark: BarScale.serving.mark)
+        let portion = try #require(m.content?.adjustment?.portion("guilherme"))
+        #expect(portion.servings == 1.25 && bar.moved(1.25, by: 1) == 1.5)
+        m.setServing("guilherme", 1.5)
+        #expect(m.impact?.change == "Antes 2.094 kcal, agora 2.197 kcal (+103)")
+        let s = try #require(m.content)
+        #expect(try MFmt.kcal(#require(s.shown).values(#require(s.adjustment).portion("guilherme")).kcal) == "615")
+    }
+
+    @Test("[RF-ALI-CARDAPIO-015] C04 Digitar o valor - 150 g passa do fim da barra, e a barra fica cheia")
     func c04() async throws {
+        let m = await MenuWorld(.flexible).adjust(sat, .lunch)
+        let i = try #require(m.content?.shown?.flexible.first { $0.foodId == rice })
+        let typed = try #require(MFmt.typedAmount("150", i))
+        m.setAmount("guilherme", rice, typed)
+        let bar = try #require(m.bar(rice))
+        #expect(bar.value == 150 && bar.scale.max == 140 && bar.scale.part(bar.value) == 1)
+        #expect(bar.valueText == "150 g, na receita: 46 g")
+        #expect(bar.note.hasPrefix("Preparar 256 g no total"))
+    }
+
+    @Test("[RF-ALI-CARDAPIO-015] C05 Pessoa sem meta - só o total do dia, antes e depois")
+    func c05() async throws {
         let m = await MenuWorld(.flexible).adjust(sat, .lunch)
         m.select("lia")
         let impact = try #require(m.impact)
         #expect(impact.note == "Sem meta: só o total do dia.")
         #expect(impact.total == "1.644 kcal no dia")
         #expect(impact.kcal == nil && impact.macros.isEmpty)
+        m.setAmount("lia", rice, 100)
+        let now = try #require(m.impact)
+        #expect(now.change == "Antes 1.644 kcal, agora 1.839 kcal (+195)" && now.total == "1.839 kcal no dia")
+        #expect(now.kcal == nil && now.macros.isEmpty)
     }
 
-    @Test("[RF-ALI-CARDAPIO-015] C05 Trocar a receita mostra o dia com ela antes de salvar")
-    func c05() async throws {
+    @Test("[RF-ALI-CARDAPIO-015] trocar a receita mostra o dia com ela antes de salvar")
+    func swap() async throws {
         let w = MenuWorld(.flexible)
         let m = await w.adjust(sat, .dinner)
         #expect(await !m.choose("Salada de grão-de-bico"))
@@ -108,8 +137,19 @@ import Testing
         #expect(await w.meal(sat, .lunch)?.isManual("guilherme") == false)
     }
 
-    @Test("[RF-ALI-CARDAPIO-015] C07 Falha ao calcular a troca - a mensagem aparece e a refeição continua como estava")
+    @Test("[RF-ALI-CARDAPIO-015] C07 Barra com leitor de tela e teclado - diz a quantidade e a da receita, e anda de 5 em 5 g")
     func c07() async throws {
+        let m = await MenuWorld(.flexible).adjust(sat, .lunch)
+        let bar = try #require(m.bar(rice))
+        #expect(bar.valueText == "80 g, na receita: 46 g")
+        // What the arrow keys and the VoiceOver adjust action of the Slider ask for.
+        #expect(bar.scale.moved(bar.value, by: 1) == 85 && bar.scale.moved(bar.value, by: -1) == 75)
+        m.setAmount("guilherme", rice, bar.scale.moved(bar.value, by: 1))
+        #expect(m.bar(rice)?.valueText == "85 g, na receita: 46 g")
+    }
+
+    @Test("[RF-ALI-CARDAPIO-015] falha ao calcular a troca - a mensagem aparece e a refeição continua como estava")
+    func swapFails() async throws {
         let w = MenuWorld(.flexible)
         let m = await w.adjust(sat, .dinner)
         await m.openSwap()
