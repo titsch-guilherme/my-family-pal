@@ -47,8 +47,9 @@ export class MemberMcpLogin extends Construct {
     (userPool.node.defaultChild as cognito.CfnUserPool).addPropertyOverride('DcrConfiguration', {
       EnableStatus: 'Enabled',
       OpenDcrEnabled: true,
-      // Never `client_credentials`: every token is of a person who signed in.
-      OpenDcrGrantTypes: ['authorization_code'],
+      // Never `client_credentials`: every token is of a person who signed in. `code` is how Cognito names it here, as in an
+      // app client; only the client says `authorization_code` when it registers itself.
+      OpenDcrGrantTypes: ['code'],
       AllowedScopes: [memberMcpScope(config)],
     });
 

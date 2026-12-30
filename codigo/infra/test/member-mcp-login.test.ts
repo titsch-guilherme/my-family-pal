@@ -43,7 +43,7 @@ describe('login of the member MCP server', () => {
   it.each([['dev', devConfig, MCP], ['prod', prodConfig, 'https://my-family-pal.com/mcp']] as const)('[RF-IA-MCP-002] Qualquer cliente de IA: in %s any of them registers itself, only for a person who signs in and only for this server', (_, config, server) => {
     const { identity } = synth(config);
     identity.hasResourceProperties('AWS::Cognito::UserPool', {
-      DcrConfiguration: { EnableStatus: 'Enabled', OpenDcrEnabled: true, OpenDcrGrantTypes: ['authorization_code'], AllowedScopes: [`${server}/use`] },
+      DcrConfiguration: { EnableStatus: 'Enabled', OpenDcrEnabled: true, OpenDcrGrantTypes: ['code'], AllowedScopes: [`${server}/use`] },
     });
     identity.hasResourceProperties('AWS::Cognito::UserPoolResourceServer', { Identifier: server, Scopes: [Match.objectLike({ ScopeName: 'use' })] });
     // With a policy of these, the clients would be told to use it, and one that is not in the list would be refused.
