@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createFakeMenuGateway } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { dishName } from './adjust-steps.ts';
@@ -130,14 +130,39 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     expect(await within(await generateSheet()).findByText(NOTE)).toBeTruthy();
   });
 
-  it('[RF-ALI-RESTRICAO-004] sem ler as de todos, a folha não diz que não há restrição (DIV-2580)', async () => {
-    const { idOf } = await members();
+  // Marina's read fails; the others are read, with the restrictions they have.
+  const withoutMarina = async () => {
+    const { fake, idOf } = await members();
     const marina = idOf('Marina');
-    const read = vi.fn((_familyId: string, memberId: string) => (memberId === marina ? Promise.reject(new Error('unavailable')) : Promise.resolve(none(memberId))));
-    await renderMenu(`/menu?week=${NEXT_WEEK}`, { gateway: { getRestrictions: read } });
+    const read = vi.fn((...[familyId, memberId, call]: Parameters<typeof fake.getRestrictions>) => (memberId === marina ? Promise.reject(new Error('unavailable')) : fake.getRestrictions(familyId, memberId, call)));
+    const settled = async () => {
+      await waitFor(() => expect(read).toHaveBeenCalledWith(expect.anything(), marina, expect.anything()));
+      await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    };
+    return { getRestrictions: read, settled };
+  };
+
+  it('[RF-ALI-RESTRICAO-004] sem ler as de todos, a folha de gerar não diz quais são as restrições (DIV-2580)', async () => {
+    const { getRestrictions, settled } = await withoutMarina();
+    await renderMenu(`/menu?week=${NEXT_WEEK}`, { gateway: { getRestrictions } });
     const sheet = await generateSheet();
-    await waitFor(() => expect(read).toHaveBeenCalledWith(expect.anything(), marina, expect.anything()));
-    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
-    expect(within(sheet).queryByText(/sem restrições à mesa/)).toBeNull();
+    await settled();
+    expect(within(sheet).queryByText(/restrições de cada um/)).toBeNull();
+  });
+
+  it('[RF-ALI-RESTRICAO-004] sem ler as de todos, o passo a passo não diz o que considera nem deixa alguém de fora do aviso (DIV-2582)', async () => {
+    await renderMenu(`/menu/plan?week=${NEXT_WEEK}`, { persona: 'planning' });
+    expect(await screen.findByText(/dieta vegetariana para Marina/)).toBeTruthy();
+    cleanup();
+    const { getRestrictions, settled } = await withoutMarina();
+    await renderMenu(`/menu/plan?week=${NEXT_WEEK}`, { persona: 'planning', gateway: { getRestrictions } });
+    await screen.findByText('O que o app já considera');
+    await settled();
+    expect(screen.queryByText(/para Guilherme/)).toBeNull();
+    await click('Começar');
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Ver todas' }))[0]!);
+    const curry = await screen.findByRole('button', { name: /^Frango ao curry com arroz/ });
+    await waitFor(() => expect(curry.textContent).toMatch(/leite/i));
+    expect(curry.textContent).not.toContain('Guilherme');
   });
 });

@@ -14,7 +14,7 @@ import { addDays, isPastWeek, mealsOf, mondayOf, plannedMeals, weekDays, type Me
 import { isDayReady, nextDay, planDays, type PlanDraft } from '../../../domain/plan.ts';
 import { planStore } from '../../outbound/browser-plan-store.ts';
 import { commandErrorText } from './error-text.ts';
-import { dayChip, dayInText, dayLong, mealInText, mealName, relativeDay, tableRestrictionsText, warningViews, weekRange, weekRangeShort, weekTitle, type WarningView } from './format.ts';
+import { dayChip, dayInText, dayLong, mealInText, mealName, relativeDay, restrictionsOfAll, tableRestrictionsText, warningViews, weekRange, weekRangeShort, weekTitle, type WarningView } from './format.ts';
 import { GeneratingPanel } from './generating.tsx';
 import { CalendarIcon, CartIcon, CLOCK_PATH, MoreIcon, NextIcon, BackIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
@@ -477,14 +477,12 @@ function GenerateSheet(props: {
   const [lateSnack, setLateSnack] = useState(menu?.includeLateSnack ?? false);
   const [replaceIt, setReplaceIt] = useState(true);
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
-  // RN-ALI-RESTRICAO-004: the note names, per member, the restrictions the generator respects. It only says that there are
-  // none at the table after reading everyone's (DIV-2580): a read still on its way, or that failed, is not "none".
-  const known = restrictions.data ?? [];
-  const noted = known.some((r) => r.diet || r.excludedAllergens.length > 0) || (context.members.length > 0 && known.length === context.members.length);
+  // RN-ALI-RESTRICAO-004: the note names, per member, the restrictions the generator respects.
+  const respected = restrictionsOfAll(context.members, restrictions.data);
   const exists = menu !== null;
   return (
     <Sheet open title={`${t.menu.generate} · ${weekRangeShort(props.weekStart)}`} onClose={props.onClose} closeLabel={t.common.close}>
-      {noted ? <p className="mfp-nutri-note">{t.menu.generateBody(tableRestrictionsText(context.members, known))}</p> : null}
+      {respected ? <p className="mfp-nutri-note">{t.menu.generateBody(tableRestrictionsText(context.members, respected))}</p> : null}
       <div className="mfp-nutri-sheet-body">
         <Checkbox label={t.menu.includeLateSnack} checked={lateSnack} onChange={(e) => setLateSnack(e.target.checked)} />
         {exists ? (

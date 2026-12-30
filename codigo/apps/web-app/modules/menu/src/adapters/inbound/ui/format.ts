@@ -226,6 +226,13 @@ export function dishNotice(
 /** "e" / "and" list of the locale. */
 export const listText = (items: ReadonlyArray<string>) => new Intl.ListFormat(lang(), { type: 'conjunction' }).format(items);
 
+/**
+ * The restrictions of everyone at the table, or null while they are still loading or when the read of somebody failed: the
+ * screen does not say who has none, nor leave somebody out, without having read them (DIV-2580, DIV-2582).
+ */
+export const restrictionsOfAll = <R extends { readonly memberId: string }>(members: ReadonlyArray<Member>, read: ReadonlyArray<R> | undefined): ReadonlyArray<R> | null =>
+  read && members.every((m) => read.some((r) => r.memberId === m.memberId)) ? read : null;
+
 /** What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta
  * vegetariana para Marina e sem amendoim para Lia". */
 export const tableRestrictionsText = (
