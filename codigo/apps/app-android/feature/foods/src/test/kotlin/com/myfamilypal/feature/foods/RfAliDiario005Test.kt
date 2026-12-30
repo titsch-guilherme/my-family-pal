@@ -46,6 +46,9 @@ class RfAliDiario005Test : FoodsScreenTest() {
         s.exists("Receita")
         s.tap("Escolher Frango ao curry com arroz")
         s.click("Registrar 1 itens")
+        // One item keeps the warning of one item (RN-ALI-DIARIO-012).
+        s.exists("Frango ao curry com arroz está marcado com leite. O aviso não impede: registrar mesmo assim?")
+        s.clickLast("Registrar")
         val entry = s.logged().last()
         assertEquals(EntryKind.Recipe, entry.kind)
         assertEquals(1.0, entry.quantity)

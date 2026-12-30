@@ -1,0 +1,17 @@
+---
+status: ativo
+data: 2026-12-30
+atualizado: 2026-12-30
+pedido: 98-prompt/2026-12-30-aviso-de-varios-itens-android.md
+resumo: "Android: aviso único de restrição em Registrar N itens e em Comi o planejado (DIV-2472, DEC-2544) e o singular 1 porção (DIV-2473), com testes, capturas e jornadas 11 e 28"
+---
+# 2026-12-30: aviso de vários itens no Android
+
+- **Feito:** `DiaryUseCases.conflicts` lê as restrições e todos os itens antes de gravar; `RestrictionDialog` mostra um aviso só. Usado em "Registrar N itens" (RF-ALI-DIARIO-017 C03 e C04) e em "Registrar tudo" (RF-ALI-DIARIO-006 C07). Um item só mantém o aviso de um item. Leitura que falha não grava e mostra o erro.
+- **Também mudou:** "Quanto?" passa a avisar da dieta, como no web, e "Registrar" usa a quantidade do fim da espera.
+- **Item mudado durante a leitura:** vale o que está escolhido quando a leitura acaba; se um item novo entrou, ele também é lido.
+- **Receita apagada depois do cardápio:** os ingredientes da cópia do cardápio dizem o que ela contém. Sem conseguir ler um deles, nada é gravado.
+- **Limite do C07:** o cardápio tem um prato por refeição (`DEC-2362`). O aviso com dois itens é provado nos testes de tela (`RnAliDiario012VariosTest`); a jornada 28 prova o de um item.
+- **Jornadas 11 e 28:** os passos novos são só do Android, com o nome das jornadas igual, para não vencer as do iPhone.
+- **Fora deste trabalho:** "Registrar 1 itens" e "Escolhidos: 1 itens" seguem com o plural; o catálogo ainda não tem o singular.
+- **Falta:** jornadas em aparelho, registros de validação e o PR, depois do PR 1019, do PR do web e do gate da Saúde.
