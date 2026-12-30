@@ -311,6 +311,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
                 escolherDois()
                 clickLast("Registrar 2 itens")
+                // The yogurt has milk, which Guilherme avoids: the warning asks first.
+                clickLast("Registrar")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-cadastrar") {
                 add(meal = "afternoon_snack")
