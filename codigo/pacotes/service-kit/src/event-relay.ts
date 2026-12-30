@@ -1,4 +1,4 @@
-// Fast path of the outbox (ADR-0093): the command publishes its events on the bus itself, right after the
+// Fast path of the outbox (ADR-0094): the command publishes its events on the bus itself, right after the
 // transaction that stored them. The Pipe still delivers every one of them, in the order of the commits: this path may
 // fail, and nothing is lost.
 import { EventBridgeClient, PutEventsCommand } from '@aws-sdk/client-eventbridge';

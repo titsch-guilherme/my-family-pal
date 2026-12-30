@@ -57,7 +57,7 @@ describe('RF-IA-MCP-002 Conectar um cliente de IA com a conta do app', () => {
     await openAt('/assistant/conversations', granted());
     await act(async () => void fireEvent.click(await screen.findByRole('link', ENTRY)));
     expect((await screen.findByRole<HTMLInputElement>('textbox', { name: 'Endereço do servidor (MCP)' })).value).toBe('https://my-family-pal.com/mcp');
-    expect(within(screen.getByRole('region', { name: 'Como conectar' })).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(screen.getByRole('region', { name: 'Como conectar' })).getAllByRole('listitem')).toHaveLength(4);
     await click('Copiar endereço');
     expect(writeText).toHaveBeenCalledWith('https://my-family-pal.com/mcp');
     expect(await screen.findByText('Endereço copiado')).toBeTruthy();
@@ -200,5 +200,58 @@ describe('RF-IA-MCP-007 Ver e desconectar os clientes conectados', () => {
     };
     await inDialog('Desconectar');
     expect(await screen.findByRole('heading', { name: 'Acesso não liberado' })).toBeTruthy();
+  });
+});
+
+describe('RF-IA-MCP-010 Permitir cada cliente de IA na primeira conexão', () => {
+  const inHours = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
+  const muse = { connectionId: 'm9', name: 'Muse', site: 'agent.meta.ai', requestedAt: yesterday(), worksUntil: inHours(5) };
+  const card = () => screen.findByRole('region', { name: 'Muse quer se conectar' });
+
+  it('[RF-IA-MCP-010] C01 Primeira conexão sem atrito: o pedido com o nome, o site, a hora e até quando funciona', async () => {
+    await openMcp(granted({ clients: [CLAUDE], requests: [muse] }));
+    const text = (await card()).textContent;
+    expect(text).toContain('Site: agent.meta.ai · pedido: ontem, 12:40');
+    expect(text).toMatch(/Funciona sem permissão até (hoje|amanhã), \d\d:\d\d\./);
+    expect(text).toContain('O nome foi informado pelo próprio app.');
+    expect(screen.getByRole('button', { name: 'Desconectar Claude' })).toBeTruthy();
+  });
+  it('[RF-IA-MCP-010] C01 Primeira conexão sem atrito: um app do aparelho não tem site', async () => {
+    const { site: _site, ...local } = muse;
+    await openMcp(granted({ requests: [local] }));
+    expect((await card()).textContent).toContain('um app no seu computador');
+  });
+  it('[RF-IA-MCP-010] C03 Período terminado: diz que o app parou e espera a permissão', async () => {
+    await openMcp(granted({ requests: [{ ...muse, worksUntil: inHours(-1) }] }));
+    expect((await card()).textContent).toContain('Ele parou e espera a sua permissão.');
+    expect(screen.queryByText(/Funciona sem permissão/)).toBeNull();
+  });
+  it('[RF-IA-MCP-010] C04 Permitir: sai do pedido e entra em "Apps conectados"', async () => {
+    const gateway = await openMcp(granted({ requests: [muse] }));
+    await card();
+    answering(gateway, granted({ clients: [{ ...CLAUDE, connectionId: 'm9', name: 'Muse' }] }));
+    await click('Permitir Muse');
+    expect(gateway.mcpCommands).toEqual([['allow', 'm9']]);
+    expect(await screen.findByText('Muse conectado')).toBeTruthy();
+    expect(screen.queryByText('Muse quer se conectar')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Desconectar Muse' })).toBeTruthy();
+  });
+  it('[RF-IA-MCP-010] C04 Permitir: a recusa do serviço não mostra o app como conectado', async () => {
+    const gateway = await openMcp(granted({ requests: [muse] }));
+    await card();
+    gateway.mcpResult = () => Promise.reject(new Error('refused'));
+    await click('Permitir Muse');
+    expect(await screen.findByText('Não consegui concluir. Nada foi alterado.')).toBeTruthy();
+    expect(await card()).toBeTruthy();
+  });
+  it('[RF-IA-MCP-010] C05 Recusar: o pedido some e nada entra em "Apps conectados"', async () => {
+    const gateway = await openMcp(granted({ requests: [muse] }));
+    await card();
+    answering(gateway, granted());
+    await click('Recusar Muse');
+    expect(gateway.mcpCommands).toEqual([['refuse', 'm9']]);
+    expect(await screen.findByText('Pedido recusado')).toBeTruthy();
+    expect(screen.queryByText('Muse quer se conectar')).toBeNull();
+    expect(screen.getByText('Nenhum app conectado')).toBeTruthy();
   });
 });

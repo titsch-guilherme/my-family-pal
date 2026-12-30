@@ -9,7 +9,7 @@ import type { MirroredRecord } from '../src/ports/read-model.ts';
 import { FAMILY } from './helpers.ts';
 
 // The command publishes its events on the bus itself and the Pipe delivers them again, later and in the order of the
-// commits (ADR-0093). Each delivery re-reads the write table as it is at that moment, so the test
+// commits (ADR-0094). Each delivery re-reads the write table as it is at that moment, so the test
 // replays the commits one by one with the deliveries of both paths between them.
 
 /** The write table and the outbox after one command. */

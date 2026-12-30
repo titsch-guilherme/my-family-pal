@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-28-r25",
+  "gerado_em": "2026-12-28T12:03:16",
+  "exportado_em": "2026-12-28T12:05:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread 'Implementar o MCP para membros' em 2026-12-28 12:05 UTC ('Aprovar'): as duas ferramentas que entraram depois da r24, clear_menu_day e discard_weekly_menu.",
+  "itens": {
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1ae3a4df24663d8f",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    }
+  }
+}

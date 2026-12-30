@@ -123,7 +123,7 @@ class RfAliDiario006Test : FoodsScreenTest() {
     @Test
     fun `(RF-ALI-DIARIO-006) C05 Trocar um item - acima de mil gramas a sugestão registra a quantidade inteira`() {
         val dinner = s.world.state.diary.planned.getValue("guilherme").getValue(DIARY_TODAY).single()
-        s.world.state.diary.planned["guilherme"] = mapOf(DIARY_TODAY to listOf(dinner.copy(portion = 3.0, kcal = 4000.0)))
+        s.world.state.diary.planned["guilherme"] = mapOf(DIARY_TODAY to listOf(dinner.copy(portion = 3.0, kcal = 4000.0, ingredients = null)))
         s.diary()
         s.click("Comi o planejado")
         s.tap("Trocar Omelete de legumes")
@@ -136,6 +136,20 @@ class RfAliDiario006Test : FoodsScreenTest() {
         assertTrue(suggested.toDouble() > 1_000, suggested)
         s.click("Registrar tudo")
         assertEquals(suggested.toDouble(), s.world.state.diary.entries.last().entry.quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006) C06 Refeição que já tem registro - mesmo fora do cardápio, não oferece Comi o planejado`() {
+        val diary = s.world.state.diary
+        diary.beforeLunch()
+        diary.entries = diary.entries + diary.entries.first().let { it.copy(entry = it.entry.copy(entryId = "registro-do-almoco", meal = Meal.Lunch, fromMenu = false)) }
+        s.diary()
+        // Only the dinner, which has nothing logged, still offers it.
+        assertEquals(1, s.count("Comi o planejado"))
+        // The only entry of the lunch leaves, and it is back.
+        s.clickLast("Pão italiano")
+        s.click("Remover")
+        assertEquals(2, s.count("Comi o planejado"))
     }
 
     @Test

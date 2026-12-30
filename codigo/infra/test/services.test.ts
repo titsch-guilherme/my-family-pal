@@ -204,7 +204,7 @@ describe('mfp-<env>-svc-saude', () => {
   });
 });
 
-describe('early copy of the events of the family (ADR-0093)', () => {
+describe('early copy of the events of the family (ADR-0094)', () => {
   it('stays out of the archive, which keeps each event once', () => {
     const app = new App();
     const messaging = Template.fromStack(new MessagingStack(app, 'messaging', { ...dev, account: ACCOUNT }, { env: { account: ACCOUNT, region: dev.region } }));

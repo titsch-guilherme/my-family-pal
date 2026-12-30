@@ -6,7 +6,7 @@ export interface Config {
   readonly store: StoreKind;
   /** Tabela `mfp-<env>-<servico>-write` (injetada pelo IaC). */
   readonly tableName: string | undefined;
-  /** Bus where the commands publish their events themselves (ADR-0093); without it, only the Pipe does. */
+  /** Bus where the commands publish their events themselves (ADR-0094); without it, only the Pipe does. */
   readonly eventBusName?: string | undefined;
   readonly port: number;
   readonly version: string;

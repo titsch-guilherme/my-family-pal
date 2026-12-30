@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-28-r24",
+  "gerado_em": "2026-12-28T03:17:47",
+  "exportado_em": "2026-12-28T12:02:06Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread 'Implementar o MCP para membros' em 2026-12-28 12:02 UTC ('Aprovar').",
+  "itens": {
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b76d5f5b6a5f45da",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    }
+  }
+}

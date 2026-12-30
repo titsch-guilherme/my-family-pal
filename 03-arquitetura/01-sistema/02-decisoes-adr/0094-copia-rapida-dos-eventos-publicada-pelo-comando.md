@@ -1,12 +1,12 @@
 ---
-id: ADR-0093
+id: ADR-0094
 status: proposto
 deriva_de: [ADR-0019, ADR-0078, 02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs]
 afeta: [servicos-cqrs, codigo/infra]
 atualizado: 2026-12-28
 ---
 
-# ADR-0093 — Cópia rápida dos eventos, publicada pelo comando
+# ADR-0094 — Cópia rápida dos eventos, publicada pelo comando
 
 Complementa o ADR-0019, que não muda: o outbox na mesma transação e o Pipe continuam sendo a **garantia** de que nenhum evento se perde.
 

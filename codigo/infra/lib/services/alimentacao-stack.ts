@@ -110,7 +110,7 @@ export class AlimentacaoStack extends Stack {
       TABLE_NAME: props.writeTable.tableName,
       // The family directory (`FAMILY#<id>`/`DIRECTORY`) the projector keeps in the read table, read with ConsistentRead.
       READ_TABLE_NAME: props.readTable.tableName,
-      // What a person did goes to the bus at once, and again through the Pipe (ADR-0093).
+      // What a person did goes to the bus at once, and again through the Pipe (ADR-0094).
       EVENT_BUS_NAME: props.bus.eventBusName,
       ...pseudonym.variables,
     });

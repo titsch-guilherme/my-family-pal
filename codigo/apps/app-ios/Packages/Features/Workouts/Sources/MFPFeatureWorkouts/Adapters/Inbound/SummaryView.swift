@@ -38,10 +38,7 @@ public struct SummaryView: View {
                     }
                     .safeAreaInset(edge: .bottom, spacing: 0) { dock(s, regular: sizeClass == .regular) }
                     // Deslizar para a direita volta ao último exercício, sem perder nada (RF-SAU-EXECUCAO-007 C05).
-                    .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
-                        let dx = v.translation.width, dy = v.translation.height
-                        if dx > 80, dx > 2 * abs(dy) { model.backToWorkout() }
-                    })
+                    .onSidewaysSwipe { side in if side == .right { model.backToWorkout() } }
                 }
                 .background(MfpColor.bgApp)
             }
