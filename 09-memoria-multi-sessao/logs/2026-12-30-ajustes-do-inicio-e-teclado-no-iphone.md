@@ -12,5 +12,7 @@ atualizado: 2026-12-30
 - **Conta (`DIV-2346`):** Treinos, Objetivos, a abertura e o perfil esperam a versão gravada, por `client.myContext()`.
 - **Perfil do membro (`DIV-2490`):** a falha passageira mantém o perfil ou oferece nova tentativa; o perfil recusado sai da tela e do aparelho.
 - **Jornada 07/02:** roda também no iPhone.
+  - 1ª tentativa contra dev, em `f8ff18c8c2` (iPhone 18 Pro Max, 2026-12-30, 22:46 UTC): **falhou** na sobremesa do Rui. A tela "Adicionar alimento" não abriu, e o Diário ficou parado. Causa provável, deduzida dos horários e das posições, sem imagem do instante: o toque em "Adicionar" caiu no aviso do jantar, que fica 10 s na tela. O app segue o `Snackbar` aprovado; o roteiro agora espera o aviso sair.
+  - 2ª tentativa: pendente, com o roteiro corrigido.
 - **Sem causa provada:** em parte das rodadas do teste do teclado, o XCUITest espera 60 s pelo fim das animações. As contagens estão no PR.
 - **Falta:** as cinco jornadas do iPhone contra dev e o portão, antes do merge.
