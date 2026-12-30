@@ -143,7 +143,7 @@ export interface EnvConfig {
     readonly logRetentionDays: 14 | 30;
     /** X-Ray sampling rule (ADR-0014 §3): dev 100%; prod 1 req/s reserved + 10% of the rest. */
     readonly traceSampling: { readonly reservoirPerSecond: number; readonly fixedRate: number };
-    /** E-mail of the alarm topic (personal data: from `MFP_ALARM_EMAIL_<ENV>`, never committed). Empty = no subscription. */
+    /** E-mail of the alarm topic (personal data: from `MFP_ALARM_EMAIL_PROD`, never committed). Empty, as in dev = no subscription. */
     readonly alarmEmail: string;
     /** CloudWatch Logs data protection policy of the account, the second barrier after redaction at the source (prod). */
     readonly dataProtection: boolean;

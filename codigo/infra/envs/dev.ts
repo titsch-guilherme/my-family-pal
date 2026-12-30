@@ -98,7 +98,8 @@ export const dev: EnvConfig = {
   observability: {
     logRetentionDays: 14,
     traceSampling: { reservoirPerSecond: 1, fixedRate: 1 },
-    alarmEmail: process.env.MFP_ALARM_EMAIL_DEV ?? '',
+    // Nobody gets the dev alarms by e-mail (DIV-2453): they are read in the console.
+    alarmEmail: '',
     dataProtection: false,
     // ADR-0073: no DLQ alarms in dev (the account-wide Lambda error alarm reports the failures); ~10x the peak hour of 2026-12.
     dlqAlarms: false,
