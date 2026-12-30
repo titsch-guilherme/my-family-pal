@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino, on the web-app over the fake gateways.
-import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
 import { freeToSummarize } from '../src/adapters/outbound/fake-session-gateway.ts';
@@ -79,6 +79,40 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
     expect(fake.state.session.finished[0]!.options).toMatchObject({ updateWorkout: false, useTodayLoadsAsTargets: false });
     expect(await screen.findByText('Treino salvo. Próximo: Dia 3, Pernas 1.')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: vale a versão do treino, não o relógio do aparelho (DIV-2349)', async () => {
+    const option = () => screen.queryByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ });
+    /** Opens the summary and waits for the read of the workout, as the option shows until it arrives. */
+    const openWith = async (version: number, hoursFromStart: number) => {
+      cleanup();
+      let read = false;
+      await open('/workouts/session/summary?state=resumo', {
+        edit: (f) => {
+          const session = { ...f.state.session.sessions.get(GUILHERME)!, workoutVersion: 3 };
+          f.state.session.sessions.set(GUILHERME, session);
+          const updatedAt = new Date(Date.parse(session.startedAt) + hoursFromStart * 3_600_000).toISOString();
+          const getWorkout = f.library.getWorkout.bind(f.library);
+          f.library.getWorkout = async (...args) => {
+            const workout = await getWorkout(...args);
+            read = true;
+            return { ...workout, updatedAt, version };
+          };
+        },
+      });
+      await heading('Treino concluído');
+      await waitFor(() => expect(read).toBe(true));
+      await act(settle);
+    };
+    // The device is behind: the workout saved before the start has a later hour, and it is the version the session copied.
+    await openWith(3, 1);
+    expect(option()).toBeTruthy();
+    // Changed by the person and started at once: the service copied the new version, and the read is still the one before.
+    await openWith(2, 1);
+    expect(option()).toBeTruthy();
+    // The device is ahead: the edit has an earlier hour than the start, and it is a newer version.
+    await openWith(4, -1);
+    expect(option()).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: a edição chega com a opção já marcada', async () => {

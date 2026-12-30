@@ -205,6 +205,11 @@ export interface Session extends DocBase<'SESSION'> {
   readonly workoutId: string | null;
   /** Name of the workout at the time (RN-SAU-TREINO-006). */
   readonly workoutName: string | null;
+  /**
+   * Version of the workout the session copied: an edit after it is a newer version (DIV-2349). Absent in sessions of
+   * before it and in a free workout.
+   */
+  readonly workoutVersion?: number;
   readonly startedAt: string;
   readonly finishedAt: string | null;
   readonly performedAt: string;
