@@ -80,6 +80,16 @@ onFlowComplete:
     timeout: 30000
 
 # A sessão é do Theo: o treino dele mostra "hoje", e a Ana segue sem treino nenhum.
+# Quem salva a sessão volta ao dia do treino, e "hoje" fica na visão geral. No iPhone o subfluxo já vai para lá.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Visão geral"
+          timeout: 20000
+      - tapOn: "Visão geral"
+      - waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
     env:
