@@ -17,37 +17,37 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-TREINO-011` | `e2495b144efc0f25` | E2 | — |
-| Cenário | `Séries diferentes` | `5a75bb2e2ce0b96d` | E2 | — |
-| Cenário | `Séries iguais` | `7c38cfbd935f18d9` | E2 | — |
-| Cenário | `Ajuste em lote` | `f4781aab082efc97` | E2 | — |
-| RN | `RN-SAU-TREINO-003` | `46570656b9876072` | E14 | — |
-| RN | `RN-SAU-TREINO-011` | `84e9bb750a68b188` | E2 | — |
-| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `719619f9667366e0` | E14 | — |
-| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fe24d58f27ec3395` | E14 | — |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E14 | — |
-| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E19 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E14 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E14 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E14 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E14 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-TREINO-011` | `e2495b144efc0f25` | E2 |
+| Cenário | `Séries diferentes` | `5a75bb2e2ce0b96d` | E2 |
+| Cenário | `Séries iguais` | `7c38cfbd935f18d9` | E2 |
+| Cenário | `Ajuste em lote` | `f4781aab082efc97` | E2 |
+| RN | `RN-SAU-TREINO-003` | `46570656b9876072` | E14 |
+| RN | `RN-SAU-TREINO-011` | `84e9bb750a68b188` | E2 |
+| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `719619f9667366e0` | E14 |
+| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fe24d58f27ec3395` | E14 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E14 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E20 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E14 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E14 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E14 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E14 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,19 +64,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Ajuste em lote | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C03 Ajuste em lote | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E19 | passou |
 | C03 Ajuste em lote | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-011.test.tsx` | Local (Vitest) | E18 | passou |
-| C01 Séries diferentes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C02 Séries iguais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C03 Ajuste em lote | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C01 Séries diferentes | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Séries iguais | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Ajuste em lote | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Séries diferentes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E20 | passou |
+| C02 Séries iguais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E20 | passou |
+| C03 Ajuste em lote | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E20 | passou |
+| C01 Séries diferentes | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
+| C02 Séries iguais | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
+| C03 Ajuste em lote | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C01 Séries diferentes | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
 | C02 Séries iguais | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
 | C03 Ajuste em lote | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E19 | passou |
-| C01 Séries diferentes | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Séries diferentes | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C01 Séries diferentes | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E17 | passou |
-| C02 Séries iguais | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
-| C03 Ajuste em lote | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C02 Séries iguais | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
+| C03 Ajuste em lote | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 
 ## 2. Execuções
 
@@ -101,8 +101,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-27 | `37da6c0910` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 918](https://github.com/titsch-guilherme/my-family-pal/pull/918): Workouts 468 e capturas do 03 130; o tempo digitado nos quatro formatos (DIV-2300) e os testes de tela da folha de séries |
 | E16 | 2026-12-26 | `4ec01b8a08` | Local (swift test, macOS) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911): Workouts 497 testes, 0 falhas; os casos na tela em `RfSauTreinoEditScreenTests` |
 | E17 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
-| E18 | 2026-12-30 | `610699a451` | Local (Vitest e capturas no Chromium) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: web-app: workouts 506, goals 180 e ui-web 138, sem falha; capturas refeitas, todas em 97% ou mais |
+| E18 | 2026-12-30 | `610699a451` | Local (Vitest e capturas no Chromium) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: web-app: workouts 506, goals 180, ui-web 138, sem falha; capturas refeitas em `2cde7b2646` e, na tela `treinos-plano-visao-geral`, em `fc0be0b754`, em 97% ou mais; o código dessas telas não mudou até `610699a451` |
 | E19 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: 1.219 testes, sem falha; capturas refeitas no PR 1008 |
+| E20 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha; capturas refeitas neste PR |
 
 ## 3. RNF verificados junto
 
@@ -127,6 +128,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V10 | 2026-12-27 | só ios: RN `RN-SAU-TREINO-003` falta em ios; Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` falta em ios; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios; Componente `ActionDock` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E14 |
 | V11 | 2026-12-30 | só web: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03 | — | E18 |
 | V12 | 2026-12-30 | só and: Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01, C02, C03 | — | E19 |
+| V13 | 2026-12-30 | só ios: Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01, C02, C03 | — | E20 |
 
 ## 5. Critérios retirados
 

@@ -94,7 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-28 | `fdeefaf190` | Dev (Maestro, simulador de iPhone) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); jornadas 03/56 e 03/61 contra dev, no lote que junta os PRs 916, 977, 979 e 987 (`lote/ios-977-979`) |
 | E17 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 | E18 | 2026-12-30 | `04ea26e46f` | dev (Maestro, emulador Android; app `dev` do `610699a451`) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: jornada `03/61-responsavel-conduz-o-treino`, com o roteiro corrigido (DEC-2590); no `610699a451` ela falhou duas vezes por erro do roteiro |
-| E19 | 2026-12-30 | `610699a451` | dev (Maestro, simulador de iPhone; app `dev` desse commit) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: jornada `03/61-responsavel-conduz-o-treino`; o conserto posterior do roteiro só muda o bloco do Android (DEC-2590) |
+| E19 | 2026-12-30 | `04ea26e46f` | dev (Maestro, simulador de iPhone; app `dev` do `610699a451`) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); jornada `03/61-responsavel-conduz-o-treino` com o roteiro corrigido (DEC-2590); passou também na rodada completa, em `610699a451` |
 
 ## 3. RNF verificados junto
 
