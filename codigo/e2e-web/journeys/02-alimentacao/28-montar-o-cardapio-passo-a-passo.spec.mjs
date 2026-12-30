@@ -224,9 +224,12 @@ test('[RF-ALI-CARDAPIO-015][RF-ALI-CARDAPIO-016][RF-ALI-CARDAPIO-017][RF-ALI-CAR
     calculated = await riceField(page).inputValue();
     const rice = bars(page).getByRole('slider', { name: RICE });
     const box = await rice.boundingBox();
-    await rice.click({ position: { x: box.width * 0.9, y: box.height / 2 } });
+    // The calculated amount depends on the other dishes of the day, and may already be at the end of the bar.
+    const more = number(calculated) < 2 * RICE_PER_SERVING;
+    await rice.click({ position: { x: box.width * (more ? 0.9 : 0.2), y: box.height / 2 } });
     const mine = await riceField(page).inputValue();
-    expect(number(mine)).toBeGreaterThan(number(calculated));
+    if (more) expect(number(mine)).toBeGreaterThan(number(calculated));
+    else expect(number(mine)).toBeLessThan(number(calculated));
     const { before, now } = await kcalNow(page);
     expect(Math.abs(now - before - (number(mine) - number(calculated)) * 3.48)).toBeLessThanOrEqual(1);
     await expect(impact(page)).toContainText(/Carb\. \d+%/);
