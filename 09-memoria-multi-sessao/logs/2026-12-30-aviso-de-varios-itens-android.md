@@ -21,5 +21,5 @@ resumo: "Android: aviso único de restrição em Registrar N itens e em Comi o p
 
 - PR 1047, em rascunho até as 13 jornadas voltarem de 38bfa48a74 (lista em `avisos-android/LISTA.md`, nos arquivos do projeto). O app e os roteiros não mudaram depois desse SHA.
 - `DIV-2581`: sem a lista de membros, que chega vazia quando a leitura falha, "Gerar cardápio" também não diz que não há restrições; ao abrir de novo, lê outra vez.
-- RF-ALI-DIARIO-019 revalidado nas três plataformas: no iPhone, sem impacto, com o motivo por critério (o app dele não mudou e a tela só ganhou o aviso).
+- RF-ALI-DIARIO-019 revalidado nas três plataformas: no iPhone, sem impacto, com o motivo por critério (a tela só ganhou o aviso e a ordem dos macros).
 - `DIV-2582` (restrição não lida na troca de receita e no passo a passo) fica para o PR seguinte.
