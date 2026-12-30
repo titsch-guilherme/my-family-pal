@@ -94,7 +94,6 @@ mídias para uma pasta pronta para publicar ou anexar ao PR.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import copy
 import datetime as dt
 import functools
@@ -108,7 +107,6 @@ import re
 import shutil
 import subprocess
 import sys
-import threading
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -299,9 +297,10 @@ def rodar_testes(a) -> list[str]:
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             simulador = os.environ.get("MFP_IOS_DEVICE", "") if s["componente"] == "app-ios" and na_pasta(s["pasta"], JORNADAS_MOBILE) else ""
-            with teclado_na_tela(simulador):
-                r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
-                                   env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
+            if simulador and ajustar_teclado(simulador):
+                print("  AVISO: teclado do simulador não ajustado")
+            r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
+                               env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
@@ -396,60 +395,29 @@ def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[st
 DOMINIOS_DO_TECLADO = ("com.apple.keyboard.preferences", "com.apple.Preferences")
 
 
-def ajustar_teclado(udid: str) -> tuple[list[str], list[str]]:
-    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; ([domínios em que estava ligada], [em que falhou])."""
-    voltou, falhou = [], []
+def ajustar_teclado(udid: str) -> list[str]:
+    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; devolve os domínios em que falhou.
+
+    Uma vez, antes da rodada e depois de reiniciar o simulador. O sistema a liga de novo no meio das jornadas, e isso não muda
+    nada: com ela em 0 ou em 1, o teclado some quando o Maestro digita e volta de 1,2 a 2,0 s depois (2026-12-28). O que
+    protege a jornada é o roteiro esperar (`subflows/esperar-teclado.yaml`).
+    """
+    falhou = []
     for dominio in DOMINIOS_DO_TECLADO:
-        def defaults(acao: str, *valor: str) -> subprocess.CompletedProcess:
-            return subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", acao, dominio, "AutomaticMinimizationEnabled", *valor],
-                                  capture_output=True, text=True, timeout=30)
         try:
-            if defaults("read").stdout.strip() == "0":
-                continue
-            (voltou if defaults("write", "-bool", "false").returncode == 0 else falhou).append(dominio)
+            r = subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", dominio, "AutomaticMinimizationEnabled", "-bool", "false"],
+                               capture_output=True, text=True, timeout=30)
+            if r.returncode != 0:
+                falhou.append(dominio)
         except (OSError, subprocess.TimeoutExpired):
             falhou.append(dominio)
-    return voltou, falhou
-
-
-@contextlib.contextmanager
-def teclado_na_tela(udid: str, intervalo: float = 30):
-    """Enquanto a rodada do iPhone corre, mantém desligada a preferência que esconde o teclado.
-
-    Não garante o teclado na tela: ele pode sumir depois de digitar mesmo assim (2026-12-28). O roteiro ainda precisa esperar.
-    O sistema a liga de novo sozinho no meio das jornadas (2026-12-28), e o Maestro roda todas num comando só: por isso a
-    conferência é por tempo. Fica aqui, e não no `rodar.sh`, porque mudar aquele arquivo vence todas as jornadas. Sem UDID, nada.
-    """
-    if not udid:
-        yield
-        return
-    fim, voltas, falhas = threading.Event(), [], []
-
-    def cuidar() -> None:
-        while not fim.wait(intervalo):
-            voltou, falhou = ajustar_teclado(udid)
-            voltas.extend(voltou[:1])   # os dois domínios voltam juntos: uma vez por conferência
-            falhas.extend(falhou[:1])
-
-    falhas += ajustar_teclado(udid)[1][:1]
-    vigia = threading.Thread(target=cuidar, daemon=True)
-    vigia.start()
-    try:
-        yield
-    finally:
-        fim.set()
-        vigia.join(timeout=60)
-        if voltas:
-            print(f"  teclado do simulador: a preferência voltou sozinha e foi desligada de novo {len(voltas)} vez(es)")
-        if falhas:
-            print(f"  AVISO: teclado do simulador não ajustado {len(falhas)} vez(es)")
+    return falhou
 
 
 def reiniciar_simulador(udid: str) -> bool:
     """Desliga e liga o simulador `udid`, e só ele; False se não há UDID ou se ele não voltou em 3 minutos.
 
-    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28), e sem o teclado as jornadas
-    que digitam falham: ela é desligada de novo aqui.
+    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28): ela é desligada de novo aqui.
     """
     if not udid:
         return False
@@ -457,7 +425,7 @@ def reiniciar_simulador(udid: str) -> bool:
         subprocess.run(["xcrun", "simctl", "shutdown", udid], capture_output=True, timeout=60)   # já desligado sai com erro, e serve
         if subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True, timeout=180).returncode != 0:
             return False
-        for dominio in ajustar_teclado(udid)[1]:
+        for dominio in ajustar_teclado(udid):
             print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
         return True
     except (OSError, subprocess.TimeoutExpired):
