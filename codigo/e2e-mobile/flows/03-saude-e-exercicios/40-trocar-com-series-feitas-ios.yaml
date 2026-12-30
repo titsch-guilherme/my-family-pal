@@ -36,9 +36,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn:
-    text: "Saúde"
-    index: -1
+- tapOn: "Saúde"
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
