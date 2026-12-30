@@ -123,6 +123,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private val _dishes = MutableStateFlow<Load<List<Dish>>>(Load.Loading)
     val dishes: StateFlow<Load<List<Dish>>> = _dishes.asStateFlow()
     private var restrictionsRead: Job? = null
+    private var everyoneRead = false
     private val _confirm = MutableStateFlow<Confirm?>(null)
     val confirm: StateFlow<Confirm?> = _confirm.asStateFlow()
     private val _previewing = MutableStateFlow(false)
@@ -185,7 +186,8 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private fun readRestrictions(ctx: MenuContext) {
         restrictionsRead?.cancel()
         restrictionsRead = viewModelScope.launch {
-            val restrictions = useCases.restrictions(ctx)
+            val (restrictions, everyone) = useCases.restrictions(ctx)
+            everyoneRead = everyone
             change { it.copy(restrictions = restrictions) }
             _empty.update { it?.copy(restrictions = restrictions) }
         }
@@ -235,12 +237,20 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 
     /** A dish of other meals or with a restriction of someone at the table asks first. */
-    fun pick(dish: Dish) {
+    fun pick(picked: Dish) {
         viewModelScope.launch {
             restrictionsRead?.join()
+            val ctx = current()?.context ?: _empty.value?.context ?: return@launch
+            // Someone whose restrictions failed to load is not someone without any: they are read again and, if they fail again,
+            // the list of now says what the dish has, whoever it matters to (DIV-2582).
+            if (!everyoneRead) {
+                readRestrictions(ctx)
+                restrictionsRead?.join()
+            }
+            val list = if (everyoneRead) null else (useCases.dishes(ctx) as? MfpResult.Success)?.value
+            val dish = list?.firstOrNull { it.recipeId == picked.recipeId } ?: picked
             val s = current()
             val empty = _empty.value
-            val ctx = s?.context ?: empty?.context ?: return@launch
             val meal = s?.meal?.meal ?: empty?.slot?.meal ?: return@launch
             val restrictions = s?.restrictions ?: empty?.restrictions.orEmpty()
             // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a

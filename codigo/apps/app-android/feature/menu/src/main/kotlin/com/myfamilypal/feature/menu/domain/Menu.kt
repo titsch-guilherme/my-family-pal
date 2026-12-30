@@ -147,6 +147,9 @@ data class RecipeInfo(
 
 data class MemberRestrictions(val memberId: String, val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
 
+/** The restrictions that could be read; without [everyone], who is missing is not known to have none (DIV-2582). */
+data class TableRestrictions(val read: List<MemberRestrictions>, val everyone: Boolean)
+
 data class Slot(val date: LocalDate, val meal: Meal)
 
 data class ServingChange(val memberId: String, val servings: Double)
