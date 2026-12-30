@@ -255,6 +255,29 @@ class RfAliRestricao004Test : MenuScreenTest() {
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
     }
 
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 abrir a lista de novo enquanto as restrições são lidas desiste da receita escolhida antes (DIV-2582)`() {
+        var hold: CompletableDeferred<Unit>? = null
+        val world = MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> {
+                    hold?.await()
+                    return if (hold == null) MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
+                }
+            }
+        }
+        val s = screens(world.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        hold = CompletableDeferred()
+        s.clickLast("Frango ao curry com arroz")
+        s.click("Trocar a receita")
+        hold!!.complete(Unit)
+        s.idle()
+        s.absent("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Escolher a receita")
+    }
+
     /**
      * The dinner being swapped for the curry when Guilherme's restrictions fail on opening it and, with [again], also when
      * read again; the list that opened with it was from before the restriction.

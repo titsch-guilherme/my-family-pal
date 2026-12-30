@@ -124,6 +124,9 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     val dishes: StateFlow<Load<List<Dish>>> = _dishes.asStateFlow()
     private var restrictionsRead: Job? = null
     private var everyoneRead = false
+
+    /** The dish picked that still waits for the restrictions: what the person does next takes its place. */
+    private var picking: Job? = null
     private val _confirm = MutableStateFlow<Confirm?>(null)
     val confirm: StateFlow<Confirm?> = _confirm.asStateFlow()
     private val _previewing = MutableStateFlow(false)
@@ -225,6 +228,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     /** Read on every open: a diet or an allergy set in another screen changes what conflicts (RF-ALI-RESTRICAO-004 C04). */
     fun loadDishes() {
+        picking?.cancel()
         val ctx = current()?.context ?: _empty.value?.context ?: return
         _dishes.value = Load.Loading
         readRestrictions(ctx)
@@ -238,7 +242,8 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     /** A dish of other meals or with a restriction of someone at the table asks first. */
     fun pick(picked: Dish) {
-        viewModelScope.launch {
+        picking?.cancel()
+        picking = viewModelScope.launch {
             restrictionsRead?.join()
             val ctx = current()?.context ?: _empty.value?.context ?: return@launch
             // Someone whose restrictions failed to load is not someone without any: they are read again and, if they fail again,
@@ -290,6 +295,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 
     fun save() {
+        picking?.cancel()
         val s = current() ?: return
         // Nothing changed: saving just goes back, as the web.
         val change = s.change ?: return emit(MenuEffect.Back)
@@ -300,6 +306,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 
     fun clear() {
+        picking?.cancel()
         val s = current() ?: return
         run({ useCases.clearMeal(s.context, s.menuId, s.meal) }) {
             changes.changed(MenuNotice.MealCleared)
