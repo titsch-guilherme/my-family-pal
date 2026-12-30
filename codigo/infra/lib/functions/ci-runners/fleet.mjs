@@ -20,7 +20,7 @@ export const stuck = (instances, now) => instances.filter((instance) => age(inst
 /**
  * Runners whose machine is gone and that never took a job: GitHub removes the ones that ran one. `Runner` is the tag
  * that ties a live machine to its runner, which also shows as offline while the machine boots. A busy one lost its machine
- * in the middle of a job (spot): it did take one, and GitHub refuses to delete it.
+ * in the middle of a job (spot): it did take one, and GitHub may refuse to delete it.
  */
 export const unused = (runners, instances, name) => {
   const live = new Set(instances.flatMap(({ Tags = [] }) => Tags.filter(({ Key }) => Key === 'Runner').map(({ Value }) => Value)));
