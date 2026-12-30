@@ -112,6 +112,18 @@ describe('two deliveries of the family events (ADR-0094)', () => {
     }
   });
 
+  it('what is kept is what the table gives back, so a repeated event is recognized: DynamoDB drops the undefined attributes', async () => {
+    const { familyId, events } = await history();
+    for (const make of Object.values(DIRECTORIES)) {
+      const { deliver, directory } = make();
+      for (const event of events.filter((e) => e.familyid === familyId)) {
+        await deliver(event);
+        const kept = directory(familyId);
+        if (kept) expect(kept, event.type).toStrictEqual(JSON.parse(JSON.stringify(kept)));
+      }
+    }
+  });
+
   it('the views of this service, which re-read the family, take every event by both paths', async () => {
     const { h, events } = await history();
     await h.sync(events);

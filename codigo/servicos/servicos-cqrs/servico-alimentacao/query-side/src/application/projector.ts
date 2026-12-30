@@ -114,7 +114,10 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
   };
 
   const resync = async (familyId: string, kind: MirroredKind, idPrefix: string): Promise<boolean> => {
-    const [current, stored] = await Promise.all([source.listRecords(familyId, kind, idPrefix), views.listStored(familyId, kind, idPrefix)]);
+    // The copies first: one made by another delivery between the two reads would look like a record that is gone, and the
+    // tombstone would refuse it for good.
+    const stored = await views.listStored(familyId, kind, idPrefix);
+    const current = await source.listRecords(familyId, kind, idPrefix);
     let changed = false;
     for (const record of current) changed = (await views.putRecordIfNewer(record)) === 'applied' || changed;
     for (const copy of stored) {

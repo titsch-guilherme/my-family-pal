@@ -231,6 +231,11 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
   });
 
+  it.each(['alimentacao', 'saude', 'tarefas-e-calendario'])('svc-%s-data: the mark of a deleted family leaves the read table on its own (DIV-2347)', (service) => {
+    const tables = ofType(stacks.find((s) => s.name === `mfp-${env}-svc-${service}-data`)!, 'AWS::DynamoDB::GlobalTable').map(([, r]) => r.Properties as Record<string, unknown>);
+    expect(tables.find((t) => t['TableName'] === `mfp-${env}-${service}-read`)?.['TimeToLiveSpecification']).toEqual({ AttributeName: 'expiresAt', Enabled: true });
+  });
+
   it('svc-alimentacao: only the command of the people publishes the early copy, and only the projector takes it (ADR-0094)', () => {
     const stack = services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!;
     const publishers = statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map(({ id }) => id.replace(/ServiceRole.*|Role.*/, ''));
