@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto';
 import { DescribeInstancesCommand, EC2Client, RunInstancesCommand, TerminateInstancesCommand } from '@aws-sdk/client-ec2';
 import { GetSecretValueCommand, SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
-import { missing, NO_CAPACITY, placements, stuck, userData, wantedJobs, watched } from './fleet.mjs';
+import { allowed, missing, NO_CAPACITY, placements, stuck, unused, userData, wantedJobs, watched } from './fleet.mjs';
 
 const { REPOSITORY, LABEL, TOKEN_SECRET, SECURITY_GROUP, IMAGE, NAME } = process.env;
 const MAX = Number(process.env.MAX_RUNNERS);
@@ -68,7 +68,7 @@ const start = async (api) => {
   const { runner, encoded_jit_config: jitConfig } = await api('POST', 'actions/runners/generate-jitconfig', {
     name: `${NAME}-${randomUUID().slice(0, 8)}`, runner_group_id: 1, labels: [LABEL],
   });
-  const tags = [{ Key: 'Name', Value: NAME }, ...JSON.parse(process.env.TAGS)];
+  const tags = [{ Key: 'Name', Value: NAME }, { Key: 'Runner', Value: runner.name }, ...JSON.parse(process.env.TAGS)];
   try {
     for (const { spot, type, subnet } of placements(TYPES, SUBNETS)) {
       try {
@@ -121,6 +121,15 @@ export const handler = async () => {
   const token = await readToken();
   if (!token) return;
   const api = github(token);
-  const count = missing({ queued: await queuedJobs(api), instances, max: MAX, now });
+  const queued = await queuedJobs(api);
+  if (queued === 0) return;
+  const { runners } = await api('GET', 'actions/runners?per_page=100');
+  const idle = unused(runners, instances, NAME);
+  const busy = runners.some((runner) => runner.busy && runner.name.startsWith(`${NAME}-`));
+  // Jobs are being handed out again: forget the machines that waited in vain.
+  if (busy) for (const { id } of idle) await api('DELETE', `actions/runners/${id}`);
+  const max = allowed({ max: MAX, idle: idle.length, busy });
+  if (max < MAX) console.warn(JSON.stringify({ message: 'machines left without a job, trying one at a time', idle: idle.length }));
+  const count = missing({ queued, instances, max, now });
   for (let i = 0; i < count; i += 1) await start(api);
 };

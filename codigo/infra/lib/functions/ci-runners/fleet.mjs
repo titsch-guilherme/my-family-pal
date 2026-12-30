@@ -17,6 +17,21 @@ const age = (instance, now) => (now - new Date(instance.LaunchTime).getTime()) /
 
 export const stuck = (instances, now) => instances.filter((instance) => age(instance, now) > MAX_AGE_MINUTES);
 
+/**
+ * Runners whose machine is gone and that never took a job: GitHub removes the ones that ran one. `Runner` is the tag
+ * that ties a live machine to its runner, which also shows as offline while the machine boots.
+ */
+export const unused = (runners, instances, name) => {
+  const live = new Set(instances.flatMap(({ Tags = [] }) => Tags.filter(({ Key }) => Key === 'Runner').map(({ Value }) => Value)));
+  return runners.filter((runner) => runner.name.startsWith(`${name}-`) && runner.status === 'offline' && !live.has(runner.name));
+};
+
+/**
+ * Machines allowed now. If one left without a job and none has a job, GitHub may not be handing jobs out (2026-12-30):
+ * one machine at a time keeps trying, instead of `max` of them being replaced every five minutes for nothing.
+ */
+export const allowed = ({ max, idle, busy }) => (idle > 0 && !busy ? Math.min(1, max) : max);
+
 /** How many machines to start: one per queued job that no booting machine will take, up to the limit. */
 export const missing = ({ queued, instances, max, now }) => {
   const booting = instances.filter((instance) => age(instance, now) < BOOT_MINUTES).length;

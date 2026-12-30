@@ -162,7 +162,7 @@ O GitHub roda no máximo 20 jobs ao mesmo tempo no repositório. Em 2026-12-24 h
 
 | Item | Como é |
 |---|---|
-| Quando liga | Uma função olha a fila a cada minuto e liga uma máquina por job à espera, até **6 ao mesmo tempo** (`DEC-1690`). Fila vazia, nenhuma máquina. Com 2, em 2026-12-24, 15 jobs chegaram a esperar mais de 1 hora |
+| Quando liga | Uma função olha a fila a cada minuto e liga uma máquina por job à espera, até **6 ao mesmo tempo** (`DEC-1690`). Fila vazia, nenhuma máquina. Se uma máquina sai sem ter recebido job, passa a ligar uma por vez até o GitHub voltar a entregar (`DEC-2571`). Com 2, em 2026-12-24, 15 jobs chegaram a esperar mais de 1 hora |
 | Máquina | EC2 spot de 8 vCPUs (sob demanda se faltar spot), Ubuntu 24.04. Roda **um** job e é apagada: nenhum job vê o que outro deixou |
 | O que roda nela | Depende da variável ligada. Com `MFP_ANDROID_RUNNER`, só o `verify` do `ci-app-android.yml` nos PRs do próprio repositório. Com `MFP_CI_RUNNER` (`DEC-2571`), para quando o GitHub não entrega runner, todos os jobs dos `ci-*.yml`, nos PRs do próprio repositório e na `main`, com o `cdk diff` do `ci-infra`. Sempre nos runners do GitHub: o `drift` do `ci-infra`, os `deploy-*` com as suítes que eles chamam, e os PRs de fork |
 | Ligar e desligar | Variável do repositório `MFP_ANDROID_RUNNER` ou `MFP_CI_RUNNER` com o valor `mfp-ci`. Sem elas, os jobs voltam aos runners do GitHub. Runbook em [`operacao` §3.4](../operacao/README.md#34-ligar-trocar-o-token-ou-desligar-os-runners-próprios) |

@@ -12,3 +12,4 @@ atualizado: 2026-12-30
 - **Ordem:** o lançador novo precisa estar publicado em `dev` antes de ligar a variável para todos; o antigo só conta os jobs do `ci-app-android.yml`.
 - **Vazão:** cada job leva uma máquina nova, com 2 a 3 minutos de boot. Com seis, a estimativa é de umas 6 rodadas completas de PR por hora.
 - **`cdk diff`:** usa segredo e role de leitura da AWS. O Guilherme escolheu no cartão levá-lo também, com o risco descrito, para o `ci-infra` poder fechar.
+- **Freio (achado 1 da revisão do PR 1030):** sem ele, 12 jobs que o GitHub não entrega custavam 48 máquinas por hora. Com ele, 14 na primeira hora e no máximo uma ligada depois das seis primeiras; o ritmo normal volta quando um job é entregue (simulado com AWS e GitHub falsos).

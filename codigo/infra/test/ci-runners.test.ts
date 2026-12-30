@@ -10,7 +10,7 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 import { validate, type EnvConfig } from '../envs/_schema.ts';
 import { dev } from '../envs/dev.ts';
 import { CiRunnersStack } from '../lib/ci-runners-stack.ts';
-import { missing, placements, stuck, userData, wantedJobs, watched } from '../lib/functions/ci-runners/fleet.mjs';
+import { allowed, missing, placements, stuck, unused, userData, wantedJobs, watched } from '../lib/functions/ci-runners/fleet.mjs';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const machine = (minutes: number) => ({ InstanceId: `i-${minutes}`, LaunchTime: new Date(now - minutes * 60_000) });
@@ -48,6 +48,16 @@ describe('how many machines start', () => {
     expect(watched(run('ci-docs.yml', repository), options)).toBe(true);
     expect(watched(run('deploy-dev.yml', repository), options)).toBe(false);
     expect(watched(run('ci-docs.yml', 'someone/repo'), options)).toBe(false);
+  });
+
+  it('tries one machine at a time after one left without a job, until a job is taken', () => {
+    const runner = (id: number, status: string, name = `mfp-dev-ci-runner-${id}`) => ({ id, name, status, busy: false });
+    const booting = { ...machine(1), Tags: [{ Key: 'Runner', Value: 'mfp-dev-ci-runner-2' }] };
+    const runners = [runner(1, 'offline'), runner(2, 'offline'), runner(3, 'online'), runner(4, 'offline', 'other-4')];
+    expect(unused(runners, [booting], 'mfp-dev-ci-runner').map(({ id }) => id)).toEqual([1]);
+    expect(allowed({ max: 6, idle: 0, busy: false })).toBe(6);
+    expect(allowed({ max: 6, idle: 1, busy: false })).toBe(1);
+    expect(allowed({ max: 6, idle: 1, busy: true })).toBe(6);
   });
 
   it('gives up on a machine older than any job, and tries spot everywhere before on demand', () => {

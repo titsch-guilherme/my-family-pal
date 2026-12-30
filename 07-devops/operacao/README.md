@@ -98,7 +98,7 @@ O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-pró
 4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
 5. **Desligar:** `gh variable delete` com o nome da variável ligada. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo. **Cancelar é obrigatório para parar o gasto:** enquanto houver job à espera do rótulo, o lançador liga máquinas, mesmo sem a variável e mesmo que o GitHub não entregue job nenhum. Cada uma se apaga depois de uns 5 minutos sem job, e outra entra no lugar: seis ligadas sem parar, até US$ 1,60 por hora. Conferir no EC2 que não sobrou nenhuma `mfp-dev-ci-runner`.
 
-Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
+Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. `machines left without a job` quer dizer que uma máquina esperou 5 minutos e o GitHub não lhe entregou job: até um job rodar, o lançador tenta com uma máquina por vez. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
 
 ### 3.5 Primeiro deploy do serviço de tarefas e calendário numa conta
 
