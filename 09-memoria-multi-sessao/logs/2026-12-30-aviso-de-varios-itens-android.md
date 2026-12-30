@@ -23,3 +23,4 @@ resumo: "Android: aviso único de restrição em Registrar N itens e em Comi o p
 - `DIV-2581`: sem a lista de membros, que chega vazia quando a leitura falha, "Gerar cardápio" também não diz que não há restrições; ao abrir de novo, lê outra vez.
 - RF-ALI-DIARIO-019 revalidado nas três plataformas: no iPhone, sem impacto, com o motivo por critério (a tela só ganhou o aviso e a ordem dos macros).
 - `DIV-2582` (restrição não lida na troca de receita e no passo a passo) fica para o PR seguinte.
+- **Sair durante a leitura (achado da revisão do PR 1047):** abrir "Quanto?", "Calorias rápidas", o leitor, "Cadastrar", o descarte ou "Trocar", ou mudar a refeição, desiste do registro que ainda lia as restrições (`FoodsBaseViewModel.giveUp`). A resposta atrasada não grava, não avisa e não mostra erro. O que já começou a gravar segue. Escolher ou tirar um item com o botão dele, sem sair, continua valendo no fim da leitura.

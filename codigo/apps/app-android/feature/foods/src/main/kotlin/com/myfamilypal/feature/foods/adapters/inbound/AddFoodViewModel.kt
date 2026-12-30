@@ -257,6 +257,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     fun takeNotice(): FoodsNotice? = if (changes.notice.value == FoodsNotice.Saved) changes.take() else null
 
     fun openScanner() {
+        giveUp()
         step++
         clearError()
         update { it.copy(scan = Scan.Camera) }
@@ -377,7 +378,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         viewModelScope.launch { (diary.favorites(s.context, s.memberId) as? MfpResult.Success)?.value?.let { q -> update { it.copy(quick = q) } } }
     }
 
-    fun setMeal(meal: Meal) = update { it.copy(meal = meal) }
+    fun setMeal(meal: Meal) {
+        giveUp()
+        update { it.copy(meal = meal) }
+    }
 
     fun setTab(tab: Tab) = update { it.copy(tab = tab, text = "", search = null) }
 
@@ -410,6 +414,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     fun choose(c: Chosen) = update { s -> s.copy(chosen = if (s.isChosen(c.key)) s.chosen.map { if (it.key == c.key) c else it } else s.chosen + c) }
 
     fun openDetail(c: Chosen) {
+        giveUp()
         opened++
         _detailFood.value = null
         _detailRecipe.value = null
@@ -513,13 +518,14 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /**
      * "Registrar N itens": one warning with every item that has something the member avoids, before anything is logged
      * (RN-ALI-DIARIO-012). When the restrictions or an item cannot be read, nothing is logged and the error shows. An item
-     * chosen, changed or taken out while it waits counts as it is at the end.
+     * chosen or taken out with its button while it waits counts as it is at the end; going to another screen or changing the
+     * meal gives up ([giveUp]).
      */
     fun registerChosen() {
         val s = current() ?: return
-        run({
+        runReading({ logging ->
             val avoids = s.avoids ?: when (val r = readAvoids(s.context.familyId, s.memberId)) {
-                is MfpResult.Failure -> return@run r
+                is MfpResult.Failure -> return@runReading r
                 is MfpResult.Success -> r.value
             }
             when (val r = diary.conflicts(s.context, avoids, { current()?.chosen.orEmpty() }) { ItemSource(it.kind, it.id, it.name) }) {
@@ -529,7 +535,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                     when {
                         items.isEmpty() -> MfpResult.Success(items to null)
                         conflicts.isNotEmpty() -> MfpResult.Success(items to RestrictionWarning(avoids, conflicts, items.size))
-                        else -> diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }).map { items to null }
+                        else -> {
+                            logging()
+                            diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }).map { items to null }
+                        }
                     }
                 }
             }

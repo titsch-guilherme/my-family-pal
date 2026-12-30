@@ -131,7 +131,10 @@ internal fun AddFoodScreen(
     val scan = s?.scan
     // The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
     val scanBack = { if (scan is Scan.Camera) vm.closeScanner() else vm.openScanner() }
-    val back = { if (scan != null) scanBack() else if (chosenCount > 0) discardOpen = true else navigator.back() }
+    val back = { if (scan != null) scanBack() else if (chosenCount > 0) {
+            vm.giveUp()
+            discardOpen = true
+        } else navigator.back() }
     BackHandler(enabled = chosenCount > 0 || scan != null) { back() }
 
     if (s != null && quickOpen && scan == null) {
@@ -212,7 +215,13 @@ internal fun AddFoodScreen(
             } else AddFoodContent(state.value, busy, error.takeIf { detail == null && !quickOpen }, vm, onDetail = {
                 vm.openDetail(it)
                 detail = it
-            }, onQuick = { quickOpen = true }, onCreate = { createOpen = true })
+            }, onQuick = {
+                vm.giveUp()
+                quickOpen = true
+            }, onCreate = {
+                vm.giveUp()
+                createOpen = true
+            })
         }
     }
     if (s == null) return

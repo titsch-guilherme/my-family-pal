@@ -184,7 +184,10 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (chosen.any { it.adjusted?.hasFlexible == true }) DaySummaryCompact(chosen.fold(diary) { day, line -> day.with(line.values) }, inSheet = true)
             if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-            lines.forEachIndexed { i, line -> PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next -> change(i, next) }, onSwap = { swapping = i }) }
+            lines.forEachIndexed { i, line -> PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next -> change(i, next) }, onSwap = {
+                actions.giveUpPlanned()
+                swapping = i
+            }) }
             MfpButton(stringResource(R.string.diary_log_all), {
                 tried = true
                 // What counts is what is checked, and in which quantity, when the reads of the warning end.

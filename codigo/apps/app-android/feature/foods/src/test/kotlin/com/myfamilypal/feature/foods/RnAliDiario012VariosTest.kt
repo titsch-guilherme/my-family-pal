@@ -21,11 +21,15 @@ import kotlinx.coroutines.CompletableDeferred
 class RnAliDiario012VariosTest : FoodsScreenTest() {
     private class Reads(private val real: FoodsGateway) : FoodsGateway by real {
         var hold: CompletableDeferred<Unit>? = null
+        var holdRestrictions: CompletableDeferred<Unit>? = null
         var restrictions: MfpError? = null
         var foods: MfpError? = null
         var recipes: MfpError? = null
 
-        override suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions> = restrictions?.let { MfpResult.Failure(it) } ?: real.getDietaryRestrictions(familyId, memberId)
+        override suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions> {
+            holdRestrictions?.await()
+            return restrictions?.let { MfpResult.Failure(it) } ?: real.getDietaryRestrictions(familyId, memberId)
+        }
         override suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail> {
             hold?.await()
             return foods?.let { MfpResult.Failure(it) } ?: real.getFood(familyId, foodId)
@@ -139,6 +143,119 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
         s.exists("O aviso não impede: registrar os 2 itens mesmo assim?")
         s.clickLast("Registrar")
         assertEquals(before + 2, s.before)
+    }
+
+    /** "Registrar 3 itens" with the reads on hold; [meanwhile] the person goes elsewhere, and only then the answer comes. */
+    private fun leaving(meanwhile: () -> Unit) {
+        chooseThree()
+        reads.hold = CompletableDeferred()
+        s.click("Registrar 3 itens")
+        meanwhile()
+        reads.hold!!.complete(Unit)
+        s.idle()
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) abrir Quanto durante a leitura desiste - a quantidade nova é a que vale depois`() {
+        val before = s.before
+        leaving { s.click("Iogurte natural integral") }
+        s.absent("Atenção a 2 itens")
+        s.type("Quanto?", "3")
+        s.clickLast("Escolher")
+        s.absent("Atenção a 2 itens")
+        assertEquals(before, s.before)
+        s.click("Registrar 3 itens")
+        s.exists("Atenção a 2 itens")
+        s.clickLast("Registrar")
+        assertEquals(before + 3, s.before)
+        assertEquals(3.0, s.logged().last { it.name == "Iogurte natural integral" }.quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) abrir Quanto durante a leitura e registrar ali não registra os outros nem repete`() {
+        val before = s.before
+        // Without waiting for the reads given up: "Registrar" is already free.
+        chooseThree()
+        val held = CompletableDeferred<Unit>()
+        reads.hold = held
+        s.click("Registrar 3 itens")
+        s.click("Granola")
+        reads.hold = null
+        s.clickLast("Registrar")
+        assertEquals(before + 1, s.before)
+        held.complete(Unit)
+        s.idle()
+        s.absent("Atenção a 2 itens")
+        assertEquals(before + 1, s.before)
+        assertEquals("Granola", s.logged().last().name)
+        s.click("Escolhidos (2)")
+        s.exists("Registrar 2 itens")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) Calorias rápidas durante a leitura desiste do aviso`() {
+        val before = s.before
+        leaving { s.click("Calorias rápidas") }
+        s.tap("Voltar")
+        s.absent("Atenção a 2 itens")
+        s.exists("Registrar 3 itens")
+        assertEquals(before, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) sem restrição, sair durante a leitura também não registra`() {
+        diary.restrictions["guilherme"] = DietaryRestrictions(null, emptyList(), emptyList())
+        val before = s.before
+        val restrictions = CompletableDeferred<Unit>()
+        reads.holdRestrictions = restrictions
+        chooseThree()
+        s.click("Registrar 3 itens")
+        s.click("Granola")
+        restrictions.complete(Unit)
+        s.idle()
+        assertEquals(before, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) mudar a refeição durante a leitura desiste, e o registro seguinte vai para a nova`() {
+        val before = s.before
+        leaving {
+            s.click("Refeição")
+            s.clickLast("Jantar")
+        }
+        s.absent("Atenção a 2 itens")
+        assertEquals(before, s.before)
+        s.click("Registrar 3 itens")
+        s.clickLast("Registrar")
+        s.exists("3 itens registrados no jantar.")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) a leitura que falha depois de a pessoa sair não mostra erro`() {
+        leaving {
+            s.click("Iogurte natural integral")
+            reads.foods = MfpError.Network()
+        }
+        s.absent("conexão", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) Trocar durante a leitura desiste - a troca é a que vale depois`() {
+        dinner(omelette, PlannedMeal(Meal.Dinner, "alimento-iogurte-natural-integral", "Iogurte natural integral", 1.0, 104.0, FoodServing(1.0, "x", "pote", 170.0, false)))
+        reads.hold = CompletableDeferred()
+        val before = s.before
+        s.click("Registrar tudo")
+        s.tap("Trocar Iogurte natural integral")
+        reads.hold!!.complete(Unit)
+        s.idle()
+        s.type("Buscar alimento ou receita", "grão-de-bico")
+        s.click("Salada de grão-de-bico")
+        s.absent("Atenção", substring = true)
+        s.absent(reason)
+        assertEquals(before, s.before)
+        s.click("Registrar tudo")
+        assertEquals(before + 2, s.before)
+        assertEquals(listOf("Omelete de legumes", "Salada de grão-de-bico"), s.logged().takeLast(2).map { it.name })
     }
 
     @Test
