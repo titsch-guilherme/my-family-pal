@@ -5,6 +5,7 @@
 import { CfnOutput, Duration } from 'aws-cdk-lib';
 import * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
+import * as wafv2 from 'aws-cdk-lib/aws-wafv2';
 import { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 
@@ -46,10 +47,13 @@ export class MemberMcpLogin extends Construct {
     (userPool.node.defaultChild as cognito.CfnUserPool).addPropertyOverride('DcrConfiguration', {
       EnableStatus: 'Enabled',
       OpenDcrEnabled: true,
-      // Never `client_credentials`: every token is of a person who signed in.
-      OpenDcrGrantTypes: ['authorization_code'],
+      // Never `client_credentials`: every token is of a person who signed in. `code` is how Cognito names it here, as in an
+      // app client; only the client says `authorization_code` when it registers itself.
+      OpenDcrGrantTypes: ['code'],
       AllowedScopes: [memberMcpScope(config)],
     });
+
+    if (memberMcp.registrationsPerAddress) this.limitRegistrations(config, userPool, memberMcp.registrationsPerAddress);
 
     // RF-IA-MCP-009: a client apart, with the password of a test account. `validate` keeps it out of prod; this is the second lock.
     if (memberMcp.testClientCallbacks && config.name !== 'prod') {
@@ -75,5 +79,43 @@ export class MemberMcpLogin extends Construct {
       // In the log of the deploy, for who runs the E2E without access to the account. It is not a secret.
       new CfnOutput(this, 'McpTestClientId', { value: test.userPoolClientId });
     }
+  }
+
+  /** The registration is open to the internet, and the pool takes 10,000 clients (ADR-0093). The rest of the login has no limit here. */
+  private limitRegistrations(config: EnvConfig, userPool: cognito.UserPool, limit: number): void {
+    const visibility = (metricName: string): wafv2.CfnWebACL.VisibilityConfigProperty => ({ cloudWatchMetricsEnabled: true, metricName, sampledRequestsEnabled: false });
+    const acl = new wafv2.CfnWebACL(this, 'LoginAcl', {
+      name: `mfp-${config.name}-login`,
+      description: 'Limits the registration of AI clients in the pool of the families.',
+      scope: 'REGIONAL',
+      defaultAction: { allow: {} },
+      visibilityConfig: visibility(`mfp-${config.name}-login`),
+      customResponseBodies: { busy: { contentType: 'APPLICATION_JSON', content: '{"error":"temporarily_unavailable"}' } },
+      rules: [
+        {
+          name: 'registrations-per-address',
+          priority: 0,
+          // As Cognito answers when it is the one that limits: the clients know they may try later.
+          action: { block: { customResponse: { responseCode: 429, customResponseBodyKey: 'busy' } } },
+          visibilityConfig: visibility(`mfp-${config.name}-login-registrations`),
+          statement: {
+            rateBasedStatement: {
+              limit,
+              evaluationWindowSec: 600,
+              aggregateKeyType: 'IP',
+              scopeDownStatement: {
+                byteMatchStatement: {
+                  fieldToMatch: { uriPath: {} },
+                  positionalConstraint: 'STARTS_WITH',
+                  searchString: '/oauth2/register',
+                  textTransformations: ['URL_DECODE', 'NORMALIZE_PATH', 'LOWERCASE'].map((type, priority) => ({ type, priority })),
+                },
+              },
+            },
+          },
+        },
+      ],
+    });
+    new wafv2.CfnWebACLAssociation(this, 'LoginAclAssociation', { resourceArn: userPool.userPoolArn, webAclArn: acl.attrArn });
   }
 }

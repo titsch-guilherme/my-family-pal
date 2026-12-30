@@ -12,7 +12,7 @@ Código do servidor MCP para membros liberados. Ficha: [`04-componentes/mcp-memb
 
 Pacote `@mfp/mcp-membros`: Fastify com o SDK oficial do MCP (`@modelcontextprotocol/server`), sem estado entre requisições.
 
-Publicado só em `dev`, pela pilha `mfp-dev-mcp-membros` ([`codigo/infra`](../../infra/README.md)). `main/lambda.ts` é a entrada da Lambda; `main/server.ts` e `main/local.ts` são só da máquina local, e o `build` falha se algo deles chegar ao pacote (ADR-0067).
+Publicado só em `dev`, pela pilha `mfp-dev-mcp-membros` ([`codigo/infra`](../../infra/README.md)). `main/lambda.ts` é a entrada da Lambda; `main/cleanup-lambda.ts` é a da limpeza de hora em hora, que tira do pool os clientes de IA que ninguém usa (`DEC-2462`); `main/server.ts` e `main/local.ts` são só da máquina local, e o `build` falha se algo deles chegar ao pacote (ADR-0067).
 
 | Pasta | O que tem |
 |---|---|
@@ -46,6 +46,5 @@ Local: `pnpm --filter @mfp/mcp-membros dev`, com `API_BASE_URL` apontando para o
 | `EVENT_BUS_NAME` | Barramento onde vai o registro das ações |
 | `ACCESS_FUNCTION`, `TOKENS_FUNCTION`, `CONTROLS_FUNCTION` | Funções sem rota que ele pergunta: `mcp-gate` e `mcp-token` do serviço de família, `mcp-controls` do `api-agente` |
 | `USER_POOL_ID` | Pool das famílias |
-| `MCP_CLIENTS` | JSON com o endereço do documento de cada cliente aceito e o nome dele |
 | `TEST_CLIENT_ID` | Cliente do E2E, que só aceita conta de teste; só em `dev` (RF-IA-MCP-009) |
 | `PSEUDONYM_SECRET` | Segredo do `actor_hash` dos logs |
