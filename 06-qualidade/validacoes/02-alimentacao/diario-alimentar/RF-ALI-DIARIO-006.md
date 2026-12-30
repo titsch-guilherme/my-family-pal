@@ -84,7 +84,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift` | Local (swift test, macOS) | E15 | passou |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | and |  |  |  |  |  |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
-| C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web |  |  |  |  |  |
+| C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
+| C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E17 | passou |
 
 ## 2. Execuções
 
@@ -108,6 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-28 | `3c0307b525` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; o alimento registrado no lugar do planejado vai com o idioma do app (DIV-2135); pacote `Foods` do app-ios 281 de 281 |
 | E15 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E16 | 2026-12-28 | `f13ecd74c14bee80312d0f363cf9312efc1b8e5c` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1011: suíte do módulo 02 inteira no Android, 4.216 testes sem falha; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E17 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; aviso de restrição em "Registrar tudo" (DIV-2472); suíte `foods` do web-app 356 de 356 |
 
 ## 3. RNF verificados junto
 

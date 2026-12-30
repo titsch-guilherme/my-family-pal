@@ -1,5 +1,7 @@
 import { BatchWriteCommand, GetCommand, QueryCommand, ScanCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
+import type { EventRelay } from '@mfp/service-kit/event-relay';
+import type { CloudEvent } from '@mfp/contracts';
 import type { Family, Invite, Member, UserAccount } from '../../../domain/model.ts';
 import {
   ConcurrentUpdateError,
@@ -53,11 +55,13 @@ export class DynamoIdentityRepository implements IdentityRepository {
   readonly #client: DocumentClientLike;
   readonly #table: string;
   readonly #now: () => Date;
+  readonly #relay: EventRelay | undefined;
 
-  constructor(client: DocumentClientLike, tableName: string, now: () => Date = () => new Date()) {
+  constructor(client: DocumentClientLike, tableName: string, now: () => Date = () => new Date(), relay?: EventRelay) {
     this.#client = client;
     this.#table = tableName;
     this.#now = now;
+    this.#relay = relay;
   }
 
   async #get<T>(Key: Record<string, string>): Promise<T | undefined> {
@@ -218,9 +222,8 @@ export class DynamoIdentityRepository implements IdentityRepository {
     for (const userId of change.deletedUserIds) {
       del(userKey(userId), { expr: 'version = :v', values: { ':v': before.users.get(userId)?.version } });
     }
-    for (const event of change.events) {
-      put({ ...toOutboxItem(event, toCloudEvent(event, meta), now) });
-    }
+    const cloudEvents = change.events.map((event) => toCloudEvent(event, meta));
+    change.events.forEach((event, i) => put({ ...toOutboxItem(event, cloudEvents[i] as CloudEvent, now) }));
     // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
     put(idempotencyItem(idempotency), {
       expr: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
@@ -242,6 +245,7 @@ export class DynamoIdentityRepository implements IdentityRepository {
       }
       throw error;
     }
+    await this.#relay?.publish(cloudEvents);
     await this.#deleteInBatches(afterwards);
   }
 

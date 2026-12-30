@@ -32,7 +32,7 @@ describe('RF-ALI-DIARIO-005 Registrar uma receita da família', () => {
     expect(words(item)).toContain('Receita');
     expect(words(item)).toContain('1 porção · 620 kcal');
     fireEvent.click(within(item).getByRole('button', { name: /Escolher/ }));
-    fireEvent.click(await screen.findByRole('button', { name: /^Registrar 1/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Registrar 1 item' }));
     // One item keeps the warning of one item (RN-ALI-DIARIO-012).
     const confirm = await screen.findByRole('alertdialog', { name: 'Contém leite: atenção à intolerância à lactose de Guilherme' });
     expect(confirm.textContent).toContain('Frango ao curry com arroz está marcado com leite. O aviso não impede: registrar mesmo assim?');

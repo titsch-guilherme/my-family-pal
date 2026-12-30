@@ -19,6 +19,14 @@ describe('RF-ALI-DIARIO-010 Copiar uma refeição de outro dia', () => {
     expect(await screen.findByText(/itens copiados para o lanche da tarde\./)).toBeTruthy();
   });
 
+  // DIV-2475: a meal with one item is copied in the singular.
+  it('[RF-ALI-DIARIO-010] C01 Copiar uma refeição de um item só: o aviso fica no singular', async () => {
+    const h = await renderFoods('/diary?date=2026-12-12', { gateway: { copyDiaryMeal: async () => ({ entryIds: ['copied-1'] }) as never } });
+    await copyFromYesterday('Lanche da tarde');
+    await waitFor(() => expect(h.calls.copyDiaryMeal).toHaveBeenCalled());
+    expect(await screen.findByText('1 item copiado para o lanche da tarde.')).toBeTruthy();
+  });
+
   it('[RF-ALI-DIARIO-010] C02 Refeição de destino já tem itens', async () => {
     await renderFoods('/diary');
     const before = within(await meal('Lanche da tarde')).getAllByRole('listitem').length;

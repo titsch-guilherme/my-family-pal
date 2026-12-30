@@ -6388,7 +6388,8 @@
         "kcal"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "addFood.discardTitle": {
@@ -6407,7 +6408,8 @@
       "en-US": "Discard 1 selected item?",
       "pt-BR": "Descartar 1 item escolhido?",
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "addFood.discardBody": {
@@ -6429,7 +6431,8 @@
         "name"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "addFood.keepChoosing": {
@@ -6478,7 +6481,8 @@
       "en-US": "Log 1 item",
       "pt-BR": "Registrar 1 item",
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "addFood.loggedCount": {
@@ -7917,7 +7921,8 @@
         "meal"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "diary.estimated": {

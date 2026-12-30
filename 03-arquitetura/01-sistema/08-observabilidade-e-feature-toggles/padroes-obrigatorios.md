@@ -92,7 +92,8 @@ Namespace `MyFamilyPal/<service>`; dimensões `env`, `service`, mais as indicada
 | Métrica | Dimensões | Fonte | Uso |
 |---|---|---|---|
 | `CommandAccepted` / `CommandRejected` | `operation`, `reason` (enum) | serviços | Qualidade e abuso |
-| `ProjectionLagSeconds` | `projection` | consumidores de eventos | Consistência eventual (CQRS) |
+| `ProjectionLagSeconds` | `projection` | consumidores de eventos | Consistência eventual (CQRS). Não conta o evento que a projeção já tinha (`result: skipped`) |
+| `EventRelayFailed` | `reason` (`refused` ou o nome do erro) | comandos que publicam a cópia rápida (ADR-0019) | Quantos eventos ficaram só com o Pipe. Nada se perde; sem alarme |
 | `AssistantTurnDurationMs`, `AssistantFirstTokenMs` | `channel` (app/web) | api-agente | SLO do assistente |
 | `LlmInputTokens`, `LlmOutputTokens` | `model` | api-agente (e `AWS/Bedrock`) | Custo; cota por família |
 | `LlmEstimatedCostUsd` | `model` | api-agente (tokens × tabela de preço em configuração) | Orçamento/alerta |

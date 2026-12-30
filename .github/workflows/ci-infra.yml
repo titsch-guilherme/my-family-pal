@@ -49,7 +49,8 @@ concurrency:
 jobs:
   changes:
     name: changes
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     outputs:
       infra: ${{ steps.filter.outputs.infra }}
@@ -74,7 +75,8 @@ jobs:
     name: verify
     needs: [changes]
     if: needs.changes.outputs.infra == 'true' && github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -98,7 +100,8 @@ jobs:
     if: >-
       needs.changes.outputs.infra == 'true' && vars.MFP_CI_AWS_READY == 'true' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    # The one job with a secret and an AWS role (read only) that may run on our own runners (DEC-2571).
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -191,7 +194,8 @@ jobs:
     # Not always(): that kept a cancelled run in the queue, waiting for a runner only to report.
     if: ${{ !cancelled() }}
     needs: [changes, verify, diff]
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Report
         run: |
