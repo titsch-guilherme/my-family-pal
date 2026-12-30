@@ -1,10 +1,11 @@
 import type { AnyDoc, FamilyDirectory } from '@mfp/servico-tarefas-e-calendario-shared';
 import { MemoryTaskReader } from '@mfp/servico-tarefas-e-calendario-shared/memory';
-import { DirectoryConflictError, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 
 /** In-memory read model (tests and the `memory` local profile). */
 export class MemoryReadModel extends MemoryTaskReader implements ReadModelRepository {
   readonly directories = new Map<string, StoredDirectory>();
+  readonly deletedFamilies = new Set<string>();
 
   constructor(directories: ReadonlyArray<FamilyDirectory> = []) {
     super();
@@ -22,6 +23,7 @@ export class MemoryReadModel extends MemoryTaskReader implements ReadModelReposi
   }
 
   putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined): Promise<void> {
+    if (this.deletedFamilies.has(directory.familyId)) return Promise.reject(new FamilyDeletedError());
     if (this.directories.get(directory.familyId)?.version !== expectedVersion) return Promise.reject(new DirectoryConflictError());
     this.directories.set(directory.familyId, { directory, version: (expectedVersion ?? 0) + 1 });
     return Promise.resolve();
@@ -29,6 +31,7 @@ export class MemoryReadModel extends MemoryTaskReader implements ReadModelReposi
 
   deleteDirectory(familyId: string): Promise<void> {
     this.directories.delete(familyId);
+    this.deletedFamilies.add(familyId);
     return Promise.resolve();
   }
 }

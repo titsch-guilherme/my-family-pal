@@ -95,18 +95,26 @@ export class DirectoryConflictError extends Error {
   }
 }
 
+export class FamilyDeletedError extends Error {
+  constructor() {
+    super('The family was deleted.');
+    this.name = 'FamilyDeletedError';
+  }
+}
+
 /** The family directory the projector keeps from the identity events (DEC-070 item 5), with an optimistic version. */
 export interface DirectoryStore {
   getDirectory(familyId: string): Promise<{ directory: FamilyDirectory; version: number } | undefined>;
-  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). */
+  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). FamilyDeletedError: the family is gone. */
   putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined): Promise<void>;
+  /** For good: a late event of the family never brings its members back. */
   deleteDirectory(familyId: string): Promise<void>;
 }
 
 /** The minimal copy of each member's health data (DEC-744), with an optimistic version like the directory. */
 export interface HealthStore {
   getHealth(familyId: string, memberId: string): Promise<{ health: MemberHealth; version: number } | undefined>;
-  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). */
+  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). FamilyDeletedError: the family is gone. */
   putHealth(health: MemberHealth, expectedVersion: number | undefined): Promise<void>;
   deleteHealth(familyId: string, memberId: string): Promise<void>;
 }

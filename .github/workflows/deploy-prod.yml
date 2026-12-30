@@ -92,7 +92,7 @@ jobs:
         run: |
           set -o pipefail
           npx cdk diff --app cdk.out --all --method template --no-color 2>&1 \
-            | sed -E 's/[0-9]{12}/<account>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
+            | sed -E 's/[0-9]{12}/<account>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g; s/(AWS::SNS::Subscription).*/\1 <id>/' \
             | tee diff.txt
       - name: Summary
         if: always()

@@ -221,25 +221,31 @@ class DiaryViewModel @Inject constructor(
     /**
      * RF-ALI-DIARIO-006: "Registrar tudo" logs each checked item of the planned meal, as it was planned, with another
      * quantity or swapped; the Snackbar undoes them all. Items with something the member avoids go to [onWarning] first, all
-     * in one warning, and nothing is logged until it is [confirmed] (RN-ALI-DIARIO-012).
+     * in one warning, and nothing is logged until it is [confirmed] (RN-ALI-DIARIO-012). "Trocar" during the reads gives up
+     * ([giveUp]).
      */
     fun logPlanned(meal: Meal, records: () -> List<PlannedRecord>, confirmed: Boolean, onWarning: (List<PlannedRecord>, RestrictionWarning) -> Unit, onDone: () -> Unit) {
         val day = current() ?: return
         if (records().isEmpty() || !canChange()) return
         var logged = emptyList<PlannedRecord>()
         var warning: RestrictionWarning? = null
-        run({
+        runReading({ logging ->
             when (val r = if (confirmed) MfpResult.Success(records() to null) else check(day, records)) {
                 is MfpResult.Failure -> r
                 is MfpResult.Success -> {
                     logged = r.value.first
                     warning = r.value.second
-                    if (warning == null) logAll(day, meal, logged) else MfpResult.Success(emptyList())
+                    if (warning == null) {
+                        logging()
+                        logAll(day, meal, logged)
+                    } else {
+                        MfpResult.Success(emptyList())
+                    }
                 }
             }
         }) { ids ->
-            warning?.let { return@run onWarning(logged, it) }
-            if (ids.isEmpty()) return@run
+            warning?.let { return@runReading onWarning(logged, it) }
+            if (ids.isEmpty()) return@runReading
             changed()
             onDone()
             val only = logged.singleOrNull()

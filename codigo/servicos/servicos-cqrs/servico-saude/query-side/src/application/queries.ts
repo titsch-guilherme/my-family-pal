@@ -114,6 +114,13 @@ const sessionExerciseView = (e: SessionExercise) => ({
 });
 
 /**
+ * Somebody edited the workout after the session copied it: by version, because the start is of the clock of the device
+ * (DIV-2349). Sessions of before have no version: as instants, as the app may send the start with an offset.
+ */
+const editedSince = (workout: Workout, session: Session): boolean =>
+  session.workoutVersion !== undefined ? workout.version > session.workoutVersion : Date.parse(workout.updatedAt) > Date.parse(session.startedAt);
+
+/**
  * What the summary of a saved session can still take to the workout (RN-SAU-EXECUCAO-018). Nothing when the workout
  * changed after the session started, so that it never undoes that edit, nor when it was already taken.
  */
@@ -121,8 +128,7 @@ const takeable = (session: Session, workout: Workout | undefined, nameOf: NameOf
   if (session.mode !== 'guided') return {};
   if (session.workoutId === null) return session.savedAsWorkoutId ? {} : { canSaveAsWorkout: true };
   if (session.takenToWorkoutAt) return {};
-  // As instants: the app may send the start of the session with an offset.
-  if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.startedAt)) return {};
+  if (!workout || editedSince(workout, session)) return {};
   const changes = workoutChanges(session, workout, nameOf);
   return changes ? { workoutChanges: changes } : {};
 };
@@ -161,6 +167,7 @@ const handlersOf = (deps: QueryDeps) => {
       }),
       copiedFrom: workout.copiedFrom,
       updatedAt: workout.updatedAt,
+      version: workout.version,
     };
   };
 
@@ -474,6 +481,7 @@ const handlersOf = (deps: QueryDeps) => {
           memberId: session.memberId,
           workoutId: session.workoutId,
           workoutName: session.workoutName,
+          ...(session.workoutVersion !== undefined ? { workoutVersion: session.workoutVersion } : {}),
           startedAt: session.startedAt,
           lastActivityAt: session.lastActivityAt,
           // Base of the next draft revision, so another browser resumes without stale-draft (cr01 SAU-008).

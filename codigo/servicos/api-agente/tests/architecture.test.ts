@@ -19,7 +19,7 @@ const imports = (file: string): string[] => {
   ];
 };
 
-const FORBIDDEN_IN_CORE = [/^fastify/, /^@fastify\//, /^@aws-sdk\//, /^aws-jwt-verify/, /(^|\/)adapters\//, /(^|\/)main\//];
+const FORBIDDEN_IN_CORE = [/^fastify/, /^@fastify\//, /^@aws-sdk\//, /^@anthropic-ai\//, /^aws-jwt-verify/, /(^|\/)adapters\//, /(^|\/)main\//];
 
 describe('dependency rules (hexagonal, RNF-AGENTE-MANUT-001)', () => {
   for (const layer of ['domain', 'application', 'ports']) {
@@ -52,7 +52,7 @@ describe('dependency rules (hexagonal, RNF-AGENTE-MANUT-001)', () => {
 
   it('only the DynamoDB, model and S3 adapters import the AWS SDK', () => {
     for (const file of files(SRC)) {
-      expect(imports(file).some((s) => s.includes('@aws-sdk/')), file).toBe(/adapters\/outbound\/(dynamodb|llm|s3)\//.test(file));
+      expect(imports(file).some((s) => /@aws-sdk\/|@anthropic-ai\//.test(s)), file).toBe(/adapters\/outbound\/(dynamodb|llm|s3)\//.test(file));
     }
   });
 

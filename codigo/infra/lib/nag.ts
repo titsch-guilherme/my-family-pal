@@ -13,6 +13,7 @@ export const WILDCARD_RESOURCE_ACTIONS: readonly string[] = [
   'xray:PutTelemetryRecords',
   'route53:ListHostedZones',
   'ec2:DescribeInstances',
+  'sts:GetWebIdentityToken',
 ];
 
 const EVERY_STACK: Ack[] = [

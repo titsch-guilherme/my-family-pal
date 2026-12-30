@@ -37,6 +37,8 @@ interface WireSession {
   readonly memberId: string;
   readonly workoutId: string | null;
   readonly workoutName?: string | null;
+  /** Version of the workout the session copied (DIV-2349); absent in answers of an older service. */
+  readonly workoutVersion?: number;
   readonly startedAt: string;
   readonly lastActivityAt: string;
   readonly exercises: ReadonlyArray<WireExercise>;
@@ -236,6 +238,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       memberId: w.memberId,
       workoutId: w.workoutId,
       workoutName: w.workoutName ?? null,
+      ...(w.workoutVersion !== undefined ? { workoutVersion: w.workoutVersion } : {}),
       startedAt: w.startedAt,
       lastActivityAt: w.lastActivityAt,
       exercises: w.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: setsOf(e), ...(e.skipped ? { skipped: true } : {}) })),

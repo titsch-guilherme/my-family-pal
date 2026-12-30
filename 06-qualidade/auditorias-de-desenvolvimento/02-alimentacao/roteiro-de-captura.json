@@ -337,6 +337,15 @@
       "clicar": "Registrar 2 itens"
      },
      {
+      "pausa": 500
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
+     },
+     {
       "pausa": 800
      }
     ],
@@ -4611,7 +4620,8 @@
     "RF-ALI-COMPRAS-001",
     "RF-ALI-COMPRAS-002",
     "RF-ALI-COMPRAS-003",
-    "RF-ALI-COMPRAS-005"
+    "RF-ALI-COMPRAS-005",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-COMPRAS-002:C01"

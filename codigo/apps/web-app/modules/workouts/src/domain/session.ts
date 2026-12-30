@@ -69,6 +69,8 @@ export interface ActiveSession {
   readonly memberId: string;
   readonly workoutId: string | null;
   readonly workoutName: string | null;
+  /** Version of the workout the session copied; absent in a free workout and in answers of an older service. */
+  readonly workoutVersion?: number;
   readonly startedAt: string;
   readonly lastActivityAt: string;
   readonly exercises: ReadonlyArray<SessionExercise>;

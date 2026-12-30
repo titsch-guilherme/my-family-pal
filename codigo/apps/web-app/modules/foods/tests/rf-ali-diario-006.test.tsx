@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { quantityStep, swapQuantity } from '../src/domain/diary.ts';
+import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
+import { quantityStep, swapQuantity, type PlannedMeal } from '../src/domain/diary.ts';
 import { FoodsError, type FoodsGateway } from '../src/domain/foods-gateway.ts';
 import { meal, renderFoods } from './harness.tsx';
 
@@ -208,6 +209,38 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
       logAll(await openSheet());
       expect(await screen.findByRole('alertdialog', { name: /^Contém ovo/ })).toBeTruthy();
       expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+    });
+
+    // The menu keeps its own copy (RN-ALI-RECEITA-006), and the service logs from it.
+    describe('conteúdo que o catálogo não tem mais', () => {
+      const gone = { getRecipe: async () => { throw new FoodsError('recipe-not-found'); }, getFood: async () => { throw new FoodsError('food-not-found'); } } satisfies Partial<FoodsGateway>;
+      const free = { getDietaryRestrictions: async () => ({ diet: null, restrictions: [], excludedAllergens: [] }) } satisfies Partial<FoodsGateway>;
+      const plans: Record<string, Partial<PlannedMeal>> = {
+        'alimento apagado': { itemKind: 'food', recipeId: 'alimento-apagado', ingredients: [] },
+        'receita e ingrediente apagados': {},
+        'receita apagada de um cardápio antigo, sem ingredientes': { ingredients: [] },
+      };
+      const withPlan = (change: Partial<PlannedMeal>) => {
+        const state = createFakeFoodsState();
+        const day = state.diary.planned['guilherme']!['2026-12-12']!;
+        state.diary.planned['guilherme']!['2026-12-12'] = day.map((p) => (p.meal === 'dinner' ? { ...p, ...change } : p));
+        return state;
+      };
+
+      it.each(Object.keys(plans))('[RF-ALI-DIARIO-006] C07 %s: quem não tem restrição registra sem aviso', async (name) => {
+        const h = await renderFoods('/diary', { state: withPlan(plans[name]!), gateway: { ...gone, ...free } });
+        logAll(await openSheet());
+        await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1));
+        expect(screen.queryByRole('alertdialog')).toBeNull();
+      });
+
+      it.each(Object.keys(plans))('[RF-ALI-DIARIO-006] C07 %s: quem tem restrição não registra, e a tela avisa', async (name) => {
+        const h = await renderFoods('/diary', { state: withPlan(plans[name]!), gateway: { ...gone, ...allergicToEgg } });
+        const sheet = await openSheet();
+        logAll(sheet);
+        expect((await within(sheet).findByRole('alert')).textContent).toContain('Não foi possível carregar');
+        expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+      });
     });
 
     it('[RF-ALI-DIARIO-006] C07 sem ler a receita, não registra e avisa', async () => {

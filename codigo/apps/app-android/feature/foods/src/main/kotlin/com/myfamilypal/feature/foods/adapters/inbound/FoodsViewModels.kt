@@ -35,6 +35,7 @@ import javax.inject.Singleton
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -166,18 +167,48 @@ abstract class FoodsBaseViewModel(protected val useCases: FoodsUseCases, protect
         _error.value = error
     }
 
-    /** Runs a command once at a time; a failure becomes [error] unless [handled] takes it. */
-    protected fun <T> run(block: suspend () -> MfpResult<T>, handled: (ActionError) -> Boolean = { false }, onDone: (T) -> Unit) {
-        if (_busy.value) return
-        viewModelScope.launch {
+    /** Runs a command once at a time; a failure becomes [error] unless [handled] takes it. Cancelled, it neither answers nor fails. */
+    protected fun <T> run(block: suspend () -> MfpResult<T>, handled: (ActionError) -> Boolean = { false }, onDone: (T) -> Unit): Job? {
+        if (_busy.value) return null
+        return viewModelScope.launch {
             _busy.value = true
             _error.value = null
-            when (val r = block()) {
-                is MfpResult.Success -> onDone(r.value)
-                is MfpResult.Failure -> r.error.toAction().let { if (!handled(it)) _error.value = it }
+            try {
+                val r = block()
+                ensureActive()
+                when (r) {
+                    is MfpResult.Success -> onDone(r.value)
+                    is MfpResult.Failure -> r.error.toAction().let { if (!handled(it)) _error.value = it }
+                }
+            } finally {
+                _busy.value = false
             }
-            _busy.value = false
         }
+    }
+
+    private var reading: Job? = null
+
+    /**
+     * A registration that first reads what the member avoids: until [block] says it started to log, [giveUp] takes it back.
+     */
+    protected fun <T> runReading(block: suspend (logging: () -> Unit) -> MfpResult<T>, onDone: (T) -> Unit) {
+        var logs = false
+        val job = run({
+            block {
+                logs = true
+                reading = null
+            }
+        }, onDone = onDone)
+        if (job != null) reading = job.takeUnless { logs }
+    }
+
+    /**
+     * The person went to change what was being registered, while the restrictions were still being read: nothing is logged,
+     * and neither the warning nor an error about it shows later. What already started to log goes on.
+     */
+    fun giveUp() {
+        reading?.cancel()
+        reading = null
     }
 
     /** Reloads when another screen changed the catalog, now and again after ~1 s (eventual consistency). */
