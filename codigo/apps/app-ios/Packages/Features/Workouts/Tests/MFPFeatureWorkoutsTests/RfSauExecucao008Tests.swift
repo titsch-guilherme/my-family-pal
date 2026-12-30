@@ -365,23 +365,55 @@ import Testing
         #expect(try shown(training, "w-pull1").items == answered)
     }
 
-    @Test("[RF-SAU-EXECUCAO-008] C07 Uma mudança deste aparelho que a leitura ainda não mostra não conta como edição feita durante a sessão (DIV-2349)")
-    func ownChangeIsNotAnEdit() async throws {
+    /// Treinos open, of a service that says the version of the workout (3).
+    private func versioned() async -> (World, TrainingModel, WorkoutsFlow) {
         let w = await World()
         await w.gateway.setVersion("w-pull1", 3)
         let f = WorkoutsFlow(memberId: World.g)
         let training = TrainingModel(useCases: w.uc, flow: f)
         await training.refresh()
+        return (w, training, f)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 Mudar o treino e começar com a leitura ainda atrasada: a mudança não conta como edição feita durante a sessão (DIV-2349)")
+    func ownChangeIsNotAnEdit() async throws {
+        let (w, training, f) = await versioned()
         await w.gateway.lagReads(1)
         try await training.change("w-pull1") { old, _ in var new = old; new.items[0].restSeconds += 15; return new }
-        // The screen has the change with the version of before it; the service is one ahead.
-        let changed = try shown(training, "w-pull1")
-        #expect(await w.workout("w-pull1").version == 4)
+        // The clock of the service is ahead: by the hours, the change would be after the start.
+        await w.gateway.setVersion("w-pull1", 4, updatedAt: w.clock.now.addingTimeInterval(60))
         #expect(await training.start())
         let s = try #require(f.session)
-        #expect(s.workoutId == "w-pull1" && s.exercises[0].restSeconds == changed.items[0].restSeconds)
-        #expect(s.workoutVersion == nil)
-        #expect(!SessionRules.edited(await w.workout("w-pull1"), since: s))
+        #expect(s.workoutId == "w-pull1" && s.workoutVersion == 4)
+        let saved = await w.workout("w-pull1")
+        #expect(s.exercises[0].restSeconds == saved.items[0].restSeconds)
+        SessionRules.addSet(&f.session!, exercise: 0)
+        let summary = SummaryModel(useCases: w.uc, flow: f)
+        await summary.load()
+        #expect(summary.structureChanged && !summary.workoutChanged)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 Uma mudança sem resposta do serviço não leva a versão de antes dela (DIV-2349)")
+    func unansweredChangeHasNoVersion() async throws {
+        let (w, training, f) = await versioned()
+        let position = try #require(training.data?.days.first { $0.workout?.id == "w-pull1" }?.position)
+        training.tab = .day(position)
+        let before = try shown(training, "w-pull1").items.map(\.id)
+        await w.gateway.setOffline(true)
+        await training.moveBlock(from: 0, to: 1)
+        #expect(try shown(training, "w-pull1").items.map(\.id) != before)
+        #expect(await training.start())
+        #expect(f.session?.workoutId == "w-pull1" && f.session?.workoutVersion == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 Mudança desfeita: a leitura com a versão de antes ainda está atrasada, mesmo com o conteúdo igual (DIV-2349)")
+    func takenBackChange() async throws {
+        let (w, training, _) = await versioned()
+        await w.gateway.lagReads(2)
+        for seconds in [15, -15] {
+            try await training.change("w-pull1") { old, _ in var new = old; new.items[0].restSeconds += seconds; return new }
+        }
+        #expect(try shown(training, "w-pull1").version == 5)
     }
 
     @Test("[RF-SAU-EXECUCAO-008] C03 As cargas de hoje aparecem no treino ao voltar do resumo")

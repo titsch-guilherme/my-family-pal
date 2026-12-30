@@ -379,6 +379,19 @@ import Testing
         #expect(try await newer.workouts(memberId: "m-guilherme").first?.version == 7)
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C07 the version of a changed workout comes in the answer of UpdateWorkout, once GetWorkout has said one (DIV-2349)",
+          arguments: [true, false])
+    func changedWorkoutVersion(newService: Bool) async throws {
+        var routes = Self.routes(existingWorkout: "w-1")
+        routes["/UpdateWorkout"] = #"{"commandId":"c","status":"completed","aggregateId":"w-1","versions":[{"aggregateId":"plan/w-1","version":2},{"aggregateId":"workout/w-1","version":8}]}"#
+        if newService { routes["/GetWorkout"] = routes["/GetWorkout"]?.replacingOccurrences(of: #""copiedFrom":null"#, with: #""copiedFrom":null,"version":7"#) }
+        let (gw, _) = gateway(routes)
+        let item = WorkoutRules.newItem(id: "a", exercise: ex("plank"))
+        let saved = try await gw.saveWorkout(Workout(id: "w-1", memberId: "m-guilherme", name: "A", items: [item]))
+        // The commands of the service of before answer versions too, and it refuses `workoutVersion`.
+        #expect(saved == SavedWorkout(id: "w-1", version: newService ? 8 : nil))
+    }
+
     @Test("B4 by default the header is TimeZone.current")
     func timeZoneDefault() async throws {
         let t = RoutedTransport(Self.routes())

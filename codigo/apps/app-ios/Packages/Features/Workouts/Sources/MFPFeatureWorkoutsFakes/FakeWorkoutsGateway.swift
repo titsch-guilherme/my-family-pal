@@ -311,7 +311,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func refuseSaves(_ error: WorkoutsError?) { saveRefusal = error }
 
     @discardableResult
-    public func saveWorkout(_ w: Workout) async throws -> String {
+    public func saveWorkout(_ w: Workout) async throws -> SavedWorkout {
         if holdsNextSave {
             holdsNextSave = false
             await withCheckedContinuation { heldSave = $0 }
@@ -323,7 +323,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         saved.version = nextVersion(w.id)
         workoutsById[w.id] = saved
         try answer()
-        return w.id
+        return SavedWorkout(id: w.id, version: saved.version)
     }
 
     private func answer() throws {
@@ -353,7 +353,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             plans[w.memberId] = p
         }
         createdWorkouts[w.id] = w
-        return try await saveWorkout(w)
+        return try await saveWorkout(w).id
     }
 
     public func deleteWorkout(id: String) async throws {
@@ -496,7 +496,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy {
         try check()
         guard let w = workoutsById[workoutId], let target = membersList.first(where: { $0.id == memberId }) else { throw WorkoutsError(.notFound) }
-        let id = try await saveWorkout(WorkoutRules.copy(w, to: target, by: viewerId, newId: newId("w")))
+        let id = try await saveWorkout(WorkoutRules.copy(w, to: target, by: viewerId, newId: newId("w"))).id
         return WorkoutCopy(workoutIds: [id], planId: nil)
     }
 
