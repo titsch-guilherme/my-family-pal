@@ -5,6 +5,17 @@ import Testing
 
 /// RF-ALI-RESTRICAO-004: restrictions in the menu (C01 is the service's: the generator leaves the recipe out).
 @MainActor @Suite struct RfAliRestricao004Tests {
+    @Test("[RF-ALI-RESTRICAO-004] A folha Gerar cardápio diz as restrições de cada um, ou que não há nenhuma à mesa")
+    func generateSheetNote() {
+        T.portuguese = true
+        let ctx = MenuContext(familyId: "familia-exemplo", memberId: "guilherme", canEdit: true, members: fakeMenuMembers)
+        let none = fakeMenuMembers.map { MemberRestrictions($0.memberId, diet: nil, restrictions: [], excludedAllergens: []) }
+        #expect(generateNote(ctx, none) == "Usa as receitas da família, as metas e as restrições de cada um (sem restrições à mesa).")
+        #expect(generateNote(ctx, Array(fakeMenuRestrictions.values))?.contains("dieta vegetariana para Marina") == true)
+        #expect(generateNote(ctx, nil) == nil)  // still reading
+        #expect(generateNote(ctx, []) == nil)  // nothing could be read: it does not say there is none
+    }
+
     @Test("[RF-ALI-RESTRICAO-004] C02 Dieta de um membro - todas as refeições geradas são compatíveis com a dieta vegetariana")
     func rfAliRestricao004C02() async throws {
         let w = await MenuWorld().withDraft()

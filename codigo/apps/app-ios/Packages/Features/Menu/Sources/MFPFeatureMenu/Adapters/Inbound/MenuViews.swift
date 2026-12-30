@@ -14,9 +14,10 @@ public enum MenuLink: Equatable, Sendable {
     case targets(memberId: String)
 }
 
-/// RN-ALI-RESTRICAO-004: the generate sheet's note names the restrictions the generator respects, per member; nil without any.
+/// RN-ALI-RESTRICAO-004: the generate sheet's note names the restrictions the generator respects, per member, or says there is none
+/// at the table, as on Android; nil while they are read and when no reading arrived.
 func generateNote(_ context: MenuContext, _ restrictions: [MemberRestrictions]?) -> String? {
-    guard let restrictions, restrictions.contains(where: { $0.diet != nil || !$0.excludedAllergens.isEmpty }) else { return nil }
+    guard let restrictions, !restrictions.isEmpty else { return nil }
     return T.menuGenerateBody(tableRestrictionsText(context.members, restrictions))
 }
 
