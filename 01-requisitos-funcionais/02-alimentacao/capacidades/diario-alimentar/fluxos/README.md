@@ -3,7 +3,7 @@ id: FL-ALI-DIARIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # fluxos — diario-alimentar
@@ -29,6 +29,7 @@ Dado sensível: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformid
 - A3 — Calorias rápidas (passo 3): formulário de calorias, macros e descrição; salva direto no passo 5.
 - A4 — Comi o planejado (passo 2): na refeição que tem cardápio, abre a folha com os itens e as quantidades do membro; ele ajusta os flexíveis pela barra e tira ou muda qualquer outro ingrediente, se quiser, e registra tudo (`RN-ALI-DIARIO-007`, `-022`). O diário mostra o prato com os ingredientes (`RN-ALI-DIARIO-021`).
 - A5 — Copiar de outro dia (passo 2): escolhe o dia e a refeição de origem; os itens entram na refeição (`RN-ALI-DIARIO-010`).
+- A6 — Vários itens com restrição (passo 5, "Registrar N itens" ou "Registrar tudo"): um aviso só, com a lista dos itens em conflito, antes de gravar; "Registrar" grava todos, "Cancelar" volta sem gravar (`RN-ALI-DIARIO-012`).
 
 **Exceções**
 - E1 — Câmera negada: mensagem de `RN-ALI-ALIMENTO-008` com "Digitar o código" e "Buscar pelo nome".

@@ -67,6 +67,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C06 Avançar no teclado numérico do iPhone | and | — | N/A — o caso é só do iPhone: o teclado numérico do Android já tem a tecla de avançar (APP-P-16 e tabela de casos aprovada) | — | — | — |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | and |  |  |  |  |  |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | ios |  |  |  |  |  |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | web |  |  |  |  |  |
 
 ## 2. Execuções
 
