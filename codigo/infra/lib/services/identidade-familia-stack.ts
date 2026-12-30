@@ -134,7 +134,7 @@ export class IdentidadeFamiliaStack extends Stack {
     };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
-      // What a person did goes to the bus at once, and again through the Pipe (ADR-0019 §2).
+      // What a person did goes to the bus at once, and again through the Pipe (ADR-0093).
       EVENT_BUS_NAME: props.bus.eventBusName,
       ...pseudonym.variables,
       ...passwordEnvironment,

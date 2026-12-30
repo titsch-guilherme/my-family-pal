@@ -203,7 +203,7 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
 });
 
 
-describe('events published by the command itself (ADR-0019 §2)', () => {
+describe('events published by the command itself (ADR-0093)', () => {
   const setup = (fail?: unknown) => {
     const steps: string[] = [];
     const published: unknown[] = [];

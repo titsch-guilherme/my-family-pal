@@ -11,7 +11,7 @@ const setup = (send: EventBridgeClientLike['send']) => {
   return { relay, counted };
 };
 
-describe('event relay of the commands (ADR-0019 §2)', () => {
+describe('event relay of the commands (ADR-0093)', () => {
   it('publishes the CloudEvent under the direct type, in batches of ten', async () => {
     const sent: PutEventsCommand[] = [];
     const { relay, counted } = setup(async (command) => (sent.push(command), {}));
