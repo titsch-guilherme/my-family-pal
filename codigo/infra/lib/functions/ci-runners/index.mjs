@@ -3,10 +3,11 @@
 import { randomUUID } from 'node:crypto';
 import { DescribeInstancesCommand, EC2Client, RunInstancesCommand, TerminateInstancesCommand } from '@aws-sdk/client-ec2';
 import { GetSecretValueCommand, SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
-import { missing, NO_CAPACITY, placements, stuck, userData, wantedJobs } from './fleet.mjs';
+import { missing, NO_CAPACITY, placements, stuck, userData, wantedJobs, watched } from './fleet.mjs';
 
-const { REPOSITORY, WORKFLOW, LABEL, TOKEN_SECRET, SECURITY_GROUP, IMAGE, NAME } = process.env;
+const { REPOSITORY, LABEL, TOKEN_SECRET, SECURITY_GROUP, IMAGE, NAME } = process.env;
 const MAX = Number(process.env.MAX_RUNNERS);
+const WORKFLOWS = process.env.WORKFLOWS.split(',');
 const TYPES = process.env.INSTANCE_TYPES.split(',');
 const SUBNETS = process.env.SUBNETS.split(',');
 
@@ -35,13 +36,15 @@ const github = (token) => async (method, path, body) => {
   return response.status === 204 ? undefined : response.json();
 };
 
-/** Runs of one status, oldest first, the order in which GitHub hands them out. It lists the newest first, in pages. */
-const oldestRuns = async function* (api, status) {
-  const page = (n) => api('GET', `actions/workflows/${WORKFLOW}/runs?status=${status}&per_page=${PAGE}&page=${n}`);
-  const first = await page(1);
-  for (let n = Math.ceil(first.total_count / PAGE); n > 0; n -= 1) {
-    const { workflow_runs: runs } = n === 1 ? first : await page(n);
-    yield* runs.toReversed();
+/**
+ * Runs of one status, newest first, as GitHub lists them. Only the count of waiting jobs matters, and old runs may be
+ * stuck asking for GitHub's own runners: read first, they would use up MAX_READ and hide the ones that ask for ours.
+ */
+const newestRuns = async function* (api, status) {
+  for (let n = 1; ; n += 1) {
+    const { workflow_runs: runs } = await api('GET', `actions/runs?status=${status}&per_page=${PAGE}&page=${n}`);
+    yield* runs;
+    if (runs.length < PAGE) return;
   }
 };
 
@@ -50,8 +53,8 @@ const queuedJobs = async (api) => {
   let queued = 0;
   let read = 0;
   for (const status of ['in_progress', 'queued']) {
-    for await (const run of oldestRuns(api, status)) {
-      if (run.head_repository?.full_name !== REPOSITORY) continue;
+    for await (const run of newestRuns(api, status)) {
+      if (!watched(run, { repository: REPOSITORY, workflows: WORKFLOWS })) continue;
       const { jobs } = await api('GET', `actions/runs/${run.id}/jobs?per_page=100`);
       queued += wantedJobs(run, jobs, { repository: REPOSITORY, label: LABEL }).length;
       read += 1;

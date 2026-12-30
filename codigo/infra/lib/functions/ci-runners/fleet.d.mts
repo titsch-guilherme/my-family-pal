@@ -9,6 +9,10 @@ export interface Job {
 export declare const BOOT_MINUTES: number;
 export declare const MAX_AGE_MINUTES: number;
 export declare const NO_CAPACITY: ReadonlySet<string>;
+export declare const watched: (
+  run: { readonly path: string; readonly head_repository?: { readonly full_name: string } | null },
+  options: { readonly repository: string; readonly workflows: readonly string[] },
+) => boolean;
 export declare const wantedJobs: (
   run: { readonly head_repository?: { readonly full_name: string } | null },
   jobs: readonly Job[],

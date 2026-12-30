@@ -1,7 +1,7 @@
 // GitHub Actions runners in EC2 (DEC-1652): when a machine starts, how many, and what it can reach. The jobs run the code
 // of pull requests of a public repository, so the limits of the network and of the permissions are part of the contract.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { App } from 'aws-cdk-lib';
@@ -10,7 +10,7 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 import { validate, type EnvConfig } from '../envs/_schema.ts';
 import { dev } from '../envs/dev.ts';
 import { CiRunnersStack } from '../lib/ci-runners-stack.ts';
-import { missing, placements, stuck, userData, wantedJobs } from '../lib/functions/ci-runners/fleet.mjs';
+import { missing, placements, stuck, userData, wantedJobs, watched } from '../lib/functions/ci-runners/fleet.mjs';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const machine = (minutes: number) => ({ InstanceId: `i-${minutes}`, LaunchTime: new Date(now - minutes * 60_000) });
@@ -42,9 +42,37 @@ describe('how many machines start', () => {
     expect(wantedJobs({ head_repository: null }, jobs, options)).toHaveLength(0);
   });
 
+  it('looks only at the listed workflows of this repository', () => {
+    const run = (path: string, full_name: string) => ({ path: `.github/workflows/${path}`, head_repository: { full_name } });
+    const options = { repository, workflows: ['ci-docs.yml'] };
+    expect(watched(run('ci-docs.yml', repository), options)).toBe(true);
+    expect(watched(run('deploy-dev.yml', repository), options)).toBe(false);
+    expect(watched(run('ci-docs.yml', 'someone/repo'), options)).toBe(false);
+  });
+
   it('gives up on a machine older than any job, and tries spot everywhere before on demand', () => {
     expect(stuck([machine(10), machine(56)], now).map(({ InstanceId }) => InstanceId)).toEqual(['i-56']);
     expect(placements(['t1', 't2'], ['a', 'b']).map(({ spot }) => spot)).toEqual([true, true, true, true, false, false, false, false]);
+  });
+});
+
+describe('workflows', () => {
+  const dir = join(import.meta.dirname, '../../../.github/workflows');
+  const files = readdirSync(dir).filter((file) => file.endsWith('.yml')).map((file) => ({ file, text: readFileSync(join(dir, file), 'utf8') }));
+
+  it('get a machine when, and only when, one of their jobs may ask for it', () => {
+    const asking = files.filter(({ text }) => /vars\.MFP_(CI|ANDROID)_RUNNER/.test(text)).map(({ file }) => file);
+    expect(asking.toSorted()).toEqual([...dev.ciRunners!.workflows].toSorted());
+  });
+
+  it('never send there a job with a secret or an AWS role, nor one of a fork', () => {
+    const jobs = files.flatMap(({ text }) => (text.split(/^jobs:\n/m)[1] ?? '').split(/^(?=  [\w-]+:\n)/m));
+    const ours = jobs.filter((job) => /vars\.MFP_(CI|ANDROID)_RUNNER/.test(job));
+    expect(ours.length).toBeGreaterThan(0);
+    for (const job of ours) {
+      expect(job).not.toMatch(/secrets\.|id-token/);
+      expect(job).toContain('github.event.pull_request.head.repo.full_name == github.repository');
+    }
   });
 });
 

@@ -26,7 +26,8 @@ concurrency:
 jobs:
   changes:
     name: changes
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     outputs:
       android: ${{ steps.filter.outputs.android }}
@@ -53,10 +54,11 @@ jobs:
     name: verify
     needs: [changes]
     if: needs.changes.outputs.android == 'true'
-    # Our own runners (07-devops/ci-cd section 5.2) while the repository variable has their label; without it, GitHub's.
-    # Only pull requests of this repository: main and forks always run on GitHub's.
+    # Our own runners (07-devops/ci-cd section 5.2): MFP_ANDROID_RUNNER takes only this job of a pull request, and
+    # MFP_CI_RUNNER takes every job without a secret, main included. Without them, GitHub's; a fork always runs there.
     runs-on: >-
-      ${{ github.event.pull_request.head.repo.full_name == github.repository && vars.MFP_ANDROID_RUNNER || 'ubuntu-latest' }}
+      ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER
+      || github.event.pull_request.head.repo.full_name == github.repository && vars.MFP_ANDROID_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 40
     defaults:
       run:
@@ -100,7 +102,8 @@ jobs:
     # Not always(): that kept a cancelled run in the queue, waiting for a runner only to report.
     if: ${{ !cancelled() }}
     needs: [changes, verify]
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Report
         run: |
