@@ -61,7 +61,7 @@ export class CiRunnersStack extends Stack {
       environment: {
         NAME: name,
         REPOSITORY: runners.repository,
-        WORKFLOW: runners.workflow,
+        WORKFLOWS: runners.workflows.join(','),
         LABEL: runners.label,
         MAX_RUNNERS: String(runners.max),
         INSTANCE_TYPES: runners.instanceTypes.join(','),
