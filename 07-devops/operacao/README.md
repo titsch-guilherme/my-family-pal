@@ -96,7 +96,7 @@ O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-pró
 2. **PRs de fork:** em Settings → Actions → General, pedir aprovação para todo colaborador externo (`all_external_contributors`).
 3. **Ligar:** para a fila do Android, `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Quando o GitHub não entrega runner nenhum, `gh variable set MFP_CI_RUNNER --body mfp-ci`, que leva todos os jobs dos `ci-*.yml`, menos o `drift` ([`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652)). Vale para as rodadas criadas depois: as que já esperam precisam ser canceladas e disparadas de novo.
 4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
-5. **Desligar:** `gh variable delete` com o nome da variável ligada. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo.
+5. **Desligar:** `gh variable delete` com o nome da variável ligada. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo. **Cancelar é obrigatório para parar o gasto:** enquanto houver job à espera do rótulo, o lançador liga máquinas, mesmo sem a variável e mesmo que o GitHub não entregue job nenhum. Cada uma se apaga depois de uns 5 minutos sem job, e outra entra no lugar: seis ligadas sem parar, até US$ 1,60 por hora. Conferir no EC2 que não sobrou nenhuma `mfp-dev-ci-runner`.
 
 Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
 

@@ -55,7 +55,7 @@ jobs:
     needs: [changes]
     if: needs.changes.outputs.android == 'true'
     # Our own runners (07-devops/ci-cd section 5.2): MFP_ANDROID_RUNNER takes only this job of a pull request, and
-    # MFP_CI_RUNNER takes every job without a secret, main included. Without them, GitHub's; a fork always runs there.
+    # MFP_CI_RUNNER takes every job of this file, main included. Without them, GitHub's; a fork always runs there.
     runs-on: >-
       ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER
       || github.event.pull_request.head.repo.full_name == github.repository && vars.MFP_ANDROID_RUNNER || 'ubuntu-latest' }}
