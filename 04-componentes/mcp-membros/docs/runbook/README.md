@@ -17,10 +17,13 @@ Publicado só em `dev`: pilha `mfp-dev-mcp-membros`, em `https://dev.my-family-p
 
 O login é o Google da conta do app. Quem usa e-mail e senha entra com o Google do mesmo e-mail (`DEC-948`).
 
-## Aceitar um cliente de IA novo
+## Clientes de IA
 
-1. Em `codigo/infra/envs/<ambiente>.ts`, acrescente em `auth.memberMcp.clients` o endereço exato do documento do cliente e o nome que a pessoa lê. São cinco no máximo, sem curinga.
-2. O deploy muda a lista no Cognito e no servidor. Para retirar um cliente, apague a linha: os tokens dele param no deploy.
+Qualquer cliente se cadastra sozinho no pool (ADR-0093). Nada se configura aqui; a pessoa permite cada um no app.
+
+1. **Limite de cadastros**, só em `prod`: `auth.memberMcp.registrationsPerAddress`, por endereço de rede a cada 10 minutos. A métrica é `mfp-prod-login-registrations`, no CloudWatch (WAF). Se um cliente conhecido receber 429, aumente o número.
+2. **Limpeza**, de hora em hora: a função `mfp-<ambiente>-mcp-membros-clientcleanup` tira quem não foi usado (`DEC-2462`). O log diz quantos saíram e quantos falharam; `finished: false` quer dizer que o tempo acabou e a próxima continua.
+3. **Pool cheio** (10.000 clientes): nenhum cliente novo conecta, e quem já conectou continua. Desligue o cadastro (`DcrConfiguration`), espere a limpeza e ligue de novo.
 
 ## Entrada de teste, só em `dev`
 
@@ -38,7 +41,7 @@ A chave só assina tokens de 2 minutos e não sai do KMS. Para trocar, mude o id
 
 | Código | O que é | O que fazer |
 |---|---|---|
-| 401 em toda chamada | Token vencido, de outro cliente ou emitido para outro endereço, ou acesso que terminou | Conectar o cliente de novo; se continuar, conferir `RESOURCE_URL` e `MCP_CLIENTS` |
+| 401 em toda chamada | Token vencido, de outro cliente ou emitido para outro endereço, ou acesso que terminou | Conectar o cliente de novo; se continuar, conferir `RESOURCE_URL` |
 | `access_not_granted` | Sem liberação, conta ou família bloqueada, ou a pessoa não é mais adulto ativo | Conferir a ficha no backoffice |
 | `consent_required` | Falta aceitar o aviso, ou o texto dele mudou | Aceitar no app |
 | `assistant_paused` | A equipe pausou o assistente para a pessoa ou a família | Conferir as pausas no backoffice |
