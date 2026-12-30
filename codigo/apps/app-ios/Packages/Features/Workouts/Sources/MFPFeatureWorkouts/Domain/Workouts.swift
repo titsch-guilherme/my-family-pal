@@ -40,10 +40,13 @@ public struct Workout: Sendable, Equatable, Identifiable {
     public var copiedFrom: String?
     /// The last edit, by anyone; nil when the service did not say.
     public var updatedAt: Date?
+    /// Grows with each edit (DIV-2349); nil when the service did not say, and in a copy changed here that it has not answered yet.
+    public var version: Int?
     public init(id: String, memberId: String, name: String, manualMinutes: Int? = nil, items: [WorkoutItem], lastSessionAt: Date? = nil,
-                createdBy: String? = nil, copiedFrom: String? = nil, updatedAt: Date? = nil) {
+                createdBy: String? = nil, copiedFrom: String? = nil, updatedAt: Date? = nil, version: Int? = nil) {
         self.id = id; self.memberId = memberId; self.name = name; self.manualMinutes = manualMinutes; self.items = items
         self.lastSessionAt = lastSessionAt; self.createdBy = createdBy; self.copiedFrom = copiedFrom; self.updatedAt = updatedAt
+        self.version = version
     }
 
     public var estimatedMinutes: Int { manualMinutes ?? WorkoutRules.estimatedMinutes(items) }

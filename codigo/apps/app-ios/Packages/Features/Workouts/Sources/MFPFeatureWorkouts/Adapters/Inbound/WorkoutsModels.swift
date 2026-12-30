@@ -983,13 +983,22 @@ public final class TrainingModel {
     @ObservationIgnored private var starting = false
     @ObservationIgnored private var opening = false
 
+    /// The workout for a session to copy. With a change of this device that the reading side does not show yet, the version is
+    /// the one before it, and the change would count as an edit made during the session: it goes without one (DIV-2349).
+    private func toCopy(_ w: Workout) -> Workout {
+        guard written[w.id] != nil else { return w }
+        var w = w
+        w.version = nil
+        return w
+    }
+
     private func begin(_ workout: Workout?, member: HealthMember, viewer: Viewer, replacing: Bool) async -> Bool {
         guard !starting else { return false }
         starting = true
         await takeTurn()
         defer { starting = false; endTurn() }
         // With the changes that were still being saved.
-        let workout = workout.map { w in data?.workouts.first { $0.id == w.id } ?? w }
+        let workout = workout.map { w in toCopy(data?.workouts.first { $0.id == w.id } ?? w) }
         do {
             let s = try await useCases.start(workout: workout, member: member, viewer: viewer, freeName: flow.freeWorkoutName, replacing: replacing)
             sheet = nil
@@ -1020,7 +1029,7 @@ public final class TrainingModel {
         await flow.settled()
         guard var s = await useCases.ongoing(memberId: d.member.id), s.workoutId == w.id else {
             flow.preview = WorkoutPreview(session: useCases.preview(w, member: d.member, viewer: d.viewer, exercise: i),
-                                          workout: w, member: d.member, viewer: d.viewer)
+                                          workout: toCopy(w), member: d.member, viewer: d.viewer)
             flow.push(.session)
             return
         }
@@ -2290,7 +2299,7 @@ public final class SummaryModel {
         viewerId = try? await useCases.gateway.viewer().memberId
         guard let s = flow.session, let overview = try? await useCases.overview(memberId: s.memberId) else { return }
         if let next = overview.next { discardDay = next.position + 1 }
-        if let edited = overview.workouts.first(where: { $0.id == s.workoutId })?.updatedAt { workoutChanged = edited > s.startedAt }
+        if let workout = overview.workouts.first(where: { $0.id == s.workoutId }) { workoutChanged = SessionRules.edited(workout, since: s) }
     }
 
     public var summary: SessionSummary? {

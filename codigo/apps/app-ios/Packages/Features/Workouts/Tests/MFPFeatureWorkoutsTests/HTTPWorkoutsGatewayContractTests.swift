@@ -369,6 +369,16 @@ import Testing
         }
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C07 the version of the workout comes from GetWorkout, and an older service does not say it (DIV-2349)")
+    func workoutVersion() async throws {
+        var routes = Self.routes(existingWorkout: "w-1")
+        let (older, _) = gateway(routes)
+        #expect(try await older.workouts(memberId: "m-guilherme").first?.version == nil)
+        routes["/GetWorkout"] = routes["/GetWorkout"]?.replacingOccurrences(of: #""copiedFrom":null"#, with: #""copiedFrom":null,"version":7"#)
+        let (newer, _) = gateway(routes)
+        #expect(try await newer.workouts(memberId: "m-guilherme").first?.version == 7)
+    }
+
     @Test("B4 by default the header is TimeZone.current")
     func timeZoneDefault() async throws {
         let t = RoutedTransport(Self.routes())

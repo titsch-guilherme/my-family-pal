@@ -371,7 +371,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             }
             out.append(Workout(id: d.workoutId, memberId: d.memberId, name: d.name,
                                manualMinutes: d.estimatedMinutesSource == "manual" ? d.estimatedMinutes : nil, items: items,
-                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom, updatedAt: Self.date(d.updatedAt)))
+                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom, updatedAt: Self.date(d.updatedAt),
+                               version: d.version))
         }
         return out
     }
@@ -537,7 +538,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                            updateWorkout: options.updateWorkout ? true : nil, useTodayLoadsAsTargets: options.useTodayLoads ? true : nil,
                                            saveAsNewWorkoutName: options.newWorkoutName,
                                            recordedBy: s.recordedBy == s.memberId ? nil : s.recordedBy,
-                                           pausedSeconds: paused > 0 ? paused : nil)
+                                           pausedSeconds: paused > 0 ? paused : nil, workoutVersion: s.isFree ? nil : s.workoutVersion)
     }
 
     public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {

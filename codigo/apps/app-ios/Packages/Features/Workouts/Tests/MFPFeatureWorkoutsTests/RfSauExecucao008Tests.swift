@@ -150,6 +150,35 @@ import Testing
         #expect(m.structureChanged && !m.workoutChanged)
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: vale a versão do treino, não o relógio do aparelho (DIV-2349)")
+    @MainActor func versionAndNotClock() async throws {
+        let w = await World()
+        let now = w.clock.now, change: (inout WorkoutSession) -> Void = { SessionRules.addSet(&$0, exercise: 0); SessionRules.logCurrentSet(&$0, at: now) }
+        // The device is behind: the workout saved before the start has a later hour, and it is the version the session copied.
+        await w.gateway.setVersion("w-pull1", 3, updatedAt: now.addingTimeInterval(60))
+        let behind = try await summary(w, "w-pull1", change)
+        await behind.load()
+        #expect(behind.flow.session?.workoutVersion == 3)
+        #expect(behind.structureChanged && !behind.workoutChanged)
+        // The device is ahead: the edit has an earlier hour than the start, and it is a newer version.
+        await w.gateway.edit("w-pull1", name: "Puxar A", at: now.addingTimeInterval(-60))
+        await behind.load()
+        #expect(behind.workoutChanged && !behind.structureChanged)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 Sem a versão de um dos dois, valem as horas (DIV-2349)", arguments: [(nil, 4), (3, nil), (nil, nil)] as [(Int?, Int?)])
+    func hoursWithoutVersion(copied: Int?, now: Int?) async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        s.workoutVersion = copied
+        var workout = await w.workout("w-pull1")
+        workout.version = now
+        workout.updatedAt = s.startedAt.addingTimeInterval(-1)
+        #expect(!SessionRules.edited(workout, since: s))
+        workout.updatedAt = s.startedAt.addingTimeInterval(1)
+        #expect(SessionRules.edited(workout, since: s))
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C07 A edição chega com a opção já marcada: a sessão é salva, o treino não muda e o app avisa", arguments: [true, false])
     @MainActor func changedWithOptionMarked(known: Bool) async throws {
         let w = await World()
@@ -334,6 +363,25 @@ import Testing
         await training.refresh()
         let answered = await w.workout("w-pull1").items
         #expect(try shown(training, "w-pull1").items == answered)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C07 Uma mudança deste aparelho que a leitura ainda não mostra não conta como edição feita durante a sessão (DIV-2349)")
+    func ownChangeIsNotAnEdit() async throws {
+        let w = await World()
+        await w.gateway.setVersion("w-pull1", 3)
+        let f = WorkoutsFlow(memberId: World.g)
+        let training = TrainingModel(useCases: w.uc, flow: f)
+        await training.refresh()
+        await w.gateway.lagReads(1)
+        try await training.change("w-pull1") { old, _ in var new = old; new.items[0].restSeconds += 15; return new }
+        // The screen has the change with the version of before it; the service is one ahead.
+        let changed = try shown(training, "w-pull1")
+        #expect(await w.workout("w-pull1").version == 4)
+        #expect(await training.start())
+        let s = try #require(f.session)
+        #expect(s.workoutId == "w-pull1" && s.exercises[0].restSeconds == changed.items[0].restSeconds)
+        #expect(s.workoutVersion == nil)
+        #expect(!SessionRules.edited(await w.workout("w-pull1"), since: s))
     }
 
     @Test("[RF-SAU-EXECUCAO-008] C03 As cargas de hoje aparecem no treino ao voltar do resumo")
