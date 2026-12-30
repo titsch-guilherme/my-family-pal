@@ -16,10 +16,11 @@ final class MenuWorld {
     let changes = MenuChanges()
     let plans = MenuPlanStore(cache: InMemoryCacheStore())
 
-    init(_ persona: FakeMenuPersona = .adult) {
+    /// `days`: what answers the preview of a day in the place of the gateway (`PrototypeDays`, in the captures).
+    init(_ persona: FakeMenuPersona = .adult, days: (FakeMenuGateway) -> any MenuGateway = { $0 }) {
         T.portuguese = true
         gateway = FakeMenuGateway(FakeMenuState(persona))
-        useCases = MenuUseCases(gateway: gateway, plans: plans, clock: FixedMenuClock(fakeMenuToday))
+        useCases = MenuUseCases(gateway: days(gateway), plans: plans, clock: FixedMenuClock(fakeMenuToday))
     }
 
     /// The next week generated as a draft (the web's `stateWithDraft`).

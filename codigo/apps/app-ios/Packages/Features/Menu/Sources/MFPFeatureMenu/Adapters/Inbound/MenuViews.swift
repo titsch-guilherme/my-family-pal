@@ -252,13 +252,16 @@ struct MenuWeekView: View {
             GroupHeading(dayGroupHeading(s))
             if meals.isEmpty, !s.canEdit { Note(T.menuNoMealsDay) }
             ForEach(meals, id: \.meal) { m in FamilyMealCard(meal: m, context: s.context, onAdjust: s.canEdit ? { onAdjust(Slot(m.date, m.meal)) } : nil) }
-            if s.canEdit {
-                // RN-ALI-CARDAPIO-024: a meal without a dish can be chosen again, whatever emptied it.
-                ForEach(MenuRules.emptyMeals(menu, s.day), id: \.self) { m in
-                    MfpListItem(MFmt.mealName(m), meta: T.menuNoMeal, trailing: {
-                        MfpButton(T.menuChooseMeal, variant: .text, fullWidth: false) { onAdjust(Slot(s.day, m)) }
-                            .accessibilityLabel(T.menuChooseMealNamed(MFmt.mealInText(m)))
-                    })
+            // RN-ALI-CARDAPIO-024: a meal without a dish can be chosen again, whatever emptied it.
+            let empty = s.canEdit ? MenuRules.emptyMeals(menu, s.day) : []
+            if !empty.isEmpty {
+                VStack(spacing: MfpSpace.s2) {  // mfp-list
+                    ForEach(empty, id: \.self) { m in
+                        MfpListItem(MFmt.mealName(m), meta: T.menuNoMeal, trailing: {
+                            MfpButton(T.menuChooseMeal, variant: .text, fullWidth: false) { onAdjust(Slot(s.day, m)) }
+                                .accessibilityLabel(T.menuChooseMealNamed(MFmt.mealInText(m)))
+                        })
+                    }
                 }
             }
         }

@@ -245,7 +245,7 @@ struct Panel<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         VStack(alignment: .leading, spacing: spacing) { content() }
-            .padding(MfpSpace.s4)
+            .padding(MfpSpace.s4 + 1)  // 16 and the border
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -258,7 +258,7 @@ struct PanelHeading: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(16, .body, .semibold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+        Text(text).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 16).accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -385,10 +385,11 @@ struct CoveragePanel: View {
 /// "✓ 95%" of a macro or of the day: met, in the success color.
 struct MetText: View {
     let text: String, met: Bool
+    var weight: Font.Weight = .regular, color = MfpColor.textSecondary
     var body: some View {
         HStack(spacing: 0) {
             if met { MfpStrokeIcon(MenuGlyph.check, size: 14, lineWidth: 1.75).foregroundStyle(MfpColor.successFg).padding(.trailing, 2) }
-            Text(text).font(MfpFont.sans(13, .footnote, met ? .bold : .regular)).monospacedDigit().foregroundStyle(met ? MfpColor.successFg : MfpColor.textSecondary)
+            Text(text).font(MfpFont.sans(13, .footnote, met ? .bold : weight)).monospacedDigit().foregroundStyle(met ? MfpColor.successFg : color)
         }
     }
 }
@@ -406,7 +407,7 @@ struct MemberShare: View {
     var body: some View {
         HStack(spacing: 6) {
             MfpMiniAvatar(member.displayName, tone: toneOf(context, member.memberId))
-            MetText(text: "\(MFmt.pct(coverage.kcal))%", met: coverage.isTargetMet)
+            MetText(text: "\(MFmt.pct(coverage.kcal))%", met: coverage.isTargetMet, weight: .medium, color: MfpColor.textPrimary)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(memberShareText(context, member, coverage))
@@ -419,17 +420,20 @@ func memberShareText(_ context: MenuContext, _ member: Member, _ c: Coverage) ->
 }
 
 /// "✓ Prot. 95% · Carb. 82% · Gord. 127%": the macros that are met in the success color, with the check read as "Atendido".
+/// `dots: false`: 12 apart instead, as in the step by step (`sx-mac`).
 struct CoverageMacros: View {
     let macros: [CoverageRow.Macro]
+    var dots = true
 
     var body: some View {
         MfpCluster(spacing: 0) {
             ForEach(Array(macros.enumerated()), id: \.offset) { i, m in
                 HStack(spacing: 0) {
                     MetText(text: m.text, met: m.met)
-                    if i < macros.count - 1 { Text(verbatim: " · ").font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+                    if dots, i < macros.count - 1 { Text(verbatim: " · ").font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
                 }
                 .mfpLineHeight(1.4, size: 13)
+                .padding(.trailing, dots ? 0 : MfpSpace.s3)
             }
         }
         .accessibilityElement(children: .ignore)
