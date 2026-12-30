@@ -8,6 +8,7 @@ import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { Call, HomeGateway, MyContext } from '../../domain/home-gateway.ts';
 import type { WeekMenu } from '../../domain/meals.ts';
+import type { McpRequest } from '../../domain/notices.ts';
 import type { OwnGoal, OwnPlan, OwnTargets } from '../../domain/own-home.ts';
 import type { PanelMember } from '../../domain/panel.ts';
 import type { HomeHealthSummary, HomeNutritionSummary } from '../../domain/summaries.ts';
@@ -36,7 +37,7 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
     );
   };
 
-  /** A read of the family service: waits for the version this session wrote of the family. */
+  /** A read of the family service: waits for the version this session wrote of the family, or of the person's own account. */
   const getFamily = <T>(aggregateId: string | undefined, name: string, params: QueryParams, call?: Call) =>
     written.read(aggregateId, (minVersion) => get<T>('family', name, { ...params, ...(minVersion === undefined ? {} : { minVersion }) }, call), call?.signal);
 
@@ -45,6 +46,10 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
     async failedInvites(familyId, call) {
       const page = await getFamily<Page<{ inviteId: string; invitedName: string; targetMemberId: string; state: 'open' | 'expired' }>>(familyId, 'ListPendingInvites', { familyId }, call);
       return page.items.filter((i) => i.state === 'expired').map(({ inviteId, invitedName, targetMemberId }) => ({ inviteId, invitedName, targetMemberId }));
+    },
+    async mcpRequests(userId, call) {
+      const { requests = [] } = await getFamily<{ readonly requests?: readonly McpRequest[] }>(userId, 'GetMyMcpAccess', {}, call);
+      return requests.map(({ connectionId, name }) => ({ connectionId, name }));
     },
     weekMenu: async (familyId, weekStart, call) => (await getCaughtUp<{ menu: WeekMenu | null }>('nutrition', 'GetWeeklyMenu', { familyId, weekStart }, call)).menu,
     async members(familyId, call) {

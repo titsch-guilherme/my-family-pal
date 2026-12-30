@@ -96,6 +96,12 @@ internal val NoFamily: MfpError = MfpError.NotFound("no-family")
 /** What the service answers to who is no longer in the family. */
 internal val NotAMember: MfpError = MfpError.Forbidden("not-a-family-member")
 
+/**
+ * The service said that the member is not there (404), or no longer for who is looking (403): only then does a profile
+ * say "Membro não encontrado". Any other failure passes, and says nothing about the member (DIV-2490).
+ */
+internal val MfpError.memberIsGone: Boolean get() = this is MfpError.NotFound || this is MfpError.Forbidden
+
 /** The reauthentication did not confirm who the person is: nothing was deleted (RF-IDF-AUTH-010 C08). */
 internal val ReauthenticationRefused: MfpError = MfpError.Forbidden("reauthentication-refused")
 
@@ -189,7 +195,7 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
      * A última atualização falhou (servidor fora, 5xx, rede sem internet) e a tela continua com os dados que tinha: o
      * aviso com a hora deles (APP-P-10). Some na próxima leitura que der certo (CMP-003 do cr01).
      */
-    private val _refreshFailed = MutableStateFlow(false)
+    protected val _refreshFailed = MutableStateFlow(false)
     val refreshFailed: StateFlow<Boolean> = _refreshFailed.asStateFlow()
 
     init {
@@ -531,14 +537,15 @@ class MemberViewModel @Inject constructor(
 
     override suspend fun reload(): Boolean {
         val id = memberId ?: return true
-        // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003); só um erro sem nada guardado vira estado de erro.
         val keep = _state.value is Load.Ready
         val data = when (val r = useCases.loadFamily()) {
             is MfpResult.Failure -> {
                 if (r.error === NoFamily) {
                     env?.snapshots?.clear()
                     emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
-                } else if (!keep || r.error !is MfpError.Network) _state.value = Load.Failed(r.error)
+                } else {
+                    readFailed(r.error)
+                }
                 return false
             }
             is MfpResult.Success -> r.value
@@ -554,6 +561,7 @@ class MemberViewModel @Inject constructor(
         when (val p = profile) {
             is MfpResult.Success -> {
                 _state.value = Load.Ready(Content(data, p.value))
+                _refreshFailed.value = false
                 env?.let { e ->
                     val at = e.now()
                     _savedAt.value = at
@@ -562,10 +570,22 @@ class MemberViewModel @Inject constructor(
                 return true
             }
             is MfpResult.Failure -> {
-                if (!keep || p.error !is MfpError.Network) _state.value = Load.Failed(p.error)
+                readFailed(p.error)
                 return false
             }
         }
+    }
+
+    /**
+     * A failure that passes (no connection, 429, 5xx) keeps the profile on screen, with the notice and the time of its
+     * data (RF-APP-DADOS-003, APP-P-10); the error takes the screen when there is no profile yet or the member is gone.
+     * A profile that was refused also leaves the device: opened again while the service is busy, it would come back.
+     */
+    private suspend fun readFailed(error: MfpError) {
+        if (error.memberIsGone) env?.snapshots?.let { stored ->
+            stored.read()?.takeIf { memberId in it.profiles }?.let { stored.write(it.copy(profiles = it.profiles - memberId.orEmpty())) }
+        }
+        if (_state.value !is Load.Ready || error.memberIsGone) _state.value = Load.Failed(error) else _refreshFailed.value = true
     }
 
     private val content get() = (state.value as? Load.Ready)?.value

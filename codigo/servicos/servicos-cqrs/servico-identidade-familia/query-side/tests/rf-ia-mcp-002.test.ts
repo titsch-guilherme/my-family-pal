@@ -2,19 +2,20 @@
 import awsLambdaFastify from '@fastify/aws-lambda';
 import type { APIGatewayProxyEventV2, Context } from 'aws-lambda';
 import { describe, expect, it, vi } from 'vitest';
-import { createPreTokenHandler, NotInvitedError, TestClientOnlyError, type MemberMcpLogin, type PreTokenEvent } from '../src/adapters/inbound/cognito/triggers.ts';
+import { createPreTokenHandler, GoogleOnlyClientError, NotInvitedError, TestClientOnlyError, type MemberMcpLogin, type PreTokenEvent } from '../src/adapters/inbound/cognito/triggers.ts';
 import { MemoryReadModel } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import { makeHarness, queryUrl } from './helpers.ts';
 
 const SCOPE = 'https://dev.my-family-pal.com/mcp/use';
-const CLAUDE = 'https://claude.ai/oauth/mcp-oauth-client-metadata';
+/** One that registered itself. */
+const CLAUDE = 'dcr_1example23456789';
 const GOOGLE = { sub: 'u-gui', email: 'gui@example.com', name: 'Guilherme', picture: 'https://example.com/g.png', identities: '[{"providerName":"Google","userId":"1"}]' };
 
 const TEST_CLIENT = 'test-client-id';
 const TEST_ACCOUNT = { sub: 'u-test', email: 'e2e-0123456789ab@e2e.my-family-pal.test' };
 
 const open = async () => undefined;
-const login: MemberMcpLogin = { scope: SCOPE, testClientId: async () => TEST_CLIENT };
+const login: MemberMcpLogin = { appClientIds: async () => new Set(['web-client-id', 'android-client-id', 'ios-client-id']), testClientId: async () => TEST_CLIENT };
 
 const event = (clientId: string, userAttributes: Record<string, string>, over: Partial<PreTokenEvent> & { scopes?: string[] } = {}): PreTokenEvent => ({
   triggerSource: over.triggerSource ?? 'TokenGeneration_HostedAuth',
@@ -43,15 +44,20 @@ const added = ({ response }: PreTokenEvent) => {
 
 describe('token of the member MCP (RF-IA-MCP-002)', () => {
   it.each([
-    ['by the address of its document', event(CLAUDE, GOOGLE, { scopes: [SCOPE] })],
+    ['with the scope of the server', event(CLAUDE, GOOGLE, { scopes: [SCOPE] })],
     ['when the event has no scopes', event(CLAUDE, GOOGLE)],
-    ['when the event has the id of the app client', event('member-client-id', GOOGLE, { scopes: [SCOPE] })],
+    ['when it asks for the profile and not for the server', event(CLAUDE, GOOGLE, { scopes: ['openid', 'email', 'profile'] })],
+    ['when the event does not say the client', { ...event(CLAUDE, GOOGLE), callerContext: {} }],
     ['on a renewal', event(CLAUDE, GOOGLE, { triggerSource: 'TokenGeneration_RefreshTokens' })],
   ])('[RF-IA-MCP-002] O token não leva dados pessoais: %s', async (_, sent) => {
     const recorded = vi.fn(async () => {});
     const out = await createPreTokenHandler(views(), open, undefined, undefined, recorded, login)(sent);
     expect(added(out)).toEqual({ claims: {}, scopes: [] });
-    expect(out.response.claimsAndScopeOverrideDetails?.accessTokenGeneration?.claimsToSuppress).toEqual(['cognito:groups']);
+    const { accessTokenGeneration, idTokenGeneration } = out.response.claimsAndScopeOverrideDetails ?? {};
+    expect(accessTokenGeneration?.claimsToSuppress).toEqual(['cognito:groups']);
+    // With `openid` it would read the profile, and with the last one it would change the account.
+    expect(accessTokenGeneration?.scopesToSuppress).toEqual(['openid', 'email', 'profile', 'phone', 'aws.cognito.signin.user.admin']);
+    expect(idTokenGeneration?.claimsToSuppress).toEqual(expect.arrayContaining(['email', 'name', 'picture', 'identities']));
     // The apps' last use says nothing of an AI client: its connection has its own.
     expect(recorded).not.toHaveBeenCalled();
   });
@@ -68,6 +74,20 @@ describe('token of the member MCP (RF-IA-MCP-002)', () => {
     expect(added(out).claims).toEqual({});
     const invited = async () => new Set(['gui@example.com']);
     await expect(createPreTokenHandler(views(), invited, undefined, undefined, undefined, login)(event(CLAUDE, { ...GOOGLE, email: 'other@example.com' }))).rejects.toBeInstanceOf(NotInvitedError);
+  });
+
+  it('[RF-IA-MCP-002] Conta de e-mail e senha: with a password and no Google, an AI client gets no token, and the app does', async () => {
+    const handler = createPreTokenHandler(views(), open, undefined, async () => true, undefined, login);
+    const passwordOnly = { sub: 'u-gui', email: 'gui@example.com', 'cognito:user_status': 'CONFIRMED' };
+    for (const triggerSource of ['TokenGeneration_HostedAuth', 'TokenGeneration_Authentication', 'TokenGeneration_RefreshTokens']) {
+      await expect(handler(event(CLAUDE, passwordOnly, { triggerSource }))).rejects.toBeInstanceOf(GoogleOnlyClientError);
+    }
+    expect(added(await handler(event('web-client-id', passwordOnly))).claims).toMatchObject({ 'mfp:uid': 'u-gui' });
+  });
+
+  it('[RF-IA-MCP-002] O token não leva dados pessoais: with the ids of the apps unreadable, nobody gets a token', async () => {
+    const blind = { ...login, appClientIds: () => Promise.reject(new Error('ssm')) };
+    for (const clientId of [CLAUDE, 'web-client-id']) await expect(createPreTokenHandler(views(), open, undefined, undefined, undefined, blind)(event(clientId, GOOGLE))).rejects.toThrow('ssm');
   });
 
   it('[RF-IA-MCP-002] O token do cliente não abre o resto: the API refuses it even with no authorizer in front', async () => {

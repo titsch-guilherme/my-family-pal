@@ -371,7 +371,9 @@ const prototypeActions = (state: string): readonly AssistantAction[] => {
 };
 
 /** States of the prototypes with someone who was granted. */
-const MCP_STATES: ReadonlySet<string> = new Set(['aviso', 'avisoNovo', 'conectar', 'copiado', 'conectado', 'desconectar', 'desconectado', 'retirarAceite', 'aceiteRetirado', 'comMcp', 'vaziaComMcp', 'mcp']);
+const MCP_STATES: ReadonlySet<string> = new Set(['aviso', 'avisoNovo', 'conectar', 'copiado', 'conectado', 'pedido', 'pedidoParado', 'permitido', 'recusado', 'desconectar', 'desconectado', 'retirarAceite', 'aceiteRetirado', 'comMcp', 'vaziaComMcp', 'mcp']);
+/** The request is there before the person answers it. */
+const MCP_REQUEST_STATES: ReadonlySet<string> = new Set(['pedido', 'permitido', 'recusado']);
 type GrantedMcp = Extract<McpAccess, { readonly access: 'granted' }>;
 const prototypeMcp = (state: string): McpAccess => {
   if (!MCP_STATES.has(state)) return { access: 'not_granted' };
@@ -383,6 +385,10 @@ const prototypeMcp = (state: string): McpAccess => {
   };
   if (state === 'aviso') return { ...accepted, notice: { currentVersion: 1 }, clients: [] };
   if (state === 'avisoNovo') return { ...accepted, notice: { ...accepted.notice, currentVersion: 2 } };
+  if (state === 'pedidoParado' || MCP_REQUEST_STATES.has(state)) {
+    const request = { connectionId: 'mcp-muse', name: 'Muse', site: 'agent.meta.ai', requestedAt: at(0, 12, 38) };
+    return { ...accepted, requests: [state === 'pedidoParado' ? request : { ...request, worksUntil: at(-1, 12, 38) }] };
+  }
   return state === 'conectar' || state === 'copiado' ? { ...accepted, clients: [] } : accepted;
 };
 export interface FakeAssistantOptions {
@@ -443,7 +449,14 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
     },
     mcpAccess: () => Promise.resolve(mcp),
     acceptMcpNotice: (acceptedVersion) => changeMcp((granted) => ({ ...granted, notice: { ...granted.notice, acceptedVersion, acceptedAt: new Date().toISOString() } })),
-    withdrawMcpNotice: () => changeMcp((granted) => ({ ...granted, notice: { currentVersion: granted.notice.currentVersion }, clients: [] })),
+    withdrawMcpNotice: () => changeMcp((granted) => ({ ...granted, notice: { currentVersion: granted.notice.currentVersion }, clients: [], requests: [] })),
+    allowMcpClient: (id) =>
+      changeMcp((granted) => {
+        const allowed = (granted.requests ?? []).filter(({ connectionId }) => connectionId === id);
+        const clients = allowed.map(({ connectionId, name, requestedAt }) => ({ connectionId, name, connectedAt: requestedAt, lastUsedAt: requestedAt }));
+        return { ...granted, clients: [...granted.clients, ...clients], requests: [] };
+      }),
+    refuseMcpClient: (id) => changeMcp((granted) => ({ ...granted, requests: (granted.requests ?? []).filter(({ connectionId }) => connectionId !== id) })),
     disconnectMcpClient: (connectionId) => changeMcp((granted) => ({ ...granted, clients: granted.clients.filter((client) => client.connectionId !== connectionId) })),
     conversations: () => Promise.resolve([...history]),
     deleteConversation: (conversationId) => {

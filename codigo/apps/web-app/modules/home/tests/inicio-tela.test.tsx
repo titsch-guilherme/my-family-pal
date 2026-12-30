@@ -111,6 +111,34 @@ describe('RF-INI-RESUMO-002 Pilha de avisos que pedem ação', () => {
     await renderHome({ gateway });
     expect(await screen.findByText(draft)).toBeTruthy();
   });
+  const muse = { connectionId: 'c-muse', name: 'Muse' };
+  it('[RF-IA-MCP-010] C02 Aviso no Início: o pedido do cliente de IA vem antes do convite que falhou, e "Ver pedido" abre a tela do MCP', async () => {
+    const asked: string[] = [];
+    await renderHome({ gateway: { mcpRequests: async (userId) => (asked.push(userId), [muse]) } });
+    const card = (await screen.findByText('Muse está usando a sua conta')).closest('section')!;
+    expect(within(card).getByText('1 de 3')).toBeTruthy();
+    expect(asked).toEqual(['U-GUILHERME']);
+    fireEvent.click(within(card).getByRole('link', { name: 'Ver pedido' }));
+    expect(where()).toBe('/assistant/mcp');
+  });
+  it('[RF-IA-MCP-010] C02 Aviso no Início: dispensar mostra o próximo e vale só para aquele pedido', async () => {
+    await renderHome({ gateway: { mcpRequests: async () => [muse] } });
+    const card = (await screen.findByText('Muse está usando a sua conta')).closest('section')!;
+    fireEvent.click(within(card).getByRole('button', { name: 'Dispensar' }));
+    expect(await screen.findByText('O convite para Ana não foi entregue')).toBeTruthy();
+    expect(getMemberPreferences().preferences.dismissedNotices.map((n) => n.key)).toEqual(['mcp-request:c-muse']);
+  });
+  it('[RF-IA-MCP-010] C02 Aviso no Início: a leitura que falha não esconde os outros avisos nem mostra erro', async () => {
+    await renderHome({ gateway: { mcpRequests: () => Promise.reject(new Error('down')) } });
+    expect(await screen.findByText('O convite para Ana não foi entregue')).toBeTruthy();
+    expect(screen.queryByText('Não foi possível carregar os avisos')).toBeNull();
+  });
+  it('[RF-IA-MCP-010] C02 Aviso no Início: com o assistente escondido no ambiente, nem pergunta', async () => {
+    const mcpRequests = vi.fn(async () => [muse]);
+    await renderHome({ gateway: { mcpRequests }, navigation: { launched: ['home', 'family', 'nutrition', 'health'] as never } });
+    await screen.findByText('O convite para Ana não foi entregue');
+    expect(mcpRequests).not.toHaveBeenCalled();
+  });
   it('[RF-INI-RESUMO-002] C06 Nada pendente: sem pilha', async () => {
     await renderHome({ gateway: { failedInvites: async () => [], weekMenu: async (_f, weekStart) => ({ menuId: 'M', weekStart, status: 'approved', meals: [] }) } });
     await screen.findByText('Treino de hoje');

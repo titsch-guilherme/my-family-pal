@@ -24,11 +24,6 @@ export const dev: EnvConfig = {
     codeEmail: 'cognito',
     loginPages: 'managed',
     memberMcp: {
-      clients: {
-        // claude.ai, Desktop and mobile.
-        'https://claude.ai/oauth/mcp-oauth-client-metadata': 'Claude',
-        'https://claude.ai/oauth/claude-code-client-metadata': 'Claude Code',
-      },
       testClientCallbacks: ['http://localhost:4180/callback'],
     },
     callbacks: {

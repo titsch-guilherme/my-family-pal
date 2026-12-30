@@ -63,6 +63,8 @@ Nomes conforme `RN-IDF-MEMBRO-001` e `00-visao/glossario`: o membro tem **tipo**
 | `CMD-UpdateMyPreferences` | `self` (também pelo assistente, só as próprias; ADR-0082 §4) | Só os campos que mudaram, cada um com `updatedAt` do aparelho: `navigationOrder`, `homeShortcuts` (até 4), `firstStepsDismissed`, `language` (`en-US`, `pt-BR` ou `null`), `units` (um objeto com os quatro grupos, ou `null`; ADR-0082), `restSound` (`classic` ou `low`, ou `null`; RF-SAU-EXECUCAO-014), `notices` (dispensar ou desfazer, por chave). `homeBestStreak`, o recorde da sequência do Início, fica com o maior valor e não com o mais recente (INI-P-21) | `EVT-UserPreferencesUpdated` (só se algo mudou; vale a mais recente por campo, ADR-0070) | `update_my_preferences` | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-INI-PAINEL-008, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012, RF-SAU-EXECUCAO-014 |
 | `CMD-AcceptMcpNotice` | `self`, só membro liberado (ADR-0084) | `noticeVersion`, `timeZone?` (fuso do aparelho, para "hoje" nas chamadas do MCP; DEC-2452) | `EVT-McpNoticeAccepted` | não exposto | RF-IA-MCP-003 |
 | `CMD-WithdrawMcpNotice` | `self` | nenhum | `EVT-McpNoticeWithdrawn`, `EVT-McpClientDisconnected` (um por cliente) | não exposto | RF-IA-MCP-003 |
+| `CMD-AllowMcpClient` | `self` | `connectionId` | `EVT-McpClientAllowed` | não exposto | RF-IA-MCP-010 |
+| `CMD-RefuseMcpClient` | `self` | `connectionId` | `EVT-McpClientDisconnected` | não exposto | RF-IA-MCP-010 |
 | `CMD-DisconnectMcpClient` | `self` | `connectionId` | `EVT-McpClientDisconnected` | não exposto | RF-IA-MCP-007 |
 
 Regras de domínio que o handler garante:
@@ -102,6 +104,7 @@ Regras de domínio que o handler garante:
 | `EVT-UserPreferencesUpdated` | Preferências do usuário alteradas (`CMD-UpdateMyPreferences`) | `userId`, `changedFields` (sem os valores) | projeções do próprio serviço |
 | `EVT-McpNoticeAccepted` | Membro aceitou o aviso do MCP | `familyId`, `memberId`, `userId`, `noticeVersion` | projeções do próprio serviço |
 | `EVT-McpNoticeWithdrawn` | Membro retirou o aceite | `familyId`, `memberId`, `userId` | projeções do próprio serviço |
+| `EVT-McpClientAllowed` | A pessoa permitiu um cliente de IA | `familyId`, `memberId`, `userId`, `connectionId` | projeções do próprio serviço |
 | `EVT-McpClientConnected` | Primeira chamada de um cliente de IA depois de um login (não é um command de API: o servidor do MCP para membros pergunta a cada chamada se a pessoa pode entrar, por uma função interna deste serviço) | `familyId`, `memberId`, `userId`, `connectionId` | projeções do próprio serviço |
 | `EVT-McpClientDisconnected` | Cliente de IA desconectado pela pessoa, pela retirada do aceite ou pelo fim da liberação | `familyId`, `memberId`, `userId`, `connectionId`, `cause` | projeções do próprio serviço |
 | `EVT-FamilyCreated` | Família criada | `familyId`, `name`, `createdBy` | alimentação, saúde (provisionam espaço da família) |

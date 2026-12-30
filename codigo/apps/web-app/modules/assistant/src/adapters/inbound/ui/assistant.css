@@ -32,6 +32,7 @@ body:has(.ast-list, .ast-steps) .mfp-snackbar-host { bottom: var(--mfp-space-6);
 .ast-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: var(--mfp-space-2); font: 400 15px/1.5 var(--mfp-font-sans); }
 .ast-section { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
 .ast-section > h2 { margin: 0; }
+.ast-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mfp-space-2); margin-top: var(--mfp-space-2); }
 .ast-address { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--mfp-space-3); }
 .ast-address > .mfp-field { flex: 1 1 240px; min-width: 0; }
 

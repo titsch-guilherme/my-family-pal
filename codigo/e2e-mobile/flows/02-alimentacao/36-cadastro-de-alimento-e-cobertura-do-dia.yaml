@@ -1,0 +1,305 @@
+appId: ${APP_ID}
+name: "[RF-ALI-MACRO-003][RF-ALI-DIARIO-015][RF-ALI-ALIMENTO-016][RF-ALI-ALIMENTO-018][RF-ALI-RESTRICAO-006][RF-ALI-CARDAPIO-003] 36 cadastro de alimento e cobertura do dia"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 36 — Cadastro de alimento e cobertura do dia (módulo 02, Android). Caixa preta contra dev
+# (ADR-0066): uma conta de teste vazia, do Diário sem meta até o cardápio da semana. Nada é simulado. Junta os casos que
+# as outras jornadas do Android não conferiam; no web eles estão nas jornadas 01, 04, 05, 16, 20 e 22.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-MACRO-003 · C02
+#   RF-ALI-DIARIO-015 · C03
+#   RF-ALI-ALIMENTO-016 · C02
+#   RF-ALI-ALIMENTO-018 · C04
+#   RF-ALI-RESTRICAO-006 · C01
+#   RF-ALI-CARDAPIO-003 · C01
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- tapOn: "Diário"
+
+# Sem meta, nenhuma refeição mostra a faixa recomendada, do café da manhã ao fim do dia (MACRO-003 C02).
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Café da manhã"
+    timeout: 20000
+- assertNotVisible: ".*Recomendado .*"
+- scrollUntilVisible:
+    element: "Almoço"
+    direction: DOWN
+    centerElement: true
+- assertNotVisible: ".*Recomendado .*"
+- scrollUntilVisible:
+    element: "Jantar"
+    direction: DOWN
+    centerElement: true
+- assertNotVisible: ".*Recomendado .*"
+- takeScreenshot: ${PLAT}-e2e-02-36-diario-sem-meta
+
+# "Exercício", no botão de adicionar, abre os treinos na área de saúde (DIARIO-015 C03).
+- runFlow: ../../subflows/tocar-no-adicionar-flutuante.yaml
+- extendedWaitUntil:
+    visible: "Adicionar em"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Exercício"
+    direction: DOWN
+- tapOn: "Exercício"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-02-36-exercicio-abre-treinos
+
+# Com a meta, 2.197 kcal, a faixa aparece nas mesmas refeições.
+- runFlow:
+    file: ../../subflows/definir-meta-em-gramas.yaml
+    env:
+      CARBOIDRATO: "275"
+      PROTEINA: "110"
+      GORDURA: "73"
+- scrollUntilVisible:
+    element: ".*Recomendado [\\d.]+ a [\\d.]+ kcal.*"
+    direction: DOWN
+
+# O cadastro é uma página só: o nome, as três formas de informar os valores e os valores, salvos de uma vez
+# (ALIMENTO-016 C02).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Alimentos"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn: "Cadastrar alimento"
+- extendedWaitUntil:
+    notVisible: "Buscar alimento"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Nome(, .*)?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Pão da padaria"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Pelos ingredientes"
+    direction: DOWN
+- assertVisible: "Por 100 g"
+- assertVisible: "Por porção do rótulo"
+- takeScreenshot: ${PLAT}-e2e-02-36-cadastro-numa-pagina
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "270"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "50"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "9"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "3"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+
+# Depois de cadastrar, o alimento guarda os alérgenos marcados (RESTRICAO-006 C01).
+- runFlow:
+    file: ../../subflows/abrir-alimento.yaml
+    env:
+      ALIMENTO: "Pão da padaria"
+- assertNotVisible: ".*[Cc]ontém trigo.*"
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Alérgenos e dietas"
+    timeout: 15000
+- tapOn: "Alérgenos e dietas"
+- extendedWaitUntil:
+    visible: "Marque o que .* contém.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trigo"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Trigo"
+- scrollUntilVisible:
+    element: "Ovo"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Ovo"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Informação nutricional.*|Medidas"
+    timeout: 20000
+# Cada alérgeno tem a própria etiqueta, no topo do detalhe.
+- extendedWaitUntil:
+    visible: "Contém trigo"
+    timeout: 15000
+- assertVisible: "Contém ovo"
+- takeScreenshot: ${PLAT}-e2e-02-36-alergenos-do-pao
+- runFlow: ../../subflows/voltar.yaml
+
+# "Vitamina da casa", pelos ingredientes: 200 g de whey, 786 kcal por copo.
+- runFlow:
+    file: ../../subflows/limpar-busca-de-alimentos.yaml
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Whey protein"
+      KCAL: "393"
+      CARBOIDRATO: "10"
+      PROTEINA: "80"
+      GORDURA: "3,7"
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Vitamina da casa"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Pelos ingredientes"
+    direction: DOWN
+- tapOn: "Pelos ingredientes"
+- runFlow:
+    file: ../../subflows/ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Whey protein"
+      QUANTO: "200"
+      LINHA: "200 g.· 786 kcal"
+- scrollUntilVisible:
+    element: "Nome da porção"
+    direction: DOWN
+    centerElement: true
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção"
+- inputText: "1 copo"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+
+# A receita do almoço e do jantar.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "peito de frango grelhado"
+      ALIMENTO: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
+      GRAMAS: "400"
+# No cardápio, cada macro da meta tem a porcentagem do dia, e "Atendido" marca o que está entre 90% e 110%
+# (CARDAPIO-003 C01). A tela arredonda, então 90% e 110% exatos não decidem.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- runFlow: ../../subflows/gerar-o-cardapio.yaml
+- runFlow:
+    file: ../../subflows/ler-porcao-do-almoco.yaml
+    env:
+      MEMBRO: "Marina Teste"
+- evalScript: ${output.inteira = output.porcao}
+- scrollUntilVisible:
+    element: "(Atendido )?Prot\\. \\d+%.*"
+    direction: UP
+    centerElement: true
+- assertVisible: "\\d+% da meta"
+- copyTextFrom: "(Atendido )?Prot\\. \\d+%.*"
+- evalScript: "${output.macros = maestro.copiedText.split(' · ')}"
+- assertTrue: ${output.macros.length === 3}
+- evalScript: "${output.foraDaRegra = output.macros.filter(function (m) { var p = Number(/([0-9]+)%/.exec(m)[1]); return p !== 90 && p !== 110 && (p > 90 && p < 110) !== (m.indexOf('Atendido') === 0) })}"
+- assertTrue: ${output.foraDaRegra.length === 0}
+- takeScreenshot: ${PLAT}-e2e-02-36-cobertura-do-dia
+
+# O alimento composto entra nos alimentos do dia a dia, e o cardápio gerado depois tira as calorias dele da meta
+# (ALIMENTO-018 C04).
+- runFlow: ../../subflows/abrir-a-propria-meta.yaml
+- scrollUntilVisible:
+    element: "Alimentos do dia a dia.*"
+    direction: DOWN
+- tapOn: "Alimentos do dia a dia.*"
+- runFlow:
+    file: ../../subflows/marcar-alimento-do-dia-a-dia.yaml
+    env:
+      BUSCA: "vitamina"
+      ALIMENTO: "Vitamina da casa"
+      GRAMAS: "200"
+- assertVisible: ".*786 kcal.*"
+- takeScreenshot: ${PLAT}-e2e-02-36-composto-do-dia-a-dia
+- runFlow: ../../subflows/voltar.yaml
+- scrollUntilVisible:
+    element: ".*1 alimento · 786 kcal por dia.*"
+    direction: DOWN
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Cardápio"
+- runFlow: ../../subflows/gerar-de-novo.yaml
+- runFlow:
+    file: ../../subflows/ler-porcao-do-almoco.yaml
+    env:
+      MEMBRO: "Marina Teste"
+- assertTrue: ${output.porcao < output.inteira}
+- takeScreenshot: ${PLAT}-e2e-02-36-almoco-com-desconto

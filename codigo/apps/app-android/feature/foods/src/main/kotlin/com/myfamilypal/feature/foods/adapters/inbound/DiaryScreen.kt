@@ -482,7 +482,7 @@ private fun MealBlock(
         entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", listOf(DiaryFormat.entryMeta(res, e), loggedBy(e)).filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null }, DiaryFormat.entryIngredients(res, e)) { onOpen(e) } }
     }
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado", which opens its sheet (prototype Diario, `hoje`).
-    val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.none { it.fromMenu } }
+    val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.isEmpty() }
     val onTheMenu = stringResource(R.string.diary_on_the_menu)
     MfpMealLog(
         name = DiaryFormat.mealName(res, meal),
