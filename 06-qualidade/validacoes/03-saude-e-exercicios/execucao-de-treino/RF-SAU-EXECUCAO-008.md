@@ -150,8 +150,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E38 | 2026-12-27 | `0dd9ad649e` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), na árvore do lote com o PR 933 (DEC-2382): jornada 03/07 |
 | E39 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#960: app-android unit-jvm 1192 |
 | E40 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
-| E41 | 2026-12-30 | `d3ecf846f2` | Local (Vitest e Chromium, nuvem) | passou | DIV-2349: servico-saude command-side 332 e query-side 186; web workouts 507 e teclado 25; capturas web do resumo do treino refeitas, de 99,2% a 100% do protótipo |
-| E42 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | DIV-2349: api-agente 741, com o campo opcional novo do contrato |
+| E41 | 2026-12-30 | `d3ecf846f2` | Local (Vitest e Chromium, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: servico-saude command-side 332 e query-side 186; web workouts 507 e teclado 25; capturas web do resumo do treino refeitas, de 99,2% a 100% do protótipo |
+| E42 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: api-agente 741, com o campo opcional novo do contrato |
 
 ## 3. RNF verificados junto
 
