@@ -117,9 +117,19 @@ onFlowComplete:
       - takeScreenshot: ios-e2e-03-02-peso-vazio
       - tapOn: "Registrar peso"
       - waitForAnimationToEnd
-      # O campo do peso, no meio da folha (como na jornada 03/03 do iPhone).
-      - tapOn:
-          point: "50%,66%"
+      # O registro é de ontem: no histórico do objetivo entram os dias anteriores a ele, e um registro do mesmo dia não se
+      # repete ao lado da partida (DIV-175, DIV-2338). A data vem antes do valor, com o teclado ainda fechado.
+      - tapOn: "Hoje · .*"
+      - runFlow:
+          file: ../../subflows/escolher-data-ios.yaml
+          env:
+            DIAS: "-1"
+      - extendedWaitUntil:
+          visible: "Ontem · .*"
+          timeout: 10000
+      - waitForAnimationToEnd
+      # Pelo nome do campo: a posição fixa na tela pode cair no vão entre ele e a data, e o teclado não abre.
+      - tapOn: "Peso, kg"
       - waitForAnimationToEnd
       - inputText: "80"
       # O teclado do simulador pode repetir ou perder o que se digita (README): confere e digita de novo uma vez.
@@ -128,7 +138,8 @@ onFlowComplete:
             notVisible: "^80$"
           commands:
             - tapOn:
-                point: "50%,66%"
+                text: "Peso, kg"
+                point: "99%,50%"
             - eraseText: 6
             - inputText: "80"
       - assertVisible: "^80$"
@@ -272,7 +283,7 @@ onFlowComplete:
       platform: iOS
     commands:
       - assertVisible: ".*partida: 80,0 kg.*"
-      # O histórico do objetivo mostra também o registro que já existia, além da partida (PROGRESSO-005 C02).
+      # O histórico do objetivo mostra também o registro de ontem, além da partida (PROGRESSO-005 C02).
       - scrollUntilVisible:
           element: ".*partida do objetivo"
           direction: DOWN

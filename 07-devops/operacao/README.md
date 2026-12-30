@@ -81,7 +81,7 @@ Em dev, passou em 2026-12-24 (`DEC-1015`). Repetir antes de prod e na troca para
 
 ### 3.3 Ligar o modelo do assistente numa conta
 
-Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos escondidos (em dev ele saiu antes, `DEC-1651`). Quem faz aceita os termos de uso do modelo em nome da conta, então é ato do responsável, com um perfil que possa assinar no AWS Marketplace (`mfp-dev` em dev). A função do assistente não tem essa permissão.
+Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos escondidos (o assistente saiu antes em dev, `DEC-1651`, e em prod, `DEC-2457`). Quem faz aceita os termos de uso do modelo em nome da conta, então é ato do responsável, com um perfil que possa assinar no AWS Marketplace (`mfp-dev` em dev). A função do assistente não tem essa permissão.
 
 1. Conferir que a exceção do modelo na `region-allowlist` está aplicada (DEC-1004, app `org` pelo `deploy-platform.yml`).
 2. Conferir o acesso, com o id de `assistant.model` em `envs/<ambiente>.ts` sem o `us.`: `aws bedrock get-foundation-model-availability --model-id anthropic.claude-haiku-5-5 --region us-east-1 --profile mfp-dev`.
@@ -123,6 +123,8 @@ A cópia (`DEC-1212`) fica na `mfp-security`, em `mfp-security-backoffice-audit-
 2. Num PR, pôr `auditArchiveAccount: envVar('MFP_AWS_ACCOUNT_SECURITY', PLACEHOLDER_ACCOUNTS.security)` no `backoffice` de `envs/<env>.ts`. O merge liga o Stream da tabela e a função `mfp-<env>-backoffice-audit-archiver`.
 3. Fazer uma ação no painel. **Passa** se o registro aparecer no bucket em até um minuto, em `<ano>/<mês>/<dia>/`, com `aws s3api get-object-retention` mostrando o prazo.
 4. Tentar apagar essa versão com `aws s3api delete-object --version-id`. **Passa** se a resposta for `AccessDenied`.
+
+**Primeiro deploy do painel em `prod`** (`DEC-2457`), nesta ordem: o passo 1; `MFP_BACKOFFICE_ADMIN_EMAIL_PROD` no `.env` e no segredo `MFP_DOTENV`, antes do `deploy-dev` do SHA, porque é ele que gera o pacote de prod; o `deploy-prod`; o primeiro acesso do administrador, como na seção 3.2, com o endereço de prod. Sem o passo 1, o registro da trilha para na fila `mfp-prod-backoffice-audit-archiver-dlq`. Sem o e-mail, o painel sobe sem nenhum operador.
 
 O Stream só entrega o que foi gravado depois de ligado. Se a fila `mfp-<env>-backoffice-audit-archiver-dlq` tiver mensagem, corrija a causa e copie de novo os registros do período: a tabela guarda tudo, na partição `DAY#<data>`, e copiar um registro que já está lá não muda nada.
 

@@ -85,13 +85,15 @@ function NoticeCard(props: { readonly notices: readonly Notice[]; readonly onlin
   const top = props.notices[0]!;
   const dismiss = () => updateMemberPreferences({ dismissNotice: top.key });
   const view =
-    top.kind === 'failed-invite'
-      ? { title: t.home.noticeFailedInvite(top.invite.invitedName), action: t.home.noticeFailedInviteAction, to: routes.family.member(top.invite.targetMemberId), familyData: false }
-      : top.kind === 'draft-menu'
-        ? { title: t.home.noticeDraftMenu, action: t.home.noticeDraftMenuAction, to: routes.menu.week(top.weekStart), familyData: true }
-        : { title: t.home.noticeNoMenu, action: t.home.noticeNoMenuAction, to: routes.menu.week(top.weekStart), familyData: true };
+    top.kind === 'mcp-request'
+      ? { title: t.home.noticeMcpRequest(top.request.name), action: t.home.noticeMcpRequestAction, to: routes.assistant.mcp(), familyData: false }
+      : top.kind === 'failed-invite'
+        ? { title: t.home.noticeFailedInvite(top.invite.invitedName), action: t.home.noticeFailedInviteAction, to: routes.family.member(top.invite.targetMemberId), familyData: false }
+        : top.kind === 'draft-menu'
+          ? { title: t.home.noticeDraftMenu, action: t.home.noticeDraftMenuAction, to: routes.menu.week(top.weekStart), familyData: true }
+          : { title: t.home.noticeNoMenu, action: t.home.noticeNoMenuAction, to: routes.menu.week(top.weekStart), familyData: true };
   const overline =
-    props.notices.length > 1 ? t.home.noticePosition(1, props.notices.length) : top.kind === 'failed-invite' ? '' : t.home.noticeMenuWeek(weekRange(top.weekStart));
+    props.notices.length > 1 ? t.home.noticePosition(1, props.notices.length) : top.kind === 'failed-invite' || top.kind === 'mcp-request' ? '' : t.home.noticeMenuWeek(weekRange(top.weekStart));
   return (
     <section className={`mfp-card mfp-card--brand ${widgetRowClass}`} aria-labelledby="ini-notice-title">
       {overline ? <p className="mfp-card__overline">{overline}</p> : null}

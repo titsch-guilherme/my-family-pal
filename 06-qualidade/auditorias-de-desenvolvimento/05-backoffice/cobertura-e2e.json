@@ -84,15 +84,6 @@
     },
     {
       "rf": "RF-BKO-ACESSO-003",
-      "cenario": "C03",
-      "titulo": "Sessão vencida em todos os canais",
-      "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "tempo",
-      "nota": "A sessão vence 8 horas depois de entrar; coberto por teste de serviço, com o relógio adiantado."
-    },
-    {
-      "rf": "RF-BKO-ACESSO-003",
       "cenario": "C04",
       "titulo": "Sair de tudo",
       "plataforma": "web",
@@ -865,28 +856,32 @@
       "cenario": "C01",
       "titulo": "Pausar uma família com prazo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-pausar-o-assistente"
     },
     {
       "rf": "RF-BKO-USOIA-007",
       "cenario": "C02",
       "titulo": "Pausar só uma pessoa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-pausar-o-assistente"
     },
     {
       "rf": "RF-BKO-USOIA-007",
       "cenario": "C03",
       "titulo": "Retomar antes do prazo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-pausar-o-assistente"
     },
     {
       "rf": "RF-BKO-USOIA-007",
       "cenario": "C06",
       "titulo": "Suporte não pausa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-pausar-o-assistente"
     },
     {
       "rf": "RF-BKO-USOIA-008",

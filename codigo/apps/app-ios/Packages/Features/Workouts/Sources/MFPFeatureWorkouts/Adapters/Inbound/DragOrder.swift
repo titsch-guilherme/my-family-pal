@@ -13,13 +13,27 @@ final class DragOrder {
     private var frozen: [Int: (top: CGFloat, height: CGFloat)] = [:]
     private(set) var dragging: Int?
     private(set) var offset: CGFloat = 0
+    /// Where the tappable part of each row is, by the id of its item: a superset is one place with several rows.
+    private var rows: [String: CGRect] = [:]
+    private var frozenRows: [String: CGRect] = [:]
+    /// The farthest the finger got from where it touched, even if it came back.
+    private var farthest: CGFloat = 0
+    /// How far the finger may slide and still be a touch.
+    static let slop: CGFloat = 10
     /// Alvo fixo de uma pose (capturas): o arrasto parado sobre um lugar, sem dedo.
     private var posed: Int?
 
     func place(_ index: Int, top: CGFloat, height: CGFloat) { if dragging == nil { places[index] = (top, height) } }
 
-    func start(_ index: Int) { frozen = places; dragging = index; offset = 0 }
-    func by(_ translation: CGFloat) { offset = translation }
+    /// Always the latest, also during a drag, which looks only at `frozenRows`: a row whose item changed under the finger
+    /// may not say it again later.
+    func row(_ id: String, frame: CGRect) { rows[id] = frame }
+
+    func start(_ index: Int) { frozen = places; frozenRows = rows; dragging = index; offset = 0; farthest = 0 }
+    func by(_ translation: CGSize) {
+        offset = translation.height
+        farthest = max(farthest, hypot(translation.width, translation.height))
+    }
     func cancel() { dragging = nil; offset = 0; posed = nil }
 
     /// Mostra o arrasto parado: o item `from` solto da lista sobre o lugar `to` (estado `arrastar` do protótipo).
@@ -49,12 +63,26 @@ final class DragOrder {
         return to
     }
 
+    /// What releasing the finger after touch and hold does.
+    enum Release: Equatable { case moves(to: Int), opens(String), stays }
+
+    /// Ends a drag made by the row. Without sliding, the hold was a slow touch: it opens the row under the finger, as on
+    /// Android (DIV-2335). On the handle or on the empty part of the row nothing happens, nor after sliding and coming back.
+    /// `ids`: the items on screen, because the rows of a removed item and of another day are still known here.
+    func release(_ count: Int, ids: [String], at point: CGPoint?) -> Release {
+        if let to = drop(count) { return .moves(to: to) }
+        guard let point, farthest <= Self.slop, let row = ids.first(where: { frozenRows[$0]?.contains(point) == true }) else { return .stays }
+        return .opens(row)
+    }
+
     func isDragging(_ index: Int) -> Bool { dragging == index }
 }
 
 extension View {
     /// Uma linha da lista: diz onde está e começa o arrasto depois de tocar e segurar.
-    func dragItem(_ order: DragOrder, index: Int, count: Int, onMove: @escaping (Int, Int) -> Void) -> some View {
+    /// `onHold`: o dedo segurou a linha de um dos itens `ids` e soltou sem arrastar.
+    func dragItem(_ order: DragOrder, index: Int, count: Int, ids: [String] = [], onMove: @escaping (Int, Int) -> Void,
+                  onHold: @escaping (String) -> Void = { _ in }) -> some View {
         background(GeometryReader { g in
             Color.clear.onChange(of: g.frame(in: .named(DragOrder.space)), initial: true) { _, f in
                 order.place(index, top: f.minY, height: f.height)
@@ -65,8 +93,24 @@ extension View {
                 if !order.isDragging(index) { order.start(index) }
                 order.by(translation)
             },
-            onEnded: { if let to = order.drop(count) { onMove(index, to) } },
+            onEnded: { point in
+                switch order.release(count, ids: ids, at: point) {
+                case .moves(let to): onMove(index, to)
+                case .opens(let id): onHold(id)
+                case .stays: break
+                }
+            },
             onCancelled: { order.cancel() })
+    }
+
+    /// The part of a row that opens its item, for a slow touch to find it (`DragOrder.release`).
+    func dragRow(_ order: DragOrder, id: String?) -> some View {
+        background(GeometryReader { g in
+            // The id too: in a reordered list the same row gets another item without leaving its place.
+            Color.clear.onChange(of: DragRowPlace(id: id, frame: g.frame(in: .named(DragOrder.space))), initial: true) { _, row in
+                if let id = row.id { order.row(id, frame: row.frame) }
+            }
+        })
     }
 
     /// Os seis pontos: o arrasto começa assim que o dedo anda, antes da rolagem da página.
@@ -75,7 +119,7 @@ extension View {
             DragGesture(minimumDistance: 2, coordinateSpace: .named(DragOrder.space))
                 .onChanged { value in
                     if !order.isDragging(index) { order.start(index) }
-                    order.by(value.translation.height)
+                    order.by(value.translation)
                 }
                 .onEnded { _ in if let to = order.drop(count) { onMove(index, to) } }
         )
@@ -101,10 +145,15 @@ extension View {
     }
 }
 
+private struct DragRowPlace: Equatable {
+    let id: String?
+    let frame: CGRect
+}
+
 private extension View {
     /// Tocar e segurar 0,4 s e arrastar. No iPhone o gesto é o do UIKit: o do SwiftUI (`LongPressGesture` seguido de
     /// `DragGesture`) segura o toque desde o começo, e a página não rolava com o dedo sobre a linha (DIV-2307).
-    @ViewBuilder func holdAndDrag(onChanged: @escaping (CGFloat) -> Void, onEnded: @escaping () -> Void,
+    @ViewBuilder func holdAndDrag(onChanged: @escaping (CGSize) -> Void, onEnded: @escaping (CGPoint?) -> Void,
                                   onCancelled: @escaping () -> Void) -> some View {
         #if os(iOS)
         gesture(HoldAndDrag(onChanged: onChanged, onEnded: onEnded, onCancelled: onCancelled))
@@ -112,8 +161,12 @@ private extension View {
         gesture(
             LongPressGesture(minimumDuration: 0.4)
                 .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .named(DragOrder.space)))
-                .onChanged { value in if case .second(true, let drag) = value { onChanged(drag?.translation.height ?? 0) } }
-                .onEnded { _ in onEnded() }
+                .onChanged { value in if case .second(true, let drag) = value { onChanged(drag?.translation ?? .zero) } }
+                .onEnded { value in
+                    var drag: DragGesture.Value?
+                    if case .second(_, let d) = value { drag = d }
+                    onEnded(drag?.startLocation)
+                }
         )
         #endif
     }
@@ -121,11 +174,12 @@ private extension View {
 
 #if os(iOS)
 private struct HoldAndDrag: UIGestureRecognizerRepresentable {
-    let onChanged: (CGFloat) -> Void
-    let onEnded: () -> Void
+    let onChanged: (CGSize) -> Void
+    /// Where the finger touched.
+    let onEnded: (CGPoint?) -> Void
     let onCancelled: () -> Void
 
-    @MainActor final class Coordinator { var start: CGFloat = 0 }
+    @MainActor final class Coordinator { var start = CGPoint.zero }
 
     func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
 
@@ -136,11 +190,11 @@ private struct HoldAndDrag: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
-        let y = context.converter.location(in: .named(DragOrder.space)).y
+        let point = context.converter.location(in: .named(DragOrder.space)), start = context.coordinator.start
         switch recognizer.state {
-        case .began: context.coordinator.start = y; onChanged(0)
-        case .changed: onChanged(y - context.coordinator.start)
-        case .ended: onEnded()
+        case .began: context.coordinator.start = point; onChanged(.zero)
+        case .changed: onChanged(CGSize(width: point.x - start.x, height: point.y - start.y))
+        case .ended: onEnded(start)
         case .cancelled: onCancelled()
         default: break
         }

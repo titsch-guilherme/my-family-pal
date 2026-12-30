@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "esperar a cena de espera e o cardápio em rascunho"
+---
+# Depois de "Gerar": a cena fica na tela por três frases, mesmo com o cardápio pronto antes, e então oferece "Ver agora".
+# Quando o serviço demora mais que isso, o cardápio abre sozinho e o botão não aparece: output.verAgora diz se ele foi usado.
+- extendedWaitUntil:
+    visible: "Ver agora|\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Ver agora"
+    commands:
+      - tapOn:
+          text: "Ver agora"
+          optional: true
+          retryTapIfNoChange: false
+      - evalScript: ${output.verAgora = true}
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+    timeout: 60000
+- assertNotVisible: "Ver agora"

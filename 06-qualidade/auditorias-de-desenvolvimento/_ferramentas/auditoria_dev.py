@@ -72,6 +72,7 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
 - `contrato`: pasta de `codigo/contratos` (ex.: `nutrition`); `auditoria_prototipo.aceitos`: ver `auditar-prototipo.cjs`.
 - `telas_por_plataforma`: `[{"tela", "plataformas": ["web"|"and"|"ios"], "decisao": "DEC-NNN", "motivo"}]`: a tela só
   existe nessas plataformas; a auditoria não cobra captura nas outras (ex.: página da landing aberta no celular).
+  Lista vazia: outra tela a substituiu em todas.
 - `adiamentos`: `[{"rf", "telas": [...], "verificacoes": ["visual", "design", ...], "decisao": "DEC-NNN", "gatilho",
   "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
   conta como completo nem como parcial. Em `casos`, `criterios`, `base`, `design` e `visual`, `"componentes":
@@ -93,6 +94,7 @@ mídias para uma pasta pronta para publicar ou anexar ao PR.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import datetime as dt
 import functools
@@ -106,6 +108,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -282,8 +285,10 @@ def cmd_testes(a) -> None:
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", saida)
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
-            r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
-                               env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
+            simulador = os.environ.get("MFP_IOS_DEVICE", "") if s["componente"] == "app-ios" and na_pasta(s["pasta"], JORNADAS_MOBILE) else ""
+            with teclado_na_tela(simulador):
+                r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
+                                   env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
@@ -366,6 +371,58 @@ def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[st
     return [j for j, t in titulos.items() if t in caidas or (t not in casos and not any(t in l for l in falhas))]
 
 
+DOMINIOS_DO_TECLADO = ("com.apple.keyboard.preferences", "com.apple.Preferences")
+
+
+def ajustar_teclado(udid: str) -> tuple[list[str], list[str]]:
+    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; ([domínios em que estava ligada], [em que falhou])."""
+    voltou, falhou = [], []
+    for dominio in DOMINIOS_DO_TECLADO:
+        def defaults(acao: str, *valor: str) -> subprocess.CompletedProcess:
+            return subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", acao, dominio, "AutomaticMinimizationEnabled", *valor],
+                                  capture_output=True, text=True, timeout=30)
+        try:
+            if defaults("read").stdout.strip() == "0":
+                continue
+            (voltou if defaults("write", "-bool", "false").returncode == 0 else falhou).append(dominio)
+        except (OSError, subprocess.TimeoutExpired):
+            falhou.append(dominio)
+    return voltou, falhou
+
+
+@contextlib.contextmanager
+def teclado_na_tela(udid: str, intervalo: float = 30):
+    """Enquanto a rodada do iPhone corre, mantém desligada a preferência que esconde o teclado.
+
+    Não garante o teclado na tela: ele pode sumir depois de digitar mesmo assim (2026-12-28). O roteiro ainda precisa esperar.
+    O sistema a liga de novo sozinho no meio das jornadas (2026-12-28), e o Maestro roda todas num comando só: por isso a
+    conferência é por tempo. Fica aqui, e não no `rodar.sh`, porque mudar aquele arquivo vence todas as jornadas. Sem UDID, nada.
+    """
+    if not udid:
+        yield
+        return
+    fim, voltas, falhas = threading.Event(), [], []
+
+    def cuidar() -> None:
+        while not fim.wait(intervalo):
+            voltou, falhou = ajustar_teclado(udid)
+            voltas.extend(voltou[:1])   # os dois domínios voltam juntos: uma vez por conferência
+            falhas.extend(falhou[:1])
+
+    falhas += ajustar_teclado(udid)[1][:1]
+    vigia = threading.Thread(target=cuidar, daemon=True)
+    vigia.start()
+    try:
+        yield
+    finally:
+        fim.set()
+        vigia.join(timeout=60)
+        if voltas:
+            print(f"  teclado do simulador: a preferência voltou sozinha e foi desligada de novo {len(voltas)} vez(es)")
+        if falhas:
+            print(f"  AVISO: teclado do simulador não ajustado {len(falhas)} vez(es)")
+
+
 def reiniciar_simulador(udid: str) -> bool:
     """Desliga e liga o simulador `udid`, e só ele; False se não há UDID ou se ele não voltou em 3 minutos.
 
@@ -378,10 +435,8 @@ def reiniciar_simulador(udid: str) -> bool:
         subprocess.run(["xcrun", "simctl", "shutdown", udid], capture_output=True, timeout=60)   # já desligado sai com erro, e serve
         if subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True, timeout=180).returncode != 0:
             return False
-        for dominio in ("com.apple.keyboard.preferences", "com.apple.Preferences"):
-            if subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", dominio, "AutomaticMinimizationEnabled", "-bool", "false"],
-                              capture_output=True, timeout=30).returncode != 0:
-                print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
+        for dominio in ajustar_teclado(udid)[1]:
+            print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
         return True
     except (OSError, subprocess.TimeoutExpired):
         return False
@@ -785,7 +840,8 @@ def regras_de_cobranca(mod: str) -> dict:
 
     def valida(e: dict, chave: str, obrigatorios: tuple) -> bool:
         nome = e.get("tela") or e.get("rf") or "?"
-        falta = [k for k in obrigatorios if not e.get(k)]
+        # `plataformas: []` é resposta: a tela saiu de todas (ex.: o painel no lugar da `Inicio`, DEC-319).
+        falta = [k for k in obrigatorios if not e.get(k) and not (k == "plataformas" and e.get(k) == [])]
         if falta:
             erros.append(f"config.json `{chave}` ({nome}): falta {', '.join(falta)}")
             return False

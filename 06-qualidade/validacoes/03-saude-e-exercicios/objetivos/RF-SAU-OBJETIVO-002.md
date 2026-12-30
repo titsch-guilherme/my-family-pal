@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-OBJETIVO-002
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-OBJETIVO-002 Criar objetivo
@@ -81,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E24 | passou |
 | C01 Objetivo de peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E25 | passou |
 | C01 Objetivo de peso | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E25 | passou |
+| C01 Objetivo de peso | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E32 | passou |
 | C02 Medida corporal | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E25 | passou |
 | C02 Medida corporal | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E25 | passou |
 | C03 Desempenho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E25 | passou |
@@ -96,6 +97,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Outro objetivo da mesma medida | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
 | C06 Outro objetivo da mesma medida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E25 | passou |
 | C06 Outro objetivo da mesma medida | ios | mockado (casos de uso + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E25 | passou |
+| C06 Outro objetivo da mesma medida | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/58-desempenho-e-historico-do-objetivo.yaml` | dev | E30 | passou |
+| C06 Outro objetivo da mesma medida | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/58-desempenho-e-historico-do-objetivo.yaml` | dev (simulador de iPhone) | E31 | passou |
 
 ## 2. Execuções
 
@@ -131,6 +134,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E26 | 2026-12-27 | `c1b5444251` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955): jornadas 02, 03, 05, 58 e 60 do módulo 03; neste SHA rodou só a 60, e o resto em `e28cdb0f2d`, com o mesmo código do app |
 | E27 | 2026-12-27 | `0dd9ad649e` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), na árvore do lote com o PR 933 (DEC-2382): jornada 03/60 |
 | E28 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#960: app-android unit-jvm 1192 |
+| E29 | 2026-12-28 | `51aa3d9a29` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#988: app-android unit-jvm 1206; capturas de objetivos e medidas refeitas, a partir de 95,6% do protótipo |
+| E30 | 2026-12-28 | `bfd18e1b2f` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#988: jornadas 02, 05 e 58 do módulo 03; o app não muda depois desse commit |
+| E31 | 2026-12-27 | `d3c131ad28` | dev (Maestro, simulador de iPhone) | passou | [PR 987](https://github.com/titsch-guilherme/my-family-pal/pull/987): jornada 03/58; app Dev do lote `83621a4a` (DEC-2435), com o código de Saúde da `main` mais a ligação com o Início |
+| E32 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 
 ## 3. RNF verificados junto
 

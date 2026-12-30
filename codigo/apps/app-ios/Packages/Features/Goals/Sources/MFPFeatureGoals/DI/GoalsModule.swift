@@ -12,8 +12,9 @@ public struct GoalsModule: Sendable {
     public static func live(client: APIClient) -> GoalsModule { GoalsModule(gateway: HTTPGoalsGateway(client: client)) }
 
     @MainActor public func makeRootView(section: GoalsRootView.Section = .goals, sectionNav: AnyView = AnyView(EmptyView()),
-                                        onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+                                        onDepthChange: @escaping (Bool) -> Void = { _ in },
+                                        creating: Bool = false, onCreating: @escaping () -> Void = {}) -> some View {
         GoalsRootView(useCases: useCases, section: section, session: GoalsSession(destination: .shared, notices: .shared), sectionNav: sectionNav,
-                      onDepthChange: onDepthChange)
+                      onDepthChange: onDepthChange, creating: creating, onCreating: onCreating)
     }
 }

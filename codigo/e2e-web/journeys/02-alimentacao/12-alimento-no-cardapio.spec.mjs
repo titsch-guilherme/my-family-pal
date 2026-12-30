@@ -51,7 +51,7 @@ const mark = async (page, groups) => {
   await expect(onTheMenu(page)).toContainText(groups.join(' · '));
 };
 
-test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio', async ({ page, env, accounts, browser }) => {
+test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003][RF-ALI-CARDAPIO-016] 12 alimento no cardápio', async ({ page, env, accounts, browser }) => {
   test.setTimeout(480_000);
   page.setDefaultTimeout(30_000);
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e cadastra o café com leite', async () => {
@@ -98,8 +98,8 @@ test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio', asyn
     await meal(page, 'Café da manhã').getByRole('link', { name: /^Ajustar / }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Ajustar refeição' })).toBeVisible();
     // The target asks for more than one cup: the portion is calculated, not the default of 1.
-    await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue(/\d/);
-    await expect(page.getByRole('textbox', { name: 'Você' })).not.toHaveValue('1');
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).toHaveValue(/\d/);
+    await expect(page.getByRole('textbox', { name: 'Porção, em porções' })).not.toHaveValue('1');
   });
 
   await test.step('alimento do catálogo base: marcar Lanches não o copia para a família, e o cardápio da outra semana o usa no lanche (ALIMENTO-019 C02)', async () => {
@@ -120,7 +120,7 @@ test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio', asyn
     expect(snacks).toContain(BASE);
   });
 
-  await test.step('Theo, dependente com conta, vê os detalhes do café e as refeições marcadas, sem nenhuma ação de cadastro, edição ou exclusão (ALIMENTO-003 C02)', async () => {
+  await test.step('Theo, dependente com conta, vê os detalhes do café e as refeições marcadas, sem nenhuma ação de cadastro, edição ou exclusão, e não monta o cardápio (ALIMENTO-003 C02 e CARDAPIO-016 C13)', async () => {
     await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
     await page.getByRole('link', { name: 'Adicionar membro' }).click();
     await page.getByLabel('Nome', { exact: true }).fill('Theo');
@@ -153,6 +153,12 @@ test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio', asyn
     await expect(own.getByRole('heading', { level: 1, name: 'Alimentos' })).toBeVisible();
     for (const role of ['button', 'link']) {
       await expect(main(own).getByRole(role, { name: /^(Adicionar|Cadastrar|Novo)/ })).toHaveCount(0);
+    }
+    // The menu is his to see, not to plan (CARDAPIO-016 C13).
+    await nav(own).getByRole('link', { name: 'Cardápio', exact: true }).click();
+    await expect(main(own).getByText(OWN).first()).toBeVisible();
+    for (const role of ['button', 'link']) {
+      await expect(main(own).getByRole(role, { name: /Montar passo a passo|Gerar cardápio|Mais ações/ })).toHaveCount(0);
     }
     await context.close();
   });

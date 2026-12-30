@@ -23,7 +23,8 @@ enum DiaryFmt {
     /// "Café da manhã · registrado por você às 7:42", or the meal and the time without the author.
     static func entryLine(_ entry: DiaryEntry, who: String?) -> String {
         let time = timeOf(entry.recordedAt)
-        return who.map { T.diaryEntryLoggedBy(mealName(entry.meal), $0, time) } ?? "\(mealName(entry.meal)) · \(time)"
+        let place = entry.fromMenu ? "\(mealName(entry.meal)) · \(T.diaryFromMenu)" : mealName(entry.meal)
+        return who.map { T.diaryEntryLoggedBy(place, $0, time) } ?? "\(place) · \(time)"
     }
 
     static func mealName(_ meal: Meal) -> String {
@@ -91,6 +92,13 @@ enum DiaryFmt {
         if measureName == "serving" { return quantity.map(isPlural) ?? false ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
         if let plain = FoodUnits.plainBase(measureName) { return FoodUnits.label(plain) }
         return MeasureText.label(measureName, quantity: quantity ?? 1, pt: Fmt.pt)
+    }
+
+    /// RF-ALI-DIARIO-006 (DEC-2363): "Comi o planejado" only while the meal has no record at all; it is back when the last one
+    /// is removed.
+    static func offered(_ day: DiaryModel.Day, _ diary: FoodDiary, _ meal: Meal) -> PlannedMeal? {
+        guard !day.future, day.canLog, diary.entries(of: meal).isEmpty else { return nil }
+        return diary.plannedMeals.first { $0.meal == meal }
     }
 
     /// "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories.
@@ -194,5 +202,70 @@ enum DiaryFmt {
     static func parseQuantity(_ text: String) -> Double? {
         guard let n = Double(TypedNumber.normalized(text, portuguese: Fmt.pt)), n > 0, n <= 9999 else { return nil }
         return (n * 100).rounded() / 100
+    }
+}
+
+// MARK: - Ingredients of a dish (RF-ALI-DIARIO-018, -019)
+
+extension DiaryFmt {
+    private static func base(_ i: DishIngredient) -> String { Fmt.unit(i.liquid) }
+    private static func inMeasure(_ value: Double, _ m: IngredientMeasure) -> Double { FoodRules.round2(value / m.baseAmount) }
+
+    static func lowerFirst(_ text: String) -> String { text.prefix(1).lowercased(with: Fmt.locale) + text.dropFirst() }
+
+    /// The number of an amount, as its field shows it: "80", "1,5". Whole grams, as the recipe writes them; one decimal in a
+    /// pinch ("1,5 g") and in ounces.
+    static func ingredientNumber(_ value: Double, _ of: DishIngredient) -> String {
+        let shown = of.measure.map { inMeasure(value, $0) } ?? FoodUnits.shown(value, base(of))
+        let digits = of.measure != nil ? 2 : FoodUnits.us || value < 10 ? 1 : 0
+        return shown.formatted(.number.precision(.fractionLength(0...digits)).rounded(rule: .toNearestOrAwayFromZero).grouping(.never).locale(Fmt.locale))
+    }
+
+    /// The unit of an amount: "g", "fatias".
+    static func ingredientUnit(_ value: Double, _ of: DishIngredient) -> String {
+        of.measure.map { measureLabel($0.measureName, inMeasure(value, $0)) } ?? FoodUnits.label(base(of))
+    }
+
+    /// "80 g", "1,6 oz", or "2 fatias" when the recipe uses the food's own measure.
+    static func ingredientText(_ value: Double, _ of: DishIngredient) -> String { "\(ingredientNumber(value, of)) \(ingredientUnit(value, of))" }
+
+    /// Spoken with the field: "gramas", "fatias".
+    static func ingredientUnitName(_ of: DishIngredient) -> String {
+        if let m = of.measure { return measureLabel(m.measureName, 2) }
+        let plain = of.liquid ? "milliliter" : "gram"
+        return FoodUnits.plainMeasureName(base(of), metricName: Fmt.lower(NutritionNames.universalMeasures.first { $0.id == plain }?.name(Fmt.pt) ?? plain))
+    }
+
+    /// What was typed, in g or mL; nil when it cannot be read.
+    static func typedIngredient(_ text: String, _ of: DishIngredient) -> Double? {
+        guard let n = Double(TypedNumber.normalized(text, portuguese: Fmt.pt)), n.isFinite, n >= 0 else { return nil }
+        let kept = of.measure.map { FoodRules.round2(n * $0.baseAmount) } ?? FoodUnits.stored(n, base(of))
+        return kept <= FoodUnits.maxQuantity ? kept : nil
+    }
+
+    /// 0 to 3 times the recipe, by 5 g or mL, or by a quarter of the food's own measure (RN-ALI-DIARIO-022).
+    static func ingredientBar(_ i: DishIngredient) -> MfpSliderScale {
+        let step = i.measure.map { $0.baseAmount / 4 } ?? 5
+        return MfpSliderScale(min: 0, max: max(1, (i.recipeAmount * 3 / step - 1e-6).rounded(.up)) * step, step: step, mark: FoodRules.round2(i.recipeAmount))
+    }
+
+    /// The ingredients under a dish of the diary (RF-ALI-DIARIO-018); nil in an entry from before the list.
+    static func entryIngredients(_ entry: DiaryEntry) -> MfpMealLogIngredients? {
+        guard let all = entry.ingredients else { return nil }
+        let (list, shown) = Dish.listed(all)
+        let more = list.count - shown
+        return MfpMealLogIngredients(
+            label: T.recipesIngredients,
+            items: list.map { .init(id: $0.foodId, name: $0.name, amount: ingredientText($0.amount, $0), kcal: T.menuKcalAmount(kcal($0.values.kcal))) },
+            shown: shown, more: more == 1 ? T.diaryMoreIngredient : T.diaryMoreIngredients(String(more)), less: T.menuFewerWarnings)
+    }
+
+    /// What changed among the ingredients that are not flexible: "Sem creme de leite. Azeite em outra quantidade".
+    static func ingredientChanges(_ ingredients: [DishIngredient]) -> String? {
+        let gone = ingredients.filter { !$0.isEaten }.map { lowerFirst($0.name) }
+        let moved = ingredients.filter { $0.isEaten && $0.isChanged }.map(\.name)
+        var parts = gone.isEmpty ? [] : [T.diaryWithoutIngredients(Fmt.joinNames(gone))]
+        if !moved.isEmpty { parts.append(moved.count == 1 ? T.diaryIngredientChanged(moved[0]) : T.diaryIngredientsChanged(Fmt.joinNames(moved))) }
+        return parts.isEmpty ? nil : parts.joined(separator: ". ")
     }
 }

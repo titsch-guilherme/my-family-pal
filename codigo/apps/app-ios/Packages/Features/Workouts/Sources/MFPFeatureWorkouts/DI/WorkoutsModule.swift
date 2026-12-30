@@ -47,10 +47,12 @@ public final class WorkoutsModule: Sendable {
     /// avisa quando a tela sai da raiz (para esconder a TabBar no celular).
     /// `sessionBar`: o cartão do treino em andamento, que pede para abrir a execução (RF-SAU-EXECUCAO-015).
     /// `savedSession`: abre o resumo desse treino já salvo (RF-SAU-EXECUCAO-017).
+    /// `resuming`: o Início pediu o treino em andamento de quem está usando (RF-INI-PAINEL-004); `onResumed` diz que já abriu.
     @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), sessionBar: SessionBarModel? = nil, savedSession: String? = nil,
-                                        onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+                                        onSavedSessionClosed: @escaping (_ back: Bool) -> Void = { _ in }, onDepthChange: @escaping (Bool) -> Void = { _ in },
+                                        resuming: Bool = false, onResumed: @escaping () -> Void = {}) -> some View {
         WorkoutsRootView(useCases: useCases, flow: WorkoutsFlow(destination: .shared), sectionNav: sectionNav, sessionBar: sessionBar, savedSession: savedSession,
-                         onSavedSessionClosed: onSavedSessionClosed, onDepthChange: onDepthChange)
+                         onSavedSessionClosed: onSavedSessionClosed, onDepthChange: onDepthChange, resuming: resuming, onResumed: onResumed)
     }
 
     /// O treino em andamento para as telas principais do app (RF-SAU-EXECUCAO-015).

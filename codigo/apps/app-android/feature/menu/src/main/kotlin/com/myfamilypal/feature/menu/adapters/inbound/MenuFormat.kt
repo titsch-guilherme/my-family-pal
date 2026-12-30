@@ -6,11 +6,15 @@ import com.myfamilypal.core.common.nutrition.nameOf
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.feature.menu.R
+import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.FoodServing
+import com.myfamilypal.feature.menu.domain.IngredientMeasure
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
+import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.MenuWarning
 import com.myfamilypal.feature.menu.domain.ShoppingAmount
@@ -61,6 +65,9 @@ internal object MenuFormat {
     /** "Sábado, 12" (day group, the adjust note and the repeat list). */
     fun dayLong(res: Resources, date: LocalDate) = res.getString(R.string.menu_day_group, capital(weekday(date, TextStyle.FULL)), date.dayOfMonth.toString())
 
+    /** "sábado, 12" (inside a sentence). */
+    fun dayInText(res: Resources, date: LocalDate) = lower(dayLong(res, date))
+
     /** "terça" (inside a sentence). */
     fun weekdayInText(date: LocalDate) = lower(weekday(date, TextStyle.FULL))
 
@@ -85,6 +92,9 @@ internal object MenuFormat {
             res.getString(R.string.menu_range_short_two_months, weekStart.dayOfMonth.toString(), month(weekStart, TextStyle.SHORT_STANDALONE), end.dayOfMonth.toString(), month(end, TextStyle.SHORT_STANDALONE))
         }
     }
+
+    /** "Sábado", the start of a title. */
+    fun weekdayName(date: LocalDate) = capital(weekday(date, TextStyle.FULL))
 
     /** "Hoje", "Amanhã", "Ontem" or null. */
     fun relativeDay(res: Resources, date: LocalDate, today: LocalDate): String? = when (ChronoUnit.DAYS.between(today, date)) {
@@ -117,7 +127,7 @@ internal object MenuFormat {
     }
 
     /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
-    private fun measureText(res: Resources, quantity: Double, measureName: String): String {
+    fun measureText(res: Resources, quantity: Double, measureName: String): String {
         // The measure without a name is "porção", as in the foods and in the diary, and not the "Porção padrão" of the catalog (DIV-2224).
         if (measureName == "serving") return "${num(quantity)} ${servingUnit(res, quantity)}"
         val known = NutritionNames.measureKinds.associate { it.id to lower(it.name(locale())) } + NutritionNames.universalMeasures.associate { it.id to lower(it.name(locale())) }
@@ -177,11 +187,14 @@ internal object MenuFormat {
     fun ownAmounts(res: Resources, ingredients: List<FlexibleIngredient>, memberId: String, us: Boolean): String? {
         val own = ingredients.mapNotNull { i ->
             i.members.firstOrNull { it.memberId == memberId && it.adjusted }?.let {
-                res.getString(R.string.menu_amount_of_food, ingredientAmount(res, it.amount, i.liquid, us), i.name.replaceFirstChar { c -> c.lowercase(locale()) })
+                res.getString(R.string.menu_amount_of_food, AmountFormat(res, i, us).text(it.amount), i.name.replaceFirstChar { c -> c.lowercase(locale()) })
             }
         }
         return if (own.isEmpty()) null else res.getString(R.string.menu_own_amounts, listText(own))
     }
+
+    /** "+72", "−120", with the sign always. */
+    fun signed(value: Double) = "${if (value > 0) "+" else "−"}${kcal(kotlin.math.abs(value))}"
 
     /** Share of the calories of protein, carbs and fat (the meal card's bar). */
     data class Shares(val protein: Int, val carbs: Int, val fat: Int)
@@ -231,7 +244,7 @@ internal object MenuFormat {
 
     /** What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta
      * vegetariana para Marina e sem amendoim para Lia", as the web's `tableRestrictionsText`. */
-    fun tableRestrictionsText(res: Resources, members: List<Member>, restrictions: List<com.myfamilypal.feature.menu.domain.MemberRestrictions>): String {
+    fun tableRestrictionsText(res: Resources, members: List<Member>, restrictions: List<MemberRestrictions>): String {
         val parts = members.flatMap { m ->
             val r = restrictions.firstOrNull { it.memberId == m.memberId } ?: return@flatMap emptyList()
             listOfNotNull(
@@ -240,6 +253,42 @@ internal object MenuFormat {
             )
         }
         return if (parts.isNotEmpty()) listText(parts) else res.getString(R.string.menu_no_restrictions_at_table)
+    }
+
+    /**
+     * What a dish brings to the table, for the list to say it before the choice (RN-ALI-CARDAPIO-021): whose diet or allergy
+     * it does not respect, and the meals it is for when it is not for this one. Null without anything to say.
+     */
+    fun dishNotice(res: Resources, dish: Dish, meal: Meal?, members: List<Member>, restrictions: List<MemberRestrictions>): String? {
+        fun names(matches: (MemberRestrictions) -> Boolean) = listText(members.filter { m -> restrictions.any { it.memberId == m.memberId && matches(it) } }.map { it.displayName })
+        val notices = dish.warnings.sortedByDescending { it.startsWith("diet:") }.map { code ->
+            val id = code.substringAfter(':', "")
+            val diet = code.startsWith("diet:")
+            val who = names { if (diet) it.diet == id else id in it.excludedAllergens }
+            when {
+                // The restrictions may still be loading: the code alone already says what the dish has.
+                who.isEmpty() -> "${restrictionCodeName(code)}."
+                diet -> res.getString(R.string.menu_plan_diet_of, who)
+                else -> res.getString(R.string.menu_plan_contains_for, allergenName(id), who)
+            }
+        }
+        val other = if (meal != null && dish.meals.isNotEmpty() && !dish.serves(meal)) listOf(res.getString(R.string.menu_plan_other_meal, listText(dish.meals.map { mealInText(res, it) }))) else emptyList()
+        return (notices + other).joinToString(" ").ifEmpty { null }
+    }
+
+    /** "380 kcal · P 28 g · C 43 g · G 11 g". */
+    fun macrosLine(res: Resources, m: Macros): String = res.getString(R.string.menu_plan_macros_line, kcal(m.kcal), kcal(m.proteinG), kcal(m.carbsG), kcal(m.fatG))
+
+    /** What a member eats of a dish being planned: "80 g de arroz", or "1,25 porção" without flexible ingredients. */
+    fun plannedAmount(res: Resources, meal: MenuMeal, memberId: String, us: Boolean): String {
+        val servings = MenuRules.servingOf(meal, memberId)
+        if (meal.flexibleIngredients.isEmpty()) return "${servingText(servings)} ${servingUnit(res, servings)}"
+        return listText(
+            meal.flexibleIngredients.map { i ->
+                val amount = i.members.firstOrNull { it.memberId == memberId }?.amount ?: i.amountPerServing
+                res.getString(R.string.menu_amount_of_food, AmountFormat(res, i, us).text(amount), i.name.replaceFirstChar { it.lowercase(locale()) })
+            },
+        )
     }
 
     fun memberName(res: Resources, members: List<Member>, memberId: String, me: String) =
@@ -284,6 +333,16 @@ internal object MenuFormat {
                 out += WarningView(code, res.getString(R.string.menu_target_changed_title, memberName(res, members, w.memberId, "")), res.getString(R.string.menu_target_changed_body), listOf(code), generate = true)
             }
         }
+        val empty = all.mapNotNull { (code, w) -> (w as? MenuWarning.EmptyMeal)?.let { code to it } }.sortedWith(compareBy({ it.second.date }, { it.second.meal }))
+        if (empty.isNotEmpty()) {
+            val (meal, day) = empty.first().second.let { mealInText(res, it.meal) to weekdayInText(it.date) }
+            out += WarningView(
+                "empty-meals",
+                res.getString(if (empty.size == 1) R.string.menu_empty_meal_title else R.string.menu_empty_meals_title),
+                if (empty.size == 1) res.getString(R.string.menu_empty_meal_body, day, meal) else res.getString(R.string.menu_empty_meals_body, empty.size.toString(), meal, day),
+                empty.map { it.first },
+            )
+        }
         all.forEach { (code, w) ->
             if (w is MenuWarning.NoRecipes) out += WarningView("no-recipes:${w.meal.wire}", few, res.getString(R.string.menu_no_recipes_for_meal, mealInText(res, w.meal)), listOf(code), recipes = true)
         }
@@ -308,4 +367,37 @@ internal object MenuFormat {
         if (repeated.isNotEmpty()) out += WarningView("repeated", few, res.getString(R.string.menu_repeated_recipes), repeated, recipes = true)
         return out
     }
+}
+
+/**
+ * The amount of a flexible ingredient on its bar: in g or mL, in oz or fl oz with the [us] units of the preferences, or in
+ * the food's own measure when the recipe uses one ("1,5 fatia").
+ */
+internal class AmountFormat(private val res: Resources, private val liquid: Boolean, private val measure: IngredientMeasure?, private val us: Boolean) {
+    constructor(res: Resources, ingredient: FlexibleIngredient, us: Boolean) : this(res, ingredient.liquid, ingredient.measure, us)
+
+    private fun inMeasure(value: Double, measure: IngredientMeasure) = Math.round(value / measure.baseAmount * 100) / 100.0
+
+    /** "80 g", "1,6 oz", "1,5 fatia". */
+    fun text(value: Double): String =
+        measure?.let { MenuFormat.measureText(res, inMeasure(value, it), it.measureName) } ?: MenuFormat.ingredientAmount(res, value, liquid, us)
+
+    /** Only the number, as the field shows it: without the thousands separator, which it would read back as a decimal. */
+    fun number(value: Double): String = measure?.let {
+        NumberFormat.getNumberInstance(Locale.getDefault()).apply {
+            maximumFractionDigits = 2
+            isGroupingUsed = false
+        }.format(inMeasure(value, it))
+    } ?: MenuFormat.ingredientQuantity(value, liquid, us)
+
+    /** Only the unit: "g", "fatia". */
+    fun unit(value: Double): String = text(value).substringAfter(' ')
+
+    /** Spoken with the field: "gramas", "fatias". */
+    val unitName: String get() = if (measure == null) MenuFormat.ingredientUnitName(res, liquid, us) else unit(2 * measure.baseAmount)
+
+    /** What was typed, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
+    fun parse(text: String): Double? = MenuRules.parseAmount(text)
+        ?.let { if (measure == null) UnitConversion.toSi(it, MenuFormat.ingredientUnit(liquid, us)) else Math.round(it * measure.baseAmount * 100) / 100.0 }
+        ?.takeIf { it <= MenuRules.AMOUNT_MAX }
 }

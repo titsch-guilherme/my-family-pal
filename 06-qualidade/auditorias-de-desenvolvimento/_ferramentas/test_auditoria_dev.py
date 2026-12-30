@@ -123,6 +123,13 @@ class FaltaDaDecisaoTest(unittest.TestCase):
         self.assertEqual(regras["adiamentos"], {})
         self.assertEqual(len(regras["erros"]), 1)
 
+    def test_a_screen_replaced_on_every_platform_is_not_charged(self):
+        cfg = {"telas_por_plataforma": [{"tela": "Old", "plataformas": [], "decisao": "DEC-1"}, {"tela": "NoList", "decisao": "DEC-1"}]}
+        with mock.patch.object(ad, "config", return_value=cfg), mock.patch.object(ad, "decisoes_registradas", return_value={"DEC-1"}):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(list(regras["telas"]), ["Old"])
+        self.assertEqual(len(regras["erros"]), 1)
+
 
 class CaptureScriptChargeTest(unittest.TestCase):
     """`pronto` asks for a capture item per RF, screen and platform, unless a decision waives it."""
@@ -1606,17 +1613,45 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual(log, [("a", "passou"), ("b", "falhou"), ("c", "sem resultado"), ("b", "passou"), ("c", "passou")])
 
     def test_the_restart_touches_only_that_simulator_and_turns_its_keyboard_back_on(self):
-        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as run:
+        with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0, stdout="1")) as run:
             self.assertTrue(ad.reiniciar_simulador("UDID"))
         comandos = [c.args[0] for c in run.call_args_list]
-        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", "spawn", "spawn"])
+        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", *["spawn"] * 4])
         self.assertTrue(all(c[3] == "UDID" for c in comandos))
-        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[2:]))
+        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[3::2]))
 
         with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as run:
             self.assertFalse(ad.reiniciar_simulador("UDID"))   # não ligou: não mexe no teclado
             self.assertFalse(ad.reiniciar_simulador(""))
         self.assertEqual(run.call_count, 2)
+
+    def test_the_keyboard_stays_on_the_screen_while_the_round_runs(self):
+        import threading
+        ligada, consertada = dict.fromkeys(ad.DOMINIOS_DO_TECLADO, "0"), threading.Event()
+
+        def run(cmd, **_):
+            if "write" in cmd:
+                ligada[cmd[6]] = "0"
+                if set(ligada.values()) == {"0"}:
+                    consertada.set()
+            return SimpleNamespace(returncode=0, stdout=ligada[cmd[6]])
+        with mock.patch.object(ad.subprocess, "run", side_effect=run) as chamadas, mock.patch("builtins.print") as diz:
+            with ad.teclado_na_tela("UDID", intervalo=0.01):
+                self.assertFalse(consertada.is_set())   # já desligada: só lê
+                ligada.update(dict.fromkeys(reversed(ligada), "1"))   # o sistema a liga, nos dois domínios, no meio da jornada
+                self.assertTrue(consertada.wait(5))
+        self.assertIn("1 vez(es)", diz.call_args.args[0])
+        self.assertTrue(all(c.args[0][:4] == ["xcrun", "simctl", "spawn", "UDID"] for c in chamadas.call_args_list))
+
+        with mock.patch.object(ad.subprocess, "run") as chamadas, ad.teclado_na_tela(""):
+            pass
+        chamadas.assert_not_called()
+
+    def test_without_xcrun_the_round_goes_on_with_a_warning(self):
+        with mock.patch.object(ad.subprocess, "run", side_effect=OSError), mock.patch("builtins.print") as diz:
+            with ad.teclado_na_tela("UDID"):
+                pass
+        self.assertIn("não ajustado", diz.call_args.args[0])
 
     def test_a_simulator_lost_twice_or_not_restarted_stays_failed(self):
         rodadas, casos, saiu, _, reinicios = self.lose_the_device([self.LOST, self.LOST.replace('<testcase name="a"/>', "")])

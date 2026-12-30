@@ -2729,8 +2729,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -2750,8 +2750,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -2891,8 +2891,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -2918,8 +2918,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -2972,8 +2972,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -2999,8 +2999,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -3026,8 +3026,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -3053,8 +3053,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5105,8 +5105,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5134,8 +5134,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5191,8 +5191,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5220,8 +5220,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5249,8 +5249,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5278,8 +5278,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -6269,8 +6269,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -6291,8 +6291,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -6313,8 +6313,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6335,8 +6335,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6356,8 +6356,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6377,8 +6377,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6398,8 +6398,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6419,8 +6419,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -8456,8 +8456,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:35",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8477,8 +8477,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:35",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8498,8 +8498,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8519,8 +8519,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8540,8 +8540,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8561,8 +8561,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8582,8 +8582,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8603,8 +8603,8 @@
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8624,8 +8624,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8645,8 +8645,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8666,8 +8666,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8687,8 +8687,8 @@
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:36",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:44",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9436,8 +9436,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9457,8 +9457,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10547,8 +10547,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10568,8 +10568,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10592,6 +10592,48 @@
       "sha": "7640ce73",
       "capturado_em": "2026-12-13T22:32:58",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-excluir-conta-recusada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-excluir-conta-recusada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "178650638c",
+      "capturado_em": "2026-12-28T00:01:47",
+      "origem": "swift-snapshot-testing"
     },
     {
       "arquivo": "ios-membro-adulto-compact-escuro-nativo.png",
@@ -10861,8 +10903,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:13:20",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10889,8 +10931,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:13:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10942,8 +10984,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:13:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10970,8 +11012,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:13:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10998,8 +11040,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:13:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11026,8 +11068,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "e40f1be035",
-      "capturado_em": "2026-12-27T19:27:41",
+      "sha": "f9fece1223",
+      "capturado_em": "2026-12-28T04:13:21",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11402,8 +11444,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:19",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11424,8 +11466,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:19",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11445,8 +11487,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11466,8 +11508,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11487,8 +11529,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11508,8 +11550,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -14591,9 +14633,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:09:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24594)",
+      "sha": "a85625b275",
+      "capturado_em": "2026-12-28T07:26:53",
       "origem": "playwright"
     },
     {
@@ -14717,9 +14759,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:09:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24594)",
+      "sha": "a85625b275",
+      "capturado_em": "2026-12-28T07:26:57",
       "origem": "playwright"
     },
     {
@@ -14776,9 +14818,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta, sem família",
       "roteiro": "criar-familia-sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:12:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24594)",
+      "sha": "a85625b275",
+      "capturado_em": "2026-12-28T07:27:01",
       "origem": "playwright"
     },
     {
@@ -15054,9 +15096,9 @@
       "tema": "claro",
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
+      "sha": "2cde7b2646",
+      "capturado_em": "2026-12-28T07:48:36",
       "origem": "playwright"
     },
     {
@@ -15299,9 +15341,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:26:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10967)",
+      "sha": "6c396b1a8",
+      "capturado_em": "2026-12-28T06:55:14",
       "origem": "playwright"
     },
     {
@@ -15353,9 +15395,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:26:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10967)",
+      "sha": "6c396b1a8",
+      "capturado_em": "2026-12-28T06:55:20",
       "origem": "playwright"
     },
     {
@@ -15407,9 +15449,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:26:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10967)",
+      "sha": "6c396b1a8",
+      "capturado_em": "2026-12-28T06:55:24",
       "origem": "playwright"
     },
     {
@@ -15461,9 +15503,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:26:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10967)",
+      "sha": "6c396b1a8",
+      "capturado_em": "2026-12-28T06:55:17",
       "origem": "playwright"
     },
     {
@@ -15583,9 +15625,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por quem não é administrador",
       "roteiro": "familia-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:37:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10967)",
+      "sha": "6c396b1a8",
+      "capturado_em": "2026-12-28T06:55:34",
       "origem": "playwright"
     },
     {
@@ -17007,9 +17049,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
-      "sha": "843908ee59",
-      "capturado_em": "2026-12-26T16:06:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10967)",
+      "sha": "6c396b1a8",
+      "capturado_em": "2026-12-28T06:55:27",
       "origem": "playwright"
     },
     {
@@ -17064,9 +17106,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
-      "sha": "843908ee59",
-      "capturado_em": "2026-12-26T16:06:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10967)",
+      "sha": "6c396b1a8",
+      "capturado_em": "2026-12-28T06:55:31",
       "origem": "playwright"
     },
     {
@@ -17178,9 +17220,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:07:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24594)",
+      "sha": "a85625b275",
+      "capturado_em": "2026-12-28T07:26:40",
       "origem": "playwright"
     },
     {
@@ -17231,9 +17273,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:07:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24594)",
+      "sha": "a85625b275",
+      "capturado_em": "2026-12-28T07:26:43",
       "origem": "playwright"
     },
     {
@@ -17477,9 +17519,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 10503)",
-      "sha": "3737e3869e",
-      "capturado_em": "2026-12-26T18:09:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 24594)",
+      "sha": "a85625b275",
+      "capturado_em": "2026-12-28T07:26:50",
       "origem": "playwright"
     },
     {
@@ -17649,9 +17691,9 @@
       "tema": "claro",
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:31:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
+      "sha": "2cde7b2646",
+      "capturado_em": "2026-12-28T07:48:40",
       "origem": "playwright"
     },
     {
@@ -17670,9 +17712,9 @@
       "tema": "claro",
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:31:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
+      "sha": "2cde7b2646",
+      "capturado_em": "2026-12-28T07:48:47",
       "origem": "playwright"
     },
     {
@@ -17691,9 +17733,9 @@
       "tema": "claro",
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:31:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22757)",
+      "sha": "2cde7b2646",
+      "capturado_em": "2026-12-28T07:48:55",
       "origem": "playwright"
     },
     {

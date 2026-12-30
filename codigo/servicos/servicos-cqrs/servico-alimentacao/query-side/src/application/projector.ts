@@ -58,7 +58,8 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
     }
     case 'WeeklyMenuGenerated':
     case 'WeeklyMenuUpdated':
-    case 'WeeklyMenuApproved': {
+    case 'WeeklyMenuApproved':
+    case 'WeeklyMenuDiscarded': {
       // One menu per family and week, id `<weekStart>` (RN-ALI-CARDAPIO-001).
       const weekStart = str(data, 'weekStart');
       // The shopping list changes with an approved menu, in the same transaction (RN-ALI-COMPRAS-007).

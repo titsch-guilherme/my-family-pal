@@ -1,10 +1,10 @@
-// Lambda packaging: single ESM bundle, Node 26, arm64 (ADR-0006/0033). Usage: `pnpm build` -> dist/lambda/index.mjs
-// (+ sourcemap). Zipping and publishing belong to IaC/CI.
+// Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033). Usage: `pnpm build` -> dist/lambda/index.mjs
+// and cleanup.mjs (+ sourcemaps). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../servicos-cqrs/scripts/lambda-guard.ts';
 
 assertNoLocalCode(await build({
-  entryPoints: { index: 'src/main/lambda.ts' },
+  entryPoints: { index: 'src/main/lambda.ts', cleanup: 'src/main/cleanup-lambda.ts' },
   outdir: 'dist/lambda',
   outExtension: { '.js': '.mjs' },
   bundle: true,

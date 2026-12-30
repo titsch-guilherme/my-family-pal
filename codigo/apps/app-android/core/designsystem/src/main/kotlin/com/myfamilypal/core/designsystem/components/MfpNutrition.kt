@@ -1,12 +1,10 @@
 package com.myfamilypal.core.designsystem.components
 
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,7 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -33,9 +31,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -43,12 +47,16 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -58,6 +66,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -502,17 +511,20 @@ fun MfpEnergySummaryCompact(
     macros: List<MfpEnergyMacro> = emptyList(),
     /** 28 dp on the Home panel, among the widgets. */
     corner: Dp = 16.dp,
+    /** False inside a card of the screen, which has the surface, the border and the padding ("Ajustar refeição"). */
+    surface: Boolean = true,
+    /** 8 dp in the sheet that logs a dish. */
+    verticalPadding: Dp = 10.dp,
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(corner)
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
-            .background(c.bgSurface, shape)
-            .border(1.dp, c.borderDefault, shape)
+            .then(if (surface) Modifier.background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape) else Modifier)
             .semantics { contentDescription = label }
             // padding 10/12 + the 1 dp border, which a Compose border does not reserve.
-            .padding(horizontal = 13.dp, vertical = 11.dp),
+            .then(if (surface) Modifier.padding(horizontal = 13.dp, vertical = verticalPadding + 1.dp) else Modifier),
     ) {
     val barsWidth = maxOf(88.dp, maxWidth * 0.34f)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -544,7 +556,20 @@ fun mfpEnergyCompactStrong(): androidx.compose.ui.text.SpanStyle = display(20f, 
 // ------------------------------------------------------------------------------------------------- MealLog
 
 /** One item of a MealLog: name, meta ("2 fatias · 100 g"), calories; [onClick] opens the item actions. */
-data class MfpMealLogItem(val id: String, val name: String, val kcal: String, val meta: String? = null, val onClick: (() -> Unit)? = null)
+data class MfpMealLogItem(
+    val id: String,
+    val name: String,
+    val kcal: String,
+    val meta: String? = null,
+    /** What the dish is made of, under it. */
+    val ingredients: MfpMealLogIngredients? = null,
+    val onClick: (() -> Unit)? = null,
+)
+
+data class MfpMealLogIngredient(val name: String, val amount: String, val kcal: String)
+
+/** [shown] is how many show before "Mais N ingredientes" ([more]), and "Mostrar menos" ([less]) hides the others again. */
+data class MfpMealLogIngredients(val label: String, val items: List<MfpMealLogIngredient>, val shown: Int, val more: String, val less: String)
 
 /** Situation of a meal against its range: "Dentro da faixa" in the success pair, the others neutral. */
 data class MfpMealStatus(val text: String, val within: Boolean)
@@ -658,6 +683,53 @@ fun MfpMealLogItems(items: List<MfpMealLogItem>, modifier: Modifier = Modifier, 
                     if (item.meta != null) Text(item.meta, style = sans(13f, 1.3f), color = c.textSecondary)
                 }
                 Text(item.kcal, style = sans(14f, 1.2f, FontWeight.Medium, tabular = true), color = c.textPrimary)
+            }
+            item.ingredients?.let { key(item.id) { MealLogIngredients(item.name, it) } }
+        }
+    }
+}
+
+/** .mfp-meal-log__ingredients: indented by a 2 dp line, the name, the amount and the calories in a column of 68 dp. */
+@Composable
+private fun MealLogIngredients(of: String, dish: MfpMealLogIngredients) {
+    val c = MfpTheme.colors
+    val style = sans(13f, 1.35f, tabular = true)
+    var open by rememberSaveable { mutableStateOf(false) }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, bottom = 10.dp)
+            .drawBehind { drawRect(c.borderDefault, size = Size(2.dp.toPx(), size.height)) }
+            .padding(start = 14.dp)
+            .semantics { contentDescription = dish.label },
+    ) {
+        (if (open) dish.items else dish.items.take(dish.shown)).forEach { i ->
+            Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(i.name, style = style, color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
+                Text(i.amount, style = style, color = c.textSecondary, modifier = Modifier.alignByBaseline())
+                Text(i.kcal, style = style.copy(textAlign = TextAlign.End), color = c.textSecondary, modifier = Modifier.width(68.dp).alignByBaseline())
+            }
+        }
+        if (dish.items.size > dish.shown) {
+            val text = if (open) dish.less else dish.more
+            Box(
+                Modifier
+                    // margin-bottom -10px: the touch target goes over the space under the list.
+                    .layout { measurable, constraints ->
+                        val p = measurable.measure(constraints)
+                        layout(p.width, p.height - 10.dp.roundToPx()) { p.place(0, 0) }
+                    }
+                    .heightIn(min = 44.dp)
+                    .clickable(role = Role.Button) { open = !open }
+                    .clearAndSetSemantics {
+                        contentDescription = "$of: $text"
+                        role = Role.Button
+                        onClick { open = !open; true }
+                        if (open) collapse { open = false; true } else expand { open = true; true }
+                    },
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(text, style = sans(13f, 1.3f, FontWeight.SemiBold).copy(textDecoration = TextDecoration.Underline), color = c.textLink)
             }
         }
     }

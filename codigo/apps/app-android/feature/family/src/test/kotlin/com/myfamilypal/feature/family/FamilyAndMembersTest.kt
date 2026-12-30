@@ -520,6 +520,94 @@ class FamilyAndMembersTest {
         assertTrue((vm.state.value as Load.Failed).error is MfpError.NotFound)
     }
 
+    // E2E journey 03/60 against dev (2026-12-28): the profile was on screen, one read again was refused by the limit of
+    // requests and the app said "Membro não encontrado" (DIV-2490).
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C03 a falha passageira na releitura mantem o perfil, seja qual for a leitura`() = runTest(main.dispatcher) {
+        val passing = listOf(MfpError.Server(429), MfpError.Server(500), MfpError.Server(503), MfpError.Unknown(), MfpError.Network())
+        for (error in passing) for (read in listOf("context", "family", "members", "invites", "profile")) {
+            val w = World()
+            var failing: String? = null
+            val vm = MemberViewModel(FamilyUseCases(failingAt(w) { if (it == failing) error else null }), w.session, w.data)
+            vm.load("m-lia1")
+            advanceUntilIdle()
+            failing = read
+            vm.refresh()
+            advanceUntilIdle()
+            assertEquals("m-lia1", content(vm).member.memberId, "$read $error")
+            assertTrue(vm.refreshFailed.value, "the notice with the time of the data: $read $error")
+            failing = null
+            vm.refresh()
+            advanceUntilIdle()
+            assertFalse(vm.refreshFailed.value)
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C03 quem saiu da familia com o perfil aberto termina em nao encontrado`() = runTest(main.dispatcher) {
+        for (error in listOf(MfpError.NotFound("member-not-found"), MfpError.Forbidden("not-a-family-member"))) {
+            val w = World()
+            var gone = false
+            val vm = MemberViewModel(FamilyUseCases(failingAt(w) { if (gone && it == "profile") error else null }), w.session, w.data)
+            vm.load("m-lia1")
+            advanceUntilIdle()
+            gone = true
+            vm.refresh()
+            advanceUntilIdle()
+            assertEquals(error, (vm.state.value as Load.Failed).error)
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C03 o perfil recusado nao volta do aparelho quando a leitura seguinte falha de passagem`() = runTest(main.dispatcher) {
+        for (refusal in listOf(MfpError.NotFound("member-not-found"), MfpError.Forbidden("not-a-family-member"))) {
+            val w = World()
+            var error: MfpError? = null
+            fun open(id: String) = MemberViewModel(FamilyUseCases(failingAt(w) { if (it == "profile") error else null }), w.session, w.data).also { it.load(id) }
+            open("m-marina1")
+            advanceUntilIdle()
+            val vm = open("m-lia1")
+            advanceUntilIdle()
+            error = refusal
+            vm.refresh()
+            advanceUntilIdle()
+            error = MfpError.Server(429)
+            val again = open("m-lia1")
+            advanceUntilIdle()
+            assertEquals(error, (again.state.value as Load.Failed).error)
+            // Only the refused profile leaves: the others still open from the device.
+            val other = open("m-marina1")
+            advanceUntilIdle()
+            assertEquals("m-marina1", content(other).member.memberId)
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-005) C01 a falha passageira logo depois do comando nao para as leituras`() = runTest(main.dispatcher) {
+        val w = World()
+        var failures = 0
+        val vm = MemberViewModel(FamilyUseCases(failingAt(w) { if (it == "profile" && failures-- > 0) MfpError.Server(429) else null }), w.session, w.data)
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        failures = 1
+        vm.changeRole(MemberRole.Admin)
+        runCurrent()
+        assertEquals("m-marina1", content(vm).member.memberId)
+        advanceUntilIdle()
+        assertEquals(MemberRole.Admin, content(vm).member.role)
+        assertFalse(vm.refreshFailed.value)
+    }
+
+    /** The seed family, with the reads that [error] names failing. */
+    private fun failingAt(w: World, error: (String) -> MfpError?) = object : FamilyGateway by w.gateway {
+        private suspend fun <T> read(name: String, answer: suspend () -> MfpResult<T>) = error(name)?.let { MfpResult.Failure(it) } ?: answer()
+        override suspend fun getMyContext() = read("context") { w.gateway.getMyContext() }
+        override suspend fun getFamily(familyId: String) = read("family") { w.gateway.getFamily(familyId) }
+        override suspend fun listMembers(familyId: String) = read("members") { w.gateway.listMembers(familyId) }
+        override suspend fun listPendingInvites(familyId: String) = read("invites") { w.gateway.listPendingInvites(familyId) }
+        override suspend fun getMemberProfile(familyId: String, memberId: String) = read("profile") { w.gateway.getMemberProfile(familyId, memberId) }
+    }
+
     @Test
     fun `(RF-IDF-MEMBRO-009) C01 edita o próprio nome`() = runTest(main.dispatcher) {
         val w = World("u-marina")

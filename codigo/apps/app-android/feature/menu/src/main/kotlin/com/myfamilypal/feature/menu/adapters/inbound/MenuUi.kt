@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.menu.adapters.inbound
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -28,13 +30,21 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -47,8 +57,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpButton
@@ -86,6 +98,7 @@ import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
 import java.time.LocalDate
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -94,9 +107,7 @@ import kotlinx.coroutines.launch
 /** Line icons of the Cardapio prototype (24x24, stroke 2). */
 internal object MenuIcons {
     val More: ImageVector by lazy { mfpStrokeIcon("MenuMore", "M5 12h.01M12 12h.01M19 12h.01", 2.5f) }
-    val Swap: ImageVector by lazy { mfpStrokeIcon("MenuSwap", "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7") }
     val Copy: ImageVector by lazy { mfpStrokeIcon("MenuCopy", "M8 8h11v12H8zM5 16V4h11") }
-    val Clear: ImageVector by lazy { mfpStrokeIcon("MenuClear", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Calendar: ImageVector by lazy { mfpStrokeIcon("MenuCalendar", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4") }
     val Search: ImageVector by lazy { mfpStrokeIcon("MenuSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
     /** Warning triangle of the menu banners (prototype Cardapio, `avisos` and `refeicao`). */
@@ -107,6 +118,7 @@ internal object MenuIcons {
     val Cart: ImageVector by lazy { mfpStrokeIcon("MenuCart", "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01") }
     val Grip: ImageVector by lazy { mfpStrokeIcon("MenuGrip", "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01") }
     val Remove: ImageVector by lazy { mfpStrokeIcon("MenuRemove", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5") }
+    val Check: ImageVector by lazy { mfpStrokeIcon("MenuCheck", "M5 12.5l4.5 4.5L19 7.5", 3f) }
     val Plus: ImageVector by lazy { mfpStrokeIcon("MenuPlus", "M12 5v14M5 12h14") }
     val MoveUp: ImageVector by lazy { mfpStrokeIcon("MenuMoveUp", "M12 19V5M6 11l6-6 6 6") }
     val MoveDown: ImageVector by lazy { mfpStrokeIcon("MenuMoveDown", "M12 5v14M6 13l6 6 6-6") }
@@ -131,6 +143,11 @@ internal fun MenuFrame(
     /** How far the snackbar is from the bottom, in every window: 24 on the prototypes with `proto-snackbar--no-tabbar`. */
     snackbarBottom: Dp? = null,
     refresh: MenuRefresh? = null,
+    overline: String = stringResource(R.string.nav_nutrition),
+    /** What "Voltar" does when it is not leaving the screen. */
+    onBack: (() -> Unit)? = null,
+    /** For what stays in sight while the page scrolls ([stayInSight]). */
+    scroll: ScrollState = rememberDestinationScrollState(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -143,9 +160,9 @@ internal fun MenuFrame(
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                     MfpTopBar(
                         title = title,
-                        overline = stringResource(R.string.nav_nutrition),
+                        overline = overline,
                         large = true,
-                        onBack = if (back) navigator::back else null,
+                        onBack = if (back) onBack ?: navigator::back else null,
                         backLabel = stringResource(R.string.common_back),
                         actions = actions,
                         modifier = Modifier.widthIn(max = 720.dp + barMargin * 2),
@@ -160,7 +177,7 @@ internal fun MenuFrame(
             RefreshBox(refresh, Modifier.fillMaxSize().padding(padding)) {
                 val margin = if (mfpCompactWindow()) 16.dp else 24.dp
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberDestinationScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                    Modifier.fillMaxSize().verticalScroll(scroll).padding(start = margin, end = margin, top = CONTENT_TOP, bottom = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
@@ -172,6 +189,17 @@ internal fun MenuFrame(
             MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom), wideBottom = if (snackbarBottom == null) 84.dp else null)
         }
     }
+}
+
+private val CONTENT_TOP = 8.dp
+
+/** `position: sticky; top: 0` for a child of [MenuFrame]'s column: it moves with the page until the top, and stays there over the rest. */
+internal fun Modifier.stayInSight(scroll: ScrollState): Modifier = composed {
+    var top by remember { mutableFloatStateOf(Float.MAX_VALUE) }
+    val before = with(LocalDensity.current) { CONTENT_TOP.toPx() }
+    zIndex(1f)
+        .onPlaced { top = it.positionInParent().y + before }
+        .offset { IntOffset(0, (scroll.value - top).coerceAtLeast(0f).roundToInt()) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -243,13 +271,13 @@ internal fun GroupHeading(text: String) {
 
 /** Surface block (mfp-nutri-panel): 16 dp corners, 1 dp border, padding 16, gap 12; [label] names the region. */
 @Composable
-internal fun Panel(label: String? = null, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun Panel(label: String? = null, modifier: Modifier = Modifier, gap: Dp = 12.dp, content: @Composable ColumnScope.() -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(16.dp)
             .then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(gap),
         content = content,
     )
 }
@@ -263,6 +291,14 @@ internal fun PanelHeading(text: String) {
 private val TONES = listOf(1, 2, 4, 3)
 internal fun toneOf(context: MenuContext, memberId: String) = TONES[maxOf(0, context.members.indexOfFirst { it.memberId == memberId }) % TONES.size]
 
+/** "620 kcal por porção", or "1 xícara por porção · 90 kcal" of a food (RF-ALI-ALIMENTO-019). */
+@Composable
+internal fun perServingText(meal: MenuMeal): String {
+    val kcal = MenuFormat.kcal(meal.perServing.kcal)
+    return meal.serving?.let { stringResource(R.string.menu_food_per_serving, MenuFormat.foodPortion(LocalContext.current.resources, it), kcal) }
+        ?: stringResource(R.string.nutrition_kcal_per_serving, kcal)
+}
+
 /** A meal of the family menu (MealCard): servings of each member; [onAdjust] shows the "Ajustar" button. */
 @Composable
 internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() -> Unit)? = null) {
@@ -272,8 +308,7 @@ internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() 
     MfpMealCard(
         time = MenuFormat.mealName(res, meal.meal),
         name = meal.recipeName,
-        kcal = meal.serving?.let { stringResource(R.string.menu_food_per_serving, MenuFormat.foodPortion(res, it), MenuFormat.kcal(meal.perServing.kcal)) }
-            ?: stringResource(R.string.nutrition_kcal_per_serving, MenuFormat.kcal(meal.perServing.kcal)),
+        kcal = perServingText(meal),
         macros = listOf(
             MfpMacro(MfpMacro.Kind.Proteina, s.protein.toFloat(), "${stringResource(R.string.nutrition_protein)} ${s.protein}%"),
             MfpMacro(MfpMacro.Kind.Carboidrato, s.carbs.toFloat(), "${stringResource(R.string.nutrition_carbs)} ${s.carbs}%"),
@@ -308,21 +343,25 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
                 }
             } else {
                 val pct = MenuFormat.pct(c.kcal)
-                val macros = listOfNotNull(
-                    c.protein?.let { stringResource(R.string.menu_protein_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
-                    c.carbs?.let { stringResource(R.string.menu_carbs_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
-                    c.fat?.let { stringResource(R.string.menu_fat_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
-                )
+                val macros = coveredMacros(c)
                 val met = MenuRules.isTargetMet(c)
                 Column(Modifier.testTag("coverage-${m.memberId}${if (met) "-met" else ""}").padding(top = 1.dp)) {
                     CoverageRow(name, if (c.hasKcalTarget) stringResource(R.string.menu_coverage_percent, pct) else "", met)
                     if (c.hasKcalTarget) MfpProgressBar(stringResource(R.string.menu_member_coverage, name, pct), Modifier.padding(top = 2.dp), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false)
-                    if (macros.isNotEmpty()) MacroCoverage(macros, Modifier.padding(top = 4.dp))
+                    if (macros.isNotEmpty()) MacroCoverage(macros, Modifier.fillMaxWidth().padding(top = 4.dp))
                 }
             }
         }
     }
 }
+
+/** "Prot. 101%", with whether the macro is met. */
+@Composable
+internal fun coveredMacros(c: Coverage): List<Pair<String, Boolean>> = listOfNotNull(
+    c.protein?.let { stringResource(R.string.menu_protein_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+    c.carbs?.let { stringResource(R.string.menu_carbs_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+    c.fat?.let { stringResource(R.string.menu_fat_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+)
 
 @Composable
 private fun CoverageRow(name: String, value: String, met: Boolean = false) {
@@ -352,7 +391,7 @@ private val MetIcon by lazy { mfpStrokeIcon("MacroMet", "M5 12.5l4.5 4.5L19 7.5"
 
 /** The macros of the coverage in one line; each met one (true) has the check, read as "Atendido", and the success colour. */
 @Composable
-private fun MacroCoverage(macros: List<Pair<String, Boolean>>, modifier: Modifier = Modifier) {
+internal fun MacroCoverage(macros: List<Pair<String, Boolean>>, modifier: Modifier = Modifier) {
     val success = MfpTheme.colors.successFg
     val metText = stringResource(R.string.menu_macro_met)
     val text = buildAnnotatedString {
@@ -371,15 +410,15 @@ private fun MacroCoverage(macros: List<Pair<String, Boolean>>, modifier: Modifie
     val check = InlineTextContent(Placeholder(16.sp, 14.sp, PlaceholderVerticalAlign.TextCenter)) {
         Icon(MetIcon, contentDescription = null, tint = success, modifier = Modifier.padding(end = 2.dp).fillMaxSize())
     }
-    Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp, inlineContent = mapOf(MET to check))
+    Text(text, modifier, color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp, inlineContent = mapOf(MET to check))
 }
 
 private const val MET = "met"
 
 @Composable
-internal fun SheetAction(icon: ImageVector?, title: String, enabled: Boolean = true, onClick: () -> Unit) {
-    val tint = if (enabled) MfpTheme.colors.textPrimary else MfpTheme.colors.textDisabled
-    MfpListItem(title = title, leading = icon?.let { i -> { Icon(i, contentDescription = null, tint = tint) } }, enabled = enabled, onClick = onClick)
+internal fun SheetAction(icon: ImageVector?, title: String, enabled: Boolean = true, meta: String? = null, danger: Boolean = false, onClick: () -> Unit) {
+    val tint = if (!enabled) MfpTheme.colors.textDisabled else if (danger) MfpTheme.colors.dangerFg else MfpTheme.colors.textPrimary
+    MfpListItem(title = title, meta = meta, titleColor = if (danger) MfpTheme.colors.dangerFg else Color.Unspecified, leading = icon?.let { i -> { Icon(i, contentDescription = null, tint = tint) } }, enabled = enabled, onClick = onClick)
 }
 
 /** Destination section selector (RN-APP-NAV-008), provided by the shell. */
@@ -417,6 +456,15 @@ internal fun CollectEffects(effects: Flow<MenuEffect>, snackbar: SnackbarHostSta
     }
 }
 
+/** The line of a dish with what to know before choosing it (`mfp-menu-notice`). */
+@Composable
+internal fun DishNotice(text: String) {
+    Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(MenuIcons.Warning, contentDescription = null, tint = MfpTheme.colors.warningFg, modifier = Modifier.size(16.dp))
+        Text(text, color = MfpTheme.colors.warningFg, fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Medium)
+    }
+}
+
 /** Shows the message another screen left ("Refeição salva." after saving). */
 @Composable
 internal fun ShowNotice(take: () -> MenuNotice?, snackbar: SnackbarHostState) {
@@ -428,6 +476,9 @@ internal fun noticeText(res: android.content.res.Resources, notice: MenuNotice):
     is MenuNotice.Generated -> res.getString(R.string.menu_generated, MenuFormat.weekRangeShort(res, notice.weekStart))
     is MenuNotice.Approved -> res.getString(R.string.menu_approved, MenuFormat.weekRangeShort(res, notice.weekStart))
     is MenuNotice.WeekRepeated -> res.getString(R.string.menu_week_repeated, MenuFormat.weekRangeShort(res, notice.weekStart))
+    is MenuNotice.Planned -> res.getString(R.string.menu_plan_created, MenuFormat.weekRangeShort(res, notice.weekStart))
+    is MenuNotice.DayCleared -> res.getString(R.string.menu_day_cleared, MenuFormat.dayLong(res, notice.date))
+    is MenuNotice.Discarded -> res.getString(R.string.menu_discarded, MenuFormat.weekRangeShort(res, notice.weekStart))
     MenuNotice.MealSaved -> res.getString(R.string.menu_meal_saved)
     MenuNotice.MealCleared -> res.getString(R.string.menu_meal_cleared)
     is MenuNotice.MealRepeated -> res.getString(if (notice.days == 1) R.string.menu_meal_repeated else R.string.menu_meal_repeated_plural, notice.days.toString())

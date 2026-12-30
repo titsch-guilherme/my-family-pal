@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: cca4b657dc4b0611
-atualizado: 2026-12-18
+base: 2b5cf6b5f1564f9b
+atualizado: 2026-12-28
 ---
 
 # RF-SAU-OBJETIVO-004 · servico-saude — Editar objetivo
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-42 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -82,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-OBJETIVO-004` | `f7bc1e2698918ba3` |
-| Cenário | `Alterar alvo` | `5c86d4c2dc5042bb` |
+| Cenário | `Alterar alvo` | `472b2597189bb13f` |
 | Cenário | `Tipo e unidade` | `15810f5aeeaa6961` |
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` |
 | RN | `RN-SAU-OBJETIVO-006` | `0964cbb296bf884d` |
@@ -106,3 +107,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-18 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (7c24eb80→d702f346) |
 | 2026-12-18 | status a atualizar → implementada |  |
+| 2026-12-28 | base alterada; status implementada → a atualizar | Cenário `Alterar alvo` (5c86d4c2→472b2597) |
+| 2026-12-28 | status a atualizar → implementada |  |

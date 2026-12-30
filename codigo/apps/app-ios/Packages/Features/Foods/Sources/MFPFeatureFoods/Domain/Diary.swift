@@ -88,14 +88,17 @@ public struct DiaryEntry: Equatable, Sendable, Identifiable {
     public var baseAmount: Double?, liquid: Bool
     /// Logged by "Comi o planejado", also a swapped item of kind food or recipe: "do cardápio" (RN-ALI-DIARIO-007, -020).
     public var fromMenu: Bool
+    /// What the dish is made of, with what the member changed; nil in a plain food and in entries from before the list (RF-ALI-DIARIO-018).
+    public var ingredients: [DishIngredient]?
     public var id: String { entryId }
     public init(entryId: String, meal: Meal, kind: EntryKind, name: String, values: Macros, recordedBy: String, recordedAt: String,
                 sourceId: String? = nil, quantity: Double? = nil, measureName: String? = nil, measureId: String? = nil,
-                nutrients: [String: Double] = [:], warnings: [String] = [], baseAmount: Double? = nil, liquid: Bool = false, fromMenu: Bool = false) {
+                nutrients: [String: Double] = [:], warnings: [String] = [], baseAmount: Double? = nil, liquid: Bool = false, fromMenu: Bool = false,
+                ingredients: [DishIngredient]? = nil) {
         self.entryId = entryId; self.meal = meal; self.kind = kind; self.name = name; self.values = values; self.recordedBy = recordedBy
         self.recordedAt = recordedAt; self.sourceId = sourceId; self.quantity = quantity; self.measureName = measureName
         self.measureId = measureId; self.nutrients = nutrients; self.warnings = warnings; self.baseAmount = baseAmount; self.liquid = liquid
-        self.fromMenu = fromMenu || kind == .planned
+        self.fromMenu = fromMenu || kind == .planned; self.ingredients = ingredients
     }
 }
 
@@ -147,7 +150,10 @@ public struct PlannedMeal: Equatable, Sendable, Codable {
     public let meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double
     /// Only in a food (RF-ALI-ALIMENTO-019), whose id is in `recipeId`: what one serving is.
     public let serving: FoodServing?
-    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double, serving: FoodServing? = nil) {
+    /// What the menu has of each ingredient for the member, in this portion (RN-ALI-DIARIO-022).
+    public var ingredients: [DishIngredient]?
+    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double, serving: FoodServing? = nil, ingredients: [DishIngredient]? = nil) {
+        self.ingredients = ingredients
         self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal; self.serving = serving
     }
 }
@@ -205,8 +211,12 @@ public struct QuickItem: Equatable, Sendable, Identifiable {
 /// A family recipe in the diary search (QRY-SearchRecipes, QRY-GetRecipe): recorded by servings (RF-ALI-DIARIO-005).
 public struct RecipeHit: Equatable, Sendable, Identifiable {
     public let recipeId: String, name: String, perServing: Macros, servings: Int?, allergens: [String]
+    /// Of the whole recipe; only QRY-GetRecipe brings them.
+    public let ingredients: [FoodIngredient]?
     public var id: String { recipeId }
-    public init(recipeId: String, name: String, perServing: Macros, servings: Int? = nil, allergens: [String] = []) {
+    public init(recipeId: String, name: String, perServing: Macros, servings: Int? = nil, allergens: [String] = [],
+                ingredients: [FoodIngredient]? = nil) {
+        self.ingredients = ingredients
         self.recipeId = recipeId; self.name = name; self.perServing = perServing; self.servings = servings; self.allergens = allergens
     }
 }
@@ -321,9 +331,19 @@ public struct DietaryRestrictions: Equatable, Sendable {
 
 /// One item of CMD-LogFood.
 public enum LogItem: Equatable, Sendable {
-    case food(foodId: String, measureId: String? = nil, quantity: Double? = nil)
-    case recipe(recipeId: String, quantity: Double)
+    /// `ingredientAmounts`: only what the member changed in a dish (RN-ALI-DIARIO-022).
+    case food(foodId: String, measureId: String? = nil, quantity: Double? = nil, ingredientAmounts: [IngredientAmount] = [])
+    case recipe(recipeId: String, quantity: Double, ingredientAmounts: [IngredientAmount] = [])
     case quick(values: Macros, name: String? = nil)
+
+    /// Without the changes in the ingredients.
+    public var asRecipe: LogItem {
+        switch self {
+        case .food(let foodId, let measureId, let quantity, _): .food(foodId: foodId, measureId: measureId, quantity: quantity)
+        case .recipe(let recipeId, let quantity, _): .recipe(recipeId: recipeId, quantity: quantity)
+        case .quick: self
+        }
+    }
 }
 
 /// SetMemberMacroTargets `targets`: grams are stored; percent is only the editing mode (RN-ALI-MACRO-011).

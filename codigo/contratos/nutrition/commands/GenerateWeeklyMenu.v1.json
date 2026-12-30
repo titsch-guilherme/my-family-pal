@@ -49,7 +49,7 @@
           "description": "1 a 200 caracteres, sem espaços nas pontas."
         },
         "minItems": 0,
-        "maxItems": 20
+        "maxItems": 60
       }
     },
     "required": [

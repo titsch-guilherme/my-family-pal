@@ -32,6 +32,9 @@ export const createTestAccount = async (env, displayName, fetchImpl = fetch) => 
   return { email, password, userId, displayName };
 };
 
+/** Gives or takes the MCP access of a test account, which the operator does with a passkey for everyone else (RF-IA-MCP-009). */
+export const setMcpAccess = (env, email, granted, fetchImpl = fetch) => post(env, 'SetTestAccountMcpAccess', { email, granted }, fetchImpl);
+
 /** Deletes a test account and its data. Idempotent; a failure here never hides the failure of the journey. */
 export const deleteTestAccount = async (env, email, fetchImpl = fetch) => {
   try {

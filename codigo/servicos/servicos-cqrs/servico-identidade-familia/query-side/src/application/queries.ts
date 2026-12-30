@@ -115,6 +115,8 @@ export interface McpOffer {
 
 /** A login renews for 30 days: after them the client is not connected anymore, also when nobody ended it. */
 const MCP_SIGN_IN_MS = 30 * 24 * 60 * 60_000;
+/** How long a request waits for the person after its first hours, as the command side counts it (RN-IA-MCP-013). */
+const MCP_REQUEST_MS = 7 * 24 * 60 * 60_000;
 
 export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks, currentTermsVersion: string, mcp: McpOffer) => ({
   /**
@@ -172,12 +174,18 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
     if (!mcpAccess || !mcp.serverUrl) return { access: 'not_granted' as const };
     const uses = new Map((await views.listMcpUses(user.userId)).map(({ connectionId, lastUsedAt }) => [connectionId, lastUsedAt]));
     const over = new Date(clock.now().getTime() - MCP_SIGN_IN_MS).toISOString();
+    const waiting = (mcpAccess.approvals ?? []).filter(({ status }) => status === 'waiting');
+    const requests = waiting
+      .filter(({ requestedAt, worksUntil }) => clock.now().getTime() < Date.parse(worksUntil ?? requestedAt) + MCP_REQUEST_MS)
+      .toSorted((a, b) => (a.requestedAt < b.requestedAt ? 1 : -1))
+      .map(({ connectionId, name, site, requestedAt, worksUntil }) => ({ connectionId, name, ...(site ? { site } : {}), requestedAt, ...(worksUntil ? { worksUntil } : {}) }));
     return {
       access: 'granted' as const,
       serverUrl: mcp.serverUrl,
       notice: { currentVersion: mcp.noticeVersion, ...(mcpNotice ? { acceptedVersion: mcpNotice.version, acceptedAt: mcpNotice.acceptedAt } : {}) },
+      ...(requests.length > 0 ? { requests } : {}),
       clients: mcpAccess.clients
-        .filter(({ connectedAt }) => connectedAt > over)
+        .filter(({ connectedAt, clientId }) => connectedAt > over && !waiting.some((each) => each.clientId === clientId))
         .toSorted((a, b) => (a.connectedAt < b.connectedAt ? 1 : -1))
         .map(({ connectionId, name, connectedAt }) => {
           const lastUsedAt = uses.get(connectionId);

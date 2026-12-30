@@ -63,15 +63,33 @@ onFlowComplete:
       CAMPO: "Carboidrato, g"
       VALOR: "225"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com o teclado ainda aberto, o toque no próximo campo cairia em "Salvar".
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, g"
       VALOR: "90"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com o teclado ainda aberto, o toque no próximo campo cairia em "Salvar".
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Gordura, g"
       VALOR: "60"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com o teclado ainda aberto, o toque no próximo campo cairia em "Salvar".
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Meta diária"
@@ -185,7 +203,19 @@ onFlowComplete:
     direction: DOWN
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "(.*, )?Frango grelhado(, .*)?"
-- assertVisible: "Marina Teste, .* porç(ão|ões)"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/ler-quantidade-da-refeicao.yaml
+          env:
+            CAMPO: "Porção, em porções"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Marina Teste, .* porç(ão|ões)"
 - takeScreenshot: ${PLAT}-e2e-02-13-jantar-de-hoje
 - runFlow: ../../subflows/voltar.yaml
 

@@ -2,9 +2,10 @@ import type { ToolContext } from '../../../ports/tools.ts';
 import { card, cardOfSomeone, type Args, type Card, type Describe } from './confirmation-card.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
 import { pendingInvites } from './family.ts';
+import { confirmLogFood } from './food-log.ts';
 import { deleteGoal, recordBodyAssessment } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
-import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal } from './menu.ts';
+import { approveWeeklyMenu, clearMenuDay, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal, discardWeeklyMenu } from './menu.ts';
 import { confirmGenerateWeeklyMenu } from './menu-generation.ts';
 import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
 import { NOT_ALLOWED, NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
@@ -149,6 +150,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ChangeMemberRole: changeRole,
   ChooseWorkoutPlan: chooseWorkoutPlan,
   ClearCheckedShoppingItems: clearCheckedShoppingItems,
+  ClearMenuDay: clearMenuDay,
   ConvertDependentToAdult: convertToAdult,
   CopyWorkout: copyWorkout,
   DeleteCustomExercise: deleteCustomExercise,
@@ -160,10 +162,12 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
   DeleteWorkout: deleteWorkout,
   DeleteWorkoutPlan: deleteWorkoutPlan,
+  DiscardWeeklyMenu: discardWeeklyMenu,
   DuplicateMeal: confirmDuplicateMeal,
   DuplicateWeeklyMenu: confirmDuplicateWeeklyMenu,
   GenerateWeeklyMenu: confirmGenerateWeeklyMenu,
   LeaveFamily: leaveFamily,
+  LogFood: confirmLogFood,
   RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
   RemoveShoppingItem: removeShoppingItem,

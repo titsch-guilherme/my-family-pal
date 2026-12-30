@@ -1,0 +1,123 @@
+---
+id: VAL-RF-ALI-CARDAPIO-020
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario]
+afeta: []
+rf: RF-ALI-CARDAPIO-020
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
+---
+
+# Validação — RF-ALI-CARDAPIO-020 Descartar o cardápio da semana
+
+Requisito: [RF-ALI-CARDAPIO-020](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md#rf-ali-cardapio-020--descartar-o-cardápio-da-semana) · capacidade `cardapio-semanal` · matriz: [RF-ALI-CARDAPIO-020](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-CARDAPIO-020` | `a8a81d05d344c66b` | E1 |
+| Cenário | `Descartar` | `29a33fbb155b8ebc` | E1 |
+| Cenário | `Cancelar` | `f98ff5a8c7cb8e9a` | E1 |
+| Cenário | `O diário não muda` | `3530fa21e9b94d1c` | E1 |
+| Cenário | `A lista de compras acompanha` | `d2e291d8aabb6384` | E1 |
+| Cenário | `Criar outro depois de descartar` | `26a053e98100573d` | E1 |
+| Cenário | `Falha ao descartar` | `ff1712b09bca1b12` | E1 |
+| Cenário | `Sem permissão ou semana passada` | `e51b11faea7bdd79` | E1 |
+| RN | `RN-ALI-CARDAPIO-025` | `e787a9f34d0b5ac5` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `92f8b102e5df506f` | E2 |
+| Tela | `alimentacao/Cardapio` | `75abd7f9d9b44667` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `BannerStack` | `9d22d682b2284825` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E1 |
+| Componente | `ModuleScene` | `77aaa83ea60dc251` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-CARDAPIO-020` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Descartar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Cancelar | ali | N/A | N/A — cancelar é da tela, sem chamada ao serviço | — | — | — |
+| C02 Cancelar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 O diário não muda | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E1 | passou |
+| C03 O diário não muda | web | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
+| C04 A lista de compras acompanha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E1 | passou |
+| C04 A lista de compras acompanha | web | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
+| C05 Criar outro depois de descartar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Criar outro depois de descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Falha ao descartar | ali | N/A | N/A — a mensagem e a nova tentativa são da tela | — | — | — |
+| C06 Falha ao descartar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Sem permissão ou semana passada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-020.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Sem permissão ou semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Descartar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Cancelar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 O diário não muda | and | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
+| C04 A lista de compras acompanha | and | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
+| C05 Criar outro depois de descartar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Falha ao descartar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Sem permissão ou semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-28 | `f13ecd74c14bee80312d0f363cf9312efc1b8e5c` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1011: suíte do módulo 02 inteira no Android, 4.216 testes sem falha; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
+| V2 | 2026-12-28 | só web: Tela `alimentacao/Cardapio` ba6f6f10→75abd7f9 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
+| V3 | 2026-12-28 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` e57a82df→92f8b102 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

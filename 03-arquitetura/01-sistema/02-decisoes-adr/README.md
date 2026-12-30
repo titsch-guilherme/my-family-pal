@@ -212,7 +212,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0081](0081-portoes-por-capacidade.md) | Portões de código e de qualidade por capacidade; a auditoria de requisito continua por módulo. Complementa a ADR-0077 | aprovado |
 | [ADR-0082](0082-idioma-e-unidades-nas-preferencias-do-membro.md) | Idioma e unidades nas preferências do membro (campos `language` e `units`), idioma por plataforma e conversão só nos apps. Complementa o ADR-0070 | proposto |
 | [ADR-0084](0084-servidor-mcp-para-membros.md) | Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado. Complementa o ADR-0062 | aprovado |
-| [ADR-0085](0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | E2E do MCP para membros e do assistente, isolados do app: três suítes, como e quando executar. Complementa o ADR-0066 e ajusta o ADR-0053 | aprovado |
+| [ADR-0085](0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | E2E do MCP para membros e do assistente, isolados do app: três suítes, como e quando executar. Complementa o ADR-0066 e ajusta o ADR-0053. No item 5, a chave de teste é lida no GitHub pela role `mfp-dev-ci-e2e`, e não pela do deploy (`DEC-2454`) | aprovado |
 | [ADR-0086](0086-servico-de-tarefas-e-calendario.md) | Serviço único para tarefas e calendário (`servico-tarefas-e-calendario`) | aprovado |
 | [ADR-0087](0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | Repetição e ocorrências calculadas na leitura, sem processo noturno | aprovado |
 | [ADR-0088](0088-agendas-externas-somente-leitura.md) | Agendas externas somente leitura: conta Google e link iCalendar | aprovado |
@@ -220,6 +220,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | aprovado |
 | [ADR-0091](0091-apresentacao-empacotada-e-registro-no-aparelho.md) | Apresentação empacotada no app, cenas nativas e registro no aparelho | aprovado |
 | [ADR-0092](0092-montagem-do-cardapio-previa-do-dia-e-ingredientes-no-diario.md) | Montagem do cardápio com prévia do dia no serviço, barra calculada no aparelho e ingredientes congelados no diário | aprovado |
+| [ADR-0093](0093-mcp-de-membros-aberto-a-qualquer-cliente.md) | MCP para membros aberto a qualquer cliente de IA, com permissão por cliente no app. Substitui a lista fechada do ADR-0084 (item 4) | aprovado (`DEC-2461`; na falta do parâmetro dos apps, `DEC-2462`) |
 
 ## Relações importantes entre ADRs
 
@@ -246,6 +247,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0090 (estrelas e hábitos) | ADR-0086 (mesmo serviço e transação), ADR-0087 (ocorrências), ADR-0042, ADR-0089 (o fim do cronômetro é notificação local) |
 | ADR-0091 (apresentação dos módulos) | **Complementa** ADR-0038 (preferência do aparelho, com local próprio no iPhone); ADR-0080 (blocos da marca), ADR-0031 e ADR-0032 (módulos), ADR-0042 (sem conexão), ADR-0066 (E2E passa pela apresentação) |
 | ADR-0092 (montagem do cardápio e ingredientes no diário) | **Atualiza** ADR-0050 (porção fica em 1 na receita com ingrediente flexível); ADR-0017 (contratos), ADR-0042 (sem conexão), ADR-0006 (Lambda) |
+| ADR-0093 (MCP de membros aberto) | **Substitui** a lista fechada de clientes do ADR-0084 (item 4); **complementa** o ADR-0015 (gatilho de emissão do token) |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 

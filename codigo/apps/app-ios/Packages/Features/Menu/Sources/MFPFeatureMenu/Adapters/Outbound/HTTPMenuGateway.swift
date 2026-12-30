@@ -63,7 +63,7 @@ public actor HTTPMenuGateway: MenuGateway {
 
     public func context() async throws -> MenuContext? {
         let me: MyContextDTO
-        do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as MenuError where e.kind == .notFound { return nil }
+        do { me = try await mapped { try await client.myContext() } } catch let e as MenuError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         // Names decorate the servings and the coverage; the menu works without them.
         let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
@@ -93,7 +93,7 @@ public actor HTTPMenuGateway: MenuGateway {
         try await command(NutritionContracts.updateMenuMeal, UpdateMenuMealBody(
             familyId: familyId, menuId: menuId, date: slot.date.iso, meal: slot.meal.rawValue, recipeId: recipeId,
             servings: servings.isEmpty ? nil : servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) },
-            ingredientAmounts: amounts.isEmpty ? nil : amounts.map { IngredientAmountDTO(memberId: $0.memberId, foodId: $0.foodId, amount: $0.amount) }))
+            ingredientAmounts: amounts.isEmpty ? nil : amounts.map { IngredientAmountDTO(memberId: $0.memberId, foodId: $0.foodId, amount: $0.amount) }, locale: locale))
     }
 
     public func approveMenu(familyId: String, menuId: String) async throws {
@@ -133,7 +133,7 @@ public actor HTTPMenuGateway: MenuGateway {
     }
 
     public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
-        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId])
+        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId, "locale": locale])
         return RecipeInfo(recipeId: f.foodId, name: f.name, meals: Self.meals(f.menuMeals), allergens: f.allergens ?? [], notForDiets: f.notForDiets ?? [], allergenSources: [:])
     }
 

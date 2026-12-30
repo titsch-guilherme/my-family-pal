@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario]
 afeta: [mcp-backoffice]
 rf: RF-BKO-MCP-004
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-BKO-MCP-004 Confirmação em duas etapas para o que muda dados
@@ -19,14 +19,22 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-BKO-MCP-004` | `4c10bc361c188926` | — |
-| Cenário | `Prévia e confirmação` | `946992c2c58d624d` | — |
-| Cenário | `Confirmação vencida ou trocada` | `7cc6521eb1b168c6` | — |
-| Cenário | `Irreversível pede a pessoa` | `5c7272853177d3d3` | — |
-| Cenário | `Leitura não pede confirmação` | `96339c338bb01aae` | — |
-| RN | `RN-BKO-MCP-004` | `53f1cdc86ed54db4` | — |
-| Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` | — |
-| Contrato | `codigo/contratos/family/admin/commands/AdminRemoveMember.v1.json` | `d9869123666d822e` | — |
+| RF | `RF-BKO-MCP-004` | `4c10bc361c188926` | E4 |
+| Cenário | `Prévia e confirmação` | `946992c2c58d624d` | E4 |
+| Cenário | `Confirmação vencida ou trocada` | `7cc6521eb1b168c6` | E4 |
+| Cenário | `Irreversível pede a pessoa` | `c3d9ad608f4a7e04` | E4 |
+| Cenário | `Leitura não pede confirmação` | `96339c338bb01aae` | E4 |
+| Cenário | `Aprovação recusada, vencida ou de outra pessoa` | `cfb646e795819a69` | E4 |
+| RN | `RN-BKO-MCP-004` | `2107245eacd044f3` | E4 |
+| Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` | E4 |
+| Contrato | `codigo/contratos/family/admin/commands/AdminRemoveMember.v1.json` | `d9869123666d822e` | E4 |
+| Tela | `backoffice/Entrar` | `14855a16e64bf2be` | E4 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E4 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E4 |
+| Componente | `Button` | `14619664fcc3d575` | E4 |
+| Componente | `Card` | `45548f5420e11dbb` | E4 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E4 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E4 |
 
 ## 1. Critérios de aceite → testes
 
@@ -35,17 +43,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Prévia e confirmação | admin | — | N/A — no painel a prévia, a confirmação vencida e a leitura são provadas nos RFs de cada tela; aqui o caso é só do MCP | — | — | — |
-| C01 Prévia e confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Prévia e confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Confirmação vencida ou trocada | admin | — | N/A — no painel a prévia, a confirmação vencida e a leitura são provadas nos RFs de cada tela; aqui o caso é só do MCP | — | — | — |
-| C02 Confirmação vencida ou trocada | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Confirmação vencida ou trocada | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Irreversível pede a pessoa | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E3 | passou |
-| C03 Irreversível pede a pessoa | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/action-requests.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Irreversível pede a pessoa | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Confirmação vencida ou trocada | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Confirmação vencida ou trocada | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E4 | passou |
+| C03 Irreversível pede a pessoa | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Irreversível pede a pessoa | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/action-requests.test.ts` | Local (Vitest) | E4 | passou |
+| C03 Irreversível pede a pessoa | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E4 | passou |
 | C04 Leitura não pede confirmação | admin | — | N/A — no painel a prévia, a confirmação vencida e a leitura são provadas nos RFs de cada tela; aqui o caso é só do MCP | — | — | — |
-| C04 Leitura não pede confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Aprovação recusada, vencida ou de outra pessoa | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E3 | passou |
-| C05 Aprovação recusada, vencida ou de outra pessoa | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/action-requests.test.ts` | Local (Vitest) | E3 | passou |
+| C04 Leitura não pede confirmação | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E4 | passou |
+| C05 Aprovação recusada, vencida ou de outra pessoa | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E4 | passou |
+| C05 Aprovação recusada, vencida ou de outra pessoa | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/action-requests.test.ts` | Local (Vitest) | E4 | passou |
 | C05 Aprovação recusada, vencida ou de outra pessoa | mcp | — | N/A — a recusa acontece na página do painel; no MCP a ação só continua sem aprovação (C03) | — | — | — |
 
 ## 2. Execuções
@@ -57,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `fd43e3171` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#514; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `2ed236696` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#550; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-24 | `8d10d5fc1` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#629; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E4 | 2026-12-28 | `84a06b742c61cc12425d003aec51c46caa195752` | Local (Vitest) | passou | PR do fechamento do MCP do backoffice: todos os casos fora do E2E; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -69,6 +78,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05 | — | E4 |
 
 ## 5. Critérios retirados
 

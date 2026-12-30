@@ -32,7 +32,7 @@
     "TEXTO:nav.menuSection": "c2c551dbf02d79b8",
     "TEXTO:nav.more": "307f50eabc0eb497",
     "TEXTO:nav.nutrition": "5cd9bb8cd0c2ecd8",
-    "TEXTO:nav.recipes": "3063abaa37cb5e20",
+    "TEXTO:nav.recipes": "f5270325693a55c5",
     "TEXTO:nav.workouts": "9872ffc9979cd87e",
     "TEXTO:nav.workoutsSection": "7f2a62053a79a10c",
     "TEXTO:navigation.customize": "2fb28ee7b6e81209",
@@ -758,6 +758,15 @@
       "sha": "1ff3e53795",
       "de": "5f5bbe6ce51a303c",
       "para": "dd835322e5662f53"
+    },
+    {
+      "item": "TEXTO:nav.recipes",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:24:22",
+      "sha": "2ee8021550",
+      "de": "3063abaa37cb5e20",
+      "para": "f5270325693a55c5"
     }
   ]
 }

@@ -61,7 +61,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
 
     public func context() async throws -> RecipesContext? {
         let me: MyContextDTO
-        do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as RecipesError where e.kind == .notFound { return nil }
+        do { me = try await mapped { try await client.myContext() } } catch let e as RecipesError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         // The name only decorates the restriction warnings; the screens work without it.
         let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],

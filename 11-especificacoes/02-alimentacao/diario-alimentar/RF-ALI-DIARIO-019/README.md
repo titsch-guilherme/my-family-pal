@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-DIARIO-019
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # RF-ALI-DIARIO-019 — Ajustar os ingredientes ao registrar
