@@ -12,7 +12,7 @@
 //   RF-IA-MCP-009 · C01 Liberar uma conta de teste; C02 Só conta de teste
 import { setMcpAccess } from '@mfp/e2e-web/support/test-accounts.mjs';
 import { expect, test } from '../../support/journey.mjs';
-import { claimsOf, connect, knock } from '../../support/mcp.mjs';
+import { answerWith, claimsOf, connect, knock } from '../../support/mcp.mjs';
 import { acceptNotice, join, startFamily } from '../../support/member.mjs';
 
 /** What the screen of the app shows of the AI client that waits for the person. */
@@ -62,14 +62,15 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
     expect(registered.status).toBe(201);
     const { client_id: clientId, client_secret: secret } = await registered.json();
     expect(secret).toBeUndefined();
-    const authorize = async (challenge) => {
+    const authorize = (challenge) => {
       const address = new URL(issuer.authorization_endpoint);
       address.search = new URLSearchParams({ response_type: 'code', client_id: clientId, redirect_uri: 'https://example.com/callback', scope: metadata.scopes_supported[0], resource: env.mcpUrl, state: 's', ...challenge }).toString();
-      const { headers } = await fetch(address, { redirect: 'manual' });
-      return headers.get('location') ?? '';
+      return address.href;
     };
-    expect(await authorize({ code_challenge: 'x'.repeat(43), code_challenge_method: 'S256' })).toContain('/login');
-    expect(await authorize({})).toMatch(/error/);
+    const { headers } = await fetch(authorize({ code_challenge: 'x'.repeat(43), code_challenge_method: 'S256' }), { redirect: 'manual' });
+    expect(headers.get('location')).toContain('/login');
+    // Cognito shows the sign-in page even without the challenge, and refuses when the person answers it: no code comes out.
+    await answerWith(browser, ana, /This client must use PKCE/)(authorize({}));
   });
 
   await test.step('Ana entra com a própria conta, mas ninguém a liberou (RF-IA-MCP-001 C01)', async () => {
@@ -120,7 +121,8 @@ test('[RF-IA-MCP-001] [RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] [RF-IA-MCP
     const request = await requestOf(ana.app);
     expect(request).toMatchObject({ name: 'mcp-e2e' });
     expect(request.site, 'um app no aparelho da pessoa não tem site').toBeUndefined();
-    expect(Date.parse(request.worksUntil) - Date.parse(request.requestedAt)).toBe(24 * 60 * 60 * 1000);
+    // The 24 hours count from the sign-in, and not from the first call, which is when the request appears.
+    expect(Date.parse(request.worksUntil)).toBe((claimsOf(ofAna.token()).auth_time + 24 * 60 * 60) * 1000);
   });
 
   await test.step('Ana recusa: o cliente para na hora, e um login novo não abre outro período (RF-IA-MCP-010 C05)', async () => {

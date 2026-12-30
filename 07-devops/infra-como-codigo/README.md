@@ -174,7 +174,7 @@ Demais nomes físicos: deixar o CDK gerar (permite substituição sem conflito).
 - **cdk-nag** (pacote AwsSolutions + regras próprias) quebra o build em violações não justificadas; supressões exigem motivo no código.
 - **`cdk diff`** em todo PR contra `dev` e `prod` (role `mfp-ci-plan`), publicado como comentário pelo `ci-infra.yml` ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)).
 - **Ambiente local**: as definições de tabela e de assinatura de eventos usadas pelas pilhas de serviço são as mesmas lidas pelo bootstrap do [ambiente local](../../codigo/ambiente-local/README.md) ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) §5), para os dois não divergirem.
-- **Drift**: detecção agendada semanal nas pilhas de `prod`; drift abre issue.
+- **Drift**: conferência semanal, hoje só nas pilhas de `dev`. Falha com diferença real e passa pelo que a AWS só escreve de outro jeito (`DEC-2463`; `codigo/infra/scripts/drift.ts`).
 - Versões do CDK fixadas; atualização mensal em PR próprio.
 
 ## 8. Promoção dev → prod

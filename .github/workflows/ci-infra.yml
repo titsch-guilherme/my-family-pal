@@ -180,7 +180,11 @@ jobs:
       # Only dev while prod has no stacks; prod joins the matrix with its first deploy.
       - name: cdk drift (dev)
         working-directory: codigo/infra
-        run: npx cdk drift -c env=dev --all --fail
+        # The first one compares, and the second one tells what is really different from what AWS only writes in another way
+        # (DEC-2463). The output of the first one has the values, and this log is public.
+        run: |
+          npx cdk drift -c env=dev > /dev/null
+          node scripts/drift-report.ts --env dev
 
   resultado:
     name: resultado
