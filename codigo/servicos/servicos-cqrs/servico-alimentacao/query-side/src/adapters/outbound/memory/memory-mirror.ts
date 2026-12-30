@@ -89,6 +89,7 @@ export class MemoryMirror {
   }
 
   async putHealth(health: MemberHealth, expectedVersion: number | undefined) {
+    if (this.deletedFamilies.has(health.familyId)) throw new FamilyDeletedError();
     const k = `${health.familyId}|${health.memberId}`;
     if ((this.healths.get(k)?.version ?? undefined) !== expectedVersion) throw new DirectoryConflictError();
     this.healths.set(k, { health: structuredClone(health), version: (expectedVersion ?? 0) + 1 });

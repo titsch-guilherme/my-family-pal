@@ -14,23 +14,30 @@ const MARK_TTL_S = 30 * 24 * 3600;
 /** `conflict`: another version was stored meanwhile. `deleted`: the family is gone for good. */
 export type DirectoryWrite = 'stored' | 'conflict' | 'deleted';
 
-export const putFamilyDirectory = async (
+interface FamilyItem {
+  readonly PK: string;
+  readonly SK: string;
+  readonly [attribute: string]: unknown;
+}
+
+/** Item kept from events alone, with an optimistic version in `versionAttribute`. It is only created while the family exists. */
+export const putFamilyItem = async (
   client: DirectoryClient,
   TableName: string,
-  PK: string,
-  content: Readonly<Record<string, unknown>>,
+  item: FamilyItem,
+  versionAttribute: string,
   expectedVersion: number | undefined,
 ): Promise<DirectoryWrite> => {
-  const Item = { PK, SK, entity: 'Directory', ...content, directoryVersion: (expectedVersion ?? 0) + 1 };
+  const Item = { ...item, [versionAttribute]: (expectedVersion ?? 0) + 1 };
   try {
     if (expectedVersion !== undefined) {
-      await client.send(new PutCommand({ TableName, Item, ConditionExpression: 'directoryVersion = :v', ExpressionAttributeValues: { ':v': expectedVersion } }));
+      await client.send(new PutCommand({ TableName, Item, ConditionExpression: `${versionAttribute} = :v`, ExpressionAttributeValues: { ':v': expectedVersion } }));
       return 'stored';
     }
     const ConditionExpression = 'attribute_not_exists(PK)';
     await client.send(
       new TransactWriteCommand({
-        TransactItems: [{ ConditionCheck: { TableName, Key: { PK, SK: DELETED_SK }, ConditionExpression } }, { Put: { TableName, Item, ConditionExpression } }],
+        TransactItems: [{ ConditionCheck: { TableName, Key: { PK: item.PK, SK: DELETED_SK }, ConditionExpression } }, { Put: { TableName, Item, ConditionExpression } }],
       }),
     );
     return 'stored';
@@ -43,6 +50,14 @@ export const putFamilyDirectory = async (
     throw error;
   }
 };
+
+export const putFamilyDirectory = (
+  client: DirectoryClient,
+  TableName: string,
+  PK: string,
+  content: Readonly<Record<string, unknown>>,
+  expectedVersion: number | undefined,
+): Promise<DirectoryWrite> => putFamilyItem(client, TableName, { PK, SK, entity: 'Directory', ...content }, 'directoryVersion', expectedVersion);
 
 export const deleteFamilyDirectory = async (client: DirectoryClient, TableName: string, PK: string): Promise<void> => {
   const expiresAt = Math.floor(Date.now() / 1000) + MARK_TTL_S;

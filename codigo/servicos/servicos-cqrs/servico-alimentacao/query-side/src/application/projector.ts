@@ -140,6 +140,7 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
         await views.putHealth(next, stored?.version);
         return 'applied';
       } catch (error) {
+        if (error instanceof FamilyDeletedError) return 'skipped';
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
       }
     }
@@ -155,8 +156,13 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     }
     if (name === 'FamilyDeleted') {
       const stored = await views.getDirectory(event.familyid);
-      for (const m of stored?.directory.members ?? []) await views.deleteHealth(event.familyid, m.memberId);
+      const forget = async () => {
+        for (const m of stored?.directory.members ?? []) await views.deleteHealth(event.familyid, m.memberId);
+      };
+      await forget();
       await views.deleteDirectory(event.familyid);
+      // Again: a health event may have written a copy just before the family was marked as deleted.
+      await forget();
       return 'applied';
     }
     const data = (event.data ?? {}) as Data;

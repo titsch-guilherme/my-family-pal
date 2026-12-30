@@ -107,6 +107,17 @@ describe('projector: family directory from the identity events (DEC-070 item 5)'
     await project(event('mfp.family.FamilyDeleted.v1', {}, '2026-12-06T10:00:00.000Z', 'E9'));
     expect(await views.getDirectory(FAMILY)).toBeUndefined();
   });
+
+  it('a deleted family stays deleted: a late event brings back neither a member nor their health data (DIV-2347)', async () => {
+    const { views, project } = setup();
+    const joined = event('mfp.family.MemberJoined.v1', { memberId: 'M1', kind: 'adult', role: 'admin', userId: 'U1' }, '2026-12-01T10:00:00.000Z', 'E1');
+    const profile = event('mfp.health.HealthProfileUpdated.v1', { memberId: 'M1', updatedAt: '2026-12-02T10:00:00.000Z', heightCm: 170 }, '2026-12-02T10:00:00.000Z', 'E2');
+    for (const e of [joined, profile]) expect(await project(e)).toBe('applied');
+    await project(event('mfp.family.FamilyDeleted.v1', {}, '2026-12-06T10:00:00.000Z', 'E9'));
+    for (const late of [joined, profile]) expect(await project(late)).toBe('skipped');
+    expect(await views.getDirectory(FAMILY)).toBeUndefined();
+    expect(await views.getHealth(FAMILY, 'M1')).toBeUndefined();
+  });
 });
 
 describe('projector: recipes mirror the write table', () => {

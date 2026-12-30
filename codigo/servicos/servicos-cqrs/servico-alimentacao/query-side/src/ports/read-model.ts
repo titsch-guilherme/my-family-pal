@@ -114,7 +114,7 @@ export interface DirectoryStore {
 /** The minimal copy of each member's health data (DEC-744), with an optimistic version like the directory. */
 export interface HealthStore {
   getHealth(familyId: string, memberId: string): Promise<{ health: MemberHealth; version: number } | undefined>;
-  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). */
+  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). FamilyDeletedError: the family is gone. */
   putHealth(health: MemberHealth, expectedVersion: number | undefined): Promise<void>;
   deleteHealth(familyId: string, memberId: string): Promise<void>;
 }
