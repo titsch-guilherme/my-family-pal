@@ -16,6 +16,9 @@ import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.PreviewDay
 import com.myfamilypal.feature.menu.domain.Slot
 import java.time.LocalDate
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
 /** Use cases of the menu screens (RF-ALI-CARDAPIO-001 to -020, RF-ALI-RESTRICAO-004) over the [MenuGateway] port. */
 class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlans, private val clock: MenuClock) {
@@ -59,6 +62,11 @@ class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlan
     suspend fun dish(ctx: MenuContext, meal: MenuMeal) = info(ctx, meal.recipeId, meal.isFood)
 
     private suspend fun info(ctx: MenuContext, id: String, isFood: Boolean) = if (isFood) gateway.getFood(ctx.familyId, id) else gateway.getRecipe(ctx.familyId, id)
+
+    /** Restrictions of every member, or null when someone's could not be read: what is said about the whole table needs them all (DIV-2581). */
+    suspend fun tableRestrictions(ctx: MenuContext): List<MemberRestrictions>? = coroutineScope {
+        ctx.members.map { async { gateway.getRestrictions(ctx.familyId, it.memberId) } }.awaitAll()
+    }.takeIf { all -> all.none { it is MfpResult.Failure } }?.mapNotNull { (it as MfpResult.Success).value }
 
     /** Restrictions of every member; one that fails to load is left out (the warnings are a help, not a gate). */
     suspend fun restrictions(ctx: MenuContext): List<MemberRestrictions> =

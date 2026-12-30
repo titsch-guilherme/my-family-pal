@@ -14,4 +14,5 @@ resumo: "Android: aviso único de restrição em Registrar N itens e em Comi o p
 - **Limite do C07:** o cardápio tem um prato por refeição (`DEC-2362`). O aviso com dois itens é provado nos testes de tela (`RnAliDiario012VariosTest`); a jornada 28 prova o de um item.
 - **Jornadas 11 e 28:** os passos novos são só do Android, com o nome das jornadas igual, para não vencer as do iPhone.
 - **Um item só:** cinco textos no singular ("Registrar 1 item"), aprovados pelo Guilherme em 2026-12-30 (`DIV-2475`). O iPhone e o web levam os deles depois.
+- **"Gerar cardápio" (`DIV-2581`):** a frase com as restrições da mesa só aparece depois de ler as de todos; carregando ou com falha, não aparece, e abrir de novo lê outra vez. Regra do coordenador, a confirmar pelo Guilherme na próxima rodada do 02.
 - **Falta:** jornadas em aparelho, registros de validação e o PR, depois do PR 1019, do PR do web e do gate da Saúde.

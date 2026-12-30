@@ -372,18 +372,17 @@ private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekV
 @Composable
 private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel, onClose: () -> Unit, onPlan: () -> Unit, onGenerate: (Boolean, Boolean) -> Unit) {
     val res = LocalContext.current.resources
-    val extras by vm.extras.collectAsStateWithLifecycle()
+    val restrictions by vm.tableRestrictions.collectAsStateWithLifecycle()
     // Another week is still being generated: one command at a time.
     val busy by vm.busy.collectAsStateWithLifecycle()
     var lateSnack by rememberSaveable { mutableStateOf(menu?.includeLateSnack ?: false) }
     // Approved prototype r11 (DEC-337): "Substituir" starts checked; the warning plus Gerar is the simple confirmation.
     var replaceIt by rememberSaveable { mutableStateOf(true) }
-    androidx.compose.runtime.LaunchedEffect(Unit) { vm.loadExtras() }
-    // RN-ALI-RESTRICAO-004: the note names the restrictions the generator respects, per member.
-    val table = MenuFormat.tableRestrictionsText(res, s.context.members, extras?.restrictions.orEmpty())
+    androidx.compose.runtime.LaunchedEffect(Unit) { vm.loadTableRestrictions() }
     val exists = menu != null
     MfpSheet(onDismiss = onClose, title = "${stringResource(R.string.menu_generate)} · ${MenuFormat.weekRangeShort(res, s.weekStart)}", closeLabel = stringResource(R.string.common_close)) {
-        Note(stringResource(R.string.menu_generate_body, table))
+        // RN-ALI-RESTRICAO-004: the note names the restrictions the generator respects, per member, once everyone's were read (DIV-2581).
+        restrictions?.let { Note(stringResource(R.string.menu_generate_body, MenuFormat.tableRestrictionsText(res, s.context.members, it))) }
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MfpCheckbox(stringResource(R.string.menu_include_late_snack), lateSnack, { lateSnack = it })
             if (menu != null) {
