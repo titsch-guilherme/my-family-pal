@@ -139,7 +139,7 @@ public final class MenuWeekModel: MenuCommandModel {
     }
 
     public private(set) var state: Load<State> = .loading
-    /// What the generator respects, for the note of the generate sheet.
+    /// What the generator respects, for the note of the generate sheet; nil until everyone's were read.
     public private(set) var restrictions: [MemberRestrictions]?
     public private(set) var pastWeeks: Load<[WeeklyMenu]> = .loading
     /// The source week waiting for "Substituir?" after `menu-exists` (DEC-104 item 1).
@@ -242,7 +242,7 @@ public final class MenuWeekModel: MenuCommandModel {
 
     public func loadRestrictions() async {
         guard let s = current, restrictions == nil else { return }
-        restrictions = await useCases.restrictions(s.context)
+        restrictions = await useCases.restrictionsOfEveryone(s.context)
     }
 
     public func loadPastWeeks() async {

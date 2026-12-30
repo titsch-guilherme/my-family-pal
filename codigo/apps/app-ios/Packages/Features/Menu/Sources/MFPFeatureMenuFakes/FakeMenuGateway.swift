@@ -335,7 +335,7 @@ public actor FakeMenuGateway: MenuGateway {
         try check()
         while state.holdRestrictions { try await Task.sleep(for: .milliseconds(1)) }
         if state.failRestrictionsOf.contains(memberId) { throw MenuError(.network) }
-        return fakeMenuRestrictions[memberId]
+        return fakeMenuRestrictions[memberId] ?? MemberRestrictions(memberId, diet: nil, restrictions: [], excludedAllergens: [])
     }
 
     /// RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts).

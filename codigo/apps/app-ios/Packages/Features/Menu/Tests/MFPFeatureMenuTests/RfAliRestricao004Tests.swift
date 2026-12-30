@@ -12,8 +12,24 @@ import Testing
         let none = fakeMenuMembers.map { MemberRestrictions($0.memberId, diet: nil, restrictions: [], excludedAllergens: []) }
         #expect(generateNote(ctx, none) == "Usa as receitas da família, as metas e as restrições de cada um (sem restrições à mesa).")
         #expect(generateNote(ctx, Array(fakeMenuRestrictions.values))?.contains("dieta vegetariana para Marina") == true)
-        #expect(generateNote(ctx, nil) == nil)  // still reading
-        #expect(generateNote(ctx, []) == nil)  // nothing could be read: it does not say there is none
+        #expect(generateNote(ctx, nil) == nil)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] A folha Gerar cardápio só fala das restrições depois de ler as de todos (DIV-2581)")
+    func generateSheetNoteNeedsEveryone() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = await w.week(nextWeek)
+        let ctx = try #require(m.s).context
+        await w.edit { $0.holdRestrictions = true }
+        let reading = Task { await m.loadRestrictions() }
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(generateNote(ctx, m.restrictions) == nil)
+        await w.edit { $0.failRestrictionsOf = ["marina"]; $0.holdRestrictions = false }
+        await reading.value
+        #expect(generateNote(ctx, m.restrictions) == nil)
+        await w.edit { $0.failRestrictionsOf = [] }
+        await m.loadRestrictions()  // opened again, the sheet reads what was missing
+        #expect(generateNote(ctx, m.restrictions)?.contains("dieta vegetariana para Marina") == true)
     }
 
     @Test("[RF-ALI-RESTRICAO-004] C02 Dieta de um membro - todas as refeições geradas são compatíveis com a dieta vegetariana")

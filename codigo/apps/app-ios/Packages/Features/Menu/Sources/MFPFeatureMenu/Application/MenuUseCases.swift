@@ -65,6 +65,12 @@ public struct MenuUseCases: Sendable {
         return out
     }
 
+    /// Restrictions of every member, or nil when one could not be read: a screen that says "no restrictions" has to know (DIV-2581).
+    public func restrictionsOfEveryone(_ ctx: MenuContext) async -> [MemberRestrictions]? {
+        let read = await restrictions(ctx)
+        return read.count == ctx.members.count ? read : nil
+    }
+
     public func update(_ ctx: MenuContext, menuId: String, _ change: MealChange) async throws {
         try await gateway.updateMeal(familyId: ctx.familyId, menuId: menuId, change: change)
     }
