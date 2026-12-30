@@ -96,6 +96,10 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     await openWith(3, tomorrow);
     expect(await screen.findByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeTruthy();
     cleanup();
+    // Changed by the person and started at once: the service copied the new version, and the read is still the one before.
+    await openWith(2, tomorrow);
+    expect(await screen.findByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeTruthy();
+    cleanup();
     // The device is ahead: the edit has an earlier hour than the start, and it is a newer version.
     await openWith(4, yesterday);
     await heading('Treino concluído');

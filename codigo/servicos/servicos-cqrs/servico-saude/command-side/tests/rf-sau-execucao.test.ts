@@ -675,6 +675,25 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     expect(await day({}, behind)).toBe(false);
   });
 
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: quem muda o treino e começa logo depois não conta como edição (DIV-2349)', async () => {
+    const h = await makeHarness();
+    const a = await pull1(h);
+    const { name, exercises } = h.doc<Workout>('WORKOUT', a) as Workout;
+    const edit = await h.send(PEOPLE.guilherme, 'UpdateWorkout', { workoutId: a, name, exercises: exercises.slice(0, 1) });
+    const { versions = [] } = edit.body as object as { versions?: ReadonlyArray<{ aggregateId: string; version: number }> };
+    // The version of the content on screen is the one the command answers, before any read gets there.
+    const workoutVersion = versions.find((v) => v.aggregateId === `workout/${a}`)!.version;
+    await start(h, a);
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ workoutVersion });
+    await h.ok(PEOPLE.guilherme, 'DiscardWorkoutSession', { sessionId: 'S-1' });
+    const at = (min: number) => new Date(START.getTime() + minutes(min)).toISOString();
+    h.clock.current = new Date(START.getTime() + minutes(50));
+    expect(await h.ok(PEOPLE.guilherme, 'FinishWorkoutSession', {
+      memberId: 'guilherme', sessionId: 'S-2', workoutId: a, workoutVersion, startedAt: at(-1), finishedAt: at(40), useTodayLoadsAsTargets: true,
+      exercises: [{ exerciseId: exercises[0]!.exerciseId, sets: [{ setIndex: 0, reps: 12, loadKg: 25, completedAt: at(10) }] }],
+    })).toMatchObject({ workoutUpdated: true });
+  });
+
   it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: repetir o Finish que já atualizou não diz que nada mudou', async () => {
     const h = await makeHarness();
     const a = await pull1(h);
