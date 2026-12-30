@@ -137,7 +137,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-28 | `9709dda5ba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#969; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-28 | `15b6d21da89d8fd10e48986ee04966867b99dd76` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1010: suíte do módulo 02 no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E5 | 2026-12-30 | `4c9532f9b0` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; tela e fluxo com o aviso único de restrição, que não muda o ajuste dos ingredientes (DIV-2472); suíte do módulo 02 no Android, 4.279 testes sem falha |
+| E5 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; tela e fluxo com o aviso único de restrição, que não muda o ajuste dos ingredientes (DIV-2472); suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E6 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; suíte `foods` do web-app 356 de 356, que inclui `rf-ali-diario-019`, com o aviso único de restrição (DIV-2472) |
 
 ## 3. RNF verificados junto
