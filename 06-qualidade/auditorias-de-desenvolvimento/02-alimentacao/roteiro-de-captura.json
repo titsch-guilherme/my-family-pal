@@ -4547,7 +4547,8 @@
     "RF-ALI-COMPRAS-001",
     "RF-ALI-COMPRAS-002",
     "RF-ALI-COMPRAS-003",
-    "RF-ALI-COMPRAS-005"
+    "RF-ALI-COMPRAS-005",
+    "RF-ALI-COMPRAS-008"
    ],
    "criterios": [
     "RF-ALI-COMPRAS-002:C01"

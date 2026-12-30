@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-PROGRESSO-002
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-PROGRESSO-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-PROGRESSO-002 Ver histórico e gráfico de progresso
@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E23 | passou |
 | C03 Poucos dados | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E23 | passou |
 | C01 Gráfico | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C01 Gráfico | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E25 | passou |
 | C02 Lista | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
 | C03 Poucos dados | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ProgressoScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
 
@@ -100,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E22 | 2026-12-28 | `626b44ff87` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#981, na revisão: web goals 179, com `goalIds` e a tela da r41 |
 | E23 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
 | E24 | 2026-12-28 | `bfd18e1b2f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#988: app-android unit-jvm 1206; capturas de objetivos e progresso refeitas e comparadas com o protótipo |
+| E25 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 
 ## 3. RNF verificados junto
 

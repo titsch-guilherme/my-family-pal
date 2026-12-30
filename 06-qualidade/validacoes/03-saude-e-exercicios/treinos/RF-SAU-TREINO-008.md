@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-TREINO-008
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-TREINO-008 Gerenciar os treinos de um dependente
@@ -69,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 Quem não é responsável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C01 Responsável | ios | mockado (ViewInspector + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C01 Responsável | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E19 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | ios | mockado (ViewInspector + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 | C03 Quem não é responsável | ios | mockado (ViewInspector + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
 
@@ -96,6 +97,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-26 | `cb7844ef6` | Local Linux (nuvem): Vitest | passou | PR que substitui o #695 (quem montou o plano, quem registrou); workouts 410, goals 127, ui-web 135; capturas das telas refeitas |
 | E17 | 2026-12-27 | `e8ffad2e1` | Local (swift test, macOS) | passou | [PR 910](https://github.com/titsch-guilherme/my-family-pal/pull/910); Workouts 412; casos na tela de Treinos e volta para "Você" quando o membro sai da família |
 | E18 | 2026-12-28 | `f03e76a17d` | Local (JVM, Gradle) | passou | [PR 986](https://github.com/titsch-guilherme/my-family-pal/pull/986) (DIV-2441 no Android): app-android unit-jvm 1196; 72 capturas de `TreinosPlano` contra o protótipo atual, mínimo de 95,1% |
+| E19 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 
 ## 3. RNF verificados junto
 

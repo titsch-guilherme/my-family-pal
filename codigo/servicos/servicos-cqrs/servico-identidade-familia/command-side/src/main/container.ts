@@ -1,5 +1,6 @@
 import { FLAG_PASSWORD_SIGN_IN } from '@mfp/contracts';
-import { ulid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
+import { createMetrics, ulid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
+import type { EventRelay } from '@mfp/service-kit/event-relay';
 import { flagsFromEnvironment } from '@mfp/service-kit/flags';
 import { createCommandHandlers, type CommandHandlers } from '../application/commands.ts';
 import { replayingInviteLinks } from '../application/invite-link-replay.ts';
@@ -13,6 +14,7 @@ import { createFieldCipher } from '@mfp/service-kit/crypto';
 import { fieldCipherSealer } from '../adapters/outbound/crypto/invite-token-sealer.ts';
 import { randomInviteTokens } from '../adapters/outbound/crypto/invite-tokens.ts';
 import type { Clock, IdGenerator, IdentityRepository, InviteTokenSealer, InviteTokens } from '../ports/identity-repository.ts';
+import { SERVICE_NAME } from '../service-info.ts';
 import { MCP_NOTICE_VERSION, type Config } from './config.ts';
 import { systemEnvelope } from './system-envelope.ts';
 
@@ -69,7 +71,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     const { DynamoIdempotencyStore } = await import('../adapters/outbound/dynamodb/dynamo-idempotency-store.ts');
     const client = createDocumentClient();
     const { DynamoCodeRequestCounter } = await import('../adapters/outbound/dynamodb/dynamo-code-request-counter.ts');
-    repo ??= new DynamoIdentityRepository(client, tableName);
+    repo ??= new DynamoIdentityRepository(client, tableName, undefined, await eventRelay(config));
     idempotencyStore ??= new DynamoIdempotencyStore(client, tableName);
     codeRequestCounter ??= new DynamoCodeRequestCounter(client, tableName);
   }
@@ -105,6 +107,13 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       expire: (inviteId) => handlers.expireInvite(systemEnvelope('ExpireInvite', inviteId, 'system-invite-expiry'), { inviteId }),
     }),
   };
+};
+
+/** The bus, where the function has one: the client of EventBridge is not loaded by the others. */
+const eventRelay = async ({ eventBusName, env }: Config): Promise<EventRelay | undefined> => {
+  if (!eventBusName) return undefined;
+  const { createEventRelay } = await import('@mfp/service-kit/event-relay');
+  return createEventRelay({ bus: eventBusName, metrics: createMetrics({ service: SERVICE_NAME, env }) });
 };
 
 /** Wires the E2E test accounts only where the configuration has them (never in prod; `loadConfig` refuses it). */

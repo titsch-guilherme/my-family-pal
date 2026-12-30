@@ -21,7 +21,8 @@ jobs:
   # One job: a separate one to read the paths and another to report would each wait for a runner of their own (DEC-1691).
   resultado:
     name: resultado
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

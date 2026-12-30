@@ -174,16 +174,28 @@ export interface ServiceSides {
   readonly query: lambda.IFunction;
 }
 
-/** Rule on the environment bus: events of `source` whose type starts with `mfp.<slug>.` go to the queue (ADR-0019). */
+/** `detail-type` of what the commands publish on the bus themselves, before the Pipe delivers it (`DIRECT` of the service kit). */
+export const direct = (type: string): string => `direct.${type}`;
+
+/**
+ * What the projections of the family in the other services take before the Pipe: only the entry of a member. It is the first
+ * event about them, so nothing can come ahead of it; the later ones build on each other and need the order of the Pipe.
+ */
+export const DIRECT_FAMILY_EVENTS: readonly string[] = [direct('mfp.family.MemberJoined.')];
+
+/**
+ * Rule on the environment bus: events of `source` whose type starts with `mfp.<slug>.` go to the queue (ADR-0019).
+ * `early`: prefixes the queue also takes by the direct path; its consumer must stand their arriving twice and out of order.
+ */
 export const subscribe = (
   scope: Stack,
   id: string,
-  props: { ruleName: string; bus: events.IEventBus; source: string; slug: string; queue: sqs.IQueue },
+  props: { ruleName: string; bus: events.IEventBus; source: string; slug: string; queue: sqs.IQueue; early?: readonly string[] },
 ): events.Rule =>
   new events.Rule(scope, id, {
     ruleName: props.ruleName,
     eventBus: props.bus,
-    eventPattern: { source: [props.source], detailType: [{ prefix: `mfp.${props.slug}.` }] as unknown as string[] },
+    eventPattern: { source: [props.source], detailType: [`mfp.${props.slug}.`, ...(props.early ?? [])].map((prefix) => ({ prefix })) as unknown as string[] },
     targets: [new targets.SqsQueue(props.queue)],
   });
 

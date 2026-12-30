@@ -20,7 +20,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { accountErasure, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, type ServiceSides } from './cqrs-service.ts';
+import { accountErasure, direct, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe, type ServiceSides } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
 import { memberMcpUrl } from '../member-mcp-login.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
@@ -134,6 +134,8 @@ export class IdentidadeFamiliaStack extends Stack {
     };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
+      // What a person did goes to the bus at once, and again through the Pipe (ADR-0094).
+      EVENT_BUS_NAME: props.bus.eventBusName,
       ...pseudonym.variables,
       ...passwordEnvironment,
       ...testAccountEnvironment,
@@ -154,6 +156,7 @@ export class IdentidadeFamiliaStack extends Stack {
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
     }
     props.writeTable.grantReadWriteData(command);
+    props.bus.grantPutEventsTo(command);
     pseudonym.grantRead(command);
     // Decrypt too: a replayed invite command rebuilds its link from the sealed token (cr01 IDF-005).
     props.key.grantEncryptDecrypt(command);
@@ -186,7 +189,7 @@ export class IdentidadeFamiliaStack extends Stack {
     props.writeTable.grantReadData(projector);
 
     const { queue, dlq } = projectorQueue(this, prefix, projector);
-    const projectorRule = subscribe(this, 'FamilyEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue });
+    const projectorRule = subscribe(this, 'FamilyEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue, early: [direct(`mfp.${SLUG}.`)] });
 
     // Account erasure: EVT-UserAccountDeleted -> SQS (+ DLQ) -> deletes the sign-in from the user pool, so an erased
     // account keeps no e-mail, name or photo there and its Google account or password no longer gets in
