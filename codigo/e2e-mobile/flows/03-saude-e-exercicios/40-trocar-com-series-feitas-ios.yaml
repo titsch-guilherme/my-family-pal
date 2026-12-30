@@ -39,8 +39,9 @@ onFlowComplete:
 - tapOn:
     text: "Saúde"
     index: -1
+# "Nenhum treino ainda" também aparece no cartão dos primeiros passos do Início: só o botão prova que a Saúde abriu.
 - extendedWaitUntil:
-    visible: "Nenhum treino ainda"
+    visible: "Novo treino"
     timeout: 30000
 
 # Treino com um exercício de carga e um de peso corporal, sem alvo de carga e sem sessão anterior.
