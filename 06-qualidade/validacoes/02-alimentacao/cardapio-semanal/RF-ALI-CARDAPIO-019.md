@@ -86,6 +86,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 A lista de compras acompanha | and | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
 | C06 Dia já vazio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Sem permissão ou semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio019Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 O diário não muda | ios | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
+| C05 A lista de compras acompanha | ios | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
 
 ## 2. Execuções
 

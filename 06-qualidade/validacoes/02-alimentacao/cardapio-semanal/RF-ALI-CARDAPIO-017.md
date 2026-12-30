@@ -83,6 +83,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Cardápio de antes da mudança | and | N/A | N/A — regra do serviço, provada em `ali`; a tela mostra o cardápio como foi guardado | — | — | — |
 | C01 Receita com flexível fica em 1 porção | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C04 Trocar por uma receita com flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio017Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Receita sem flexível continua mudando a porção | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
+| C03 Quando os flexíveis não bastam | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
+| C05 Porção mudada à mão | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
+| C06 Cardápio de antes da mudança | ios | N/A | N/A — regra do serviço, provada em `ali`; a tela mostra o cardápio como foi guardado | — | — | — |
 
 ## 2. Execuções
 

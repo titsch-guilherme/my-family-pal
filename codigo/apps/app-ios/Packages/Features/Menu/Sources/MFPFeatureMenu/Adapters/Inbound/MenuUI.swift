@@ -368,11 +368,11 @@ struct CoveragePanel: View {
                         }
                     }
                     .frame(minHeight: 21)
-                    if let p = r.progress, let label = r.barLabel { MfpProgressBar(label, value: p, showLabel: false).padding(.top, 2) }
+                    if let p = r.progress, let label = r.barLabel { MfpProgressBar(label, value: p, showLabel: false).padding(.top, r.met ? 0 : 2) }
                     if !r.macros.isEmpty { CoverageMacros(macros: r.macros).padding(.top, 4) }
                     if let n = r.note { Note(n).padding(.top, 14) }
                 }
-                .padding(.top, 1)
+                .padding(.top, r.met ? 0 : 1)  // the row of the badge has its own height, 23.6 + 4
             }
         }
     }

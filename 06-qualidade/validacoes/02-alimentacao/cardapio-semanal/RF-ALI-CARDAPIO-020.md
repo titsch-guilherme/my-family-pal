@@ -85,6 +85,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Criar outro depois de descartar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C06 Falha ao descartar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Sem permissão ou semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio020Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 O diário não muda | ios | N/A | N/A — os registros do diário ficam no serviço, que não os toca; provado em `ali` | — | — | — |
+| C04 A lista de compras acompanha | ios | N/A | N/A — a lista de compras é recalculada no serviço; provado em `ali` | — | — | — |
 
 ## 2. Execuções
 
