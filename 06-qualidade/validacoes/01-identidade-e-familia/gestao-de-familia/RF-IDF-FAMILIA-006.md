@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-FAMILIA-011` | `0671181a6632a238` | E2 |
 | Contrato | `codigo/contratos/family/events/MemberRemoved.v1.json` | `c6c9f3e88a6daaef` | E2 |
 | Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `4f1085ed8b7373c0` | E3 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `28a209a29a222f34` | E12 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `4274ed086fc3dbd0` | E13 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -116,6 +116,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` 9b3085db→28a209a2 | C01, C02, C03, C04 | — | E12 |
 | V8 | 2026-12-26 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C04: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E12 |
 | V9 | 2026-12-26 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C04: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E12 |
+| V10 | 2026-12-30 | Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | — | C01: a DIV-2194 só acrescentou ao protótipo a reautenticação de Excluir conta, no próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2194 só acrescentou ao protótipo a reautenticação de Excluir conta, no próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2194 só acrescentou ao protótipo a reautenticação de Excluir conta, no próprio perfil, e os estados deste cenário não mudaram; C04: a DIV-2194 só acrescentou ao protótipo a reautenticação de Excluir conta, no próprio perfil, e os estados deste cenário não mudaram | E13 |
 
 ## 5. Critérios retirados
 
