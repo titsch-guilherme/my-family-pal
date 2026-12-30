@@ -165,14 +165,14 @@ import UIKit
         try await refeicao("cardapio-refeicao-flexivel-marina", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-015] C04 cardapio-refeicao-flexivel-lia")
+    @Test("[RF-ALI-CARDAPIO-015] C05 cardapio-refeicao-flexivel-lia")
     func cardapioRefeicaoFlexivelLia() async throws {
         let m = await MenuWorld(.flexible).adjust(fakeMenuToday, .lunch)
         m.select("lia")
         try await refeicao("cardapio-refeicao-flexivel-lia", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-015] C05 cardapio-trocar-receita")
+    @Test("[RF-ALI-CARDAPIO-015] cardapio-trocar-receita")
     func cardapioTrocarReceita() async throws {
         let m = await MenuWorld(.flexible).adjust(fakeMenuToday, .dinner)
         await m.choose("Salada de grão-de-bico")
@@ -238,7 +238,7 @@ import UIKit
         try await passo("cardapio-montar-completando", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-016] C07 cardapio-montar-resumo")
+    @Test("[RF-ALI-CARDAPIO-016] C08 cardapio-montar-resumo")
     func montarResumo() async throws {
         try await passo("cardapio-montar-resumo", await montagem().keep(semanaMontada).plan(.summary))
     }
