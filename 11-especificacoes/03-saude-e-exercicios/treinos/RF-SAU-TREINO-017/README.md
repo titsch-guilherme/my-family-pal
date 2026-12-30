@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-017
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # RF-SAU-TREINO-017 — Tirar um treino do plano de treino
@@ -19,7 +19,7 @@ Requisito: [RF-SAU-TREINO-017](../../../../01-requisitos-funcionais/03-saude-e-e
 |---|---|---|---|
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-013
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # RF-SAU-EXECUCAO-013 — Carga na unidade do usuário
@@ -18,7 +18,7 @@ Requisito: [RF-SAU-EXECUCAO-013](../../../../01-requisitos-funcionais/03-saude-e
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

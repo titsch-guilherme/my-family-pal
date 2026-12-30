@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-008
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # RF-SAU-EXECUCAO-008 — Salvar ou descartar a sessão e atualizar o treino
@@ -19,7 +19,7 @@ Requisito: [RF-SAU-EXECUCAO-008](../../../../01-requisitos-funcionais/03-saude-e
 |---|---|---|---|
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
