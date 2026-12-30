@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-TREINO-017
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, app-ios, web-app]
+afeta: [servico-saude, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-TREINO-017 Tirar um treino do plano de treino
@@ -17,35 +17,35 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-TREINO-017` | `cf3f62f9b0d8ff52` | E1 |
-| Cenário | `Tirar do plano por estrutura` | `22c41b113f143f2b` | E1 |
-| Cenário | `Tirar do plano semanal` | `7caa6f92d2826b40` | E1 |
-| Cenário | `Último treino do ciclo` | `b45c0657421b327b` | E1 |
-| Cenário | `O próximo continua certo` | `e3593816d4f64289` | E1 |
-| RN | `RN-SAU-TREINO-018` | `863e3333d6428788` | E1 |
-| Contrato | `codigo/contratos/health/commands/RemoveWorkoutFromPlan.v1.json` | `c87348585aa6ae63` | E1 |
-| Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` | E1 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E3 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E3 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-TREINO-017` | `cf3f62f9b0d8ff52` | E1 | — |
+| Cenário | `Tirar do plano por estrutura` | `22c41b113f143f2b` | E1 | — |
+| Cenário | `Tirar do plano semanal` | `7caa6f92d2826b40` | E1 | — |
+| Cenário | `Último treino do ciclo` | `b45c0657421b327b` | E1 | — |
+| Cenário | `O próximo continua certo` | `e3593816d4f64289` | E1 | — |
+| RN | `RN-SAU-TREINO-018` | `863e3333d6428788` | E1 | — |
+| Contrato | `codigo/contratos/health/commands/RemoveWorkoutFromPlan.v1.json` | `c87348585aa6ae63` | E1 | — |
+| Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` | E1 | — |
+| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E8 | ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E3 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -57,16 +57,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Tirar do plano semanal | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Último treino do ciclo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E4 | passou |
 | C04 O próximo continua certo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Tirar do plano por estrutura | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E4 | passou |
-| C02 Tirar do plano semanal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E4 | passou |
-| C03 Último treino do ciclo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E4 | passou |
-| C04 O próximo continua certo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E4 | passou |
-| C01 Tirar do plano por estrutura | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
-| C01 Tirar do plano por estrutura | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Tirar do plano semanal | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Último treino do ciclo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C04 O próximo continua certo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Tirar do plano por estrutura | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E7 | passou |
+| C02 Tirar do plano semanal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E7 | passou |
+| C03 Último treino do ciclo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E7 | passou |
+| C04 O próximo continua certo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E7 | passou |
+| C01 Tirar do plano por estrutura | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
+| C01 Tirar do plano por estrutura | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Tirar do plano semanal | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 Último treino do ciclo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C04 O próximo continua certo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/PlansScreenTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Tirar do plano por estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C01 Tirar do plano por estrutura | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Último treino do ciclo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C04 O próximo continua certo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C02 Tirar do plano semanal | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E5 | passou |
@@ -82,6 +83,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `d26d20c15` | Local (Vitest; capturas no Chromium) | passou | [PR 690](https://github.com/titsch-guilherme/my-family-pal/pull/690); web-app: workouts 403, goals 119, ui-web 135, 47 capturas |
 | E4 | 2026-12-26 | `9ff8eae78` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 810](https://github.com/titsch-guilherme/my-family-pal/pull/810); app-android unit-jvm 882; serviço de saúde 302 e 179, web-app workouts 411 |
 | E5 | 2026-12-26 | `567e81c57` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 319 testes e 240 capturas da tela de treinos |
+| E6 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
+| E7 | 2026-12-30 | `610699a451` | Local (Vitest e capturas no Chromium) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: web-app: workouts 506, goals 180 e ui-web 138, sem falha; capturas refeitas, todas em 97% ou mais |
+| E8 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: 1.219 testes, sem falha; capturas refeitas no PR 1008 |
 
 ## 3. RNF verificados junto
 
@@ -96,6 +100,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-19 | validação inicial | C01, C02, C03, C04 | — | E1 |
 | V2 | 2026-12-25 | só web: Tela `saude-e-exercicios/TreinosPlano` b08667f0→ae9fbef8; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04 | — | E3 |
+| V3 | 2026-12-30 | só web: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03, C04 | — | E7 |
+| V4 | 2026-12-30 | só and: Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01, C02, C03, C04 | — | E8 |
 
 ## 5. Critérios retirados
 

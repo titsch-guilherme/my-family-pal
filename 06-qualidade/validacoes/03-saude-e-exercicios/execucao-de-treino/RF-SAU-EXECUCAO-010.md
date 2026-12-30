@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-EXECUCAO-010
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXECUCAO-010
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-EXECUCAO-010 Sessão guiada de um dependente
@@ -64,8 +64,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Dependente com conta | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C03 Sessões simultâneas na família | ios | mockado (ViewInspector + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao010ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C01 Responsável conduz | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C01 Responsável conduz | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E17 | passou |
 | C02 Dependente com conta | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C03 Sessões simultâneas na família | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
+| C01 Responsável conduz | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/61-responsavel-conduz-o-treino.yaml` | dev | E18 | passou |
+| C01 Responsável conduz | ios | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/61-responsavel-conduz-o-treino.yaml` | dev | E19 | passou |
 
 ## 2. Execuções
 
@@ -89,6 +92,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-28 | `b1b5da2bc8` | Local (JVM, Gradle) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977), sobre a main; app-android: RfSauExecucao010Test 3 e SessionScreenTest 59, sem falha |
 | E15 | 2026-12-28 | `d61ca9f072` | Local (swift test, macOS e simulador) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); app-ios: Workouts 612: a primeira de quatro rodadas teve uma falha de `RfSauExecucao013Tests` (DIV-2444), e as outras três passaram inteiras; no simulador, 138 testes de tela do 03 |
 | E16 | 2026-12-28 | `fdeefaf190` | Dev (Maestro, simulador de iPhone) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); jornadas 03/56 e 03/61 contra dev, no lote que junta os PRs 916, 977, 979 e 987 (`lote/ios-977-979`) |
+| E17 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
+| E18 | 2026-12-30 | `04ea26e46f` | dev (Maestro, emulador Android; app `dev` do `610699a451`) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: jornada `03/61-responsavel-conduz-o-treino`, com o roteiro corrigido (DEC-2590); no `610699a451` ela falhou duas vezes por erro do roteiro |
+| E19 | 2026-12-30 | `610699a451` | dev (Maestro, simulador de iPhone; app `dev` desse commit) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: jornada `03/61-responsavel-conduz-o-treino`; o conserto posterior do roteiro só muda o bloco do Android (DEC-2590) |
 
 ## 3. RNF verificados junto
 
