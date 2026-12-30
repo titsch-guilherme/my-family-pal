@@ -59,6 +59,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Desistir | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario017Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Desistir | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Desistir | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | and |  |  |  |  |  |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web |  |  |  |  |  |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | and |  |  |  |  |  |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web |  |  |  |  |  |
 
 ## 2. Execuções
 
