@@ -48,6 +48,10 @@ internal class MfpTypingRoom {
     fun tooSmall(statusBar: Int, otherField: Int): Boolean =
         action > 0 && frame > 0 && statusBar + (topBars.values.maxOrNull() ?: 0) + (field ?: otherField) + action > frame
 
+    /** What the top bar and the field alone need beyond the frame. */
+    fun lacking(statusBar: Int, otherField: Int): Int =
+        (statusBar + (topBars.values.maxOrNull() ?: 0) + (field ?: otherField) - frame).coerceAtLeast(0)
+
     fun heights(part: MfpFixedPart) = if (part == MfpFixedPart.TopBar) topBars else actions
 }
 
@@ -92,13 +96,14 @@ internal fun Modifier.mfpTypingRoom(room: MfpTypingRoom): Modifier {
     // Read here: the action changes height while the screen is measured (the rest leaves the footer), and a height read
     // only inside `layout` would stay the old one.
     val action = room.action
+    val lacking = room.lacking(WindowInsets.statusBars.getTop(density), otherField)
     return measured
         // The screen scrolls below the status bar, not behind its icons.
         .windowInsetsPadding(WindowInsets.statusBars)
         .verticalScroll(scroll)
         .layout { measurable, constraints ->
             // The scroll keeps the visible height as the minimum.
-            val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, constraints.minHeight + action))
+            val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, constraints.minHeight + action + lacking))
             layout(placeable.width, placeable.height) { placeable.place(0, 0) }
         }
 }
