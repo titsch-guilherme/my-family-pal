@@ -410,7 +410,7 @@ import XCTest
         Self.save(XCUIScreen.main.screenshot(), as: id)
     }
 
-    private static func save(_ screenshot: XCUIScreenshot, as id: String) {
+    static func save(_ screenshot: XCUIScreenshot, as id: String) {
         guard let folder = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"] else { return }
         let url = URL(fileURLWithPath: folder).appendingPathComponent("ios-\(id)-compact.png")
         try? screenshot.pngRepresentation.write(to: url)
