@@ -63,10 +63,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | and |  |  |  |  |  |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | mockado (Testing Library + gateway em memória) | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; aviso único de restrição (DIV-2472) e textos no singular (DIV-2475); suíte `foods` do web-app 356 de 356 |
+| E4 | 2026-12-30 | `d782723da1` | dev | passou | PR titsch-guilherme/my-family-pal#1034; site e API de dev (entrega `3ed54d8f`): jornada web `05-dieta-e-alergias` passou inteira, com o C03 e o C04 (DEC-2592) |
 
 ## 3. RNF verificados junto
 
