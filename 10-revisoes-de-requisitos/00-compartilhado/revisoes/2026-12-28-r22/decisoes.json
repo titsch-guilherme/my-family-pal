@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-28-r22",
+  "gerado_em": "2026-12-28T12:24:12",
+  "exportado_em": "2026-12-28T12:30:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "\"aprovado\" (mensagem na thread, 2026-12-28 12:30 UTC), sobre a página \"Avisos e teclado: aprovar textos\", com as opções recomendadas",
+  "itens": {
+    "RF:RF-APP-TELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dcec5d0a4b92baa9",
+      "tipo": "RF",
+      "id": "RF-APP-TELA-001",
+      "titulo": "Teclado aberto: campo e ação principal visíveis"
+    },
+    "CAP:teclado-e-folhas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dd508dd54099fa0a",
+      "tipo": "CAP",
+      "id": "CAP-APP-TELA",
+      "titulo": "teclado-e-folhas"
+    },
+    "CT:RF-APP-TELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a0366d3d636a7b0a",
+      "tipo": "CT",
+      "id": "RF-APP-TELA-001 · casos de teste",
+      "titulo": "Teclado aberto: campo e ação principal visíveis"
+    }
+  }
+}

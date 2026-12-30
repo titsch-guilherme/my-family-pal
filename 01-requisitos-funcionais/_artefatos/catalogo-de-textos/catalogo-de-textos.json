@@ -6596,6 +6596,33 @@
         "web:foods"
       ]
     },
+    "addFood.restrictionListTitle": {
+      "en-US": "Check {count} items",
+      "pt-BR": "Atenção a {count} itens",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.restrictionListTitleOne": {
+      "en-US": "Check 1 item",
+      "pt-BR": "Atenção a 1 item",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.restrictionListConfirm": {
+      "en-US": "The warning doesn't stop you: log the {total} items anyway?",
+      "pt-BR": "O aviso não impede: registrar os {total} itens mesmo assim?",
+      "parametros": [
+        "total"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
     "addFood.scanTitle": {
       "en-US": "Scan barcode",
       "pt-BR": "Ler código de barras",

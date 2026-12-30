@@ -194,6 +194,70 @@
    "como_chegar": "AdicionarAlimento, estado `escolhidos` do protótipo: Vários escolhidos de uma vez"
   },
   {
+   "id": "adicionar-alimento-aviso-varios",
+   "tela": "AdicionarAlimento",
+   "estado": "avisoVarios",
+   "rfs": [
+    "RF-ALI-DIARIO-017",
+    "RF-ALI-RESTRICAO-005"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-017:C03",
+    "RF-ALI-DIARIO-017:C04"
+   ],
+   "descricao": "Vários itens com restrição: um aviso só, com a lista",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Favoritos"
+     },
+     {
+      "clicar": "Escolher Iogurte natural integral"
+     },
+     {
+      "clicar": "Escolher Granola"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "curry"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": "Escolher Frango ao curry com arroz"
+     },
+     {
+      "clicar": "Escolhidos (3)"
+     },
+     {
+      "clicar": "Registrar 3 itens"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `avisoVarios` do protótipo: três itens escolhidos, dois com leite, e \"Registrar 3 itens\""
+  },
+  {
    "id": "adicionar-alimento-descartar",
    "tela": "AdicionarAlimento",
    "estado": "descartar",
@@ -5207,6 +5271,74 @@
    "como_chegar": "Diario, estado `trocarItem` do protótipo: troca de um item com a quantidade que mantém as calorias"
   },
   {
+   "id": "diario-aviso-planejado",
+   "tela": "Diario",
+   "estado": "avisoPlanejado",
+   "rfs": [
+    "RF-ALI-DIARIO-006",
+    "RF-ALI-RESTRICAO-005"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-006:C07"
+   ],
+   "descricao": "Comi o planejado com restrição: um aviso só, antes de gravar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary?persona=dois-planejados",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Trocar Omelete de legumes"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "strogonoff"
+      }
+     },
+     {
+      "pausa": 1200
+     },
+     {
+      "clicar": {
+       "texto": "Strogonoff leve de frango"
+      }
+     },
+     {
+      "pausa": 1000
+     },
+     {
+      "clicar": "Registrar tudo"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `avisoPlanejado` do protótipo: omelete trocada pelo strogonoff, que tem leite, e \"Registrar tudo\" (persona `dois-planejados` no web local)"
+  },
+  {
    "id": "diario-comi-planejado",
    "tela": "Diario",
    "estado": "comiPlanejado",
@@ -5879,6 +6011,15 @@
       "clicar": "Registrar tudo"
      },
      {
+      "pausa": 500
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
+     },
+     {
       "pausa": 6500
      },
      {
@@ -5922,6 +6063,15 @@
      },
      {
       "clicar": "Registrar tudo"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
      },
      {
       "pausa": 6500
@@ -5983,6 +6133,15 @@
       "clicar": "Registrar tudo"
      },
      {
+      "pausa": 500
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
+     },
+     {
       "pausa": 6500
      },
      {
@@ -6025,6 +6184,15 @@
      },
      {
       "clicar": "Registrar tudo"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
      },
      {
       "pausa": 6500

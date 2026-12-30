@@ -44,6 +44,7 @@ import { baseAmountText, kcal, mealName, measureLabel, quantityText } from './di
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
 import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
+import { RestrictionDialog, conflictOf, useRestrictionCheck } from './restriction-check.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, useRestrictions } from './use-diary.ts';
 
 type Tab = 'recent' | 'favorites' | 'chosen';
@@ -182,7 +183,7 @@ export function AddFoodPage() {
   const action = useFoodAction();
   const diary = useFoodDiary(context?.familyId, memberId, date);
   const quick = useQuickItems(context?.familyId, memberId);
-  // Read here so that "Quanto?" opens with it.
+  // Read here so that "Quanto?" and "Registrar N itens" have it at hand.
   useRestrictions(context?.familyId, memberId);
   useFoodUnits();
   const [meal, setMeal] = useState<Meal>(initialMeal);
@@ -200,6 +201,11 @@ export function AddFoodPage() {
   const [detail, setDetail] = useState<Chosen | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
+  const memberName = params.member?.displayName ?? context?.memberNames[memberId] ?? '';
+  const check = useRestrictionCheck(context, memberId, memberName);
+  const { cancel: cancelCheck } = check;
+  // What was asked to be logged changed: the answer still on its way is not about it any more.
+  useEffect(() => cancelCheck(), [cancelCheck, chosen, meal, date, memberId, detail]);
   const diaryLink = `${routes.diary.root()}${params.query()}`;
   const createLink = (root: string) => `${root}/new${params.query({ from: 'diary', meal })}`;
   // Opened from a recipe ("Registrar no diário"): its "Quanto?" opens with 1 serving.
@@ -255,7 +261,6 @@ export function AddFoodPage() {
     );
   }
 
-  const memberName = params.member?.displayName ?? context.memberNames[memberId] ?? '';
   const isChosen = (key: string) => chosen.some((c) => c.key === key);
   const toggle = (c: Chosen) => setChosen((list) => (list.some((x) => x.key === c.key) ? list.filter((x) => x.key !== c.key) : [...list, c]));
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
@@ -474,7 +479,7 @@ export function AddFoodPage() {
   const dock =
     chosen.length > 0 ? (
       <ActionDock className="mfp-nutri-action-dock">
-        <Button size="lg" busy={action.busy} onClick={() => void log(chosen)}>
+        <Button size="lg" busy={action.busy || check.reading} onClick={() => void check.ask(chosen, () => void log(chosen))}>
           {t.addFood.logCount(String(chosen.length))}
         </Button>
       </ActionDock>
@@ -511,6 +516,7 @@ export function AddFoodPage() {
       dock={dock}
       overlays={
         <>
+          {check.dialog}
           <Sheet open={createOpen} title={t.addFood.createWhat} onClose={() => setCreateOpen(false)} closeLabel={t.common.close}>
             <ul className="mfp-list">
               <li>
@@ -552,6 +558,11 @@ export function AddFoodPage() {
         <Chip mode="action" icon={<BoltIcon />} onClick={() => void navigate(`${routes.diary.root()}/quick${params.query({ meal })}`)}>{t.addFood.quickCalories}</Chip>
         {context.canEdit ? <Chip mode="action" icon={<ChipPlusIcon />} onClick={() => setCreateOpen(true)}>{t.addFood.create}</Chip> : null}
       </div>
+      {check.unread ? (
+        <Banner tone="danger" role="alert">
+          {t.common.loadError}
+        </Banner>
+      ) : null}
       {action.error && !detail ? (
         <Banner tone="danger" role="alert">
           {commandErrorText(action.error)}
@@ -581,7 +592,6 @@ function HowMuchScreen(props: {
   const { item, memberName } = props;
   const { context, memberId } = useDiaryParams();
   const own = useRestrictions(context?.familyId, memberId);
-  const excluded = own.data?.excludedAllergens ?? [];
   const food = useFood(item.kind === 'food' ? context : null, item.kind === 'food' ? item.id : '');
   // The search brings a recipe without its ingredients.
   const recipe = useRecipeHit(item.kind === 'recipe' ? context : null, item.kind === 'recipe' ? item.id : '');
@@ -620,13 +630,7 @@ function HowMuchScreen(props: {
   const adjusted = ingredientAmounts.length > 0;
   const values = dish && q !== null && adjusted ? dishValues(dish) : scale(unitValues, q ?? 0);
   // An item of "Recentes" and "Favoritos" brings no allergens: they are in the recipe or the food itself.
-  const conflicts = (food.data?.allergens ?? recipe.data?.allergens ?? item.allergens ?? []).filter((a) => excluded.includes(a));
-  // One warning per allergen, with the member's restriction (DEC-740, DIV-302): the banner and the confirmation title.
-  const warnings = conflicts.map((a) => {
-    const restriction = restrictionOf(a, own.data?.restrictions ?? []);
-    const name = lower(allergenName(a));
-    return { allergen: a, text: t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, memberName) };
-  });
+  const conflict = conflictOf(item.name, food.data ?? recipe.data ?? item, own.data, memberName);
   const { ingredientAmounts: _before, ...plainItem } = item;
   const next = (): Chosen => ({
     ...plainItem,
@@ -654,7 +658,7 @@ function HowMuchScreen(props: {
     // An item deleted meanwhile has nothing to warn about: the service answers for it.
     const deleted = /-not-found$/.test(errorCode(source.error) ?? '');
     if (!own.data || (!source.data && !deleted)) setUnread(true);
-    else if (conflicts.length > 0) setConfirm(true);
+    else if (conflict.reasons.length > 0) setConfirm(true);
     else props.onLog(next());
   });
   const plain = plainMeasureBase(measure?.measureId);
@@ -665,7 +669,7 @@ function HowMuchScreen(props: {
       : t.foods.measureLine(num(q ?? item.quantity, 2), measureLabel(item.measureName, q ?? item.quantity));
   const split = !adjusted && food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
   // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.
-  const recipeConflict = item.kind === 'recipe' && item.servings && conflicts.length > 0 ? conflicts[0]! : null;
+  const recipeConflict = item.kind === 'recipe' && item.servings && conflict.allergens.length > 0 ? conflict.allergens[0]! : null;
   const recipeRestriction = recipeConflict ? restrictionOf(recipeConflict, own.data?.restrictions ?? []) : undefined;
   const note =
     item.kind === 'recipe'
@@ -711,29 +715,17 @@ function HowMuchScreen(props: {
       topBar={topBar}
       dock={dock}
       overlays={
-        <Dialog
-          open={confirm}
-          alert
-          // Prototype AdicionarAlimento `aviso`: the warning as the title, the question below.
-          title={warnings.map((w) => w.text).join(' ')}
-          body={t.addFood.restrictionConfirm(item.name, lower(joinNames(conflicts.map(allergenName))))}
-          onClose={() => setConfirm(false)}
-          actions={
-            <>
-              <Button variant="text" onClick={() => setConfirm(false)}>
-                {t.common.cancel}
-              </Button>
-              <Button
-                onClick={() => {
-                  setConfirm(false);
-                  props.onLog(next());
-                }}
-              >
-                {t.nutrition.log}
-              </Button>
-            </>
-          }
-        />
+        confirm ? (
+          <RestrictionDialog
+            conflicts={[conflict]}
+            total={1}
+            onCancel={() => setConfirm(false)}
+            onLog={() => {
+              setConfirm(false);
+              props.onLog(next());
+            }}
+          />
+        ) : null
       }
     >
       <div className="mfp-nutri-stack">
@@ -756,9 +748,9 @@ function HowMuchScreen(props: {
           </IconButton>
         </div>
         {!recipeConflict
-          ? warnings.map((w) => (
-              <Banner key={w.allergen} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
-                {w.text}
+          ? conflict.reasons.map((reason) => (
+              <Banner key={reason} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
+                {reason}
               </Banner>
             ))
           : null}
