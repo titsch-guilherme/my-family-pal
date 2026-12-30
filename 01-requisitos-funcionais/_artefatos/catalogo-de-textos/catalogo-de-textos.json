@@ -6597,20 +6597,22 @@
       ]
     },
     "addFood.restrictionListTitle": {
-      "en-US": "Check {n} items",
-      "pt-BR": "Atenção a {n} itens",
+      "en-US": "Check {count} items",
+      "pt-BR": "Atenção a {count} itens",
       "parametros": [
-        "n"
+        "count"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "addFood.restrictionListTitleOne": {
       "en-US": "Check 1 item",
       "pt-BR": "Atenção a 1 item",
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "addFood.restrictionListConfirm": {
@@ -6620,7 +6622,8 @@
         "total"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ]
     },
     "addFood.scanTitle": {
