@@ -3,10 +3,10 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "87ebfbf9dcef7743",
+    "TELA:AdicionarAlimento": "1fa0e0864918bec6",
     "TELA:Alimentos": "b1a25b5eb2768f37",
     "TELA:Cardapio": "fe2cd69d1c95735e",
-    "TELA:Diario": "de63d9f57db6668c",
+    "TELA:Diario": "ebfcd19549e7b9ee",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "ddfe0cb13628b140",
     "TELA:Restricoes": "291913cf9d8d80a7",
@@ -16338,6 +16338,24 @@
       "sha": "34d133dcbf",
       "de": "cc820347058debfc",
       "para": "abb624fdbdd5fe99"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-2544",
+      "em": "2026-12-30T18:26:24",
+      "sha": "6482a9c46",
+      "de": "87ebfbf9dcef7743",
+      "para": "1fa0e0864918bec6"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-2544",
+      "em": "2026-12-30T18:26:26",
+      "sha": "6482a9c46",
+      "de": "de63d9f57db6668c",
+      "para": "ebfcd19549e7b9ee"
     }
   ]
 }
