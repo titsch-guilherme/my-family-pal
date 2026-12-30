@@ -1,14 +1,14 @@
 ---
 id: ADR-0095
-status: proposto
-deriva_de: [DEC-2530, ADR-0024, ADR-0052, DEC-1001, DEC-1004, 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-SEG-015, RNF-AGENTE-CUSTOS-001 a -003), 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade (RNF-PRIV-009)]
+status: aprovado
+deriva_de: [DEC-2530, DEC-2531, ADR-0024, ADR-0052, DEC-1001, DEC-1004, 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-SEG-015, RNF-AGENTE-CUSTOS-001 a -003), 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade (RNF-PRIV-009)]
 afeta: [api-agente, codigo/infra]
 atualizado: 2026-12-30
 ---
 
 # ADR-0095 — Modelo do assistente pela API da Anthropic, com a identidade da função e o filtro do Bedrock à parte
 
-> A direção é do responsável (`DEC-2530`): API direta da Anthropic, só em `dev`. O desenho abaixo aguarda a revisão dele. Nada está ligado: `dev` segue configurado no Bedrock até a conta da Anthropic existir.
+> A direção é do responsável (`DEC-2530`): API direta da Anthropic, só em `dev`. O desenho abaixo foi aprovado por ele em 2026-12-30 (`DEC-2531`). Nada está ligado: `dev` segue configurado no Bedrock até a conta da Anthropic existir.
 
 ## Contexto
 
@@ -17,7 +17,7 @@ atualizado: 2026-12-30
 - O filtro de conteúdo (Bedrock Guardrails) funciona na mesma conta quando é chamado à parte, por `ApplyGuardrail`.
 - O modelo escolhido, Claude Haiku 5.5, é o mesmo nos dois provedores.
 
-## Decisão (proposta)
+## Decisão
 
 1. **O provedor é configuração.** `MODEL_PROVIDER` aceita `bedrock` e `anthropic`. A porta do modelo e o laço (ADR-0052) não mudam: entra um adaptador para a Messages API ao lado do adaptador da Converse. Voltar ao Bedrock é trocar a configuração do ambiente.
 2. **Sem chave guardada.** A função pede à AWS um token assinado que diz qual é a sua role (`sts:GetWebIdentityToken`) e o troca na Anthropic por um token curto (*Workload Identity Federation*). A role só pode pedir token para `https://api.anthropic.com`, e a regra na Anthropic aceita só a role do chat daquele ambiente. Os quatro ids da conta da Anthropic ficam na configuração; não são segredo.
