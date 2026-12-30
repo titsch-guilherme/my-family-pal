@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -44,9 +45,9 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFoodBadge
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpList
-import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
@@ -264,12 +265,12 @@ private fun MenuMealsPanel(food: FoodDetail, onOpen: (() -> Unit)?) {
 
 /** Surface block of the detail (mfp-nutri-panel): 16 dp corners, 1 dp border around the 16 dp padding, gap 12. */
 @Composable
-internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun Panel(modifier: Modifier = Modifier, gap: Dp = 12.dp, content: @Composable ColumnScope.() -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(17.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(gap),
         content = content,
     )
 }

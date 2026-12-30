@@ -3,10 +3,10 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "87ebfbf9dcef7743",
+    "TELA:AdicionarAlimento": "1fa0e0864918bec6",
     "TELA:Alimentos": "b1a25b5eb2768f37",
     "TELA:Cardapio": "fe2cd69d1c95735e",
-    "TELA:Diario": "de63d9f57db6668c",
+    "TELA:Diario": "ebfcd19549e7b9ee",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "ddfe0cb13628b140",
     "TELA:Restricoes": "291913cf9d8d80a7",
@@ -93,7 +93,7 @@
     "TEXTO:diary.mealOfRecommended": "7d9fe3b52839ab3c",
     "TEXTO:diary.mealTotal": "ba41374220b654b7",
     "TEXTO:diary.memberLogged": "64414e453c1a6301",
-    "TEXTO:diary.nextDay": "1024eed68a1604ac",
+    "TEXTO:diary.nextDay": "280b3e31102b68f2",
     "TEXTO:diary.noMenuForDay": "2c2ec81ea407f1d6",
     "TEXTO:diary.now": "1e64f162a356e741",
     "TEXTO:diary.nutrientsToday": "716b952e9a0f3fcf",
@@ -181,8 +181,8 @@
     "TEXTO:menu.generate": "7ef3c947a449bbb9",
     "TEXTO:menu.generateAction": "aae186edbe7bd464",
     "TEXTO:menu.generateBody": "26eff36797a9833a",
-    "TEXTO:menu.generating": "278b5ebb2d851d6f",
-    "TEXTO:menu.generatingBody": "dfce8820c52e3269",
+    "TEXTO:menu.generating": "ab5905b428d89ee1",
+    "TEXTO:menu.generatingBody": "8e2b420f72c4e609",
     "TEXTO:menu.generatingTitle": "c3cb5f2a311c5001",
     "TEXTO:menu.includeLateSnack": "1defbfdd96fcd285",
     "TEXTO:menu.leaveEmpty": "0d8c5fabfc8bd397",
@@ -218,13 +218,13 @@
     "TEXTO:nav.diary": "08c95d64b5c590a0",
     "TEXTO:nav.foods": "5f32fc6a6ff3e073",
     "TEXTO:nav.menu": "b70946e85a1c0e85",
-    "TEXTO:nav.recipes": "3063abaa37cb5e20",
+    "TEXTO:nav.recipes": "f5270325693a55c5",
     "TEXTO:nutrition.add": "d9416720fd393955",
     "TEXTO:nutrition.afternoonSnack": "82e6c21630999a05",
     "TEXTO:nutrition.allergensMissing": "7bf6fcc124febdec",
     "TEXTO:nutrition.breakfast": "e6973103ecf78f7e",
     "TEXTO:nutrition.calories": "2c10f9e36af4c669",
-    "TEXTO:nutrition.carbs": "9555eccec4339569",
+    "TEXTO:nutrition.carbs": "be4223a98860cbfb",
     "TEXTO:nutrition.contains": "6a1e8e6dadeb5ff0",
     "TEXTO:nutrition.delete": "87ad432a55dce699",
     "TEXTO:nutrition.deleteNamed": "d57eacf4e154b05f",
@@ -232,7 +232,7 @@
     "TEXTO:nutrition.edit": "ab12a612c225f260",
     "TEXTO:nutrition.facts": "69cf93f969de0311",
     "TEXTO:nutrition.factsPer": "493c85401cc4c30d",
-    "TEXTO:nutrition.fat": "78a7d84a51e96e57",
+    "TEXTO:nutrition.fat": "7596c97f54f98cb8",
     "TEXTO:nutrition.kcalPerServing": "2a7f9ef464b28ecf",
     "TEXTO:nutrition.lateSnack": "6b93d0052744b825",
     "TEXTO:nutrition.log": "9743c88b7e1fffa8",
@@ -244,14 +244,14 @@
     "TEXTO:nutrition.moreActions": "6379012c4617786c",
     "TEXTO:nutrition.name": "85836c93408206cb",
     "TEXTO:nutrition.optional": "6871250f4fb9f8ca",
-    "TEXTO:nutrition.protein": "4852f743835747e9",
+    "TEXTO:nutrition.protein": "28d08528e38c97a0",
     "TEXTO:nutrition.recipe": "c32e691c18a594f3",
     "TEXTO:nutrition.restrictionWarning": "cc24fc0af60c0e35",
     "TEXTO:nutrition.saturated": "7e09624c5d09a9f4",
     "TEXTO:nutrition.serving": "c5a59eb5eceeb0a6",
     "TEXTO:nutrition.servings": "4bf98b256bd4d658",
     "TEXTO:nutrition.splitLabel": "873be6317eb61cf7",
-    "TEXTO:nutrition.today": "99936a6b4f013fc6",
+    "TEXTO:nutrition.today": "5872c847dc04b8d4",
     "TEXTO:nutrition.tomorrow": "1c24387b6122c330",
     "TEXTO:nutrition.undo": "89a9379e6bade9ca",
     "TEXTO:nutrition.unsaturated": "9769b276d7b04875",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "416c9fd11bfbcafe",
+    "ROTEIRO": "7c3ed3527bb57520",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -452,10 +452,10 @@
     "TEXTO:menu.noTargetsBody": "210f87294ad79cc7",
     "TEXTO:menu.noTargetsTitle": "e5e5471850758bb6",
     "TEXTO:menu.openWeek": "c27141e39f3d237d",
-    "TEXTO:menu.rangeSameMonth": "6181a623cebbfe35",
+    "TEXTO:menu.rangeSameMonth": "b6fa507155372096",
     "TEXTO:menu.rangeShortSameMonth": "fdf1c437d8dd0240",
     "TEXTO:menu.rangeShortTwoMonths": "fe02e32da3865f73",
-    "TEXTO:menu.rangeTwoMonths": "1757823af13ba70e",
+    "TEXTO:menu.rangeTwoMonths": "85addec90cc43251",
     "TEXTO:menu.repeatInDaysPlural": "3bf78587c8cd4bfd",
     "TEXTO:menu.repeatedRecipes": "714a1e9bd4a1ec76",
     "TEXTO:menu.replace": "e53d2c9b8c1ad2da",
@@ -551,7 +551,7 @@
     "TEXTO:menu.guide.calculate": "8027c05dcf49cad8",
     "TEXTO:menu.guide.calculateFor": "f7bb4b42e0403310",
     "TEXTO:menu.guide.dismiss": "8d5583c7e9d8b8bc",
-    "TEXTO:menu.guide.doneStep": "832e0b493a7920cd",
+    "TEXTO:menu.guide.doneStep": "a399f87c747cf686",
     "TEXTO:menu.guide.overline": "94d3430d7914a62f",
     "TEXTO:menu.guide.progress": "47500c2192863d85",
     "TEXTO:menu.guide.progressLabel": "a6b49ac01d0ef6aa",
@@ -566,7 +566,7 @@
     "TEXTO:diary.logAll": "f46735ff052e8bdf",
     "TEXTO:diary.plannedSheetTitle": "01b0c8d655dc0057",
     "TEXTO:diary.servingsInvalid": "a2467f6ebdc3a1d2",
-    "TEXTO:diary.swap": "34d194faaa49b441",
+    "TEXTO:diary.swap": "9df0e3d08af68bfa",
     "TEXTO:diary.swapFor": "1dec911f760fef61",
     "TEXTO:diary.swapSuggested": "fe596f96ae34ae59",
     "TEXTO:nutrition.fluidOunces": "9fd8d2232f634754",
@@ -583,7 +583,7 @@
     "TEXTO:foods.menuMealsTitle": "838f1fdd320871f9",
     "TEXTO:menu.foodPerServing": "d1cab0f9cfb52edd",
     "TEXTO:menu.closeWarning": "55d4e25d7733e38c",
-    "TEXTO:menu.fewerWarnings": "67d625146faf8354",
+    "TEXTO:menu.fewerWarnings": "1a174f21bd070538",
     "TEXTO:menu.moreWarnings": "e2aa4461704cdcfe",
     "TEXTO:menu.oneMoreWarning": "cdfe684acf6e8cc6",
     "TELA:ListaDeCompras": "390266441cad9a22",
@@ -650,7 +650,7 @@
     "TEXTO:menu.flexibleFor": "ef4436f7f597d8ec",
     "TEXTO:menu.flexibleHint": "265aa7581a2d185e",
     "TEXTO:menu.flexibleInRecipe": "522399085721f168",
-    "TEXTO:menu.flexibleIngredients": "41ecc5b55c9c559b",
+    "TEXTO:menu.flexibleIngredients": "93bffb578d5c9339",
     "TEXTO:menu.flexibleInvalid": "aff8ed15960f0a95",
     "TEXTO:menu.flexibleTotal": "097e08a55b06ff4d",
     "TEXTO:menu.ownAmounts": "868a68bd8c777159",
@@ -659,132 +659,132 @@
     "TEXTO:menu.macroMet": "d3ce2e9b8adf1892",
     "TEXTO:menu.targetMet": "738df6e09561f641",
     "TEXTO:foods.compositeServingsHelp": "5f0924200b4aadca",
-    "TEXTO:diary.amountOfIngredient": "e3d4f39f83daa7ef",
-    "TEXTO:diary.backToRecipe": "38c47ffd1e0f83c0",
-    "TEXTO:diary.ingredientChanged": "940d69a0fd9f6e48",
-    "TEXTO:diary.ingredientMissing": "0941ae7dcc865085",
-    "TEXTO:diary.ingredientsChanged": "33b74407fcbc3440",
-    "TEXTO:diary.keepOneIngredient": "8a15b957f285cfa6",
-    "TEXTO:diary.moreIngredient": "3e7e4716c8c21e89",
-    "TEXTO:diary.moreIngredients": "4623c6581127ce46",
-    "TEXTO:diary.notUsed": "7de11c9c2273dd59",
-    "TEXTO:diary.onlyThisEntry": "8a00322b021d6b54",
-    "TEXTO:diary.otherIngredients": "13c8aba235e32b3b",
-    "TEXTO:diary.plannedForMember": "91966cda95a14730",
-    "TEXTO:diary.plannedForYou": "73e827593c201b4d",
-    "TEXTO:diary.uncheckDishInstead": "feb26254a0ffd468",
-    "TEXTO:diary.withoutIngredients": "94d79aff486d5ae8",
-    "TEXTO:menu.barValue": "f8ede4fb17f2edb5",
-    "TEXTO:menu.foodInUnit": "e7f8b689280dd775",
-    "TEXTO:menu.inRecipe": "dad0be0409f8c73a",
-    "TEXTO:menu.kcalAmount": "5e7215248d7511f0",
-    "TEXTO:menu.notIncluded": "35311ca42827bb4e",
+    "TEXTO:diary.amountOfIngredient": "a4fe00dc3d33d081",
+    "TEXTO:diary.backToRecipe": "67820502b8591e8b",
+    "TEXTO:diary.ingredientChanged": "6de092a4494a8d21",
+    "TEXTO:diary.ingredientMissing": "ae54da4046149ba2",
+    "TEXTO:diary.ingredientsChanged": "d7bc578afdaf902e",
+    "TEXTO:diary.keepOneIngredient": "7c26d57eb0be1421",
+    "TEXTO:diary.moreIngredient": "4e5f94e85d19a6c9",
+    "TEXTO:diary.moreIngredients": "392ed0b3a4178c92",
+    "TEXTO:diary.notUsed": "d957f8461fe85540",
+    "TEXTO:diary.onlyThisEntry": "c8aa46d959960421",
+    "TEXTO:diary.otherIngredients": "ce34da08040ad3b0",
+    "TEXTO:diary.plannedForMember": "4648f26f610a3966",
+    "TEXTO:diary.plannedForYou": "a00b237d66483fb6",
+    "TEXTO:diary.uncheckDishInstead": "705df1d630e16a1a",
+    "TEXTO:diary.withoutIngredients": "35ba7a68cfe0596a",
+    "TEXTO:menu.barValue": "4f5036bdad3545e4",
+    "TEXTO:menu.foodInUnit": "f635b316db27e072",
+    "TEXTO:menu.inRecipe": "65afaa936bd46b71",
+    "TEXTO:menu.kcalAmount": "25f9e5b6b9395e76",
+    "TEXTO:menu.notIncluded": "abb624fdbdd5fe99",
     "TEXTO:menu.adjustFor": "e43f255ef0f22e33",
     "TEXTO:menu.backToCalculated": "c183191eb0bc5038",
-    "TEXTO:menu.chooseMeal": "6b6791bce345c3c8",
-    "TEXTO:menu.chooseMealNamed": "692c2194c684559e",
-    "TEXTO:menu.clearDay": "de5c468c7689ff85",
-    "TEXTO:menu.clearDayBody": "ac670e09fa9c745d",
-    "TEXTO:menu.clearDayBodyOne": "af6bc30f99637f30",
-    "TEXTO:menu.clearDayHint": "83dd02c677ed3cd6",
-    "TEXTO:menu.clearDayHintOne": "7907294d79338f3d",
-    "TEXTO:menu.clearDayTitle": "9d192588515a2250",
-    "TEXTO:menu.clearNamedDay": "69eb41ff6f1d28ff",
-    "TEXTO:menu.dayCleared": "a66bc66661f6ac25",
+    "TEXTO:menu.chooseMeal": "9b8e30afe3b59548",
+    "TEXTO:menu.chooseMealNamed": "cbbdd516bf8cf51b",
+    "TEXTO:menu.clearDay": "31afe2be73a70575",
+    "TEXTO:menu.clearDayBody": "f5474f4c05b878c6",
+    "TEXTO:menu.clearDayBodyOne": "b0e124715f5ba6af",
+    "TEXTO:menu.clearDayHint": "0446cda816842721",
+    "TEXTO:menu.clearDayHintOne": "ec9c9515d76a4b96",
+    "TEXTO:menu.clearDayTitle": "91483e761652e261",
+    "TEXTO:menu.clearNamedDay": "346a7604d20cccfb",
+    "TEXTO:menu.dayCleared": "1dc153b99ffc3eaf",
     "TEXTO:menu.dayImpact": "8233acc45c54ca1e",
     "TEXTO:menu.dayOfMember": "a339bc79431460c8",
     "TEXTO:menu.dayTotalKcal": "0c05901f7f09e9ec",
-    "TEXTO:menu.discard": "08244c574ecf099f",
-    "TEXTO:menu.discardBody": "930494ebafd7bf5d",
-    "TEXTO:menu.discardMenu": "8dd46d9aaaacca37",
-    "TEXTO:menu.discardMenuHint": "78778c447264e375",
-    "TEXTO:menu.discardTitle": "f7c6cb196c4c1c34",
-    "TEXTO:menu.discarded": "aa26d61d8cc0b2f6",
+    "TEXTO:menu.discard": "180b1a3daca96ac8",
+    "TEXTO:menu.discardBody": "e807ab9fdd376716",
+    "TEXTO:menu.discardMenu": "fa35d81940590b80",
+    "TEXTO:menu.discardMenuHint": "00ed7ff7a01e9af6",
+    "TEXTO:menu.discardTitle": "22ba910353f480dc",
+    "TEXTO:menu.discarded": "18d582e56c8b2f22",
     "TEXTO:menu.dragToSee": "07d805ccfd43d02c",
-    "TEXTO:menu.emptyMealBody": "9b1e9283369fad35",
-    "TEXTO:menu.emptyMealTitle": "620c87469255813a",
-    "TEXTO:menu.emptyMealsBody": "e5d88883a53e0ae1",
-    "TEXTO:menu.emptyMealsTitle": "eb975ccf047ca913",
+    "TEXTO:menu.emptyMealBody": "a1def040bad10e18",
+    "TEXTO:menu.emptyMealTitle": "c8a790eba5bab117",
+    "TEXTO:menu.emptyMealsBody": "50287af9403c137c",
+    "TEXTO:menu.emptyMealsTitle": "cbd7b27b189d3dbb",
     "TEXTO:menu.kcalChange": "c19ee30be4cc3fe2",
-    "TEXTO:menu.noMeal": "0fa1dde774e0eb6a",
+    "TEXTO:menu.noMeal": "afa0e0d8909ba7e8",
     "TEXTO:menu.noTargetTotal": "631e48e700addc90",
     "TEXTO:menu.othersFollow": "4865f2ee045a7aa5",
-    "TEXTO:menu.plan.allTitle": "5d13d01266202c68",
-    "TEXTO:menu.plan.begin": "03a8dd47ebb31877",
-    "TEXTO:menu.plan.best": "8673f85833498190",
-    "TEXTO:menu.plan.changeBody": "57a73444e2661ec2",
-    "TEXTO:menu.plan.changeDay": "8fae075e4087eeb6",
-    "TEXTO:menu.plan.changeTitle": "c158b7f8ad82b939",
-    "TEXTO:menu.plan.complete": "15e45d1f7a0b4ddf",
-    "TEXTO:menu.plan.considered": "a9b2adb8b7aa7934",
-    "TEXTO:menu.plan.containsFor": "0f6c195185173780",
-    "TEXTO:menu.plan.continue": "2328b2e017a9c31e",
-    "TEXTO:menu.plan.copyDay": "43d36f50a06eccce",
-    "TEXTO:menu.plan.copyDayHint": "92e940624c856c17",
-    "TEXTO:menu.plan.copyFor": "6517dafa3e0240c8",
-    "TEXTO:menu.plan.copyFrom": "a71c78f350dfc255",
-    "TEXTO:menu.plan.create": "10a195f198a2439c",
-    "TEXTO:menu.plan.created": "2e372cd83a0f19af",
-    "TEXTO:menu.plan.currentDay": "6fd9b91793c86ff6",
-    "TEXTO:menu.plan.dayCount": "75dfab4d7b27a326",
-    "TEXTO:menu.plan.dayCoverage": "ebbda51b98b86571",
-    "TEXTO:menu.plan.daysOfWeek": "8c8bcc99ed439b8f",
-    "TEXTO:menu.plan.dietOf": "a45cf078bdc7d3ba",
-    "TEXTO:menu.plan.emptyBody": "b10f265dca62c7af",
-    "TEXTO:menu.plan.fromLastWeek": "b69f9bceec1e9c04",
-    "TEXTO:menu.plan.fromThisWeek": "958635941826f868",
-    "TEXTO:menu.plan.intro": "9f139af546cde978",
-    "TEXTO:menu.plan.keepChosen": "f101d52de4e22dd1",
-    "TEXTO:menu.plan.legend": "2004d41d337a47cf",
-    "TEXTO:menu.plan.macrosLine": "47ab6cb889a5bc6d",
-    "TEXTO:menu.plan.mealsToPlan": "bc4e8a4557e8a30d",
-    "TEXTO:menu.plan.missing": "ecade397cc776ce2",
-    "TEXTO:menu.plan.missingOne": "ac7d68f658acc765",
-    "TEXTO:menu.plan.noChoice": "0c2d91ff9b959f1a",
-    "TEXTO:menu.plan.noSuggestions": "429c0b198383a981",
-    "TEXTO:menu.plan.offline": "57a7c56f24e1d79e",
-    "TEXTO:menu.plan.otherMeal": "1d445ce1f6130f4d",
-    "TEXTO:menu.plan.partial": "2e8ca7934eac2c40",
-    "TEXTO:menu.plan.readyDay": "4079725a1e6e6bfa",
-    "TEXTO:menu.plan.repeatBody": "68d7389db5c480bc",
-    "TEXTO:menu.plan.repeatNamed": "badfb3394e8178eb",
-    "TEXTO:menu.plan.repeatTitle": "3ca98e67030bea8f",
-    "TEXTO:menu.plan.replaceBody": "9a9df586590a7f9e",
-    "TEXTO:menu.plan.replaceTitle": "bf014ecb17fbe82d",
-    "TEXTO:menu.plan.seeAll": "9081e37ab5fee795",
-    "TEXTO:menu.plan.skip": "671ae8d6cce6b140",
-    "TEXTO:menu.plan.skipped": "462569c93d909ffa",
-    "TEXTO:menu.plan.start": "71f3341cf647aa4f",
-    "TEXTO:menu.plan.stopped": "b9517cae3bec86f7",
-    "TEXTO:menu.plan.suggestions": "acbb313decbba905",
-    "TEXTO:menu.plan.swapNamed": "d8e5ae4cbbfc0caf",
-    "TEXTO:menu.plan.targetsOf": "1ebb29f00544af45",
-    "TEXTO:menu.plan.title": "8fff467cc0c6e514",
-    "TEXTO:menu.plan.toChoose": "846595b7942a0bcf",
-    "TEXTO:menu.plan.toSummary": "c5c6e5ab5fe2f49b",
-    "TEXTO:menu.plan.weekHint": "729f31044fad1bf8",
-    "TEXTO:menu.plan.weekSummary": "2f0b254b1d656367",
-    "TEXTO:menu.plan.weekTitle": "8ddefff490e74e89",
+    "TEXTO:menu.plan.allTitle": "2220947466c209e4",
+    "TEXTO:menu.plan.begin": "1cdf86ae688af8fe",
+    "TEXTO:menu.plan.best": "006db1a3bacabeca",
+    "TEXTO:menu.plan.changeBody": "c1a97071252da13a",
+    "TEXTO:menu.plan.changeDay": "0594ccdc2f79bba8",
+    "TEXTO:menu.plan.changeTitle": "36654d992b638481",
+    "TEXTO:menu.plan.complete": "5c59d6e0b09a7478",
+    "TEXTO:menu.plan.considered": "ac097bc8c0d6e5b0",
+    "TEXTO:menu.plan.containsFor": "c70faccdf541e7db",
+    "TEXTO:menu.plan.continue": "65a23fb09d11105e",
+    "TEXTO:menu.plan.copyDay": "f20396ce6f1ab7e4",
+    "TEXTO:menu.plan.copyDayHint": "54429fe74d909e94",
+    "TEXTO:menu.plan.copyFor": "216c45140edd4328",
+    "TEXTO:menu.plan.copyFrom": "48bb8a7f23f6c599",
+    "TEXTO:menu.plan.create": "fad297d32fec4c58",
+    "TEXTO:menu.plan.created": "0368e194eebaab56",
+    "TEXTO:menu.plan.currentDay": "db91865b8c436046",
+    "TEXTO:menu.plan.dayCount": "70c87aaffd15f1f4",
+    "TEXTO:menu.plan.dayCoverage": "953eccb8643de9d6",
+    "TEXTO:menu.plan.daysOfWeek": "9db0c86a522f7660",
+    "TEXTO:menu.plan.dietOf": "9d88d5011dd91722",
+    "TEXTO:menu.plan.emptyBody": "6c40d59a2cc22f53",
+    "TEXTO:menu.plan.fromLastWeek": "f7e62dd430bcb83b",
+    "TEXTO:menu.plan.fromThisWeek": "b9c27ae79ad6662d",
+    "TEXTO:menu.plan.intro": "457bf608b8470aff",
+    "TEXTO:menu.plan.keepChosen": "e077c1c871b5beeb",
+    "TEXTO:menu.plan.legend": "81d1f0b7b4724f3d",
+    "TEXTO:menu.plan.macrosLine": "d080b59db39db08c",
+    "TEXTO:menu.plan.mealsToPlan": "c00a89bb8e330dbd",
+    "TEXTO:menu.plan.missing": "d0ad847bacf97667",
+    "TEXTO:menu.plan.missingOne": "e363c719c1126b3e",
+    "TEXTO:menu.plan.noChoice": "7ecc10ce6d396240",
+    "TEXTO:menu.plan.noSuggestions": "fa90ef66824edd2b",
+    "TEXTO:menu.plan.offline": "c284324e3d097c73",
+    "TEXTO:menu.plan.otherMeal": "9f88b93deb4e4638",
+    "TEXTO:menu.plan.partial": "a71588d6e2699399",
+    "TEXTO:menu.plan.readyDay": "2c7a39db1deceed9",
+    "TEXTO:menu.plan.repeatBody": "b9537569ef5149a3",
+    "TEXTO:menu.plan.repeatNamed": "3863225ba6376aad",
+    "TEXTO:menu.plan.repeatTitle": "35423a1f4e57a9e9",
+    "TEXTO:menu.plan.replaceBody": "d8a11da955620f6f",
+    "TEXTO:menu.plan.replaceTitle": "9761411005107470",
+    "TEXTO:menu.plan.seeAll": "4120cedaf6e90869",
+    "TEXTO:menu.plan.skip": "d2c1a5a52f01cf85",
+    "TEXTO:menu.plan.skipped": "3d137ab766bdd1ea",
+    "TEXTO:menu.plan.start": "0c1208a11f8238f1",
+    "TEXTO:menu.plan.stopped": "a3095cdb2e638a0e",
+    "TEXTO:menu.plan.suggestions": "2f2383bb7d9e6d0a",
+    "TEXTO:menu.plan.swapNamed": "21ccbc902216630a",
+    "TEXTO:menu.plan.targetsOf": "8a48ae337e2093df",
+    "TEXTO:menu.plan.title": "0eacec622442c81e",
+    "TEXTO:menu.plan.toChoose": "17f06234f0616448",
+    "TEXTO:menu.plan.toSummary": "b9706bbe1c06ae59",
+    "TEXTO:menu.plan.weekHint": "f24322bcceb7223b",
+    "TEXTO:menu.plan.weekSummary": "4cfffcf0ebe9fa63",
+    "TEXTO:menu.plan.weekTitle": "a974bb5bc641c604",
     "TEXTO:menu.portion": "56df4bc4684ccd80",
     "TEXTO:menu.sameKcal": "ce557e2e9ac2774f",
     "TEXTO:menu.servingCalculated": "39fb2e1b9e653d23",
     "TEXTO:menu.servingSuggested": "6c753de4e97ea79b",
     "TEXTO:menu.toPrepare": "b4cdef6f8d7df128",
-    "TEXTO:menu.waiting.bread": "df5e34506e3226e8",
-    "TEXTO:menu.waiting.broccoli": "b68de33fe31ca9e8",
-    "TEXTO:menu.waiting.dessert": "b9b0de66c96f3bf5",
-    "TEXTO:menu.waiting.different": "afcc5842b0248519",
-    "TEXTO:menu.waiting.lunchbox": "1a09ac8edb32a8dc",
-    "TEXTO:menu.waiting.pot": "538d4d4bdc4cbeb1",
-    "TEXTO:menu.waiting.protein": "1611393fe0b4f5ab",
-    "TEXTO:menu.waiting.ready": "ff2b2bba55f520ec",
-    "TEXTO:menu.waiting.recipes": "b0fc417ec7b7d4a1",
-    "TEXTO:menu.waiting.rice": "60cade848a0b2c74",
-    "TEXTO:menu.waiting.seasoning": "4746eb3cda844526",
-    "TEXTO:menu.waiting.seconds": "cf11e53bd14b078e",
-    "TEXTO:menu.waiting.seeNow": "e0b0d290aeb913e4",
-    "TEXTO:menu.waiting.slow": "dcc1c895f48afe1f",
-    "TEXTO:menu.waiting.table": "e9feaba6f331de63",
+    "TEXTO:menu.waiting.bread": "442d4d82a184d4c3",
+    "TEXTO:menu.waiting.broccoli": "8c8e048008373fc7",
+    "TEXTO:menu.waiting.dessert": "fd7583710b0bfc7a",
+    "TEXTO:menu.waiting.different": "acb947a6784768ca",
+    "TEXTO:menu.waiting.lunchbox": "e4f883889fb8f325",
+    "TEXTO:menu.waiting.pot": "ee73c98e39b29c13",
+    "TEXTO:menu.waiting.protein": "7f3f4aacdbc51e76",
+    "TEXTO:menu.waiting.ready": "d1d19497d8b67c01",
+    "TEXTO:menu.waiting.recipes": "316b7777d2895b6c",
+    "TEXTO:menu.waiting.rice": "d3a2fa5ac054eda4",
+    "TEXTO:menu.waiting.seasoning": "763f73e0ed597210",
+    "TEXTO:menu.waiting.seconds": "5aa1ee00789cd0ae",
+    "TEXTO:menu.waiting.seeNow": "c1d3c859d0ec9210",
+    "TEXTO:menu.waiting.slow": "ffed98a3a3b3caa1",
+    "TEXTO:menu.waiting.table": "1660eec92bbc49a0",
     "TEXTO:menu.yourDay": "81362f7ebc5d7dad"
   },
   "mudancas": [
@@ -10383,6 +10383,69 @@
       "para": "ea54daf0fd14fb1f"
     },
     {
+      "item": "TEXTO:menu.guide.doneStep",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:21",
+      "sha": "73134ed34d",
+      "de": "832e0b493a7920cd",
+      "para": "a399f87c747cf686"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:24",
+      "sha": "73134ed34d",
+      "de": "6181a623cebbfe35",
+      "para": "b6fa507155372096"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:26",
+      "sha": "73134ed34d",
+      "de": "1757823af13ba70e",
+      "para": "85addec90cc43251"
+    },
+    {
+      "item": "TEXTO:nutrition.carbs",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:28",
+      "sha": "73134ed34d",
+      "de": "9555eccec4339569",
+      "para": "be4223a98860cbfb"
+    },
+    {
+      "item": "TEXTO:nutrition.fat",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:30",
+      "sha": "73134ed34d",
+      "de": "78a7d84a51e96e57",
+      "para": "7596c97f54f98cb8"
+    },
+    {
+      "item": "TEXTO:nutrition.protein",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:33",
+      "sha": "73134ed34d",
+      "de": "4852f743835747e9",
+      "para": "28d08528e38c97a0"
+    },
+    {
+      "item": "TEXTO:nutrition.today",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:35",
+      "sha": "73134ed34d",
+      "de": "99936a6b4f013fc6",
+      "para": "5872c847dc04b8d4"
+    },
+    {
       "item": "TEXTO:diary.amountOfIngredient",
       "classe": "decisao",
       "ref": "DEC-2360",
@@ -12532,6 +12595,2598 @@
       "sha": "568a69ec92",
       "de": "ab2c30b237320f6a",
       "para": "416c9fd11bfbcafe"
+    },
+    {
+      "item": "TEXTO:diary.amountOfIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:20",
+      "sha": "2705acd901",
+      "de": "e3d4f39f83daa7ef",
+      "para": "a32559942d443c27"
+    },
+    {
+      "item": "TEXTO:diary.backToRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:20",
+      "sha": "2705acd901",
+      "de": "38c47ffd1e0f83c0",
+      "para": "2248acc2f224cea0"
+    },
+    {
+      "item": "TEXTO:diary.ingredientChanged",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:20",
+      "sha": "2705acd901",
+      "de": "940d69a0fd9f6e48",
+      "para": "41925625ca18c9d0"
+    },
+    {
+      "item": "TEXTO:diary.ingredientMissing",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:20",
+      "sha": "2705acd901",
+      "de": "0941ae7dcc865085",
+      "para": "714d073e6088530b"
+    },
+    {
+      "item": "TEXTO:diary.ingredientsChanged",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:20",
+      "sha": "2705acd901",
+      "de": "33b74407fcbc3440",
+      "para": "0cbc89518a8bd9ad"
+    },
+    {
+      "item": "TEXTO:diary.keepOneIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:20",
+      "sha": "2705acd901",
+      "de": "8a15b957f285cfa6",
+      "para": "990a088b67628bb2"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:20",
+      "sha": "2705acd901",
+      "de": "3e7e4716c8c21e89",
+      "para": "35f23f3c6ad58af5"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "4623c6581127ce46",
+      "para": "baaf049cbfec5db6"
+    },
+    {
+      "item": "TEXTO:diary.notUsed",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "7de11c9c2273dd59",
+      "para": "7ac59ecd4b92bd85"
+    },
+    {
+      "item": "TEXTO:diary.onlyThisEntry",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "8a00322b021d6b54",
+      "para": "5ae7e63b20ef7944"
+    },
+    {
+      "item": "TEXTO:diary.otherIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "13c8aba235e32b3b",
+      "para": "9526195b0c374231"
+    },
+    {
+      "item": "TEXTO:diary.plannedForMember",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "91966cda95a14730",
+      "para": "3fa791eed90186ef"
+    },
+    {
+      "item": "TEXTO:diary.plannedForYou",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "73e827593c201b4d",
+      "para": "5e66e54923d0ffb0"
+    },
+    {
+      "item": "TEXTO:diary.uncheckDishInstead",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "feb26254a0ffd468",
+      "para": "f3133722dd43c657"
+    },
+    {
+      "item": "TEXTO:diary.withoutIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "94d79aff486d5ae8",
+      "para": "dec4a174243d8fb7"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "4c1ec6b8bdb91e7a",
+      "para": "f781b33e088beaf5"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "67d625146faf8354",
+      "para": "99948828836a4fd4"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "d328e6ced419b516",
+      "para": "a584c9478eea646c"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "5ed7cda214538272",
+      "para": "2cafa66bbc54dddc"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "965dc7daa029cb68",
+      "para": "e84b3e0f8d20c2ed"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:21",
+      "sha": "2705acd901",
+      "de": "2b9a9ef91ab16c7a",
+      "para": "71c5a0667e79db81"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T00:59:22",
+      "sha": "2705acd901",
+      "de": "845f08707db3b42f",
+      "para": "0922802f81726b38"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T02:56:43",
+      "sha": "f3331adbac",
+      "de": "f8ede4fb17f2edb5",
+      "para": "09d4321a456dff78"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T02:56:44",
+      "sha": "f3331adbac",
+      "de": "41ecc5b55c9c559b",
+      "para": "a48ff987852ce0c7"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T02:56:44",
+      "sha": "f3331adbac",
+      "de": "e7f8b689280dd775",
+      "para": "17d120870680759e"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T02:56:44",
+      "sha": "f3331adbac",
+      "de": "dad0be0409f8c73a",
+      "para": "d98588e23f878462"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T02:56:44",
+      "sha": "f3331adbac",
+      "de": "5e7215248d7511f0",
+      "para": "4216ffb95005c420"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T02:56:44",
+      "sha": "f3331adbac",
+      "de": "35311ca42827bb4e",
+      "para": "cc820347058debfc"
+    },
+    {
+      "item": "TEXTO:diary.nextDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:29",
+      "sha": "1d2f46c58a",
+      "de": "9929b794c6b5aec9",
+      "para": "2cb89c6498d6a5cb"
+    },
+    {
+      "item": "TEXTO:diary.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:32",
+      "sha": "1d2f46c58a",
+      "de": "38f1e4e2fdda849a",
+      "para": "26bc94085dcd12cb"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:34",
+      "sha": "1d2f46c58a",
+      "de": "82ed25f1716bdcec",
+      "para": "e42b8a43ad4d1a30"
+    },
+    {
+      "item": "TEXTO:menu.discard",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:36",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "778eceb5c473594a"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:38",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "bcf516c356eaf0d4"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:41",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "5b80c871111e4b4a"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealsBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:44",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "4b2bf13b0987dd9d"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealsTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:46",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "139db8083ddff2f0"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:48",
+      "sha": "1d2f46c58a",
+      "de": "865bc3be5ac9b437",
+      "para": "294df76fc379858a"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:51",
+      "sha": "1d2f46c58a",
+      "de": "f5f0246a3d9a414a",
+      "para": "1de27772f648be15"
+    },
+    {
+      "item": "TEXTO:menu.generating",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:53",
+      "sha": "1d2f46c58a",
+      "de": "459c24d8a0f6260a",
+      "para": "c5446fc9019a4685"
+    },
+    {
+      "item": "TEXTO:menu.generatingBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:55",
+      "sha": "1d2f46c58a",
+      "de": "48abf2659a0f4f82",
+      "para": "44eed0edc23c6b48"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:57",
+      "sha": "1d2f46c58a",
+      "de": "ccd4656c0ed1c493",
+      "para": "6a7c7405d9a6f2c9"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:42:59",
+      "sha": "1d2f46c58a",
+      "de": "7d18a06c686f9618",
+      "para": "29576a609de1b7b1"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:01",
+      "sha": "1d2f46c58a",
+      "de": "6fb70f228a9209b9",
+      "para": "aa1cf774cb3086de"
+    },
+    {
+      "item": "TEXTO:menu.plan.allTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:04",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "0acf296e65f0e9a4"
+    },
+    {
+      "item": "TEXTO:menu.plan.begin",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:06",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "d563c28d571e93c9"
+    },
+    {
+      "item": "TEXTO:menu.plan.best",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:08",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "125f646eca98b20c"
+    },
+    {
+      "item": "TEXTO:menu.plan.changeBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:10",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "0aae250608f1d1a2"
+    },
+    {
+      "item": "TEXTO:menu.plan.changeDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:13",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "e2416344cad03d6b"
+    },
+    {
+      "item": "TEXTO:menu.plan.changeTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:15",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "f2f43bcc60916fc5"
+    },
+    {
+      "item": "TEXTO:menu.plan.complete",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:17",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "66b5854d2d1438e5"
+    },
+    {
+      "item": "TEXTO:menu.plan.considered",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:19",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "250fde8bcb06f532"
+    },
+    {
+      "item": "TEXTO:menu.plan.containsFor",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:22",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "c4f1b7161e0adc17"
+    },
+    {
+      "item": "TEXTO:menu.plan.continue",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:24",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "088dff38d7f73f5d"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:26",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "5aee28a0f05e6923"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyDayHint",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:29",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "1bd2182db735f9c0"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyFor",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:31",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "0345e863d706adfd"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyFrom",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:33",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "cedb3d15c3a1c74b"
+    },
+    {
+      "item": "TEXTO:menu.plan.create",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:35",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "f8907319be3d5f46"
+    },
+    {
+      "item": "TEXTO:menu.plan.created",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:38",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "67d68fd5d5709f8c"
+    },
+    {
+      "item": "TEXTO:menu.plan.currentDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:40",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "36879c537ba22dcc"
+    },
+    {
+      "item": "TEXTO:menu.plan.dayCount",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:42",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "6f5c5071a72a88b5"
+    },
+    {
+      "item": "TEXTO:menu.plan.dayCoverage",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:44",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "dd63b4f1946723c9"
+    },
+    {
+      "item": "TEXTO:menu.plan.daysOfWeek",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:47",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "07a79d6fbe1f88d4"
+    },
+    {
+      "item": "TEXTO:menu.plan.dietOf",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:49",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "c7ece36efad1b321"
+    },
+    {
+      "item": "TEXTO:menu.plan.emptyBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:50",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "17b186a39c1bc5a9"
+    },
+    {
+      "item": "TEXTO:menu.plan.fromLastWeek",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:53",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "6b7823d562fdf1cd"
+    },
+    {
+      "item": "TEXTO:menu.plan.fromThisWeek",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:55",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "3b693d88feeb5772"
+    },
+    {
+      "item": "TEXTO:menu.plan.intro",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:57",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "4fe2e4c9d6d22b36"
+    },
+    {
+      "item": "TEXTO:menu.plan.keepChosen",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:43:59",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "06518410542729d7"
+    },
+    {
+      "item": "TEXTO:menu.plan.legend",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:01",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "087aa1683926c8de"
+    },
+    {
+      "item": "TEXTO:menu.plan.macrosLine",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:03",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "427b4f5abc2a5117"
+    },
+    {
+      "item": "TEXTO:menu.plan.mealsToPlan",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:05",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "5b35d4dc2ad47cc5"
+    },
+    {
+      "item": "TEXTO:menu.plan.missing",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:07",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "c0b7672654c7dab7"
+    },
+    {
+      "item": "TEXTO:menu.plan.missingOne",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:09",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "b2c8bd23db7b0e69"
+    },
+    {
+      "item": "TEXTO:menu.plan.noChoice",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:10",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "4596b0b6f6345ac3"
+    },
+    {
+      "item": "TEXTO:menu.plan.noSuggestions",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:12",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "c047bbebda88c071"
+    },
+    {
+      "item": "TEXTO:menu.plan.offline",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:14",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "9126a0535a5f2c76"
+    },
+    {
+      "item": "TEXTO:menu.plan.otherMeal",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:16",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "54793d31def37f7b"
+    },
+    {
+      "item": "TEXTO:menu.plan.partial",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:18",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "486ec3cb08be9211"
+    },
+    {
+      "item": "TEXTO:menu.plan.readyDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:20",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "70f02a52642e1ee3"
+    },
+    {
+      "item": "TEXTO:menu.plan.repeatBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:22",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "74657c044133ed67"
+    },
+    {
+      "item": "TEXTO:menu.plan.repeatNamed",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:24",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "ad67cb8e32aa298f"
+    },
+    {
+      "item": "TEXTO:menu.plan.repeatTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:26",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "4a967408fa99a027"
+    },
+    {
+      "item": "TEXTO:menu.plan.replaceBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:28",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "5481671e533ceb65"
+    },
+    {
+      "item": "TEXTO:menu.plan.replaceTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:30",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "25c4bcb91b9af6a2"
+    },
+    {
+      "item": "TEXTO:menu.plan.seeAll",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:32",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "881ed5a3b5568e4a"
+    },
+    {
+      "item": "TEXTO:menu.plan.skip",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:33",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "ecf3c19743490b42"
+    },
+    {
+      "item": "TEXTO:menu.plan.skipped",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:35",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "76e17920db22f608"
+    },
+    {
+      "item": "TEXTO:menu.plan.start",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:37",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "0c233fc74caf2e8a"
+    },
+    {
+      "item": "TEXTO:menu.plan.stopped",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:39",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "93f4597870bffe8e"
+    },
+    {
+      "item": "TEXTO:menu.plan.suggestions",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:41",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "2266dc5a8a21bf3c"
+    },
+    {
+      "item": "TEXTO:menu.plan.swapNamed",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:43",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "230a798f2f64fd86"
+    },
+    {
+      "item": "TEXTO:menu.plan.targetsOf",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:45",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "f0fd73717de69e3e"
+    },
+    {
+      "item": "TEXTO:menu.plan.title",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:47",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "8345255f5dc89561"
+    },
+    {
+      "item": "TEXTO:menu.plan.toChoose",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:49",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "69e0a8f673ffecc3"
+    },
+    {
+      "item": "TEXTO:menu.plan.toSummary",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:51",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "dba62e354f2447f1"
+    },
+    {
+      "item": "TEXTO:menu.plan.weekHint",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:52",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "60c147773587fa5d"
+    },
+    {
+      "item": "TEXTO:menu.plan.weekSummary",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:54",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "055359d565f5d0c8"
+    },
+    {
+      "item": "TEXTO:menu.plan.weekTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:56",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "c2224aa1aa956637"
+    },
+    {
+      "item": "TEXTO:menu.waiting.bread",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:44:58",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "b01e235993c4b5b1"
+    },
+    {
+      "item": "TEXTO:menu.waiting.broccoli",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:00",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "d40e4c526c79ddf9"
+    },
+    {
+      "item": "TEXTO:menu.waiting.dessert",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:02",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "1bebc2d8de9fc5d0"
+    },
+    {
+      "item": "TEXTO:menu.waiting.different",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:05",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "264ada4a0d0395a0"
+    },
+    {
+      "item": "TEXTO:menu.waiting.lunchbox",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:07",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "8ae809479bab9a2d"
+    },
+    {
+      "item": "TEXTO:menu.waiting.pot",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:08",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "2c2369511ed8588d"
+    },
+    {
+      "item": "TEXTO:menu.waiting.protein",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:10",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "ea7c1aa89b5a176d"
+    },
+    {
+      "item": "TEXTO:menu.waiting.ready",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:12",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "fe82585b8bbd7ba9"
+    },
+    {
+      "item": "TEXTO:menu.waiting.recipes",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:14",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "4b5a9e09312024da"
+    },
+    {
+      "item": "TEXTO:menu.waiting.rice",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:17",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "f0295b9246c052d3"
+    },
+    {
+      "item": "TEXTO:menu.waiting.seasoning",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:19",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "98d4cfd1cd3bb6ec"
+    },
+    {
+      "item": "TEXTO:menu.waiting.seconds",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:21",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "3b36e8f90bed38bd"
+    },
+    {
+      "item": "TEXTO:menu.waiting.seeNow",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:23",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "22e2ef5c11c667b8"
+    },
+    {
+      "item": "TEXTO:menu.waiting.slow",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:25",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "ba3fff2dadf108f3"
+    },
+    {
+      "item": "TEXTO:menu.waiting.table",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:27",
+      "sha": "1d2f46c58a",
+      "de": "",
+      "para": "da0eb43ca001b4b0"
+    },
+    {
+      "item": "TEXTO:nav.recipes",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T03:45:29",
+      "sha": "1d2f46c58a",
+      "de": "3063abaa37cb5e20",
+      "para": "f5270325693a55c5"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1979",
+      "em": "2026-12-28T04:01:20",
+      "sha": "5ab1b8257e",
+      "de": "2139bacd7d6e22e5",
+      "para": "2093d4cb167a822a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1979",
+      "em": "2026-12-28T05:25:32",
+      "sha": "2ee8021550",
+      "de": "2093d4cb167a822a",
+      "para": "7641ae28d4f4fc65"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1979",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "ab2c30b237320f6a",
+      "para": "7c3ed3527bb57520"
+    },
+    {
+      "item": "TEXTO:diary.nextDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "1024eed68a1604ac",
+      "para": "280b3e31102b68f2"
+    },
+    {
+      "item": "TEXTO:diary.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "34d194faaa49b441",
+      "para": "9df0e3d08af68bfa"
+    },
+    {
+      "item": "TEXTO:menu.discard",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "08244c574ecf099f",
+      "para": "180b1a3daca96ac8"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "9b1e9283369fad35",
+      "para": "a1def040bad10e18"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "620c87469255813a",
+      "para": "c8a790eba5bab117"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealsBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "e5d88883a53e0ae1",
+      "para": "50287af9403c137c"
+    },
+    {
+      "item": "TEXTO:menu.emptyMealsTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "eb975ccf047ca913",
+      "para": "cbd7b27b189d3dbb"
+    },
+    {
+      "item": "TEXTO:menu.generating",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "278b5ebb2d851d6f",
+      "para": "ab5905b428d89ee1"
+    },
+    {
+      "item": "TEXTO:menu.generatingBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "dfce8820c52e3269",
+      "para": "8e2b420f72c4e609"
+    },
+    {
+      "item": "TEXTO:menu.plan.allTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "5d13d01266202c68",
+      "para": "2220947466c209e4"
+    },
+    {
+      "item": "TEXTO:menu.plan.begin",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "03a8dd47ebb31877",
+      "para": "1cdf86ae688af8fe"
+    },
+    {
+      "item": "TEXTO:menu.plan.best",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "8673f85833498190",
+      "para": "006db1a3bacabeca"
+    },
+    {
+      "item": "TEXTO:menu.plan.changeBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "57a73444e2661ec2",
+      "para": "c1a97071252da13a"
+    },
+    {
+      "item": "TEXTO:menu.plan.changeDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "8fae075e4087eeb6",
+      "para": "0594ccdc2f79bba8"
+    },
+    {
+      "item": "TEXTO:menu.plan.changeTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "c158b7f8ad82b939",
+      "para": "36654d992b638481"
+    },
+    {
+      "item": "TEXTO:menu.plan.complete",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "15e45d1f7a0b4ddf",
+      "para": "5c59d6e0b09a7478"
+    },
+    {
+      "item": "TEXTO:menu.plan.considered",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "a9b2adb8b7aa7934",
+      "para": "ac097bc8c0d6e5b0"
+    },
+    {
+      "item": "TEXTO:menu.plan.containsFor",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "0f6c195185173780",
+      "para": "c70faccdf541e7db"
+    },
+    {
+      "item": "TEXTO:menu.plan.continue",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "2328b2e017a9c31e",
+      "para": "65a23fb09d11105e"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "43d36f50a06eccce",
+      "para": "f20396ce6f1ab7e4"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyDayHint",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "92e940624c856c17",
+      "para": "54429fe74d909e94"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyFor",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "6517dafa3e0240c8",
+      "para": "216c45140edd4328"
+    },
+    {
+      "item": "TEXTO:menu.plan.copyFrom",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "a71c78f350dfc255",
+      "para": "48bb8a7f23f6c599"
+    },
+    {
+      "item": "TEXTO:menu.plan.create",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "10a195f198a2439c",
+      "para": "fad297d32fec4c58"
+    },
+    {
+      "item": "TEXTO:menu.plan.created",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "2e372cd83a0f19af",
+      "para": "0368e194eebaab56"
+    },
+    {
+      "item": "TEXTO:menu.plan.currentDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "6fd9b91793c86ff6",
+      "para": "db91865b8c436046"
+    },
+    {
+      "item": "TEXTO:menu.plan.dayCount",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "75dfab4d7b27a326",
+      "para": "70c87aaffd15f1f4"
+    },
+    {
+      "item": "TEXTO:menu.plan.dayCoverage",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "ebbda51b98b86571",
+      "para": "953eccb8643de9d6"
+    },
+    {
+      "item": "TEXTO:menu.plan.daysOfWeek",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "8c8bcc99ed439b8f",
+      "para": "9db0c86a522f7660"
+    },
+    {
+      "item": "TEXTO:menu.plan.dietOf",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "a45cf078bdc7d3ba",
+      "para": "9d88d5011dd91722"
+    },
+    {
+      "item": "TEXTO:menu.plan.emptyBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "b10f265dca62c7af",
+      "para": "6c40d59a2cc22f53"
+    },
+    {
+      "item": "TEXTO:menu.plan.fromLastWeek",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "b69f9bceec1e9c04",
+      "para": "f7e62dd430bcb83b"
+    },
+    {
+      "item": "TEXTO:menu.plan.fromThisWeek",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "958635941826f868",
+      "para": "b9c27ae79ad6662d"
+    },
+    {
+      "item": "TEXTO:menu.plan.intro",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "9f139af546cde978",
+      "para": "457bf608b8470aff"
+    },
+    {
+      "item": "TEXTO:menu.plan.keepChosen",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "f101d52de4e22dd1",
+      "para": "e077c1c871b5beeb"
+    },
+    {
+      "item": "TEXTO:menu.plan.legend",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "2004d41d337a47cf",
+      "para": "81d1f0b7b4724f3d"
+    },
+    {
+      "item": "TEXTO:menu.plan.macrosLine",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "47ab6cb889a5bc6d",
+      "para": "d080b59db39db08c"
+    },
+    {
+      "item": "TEXTO:menu.plan.mealsToPlan",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "bc4e8a4557e8a30d",
+      "para": "c00a89bb8e330dbd"
+    },
+    {
+      "item": "TEXTO:menu.plan.missing",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "ecade397cc776ce2",
+      "para": "d0ad847bacf97667"
+    },
+    {
+      "item": "TEXTO:menu.plan.missingOne",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "ac7d68f658acc765",
+      "para": "e363c719c1126b3e"
+    },
+    {
+      "item": "TEXTO:menu.plan.noChoice",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "0c2d91ff9b959f1a",
+      "para": "7ecc10ce6d396240"
+    },
+    {
+      "item": "TEXTO:menu.plan.noSuggestions",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "429c0b198383a981",
+      "para": "fa90ef66824edd2b"
+    },
+    {
+      "item": "TEXTO:menu.plan.offline",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "57a7c56f24e1d79e",
+      "para": "c284324e3d097c73"
+    },
+    {
+      "item": "TEXTO:menu.plan.otherMeal",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "1d445ce1f6130f4d",
+      "para": "9f88b93deb4e4638"
+    },
+    {
+      "item": "TEXTO:menu.plan.partial",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "2e8ca7934eac2c40",
+      "para": "a71588d6e2699399"
+    },
+    {
+      "item": "TEXTO:menu.plan.readyDay",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "4079725a1e6e6bfa",
+      "para": "2c7a39db1deceed9"
+    },
+    {
+      "item": "TEXTO:menu.plan.repeatBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "68d7389db5c480bc",
+      "para": "b9537569ef5149a3"
+    },
+    {
+      "item": "TEXTO:menu.plan.repeatNamed",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "badfb3394e8178eb",
+      "para": "3863225ba6376aad"
+    },
+    {
+      "item": "TEXTO:menu.plan.repeatTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "3ca98e67030bea8f",
+      "para": "35423a1f4e57a9e9"
+    },
+    {
+      "item": "TEXTO:menu.plan.replaceBody",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "9a9df586590a7f9e",
+      "para": "d8a11da955620f6f"
+    },
+    {
+      "item": "TEXTO:menu.plan.replaceTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "bf014ecb17fbe82d",
+      "para": "9761411005107470"
+    },
+    {
+      "item": "TEXTO:menu.plan.seeAll",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "9081e37ab5fee795",
+      "para": "4120cedaf6e90869"
+    },
+    {
+      "item": "TEXTO:menu.plan.skip",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "671ae8d6cce6b140",
+      "para": "d2c1a5a52f01cf85"
+    },
+    {
+      "item": "TEXTO:menu.plan.skipped",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "462569c93d909ffa",
+      "para": "3d137ab766bdd1ea"
+    },
+    {
+      "item": "TEXTO:menu.plan.start",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "71f3341cf647aa4f",
+      "para": "0c1208a11f8238f1"
+    },
+    {
+      "item": "TEXTO:menu.plan.stopped",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "b9517cae3bec86f7",
+      "para": "a3095cdb2e638a0e"
+    },
+    {
+      "item": "TEXTO:menu.plan.suggestions",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "acbb313decbba905",
+      "para": "2f2383bb7d9e6d0a"
+    },
+    {
+      "item": "TEXTO:menu.plan.swapNamed",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "d8e5ae4cbbfc0caf",
+      "para": "21ccbc902216630a"
+    },
+    {
+      "item": "TEXTO:menu.plan.targetsOf",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "1ebb29f00544af45",
+      "para": "8a48ae337e2093df"
+    },
+    {
+      "item": "TEXTO:menu.plan.title",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "8fff467cc0c6e514",
+      "para": "0eacec622442c81e"
+    },
+    {
+      "item": "TEXTO:menu.plan.toChoose",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "846595b7942a0bcf",
+      "para": "17f06234f0616448"
+    },
+    {
+      "item": "TEXTO:menu.plan.toSummary",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "c5c6e5ab5fe2f49b",
+      "para": "b9706bbe1c06ae59"
+    },
+    {
+      "item": "TEXTO:menu.plan.weekHint",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "729f31044fad1bf8",
+      "para": "f24322bcceb7223b"
+    },
+    {
+      "item": "TEXTO:menu.plan.weekSummary",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:14",
+      "sha": "645b67a1c1",
+      "de": "2f0b254b1d656367",
+      "para": "4cfffcf0ebe9fa63"
+    },
+    {
+      "item": "TEXTO:menu.plan.weekTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "8ddefff490e74e89",
+      "para": "a974bb5bc641c604"
+    },
+    {
+      "item": "TEXTO:menu.waiting.bread",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "df5e34506e3226e8",
+      "para": "442d4d82a184d4c3"
+    },
+    {
+      "item": "TEXTO:menu.waiting.broccoli",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "b68de33fe31ca9e8",
+      "para": "8c8e048008373fc7"
+    },
+    {
+      "item": "TEXTO:menu.waiting.dessert",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "b9b0de66c96f3bf5",
+      "para": "fd7583710b0bfc7a"
+    },
+    {
+      "item": "TEXTO:menu.waiting.different",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "afcc5842b0248519",
+      "para": "acb947a6784768ca"
+    },
+    {
+      "item": "TEXTO:menu.waiting.lunchbox",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "1a09ac8edb32a8dc",
+      "para": "e4f883889fb8f325"
+    },
+    {
+      "item": "TEXTO:menu.waiting.pot",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "538d4d4bdc4cbeb1",
+      "para": "ee73c98e39b29c13"
+    },
+    {
+      "item": "TEXTO:menu.waiting.protein",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "1611393fe0b4f5ab",
+      "para": "7f3f4aacdbc51e76"
+    },
+    {
+      "item": "TEXTO:menu.waiting.ready",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "ff2b2bba55f520ec",
+      "para": "d1d19497d8b67c01"
+    },
+    {
+      "item": "TEXTO:menu.waiting.recipes",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "b0fc417ec7b7d4a1",
+      "para": "316b7777d2895b6c"
+    },
+    {
+      "item": "TEXTO:menu.waiting.rice",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "60cade848a0b2c74",
+      "para": "d3a2fa5ac054eda4"
+    },
+    {
+      "item": "TEXTO:menu.waiting.seasoning",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "4746eb3cda844526",
+      "para": "763f73e0ed597210"
+    },
+    {
+      "item": "TEXTO:menu.waiting.seconds",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "cf11e53bd14b078e",
+      "para": "5aa1ee00789cd0ae"
+    },
+    {
+      "item": "TEXTO:menu.waiting.seeNow",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "e0b0d290aeb913e4",
+      "para": "c1d3c859d0ec9210"
+    },
+    {
+      "item": "TEXTO:menu.waiting.slow",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "dcc1c895f48afe1f",
+      "para": "ffed98a3a3b3caa1"
+    },
+    {
+      "item": "TEXTO:menu.waiting.table",
+      "classe": "mecanica",
+      "ref": "DIV-1977",
+      "em": "2026-12-28T05:53:15",
+      "sha": "645b67a1c1",
+      "de": "e9feaba6f331de63",
+      "para": "1660eec92bbc49a0"
+    },
+    {
+      "item": "TEXTO:diary.amountOfIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:52:54",
+      "sha": "cf0436ff7b",
+      "de": "e3d4f39f83daa7ef",
+      "para": "eb4e59659c567af5"
+    },
+    {
+      "item": "TEXTO:diary.backToRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:52:56",
+      "sha": "cf0436ff7b",
+      "de": "38c47ffd1e0f83c0",
+      "para": "6ef716a2c62bc05b"
+    },
+    {
+      "item": "TEXTO:diary.ingredientChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:52:58",
+      "sha": "cf0436ff7b",
+      "de": "940d69a0fd9f6e48",
+      "para": "5e6e19c2c6ec1645"
+    },
+    {
+      "item": "TEXTO:diary.ingredientMissing",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:00",
+      "sha": "cf0436ff7b",
+      "de": "0941ae7dcc865085",
+      "para": "7269cd3c16a24189"
+    },
+    {
+      "item": "TEXTO:diary.ingredientsChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:02",
+      "sha": "cf0436ff7b",
+      "de": "33b74407fcbc3440",
+      "para": "b060d342cb1686ab"
+    },
+    {
+      "item": "TEXTO:diary.keepOneIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:04",
+      "sha": "cf0436ff7b",
+      "de": "8a15b957f285cfa6",
+      "para": "4b537a4fbc9f3f4d"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:06",
+      "sha": "cf0436ff7b",
+      "de": "3e7e4716c8c21e89",
+      "para": "12268494c1159f10"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:08",
+      "sha": "cf0436ff7b",
+      "de": "4623c6581127ce46",
+      "para": "639cb1c357064b72"
+    },
+    {
+      "item": "TEXTO:diary.notUsed",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:10",
+      "sha": "cf0436ff7b",
+      "de": "7de11c9c2273dd59",
+      "para": "1e34f998d7039e4a"
+    },
+    {
+      "item": "TEXTO:diary.onlyThisEntry",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:12",
+      "sha": "cf0436ff7b",
+      "de": "8a00322b021d6b54",
+      "para": "573c3cbc59dcff99"
+    },
+    {
+      "item": "TEXTO:diary.otherIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:14",
+      "sha": "cf0436ff7b",
+      "de": "13c8aba235e32b3b",
+      "para": "c050ed5819a1f424"
+    },
+    {
+      "item": "TEXTO:diary.plannedForMember",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:16",
+      "sha": "cf0436ff7b",
+      "de": "91966cda95a14730",
+      "para": "cce3a9b98271ccd3"
+    },
+    {
+      "item": "TEXTO:diary.plannedForYou",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:18",
+      "sha": "cf0436ff7b",
+      "de": "73e827593c201b4d",
+      "para": "f5af1f8d6f11b5f4"
+    },
+    {
+      "item": "TEXTO:diary.uncheckDishInstead",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:21",
+      "sha": "cf0436ff7b",
+      "de": "feb26254a0ffd468",
+      "para": "8da9e6ebb74ea0e0"
+    },
+    {
+      "item": "TEXTO:diary.withoutIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:24",
+      "sha": "cf0436ff7b",
+      "de": "94d79aff486d5ae8",
+      "para": "38c028056d8d869e"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:26",
+      "sha": "cf0436ff7b",
+      "de": "82ed25f1716bdcec",
+      "para": "21902652a38ac1e3"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:28",
+      "sha": "cf0436ff7b",
+      "de": "67d625146faf8354",
+      "para": "0a0d0b592b2fbc0e"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:30",
+      "sha": "cf0436ff7b",
+      "de": "865bc3be5ac9b437",
+      "para": "147854de06048a0e"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:33",
+      "sha": "cf0436ff7b",
+      "de": "f5f0246a3d9a414a",
+      "para": "4e4ba461f3989e0b"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:35",
+      "sha": "cf0436ff7b",
+      "de": "ccd4656c0ed1c493",
+      "para": "bbb7313adb257fab"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:37",
+      "sha": "cf0436ff7b",
+      "de": "7d18a06c686f9618",
+      "para": "b723711f82ac5a2c"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T03:53:39",
+      "sha": "cf0436ff7b",
+      "de": "6fb70f228a9209b9",
+      "para": "cf55ecb697352bfc"
+    },
+    {
+      "item": "TEXTO:diary.amountOfIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:25",
+      "sha": "c39be946ee",
+      "de": "e3d4f39f83daa7ef",
+      "para": "eb4e59659c567af5"
+    },
+    {
+      "item": "TEXTO:diary.backToRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:27",
+      "sha": "c39be946ee",
+      "de": "38c47ffd1e0f83c0",
+      "para": "6ef716a2c62bc05b"
+    },
+    {
+      "item": "TEXTO:diary.ingredientChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:29",
+      "sha": "c39be946ee",
+      "de": "940d69a0fd9f6e48",
+      "para": "5e6e19c2c6ec1645"
+    },
+    {
+      "item": "TEXTO:diary.ingredientMissing",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:31",
+      "sha": "c39be946ee",
+      "de": "0941ae7dcc865085",
+      "para": "7269cd3c16a24189"
+    },
+    {
+      "item": "TEXTO:diary.ingredientsChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:34",
+      "sha": "c39be946ee",
+      "de": "33b74407fcbc3440",
+      "para": "b060d342cb1686ab"
+    },
+    {
+      "item": "TEXTO:diary.keepOneIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:36",
+      "sha": "c39be946ee",
+      "de": "8a15b957f285cfa6",
+      "para": "4b537a4fbc9f3f4d"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:38",
+      "sha": "c39be946ee",
+      "de": "3e7e4716c8c21e89",
+      "para": "12268494c1159f10"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:41",
+      "sha": "c39be946ee",
+      "de": "4623c6581127ce46",
+      "para": "639cb1c357064b72"
+    },
+    {
+      "item": "TEXTO:diary.notUsed",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:43",
+      "sha": "c39be946ee",
+      "de": "7de11c9c2273dd59",
+      "para": "1e34f998d7039e4a"
+    },
+    {
+      "item": "TEXTO:diary.onlyThisEntry",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:45",
+      "sha": "c39be946ee",
+      "de": "8a00322b021d6b54",
+      "para": "573c3cbc59dcff99"
+    },
+    {
+      "item": "TEXTO:diary.otherIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:47",
+      "sha": "c39be946ee",
+      "de": "13c8aba235e32b3b",
+      "para": "c050ed5819a1f424"
+    },
+    {
+      "item": "TEXTO:diary.plannedForMember",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:50",
+      "sha": "c39be946ee",
+      "de": "91966cda95a14730",
+      "para": "cce3a9b98271ccd3"
+    },
+    {
+      "item": "TEXTO:diary.plannedForYou",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:52",
+      "sha": "c39be946ee",
+      "de": "73e827593c201b4d",
+      "para": "f5af1f8d6f11b5f4"
+    },
+    {
+      "item": "TEXTO:diary.uncheckDishInstead",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:55",
+      "sha": "c39be946ee",
+      "de": "feb26254a0ffd468",
+      "para": "8da9e6ebb74ea0e0"
+    },
+    {
+      "item": "TEXTO:diary.withoutIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:01:57",
+      "sha": "c39be946ee",
+      "de": "94d79aff486d5ae8",
+      "para": "38c028056d8d869e"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:02:00",
+      "sha": "c39be946ee",
+      "de": "e42b8a43ad4d1a30",
+      "para": "21902652a38ac1e3"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:02:03",
+      "sha": "c39be946ee",
+      "de": "67d625146faf8354",
+      "para": "0a0d0b592b2fbc0e"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:02:06",
+      "sha": "c39be946ee",
+      "de": "294df76fc379858a",
+      "para": "147854de06048a0e"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:02:08",
+      "sha": "c39be946ee",
+      "de": "1de27772f648be15",
+      "para": "4e4ba461f3989e0b"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:02:11",
+      "sha": "c39be946ee",
+      "de": "6a7c7405d9a6f2c9",
+      "para": "bbb7313adb257fab"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:02:14",
+      "sha": "c39be946ee",
+      "de": "29576a609de1b7b1",
+      "para": "b723711f82ac5a2c"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T04:02:16",
+      "sha": "c39be946ee",
+      "de": "aa1cf774cb3086de",
+      "para": "cf55ecb697352bfc"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:36",
+      "sha": "c07dde3fcf",
+      "de": "21902652a38ac1e3",
+      "para": "741889bebd360858"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:36",
+      "sha": "c07dde3fcf",
+      "de": "147854de06048a0e",
+      "para": "f693b972dc524dd5"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "4e4ba461f3989e0b",
+      "para": "3e7fbcd13911c3ab"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "bbb7313adb257fab",
+      "para": "11f31cfab2583e34"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "b723711f82ac5a2c",
+      "para": "17c81c5bc2866664"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:06:37",
+      "sha": "c07dde3fcf",
+      "de": "cf55ecb697352bfc",
+      "para": "b572f815ac686660"
+    },
+    {
+      "item": "TEXTO:diary.amountOfIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "a32559942d443c27",
+      "para": "a4fe00dc3d33d081"
+    },
+    {
+      "item": "TEXTO:diary.backToRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "2248acc2f224cea0",
+      "para": "67820502b8591e8b"
+    },
+    {
+      "item": "TEXTO:diary.ingredientChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "41925625ca18c9d0",
+      "para": "6de092a4494a8d21"
+    },
+    {
+      "item": "TEXTO:diary.ingredientMissing",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "714d073e6088530b",
+      "para": "ae54da4046149ba2"
+    },
+    {
+      "item": "TEXTO:diary.ingredientsChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "0cbc89518a8bd9ad",
+      "para": "d7bc578afdaf902e"
+    },
+    {
+      "item": "TEXTO:diary.keepOneIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "990a088b67628bb2",
+      "para": "7c26d57eb0be1421"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredient",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "35f23f3c6ad58af5",
+      "para": "4e5f94e85d19a6c9"
+    },
+    {
+      "item": "TEXTO:diary.moreIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "baaf049cbfec5db6",
+      "para": "392ed0b3a4178c92"
+    },
+    {
+      "item": "TEXTO:diary.notUsed",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "7ac59ecd4b92bd85",
+      "para": "d957f8461fe85540"
+    },
+    {
+      "item": "TEXTO:diary.onlyThisEntry",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "5ae7e63b20ef7944",
+      "para": "c8aa46d959960421"
+    },
+    {
+      "item": "TEXTO:diary.otherIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "9526195b0c374231",
+      "para": "ce34da08040ad3b0"
+    },
+    {
+      "item": "TEXTO:diary.plannedForMember",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "3fa791eed90186ef",
+      "para": "4648f26f610a3966"
+    },
+    {
+      "item": "TEXTO:diary.plannedForYou",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "5e66e54923d0ffb0",
+      "para": "a00b237d66483fb6"
+    },
+    {
+      "item": "TEXTO:diary.uncheckDishInstead",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "f3133722dd43c657",
+      "para": "705df1d630e16a1a"
+    },
+    {
+      "item": "TEXTO:diary.withoutIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "dec4a174243d8fb7",
+      "para": "35ba7a68cfe0596a"
+    },
+    {
+      "item": "TEXTO:menu.barValue",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "09d4321a456dff78",
+      "para": "4f5036bdad3545e4"
+    },
+    {
+      "item": "TEXTO:menu.fewerWarnings",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "99948828836a4fd4",
+      "para": "1a174f21bd070538"
+    },
+    {
+      "item": "TEXTO:menu.flexibleIngredients",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "a48ff987852ce0c7",
+      "para": "93bffb578d5c9339"
+    },
+    {
+      "item": "TEXTO:menu.foodInUnit",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:53",
+      "sha": "34d133dcbf",
+      "de": "17d120870680759e",
+      "para": "f635b316db27e072"
+    },
+    {
+      "item": "TEXTO:menu.inRecipe",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:54",
+      "sha": "34d133dcbf",
+      "de": "d98588e23f878462",
+      "para": "65afaa936bd46b71"
+    },
+    {
+      "item": "TEXTO:menu.kcalAmount",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:54",
+      "sha": "34d133dcbf",
+      "de": "4216ffb95005c420",
+      "para": "25f9e5b6b9395e76"
+    },
+    {
+      "item": "TEXTO:menu.notIncluded",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T11:27:54",
+      "sha": "34d133dcbf",
+      "de": "cc820347058debfc",
+      "para": "abb624fdbdd5fe99"
+    },
+    {
+      "item": "TEXTO:menu.chooseMeal",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "6b6791bce345c3c8",
+      "para": "9b8e30afe3b59548"
+    },
+    {
+      "item": "TEXTO:menu.chooseMealNamed",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "692c2194c684559e",
+      "para": "cbbdd516bf8cf51b"
+    },
+    {
+      "item": "TEXTO:menu.clearDay",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "de5c468c7689ff85",
+      "para": "31afe2be73a70575"
+    },
+    {
+      "item": "TEXTO:menu.clearDayBody",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "ac670e09fa9c745d",
+      "para": "f5474f4c05b878c6"
+    },
+    {
+      "item": "TEXTO:menu.clearDayBodyOne",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "af6bc30f99637f30",
+      "para": "b0e124715f5ba6af"
+    },
+    {
+      "item": "TEXTO:menu.clearDayHint",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "83dd02c677ed3cd6",
+      "para": "0446cda816842721"
+    },
+    {
+      "item": "TEXTO:menu.clearDayHintOne",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "7907294d79338f3d",
+      "para": "ec9c9515d76a4b96"
+    },
+    {
+      "item": "TEXTO:menu.clearDayTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "9d192588515a2250",
+      "para": "91483e761652e261"
+    },
+    {
+      "item": "TEXTO:menu.clearNamedDay",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "69eb41ff6f1d28ff",
+      "para": "346a7604d20cccfb"
+    },
+    {
+      "item": "TEXTO:menu.dayCleared",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "a66bc66661f6ac25",
+      "para": "1dc153b99ffc3eaf"
+    },
+    {
+      "item": "TEXTO:menu.discardBody",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "930494ebafd7bf5d",
+      "para": "e807ab9fdd376716"
+    },
+    {
+      "item": "TEXTO:menu.discardMenu",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "8dd46d9aaaacca37",
+      "para": "fa35d81940590b80"
+    },
+    {
+      "item": "TEXTO:menu.discardMenuHint",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "78778c447264e375",
+      "para": "00ed7ff7a01e9af6"
+    },
+    {
+      "item": "TEXTO:menu.discardTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "f7c6cb196c4c1c34",
+      "para": "22ba910353f480dc"
+    },
+    {
+      "item": "TEXTO:menu.discarded",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "aa26d61d8cc0b2f6",
+      "para": "18d582e56c8b2f22"
+    },
+    {
+      "item": "TEXTO:menu.noMeal",
+      "classe": "mecanica",
+      "ref": "DIV-1978",
+      "em": "2026-12-28T06:07:07",
+      "sha": "c017e5c239",
+      "de": "0fa1dde774e0eb6a",
+      "para": "afa0e0d8909ba7e8"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-2544",
+      "em": "2026-12-30T18:26:24",
+      "sha": "6482a9c46",
+      "de": "87ebfbf9dcef7743",
+      "para": "1fa0e0864918bec6"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-2544",
+      "em": "2026-12-30T18:26:26",
+      "sha": "6482a9c46",
+      "de": "de63d9f57db6668c",
+      "para": "ebfcd19549e7b9ee"
     }
   ]
 }

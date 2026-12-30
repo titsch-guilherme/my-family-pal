@@ -74,7 +74,7 @@ test('[RF-IA-MCP-002] [RF-IA-MCP-003] [RF-IA-MCP-007] 03 conectar outra IA', asy
 
   await test.step('sem nenhum app conectado, a tela mostra como conectar o primeiro (MCP-007 C03)', async () => {
     await expect(page.getByRole('textbox', { name: 'Endereço do servidor (MCP)' })).toHaveValue(`${env.baseUrl}/mcp`);
-    await expect(page.getByRole('region', { name: 'Como conectar' }).getByRole('listitem')).toHaveCount(3);
+    await expect(page.getByRole('region', { name: 'Como conectar' }).getByRole('listitem')).toHaveCount(4);
     const apps = page.getByRole('region', { name: 'Apps conectados' });
     await expect(apps).toContainText('Nenhum app conectado');
     await expect(apps).toContainText('Siga os passos acima para conectar o primeiro.');

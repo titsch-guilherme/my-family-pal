@@ -35,16 +35,16 @@ export interface EnvConfig {
      */
     readonly codeEmail: 'cognito' | 'ses';
     /**
-     * Login page of the families' pool domain (ADR-0084): only `managed` accepts the metadata document of an MCP
-     * client (CIMD) and writes the requested resource as the token audience. The apps go straight to Google.
+     * Login page of the families' pool domain (ADR-0084): only `managed` lets an MCP client register itself
+     * (DCR) and writes the requested resource as the token audience. The apps go straight to Google.
      */
     readonly loginPages: 'classic' | 'managed';
-    /** Login of the member MCP server (ADR-0084). Absent = the environment has no client of it. Needs the `managed` pages. */
+    /** Login of the member MCP server (ADR-0084). Absent = no AI client can register itself. Needs the `managed` pages. */
     readonly memberMcp?: {
-      /** AI clients that may authorize (RN-IA-MCP-003): exact address of the metadata document of each one, up to five, and the name the person reads. */
-      readonly clients: Readonly<Record<string, string>>;
       /** Callbacks of the client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
       readonly testClientCallbacks?: readonly string[];
+      /** Registrations of clients that one address may make in ten minutes. Paid (AWS WAF, about US$ 7 a month). */
+      readonly registrationsPerAddress?: number;
     };
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
@@ -65,7 +65,15 @@ export interface EnvConfig {
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
-  readonly api: { readonly corsOrigins: readonly string[] };
+  readonly api: {
+    readonly corsOrigins: readonly string[];
+    /**
+     * Requests per second and burst the public API takes, everybody together (RNF-ESCAL-005). Above it the gateway answers
+     * 429 before any function runs. A burst reaches the functions at once: keep it well under the Lambda concurrency of the
+     * account (400).
+     */
+    readonly throttle: { readonly rate: number; readonly burst: number };
+  };
   /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */
   readonly mail: {
     /** Verified SES domain: `dev.my-family-pal.com` (dev zone) or `my-family-pal.com` (apex zone of mfp-shared). */
@@ -177,11 +185,9 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
   const { memberMcp } = config.auth;
   if (config.name === 'prod' && memberMcp?.testClientCallbacks) throw new Error('prod never has the test client of the member MCP (RF-IA-MCP-009).');
+  if (config.name === 'prod' && memberMcp && !memberMcp.registrationsPerAddress) throw new Error('prod limits who registers AI clients (ADR-0093): set registrationsPerAddress.');
   if (memberMcp && config.auth.loginPages !== 'managed') throw new Error('The member MCP needs the managed login pages (DEC-947).');
   if (memberMcp?.testClientCallbacks && !config.auth.testAccounts) throw new Error('The test client of the member MCP only takes test accounts, which are off.');
-  if (memberMcp && !Object.keys(memberMcp.clients).every((url) => /^https:\/\/[^*]+$/.test(url))) {
-    throw new Error('The member MCP accepts exact https addresses of metadata documents, with no wildcard (RN-IA-MCP-003).');
-  }
   if (memberMcp && !config.assistant) throw new Error('The member MCP needs the assistant: its record and its pause are there (ADR-0084).');
   if (config.name === 'prod' && config.ciRunners) throw new Error('CI runners stay out of prod (DEC-1652).');
   if (!config.auth.googleClientId) {

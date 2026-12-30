@@ -164,6 +164,9 @@ sealed interface MenuWarning {
     /** The member's target changed after the draft was planned (RN-ALI-MACRO-009). */
     data class TargetChanged(val memberId: String) : MenuWarning
     data class NoRecipes(val meal: Meal) : MenuWarning
+
+    /** A meal the step by step left without a choice (RN-ALI-CARDAPIO-022). */
+    data class EmptyMeal(val date: LocalDate, val meal: Meal) : MenuWarning
     data object RepeatedRecipes : MenuWarning
     data class Restrictions(val codes: List<String>) : MenuWarning
     data class Low(val memberId: String, val date: LocalDate, val macro: String, val percent: Double) : MenuWarning
@@ -201,6 +204,11 @@ object MenuRules {
         code.startsWith("targets-changed:") -> code.removePrefix("targets-changed:").takeIf { it.isNotEmpty() }?.let { MenuWarning.TargetChanged(it) }
         code == "repeated-recipes" -> MenuWarning.RepeatedRecipes
         code.startsWith("no-recipes:") -> Meal.of(code.removePrefix("no-recipes:"))?.let { MenuWarning.NoRecipes(it) }
+        code.startsWith("empty-meal:") -> {
+            val (date, meal) = code.removePrefix("empty-meal:").split(':', limit = 2).let { it[0] to it.getOrNull(1) }
+            val day = runCatching { LocalDate.parse(date) }.getOrNull()
+            if (day == null) null else Meal.of(meal)?.let { MenuWarning.EmptyMeal(day, it) }
+        }
         code.startsWith("restrictions:") -> MenuWarning.Restrictions(code.removePrefix("restrictions:").split(',').filter { it.isNotEmpty() })
         code.startsWith("coverage:") -> {
             val parts = code.split(':')
@@ -245,6 +253,33 @@ object MenuRules {
     sealed interface Conflict {
         data class Allergen(val allergen: String, val sources: List<String>, val restriction: String?, val memberId: String) : Conflict
         data class Diet(val diet: String, val memberId: String) : Conflict
+
+        /** The code the service sent of a restriction whose member is not known: the restrictions could not be read. */
+        data class Unnamed(val code: String) : Conflict
+    }
+
+    /**
+     * What to ask about before a dish goes into a meal (RF-ALI-RESTRICAO-004 C04). The service already says in the list that it
+     * conflicts: what the details and the restrictions read do not explain, because one of them did not load, is asked with that alone.
+     */
+    fun conflicts(dish: Dish, recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
+        val explained = conflicts(recipe, restrictions, restrictionOf)
+        val codes = explained.map {
+            when (it) {
+                is Conflict.Allergen -> "allergen:${it.allergen}"
+                is Conflict.Diet -> "diet:${it.diet}"
+                is Conflict.Unnamed -> it.code
+            }
+        }
+        return explained + (dish.warnings - codes.toSet()).flatMap { code ->
+            val id = code.substringAfter(':')
+            val named = if (code.startsWith("diet:")) {
+                restrictions.filter { it.diet == id }.map { Conflict.Diet(id, it.memberId) }
+            } else {
+                restrictions.filter { id in it.excludedAllergens }.map { Conflict.Allergen(id, emptyList(), restrictionOf(id, it.restrictions), it.memberId) }
+            }
+            named.ifEmpty { listOf(Conflict.Unnamed(code)) }
+        }
     }
 
     fun conflicts(recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {

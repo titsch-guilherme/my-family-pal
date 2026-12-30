@@ -41,6 +41,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-UpdateMyPreferences`](commands/UpdateMyPreferences.v1.json) | Grava preferências do próprio usuário (ordem da navegação, atalhos do Início, primeiros passos, avisos dispensados, idioma, unidades e recorde da sequência); vale a mais recente por campo (ADR-0070, ADR-0082) e, no recorde, o maior valor (INI-P-21). | `update_my_preferences` (só as próprias, sem confirmação; ADR-0082 §4) | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-INI-PAINEL-008, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 |
 | [`CMD-AcceptMcpNotice`](commands/AcceptMcpNotice.v1.json) | Aceita o aviso do MCP, com a versão do texto (ADR-0084). | não exposto | RF-IA-MCP-003 |
 | [`CMD-WithdrawMcpNotice`](commands/WithdrawMcpNotice.v1.json) | Retira o aceite e desconecta todos os clientes de IA. | não exposto | RF-IA-MCP-003 |
+| [`CMD-AllowMcpClient`](commands/AllowMcpClient.v1.json) | Permite um cliente de IA que pediu para usar a conta. | não exposto | RF-IA-MCP-010 |
+| [`CMD-RefuseMcpClient`](commands/RefuseMcpClient.v1.json) | Recusa um cliente de IA que pediu para usar a conta. | não exposto | RF-IA-MCP-010 |
 | [`CMD-DisconnectMcpClient`](commands/DisconnectMcpClient.v1.json) | Desconecta um cliente de IA. | não exposto | RF-IA-MCP-007 |
 | [`QRY-GetFamily`](queries/GetFamily.v1.json) | Nome, administradores e contagem de membros. | get_family | RF-IDF-FAMILIA-002 |
 | [`QRY-GetFeatureFlags`](queries/GetFeatureFlags.v1.json) | Flags do catálogo marcadas para clientes, avaliadas no servidor (pública). | não exposto | RF-IDF-TESTE-002 |
@@ -73,6 +75,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`EVT-UserPreferencesUpdated`](events/UserPreferencesUpdated.v1.json) | Preferências do usuário alteradas (só os nomes dos campos). | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |
 | [`EVT-McpNoticeAccepted`](events/McpNoticeAccepted.v1.json) | Membro aceitou o aviso do MCP. Schema do campo `data` do envelope. | — | RF-IA-MCP-003 |
 | [`EVT-McpNoticeWithdrawn`](events/McpNoticeWithdrawn.v1.json) | Membro retirou o aceite. Schema do campo `data` do envelope. | — | RF-IA-MCP-003 |
+| [`EVT-McpClientAllowed`](events/McpClientAllowed.v1.json) | A pessoa permitiu um cliente de IA. Sem o nome dele nem o conteúdo pedido. Schema do campo `data` do envelope. | — | RF-IA-MCP-010 |
 | [`EVT-McpClientConnected`](events/McpClientConnected.v1.json) | Cliente de IA fez a primeira chamada depois de um login, sem o token nem o conteúdo pedido. Schema do campo `data` do envelope. | — | RF-IA-MCP-007 |
 | [`EVT-McpClientDisconnected`](events/McpClientDisconnected.v1.json) | Cliente de IA desconectado. Schema do campo `data` do envelope. | — | RF-IA-MCP-003, RF-IA-MCP-007 |
 | [`EVT-UserTermsAccepted`](events/UserTermsAccepted.v1.json) | Conta existente aceitou a versão vigente dos Termos de Uso e da Política de Privacidade (nova versão pede novo aceite). Schema do campo `data` do envelope. | — | RF-IDF-AUTH-011 |

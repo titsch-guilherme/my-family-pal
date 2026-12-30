@@ -1,7 +1,7 @@
 import { UnauthorizedError } from '@mfp/service-kit/errors';
 import type { Caller, MemberContext } from '@mfp/api-agente/tools';
-import { noticePlace } from '../domain/app-places.ts';
-import { SignInRequired, accessNotGranted, assistantPaused, consentRequired } from '../domain/failure.ts';
+import { approvalPlace, noticePlace } from '../domain/app-places.ts';
+import { SignInRequired, accessNotGranted, approvalRequired, assistantPaused, consentRequired } from '../domain/failure.ts';
 import type { AssistantControls, AssistantControlsReader } from '../ports/assistant-controls.ts';
 import type { MemberAccess } from '../ports/member-access.ts';
 import type { Connection } from '../ports/member-authenticator.ts';
@@ -33,12 +33,13 @@ export interface AdmissionDeps {
   readonly appOrigin: string;
 }
 
-/** Asked again on every call: the access, the notice and the pause (RN-IA-MCP-001 and -004). */
+/** Asked again on every call: the access, the notice, the client and the pause (RN-IA-MCP-001, -004 and -013). */
 export const createAdmission = ({ access, controls, appOrigin }: AdmissionDeps) =>
   async (connection: Connection): Promise<Admitted> => {
     const found = await access.check(connection);
     if (found.state === 'ended') throw new SignInRequired();
     if (found.state === 'consent_required') throw consentRequired(noticePlace(appOrigin));
+    if (found.state === 'approval_required') throw approvalRequired(approvalPlace(appOrigin));
     if (found.state !== 'granted') throw accessNotGranted();
     const set = await controls.read({ familyId: found.familyId, personId: connection.personId });
     if (set.paused) throw assistantPaused();

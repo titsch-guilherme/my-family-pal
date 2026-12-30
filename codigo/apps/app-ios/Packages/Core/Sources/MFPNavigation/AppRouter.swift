@@ -72,6 +72,10 @@ public final class AppRouter: Navigator {
 
     /// Treinos fora da tela raiz (biblioteca, execução, resumo): a barra some, como nas telas empilhadas.
     public var workoutsDeep = false
+    /// The workout in progress asked for from the Home; Treinos opens it and clears it.
+    public var workoutToResume: WorkoutToResume?
+    /// The creation of one's own goal asked for from the Home; Objetivos opens it once and clears it.
+    public var creatingGoal = false
     /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
     public var goalsDeep = false
     /// Diário, Alimentos, Receitas ou Cardápio fora da tela raiz (adicionar alimento, detalhe, meta, restrições, receita).
@@ -81,6 +85,10 @@ public final class AppRouter: Navigator {
     /// Aumenta a cada pedido de `nutritionEntry`: a pilha de Alimentação é recriada só num pedido novo (ou ao trocar de
     /// seção), não ao trocar de destino, para não descartar a tela em uso (RN-APP-NAV-004).
     public private(set) var nutritionEntries = 0
+
+    /// Goes up at each screen of Família asked for from outside it: the stack is built again with that screen already in
+    /// it. Pushed onto a stack that is off screen, it can stay blank and leave `familyPath` empty (DIV-2381).
+    public private(set) var familyEntries = 0
 
     /// The saved workout whose summary was asked for, and the destination that asked: "Voltar" returns there.
     public private(set) var savedWorkout: String?
@@ -154,6 +162,8 @@ public final class AppRouter: Navigator {
         // Saindo do destino da conta (abertura com sessão), um convite recebido na abertura (link frio) continua na
         // frente; nas demais navegações (inclusive as do próprio convite) ele fecha.
         if entry != .accountStart { pendingInviteToken = nil }
+        // Asked from another destination or from the profile cover, and not from Família itself.
+        let outsideFamily = selectedTab != .family || showingAccount
         entry = nil
         showingAccount = false
         switch route {
@@ -163,11 +173,13 @@ public final class AppRouter: Navigator {
             sections[.nutrition] = route
             // A seção pedida de novo, com uma tela de entrada aberta, volta à raiz dela.
             if nutritionEntry != nil { nutritionEntry = nil; nutritionEntries += 1 }
-        case .diaryLogRecipe, .foodCreate, .ingredientBarcode, .recipeCreate, .recipesOfGroup, .memberTargets:
+        case .diaryLogRecipe, .foodCreate, .ingredientBarcode, .recipeCreate, .recipesOfGroup, .memberTargets, .memberDiary,
+             .menuToday:
             selectedTab = .nutrition
             sections[.nutrition] = switch route {
             case .foodCreate, .ingredientBarcode: .foods
             case .recipeCreate, .recipesOfGroup: .recipes
+            case .menuToday: .menu
             default: .diary
             }
             nutritionEntry = route
@@ -180,18 +192,30 @@ public final class AppRouter: Navigator {
         case .workouts, .goals, .measurements:
             selectedTab = .health
             sections[.health] = route
+        case .goalCreate:
+            selectedTab = .health
+            sections[.health] = .goals
+            creatingGoal = true
+        case .workoutInProgress(let workoutId):
+            selectedTab = .health
+            sections[.health] = .workouts
+            workoutToResume = WorkoutToResume(workoutId: workoutId)
         case .assistant: selectedTab = .assistant
         case .family:
             selectedTab = .family
+            // The same in the other direction: a screen taken off a stack that is off screen.
+            if outsideFamily, !familyPath.isEmpty { familyEntries += 1 }
             familyPath = []
         case .familyMember, .familyAdd, .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
             selectedTab = .family
             familyPath = route.familyStack
+            if outsideFamily { familyEntries += 1 }
         case .familyPreferences:
             // Over the own profile when it is open (back returns to it); else on its own, over the Family list.
             let onTop = selectedTab == .family && familyPath.last.map { if case .familyMember = $0 { true } else { false } } == true
             selectedTab = .family
             familyPath = onTop ? familyPath + [route] : [route]
+            if outsideFamily { familyEntries += 1 }
         default: break
         }
     }
@@ -207,6 +231,8 @@ public final class AppRouter: Navigator {
         familyPath = []
         workoutsDeep = false
         goalsDeep = false
+        creatingGoal = false
+        workoutToResume = nil
         foodsDeep = false
         nutritionEntry = nil
         DestinationMember.shared.memberId = nil
@@ -226,9 +252,17 @@ public final class AppRouter: Navigator {
     private func leaveSession(to route: Route) {
         familyPath = []
         savedWorkout = nil; savedWorkoutOrigin = nil
+        creatingGoal = false
+        workoutToResume = nil
         preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
         DestinationBadges.shared.clearAll()
         go(to: route)
     }
+}
+
+/// `workoutId` is `nil` when the workout in progress is not known by the Home: Treinos finds the open one.
+public struct WorkoutToResume: Equatable, Sendable {
+    public let workoutId: String?
+    public init(workoutId: String?) { self.workoutId = workoutId }
 }

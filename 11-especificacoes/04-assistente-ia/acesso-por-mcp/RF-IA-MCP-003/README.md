@@ -17,11 +17,11 @@ Requisito: [RF-IA-MCP-003](../../../../01-requisitos-funcionais/04-assistente-ia
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | em implementação | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

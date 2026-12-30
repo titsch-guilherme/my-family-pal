@@ -81,6 +81,27 @@ class HttpMenuGatewayTest {
         assertEquals(listOf("allergen", "calories_low"), body.getValue("warnings").jsonArray.map { it.jsonPrimitive.content })
     }
 
+    /** CMD-ClearMenuDay and CMD-DiscardWeeklyMenu. */
+    @Test
+    fun `(RF-ALI-CARDAPIO-019) limpar o dia manda o cardápio e a data, e descartar só o cardápio`() = runTest {
+        val sent = mutableListOf<Pair<String, String>>()
+        val engine = MockEngine { request ->
+            sent += request.url.encodedPath.substringAfterLast('/') to request.body.toByteArray().decodeToString()
+            respond("""{"version":2}""", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" }))
+        val menu = HttpMenuGateway(api, ReadYourWrites())
+        assertIs<MfpResult.Success<Unit>>(menu.clearDay("FAM-1", "MENU-1", LocalDate.of(2026, 12, 12)))
+        assertIs<MfpResult.Success<Unit>>(menu.discardMenu("FAM-1", "MENU-1"))
+        assertEquals(
+            listOf(
+                "ClearMenuDay" to """{"familyId":"FAM-1","menuId":"MENU-1","date":"2026-12-12"}""",
+                "DiscardWeeklyMenu" to """{"familyId":"FAM-1","menuId":"MENU-1"}""",
+            ),
+            sent,
+        )
+    }
+
     /** CMD-UpdateMenuMeal sends only what changed, and QRY-GetWeeklyMenu brings each member's amounts. */
     @Test
     fun `(RF-ALI-CARDAPIO-014) as quantidades dos ingredientes flexíveis seguem o contrato`() = runTest {

@@ -2,7 +2,7 @@ import type { Access, MemberAccess } from '../../../ports/member-access.ts';
 import type { Connection } from '../../../ports/member-authenticator.ts';
 import { askFunction, type LambdaClientLike } from './ask-function.ts';
 
-const STATES: ReadonlyArray<Access['state']> = ['granted', 'not_granted', 'consent_required', 'ended'];
+const STATES: ReadonlyArray<Access['state']> = ['granted', 'not_granted', 'consent_required', 'approval_required', 'ended'];
 
 const isAccess = (answer: unknown): answer is Access => {
   const { state, familyId } = (answer ?? {}) as { readonly state?: Access['state']; readonly familyId?: unknown };
@@ -10,10 +10,12 @@ const isAccess = (answer: unknown): answer is Access => {
 };
 
 /** The login, as the family service takes it. */
-export const signInOf = ({ personId, connectionId, clientName, signedInAt, testAccountsOnly }: Connection) => ({
+export const signInOf = ({ personId, connectionId, clientId, clientName, clientSite, signedInAt, testAccountsOnly }: Connection) => ({
   userId: personId,
   connectionId,
+  clientId,
   clientName,
+  ...(clientSite ? { site: clientSite } : {}),
   signedInAt: Math.floor(signedInAt.getTime() / 1_000),
   ...(testAccountsOnly ? { testAccountsOnly } : {}),
 });

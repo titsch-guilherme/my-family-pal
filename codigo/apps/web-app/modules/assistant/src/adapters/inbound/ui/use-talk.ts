@@ -49,14 +49,19 @@ export function useMcpAccess() {
   return useQuery({ queryKey: MCP, queryFn: ({ signal }) => gateway.mcpAccess({ signal }), staleTime: 0 });
 }
 
-export type McpChange = { readonly accept: number } | { readonly disconnect: string } | 'withdraw';
+export type McpChange = { readonly accept: number } | { readonly disconnect: string } | { readonly allow: string } | { readonly refuse: string } | 'withdraw';
 
 /** Shows the change once the service accepted it, and reads again: also after a refusal, which may be the access that ended. */
 export function useChangeMcp() {
   const { gateway } = useAssistantDependencies();
   const cache = useQueryClient();
   return useMutation({
-    mutationFn: (change: McpChange) => (change === 'withdraw' ? gateway.withdrawMcpNotice() : 'accept' in change ? gateway.acceptMcpNotice(change.accept) : gateway.disconnectMcpClient(change.disconnect)),
+    mutationFn: (change: McpChange) => {
+      if (change === 'withdraw') return gateway.withdrawMcpNotice();
+      if ('accept' in change) return gateway.acceptMcpNotice(change.accept);
+      if ('allow' in change) return gateway.allowMcpClient(change.allow);
+      return 'refuse' in change ? gateway.refuseMcpClient(change.refuse) : gateway.disconnectMcpClient(change.disconnect);
+    },
     networkMode: 'always',
     onSuccess: async (_, change) => {
       await cache.cancelQueries({ queryKey: MCP });
@@ -69,9 +74,14 @@ export function useChangeMcp() {
 function changed(before: McpAccess, change: McpChange): McpAccess {
   if (before.access !== 'granted') return before;
   const { currentVersion } = before.notice;
-  if (change === 'withdraw') return { ...before, notice: { currentVersion }, clients: [] };
+  if (change === 'withdraw') return { ...before, notice: { currentVersion }, clients: [], requests: [] };
   if ('accept' in change) return { ...before, notice: { currentVersion, acceptedVersion: change.accept, acceptedAt: new Date().toISOString() } };
-  return { ...before, clients: before.clients.filter(({ connectionId }) => connectionId !== change.disconnect) };
+  if ('disconnect' in change) return { ...before, clients: before.clients.filter(({ connectionId }) => connectionId !== change.disconnect) };
+  const answered = 'allow' in change ? change.allow : change.refuse;
+  const request = before.requests?.find(({ connectionId }) => connectionId === answered);
+  const requests = before.requests?.filter((other) => other !== request) ?? [];
+  if (!request || !('allow' in change)) return { ...before, requests };
+  return { ...before, requests, clients: [{ connectionId: request.connectionId, name: request.name, connectedAt: request.requestedAt }, ...before.clients] };
 }
 
 /** Deletes one conversation, or all of them without an id. The one on the screen goes away with them. */

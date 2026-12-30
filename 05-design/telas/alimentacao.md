@@ -78,7 +78,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-003 Registrar alimento | AdicionarAlimento `busca`, `resultados`, `detalhe`, `registrado` |
 | RF-ALI-DIARIO-004 Código de barras | AdicionarAlimento `leitor`, `digitarCodigo` |
 | RF-ALI-DIARIO-005 Receita | AdicionarAlimento `receita` |
-| RF-ALI-DIARIO-006 Comi o planejado | Diario `hoje`, `comiPlanejado` |
+| RF-ALI-DIARIO-006 Comi o planejado | Diario `hoje`, `comiPlanejado`, `avisoPlanejado` |
 | RF-ALI-DIARIO-007 Calorias rápidas | AdicionarAlimento `caloriasRapidas` |
 | RF-ALI-DIARIO-008 Editar e remover | Diario `itemAcoes`, `editar`, `removido` |
 | RF-ALI-DIARIO-009 Favoritos e recentes | AdicionarAlimento `busca`, `favoritos` |
@@ -87,7 +87,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-012 Nutrientes do dia | Diario `nutrientes` |
 | RF-ALI-DIARIO-015 Botão Adicionar | Diario `menuAdd` |
 | RF-ALI-DIARIO-016 Detalhe da refeição | Diario `refeicao` |
-| RF-ALI-DIARIO-017 Vários itens | AdicionarAlimento `escolhidos`, `descartar` |
+| RF-ALI-DIARIO-017 Vários itens | AdicionarAlimento `escolhidos`, `avisoVarios`, `descartar` |
 | RF-ALI-DIARIO-018 Ingredientes no diário | Diario `hoje`, `ingredientes`, `ingredientesAbertos` |
 | RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar | Diario `registrarFlexivel`, `registrarOutros`, `registrarSemIngrediente`, `ingredientesSemUm`, `editarFlexivel`; AdicionarAlimento `receita`, `receitaFlexivel` |
 | RF-ALI-ALIMENTO-001 a -016 | Alimentos (todos os estados); AdicionarAlimento `resultados`, `detalhe`, `liquido`, `naoEncontrado` |
@@ -107,7 +107,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |
 | RF-ALI-RESTRICAO-001 a -003 | Restricoes |
 | RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao` |
-| RF-ALI-RESTRICAO-005 | AdicionarAlimento `aviso`; Diario `lia`; Receitas `lista`, `detalhe` |
+| RF-ALI-RESTRICAO-005 | AdicionarAlimento `aviso`, `avisoVarios`; Diario `avisoPlanejado`; Diario `lia`; Receitas `lista`, `detalhe` |
 | RF-ALI-RESTRICAO-006 | Alimentos `alergenos`, `detalheFamilia` |
 
 ## Critério para aprovar

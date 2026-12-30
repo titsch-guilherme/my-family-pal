@@ -31,16 +31,27 @@ import Testing
             familyId == "F-Guilherme" ? try await inner.weekMenu(familyId: familyId, weekStart: weekStart) : nil
         }
         func failedInvites(familyId: String) async throws -> [FailedInvite] { familyId == "F-Guilherme" ? try await inner.failedInvites(familyId: familyId) : [] }
-        func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? { nil }
-        func otherMembers(familyId: String, memberId: String) async throws -> Int { 0 }
-        func recipes(familyId: String) async throws -> Int { 0 }
-        func ownWorkouts(familyId: String, memberId: String) async throws -> Int { 0 }
+        func members(familyId: String) async throws -> [PanelMember] { try await inner.members(familyId: familyId) }
+        func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary {
+            try await inner.nutritionSummary(familyId: familyId, period: period)
+        }
+        func healthSummary(familyId: String, period: SummaryPeriod) async throws -> HomeHealthSummary {
+            try await inner.healthSummary(familyId: familyId, period: period)
+        }
         func ownConversations() async throws -> Int? { 0 }
+    }
+
+    private let store = InMemoryHomeStore()
+
+    /// What the app does when the session ends: the Home forgets and the device erases what it kept.
+    private func signOut(_ m: HomeModel) async {
+        m.sessionEnded()
+        await store.erase()
     }
 
     private func home() async -> (HomeModel, Accounts) {
         let accounts = Accounts()
-        let m = HomeModel(gateway: Gateway(accounts: accounts), preferences: MemberPreferencesStore(), clock: { FakeHomeGateway.timeOf(nil) })
+        let m = HomeModel(gateway: Gateway(accounts: accounts), preferences: MemberPreferencesStore(), store: store, clock: { FakeHomeGateway.timeOf(nil) })
         m.sessionName = "Guilherme"
         await m.start(HomeLaunched())
         return (m, accounts)
@@ -50,8 +61,8 @@ import Testing
     func nextAccount() async {
         let (m, accounts) = await home()
         #expect(m.context.value?.displayName == "Guilherme" && m.notices.value?.isEmpty == false)
-        m.reset()
-        #expect(m.context.value == nil && m.meal.value == nil && m.savedAt == nil)
+        await signOut(m)
+        #expect(m.context.value == nil && m.panel == nil && m.savedAt == nil)
         await accounts.enter("Marina")
         await m.start(HomeLaunched())
         #expect(m.context.value?.displayName == "Marina" && m.notices.value?.contains { $0.key.hasPrefix("failed-invite") } == false)
@@ -60,7 +71,9 @@ import Testing
     @Test("[RF-IDF-FAMILIA-008] C01 quem saiu da família e criou outra vê o Início da nova, e não o da anterior (DIV-1998)")
     func nextFamily() async {
         let (m, accounts) = await home()
-        m.reset()
+        #expect(await store.snapshot()?.context.familyId == "F-Guilherme")
+        await m.leftFamily()
+        #expect(await store.snapshot() == nil)
         await accounts.enter("Guilherme", family: "F-nova")
         await m.start(HomeLaunched())
         #expect(m.context.value?.displayName == "Guilherme" && m.context.value?.familyId == "F-nova")
@@ -70,7 +83,7 @@ import Testing
     @Test("[RF-IDF-AUTH-008] C01 sem conexão na próxima conta, o Início mostra a falha, e não os dados de quem saiu (DIV-1995)")
     func nextAccountOffline() async {
         let (m, accounts) = await home()
-        m.reset()
+        await signOut(m)
         await accounts.enter("Marina", down: true)
         await m.start(HomeLaunched())
         if case .failed = m.context {} else { Issue.record("the Home of the previous account is still there") }
@@ -82,7 +95,7 @@ import Testing
         await accounts.hold()
         let late = Task { await m.refresh() }
         while !(await accounts.waits) { await Task.yield() }
-        m.reset()
+        await signOut(m)
         await accounts.release()
         await late.value
         #expect(m.context.value == nil && m.savedAt == nil && m.refreshedCount == 0)

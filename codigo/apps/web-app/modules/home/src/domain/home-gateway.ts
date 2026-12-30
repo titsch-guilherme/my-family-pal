@@ -1,6 +1,6 @@
 // What the Home reads from the owning modules (RN-INI-RESUMO-009: no copy of their data; each card asks its owner).
 
-import type { FailedInvite } from './notices.ts';
+import type { FailedInvite, McpRequest } from './notices.ts';
 import type { WeekMenu } from './meals.ts';
 import type { OwnGoal, OwnPlan, OwnTargets } from './own-home.ts';
 import type { PanelMember } from './panel.ts';
@@ -27,6 +27,8 @@ export interface HomeGateway {
   myContext(call?: Call): Promise<MyContext>;
   /** Expired invites (QRY-ListPendingInvites), the ones the Family badge counts (RN-APP-NAV-007). */
   failedInvites(familyId: string, call?: Call): Promise<FailedInvite[]>;
+  /** AI apps that wait for the person's permission (QRY-GetMyMcpAccess); none for whoever was not granted the MCP. */
+  mcpRequests(userId: string, call?: Call): Promise<readonly McpRequest[]>;
   /** QRY-GetWeeklyMenu of the week starting on `weekStart`; `null` when the week has no menu. */
   weekMenu(familyId: string, weekStart: string, call?: Call): Promise<WeekMenu | null>;
   /** Every member of the family, in the order of the Family screen (QRY-ListFamilyMembers, all pages). */

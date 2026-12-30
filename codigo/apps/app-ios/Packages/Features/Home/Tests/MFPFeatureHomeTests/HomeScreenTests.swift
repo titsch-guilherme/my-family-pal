@@ -1,6 +1,7 @@
 import Foundation
 import MFPDesignSystem
 import MFPNavigation
+import MFPNetworking
 import SwiftUI
 import Testing
 import ViewInspector
@@ -16,39 +17,45 @@ private final class Recorder: Navigator, @unchecked Sendable {
     func go(to route: Route) { routes.append(route) }
 }
 
-private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: LocalDate(2026, 12, 8), hour: h, minute: m) }
+/// Every service out of reach.
+private struct Unreachable: HomeGateway {
+    struct Down: Error {}
+    func myContext() async throws -> HomeContext { throw Down() }
+    func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? { throw Down() }
+    func failedInvites(familyId: String) async throws -> [FailedInvite] { throw Down() }
+    func members(familyId: String) async throws -> [PanelMember] { throw Down() }
+    func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary { throw Down() }
+    func healthSummary(familyId: String, period: SummaryPeriod) async throws -> HomeHealthSummary { throw Down() }
+    func ownConversations() async throws -> Int? { throw Down() }
+}
 
-/// Records which member's plan was read (RF-INI-RESUMO-004 C03) and lets a test change one count.
-private struct Spying: HomeGateway {
-    let inner: FakeHomeGateway
-    var workouts: Int?
-    let members = Members()
-    actor Members { var ids: [String] = []; func add(_ id: String) { ids.append(id) } }
+/// Ana's invite failed until it is sent again.
+private actor Invites: HomeGateway {
+    private let inner = FakeHomeGateway()
+    private var resent = false
+    func resend() { resent = true }
     func myContext() async throws -> HomeContext { try await inner.myContext() }
     func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? { try await inner.weekMenu(familyId: familyId, weekStart: weekStart) }
-    func failedInvites(familyId: String) async throws -> [FailedInvite] { try await inner.failedInvites(familyId: familyId) }
-    func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? {
-        await members.add(memberId); return try await inner.workoutPlan(familyId: familyId, memberId: memberId)
-    }
-    func otherMembers(familyId: String, memberId: String) async throws -> Int { try await inner.otherMembers(familyId: familyId, memberId: memberId) }
-    func recipes(familyId: String) async throws -> Int { try await inner.recipes(familyId: familyId) }
-    func ownWorkouts(familyId: String, memberId: String) async throws -> Int {
-        if let workouts { return workouts }
-        return try await inner.ownWorkouts(familyId: familyId, memberId: memberId)
-    }
+    func failedInvites(familyId: String) async throws -> [FailedInvite] { resent ? [] : try await inner.failedInvites(familyId: familyId) }
+    func members(familyId: String) async throws -> [PanelMember] { try await inner.members(familyId: familyId) }
+    func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary { try await inner.nutritionSummary(familyId: familyId, period: period) }
+    func healthSummary(familyId: String, period: SummaryPeriod) async throws -> HomeHealthSummary { try await inner.healthSummary(familyId: familyId, period: period) }
     func ownConversations() async throws -> Int? { try await inner.ownConversations() }
 }
+
+private func at(_ h: Int, _ m: Int = 0) -> LocalDateTime { LocalDateTime(date: LocalDate(2026, 12, 8), hour: h, minute: m) }
 
 @MainActor @Suite(.serialized) struct HomeScreenTests {
     init() { T.portuguese = true }
 
     private let nav = Recorder()
+    private static let savedAt = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 18, minute: 42))!
 
     private func screen(_ state: String? = nil, clock: LocalDateTime? = nil, gateway: (any HomeGateway)? = nil,
                         preferences: MemberPreferencesStore = MemberPreferencesStore(), shortcuts: [ShortcutOption] = [],
-                        start: Bool = true) async -> (HomeView, HomeModel) {
+                        store: any HomeStore = InMemoryHomeStore(), connectivity: (any ConnectivityMonitor)? = nil, start: Bool = true) async -> (HomeView, HomeModel) {
         let time = clock ?? FakeHomeGateway.timeOf(state)
-        let model = HomeModel(gateway: gateway ?? FakeHomeGateway(state: state), preferences: preferences, clock: { time })
+        let model = HomeModel(gateway: gateway ?? FakeHomeGateway(state: state), preferences: preferences, store: store, connectivity: connectivity, clock: { time }, wallClock: { Self.savedAt })
         if start { await model.start(HomeLaunched()) }
         return (HomeView(model: model, navigator: nav, shortcuts: shortcuts, launched: HomeLaunched()), model)
     }
@@ -69,7 +76,7 @@ private struct Spying: HomeGateway {
 
     @Test("[RF-INI-RESUMO-001] C01 de manhã a saudação é bom dia")
     func morning() async throws {
-        let (v, _) = await screen("familiaNova")
+        let (v, _) = await screen("vazio")
         #expect(try texts(v).contains("Bom dia, Guilherme"))
     }
 
@@ -100,10 +107,28 @@ private struct Spying: HomeGateway {
         #expect(try texts(v).contains("Bom dia, Guilherme"))
     }
 
+    @Test("[RF-INI-RESUMO-001] C06 ao meio-dia a saudação vira, com o Início aberto")
+    func greetingTurns() async throws {
+        final class Clock { var now = at(11, 59) }
+        let clock = Clock()
+        let model = HomeModel(gateway: FakeHomeGateway(), preferences: MemberPreferencesStore(), store: InMemoryHomeStore(), connectivity: nil,
+                              clock: { clock.now }, wallClock: { Self.savedAt })
+        await model.start(HomeLaunched())
+        let v = HomeView(model: model, navigator: nav, shortcuts: [], launched: HomeLaunched())
+        #expect(try texts(v).contains("Bom dia, Guilherme"))
+        clock.now = at(12)
+        await model.tick()
+        #expect(try texts(v).contains("Boa tarde, Guilherme"))
+    }
+
     @Test("[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil")
     func avatar() async throws {
         let (v, _) = await screen()
-        try v.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == T.profileTitle }).tap()
+        let button = try v.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == T.profileTitle })
+        // The 48 pt target is the button's own content, not a frame around it (DIV-2391).
+        let target = try button.labelView().find(MfpAvatar.self).fixedFrame()
+        #expect(target.width == 48 && target.height == 48)
+        try button.tap()
         #expect(nav.routes == [.account])
     }
 
@@ -122,7 +147,7 @@ private struct Spying: HomeGateway {
         let (v, m) = await screen()
         let all = try texts(v)
         #expect(all.contains("O convite para Ana não foi entregue"))
-        #expect(all.contains { $0.uppercased().contains("1 DE 2") })
+        #expect(all.contains(T.homeNoticePosition(1, 2).uppercased()))
         try tap(v, T.homeDismiss)
         #expect(m.notices.value?.map(\.key) == ["draft-menu:MENU-2026-12-07"])
         #expect(try texts(v).contains(T.homeNoticeDraftMenu))
@@ -133,6 +158,20 @@ private struct Spying: HomeGateway {
         let (v, _) = await screen()
         try tap(v, T.homeNoticeFailedInviteAction)
         #expect(nav.routes == [.familyMember(id: "m-ana3")])
+    }
+
+    @Test("[RF-INI-RESUMO-002] C04 o convite reenviado sai da pilha na volta ao Início (DIV-2053)")
+    func resentInvite() async throws {
+        let service = Invites()
+        let (v, m) = await screen(gateway: service)
+        try tap(v, T.homeNoticeFailedInviteAction)
+        #expect(nav.routes == [.familyMember(id: "m-ana3")])
+        await service.resend()
+        await m.start(HomeLaunched())
+        let all = try texts(v)
+        #expect(all.contains(T.homeNoticeDraftMenu))
+        #expect(!all.contains("O convite para Ana não foi entregue"))
+        #expect(!all.contains(T.homeNoticePosition(1, 2).uppercased()))
     }
 
     @Test("[RF-INI-RESUMO-002] C05 aviso dispensado não volta ao atualizar enquanto o item for o mesmo")
@@ -150,65 +189,6 @@ private struct Spying: HomeGateway {
         #expect(!has(v, HomeTags.notice))
     }
 
-    // MARK: RF-INI-RESUMO-003 Próxima refeição
-
-    @Test("[RF-INI-RESUMO-003] C01 C07 refeição da janela com o selo de rascunho")
-    func dinnerDraft() async throws {
-        let all = try texts(await screen().0)
-        #expect(all.contains("Salada de grão-de-bico"))
-        #expect(all.contains("Rascunho"))
-    }
-
-    @Test("[RF-INI-RESUMO-003] C02 ao trocar de janela mostra o almoço")
-    func lunch() async throws {
-        let all = try texts(await screen(clock: at(12, 30)).0)
-        #expect(all.contains("Frango ao curry com arroz"))
-        #expect(!all.contains("Salada de grão-de-bico"))
-    }
-
-    @Test("[RF-INI-RESUMO-003] C03 às 21h59 ainda é o jantar")
-    func lateDinner() async throws {
-        #expect(try texts(await screen(clock: at(21, 59)).0).contains("Salada de grão-de-bico"))
-    }
-
-    @Test("[RF-INI-RESUMO-003] C04 a janela que não está no cardápio mostra a próxima do cardápio")
-    func windowNotInMenu() async throws {
-        // 16:00, lanche da tarde: o cardápio só tem almoço e jantar; vem o jantar.
-        #expect(try texts(await screen(clock: at(16)).0).contains("Salada de grão-de-bico"))
-    }
-
-    @Test("[RF-INI-RESUMO-003] C06 às 23h é o lanche da noite do cardápio")
-    func lateSnack() async throws {
-        #expect(try texts(await screen("lancheDaNoite").0).contains("Iogurte com granola"))
-    }
-
-    @Test("[RF-INI-RESUMO-003] C08 semana sem cardápio não mostra a refeição")
-    func noMenu() async throws {
-        #expect(!has(await screen("familiaNova").0, HomeTags.meal))
-    }
-
-    // MARK: RF-INI-RESUMO-004 Próximo treino
-
-    @Test("[RF-INI-RESUMO-004] C01 o próximo treino com o dia e a hora")
-    func nextWorkout() async throws {
-        let all = try texts(await screen().0)
-        #expect(all.contains("Treino A — Peito e tríceps"))
-        #expect(all.contains { $0.uppercased().contains("AMANHÃ 18:00") })
-    }
-
-    @Test("[RF-INI-RESUMO-004] C02 sem plano de treino não mostra o cartão")
-    func noPlan() async throws {
-        #expect(!has(await screen("familiaNova").0, HomeTags.workout))
-    }
-
-    @Test("[RF-INI-RESUMO-004] C03 o treino lido é só o do próprio membro")
-    func ownWorkout() async throws {
-        let spy = Spying(inner: FakeHomeGateway())
-        let (v, _) = await screen(gateway: spy)
-        #expect(try texts(v).contains("Treino A — Peito e tríceps"))
-        #expect(Set(await spy.members.ids) == ["M-GUILHERME"])
-    }
-
     // MARK: RF-INI-RESUMO-005 Entrada do assistente
 
     @Test("[RF-INI-RESUMO-005] C01 a entrada do assistente abre o Assistente")
@@ -220,73 +200,92 @@ private struct Spying: HomeGateway {
 
     // MARK: RF-INI-RESUMO-007 Carregando e falhas
 
-    @Test("[RF-INI-RESUMO-007] C05 carregando pela primeira vez mostra os marcadores")
+    @Test("[RF-INI-RESUMO-007] C05 carregando pela primeira vez mostra o lugar dos widgets")
     func firstLoad() async throws {
         let (v, m) = await screen("carregando", start: false)
         let task = Task { await m.start(HomeLaunched()) }
         await Task.yield()
-        #expect(has(v, HomeTags.loading))
+        // The places come after 300 ms (RN-APP-DADOS-007); what they draw is in HomePanelTests.
+        #expect((try? v.inspect().find(PanelFirstLoad.self)) != nil)
+        #expect(!has(v, PanelTags.diary) && !has(v, HomeTags.assistant))
         task.cancel()
+    }
+
+    @Test("[RF-INI-RESUMO-007] C01 Saúde fora do ar não derruba a saudação, os avisos nem o diário")
+    func healthDown() async throws {
+        let (v, _) = await screen("erroSaude")
+        #expect(has(v, PanelTags.diary) && has(v, PanelTags.energy))
+        #expect(try texts(v).contains(T.commonRetry))
+    }
+
+    @Test("[RF-INI-RESUMO-007] C02 e C03 sem conexão, abrir mostra o guardado com a hora")
+    func offline() async throws {
+        let store = InMemoryHomeStore()
+        _ = await screen(store: store)
+        let (v, _) = await screen(gateway: Unreachable(), store: store, connectivity: FixedConnectivity(online: false))
+        let all = try texts(v)
+        #expect(all.contains("Boa noite, Guilherme"))
+        #expect(all.contains { $0.contains("18:42") }, "\(all)")
+        #expect(has(v, PanelTags.diary) && !has(v, HomeTags.loading))
+    }
+
+    @Test("[RF-APP-DADOS-003] a atualização que falha diz de quando são os dados, mesmo a que o app fez sozinho (DEC-415)")
+    func failedRefresh() async throws {
+        let store = InMemoryHomeStore()
+        _ = await screen(store: store)
+        let (v, m) = await screen(store: store)
+        #expect(!(try texts(v).contains { $0.contains("18:42") }))
+        // The read of the opening failed: the person did not ask, and is told all the same (DEC-415).
+        let (failed, _) = await screen(gateway: Unreachable(), store: store)
+        #expect(try texts(failed).contains("Não foi possível atualizar, mostrando dados de 18:42"))
+        await m.refresh()
+        #expect(!(try texts(v).contains { $0.contains("18:42") }))
+    }
+
+    @Test("[RF-INI-RESUMO-007] C04 sem conexão, a ação que muda dados da família não abre a tela")
+    func offlineAction() async throws {
+        let (v, _) = await screen("acaoSemConexao", connectivity: FixedConnectivity(online: false))
+        try v.inspect().find(viewWithAccessibilityIdentifier: PanelTags.menuToday).find(button: T.homeNoticeNoMenuAction).tap()
+        #expect(nav.routes.isEmpty)
+        let (online, _) = await screen("acaoSemConexao", connectivity: FixedConnectivity(online: true))
+        try online.inspect().find(viewWithAccessibilityIdentifier: PanelTags.menuToday).find(button: T.homeNoticeNoMenuAction).tap()
+        #expect(nav.routes == [.menu])
+    }
+
+    // MARK: RF-INI-PAINEL Painel
+
+    @Test("[RF-INI-PAINEL-011] C01 e C05 a energia do dia abre o diário de quem está usando")
+    func energy() async throws {
+        let (v, _) = await screen()
+        try v.inspect().find(viewWithAccessibilityIdentifier: PanelTags.energy).find(ViewType.Button.self).tap()
+        #expect(nav.routes == [.memberDiary(memberId: "M-GUILHERME")])
+    }
+
+    /// Where the old Home had its cards of the next meal, of the next workout and of the first steps (INI-P-25, DEC-319).
+    @Test("[RF-INI-PASSOS-001] [RF-INI-PASSOS-002] [RF-INI-RESUMO-004] [RF-INI-RESUMO-008] o painel ficou no lugar dos cartões do Início antigo")
+    func panelInPlaceOfTheOldCards() async throws {
+        let (v, _) = await screen()
+        let all = try texts(v)
+        for old in ["Próxima refeição", "Próximo treino", "Primeiros passos"] { #expect(!all.contains { $0.contains(old) }) }
+        #expect(has(v, PanelTags.menuToday) && has(v, PanelTags.workoutToday))
     }
 
     // MARK: RF-INI-PASSOS Primeiros passos
 
-    @Test("[RF-INI-PASSOS-001] C01 família recém-criada vê os quatro passos na tela")
-    func newFamilySteps() async throws {
-        let (v, _) = await screen("familiaNova")
-        #expect(has(v, HomeTags.steps))
-        let steps = [T.homeStepAddMembers, T.homeStepFirstRecipe, T.homeStepFirstWorkout, T.homeStepTalkToAssistant]
-        #expect(try texts(v).filter(steps.contains) == steps)
-    }
-
-    @Test("[RF-INI-PASSOS-001] C03 quem entra numa família já organizada não vê os primeiros passos")
-    func organizedFamily() async throws {
-        let (v, m) = await screen()
-        #expect(m.context.value != nil && !has(v, HomeTags.steps))
-        #expect(try !texts(v).contains(T.homeStepsTitle))
-    }
-
-    @Test("[RF-INI-PASSOS-001] C02 cada passo leva à tela certa")
-    func stepRoutes() async throws {
-        let (v, _) = await screen("familiaNova")
-        for label in [T.homeStepAddMembers, T.homeStepFirstRecipe, T.homeStepFirstWorkout, T.homeStepTalkToAssistant] { try tap(v, label) }
-        #expect(nav.routes == [.family, .recipeCreate, .workouts, .assistant])
-    }
-
-    @Test("[RF-INI-PASSOS-002] C01 o passo feito sai da lista")
-    func stepDone() async throws {
-        let all = try texts(await screen("passoFeito").0)
-        #expect(!all.contains(T.homeStepFirstRecipe))
-        #expect(all.contains(T.homeStepFirstWorkout))
-    }
-
-    @Test("[RF-INI-PASSOS-002] C02 treino cadastrado tira o passo do treino")
-    func workoutDone() async throws {
-        let all = try texts(await screen("familiaNova", gateway: Spying(inner: FakeHomeGateway(state: "familiaNova"), workouts: 1)).0)
-        #expect(!all.contains(T.homeStepFirstWorkout))
-        #expect(all.contains(T.homeStepAddMembers))
-    }
-
-    @Test("[RF-INI-PASSOS-002] C03 todos os passos concluídos escondem a área")
-    func allDone() async throws {
-        #expect(!has(await screen().0, HomeTags.steps))
-    }
-
-    @Test("[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos")
-    func dismissSteps() async throws {
-        let (v, m) = await screen("familiaNova")
+    @Test("[RF-INI-PASSOS-003] C01 dispensar esconde o guia")
+    func dismissGuide() async throws {
+        let (v, _) = await screen("vazio")
         try v.inspect().find(viewWithAccessibilityIdentifier: HomeTags.steps).find(button: T.homeDismiss).tap()
-        #expect(m.steps.value.map { $0 == nil } == true)
         #expect(!has(v, HomeTags.steps))
     }
 
     @Test("[RF-INI-PASSOS-003] C02 dispensar vale só para quem dispensou")
     func dismissIsPerMember() async throws {
-        // Guilherme dispensou nas preferências dele; Ana, com as próprias preferências (ADR-0070), ainda vê os passos.
+        // Guilherme dispensou nas preferências dele; Marina, com as próprias (ADR-0070), ainda vê o guia.
         let guilherme = MemberPreferencesStore()
         _ = guilherme.update(firstStepsDismissed: true)
-        let (ana, _) = await screen("familiaNova", preferences: MemberPreferencesStore())
-        #expect(has(ana, HomeTags.steps))
+        #expect(!has(await screen("vazio", preferences: guilherme).0, HomeTags.steps))
+        #expect(has(await screen("vazio").0, HomeTags.steps))
     }
 
     // MARK: RF-INI-ATALHO-001 Atalhos no Início
@@ -303,6 +302,17 @@ private struct Spying: HomeGateway {
         let (v, _) = await screen(shortcuts: HomeShortcuts.resolve(["health/measurements"], ordered: Tab.defaultOrder))
         try v.inspect().find(viewWithAccessibilityIdentifier: HomeTags.shortcuts).find(ViewType.Button.self).tap()
         #expect(nav.routes == [.measurements])
+    }
+
+    @Test("[RF-INI-ATALHO-003] C01 e C02 sem escolha, os destinos de Mais viram atalhos, e sem Mais não há nenhum")
+    func defaultShortcuts() async throws {
+        let more = HomeShortcuts.resolve(nil, ordered: [.home, .nutrition, .health, .assistant, .family], maxBar: 3)
+        let (v, _) = await screen(shortcuts: more)
+        let area = try v.inspect().find(viewWithAccessibilityIdentifier: HomeTags.shortcuts)
+        #expect(area.findAll(ViewType.Button.self).count == 3)
+        let drawn = area.findAll(ViewType.Text.self).compactMap { try? $0.string() }
+        #expect(more.map { Shortcuts.label($0) }.allSatisfy(drawn.contains), "atalhos: \(drawn)")
+        #expect(!has(await screen(shortcuts: HomeShortcuts.resolve(nil, ordered: Tab.defaultOrder)).0, HomeTags.shortcuts))
     }
 
     @Test("[RF-INI-ATALHO-001] C03 sem atalhos não há a área")

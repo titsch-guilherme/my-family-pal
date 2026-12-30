@@ -24,6 +24,9 @@ public final class PlannedLog {
         public var quantity: String
         public var measureId: String
         public var swap: Swap?
+        /// The ingredients as the member changes them, and as they came; nil without the list (RN-ALI-DIARIO-022).
+        public var dish: Dish?
+        public var start: Dish?
         public var name: String { swap?.name ?? plan.recipeName }
     }
 
@@ -43,6 +46,11 @@ public final class PlannedLog {
     public init(diary: DiaryModel, meal: Meal, plans: [PlannedMeal]) {
         self.diary = diary; self.meal = meal
         lines = plans.enumerated().map { Line(id: $0.offset, plan: $0.element, quantity: Fmt.num($0.element.portion, 2), measureId: Self.serving) }
+        for i in lines.indices {
+            let plan = lines[i].plan
+            lines[i].start = plan.ingredients.map { Dish(portion: plan.portion, ingredients: $0) }
+            lines[i].dish = lines[i].start
+        }
     }
 
     public var chosen: [Line] { lines.filter(\.checked) }
@@ -53,7 +61,29 @@ public final class PlannedLog {
     }
     /// The quantity of a line as kept: a swapped food typed in oz or fl oz goes back to g or mL (RN-ALI-ALIMENTO-011).
     func qty(_ l: Line) -> Double? { DiaryFmt.parseQuantity(l.quantity).flatMap { l.swap != nil ? FoodUnits.storedQuantity($0, l.measureId) : $0 } }
-    func lineKcal(_ l: Line) -> Double { kcalPerUnit(l) * (qty(l) ?? 0) }
+    /// The ingredients in the quantity typed; while it cannot be read, as they were.
+    func dish(_ l: Line) -> Dish? {
+        guard let dish = l.dish, let q = qty(l) else { return l.dish }
+        let measure = l.swap?.kind == .food ? l.swap?.measures.first { $0.measureId == l.measureId } : nil
+        return dish.at(portion: q * (measure?.baseAmount ?? 1))
+    }
+    func values(_ l: Line) -> Macros {
+        guard let q = qty(l) else { return .zero }
+        return dish(l)?.values ?? Macros(kcalPerUnit(l) * q, 0, 0, 0)
+    }
+    func lineKcal(_ l: Line) -> Double { values(l).kcal }
+    /// The day with what is checked, while a dish has bars to move: what is left of it changes with them (RF-ALI-DIARIO-019 C01).
+    var dayTotals: Macros? {
+        guard let diary = diary.day?.diary.value, chosen.contains(where: { $0.dish?.hasFlexible == true }) else { return nil }
+        return chosen.reduce(diary.totals) { $0.with(values($1)) }
+    }
+    /// What the menu has of each ingredient, for the note of the bars; not of what came in its place.
+    func planned(_ l: Line) -> PlannedDish? {
+        guard l.swap == nil, let start = l.start, let day = diary.day else { return nil }
+        return PlannedDish(dish: start, memberName: day.isSelf ? nil : day.memberName)
+    }
+    /// The list of the other ingredients is open from the start (the capture tests).
+    var othersOpen = false
     /// RN-ALI-DIARIO-020: the planned recipe takes 0.25 to 3 servings in steps of 0.25; a swapped item any valid quantity.
     func invalid(_ l: Line) -> Bool {
         let q = qty(l)
@@ -65,13 +95,23 @@ public final class PlannedLog {
     }
 
     /// RN-ALI-DIARIO-020: the new item comes with the quantity that keeps the calories of the one it replaces.
-    public func pick(_ i: Int, _ swap: Swap, measureId: String) {
+    public func pick(_ i: Int, _ swap: Swap, measureId: String, dish: Dish? = nil) {
         guard lines.indices.contains(i) else { return }
-        let previous = lineKcal(lines[i])
-        let fallback: Double = measureId == "gram" || measureId == "milliliter" ? 100 : 1
-        let q = PlannedSwap.quantity(previousKcal: previous, kcalPerUnit: swap.kcalPer[measureId] ?? 0, step: PlannedSwap.step(measureId), fallback: fallback)
-        lines[i].swap = swap; lines[i].measureId = measureId; lines[i].quantity = Fmt.typed(FoodUnits.typedQuantity(q, measureId)); lines[i].checked = true
+        setQuantity(i, keeping: lineKcal(lines[i]), swap, measureId)
+        lines[i].swap = swap; lines[i].checked = true; lines[i].dish = dish; lines[i].start = dish
         swapping = nil
+    }
+
+    /// The same amount in another measure: what was changed in the ingredients stays.
+    func setMeasure(_ i: Int, _ measureId: String) {
+        guard lines.indices.contains(i), let swap = lines[i].swap else { return }
+        setQuantity(i, keeping: kcalPerUnit(lines[i]) * (qty(lines[i]) ?? 0), swap, measureId)
+    }
+
+    private func setQuantity(_ i: Int, keeping kcal: Double, _ swap: Swap, _ measureId: String) {
+        let fallback: Double = measureId == "gram" || measureId == "milliliter" ? 100 : 1
+        let q = PlannedSwap.quantity(previousKcal: kcal, kcalPerUnit: swap.kcalPer[measureId] ?? 0, step: PlannedSwap.step(measureId), fallback: fallback)
+        lines[i].measureId = measureId; lines[i].quantity = Fmt.typed(FoodUnits.typedQuantity(q, measureId))
     }
 
     public func pickFood(_ i: Int, _ hit: FoodSummary) async {
@@ -82,11 +122,17 @@ public final class PlannedLog {
         let kcalPer = Dictionary(measures.map { ($0.measureId, food.per100.kcal * $0.baseAmount / 100) }, uniquingKeysWith: { a, _ in a })
         let measureId = food.defaultMeasureId.flatMap { id in measures.first { $0.measureId == id }?.measureId } ?? measures.first?.measureId
             ?? (food.liquid ? "milliliter" : "gram")
-        pick(i, Swap(kind: .food, id: food.foodId, name: food.name, liquid: food.liquid, measures: measures, kcalPer: kcalPer), measureId: measureId)
+        pick(i, Swap(kind: .food, id: food.foodId, name: food.name, liquid: food.liquid, measures: measures, kcalPer: kcalPer), measureId: measureId,
+             dish: Dish(food: food))
     }
 
-    public func pickRecipe(_ i: Int, _ r: RecipeHit) {
-        pick(i, Swap(kind: .recipe, id: r.recipeId, name: r.name, liquid: false, measures: [], kcalPer: [Self.serving: r.perServing.kcal]), measureId: Self.serving)
+    public func pickRecipe(_ i: Int, _ r: RecipeHit) async {
+        guard let d = diary.day else { return }
+        // The search does not bring the ingredients.
+        var recipe: RecipeHit?
+        guard await diary.run({ recipe = try await diary.useCases.recipe(d.context, r.recipeId) }), let recipe else { return }
+        pick(i, Swap(kind: .recipe, id: r.recipeId, name: r.name, liquid: false, measures: [], kcalPer: [Self.serving: r.perServing.kcal]), measureId: Self.serving,
+             dish: Dish(recipe: recipe))
     }
 
     /// The search of "Trocar": family recipes first, then foods of the catalog, as "Adicionar alimento" (RF-ALI-DIARIO-005).
@@ -121,7 +167,8 @@ public final class PlannedLog {
                 s.kind == .food ? .food(foodId: s.id, measureId: l.measureId, quantity: q) : .recipe(recipeId: s.id, servings: q)
             }
             return DiaryModel.PlannedPick(servings: replacement == nil && q != l.plan.portion ? q : nil, replacement: replacement,
-                                          name: l.name, amount: amount(l, q))
+                                          name: l.name, amount: amount(l, q),
+                                          ingredientAmounts: dish(l).flatMap { dish in l.start.map { dish.settled.changes(from: $0) } } ?? [])
         }
         return await diary.logPlanned(meal, picks)
     }
@@ -153,21 +200,23 @@ struct PlannedMealSheet: View {
     var body: some View {
         if let i = log.swapping, log.lines.indices.contains(i) {
             swapSearch(i)
-        } else if let i = picking, log.lines.indices.contains(i), let s = log.lines[i].swap {
+        } else if let i = picking, log.lines.indices.contains(i), log.lines[i].swap != nil {
             PickerSheet(label: T.nutritionMeasure, value: log.lines[i].measureId, options: log.measureOptions(log.lines[i]),
-                        pick: { log.pick(i, s, measureId: $0) }, nested: true, close: { picking = nil })
+                        pick: { log.setMeasure(i, $0) }, nested: true, close: { picking = nil })
         } else {
             MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy,
                               onDismiss: close) {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                    if let totals = log.dayTotals { DaySummaryCompact(targets: log.diary.day?.diary.value?.targets, totals: totals, inSheet: true) }
                     if let e = log.diary.error { MfpBanner(commandErrorText(e), tone: .danger) }
                     ForEach($log.lines) { $line in lineView($line) }
                     // Inside the sheet's content, under the items, as the prototype (not in a dock).
                     MfpButton(T.diaryLogAll, busy: log.diary.busy) { Task { if await log.logAll() { close() } } }
                         .disabled(log.chosen.isEmpty)
                 }
-                // The prototype's 36 pt from the edge for the items and the button (sheet body plus the list's inset).
-                .padding(.horizontal, MfpSpace.s4 + MfpSpace.s5).padding(.bottom, MfpSpace.s4)
+                // The prototype's 36 pt from the edge for the items and the button (sheet body plus the list's inset), 16 pt below
+                // the title: the sheet leaves the first 8.
+                .padding(.horizontal, MfpSpace.s4 + MfpSpace.s5).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
             }
         }
     }
@@ -188,7 +237,12 @@ struct PlannedMealSheet: View {
                         }
                     }
                     if l.swap != nil { Note(T.diarySwapSuggested) }
-                    MfpButton(T.diarySwap, variant: .text, size: .small, glyph: FoodGlyph.swap, fullWidth: false) { log.swapping = l.id }
+                    if let dish = log.dish(l) {
+                        DishIngredients(dish: dish, inSheet: true, planned: log.planned(l), open: log.othersOpen) { line.wrappedValue.dish = $0 }
+                            // Another item in the line starts closed, with nothing refused.
+                            .id(l.swap?.id ?? l.plan.recipeId)
+                    }
+                    MfpButton(T.diarySwap, variant: .text, size: .small, glyph: FoodGlyph.swap, fullWidth: false) { log.diary.clearError(); log.swapping = l.id }
                         .accessibilityLabel(T.diarySwapFor(l.name))
                         .frame(maxWidth: .infinity)
                 }
@@ -200,8 +254,9 @@ struct PlannedMealSheet: View {
         MfpContainedSheet(T.diarySwapFor(log.lines[i].name), closeLabel: T.commonBack, nested: true, onDismiss: { log.swapping = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 MfpSearchField(T.addFoodSearchPlaceholder, text: Binding(get: { log.text }, set: { log.setText($0) }), placeholder: T.addFoodSearchPlaceholder)
+                if let e = log.diary.error { MfpBanner(commandErrorText(e), tone: .danger) }
                 ForEach(log.recipes) { r in
-                    TapRow(title: r.name, meta: "\(DiaryFmt.plannedPortion(1)) · \(DiaryFmt.kcal(r.perServing.kcal)) kcal") { log.pickRecipe(i, r) }
+                    TapRow(title: r.name, meta: "\(DiaryFmt.plannedPortion(1)) · \(DiaryFmt.kcal(r.perServing.kcal)) kcal") { Task { await log.pickRecipe(i, r) } }
                 }
                 ForEach(log.foods) { f in
                     TapRow(title: f.name, meta: foodMeta(f)) { Task { await log.pickFood(i, f) } }

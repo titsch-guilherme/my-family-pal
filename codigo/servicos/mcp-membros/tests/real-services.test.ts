@@ -118,4 +118,29 @@ describe('over the real services', () => {
       expect(await eaten(), query).not.toContain(food.foodId);
     }
   });
+
+  it('[RF-IA-MCP-006] a preview that tells of someone else is on record as a lookup, without the restriction, even if nobody confirms it', async () => {
+    const { guilherme, mcp, family, food, recipe, args, onScreen } = await withPeanut('liaId');
+    await call(guilherme, 'log_food', args(food));
+    expect(mcp.records).toMatchObject([{ kind: 'lookup', tool: 'log_food', targetMemberId: family.liaId, targetName: 'Lia', outcome: 'done' }]);
+    const plain = await onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: 'Base', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 } });
+    await onScreen(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Prato', servings: 1, meals: ['breakfast', 'lunch', 'afternoon_snack', 'dinner'], ingredients: [{ foodId: plain.foodId, measureId: 'gram', quantity: 400 }] });
+    const { menuId } = await onScreen<{ menuId: string }>(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: '2026-12-07' });
+    await onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId: family.guilhermeId, diet: null, restrictions: ['allergy-peanut'] });
+    mcp.records.length = 0;
+    expect(await call(guilherme, 'update_menu_meal', { menuId, date: TODAY, meal: 'breakfast', recipeId: recipe.recipeId })).toMatchObject({ kind: 'preview' });
+    // Of the person of the connection nothing is recorded, as in any other lookup.
+    expect(mcp.records).toMatchObject([{ kind: 'lookup', tool: 'update_menu_meal', targetMemberId: family.liaId }]);
+    expect(JSON.stringify(mcp.records)).not.toMatch(/amendoim|peanut|allergy/i);
+  });
+
+  it('[RF-IA-MCP-006] a preview about someone else that cannot be recorded is not given', async () => {
+    const { guilherme, mcp, food, args } = await withPeanut('liaId');
+    mcp.records.push = () => {
+      throw new Error('down');
+    };
+    const answer = await call(guilherme, 'log_food', args(food));
+    expect(answer).toMatchObject({ isError: true });
+    expect(JSON.stringify(answer)).not.toMatch(/amendoim|peanut|allergy/i);
+  });
 });

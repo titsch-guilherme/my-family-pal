@@ -17,6 +17,8 @@ import com.myfamilypal.core.contracts.DailyFoodDto
 import com.myfamilypal.core.contracts.DiaryEntryDto
 import com.myfamilypal.core.contracts.DiaryEntryRefBody
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
+import com.myfamilypal.core.contracts.DishAmountDto
+import com.myfamilypal.core.contracts.DishIngredientDto
 import com.myfamilypal.core.contracts.EntryIdsResult
 import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.FoodBasisDto
@@ -37,8 +39,10 @@ import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.NewMeasureDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.PercentDto
+import com.myfamilypal.core.contracts.PlannedMealDto
 import com.myfamilypal.core.contracts.QuickItemDto
 import com.myfamilypal.core.contracts.RecentAndFavoritesDto
+import com.myfamilypal.core.contracts.RecipeIngredientDto
 import com.myfamilypal.core.contracts.RecipeItemDto
 import com.myfamilypal.core.contracts.RecipePageDto
 import com.myfamilypal.core.contracts.ServiceSlug
@@ -67,6 +71,7 @@ import com.myfamilypal.feature.foods.domain.DailyFood
 import com.myfamilypal.feature.foods.domain.DailyFoods
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.DishIngredient
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FamilyMember
 import com.myfamilypal.feature.foods.domain.FoodChanges
@@ -80,6 +85,8 @@ import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.domain.IngredientAmount
+import com.myfamilypal.feature.foods.domain.IngredientMeasure
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.KcalRange
 import com.myfamilypal.feature.foods.domain.LogItem
@@ -229,14 +236,16 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
         return nutrition.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
     }
 
-    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) =
-        nutrition.command<UpdateDiaryEntryBody, CommandAck>(N.updateDiaryEntry, UpdateDiaryEntryBody(familyId, entryId, meal?.wire, measureId, quantity)).map { }
+    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>) =
+        nutrition.command<UpdateDiaryEntryBody, CommandAck>(N.updateDiaryEntry, UpdateDiaryEntryBody(familyId, entryId, meal?.wire, measureId, quantity, ingredientAmounts.dto())).map { }
 
     override suspend fun deleteDiaryEntry(familyId: String, entryId: String) =
         nutrition.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }
 
-    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?) =
-        nutrition.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire, servings, replacement?.dto(), appLocale())).map { LogResult(it.result.entryIds) }
+    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount>): MfpResult<LogResult> {
+        val body = LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire, servings, replacement?.dto(), ingredientAmounts.dto(), appLocale())
+        return nutrition.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, body).map { LogResult(it.result.entryIds) }
+    }
 
     override suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal) =
         nutrition.command<CopyDiaryMealBody, CommandResult<EntryIdsResult>>(N.copyDiaryMeal, CopyDiaryMealBody(familyId, memberId, fromDate.toString(), fromMeal.wire, toDate.toString(), toMeal.wire)).map { LogResult(it.result.entryIds) }
@@ -392,9 +401,15 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     inFamily = inFamily,
 )
 
+/** Absent when nothing changed: the service then follows the recipe or the menu. */
+private fun List<IngredientAmount>.dto() = ifEmpty { null }?.map { DishAmountDto(it.foodId, it.amount) }
+
+private fun DishIngredientDto.toDomain() =
+    DishIngredient(foodId, name, unit == "mL", measure?.let { IngredientMeasure(it.measureId, it.measureName, it.baseAmount) }, flexible, recipeAmount, amount, recipeValues.toDomain())
+
 private fun LogItem.dto() = when (this) {
-    is LogItem.Food -> LogItemDto("food", foodId = foodId, measureId = measureId, quantity = quantity)
-    is LogItem.Recipe -> LogItemDto("recipe", recipeId = recipeId, quantity = quantity)
+    is LogItem.Food -> LogItemDto("food", foodId = foodId, measureId = measureId, quantity = quantity, ingredientAmounts = ingredientAmounts.dto())
+    is LogItem.Recipe -> LogItemDto("recipe", recipeId = recipeId, quantity = quantity, ingredientAmounts = ingredientAmounts.dto())
     is LogItem.Quick -> LogItemDto("quick", quickName = name, quick = values.dto())
 }
 
@@ -446,7 +461,13 @@ private fun DiaryEntryDto.toDomain() = DiaryEntry(
     baseAmount = baseAmount,
     liquid = baseUnit == "mL",
     fromMenu = fromMenu || kind == "planned",
+    ingredients = ingredients?.map { it.toDomain() },
 )
+
+private fun PlannedMealDto.toDomain(): PlannedMeal? {
+    val serving = serving?.takeIf { itemKind == "food" }?.let { FoodServing(it.quantity, it.measureId, it.measureName, it.baseAmount, it.baseUnit == "mL") }
+    return Meal.of(meal)?.let { PlannedMeal(it, recipeId, recipeName, portion, kcal, serving, ingredients?.map { i -> i.toDomain() }) }
+}
 
 private fun FoodDiaryDto.toDomain() = FoodDiary(
     date = LocalDate.parse(date),
@@ -462,7 +483,7 @@ private fun FoodDiaryDto.toDomain() = FoodDiary(
     nutrients = nutrients.orEmpty(),
     partialNutrients = partialNutrients.orEmpty(),
     estimated = estimated == true,
-    plannedMeals = plannedMeals.orEmpty().mapNotNull { p -> Meal.of(p.meal)?.let { PlannedMeal(it, p.recipeId, p.recipeName, p.portion, p.kcal, p.serving?.takeIf { p.itemKind == "food" }?.let { s -> FoodServing(s.quantity, s.measureId, s.measureName, s.baseAmount, s.baseUnit == "mL") }) } },
+    plannedMeals = plannedMeals.orEmpty().mapNotNull { it.toDomain() },
 )
 
 private fun QuickItemDto.toDomain() = QuickItem(
@@ -479,7 +500,13 @@ private fun QuickItemDto.toDomain() = QuickItem(
     nutrients = nutrients.orEmpty(),
 )
 
-private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty())
+private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty(), ingredients.orEmpty().mapNotNull { it.toDomain() })
+
+/** An ingredient without its measure or amount in g or mL (from before they were kept) has nothing to adjust. */
+private fun RecipeIngredientDto.toDomain(): FoodIngredient? {
+    val amount = baseAmount ?: return null
+    return FoodIngredient(foodId, measureId ?: return null, name, measureName ?: return null, quantity, values.toDomain(), amount, baseUnit == "mL", flexible == true)
+}
 
 /** Language of the base items' names (ADR-0075 option D): pt-BR unless the app runs in English, as the exercises. */
 internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"

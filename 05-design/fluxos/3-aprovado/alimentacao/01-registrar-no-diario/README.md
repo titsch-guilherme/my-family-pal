@@ -5,7 +5,7 @@ modulo: alimentacao
 telas: [alimentacao/Diario, alimentacao/AdicionarAlimento, alimentacao/Alimentos, alimentacao/Receitas]
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/fluxos, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/fluxos, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 aprovado_em: 2026-12-12
 ---
 
@@ -34,6 +34,7 @@ Alimentação (seletor de seção: Diário | Cardápio | Receitas | Alimentos; a
           ├─ digita ──▶ [`resultados`] família primeiro, depois catálogo base (selo Verificado); receitas da família na mesma lista (selo Receita), "+" escolhe 1 porção (RF-ALI-DIARIO-005)
           │        └─ nada ──▶ [`semResultado`] ──▶ Cadastrar alimento (Alimentos `criar`) | Criar receita
           ├─ "+" em vários itens ──▶ [`escolhidos`] "Registrar 2 itens" ──▶ [`registrado`]
+          │        ├─ algum com restrição ──▶ [`avisoVarios`] um aviso só, com a lista ──▶ Registrar | Cancelar
           │        └─ voltar com escolhidos ──▶ [`descartar`] "Descartar 2 itens escolhidos?"
           ├─ toca no item ──▶ [`detalhe`] Quanto? (medida), macros, nutrientes ──▶ Registrar | Escolher
           │        ├─ líquido ──▶ [`liquido`] em mL
@@ -50,7 +51,7 @@ Alimentação (seletor de seção: Diário | Cardápio | Receitas | Alimentos; a
 
 - Sem conexão: o diário mostra os dias guardados, só para leitura; adicionar avisa que precisa de conexão e nada fica em fila ([`semConexao`], RN-ALI-DIARIO-019, ALI-P-36).
 - Dia futuro: a seta de próximo dia e o calendário levam ao planejado do cardápio, com o consumo estimado e sem "Adicionar" ([`futuro`], RN-ALI-DIARIO-005, ALI-P-31).
-- Restrição: o aviso não bloqueia (RN-ALI-DIARIO-012).
+- Restrição: o aviso não bloqueia (RN-ALI-DIARIO-012). Em "Registrar N itens" e "Registrar tudo", é um aviso só ([`avisoVarios`], [`avisoPlanejado`]).
 - Outro membro: adultos registram uns nos outros; o dependente é registrado pelos responsáveis (`marina`, `lia`).
 
 ## Telas grandes

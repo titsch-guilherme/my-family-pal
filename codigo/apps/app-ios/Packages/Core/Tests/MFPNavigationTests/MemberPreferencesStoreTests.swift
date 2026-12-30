@@ -127,6 +127,29 @@ import Testing
         #expect(try JSONDecoder().decode(MemberPreferences.self, from: newer).restSound?.value == .classic)
     }
 
+    @Test("[RF-SAU-EXECUCAO-014] C03 A escolha aceita pelo serviço continua no aparelho até a leitura mostrá-la")
+    func restSoundSurvivesALaggingRead() async {
+        let storage = MemoryStorage()
+        // The service accepts the sound, but its read model has not caught up yet (DIV-2443).
+        let backend = Backend()
+        let before = store(storage)
+        await before.configure(backend, member: "u-1").value
+        await before.update(restSound: .set(.low)).value
+        #expect(!before.pending)
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] != nil)
+        // The app opens again and reads the service before its read model has the change.
+        let after = store(storage)
+        await after.configure(backend, member: "u-1").value
+        // The late read keeps the copy on the device; without it, only this run of the app would still know the choice.
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] != nil)
+        #expect(after.preferences.restSound?.value == .low)
+        // Once the read shows it, the device forgets it.
+        await backend.setRemote(MemberPreferences(restSound: Timed(.low, at: "2026-12-08T12:00:00.000Z")))
+        await after.refresh()
+        #expect(after.preferences.restSound?.value == .low)
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] == nil)
+    }
+
     @Test("[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado")
     func perMember() async {
         let storage = MemoryStorage()
@@ -224,5 +247,30 @@ import Testing
         await phone.refresh()
         #expect(await service.kept.navigationOrder?.value == ["family"])
         #expect(phone.preferences.navigationOrder?.value == ["family"])
+    }
+
+    @Test("[RF-INI-PAINEL-008] C07 do recorde fica o maior, venha de onde vier")
+    func largestRecord() async {
+        let backend = Backend(remote: MemberPreferences(homeBestStreak: Timed(20, at: "2026-12-01T00:00:00Z")))
+        let s = store()
+        await s.configure(backend, member: "u-1").value
+        await s.update(homeBestStreak: 12).value
+        #expect(s.preferences.homeBestStreak?.value == 20)
+        await s.update(homeBestStreak: 21).value
+        #expect(s.preferences.homeBestStreak?.value == 21)
+        #expect(await backend.saved.last?.homeBestStreak?.value == 21)
+    }
+
+    @Test("[RF-INI-PAINEL-008] C07 dois recordes esperando a conexão: vai só o maior")
+    func largestQueued() async {
+        let backend = Backend(failures: 100)
+        let s = store()
+        await s.configure(backend, member: "u-1").value
+        await s.update(homeBestStreak: 9).value
+        await s.update(homeBestStreak: 5).value
+        #expect(s.preferences.homeBestStreak?.value == 9)
+        await backend.setFailures(0)
+        await s.retry()
+        #expect(await backend.saved.last?.homeBestStreak?.value == 9)
     }
 }

@@ -21,6 +21,8 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case removed(exercise: String, day: Int)
     /// "Plano copiado para Marina. …"
     case copied(member: String)
+    /// "Escolha ao menos um exercício.": the last exercise does not leave the workout (RN-SAU-TREINO-004).
+    case needsExercise
     /// "Treino salvo. Próximo: Dia 3, Pernas 1."
     case saved(nextDay: Int?, nextName: String?)
     /// "Treino salvo. O treino mudou depois que esta sessão começou. Nada foi atualizado."
@@ -579,8 +581,9 @@ public final class TrainingModel {
         actionError = nil
         defer { endTurn() }
         do { try await block() } catch {
-            actionError = asWorkoutsError(error)
-            flow.flash = .failed
+            let e = asWorkoutsError(error)
+            actionError = e
+            flow.flash = e.code == WorkoutsUseCases.noExercises ? .needsExercise : .failed
             return false
         }
         changes += 1
@@ -978,6 +981,7 @@ public final class TrainingModel {
     }
 
     @ObservationIgnored private var starting = false
+    @ObservationIgnored private var opening = false
 
     private func begin(_ workout: Workout?, member: HealthMember, viewer: Viewer, replacing: Bool) async -> Bool {
         guard !starting else { return false }
@@ -1008,6 +1012,10 @@ public final class TrainingModel {
     /// Toque num exercício do dia: com o treino em andamento, a sessão nesse exercício (RF-SAU-EXECUCAO-001 C06); senão, o
     /// treino parado nele, sem iniciar (C05).
     public func openExercise(_ item: WorkoutItem) async {
+        // A slow touch may count as a touch and as a hold (DIV-2335): the second one finds the first on its way or arrived.
+        guard !opening, flow.screen != .session else { return }
+        opening = true
+        defer { opening = false }
         guard let d = data, let w = selectedDay?.workout, let i = w.items.firstIndex(where: { $0.id == item.id }) else { return }
         await flow.settled()
         guard var s = await useCases.ongoing(memberId: d.member.id), s.workoutId == w.id else {
@@ -1042,6 +1050,18 @@ public final class TrainingModel {
         sheet = nil
         flow.session = s
         flow.push(.session)
+    }
+
+    /// "Voltar ao treino" of the Home: the open session of whoever is using the app, whichever member or session was open
+    /// here. It comes from the device, so it needs no network. With none open on this device, it stays on the plan.
+    public func resumeOwn() async {
+        await flow.settled()
+        let own = await useCases.ownOnDevice()
+        sheet = nil
+        flow.memberId = nil
+        flow.destination?.memberId = nil
+        tab = .overview
+        if let own { flow.goOn(with: own) } else { flow.reset(); await refresh() }
     }
 
     /// "Descartar e começar outra".
