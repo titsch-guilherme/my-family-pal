@@ -280,13 +280,60 @@ class MfpHttpClientTest {
     }
 
     @Test
-    fun `DIV-2125 a query and any other failure of a command do not go again`() = runTest {
-        val queries = mutableListOf<HttpRequestData>()
-        assertIs<MfpResult.Failure>(throttledApi(queries, refusals = 1).query<Ping>(ApiPaths.query(ServiceSlug.Nutrition, 1, "GetRecipe")))
+    fun `DIV-2125 any other failure of a command does not go again`() = runTest {
         val commands = mutableListOf<HttpRequestData>()
         // The service may have seen this one.
         assertIs<MfpResult.Failure>(throttledApi(commands, refusals = 1, Triple("{}", HttpStatusCode.ServiceUnavailable, json)).command<Ping, Ping>(createRecipe, Ping()))
-        assertEquals(1 to 1, queries.size to commands.size)
+        assertEquals(1, commands.size)
+        assertTrue(pauses.isEmpty())
+    }
+
+    // ---- DIV-2492: a query the gateway refused for too many requests
+
+    private val getRecipe = ApiPaths.query(ServiceSlug.Nutrition, 1, "GetRecipe")
+
+    @Test
+    fun `DIV-2492 a throttled query goes again until answered`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+
+        val result = throttledApi(captured, refusals = 2).query<Ping>(getRecipe, mapOf("recipeId" to "r-1"))
+
+        assertEquals(MfpResult.Success(Ping()), result)
+        assertEquals(3, captured.size)
+        assertEquals("r-1", captured.map { it.url.parameters["recipeId"] }.distinct().single())
+    }
+
+    @Test
+    fun `DIV-2492 a query gives up after two more tries, within 3 s`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+
+        val result = throttledApi(captured, refusals = Int.MAX_VALUE).query<Ping>(getRecipe)
+
+        assertEquals(MfpResult.Failure(MfpError.Server(status = 429)), result)
+        assertEquals(3, captured.size)
+        assertEquals(2, pauses.size)
+        pauses.zip(listOf(500L..1_000L, 1_000L..2_000L)).forEach { (waited, range) -> assertTrue(waited in range, "$waited in $range") }
+    }
+
+    @Test
+    fun `DIV-2492 the 429 of a service and any other failure of a query do not go again`() = runTest {
+        val refusals = listOf(
+            Triple("""{"title":"Too many","status":429,"code":"too-many-attempts"}""", HttpStatusCode.TooManyRequests, problemJson),
+            Triple("{}", HttpStatusCode.ServiceUnavailable, json),
+        )
+        refusals.forEach { refusal ->
+            val captured = mutableListOf<HttpRequestData>()
+            assertIs<MfpResult.Failure>(throttledApi(captured, refusals = 1, refusal).query<Ping>(getRecipe))
+            assertEquals(1, captured.size)
+        }
+        assertTrue(pauses.isEmpty())
+    }
+
+    @Test
+    fun `DIV-2492 a throttled command without a key does not go again`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+        assertIs<MfpResult.Failure>(throttledApi(captured, refusals = 1).keylessCommand<Ping, Ping>(createRecipe, Ping()))
+        assertEquals(1, captured.size)
         assertTrue(pauses.isEmpty())
     }
 }
