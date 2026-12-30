@@ -10,6 +10,7 @@ import XCTest
         XCUIDevice.shared.orientation = .portrait
     }
 
+    // RF-SAU-EXECUCAO-005 C05
     func test_RF_SAU_EXECUCAO_005_C05_swipeOverSkipKeepsTheNextExercise() {
         startWorkout()
         swipe(button("Pular exercício"), by: -140)
@@ -24,6 +25,7 @@ import XCTest
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Pulado'")).firstMatch.exists)
     }
 
+    // RF-SAU-EXECUCAO-007 C05
     func test_RF_SAU_EXECUCAO_007_C05_swipeOverSaveGoesBackToTheWorkout() {
         startWorkout()
         // Every set done or skipped: "Salvar treino" would save at once, without asking.
