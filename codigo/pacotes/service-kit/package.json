@@ -13,9 +13,11 @@
     "./data-export/aws": "./src/data-export/aws.ts",
     "./errors": "./src/errors.ts",
     "./event-relay": "./src/event-relay.ts",
+    "./family-directory": "./src/family-directory.ts",
     "./flags": "./src/flags.ts",
     "./local": "./src/local/index.ts",
-    "./secrets": "./src/secrets.ts"
+    "./secrets": "./src/secrets.ts",
+    "./transactions": "./src/transactions.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

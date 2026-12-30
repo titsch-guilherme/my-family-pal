@@ -1,6 +1,6 @@
 import { SESSION_HEADER, type AnyDoc, type DocKind, type DocMap, type FamilyDirectory, type SessionHeader } from '../../../domain/model.ts';
 import type { Reveal } from '../../../domain/reveal.ts';
-import { DirectoryConflictError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 
 const key = (familyId: string, kind: DocKind, id: string) => `${familyId}|${kind}|${id}`;
 
@@ -8,6 +8,7 @@ const key = (familyId: string, kind: DocKind, id: string) => `${familyId}|${kind
 export class MemoryReadModel implements ReadModelRepository {
   readonly docs = new Map<string, AnyDoc | { readonly deleted: true }>();
   readonly directories = new Map<string, StoredDirectory>();
+  readonly deletedFamilies = new Set<string>();
 
   constructor(directories: ReadonlyArray<FamilyDirectory> = []) {
     for (const directory of directories) this.directories.set(directory.familyId, { directory, version: 1 });
@@ -52,6 +53,7 @@ export class MemoryReadModel implements ReadModelRepository {
   }
 
   putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined): Promise<void> {
+    if (this.deletedFamilies.has(directory.familyId)) return Promise.reject(new FamilyDeletedError());
     const current = this.directories.get(directory.familyId);
     if (current?.version !== expectedVersion) return Promise.reject(new DirectoryConflictError());
     this.directories.set(directory.familyId, { directory, version: (expectedVersion ?? 0) + 1 });
@@ -60,6 +62,7 @@ export class MemoryReadModel implements ReadModelRepository {
 
   deleteDirectory(familyId: string): Promise<void> {
     this.directories.delete(familyId);
+    this.deletedFamilies.add(familyId);
     return Promise.resolve();
   }
 
