@@ -39,6 +39,29 @@ describe('RF-ALI-DIARIO-017 Adicionar vários alimentos de uma vez', () => {
     expect(h.calls.logFood).not.toHaveBeenCalled();
   });
 
+  // DIV-2475: with one item, the button, the summary and the exit question are in the singular.
+  it('[RF-ALI-DIARIO-017] C01 Juntar e registrar: com um item só, o resumo e o botão ficam no singular', async () => {
+    await renderFoods('/diary/add?meal=breakfast');
+    await choose('Banana');
+    fireEvent.click(await screen.findByRole('tab', { name: 'Escolhidos (1)' }));
+    expect(await screen.findByText(/^Escolhido: 1 item · \d+ kcal\. A quantidade e a medida podem ser ajustadas antes de registrar\.$/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Registrar 1 item' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Recentes' }));
+    await choose('Pão italiano');
+    expect(await screen.findByRole('button', { name: 'Registrar 2 itens' })).toBeTruthy();
+  });
+
+  it('[RF-ALI-DIARIO-017] C02 Desistir com um item só: a pergunta fica no singular', async () => {
+    const h = await renderFoods('/diary/add');
+    await choose('Banana');
+    await click('Voltar');
+    const dialog = await screen.findByRole('alertdialog', { name: 'Descartar 1 item escolhido?' });
+    expect(dialog.textContent).toContain('Banana ainda não foi registrado.');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Descartar' }));
+    expect(await screen.findByRole('heading', { name: 'Diário', level: 1 })).toBeTruthy();
+    expect(h.calls.logFood).not.toHaveBeenCalled();
+  });
+
   // DIV-2472, DEC-2544: one warning for everything about to be logged.
   describe('itens com restrição', () => {
     const YOGURT = 'Iogurte natural integral';
