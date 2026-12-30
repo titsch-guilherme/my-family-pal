@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/RefuseMcpClient.v1.json",
+  "title": "RefuseMcpClient",
+  "description": "Recusa um cliente de IA que pediu para usar a conta da pessoa: todos os logins dele terminam (RN-IA-MCP-013).",
+  "x-contract": {
+    "id": "CMD-RefuseMcpClient",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/RefuseMcpClient",
+    "authorization": "self",
+    "events": [
+      "EVT-McpClientDisconnected"
+    ],
+    "requirements": [
+      "RF-IA-MCP-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "connectionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "O `connectionId` do pedido, em `GetMyMcpAccess`."
+    }
+  },
+  "required": [
+    "connectionId"
+  ]
+}

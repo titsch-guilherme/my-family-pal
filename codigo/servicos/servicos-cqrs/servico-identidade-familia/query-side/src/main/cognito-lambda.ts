@@ -41,19 +41,37 @@ const ssmAllowlist = (name: string | undefined): AllowlistSource => {
   };
 };
 
-/** Login of the member MCP server. The pool triggers this function, so the id of its test client comes from a parameter. */
-const memberMcpLogin = (scope: string | undefined, testClientParameter: string | undefined): MemberMcpLogin | undefined => {
-  if (!scope) return undefined;
+/** Tries of a parameter that is not there: the deploy that creates it may update this function first. */
+const PARAMETER_TRIES = 5;
+const PARAMETER_WAIT_MS = 600;
+
+/** A value that never changes, read once. With no answer the login fails: nobody gets a token by mistake. */
+const parameterOnce = (name: string) => {
   let cached: string | undefined;
+  return async (): Promise<string> => {
+    if (cached) return cached;
+    const { SSMClient, GetParameterCommand, ParameterNotFound } = await import('@aws-sdk/client-ssm');
+    const ssm = new SSMClient({});
+    for (let tries = 1; ; tries += 1) {
+      try {
+        cached = (await ssm.send(new GetParameterCommand({ Name: name }))).Parameter?.Value;
+        if (!cached) throw new Error(`empty parameter ${name}`);
+        return cached;
+      } catch (error) {
+        if (!(error instanceof ParameterNotFound) || tries === PARAMETER_TRIES) throw error;
+        await new Promise((resolve) => setTimeout(resolve, PARAMETER_WAIT_MS));
+      }
+    }
+  };
+};
+
+/** Login of the member MCP server. The pool triggers this function, so the ids of its clients come from parameters. */
+const memberMcpLogin = (appClientsParameter: string | undefined, testClientParameter: string | undefined): MemberMcpLogin | undefined => {
+  if (!appClientsParameter) return undefined;
+  const appClients = parameterOnce(appClientsParameter);
   return {
-    scope,
-    testClientId: async () => {
-      if (!testClientParameter || cached) return cached;
-      const { SSMClient, GetParameterCommand } = await import('@aws-sdk/client-ssm');
-      cached = (await new SSMClient({}).send(new GetParameterCommand({ Name: testClientParameter }))).Parameter?.Value;
-      if (!cached) throw new Error('missing test client of the member MCP');
-      return cached;
-    },
+    appClientIds: async () => new Set((await appClients()).split(',')),
+    testClientId: testClientParameter ? parameterOnce(testClientParameter) : async () => undefined,
   };
 };
 
@@ -87,7 +105,7 @@ export const preTokenGeneration = createPreTokenHandler(
   testAccounts,
   passwordSignIn,
   recordAccess,
-  memberMcpLogin(process.env.MCP_SCOPE, process.env.MCP_TEST_CLIENT_PARAMETER),
+  memberMcpLogin(process.env.APP_CLIENTS_PARAMETER, process.env.MCP_TEST_CLIENT_PARAMETER),
 );
 export const preAuthentication = createPreAuthenticationHandler(testAccounts, passwordSignIn);
 export const customMessage = createCustomMessageHandler(passwordSignIn, codeRequestVerifier(signingKey(process.env.SIGN_UP_KEY_SECRET_ID)));

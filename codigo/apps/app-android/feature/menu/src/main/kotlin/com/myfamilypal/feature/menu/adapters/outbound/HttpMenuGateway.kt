@@ -10,6 +10,8 @@ import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.CoverageDto
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
 import com.myfamilypal.core.contracts.DismissMenuSetupGuideBody
+import com.myfamilypal.core.contracts.ClearMenuDayBody
+import com.myfamilypal.core.contracts.DiscardWeeklyMenuBody
 import com.myfamilypal.core.contracts.DismissMenuWarningsBody
 import com.myfamilypal.core.contracts.DuplicateMealBody
 import com.myfamilypal.core.contracts.DuplicateWeeklyMenuBody
@@ -185,6 +187,12 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
 
     override suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>) =
         nutrition.command<DismissMenuWarningsBody, CommandAck>(N.dismissMenuWarnings, DismissMenuWarningsBody(familyId, menuId, warnings)).map { }
+
+    override suspend fun clearDay(familyId: String, menuId: String, date: LocalDate) =
+        nutrition.command<ClearMenuDayBody, CommandAck>(N.clearMenuDay, ClearMenuDayBody(familyId, menuId, date.toString())).map { }
+
+    override suspend fun discardMenu(familyId: String, menuId: String) =
+        nutrition.command<DiscardWeeklyMenuBody, CommandAck>(N.discardWeeklyMenu, DiscardWeeklyMenuBody(familyId, menuId)).map { }
 
     override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) =
         nutrition.command<DuplicateMealBody, CommandAck>(N.duplicateMeal, DuplicateMealBody(familyId, menuId, from.dto(), to.map { it.dto() })).map { }

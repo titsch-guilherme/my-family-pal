@@ -9400,6 +9400,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9410,6 +9411,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9417,6 +9419,7 @@
       "en-US": "Takes out the meal of the day",
       "pt-BR": "Tira a refeição do dia",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9427,6 +9430,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9434,6 +9438,7 @@
       "en-US": "Discard the menu",
       "pt-BR": "Descartar o cardápio",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9444,6 +9449,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9454,6 +9460,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9461,6 +9468,7 @@
       "en-US": "No meal",
       "pt-BR": "Sem refeição",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9468,6 +9476,7 @@
       "en-US": "Choose",
       "pt-BR": "Escolher",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9478,6 +9487,7 @@
         "meal"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9488,6 +9498,7 @@
         "day"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -9499,6 +9510,7 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9506,6 +9518,7 @@
       "en-US": "The meal of this day leaves the family's menu. What is already in the diary stays there.",
       "pt-BR": "A refeição desse dia sai do cardápio da família. O que já está no diário continua lá.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -9513,6 +9526,7 @@
       "en-US": "Clear the day",
       "pt-BR": "Limpar o dia",
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -9524,6 +9538,7 @@
         "range"
       ],
       "destinos": [
+        "android:menu",
         "web:menu",
         "web:assistant"
       ]
@@ -9532,6 +9547,7 @@
       "en-US": "It goes away for the whole family and cannot be undone. The diary and what was already bought stay.",
       "pt-BR": "Ele sai para toda a família e não dá para desfazer. O diário e o que já foi comprado continuam.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -12423,8 +12439,8 @@
       ]
     },
     "assistant.mcp.step1": {
-      "en-US": "In Claude, on a computer, open the connectors page.",
-      "pt-BR": "No Claude, no computador, abra a página de conectores.",
+      "en-US": "In your AI app, open the page for connectors or MCP servers.",
+      "pt-BR": "No seu app de IA, abra a página de conectores ou de servidores MCP.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
@@ -12432,8 +12448,8 @@
       ]
     },
     "assistant.mcp.step2": {
-      "en-US": "Add a custom connector and paste the address.",
-      "pt-BR": "Adicione um conector personalizado e cole o endereço.",
+      "en-US": "Add a new connector and paste the address.",
+      "pt-BR": "Adicione um conector novo e cole o endereço.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
@@ -12443,6 +12459,15 @@
     "assistant.mcp.step3": {
       "en-US": "Sign in with the account you use in My Family Pal.",
       "pt-BR": "Entre com a conta que você usa no My Family Pal.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.step4": {
+      "en-US": "Then come back here and tap Allow, so it does not stop after 24 hours.",
+      "pt-BR": "Depois, volte aqui e toque em Permitir, para ele não parar em 24 horas.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
@@ -12470,6 +12495,109 @@
     "assistant.mcp.clientsEmptyBody": {
       "en-US": "Follow the steps above to connect your first one.",
       "pt-BR": "Siga os passos acima para conectar o primeiro.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.requestTitle": {
+      "en-US": "{client} wants to connect",
+      "pt-BR": "{client} quer se conectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.requestMeta": {
+      "en-US": "Site: {site} · request: {date}",
+      "pt-BR": "Site: {site} · pedido: {date}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "site",
+        "date"
+      ]
+    },
+    "assistant.mcp.requestLocal": {
+      "en-US": "an app on your computer",
+      "pt-BR": "um app no seu computador",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.requestBody": {
+      "en-US": "Only allow it if you asked for this connection. It sees and changes your data and your family’s, with your permissions. The app itself gave this name.",
+      "pt-BR": "Só permita se foi você que pediu essa conexão. Ele vê e altera os seus dados e os da sua família, com as suas permissões. O nome foi informado pelo próprio app.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.requestGrace": {
+      "en-US": "It works without permission until {time}.",
+      "pt-BR": "Funciona sem permissão até {time}.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "time"
+      ]
+    },
+    "assistant.mcp.requestPaused": {
+      "en-US": "It stopped and is waiting for your permission.",
+      "pt-BR": "Ele parou e espera a sua permissão.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.allow": {
+      "en-US": "Allow",
+      "pt-BR": "Permitir",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.refuse": {
+      "en-US": "Refuse",
+      "pt-BR": "Recusar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.allowed": {
+      "en-US": "{client} connected",
+      "pt-BR": "{client} conectado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.refused": {
+      "en-US": "Request refused",
+      "pt-BR": "Pedido recusado",
       "destinos": [
         "android:assistant",
         "ios:assistant",
@@ -13766,6 +13894,27 @@
     "home.noticeNoMenuAction": {
       "en-US": "Generate menu",
       "pt-BR": "Gerar cardápio",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeMcpRequest": {
+      "en-US": "{client} is using your account",
+      "pt-BR": "{client} está usando a sua conta",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "home.noticeMcpRequestAction": {
+      "en-US": "See request",
+      "pt-BR": "Ver pedido",
       "destinos": [
         "android:home",
         "ios:home",

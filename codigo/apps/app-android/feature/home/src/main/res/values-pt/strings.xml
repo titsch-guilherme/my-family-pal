@@ -63,6 +63,8 @@
     <string name="home_notice_draft_menu_action">Revisar cardápio</string>
     <string name="home_notice_no_menu">Ainda não há cardápio para esta semana</string>
     <string name="home_notice_no_menu_action">Gerar cardápio</string>
+    <string name="home_notice_mcp_request">%1$s está usando a sua conta</string>
+    <string name="home_notice_mcp_request_action">Ver pedido</string>
     <string name="home_notice_failed_invite">O convite para %1$s não foi entregue</string>
     <string name="home_notice_failed_invite_action">Ver convite</string>
     <string name="home_meal_load_error">Não foi possível carregar a refeição</string>
