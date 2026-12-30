@@ -11,6 +11,7 @@ import {
   type AllowlistSource,
   type MemberMcpLogin,
 } from '../adapters/inbound/cognito/triggers.ts';
+import { createAppClients } from '../adapters/outbound/cognito/app-clients.ts';
 import { CognitoUserDirectory } from '../adapters/outbound/cognito/cognito-user-directory.ts';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
 import { DynamoTimeline } from '../adapters/outbound/dynamodb/dynamo-timeline.ts';
@@ -65,12 +66,28 @@ const parameterOnce = (name: string) => {
   };
 };
 
+/** The ids of the apps; `undefined` while the deploy has not created the parameter. Any other failure refuses the login. */
+const appClientIds = (name: string) => {
+  let cached: string | undefined;
+  return async (): Promise<string | undefined> => {
+    if (cached) return cached;
+    const { SSMClient, GetParameterCommand, ParameterNotFound } = await import('@aws-sdk/client-ssm');
+    try {
+      cached = (await new SSMClient({}).send(new GetParameterCommand({ Name: name }))).Parameter?.Value;
+    } catch (error) {
+      if (error instanceof ParameterNotFound) return undefined;
+      throw error;
+    }
+    if (!cached) throw new Error(`empty parameter ${name}`);
+    return cached;
+  };
+};
+
 /** Login of the member MCP server. The pool triggers this function, so the ids of its clients come from parameters. */
 const memberMcpLogin = (appClientsParameter: string | undefined, testClientParameter: string | undefined): MemberMcpLogin | undefined => {
   if (!appClientsParameter) return undefined;
-  const appClients = parameterOnce(appClientsParameter);
   return {
-    appClientIds: async () => new Set((await appClients()).split(',')),
+    isApp: createAppClients(appClientIds(appClientsParameter)),
     testClientId: testClientParameter ? parameterOnce(testClientParameter) : async () => undefined,
   };
 };
