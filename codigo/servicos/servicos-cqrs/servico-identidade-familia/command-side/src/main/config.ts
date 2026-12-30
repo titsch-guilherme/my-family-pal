@@ -7,6 +7,8 @@ export interface Config {
   readonly store: StoreKind;
   /** Table `mfp-<env>-<service>-write` (injected by the IaC). */
   readonly tableName: string | undefined;
+  /** Bus where the commands publish their events themselves (ADR-0094); without it, only the Pipe does. */
+  readonly eventBusName?: string | undefined;
   readonly port: number;
   readonly version: string;
   readonly logLevel: string | undefined;
@@ -138,6 +140,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     env,
     store,
     tableName,
+    eventBusName: vars.EVENT_BUS_NAME,
     port: Number(vars.PORT ?? 3000),
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,
