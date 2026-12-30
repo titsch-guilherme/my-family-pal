@@ -12,7 +12,8 @@
       "RF-IA-MCP-001",
       "RF-IA-MCP-002",
       "RF-IA-MCP-003",
-      "RF-IA-MCP-007"
+      "RF-IA-MCP-007",
+      "RF-IA-MCP-010"
     ]
   },
   "x-assistant": {
@@ -92,7 +93,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80,
-                "description": "Nome do cliente na lista aceita (ex.: `Claude`)."
+                "description": "Nome que o cliente informou (ex.: `Claude`)."
               },
               "connectedAt": {
                 "type": "string",
@@ -112,7 +113,51 @@
             ]
           },
           "maxItems": 20,
-          "description": "Clientes conectados, do mais recente. Só com `granted`."
+          "description": "Clientes conectados que a pessoa permitiu, do mais recente. Só com `granted`."
+        },
+        "requests": {
+          "type": "array",
+          "maxItems": 5,
+          "description": "Clientes que a pessoa ainda não permitiu, do mais recente. Só com `granted` e pelo menos um.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "connectionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "description": "Nome que o próprio cliente informou, sem prova."
+              },
+              "site": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 253,
+                "description": "Domínio para onde o login volta. Ausente: um app no aparelho da pessoa."
+              },
+              "requestedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Quando fez a primeira chamada."
+              },
+              "worksUntil": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Até quando funciona sem permissão. Ausente ou passado: está parado, à espera da pessoa."
+              }
+            },
+            "required": [
+              "connectionId",
+              "name",
+              "requestedAt"
+            ]
+          }
         }
       },
       "required": [

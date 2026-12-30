@@ -220,6 +220,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | aprovado |
 | [ADR-0091](0091-apresentacao-empacotada-e-registro-no-aparelho.md) | Apresentação empacotada no app, cenas nativas e registro no aparelho | aprovado |
 | [ADR-0092](0092-montagem-do-cardapio-previa-do-dia-e-ingredientes-no-diario.md) | Montagem do cardápio com prévia do dia no serviço, barra calculada no aparelho e ingredientes congelados no diário | aprovado |
+| [ADR-0093](0093-mcp-de-membros-aberto-a-qualquer-cliente.md) | MCP para membros aberto a qualquer cliente de IA, com permissão por cliente no app. Substitui a lista fechada do ADR-0084 (item 4) | aprovado (`DEC-2461`) |
 
 ## Relações importantes entre ADRs
 
@@ -246,6 +247,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0090 (estrelas e hábitos) | ADR-0086 (mesmo serviço e transação), ADR-0087 (ocorrências), ADR-0042, ADR-0089 (o fim do cronômetro é notificação local) |
 | ADR-0091 (apresentação dos módulos) | **Complementa** ADR-0038 (preferência do aparelho, com local próprio no iPhone); ADR-0080 (blocos da marca), ADR-0031 e ADR-0032 (módulos), ADR-0042 (sem conexão), ADR-0066 (E2E passa pela apresentação) |
 | ADR-0092 (montagem do cardápio e ingredientes no diário) | **Atualiza** ADR-0050 (porção fica em 1 na receita com ingrediente flexível); ADR-0017 (contratos), ADR-0042 (sem conexão), ADR-0006 (Lambda) |
+| ADR-0093 (MCP de membros aberto) | **Substitui** a lista fechada de clientes do ADR-0084 (item 4); **complementa** o ADR-0015 (gatilho de emissão do token) |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 

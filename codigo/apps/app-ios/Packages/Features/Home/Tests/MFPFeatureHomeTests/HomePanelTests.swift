@@ -26,7 +26,8 @@ import ViewInspector
 
     /// The widget `id` draws each of `texts`.
     private func says(_ view: some View, _ id: String, _ texts: String..., at: SourceLocation = #_sourceLocation) throws {
-        let drawn = try view.inspect().find(viewWithAccessibilityIdentifier: id).findAll(ViewType.Text.self).compactMap { try? $0.string() }.joined(separator: " | ")
+        let drawn = try view.inspect().find(viewWithAccessibilityIdentifier: id).findAll(ViewType.Text.self)
+            .compactMap { try? $0.string().replacingOccurrences(of: "\u{00A0}", with: " ") }.joined(separator: " | ")
         for text in texts { #expect(drawn.contains(text), "\(id): \(drawn)", sourceLocation: at) }
     }
 
@@ -73,7 +74,7 @@ import ViewInspector
     func energyIsOwn() throws {
         let v = panel(FakePanel(state: "andamento").panel(me: "M-MARINA"))
         try says(v, PanelTags.energy, "Restam 0 kcal", "1.800 de 1.800 kcal")
-        let drawn = try v.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
+        let drawn = try v.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string().replacingOccurrences(of: "\u{00A0}", with: " ") }
         #expect(!drawn.contains { $0.contains("860 kcal") })
     }
 

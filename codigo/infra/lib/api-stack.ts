@@ -50,7 +50,7 @@ export class ApiStack extends Stack {
         authorizerError: '$context.authorizer.error',
       }),
     };
-    stage.defaultRouteSettings = { throttlingBurstLimit: 50, throttlingRateLimit: 20 };
+    stage.defaultRouteSettings = { throttlingBurstLimit: config.api.throttle.burst, throttlingRateLimit: config.api.throttle.rate };
 
     this.authorizer = new HttpJwtAuthorizer('Cognito', props.userPool.userPoolProviderUrl, {
       authorizerName: 'cognito',

@@ -109,7 +109,7 @@ Cenário: Sair de tudo
 |---|---|---|---|---|
 | C01 MCP com a sessão já aberta | mcp | — | — | admin |
 | C02 API por um script | — | — | — | admin |
-| C03 Sessão vencida em todos os canais | — | admin | — | admin |
+| C03 Sessão vencida em todos os canais | mcp | admin | — | — |
 | C04 Sair de tudo | mcp | admin | — | admin |
 
 ### RF-BKO-ACESSO-004 — Reautenticar antes de ação irreversível

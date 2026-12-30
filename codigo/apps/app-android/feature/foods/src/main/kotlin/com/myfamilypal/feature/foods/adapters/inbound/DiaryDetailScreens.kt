@@ -210,7 +210,7 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, vi
     }) {
         Panel {
             PanelHeading(stringResource(R.string.diary_items))
-            MfpMealLogItems(entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) }, divided = false)
+            MfpMealLogItems(entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }, DiaryFormat.entryIngredients(res, e)) }, divided = false)
         }
         Panel {
             PanelHeading(stringResource(R.string.diary_meal_nutrients))

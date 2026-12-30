@@ -389,6 +389,21 @@ enum T {
     static func targetsChangedBy(_ date: String, _ member: String) -> String { pick("\(date) · \(member)", "\(date) · \(member)") }
     static func diaryMacroOf(_ macro: String, _ consumed: String, _ target: String) -> String { pick("\(macro): \(consumed) de \(target) g", "\(macro): \(consumed) of \(target) g") }
     static func diaryKcalOf(_ consumed: String, _ target: String) -> String { pick("\(consumed) de \(target) kcal", "\(consumed) of \(target) kcal") }
+    static func diaryPlannedForYou(_ amount: String) -> String { pick("No cardápio para você: \(amount)", "In the menu for you: \(amount)") }
+    static func diaryPlannedForMember(_ member: String, _ amount: String) -> String { pick("No cardápio para \(member): \(amount)", "In the menu for \(member): \(amount)") }
+    static var diaryOtherIngredients: String { pick("Outros ingredientes", "Other ingredients") }
+    static var diaryIngredientMissing: String { pick("Faltou algum? Tire ou mude a quantidade.", "Missing one? Take it out or change the amount.") }
+    static func diaryWithoutIngredients(_ names: String) -> String { pick("Sem \(names)", "Without \(names)") }
+    static func diaryIngredientChanged(_ name: String) -> String { pick("\(name) em outra quantidade", "\(name) in another amount") }
+    static func diaryIngredientsChanged(_ names: String) -> String { pick("\(names) com outra quantidade", "\(names) in other amounts") }
+    static var diaryNotUsed: String { pick("Não usei", "Not used") }
+    static func diaryAmountOfIngredient(_ food: String) -> String { pick("Quantidade de \(food)", "Amount of \(food)") }
+    static var diaryOnlyThisEntry: String { pick("Muda só este registro. O cardápio e a receita ficam como estão.", "Changes only this entry. The menu and the recipe stay as they are.") }
+    static var diaryBackToRecipe: String { pick("Voltar à receita", "Back to the recipe") }
+    static var diaryKeepOneIngredient: String { pick("Fica pelo menos um ingrediente no prato.", "At least one ingredient stays in the dish.") }
+    static var diaryUncheckDishInstead: String { pick("Fica pelo menos um ingrediente. Para não registrar o prato, desmarque o prato.", "At least one ingredient stays. To not log the dish, uncheck it.") }
+    static var diaryMoreIngredient: String { pick("Mais 1 ingrediente", "1 more ingredient") }
+    static func diaryMoreIngredients(_ count: String) -> String { pick("Mais \(count) ingredientes", "\(count) more ingredients") }
     static var nutritionFavorite: String { pick("Favorito", "Favorite") }
     static var targetsHealthNotice: String { pick("A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.", "The target is a starting point and does not replace the guidance of a health professional.") }
     static func targetsLastChange(_ date: String, _ member: String) -> String { pick("Última alteração: \(date) · \(member)", "Last change: \(date) · \(member)") }
@@ -399,6 +414,13 @@ enum T {
     static var recipesFamilyCatalog: String { pick("Da família", "Family") }
     static var recipesChooseIngredient: String { pick("Escolha o ingrediente", "Choose the ingredient") }
     static func foodsErrorInRecipes(_ names: String) -> String { pick("Este alimento está nas receitas \(names). Tire-o delas antes de excluir.", "This food is in the recipes \(names). Take it out of them before deleting.") }
+    static var menuFewerWarnings: String { pick("Mostrar menos", "Show less") }
+    static var menuFlexibleIngredients: String { pick("Ingredientes flexíveis", "Flexible ingredients") }
+    static func menuInRecipe(_ amount: String) -> String { pick("Na receita: \(amount)", "In the recipe: \(amount)") }
+    static func menuBarValue(_ amount: String, _ reference: String) -> String { pick("\(amount), na receita: \(reference)", "\(amount), in the recipe: \(reference)") }
+    static func menuFoodInUnit(_ food: String, _ unit: String) -> String { pick("\(food), em \(unit)", "\(food), in \(unit)") }
+    static var menuNotIncluded: String { pick("Não entra", "Left out") }
+    static func menuKcalAmount(_ kcal: String) -> String { pick("\(kcal) kcal", "\(kcal) kcal") }
     static var healthUnitKg: String { pick("kg", "kg") }
     static var healthUnitLb: String { pick("lb", "lb") }
     static func goalsDefaultNameReach(_ value: String) -> String { pick("Chegar a \(value)", "Reach \(value)") }

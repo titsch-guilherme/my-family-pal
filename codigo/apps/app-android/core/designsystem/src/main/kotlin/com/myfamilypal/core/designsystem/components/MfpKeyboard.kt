@@ -94,6 +94,18 @@ fun MfpTrackTyped(value: String, focused: Boolean) {
     DisposableEffect(fields) { onDispose { fields.forget(entry) } }
 }
 
+/**
+ * For what a sheet keeps on its own, as the amounts of a dish: tells the sheet around it that what it shows is no longer
+ * what it opened with. Outside a sheet it does nothing.
+ */
+@Composable
+fun MfpTrackChanged(differs: Boolean) {
+    val fields = LocalMfpTypedFields.current ?: return
+    val entry = remember { Any() }
+    LaunchedEffect(fields, differs) { fields.report(entry, differs) }
+    DisposableEffect(fields) { onDispose { fields.forget(entry) } }
+}
+
 private class TypedEntry {
     var initial: String? = null
 }

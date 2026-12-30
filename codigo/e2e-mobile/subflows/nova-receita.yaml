@@ -17,6 +17,21 @@ name: "cadastrar uma receita de um ingrediente"
 - inputText: ${NOME}
 - runFlow: fechar-teclado.yaml
 - tapOn: ${CATEGORIA}
+# No iPhone o toque na caixa às vezes se perde, e "Salvar receita" pede ao menos uma refeição: confere a marca e toca de novo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - repeat:
+          times: 2
+          while:
+            notVisible:
+              text: ${CATEGORIA}
+              checked: true
+          commands:
+            - tapOn: ${CATEGORIA}
+            - waitForAnimationToEnd
 - runFlow:
     file: tocar-campo.yaml
     env:

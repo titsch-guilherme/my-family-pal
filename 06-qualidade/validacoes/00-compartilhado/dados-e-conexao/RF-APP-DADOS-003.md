@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-APP-DADOS-003 Sem conexão: a tela continua legível
@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-26 | `b732d8ad98` | Local (nuvem do Claude: JVM, Gradle, Robolectric e Roborazzi) | passou | PR titsch-guilherme/my-family-pal#804; suíte JVM do Android 1351 testes, nenhuma falha; 5 capturas de dados e conexão comparadas, todas acima de 95% |
 | E7 | 2026-12-26 | `c5c982bd41` | Local (nuvem do Claude): Vitest | passou | PR titsch-guilherme/my-family-pal#804; o código do web é o da `main`, sem mudança neste PR; só a suíte que cita os critérios: `rf-app-dados.test.tsx` 24 testes |
 | E8 | 2026-12-25 | `f4461bde9` | Local macOS: swift test | passou | PR titsch-guilherme/my-family-pal#804; o iPhone não muda neste PR; suíte da família 248 testes, com os quatro do RF em `DataAndConnectionTests`; depois desse commit o pacote da família só mudou a visibilidade do `cache`, agora público; as capturas do iPhone desta tela não foram refeitas |
+| E9 | 2026-12-28 | `8c8e85c83` | Jornada em dev, no emulador Android | passou | PR titsch-guilherme/my-family-pal#1006; `01-navegacao-e-dados` do módulo 00 |
 
 ## 3. RNF verificados junto
 
