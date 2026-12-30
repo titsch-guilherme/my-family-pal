@@ -1,5 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
-import { DirectoryConflictError, REMOVED_FOR_GOOD, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, REMOVED_FOR_GOOD, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 import { applyFamilyEvent } from './directory-projection.ts';
 import { revealOf } from '../domain/reveal.ts';
@@ -167,10 +168,12 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
       const stored = await views.getDirectory(familyId);
       const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
+      const isKnown = isDeepStrictEqual(next, stored?.directory);
       try {
-        await views.putDirectory(next, stored?.version);
-        return 'applied';
+        if (!isKnown) await views.putDirectory(next, stored?.version);
+        return isKnown ? 'skipped' : 'applied';
       } catch (error) {
+        if (error instanceof FamilyDeletedError) return 'skipped';
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
       }
     }

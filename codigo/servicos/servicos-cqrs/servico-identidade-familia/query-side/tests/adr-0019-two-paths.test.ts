@@ -38,11 +38,11 @@ const seeded = (seed: number) => () => {
   return seed / 2_147_483_648;
 };
 
-/** The Pipe in order, with the first path ahead of it: some events lost, the others at any point before their turn. */
+/** The Pipe in order, with the first path around it: some copies lost, the others at any point, also after their turn (a retry). */
 const twoPaths = (events: readonly CloudEvent[], early: (event: CloudEvent) => boolean, random: () => number): CloudEvent[] => {
   const slots = events.map((): CloudEvent[] => []);
-  events.forEach((event, turn) => {
-    if (early(event) && random() > 0.2) slots[Math.floor(random() * (turn + 1))]?.push(event);
+  events.forEach((event) => {
+    if (early(event) && random() > 0.2) slots[Math.floor(random() * events.length)]?.push(event);
   });
   return events.flatMap((event, turn) => [...(slots[turn] ?? []), event]);
 };
@@ -97,6 +97,18 @@ describe('two deliveries of the family events (ADR-0094)', () => {
       const { deliver, directory } = make();
       await deliver(events.find((event) => event.familyid === familyId && isEarlyForDirectories(event)) as CloudEvent);
       expect(directory(familyId)).toMatchObject({ members: [{ userId: PEOPLE.guilherme.userId, role: 'admin', status: 'active' }] });
+    }
+  });
+
+  it('the second delivery of an event changes nothing and is not counted as a wait', async () => {
+    const { familyId, events } = await history();
+    const joined = events.find((event) => event.familyid === familyId && isEarlyForDirectories(event)) as CloudEvent;
+    for (const make of Object.values(DIRECTORIES)) {
+      const { deliver, directory } = make();
+      expect(await deliver(joined)).toBe('applied');
+      const before = structuredClone(directory(familyId));
+      expect(await deliver(joined)).toBe('skipped');
+      expect(directory(familyId)).toEqual(before);
     }
   });
 

@@ -1,10 +1,12 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { deleteFamilyDirectory, putFamilyDirectory } from '@mfp/service-kit/family-directory';
 import type { BaseRecipeView } from '../../../domain/base-recipe-view.ts';
 import { BRANDED_PREFIX, brandedIdOf, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
 import type { BrandedProducts } from '../../../ports/branded-products.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
   DirectoryConflictError,
+  FamilyDeletedError,
   REMOVED_FOR_GOOD,
   type BaseCatalogSource,
   type BaseRecipeSource,
@@ -173,24 +175,13 @@ export class DynamoReadModel implements ReadModel {
   }
 
   async putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined) {
-    try {
-      await this.#client.send(
-        new PutCommand({
-          TableName: this.#table,
-          Item: { PK: familyPk(directory.familyId), SK: 'DIRECTORY', entity: 'Directory', directory, directoryVersion: (expectedVersion ?? 0) + 1 },
-          ...(expectedVersion === undefined
-            ? { ConditionExpression: 'attribute_not_exists(PK)' }
-            : { ConditionExpression: 'directoryVersion = :v', ExpressionAttributeValues: { ':v': expectedVersion } }),
-        }),
-      );
-    } catch (error) {
-      if (conditionFailed(error)) throw new DirectoryConflictError();
-      throw error;
-    }
+    const outcome = await putFamilyDirectory(this.#client, this.#table, familyPk(directory.familyId), { directory }, expectedVersion);
+    if (outcome === 'conflict') throw new DirectoryConflictError();
+    if (outcome === 'deleted') throw new FamilyDeletedError();
   }
 
   async deleteDirectory(familyId: string) {
-    await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: 'DIRECTORY' } }));
+    await deleteFamilyDirectory(this.#client, this.#table, familyPk(familyId));
   }
 
   async getHealth(familyId: string, memberId: string) {

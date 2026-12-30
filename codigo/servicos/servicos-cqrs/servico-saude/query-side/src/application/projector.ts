@@ -1,10 +1,11 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
 import type { AccessState, AnyDoc, DirectoryMember, DocKind, FamilyDirectory } from '../domain/model.ts';
 import { revealOf } from '../domain/reveal.ts';
-import { DirectoryConflictError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
-export type ProjectionOutcome = 'applied' | 'ignored';
+export type ProjectionOutcome = 'applied' | 'skipped' | 'ignored';
 
 const HEALTH = `mfp.${SERVICE_SLUG}.`;
 const FAMILY = 'mfp.family.';
@@ -101,7 +102,7 @@ const applyFamilyEvent = (directory: FamilyDirectory, name: string, data: Data, 
   const upsert = (patch: Partial<DirectoryMember>): FamilyDirectory => {
     const base: DirectoryMember = current ?? { memberId: memberId as string, kind: 'adult', role: null, userId: null, status: 'active', updatedAt: at };
     const next: DirectoryMember = { ...base, ...patch, updatedAt: at };
-    return { ...directory, members: [...directory.members.filter((m) => m.memberId !== memberId), next] };
+    return { ...directory, members: current ? directory.members.map((m) => (m === current ? next : m)) : [...directory.members, next] };
   };
   switch (name) {
     case 'MemberJoined': {
@@ -170,13 +171,15 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
       const stored = await read.getDirectory(familyId);
       const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
+      const isKnown = isDeepStrictEqual(next, stored?.directory);
       try {
-        await read.putDirectory(next, stored?.version);
+        if (!isKnown) await read.putDirectory(next, stored?.version);
         // The health profile leaves with the member (RN-SAU-PROGRESSO-011): its copy is removed from the read model.
         const memberId = str(data, 'memberId');
         if ((name === 'MemberRemoved' || name === 'MemberLeft') && memberId) await read.remove(familyId, 'PROFILE', memberId);
-        return 'applied';
+        return isKnown ? 'skipped' : 'applied';
       } catch (error) {
+        if (error instanceof FamilyDeletedError) return 'skipped';
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
       }
     }

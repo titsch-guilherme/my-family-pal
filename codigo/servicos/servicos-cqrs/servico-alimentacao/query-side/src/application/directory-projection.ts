@@ -30,7 +30,7 @@ export function applyFamilyEvent(directory: FamilyDirectory, name: string, data:
   const upsert = (patch: Partial<DirectoryMember>): FamilyDirectory => {
     const base: DirectoryMember = current ?? { memberId, kind: 'adult', role: null, userId: null, status: 'active', updatedAt: at };
     const next: DirectoryMember = { ...base, ...patch, updatedAt: at };
-    return { ...directory, members: [...directory.members.filter((m) => m.memberId !== memberId), next] };
+    return { ...directory, members: current ? directory.members.map((m) => (m === current ? next : m)) : [...directory.members, next] };
   };
   switch (name) {
     case 'MemberJoined': {

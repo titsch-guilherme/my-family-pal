@@ -13,6 +13,7 @@
     "./data-export/aws": "./src/data-export/aws.ts",
     "./errors": "./src/errors.ts",
     "./event-relay": "./src/event-relay.ts",
+    "./family-directory": "./src/family-directory.ts",
     "./flags": "./src/flags.ts",
     "./local": "./src/local/index.ts",
     "./secrets": "./src/secrets.ts"

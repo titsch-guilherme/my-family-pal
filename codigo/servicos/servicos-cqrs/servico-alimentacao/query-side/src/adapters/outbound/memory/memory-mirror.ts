@@ -1,7 +1,7 @@
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import type { Reveal } from '../../../domain/reveal.ts';
 import type { MemberHealth } from '../../../domain/member-health.ts';
-import { DirectoryConflictError, type MirroredKind, type MirroredRecord } from '../../../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, type MirroredKind, type MirroredRecord } from '../../../ports/read-model.ts';
 
 interface Stored {
   readonly id: string;
@@ -16,6 +16,7 @@ const key = (familyId: string, kind: MirroredKind, id: string) => `${familyId}#$
 export class MemoryMirror {
   readonly records = new Map<string, Stored>();
   readonly directories = new Map<string, { directory: FamilyDirectory; version: number }>();
+  readonly deletedFamilies = new Set<string>();
 
   async getRecord<T>(familyId: string, kind: MirroredKind, id: string): Promise<T | undefined> {
     const found = this.records.get(key(familyId, kind, id));
@@ -58,6 +59,7 @@ export class MemoryMirror {
   }
 
   async putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined) {
+    if (this.deletedFamilies.has(directory.familyId)) throw new FamilyDeletedError();
     const current = this.directories.get(directory.familyId);
     if ((current?.version ?? undefined) !== expectedVersion) throw new DirectoryConflictError();
     this.directories.set(directory.familyId, { directory: structuredClone(directory), version: (expectedVersion ?? 0) + 1 });
@@ -65,6 +67,7 @@ export class MemoryMirror {
 
   async deleteDirectory(familyId: string) {
     this.directories.delete(familyId);
+    this.deletedFamilies.add(familyId);
   }
 
   readonly reveals = new Map<string, Reveal>();
