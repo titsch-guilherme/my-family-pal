@@ -89,13 +89,16 @@ internal fun Modifier.mfpTypingRoom(room: MfpTypingRoom): Modifier {
     }
     val measured = onSizeChanged { room.frame = it.height }
     if (!apart) return measured
+    // Read here: the action changes height while the screen is measured (the rest leaves the footer), and a height read
+    // only inside `layout` would stay the old one.
+    val action = room.action
     return measured
         // The screen scrolls below the status bar, not behind its icons.
         .windowInsetsPadding(WindowInsets.statusBars)
         .verticalScroll(scroll)
         .layout { measurable, constraints ->
             // The scroll keeps the visible height as the minimum.
-            val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, constraints.minHeight + room.action))
+            val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, constraints.minHeight + action))
             layout(placeable.width, placeable.height) { placeable.place(0, 0) }
         }
 }
