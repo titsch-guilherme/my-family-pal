@@ -130,9 +130,25 @@
       ],
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "plataformas": [
-        "web",
         "and",
         "ios"
+      ],
+      "como_chegar": "Mais → Personalizar navegação (ou toque longo na barra)"
+    },
+    {
+      "id": "nav-personalizar-com-mais",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizarComMais",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "descricao": "Personalizar a ordem com seis destinos: grupos \"Na barra\" e \"Em Mais\"",
+      "plataformas": [
+        "web"
       ],
       "web": {
         "rota": "settings/navigation?persona=semfalha",
@@ -422,6 +438,12 @@
           },
           {
             "pausa": 800
+          },
+          {
+            "clicar": "Mais"
+          },
+          {
+            "pausa": 500
           },
           {
             "clicar": {
