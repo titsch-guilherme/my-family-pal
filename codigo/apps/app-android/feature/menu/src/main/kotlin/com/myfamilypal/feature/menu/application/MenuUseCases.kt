@@ -63,10 +63,13 @@ class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlan
 
     private suspend fun info(ctx: MenuContext, id: String, isFood: Boolean) = if (isFood) gateway.getFood(ctx.familyId, id) else gateway.getRecipe(ctx.familyId, id)
 
-    /** Restrictions of every member, or null when someone's could not be read: what is said about the whole table needs them all (DIV-2581). */
+    /**
+     * Restrictions of every member, or null when someone's could not be read: what is said about the whole table needs them
+     * all (DIV-2581). Without the members, which come empty when their list fails, nobody's was read.
+     */
     suspend fun tableRestrictions(ctx: MenuContext): List<MemberRestrictions>? = coroutineScope {
         ctx.members.map { async { gateway.getRestrictions(ctx.familyId, it.memberId) } }.awaitAll()
-    }.takeIf { all -> all.none { it is MfpResult.Failure } }?.mapNotNull { (it as MfpResult.Success).value }
+    }.takeIf { all -> all.isNotEmpty() && all.none { it is MfpResult.Failure } }?.mapNotNull { (it as MfpResult.Success).value }
 
     /** Restrictions of every member; one that fails to load is left out (the warnings are a help, not a gate). */
     suspend fun restrictions(ctx: MenuContext): List<MemberRestrictions> =
