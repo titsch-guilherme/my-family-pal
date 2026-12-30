@@ -102,6 +102,13 @@ Quem garante a publicação é a infraestrutura, a partir do que foi gravado ([A
 
 **O atalho.** Nos serviços de identidade e família e de alimentação, a Lambda Command também publica os eventos no barramento logo depois da transação, com o `detail-type` prefixado por `direct.` ([`event-relay.ts`](../../../codigo/pacotes/service-kit/src/event-relay.ts)). É a cópia rápida: chega antes quando o Stream demora, e o Pipe entrega o mesmo evento de novo. Se ela falhar, o comando segue e a métrica `EventRelayFailed` conta. O archive não a guarda.
 
+Quem pede a cópia dos eventos da família está na [ADR-0094](../../01-sistema/02-decisoes-adr/0094-copia-rapida-dos-eventos-publicada-pelo-comando.md). Nos eventos da alimentação vale o mesmo critério:
+
+| Consumidor | O que pede | Por que é seguro |
+|---|---|---|
+| Projetor da alimentação | todos (`direct.mfp.nutrition.`) | Relê da tabela de escrita o que o evento aponta. A cópia só avança de versão, e o que foi excluído deixa uma marca |
+| Recálculo das receitas, sugestões de alimentos, exportação de dados e linha do tempo | nada | Agem uma vez por evento, e ninguém espera por eles na tela |
+
 O envelope é um CloudEvent 1.0 com estes campos:
 
 | Campo | Conteúdo |
