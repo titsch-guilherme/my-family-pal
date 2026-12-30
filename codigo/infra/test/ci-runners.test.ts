@@ -65,12 +65,14 @@ describe('workflows', () => {
     expect(asking.toSorted()).toEqual([...dev.ciRunners!.workflows].toSorted());
   });
 
-  it('never send there a job with a secret or an AWS role, nor one of a fork', () => {
+  it('never send there a job of a fork, nor one with a secret or an AWS role, except the cdk diff (DEC-2571)', () => {
     const jobs = files.flatMap(({ text }) => (text.split(/^jobs:\n/m)[1] ?? '').split(/^(?=  [\w-]+:\n)/m));
     const ours = jobs.filter((job) => /vars\.MFP_(CI|ANDROID)_RUNNER/.test(job));
     expect(ours.length).toBeGreaterThan(0);
+    const privileged = ours.filter((job) => /secrets\.|id-token/.test(job));
+    expect(privileged.map((job) => job.trim().split('\n')[0])).toEqual(['diff:']);
+    expect(privileged[0]).toContain('role/mfp-ci-plan');
     for (const job of ours) {
-      expect(job).not.toMatch(/secrets\.|id-token/);
       expect(job).toContain('github.event.pull_request.head.repo.full_name == github.repository');
     }
   });

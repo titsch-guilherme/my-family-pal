@@ -94,7 +94,7 @@ O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-pró
 
 1. **Token:** o responsável cria no GitHub um *fine-grained token* só do repositório `my-family-pal`, com **Administration: Read and write** (registra a máquina) e **Actions: Read** (lê a fila), e o guarda no segredo `mfp/dev/ci-runners/github-token` do Secrets Manager, na conta `mfp-dev`. O token não passa por chat, PR nem log. Ele vence: a troca é um valor novo no mesmo segredo, sem deploy.
 2. **PRs de fork:** em Settings → Actions → General, pedir aprovação para todo colaborador externo (`all_external_contributors`).
-3. **Ligar:** para a fila do Android, `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Quando o GitHub não entrega runner nenhum, `gh variable set MFP_CI_RUNNER --body mfp-ci`, que leva todos os jobs sem segredo dos `ci-*.yml` ([`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652)). Vale para as rodadas criadas depois: as que já esperam precisam ser canceladas e disparadas de novo.
+3. **Ligar:** para a fila do Android, `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Quando o GitHub não entrega runner nenhum, `gh variable set MFP_CI_RUNNER --body mfp-ci`, que leva todos os jobs dos `ci-*.yml`, menos o `drift` ([`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652)). Vale para as rodadas criadas depois: as que já esperam precisam ser canceladas e disparadas de novo.
 4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
 5. **Desligar:** `gh variable delete` com o nome da variável ligada. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo.
 

@@ -100,7 +100,8 @@ jobs:
     if: >-
       needs.changes.outputs.infra == 'true' && vars.MFP_CI_AWS_READY == 'true' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    # The one job with a secret and an AWS role (read only) that may run on our own runners (DEC-2571).
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read
