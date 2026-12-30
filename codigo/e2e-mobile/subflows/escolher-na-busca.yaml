@@ -6,7 +6,10 @@ name: "escolher um alimento da busca, sem abrir a quantidade"
 - scrollUntilVisible:
     element: "Buscar alimento ou receita"
     direction: UP
-- tapOn: "Buscar alimento ou receita"
+# O toque no fim do campo põe o cursor depois do texto: no meio, a busca de antes ficaria pela metade.
+- tapOn:
+    text: "Buscar alimento ou receita"
+    point: "87%,50%"
 - eraseText: 40
 - inputText: ${BUSCA}
 - runFlow: fechar-teclado.yaml

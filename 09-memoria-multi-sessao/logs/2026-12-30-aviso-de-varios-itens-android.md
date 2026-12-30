@@ -13,5 +13,5 @@ resumo: "Android: aviso único de restrição em Registrar N itens e em Comi o p
 - **Receita apagada depois do cardápio:** os ingredientes da cópia do cardápio dizem o que ela contém. Sem conseguir ler um deles, nada é gravado.
 - **Limite do C07:** o cardápio tem um prato por refeição (`DEC-2362`). O aviso com dois itens é provado nos testes de tela (`RnAliDiario012VariosTest`); a jornada 28 prova o de um item.
 - **Jornadas 11 e 28:** os passos novos são só do Android, com o nome das jornadas igual, para não vencer as do iPhone.
-- **Fora deste trabalho:** "Registrar 1 itens" e "Escolhidos: 1 itens" seguem com o plural; o catálogo ainda não tem o singular.
+- **Fora deste trabalho:** "Registrar 1 itens" e outros quatro textos sem singular, nas três plataformas (`DIV-2475`), à espera do texto.
 - **Falta:** jornadas em aparelho, registros de validação e o PR, depois do PR 1019, do PR do web e do gate da Saúde.
