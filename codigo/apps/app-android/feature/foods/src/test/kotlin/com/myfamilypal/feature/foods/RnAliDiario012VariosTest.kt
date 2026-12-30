@@ -234,6 +234,19 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-RECEITA-006) sem restrição nem dieta, o prato apagado do catálogo é registrado pela cópia do cardápio`() {
+        diary.restrictions["guilherme"] = DietaryRestrictions(null, emptyList(), emptyList())
+        val yogurt = PlannedMeal(Meal.Dinner, "alimento-iogurte-natural-integral", "Iogurte natural integral", 1.0, 104.0, FoodServing(1.0, "x", "pote", 170.0, false))
+        // A menu from before the ingredients were kept, a recipe deleted with one of its foods, and a food that is gone.
+        dinner(omelette, stroganoff.copy(ingredients = listOf(part("alimento-excluido"))), yogurt)
+        reads.recipes = MfpError.NotFound("recipe-not-found")
+        reads.foods = MfpError.NotFound("food-not-found")
+        val before = s.before
+        s.click("Registrar tudo")
+        assertEquals(before + 3, s.before)
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) o item desmarcado durante a leitura não é registrado`() {
         dinner(omelette, PlannedMeal(Meal.Dinner, "alimento-iogurte-natural-integral", "Iogurte natural integral", 1.0, 104.0, FoodServing(1.0, "x", "pote", 170.0, false)))
         reads.hold = CompletableDeferred()
