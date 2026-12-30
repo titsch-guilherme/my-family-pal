@@ -64,4 +64,10 @@ describe('weekly drift check (DEC-2463)', () => {
       ['Custom::X', 1],
     ]);
   });
+
+  it('counts as not compared a resource that CloudFormation tried to compare and could not', () => {
+    const unknown: ResourceDrift = { LogicalResourceId: 'Function', ResourceType: 'AWS::Lambda::Function', StackResourceDriftStatus: 'UNKNOWN' };
+    expect(realDrift([unknown])).toEqual([]);
+    expect(uncheckedTypes([unknown], [unknown])).toEqual([['AWS::Lambda::Function', 1]]);
+  });
 });

@@ -72,7 +72,7 @@ const report = [
   wrong === 0 ? `The ${stacks.length} stacks are as the templates say, in what CloudFormation compares.` : `${wrong} different from the templates (values in the CloudFormation console):`,
   ...(wrong === 0 ? [] : ['', ...lines]),
   '',
-  `Not compared: ${total} resources of types that CloudFormation does not check.`,
+  `Not compared: ${total} resources that CloudFormation does not check, or that this role may not read.`,
   '',
   ...[...unchecked].toSorted(([, x], [, y]) => y - x).map(([type, count]) => `- ${type}: ${count}`),
   '',

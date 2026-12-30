@@ -75,9 +75,12 @@ export const realDrift = (drifts: readonly ResourceDrift[]): RealDrift[] =>
     return differences.length > 0 && real.length === 0 ? [] : [{ id, type, what: real.map(({ PropertyPath }) => PropertyPath) }];
   });
 
+/** `UNKNOWN` is a resource that CloudFormation tried to compare and could not, as when the role may not read it. */
+const COMPARED: ReadonlySet<string> = new Set(['IN_SYNC', 'MODIFIED', 'DELETED']);
+
 /** How many resources of each type CloudFormation did not compare, the most common first. */
 export const uncheckedTypes = (resources: readonly { readonly LogicalResourceId: string; readonly ResourceType: string }[], drifts: readonly ResourceDrift[]): [string, number][] => {
-  const checked = new Set(drifts.map(({ LogicalResourceId }) => LogicalResourceId));
+  const checked = new Set(drifts.filter(({ StackResourceDriftStatus }) => COMPARED.has(StackResourceDriftStatus)).map(({ LogicalResourceId }) => LogicalResourceId));
   const counts = new Map<string, number>();
   for (const { LogicalResourceId, ResourceType } of resources) if (!checked.has(LogicalResourceId)) counts.set(ResourceType, (counts.get(ResourceType) ?? 0) + 1);
   return [...counts].toSorted(([a, x], [b, y]) => y - x || a.localeCompare(b));
