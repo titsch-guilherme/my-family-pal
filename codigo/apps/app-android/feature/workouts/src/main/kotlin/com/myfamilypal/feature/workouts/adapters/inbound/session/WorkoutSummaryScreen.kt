@@ -48,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpFixedPart
+import com.myfamilypal.core.designsystem.components.mfpFixedPart
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
@@ -184,7 +186,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
         }
         // mfp-action-dock: discard + save (save unavailable without sets, RN-SAU-EXECUCAO-008).
         Row(
-            Modifier.fillMaxWidth().background(c.bgApp).navigationBarsPadding().padding(start = margin, end = margin, top = 12.dp, bottom = 12.dp),
+            Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).background(c.bgApp).navigationBarsPadding().padding(start = margin, end = margin, top = 12.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -209,7 +211,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
 /** mfp-top-bar with the overline only: "Puxar 1 · terça, 8 de dezembro". */
 @Composable
 internal fun SummaryTopBar(workoutName: String, date: LocalDate, backLabel: String, onBack: () -> Unit, margin: Dp, modifier: Modifier = Modifier) {
-    Row(modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.mfpFixedPart(MfpFixedPart.TopBar).widthIn(max = 720.dp + margin * 2).fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MfpIconButton(MfpIcons.ChevronLeft, backLabel, onBack, style = MfpIconButtonStyle.Outline)
         val name = workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) }
         Text(stringResource(R.string.health_join_dot, name, weekdayDate(date)), color = MfpTheme.colors.textSecondary, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Medium))

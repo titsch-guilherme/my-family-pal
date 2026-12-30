@@ -14,6 +14,7 @@ import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.testing.SimulatedKeyboard
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
+import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -33,8 +34,10 @@ class RfAppTela001Test {
     private val world = SessionWorld()
     private val harness = SessionVmHarness(world)
 
-    private fun resting() {
-        harness.open(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), pullover), pullover, 0) })
+    private fun resting() = show(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), pullover), pullover, 0) })
+
+    private fun show(session: WorkoutSession) {
+        harness.open(session)
         compose.setContent {
             MfpTheme {
                 MfpNavigationSuite(destinations = emptyList(), selected = null, onSelect = {}, showTabBar = false) { WorkoutSessionScreen(harness.vm) }
@@ -97,5 +100,19 @@ class RfAppTela001Test {
         compose.onNodeWithText("DESCANSO").assertDoesNotExist()
         load().box()
         compose.onNodeWithText("Registrar série").box()
+    }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w844dp-h390dp-land-xhdpi")
+    fun `(RF-APP-TELA-001) C07 Celular deitado, a serie fica visivel e a acao se alcanca rolando`() {
+        show(runBlocking { world.sessions.skipRest(world.sessions.log(world.sessions.goTo(world.start(PULL1), pullover), pullover, 0)) })
+        load().performScrollTo().performClick()
+        keyboard(400)
+        val top = compose.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().size.height - 400
+        assertTrue(load().box().bottom <= top, "a serie acima do teclado")
+        compose.onNodeWithText("Registrar série").performScrollTo().performClick()
+        compose.waitForIdle()
+        val s = assertNotNull(runBlocking { world.drafts.byId("session-1") })
+        assertEquals(2, s.exercises[pullover].doneSets)
     }
 }
