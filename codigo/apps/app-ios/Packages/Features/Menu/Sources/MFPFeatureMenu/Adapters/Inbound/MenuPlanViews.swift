@@ -112,10 +112,13 @@ struct MenuPlanView: View {
         }
         Note(T.menuPlanIntro)
         Panel(label: T.menuPlanMealsToPlan) {
-            PanelHeading(T.menuPlanMealsToPlan)
-            VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                ForEach(Meal.allCases, id: \.self) { m in
-                    MfpCheckbox(MFmt.mealName(m), isOn: Binding(get: { s.meals.contains(m) }, set: { _ in model.toggle(m) }))
+            // sx-fieldset: the legend 4 above the choices, which are 8 apart.
+            VStack(alignment: .leading, spacing: MfpSpace.s1) {
+                PanelHeading(T.menuPlanMealsToPlan)
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    ForEach(Meal.allCases, id: \.self) { m in
+                        MfpCheckbox(MFmt.mealName(m), isOn: Binding(get: { s.meals.contains(m) }, set: { _ in model.toggle(m) }))
+                    }
                 }
             }
         }
@@ -133,6 +136,7 @@ struct MenuPlanView: View {
         HStack(spacing: MfpSpace.s3) {
             DishTitle(MFmt.dayLong(day)).frame(maxWidth: .infinity, alignment: .leading)
             MfpButton(T.menuPlanComplete, variant: .text, size: .small, fullWidth: false) { Task { await model.complete() } }
+                .layoutPriority(1)  // one line; the day wraps first
         }
         completeFailed
         if let e = model.previewError { retryBanner(planErrorText(e)) { Task { await model.loadPreviews() } } }
@@ -154,6 +158,7 @@ struct MenuPlanView: View {
                 }
             }
         }
+        .padding(.top, MfpSpace.s1)  // the day's title is 16 above, not 12
     }
 
     @ViewBuilder private var completeFailed: some View {
@@ -185,7 +190,9 @@ struct MenuPlanView: View {
             HStack(spacing: MfpSpace.s3) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(MFmt.mealName(meal).uppercased(with: MFmt.locale)).font(MfpFont.sans(12, .caption, .bold)).tracking(0.72).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.3, size: 12)
                     Text(planned?.recipeName ?? model.dish(recipeId)?.name ?? "").font(MfpFont.sans(17, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                        .mfpLineHeight(1.3, size: 17).padding(.bottom, 4)
                         .accessibilityAddTraits(.isHeader)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -194,7 +201,7 @@ struct MenuPlanView: View {
                     .accessibilityHidden(true)
             }
             if let planned {
-                MfpCluster(spacing: 14) {
+                MfpCluster(spacing: 14, lineSpacing: 6) {
                     ForEach(s.context.members, id: \.memberId) { m in
                         HStack(spacing: 6) {
                             MfpMiniAvatar(m.displayName, tone: toneOf(s.context, m.memberId))
@@ -216,7 +223,8 @@ struct MenuPlanView: View {
             }
             .padding(.leading, -12)
         }
-        .padding(.horizontal, MfpSpace.s4).padding(.top, 14).padding(.bottom, 6)
+        // 14/16/6 inside the border of 1.
+        .padding(.horizontal, MfpSpace.s4 + 1).padding(.top, 15).padding(.bottom, 7)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -228,14 +236,14 @@ struct MenuPlanView: View {
         Panel(label: MFmt.mealName(meal)) {
             PanelHeading(MFmt.mealName(meal))
             if let source = model.copySource {
-                MfpButton(copyTitle(source), variant: .outline, size: .small, glyph: MenuGlyph.copy, fullWidth: false) { model.sheet = .copy }
+                MfpButton(copyTitle(source), variant: .outline, size: .small, glyph: MenuGlyph.copy, fullWidth: false) { model.sheet = .copy }.glyphSize(18)
             }
             if let suggestions = model.suggestions {
                 Note(suggestions.isEmpty ? T.menuPlanNoSuggestions : T.menuPlanSuggestions)
                 VStack(spacing: MfpSpace.s2) {
                     ForEach(Array(suggestions.enumerated()), id: \.element.recipeId) { i, r in
                         Button { Task { await model.choose(meal, r.recipeId) } } label: {
-                            MfpListItem(r.name, meta: MFmt.macrosLine(r.perServing), trailing: { MfpStrokeIcon(MenuGlyph.plus, size: 22).foregroundStyle(MfpColor.textPrimary) })
+                            MfpListItem(r.name, meta: MFmt.macrosLine(r.perServing), trailing: { MfpStrokeIcon(MenuGlyph.plus, size: 22, lineWidth: 1.83).foregroundStyle(MfpColor.textSecondary) })
                                 .seal(i == 0 ? T.menuPlanBest : nil)
                         }
                         .buttonStyle(.plain)
@@ -268,9 +276,9 @@ struct MenuPlanView: View {
             }
         }
         if model.previewError != nil { retryBanner(T.menuPlanOffline) { Task { await model.loadPreviews() } } }
-        // mfp-nutri-grid: one column on the phone, two from 600, 12 apart.
+        // mfp-nutri-grid: one column on the phone, two from 600 and three from 1200 of window (1000 of page), 12 apart.
         MenuViewport { viewport in
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: MfpSpace.s3, alignment: .top), count: viewport >= 520 ? 2 : 1), spacing: MfpSpace.s3) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: MfpSpace.s3, alignment: .top), count: viewport >= 1000 ? 3 : viewport >= 520 ? 2 : 1), spacing: MfpSpace.s3) {
                 ForEach(s.days, id: \.self) { d in dayCard(s, plan, d) }
             }
         }
@@ -281,7 +289,7 @@ struct MenuPlanView: View {
         let coverage = model.coverage(day)
         return Button { model.go(.day(day)) } label: {
             VStack(alignment: .leading, spacing: 2) {
-                Text(MFmt.dayLong(day)).font(MfpFont.sans(15, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
+                Text(MFmt.dayLong(day)).font(MfpFont.sans(15, .body, .bold)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 15)
                 ForEach(plan.meals, id: \.self) { m in
                     Text(model.choiceText(day, m)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
                 }
@@ -295,7 +303,7 @@ struct MenuPlanView: View {
                 }
             }
             .multilineTextAlignment(.leading)
-            .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s3)
+            .padding(.horizontal, MfpSpace.s4 + 1).padding(.vertical, MfpSpace.s3 + 1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -335,19 +343,21 @@ struct MenuPlanView: View {
 
     private func copySheet(_ s: MenuPlanModel.State, _ day: MenuDay, _ meal: Meal, _ source: CopySource) -> some View {
         MfpContainedSheet(copyTitle(source), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
-            VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 if source.fromMenu {
                     Text(source.date < s.weekStart ? T.menuPlanFromLastWeek : T.menuPlanFromThisWeek)
-                        .font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.textSecondary)
+                        .font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
                 }
                 Note(T.menuPlanCopyFor(MFmt.mealInText(meal), MFmt.weekdayInText(day)))
-                ForEach(source.meals, id: \.meal) { m in
-                    if let dish = model.dish(m.recipeId) {
-                        Button { Task { await model.choose(meal, m.recipeId) } } label: {
-                            // Bringing the dinner to the lunch is the point here: only a restriction is worth a warning.
-                            MfpListItem(dish.name, meta: MFmt.mealName(m.meal), showsTrailing: false).notice(MFmt.dishNotice(dish, nil, s.context.members, s.restrictions))
+                VStack(spacing: MfpSpace.s2) {
+                    ForEach(source.meals, id: \.meal) { m in
+                        if let dish = model.dish(m.recipeId) {
+                            Button { Task { await model.choose(meal, m.recipeId) } } label: {
+                                // Bringing the dinner to the lunch is the point here: only a restriction is worth a warning.
+                                MfpListItem(dish.name, meta: MFmt.mealName(m.meal), showsTrailing: false).notice(MFmt.dishNotice(dish, nil, s.context.members, s.restrictions))
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 MfpButton(T.menuPlanCopyDay, variant: .outline) { Task { await model.copyDay() } }
@@ -395,27 +405,37 @@ struct PlanCoverage: View {
                 if let c = coverage.first(where: { $0.memberId == m.memberId }) { row(m, c) }
             }
         }
-        .padding(MfpSpace.s3)
+        .padding(MfpSpace.s3 + 1)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+        .background {
+            RoundedRectangle(cornerRadius: MfpRadius.lg).fill(MfpColor.bgSurface).shadow(color: .black.opacity(0.12), radius: 4, y: 3)  // as DayImpact
+        }
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.menuPlanDayCoverage)
+    }
+
+    @ViewBuilder private func seal(_ c: Coverage, _ percent: String) -> some View {
+        if complete, c.isTargetMet { MfpBadge(T.menuTargetMet, tone: .success).padding(.vertical, -3) }
+        if c.hasKcalTarget { Text(T.menuCoveragePercent(percent)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13) }
     }
 
     private func row(_ m: Member, _ c: Coverage) -> some View {
         let name = MFmt.memberName(context, m.memberId, me: context.memberId), percent = MFmt.pct(c.kcal)
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: MfpSpace.s3) {
-                Text(name).font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
-                HStack(spacing: MfpSpace.s2) {
-                    if complete, c.isTargetMet { MfpBadge(T.menuTargetMet, tone: .success).padding(.vertical, -3) }
-                    if c.hasKcalTarget { Text(T.menuCoveragePercent(percent)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+                Text(name).font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                // sx-seal: the badge and the percent stay whole; what does not fit goes to the next line.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: MfpSpace.s2) { seal(c, percent) }.fixedSize()
+                    VStack(alignment: .trailing, spacing: MfpSpace.s1) { seal(c, percent) }
                 }
                 .padding(.bottom, 2)
+                .layoutPriority(1)
             }
             if c.hasKcalTarget { MfpProgressBar(T.menuMemberCoverage(name, percent), value: min(max(c.kcal / 100, 0), 1), showLabel: false).thinner() }
-            if complete { CoverageMacros(macros: macroCoverage(c)).padding(.top, 4) }
+            if complete { CoverageMacros(macros: macroCoverage(c), dots: false) }
         }
     }
 }

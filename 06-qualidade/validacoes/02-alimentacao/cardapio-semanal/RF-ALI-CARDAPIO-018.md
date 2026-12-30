@@ -82,6 +82,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Movimento reduzido | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C07 Leitor de tela | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C08 Completar com o app | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio018Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Cena e frases enquanto gera | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 O cardápio fica pronto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Pronto antes da terceira frase | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C04 Demora maior que o normal | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C05 Falha ao gerar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C06 Movimento reduzido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C07 Leitor de tela | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C08 Completar com o app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio018Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -91,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-28 | `d43c4e6079e8b29904f056e577f0f3f1f7198f3a` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1007: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-30 | `9215b126ca` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

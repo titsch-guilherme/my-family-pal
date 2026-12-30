@@ -28,8 +28,8 @@ struct DishSheet: View {
         MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: onClose) {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 VStack(alignment: .leading, spacing: 6) {
-                    if noticeOf != nil { Text(T.menuSearchRecipes).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary).accessibilityHidden(true) }
-                    MfpSearchField(T.menuSearchRecipes, text: $search, placeholder: noticeOf == nil ? T.menuSearchRecipes : "")
+                    if noticeOf != nil { Text(T.menuSearchRecipes).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 13).accessibilityHidden(true) }
+                    MfpSearchField(T.menuSearchRecipes, text: $search, placeholder: noticeOf == nil ? T.menuSearchRecipes : "", showsIcon: noticeOf == nil)
                 }
                 switch dishes {
                 case .loading: MenuLoading(shape: .list, what: T.menuChooseRecipe)
@@ -49,7 +49,7 @@ struct DishSheet: View {
                     }
                 }
             }
-            .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
+            .padding(.horizontal, noticeOf == nil ? MfpSpace.s5 : MfpSpace.s5 + MfpSpace.s4).padding(.top, MfpSpace.s2)
             .padding(.bottom, MfpSpace.s4)
         }
     }

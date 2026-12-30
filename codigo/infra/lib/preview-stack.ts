@@ -3,21 +3,17 @@
 // (landing at `/`, web-app shell at `/app/`, remotes at `/app/remotes/<id>/`) and proxies `/api/*` to the HTTP API.
 // Both environments deploy it in the pipeline with the landing and the web-app: dev on its own zone, prod on the apex,
 // whose records go in the apex zone of mfp-shared (AmplifyApexDomain). Remove it once the edge is up.
-import { CfnOutput, CustomResource, Duration, Fn, Stack, type StackProps } from 'aws-cdk-lib';
+import { CfnOutput, Stack, type StackProps } from 'aws-cdk-lib';
 import * as amplify from 'aws-cdk-lib/aws-amplify';
-import * as iam from 'aws-cdk-lib/aws-iam';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
-import * as logs from 'aws-cdk-lib/aws-logs';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
-import * as cr from 'aws-cdk-lib/custom-resources';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
+import { amplifyApexDomain } from './amplify-apex-domain.ts';
 import { publishSite, siteBucket } from './amplify-site.ts';
 import type { ApexZoneRef } from './apex-zone.ts';
 import { MEMBER_MCP_PATHS } from './member-mcp-login.ts';
-import { infraFunction, webDist } from './paths.ts';
-import { retainInProd } from './removal.ts';
+import { webDist } from './paths.ts';
 import { amplifyCustomHeaders, NO_INDEX_ROBOTS, noIndex } from './web-headers.ts';
 
 export interface PreviewStackProps extends StackProps {
@@ -122,60 +118,9 @@ export class PreviewStack extends Stack {
     }
 
     const publish = publishSite(this, { app, branch, bucket, deployments, version: props.version });
-    if (props.apexDomain) this.apexDomain(config, app, props.apexDomain, publish);
+    if (props.apexDomain) amplifyApexDomain(this, config, { app, branch: BRANCH, zone: props.apexDomain, domain: props.apexDomain.name, prefixes: ['', 'www'], functionPrefix: `mfp-${config.name}-preview-domain`, after: publish });
 
     new CfnOutput(this, 'Url', { value: this.origin });
     new CfnOutput(this, 'AppId', { value: app.attrAppId });
-  }
-
-  /**
-   * Apex and `www` of the environment on Amplify when the zone is in mfp-shared: a Provider (onEvent + isComplete, up to
-   * 2 hours while the certificate validates) creates the association and writes the records through the writer role.
-   */
-  private apexDomain(config: EnvConfig, app: amplify.CfnApp, zone: ApexZoneRef, after: Construct): void {
-    const name = `mfp-${config.name}-preview-domain`;
-    const handler = (id: string, entry: 'onEvent' | 'isComplete') =>
-      new lambda.Function(this, id, {
-        functionName: `${name}-${entry.toLowerCase()}`,
-        runtime: lambda.Runtime.NODEJS_26_X,
-        architecture: lambda.Architecture.ARM_64,
-        tracing: lambda.Tracing.ACTIVE,
-        code: lambda.Code.fromAsset(infraFunction('amplify-apex-domain')),
-        handler: `index.${entry}`,
-        memorySize: 256,
-        timeout: Duration.minutes(2),
-        logGroup: new logs.LogGroup(this, `${id}Logs`, {
-          logGroupName: `/aws/lambda/${name}-${entry.toLowerCase()}`,
-          retention: config.observability.logRetentionDays,
-          removalPolicy: retainInProd(config),
-        }),
-      });
-    const onEvent = handler('DomainOnEvent', 'onEvent');
-    const isComplete = handler('DomainIsComplete', 'isComplete');
-    const domainArn = Fn.join('', [app.attrArn, '/domains/*']);
-    for (const fn of [onEvent, isComplete]) {
-      fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['amplify:GetDomainAssociation', 'amplify:CreateDomainAssociation', 'amplify:UpdateDomainAssociation', 'amplify:DeleteDomainAssociation'], resources: [app.attrArn, domainArn] }));
-      fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['sts:AssumeRole'], resources: [zone.writerRoleArn] }));
-    }
-    // Amplify checks, with the permissions of whoever created the association, whether the domain has a hosted zone in
-    // this account (`route53:ListHostedZones`, account-wide only). The Amplify-managed certificate needs no ACM
-    // permission of the caller (checked in dev on 2026-12-13, DEC-163).
-    onEvent.addToRolePolicy(new iam.PolicyStatement({ actions: ['route53:ListHostedZones'], resources: ['*'] }));
-    // `CustomResourceProvider` prefix: the framework functions of the provider are CDK's own (ObservabilityGuard scope).
-    const provider = new cr.Provider(this, 'CustomResourceProviderApexDomain', {
-      onEventHandler: onEvent,
-      isCompleteHandler: isComplete,
-      queryInterval: Duration.minutes(1),
-      totalTimeout: Duration.hours(2),
-      logGroup: new logs.LogGroup(this, 'DomainProviderLogs', { retention: config.observability.logRetentionDays, removalPolicy: retainInProd(config) }),
-    });
-    const domain = new CustomResource(this, 'ApexDomain', {
-      serviceToken: provider.serviceToken,
-      resourceType: 'Custom::AmplifyApexDomain',
-      properties: { AppId: app.attrAppId, DomainName: zone.name, BranchName: BRANCH, Prefixes: ['', 'www'], WriterRoleArn: zone.writerRoleArn },
-    });
-    // The branch must have its first deployment before the domain points at it.
-    domain.node.addDependency(after);
-    new CfnOutput(this, 'DomainStatus', { value: domain.getAttString('Status') });
   }
 }

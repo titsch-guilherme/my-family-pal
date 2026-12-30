@@ -39,7 +39,7 @@ const setup = async () => {
   await h.ok(PEOPLE.guilherme, 'AcceptMcpNotice', { noticeVersion: MCP_NOTICE_VERSION });
   const later = (ms: number) => void (h.clock.current = new Date(h.clock.current.getTime() + ms));
   later(60_000);
-  const signIn = { userId: PEOPLE.guilherme.userId, connectionId: 'J1', clientName: 'Claude', signedInAt: Math.floor(h.clock.now().getTime() / 1000) };
+  const signIn = { userId: PEOPLE.guilherme.userId, connectionId: 'J1', clientId: 'https://claude.ai/client', clientName: 'Claude', signedInAt: Math.floor(h.clock.now().getTime() / 1000) };
   const connect = (): void => {
     const draft = new Draft({ now: h.clock.now(), newId: () => 'E1' }, h.repo.families.get(ids.familyId), new Map([[signIn.userId, h.repo.users.get(signIn.userId)!]]));
     connectMcpClient(draft, signIn.userId, signIn);

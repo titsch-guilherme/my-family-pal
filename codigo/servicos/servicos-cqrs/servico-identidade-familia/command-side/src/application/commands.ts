@@ -5,7 +5,7 @@ import { Draft, type Change } from '../domain/draft.ts';
 import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
 import type { PreferencesUpdate } from '../domain/preferences.ts';
 import { grantMcpAccess, revokeMcpAccess, type McpAccessAuthor } from '../domain/mcp-access.ts';
-import { acceptMcpNotice, disconnectMcpClient, withdrawMcpNotice } from '../domain/mcp-connections.ts';
+import { acceptMcpNotice, allowMcpClient, disconnectMcpClient, refuseMcpClient, withdrawMcpNotice } from '../domain/mcp-connections.ts';
 import * as rules from '../domain/rules.ts';
 import { inviteLinkUrl, sealInviteLink } from './invite-link-replay.ts';
 import {
@@ -250,6 +250,10 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     withdrawMcpNotice: (envelope: CommandEnvelope) => ownMcp(envelope, withdrawMcpNotice),
     disconnectMcpClient: (envelope: CommandEnvelope, body: { connectionId: string }) =>
       ownMcp(envelope, (draft, userId) => disconnectMcpClient(draft, userId, body.connectionId)),
+    allowMcpClient: (envelope: CommandEnvelope, body: { connectionId: string }) =>
+      ownMcp(envelope, (draft, userId) => allowMcpClient(draft, userId, body.connectionId)),
+    refuseMcpClient: (envelope: CommandEnvelope, body: { connectionId: string }) =>
+      ownMcp(envelope, (draft, userId) => refuseMcpClient(draft, userId, body.connectionId)),
 
     deleteUserAccount: (envelope: CommandEnvelope, profile: AccountProfile) =>
       run(deps, envelope, {

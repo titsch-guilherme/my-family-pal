@@ -149,7 +149,12 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     ) {
         when (val s = state) {
             Load.Loading -> MfpProgressBar(stringResource(R.string.common_loading))
-            is Load.Failed -> MfpEmptyState(stringResource(R.string.member_not_found), tone = MfpTone.Danger)
+            is Load.Failed -> if (s.error.memberIsGone) {
+                MfpEmptyState(stringResource(R.string.member_not_found), tone = MfpTone.Danger)
+            } else {
+                // Nothing on screen yet and the read failed: as in the member list, and in the web's profile.
+                MfpEmptyState(stringResource(R.string.family_load_error), tone = MfpTone.Danger, actions = { MfpButton(stringResource(R.string.common_retry), onClick = viewModel::refresh) })
+            }
             is Load.Ready -> {
                 if (wide) Text(title, Modifier.semantics { heading() }.cssLineBox(26.4.sp), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp))
                 val c = s.value

@@ -129,11 +129,15 @@ public struct MfpSearchField: View {
     let label: String
     @Binding var text: String
     let placeholder: String
+    let showsIcon: Bool
     @FocusState private var focused: Bool
-    public init(_ label: String, text: Binding<String>, placeholder: String) { self.label = label; _text = text; self.placeholder = placeholder }
+    /// `showsIcon: false`: a plain field under its own visible label.
+    public init(_ label: String, text: Binding<String>, placeholder: String, showsIcon: Bool = true) {
+        self.label = label; _text = text; self.placeholder = placeholder; self.showsIcon = showsIcon
+    }
     public var body: some View {
         HStack(spacing: MfpSpace.s2) {
-            MfpStrokeIcon(MfpGlyph.search, size: 20).foregroundStyle(MfpColor.textSecondary)
+            if showsIcon { MfpStrokeIcon(MfpGlyph.search, size: 20).foregroundStyle(MfpColor.textSecondary) }
             // mfp-field__input::placeholder: text-secondary, as MfpField.
             TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(MfpColor.textSecondary))
                 .font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
