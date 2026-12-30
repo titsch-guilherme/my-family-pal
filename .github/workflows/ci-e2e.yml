@@ -19,7 +19,8 @@ concurrency:
 jobs:
   caixa-preta:
     name: caixa-preta
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

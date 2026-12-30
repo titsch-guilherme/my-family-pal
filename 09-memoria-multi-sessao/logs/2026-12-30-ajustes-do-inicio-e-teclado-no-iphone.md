@@ -13,4 +13,4 @@ atualizado: 2026-12-30
 - **Perfil do membro (`DIV-2490`):** a falha passageira mantém o perfil ou oferece nova tentativa; o perfil recusado sai da tela e do aparelho.
 - **Jornada 07/02:** roda também no iPhone.
 - **Sem causa provada:** em parte das rodadas do teste do teclado, o XCUITest espera 60 s pelo fim das animações. As contagens estão no PR.
-- **Falta:** testes nativos depois da `main`, jornadas do iPhone, capturas e portão.
+- **Falta:** as cinco jornadas do iPhone contra dev e o portão, antes do merge.

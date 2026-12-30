@@ -1,7 +1,7 @@
 // GitHub Actions runners in EC2 (DEC-1652): when a machine starts, how many, and what it can reach. The jobs run the code
 // of pull requests of a public repository, so the limits of the network and of the permissions are part of the contract.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { App } from 'aws-cdk-lib';
@@ -10,7 +10,7 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 import { validate, type EnvConfig } from '../envs/_schema.ts';
 import { dev } from '../envs/dev.ts';
 import { CiRunnersStack } from '../lib/ci-runners-stack.ts';
-import { missing, placements, stuck, userData, wantedJobs } from '../lib/functions/ci-runners/fleet.mjs';
+import { allowed, missing, placements, stuck, unused, userData, wantedJobs, watched } from '../lib/functions/ci-runners/fleet.mjs';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const machine = (minutes: number) => ({ InstanceId: `i-${minutes}`, LaunchTime: new Date(now - minutes * 60_000) });
@@ -42,9 +42,51 @@ describe('how many machines start', () => {
     expect(wantedJobs({ head_repository: null }, jobs, options)).toHaveLength(0);
   });
 
+  it('looks only at the listed workflows of this repository', () => {
+    const run = (path: string, full_name: string) => ({ path: `.github/workflows/${path}`, head_repository: { full_name } });
+    const options = { repository, workflows: ['ci-docs.yml'] };
+    expect(watched(run('ci-docs.yml', repository), options)).toBe(true);
+    expect(watched(run('deploy-dev.yml', repository), options)).toBe(false);
+    expect(watched(run('ci-docs.yml', 'someone/repo'), options)).toBe(false);
+  });
+
+  it('tries one machine at a time after one left without a job, until a job is taken', () => {
+    const runner = (id: number, status: string, name = `mfp-dev-ci-runner-${id}`) => ({ id, name, status, busy: false });
+    const booting = { ...machine(1), Tags: [{ Key: 'Runner', Value: 'mfp-dev-ci-runner-2' }] };
+    const runners = [runner(1, 'offline'), runner(2, 'offline'), runner(3, 'online'), runner(4, 'offline', 'other-4')];
+    expect(unused(runners, [booting], 'mfp-dev-ci-runner').map(({ id }) => id)).toEqual([1]);
+    // Spot took the machine back in the middle of the job.
+    expect(unused([{ ...runner(5, 'offline'), busy: true }], [], 'mfp-dev-ci-runner')).toEqual([]);
+    expect(allowed({ max: 6, idle: 0, busy: false })).toBe(6);
+    expect(allowed({ max: 6, idle: 1, busy: false })).toBe(1);
+    expect(allowed({ max: 6, idle: 1, busy: true })).toBe(6);
+  });
+
   it('gives up on a machine older than any job, and tries spot everywhere before on demand', () => {
     expect(stuck([machine(10), machine(56)], now).map(({ InstanceId }) => InstanceId)).toEqual(['i-56']);
     expect(placements(['t1', 't2'], ['a', 'b']).map(({ spot }) => spot)).toEqual([true, true, true, true, false, false, false, false]);
+  });
+});
+
+describe('workflows', () => {
+  const dir = join(import.meta.dirname, '../../../.github/workflows');
+  const files = readdirSync(dir).filter((file) => file.endsWith('.yml')).map((file) => ({ file, text: readFileSync(join(dir, file), 'utf8') }));
+
+  it('get a machine when, and only when, one of their jobs may ask for it', () => {
+    const asking = files.filter(({ text }) => /vars\.MFP_(CI|ANDROID)_RUNNER/.test(text)).map(({ file }) => file);
+    expect(asking.toSorted()).toEqual([...dev.ciRunners!.workflows].toSorted());
+  });
+
+  it('never send there a job of a fork, nor one with a secret or an AWS role, except the cdk diff (DEC-2571)', () => {
+    const jobs = files.flatMap(({ text }) => (text.split(/^jobs:\n/m)[1] ?? '').split(/^(?=  [\w-]+:\n)/m));
+    const ours = jobs.filter((job) => /vars\.MFP_(CI|ANDROID)_RUNNER/.test(job));
+    expect(ours.length).toBeGreaterThan(0);
+    const privileged = ours.filter((job) => /secrets\.|id-token/.test(job));
+    expect(privileged.map((job) => job.trim().split('\n')[0])).toEqual(['diff:']);
+    expect(privileged[0]).toContain('role/mfp-ci-plan');
+    for (const job of ours) {
+      expect(job).toContain('github.event.pull_request.head.repo.full_name == github.repository');
+    }
   });
 });
 

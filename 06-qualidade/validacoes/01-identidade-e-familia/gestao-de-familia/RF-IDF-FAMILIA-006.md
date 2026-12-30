@@ -94,7 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-23 | `6fc314770` | Local macOS: Gradle JVM (Android) e swift test (iOS) | passou | a mesma execução da E9 do RF-IDF-AUTH-005, no [PR 463](https://github.com/titsch-guilherme/my-family-pal/pull/463): Android família 356; iOS família 232. É posterior à "Zona de perigo" do perfil, e desde então o protótipo só mudou de texto no README (r34, DEC-1662) |
 | E11 | 2026-12-26 | `8c10e31dc` | Local Linux (nuvem): Vitest (web-app), teclado e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#813 (branch `claude/sair-da-familia-web`, DIV-2122); web: família 201, conta 24, shell 160, web-runtime 7 e teclado 16; 16 capturas do módulo, a menor em 96,7% do protótipo |
 | E12 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
-| E13 | 2026-12-30 | `6793ac1458` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1033; Família 267 testes; quem foi removido deixa de ver a família mesmo com a leitura da conta fora do ar (DIV-2490). Antes de trazer a `main` de 2026-12-30 |
+| E13 | 2026-12-30 | `f8ff18c8c2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1033; Família 267 testes; quem foi removido deixa de ver a família mesmo com a leitura da conta fora do ar (DIV-2490) |
 
 ## 3. RNF verificados junto
 
