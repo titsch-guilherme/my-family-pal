@@ -463,6 +463,8 @@ public struct MfpEnergySummaryCompact: View {
     let macros: [MfpEnergyMacro]
     /// 28 pt on the Home panel, among the widgets.
     let corner: CGFloat
+    private var plain = false
+    private var padY: CGFloat = 10
 
     public init(label: String, progress: Double, main: AttributedString, ringLabel: String? = nil, sub: String? = nil, over: Bool = false,
                 macros: [MfpEnergyMacro] = [], corner: CGFloat = MfpRadius.lg) {
@@ -472,6 +474,19 @@ public struct MfpEnergySummaryCompact: View {
 
     /// Width of the grid (the content box), for the macros' `minmax(88px, 34%)`.
     @State private var gridWidth: CGFloat = 324
+
+    /// Without its own card, inside another one (prototype Cardapio, `sx-impact`).
+    public func inCard() -> Self { var c = self; c.plain = true; return c }
+
+    /// The first thing of a sheet that logs a meal (prototype Diario, `.sx-logsheet`: 8 pt and the border).
+    public func inSheet() -> Self { var c = self; c.padY = 9; return c }
+
+    /// The word and the number stay on one line, as in the browser: SwiftUI would send both the number and "kcal" down.
+    private var mainKept: AttributedString {
+        var a = main
+        if let space = a.range(of: " ") { a.characters.replaceSubrange(space, with: "\u{00A0}") }
+        return a
+    }
 
     /// The strong part of the main line ("Restam **953** kcal"): Fraunces 20.
     public static func strong(_ text: String) -> AttributedString {
@@ -488,9 +503,12 @@ public struct MfpEnergySummaryCompact: View {
                 .accessibilityLabel(ringLabel ?? "")
                 .accessibilityHidden(ringLabel == nil)
             VStack(alignment: .leading, spacing: 2) {
-                Text(main).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                Text(mainKept).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                    .accessibilityLabel(String(main.characters))
                 if let sub { Text(sub).font(sans(12)).monospacedDigit().foregroundStyle(MfpColor.textSecondary) }
             }
+            // The strong number does not make the lines taller in the CSS; on one line the ring still sets the height.
+            .padding(.vertical, -3)
             .frame(maxWidth: .infinity, alignment: .leading)
             if !macros.isEmpty {
                 VStack(spacing: 5) {
@@ -507,10 +525,10 @@ public struct MfpEnergySummaryCompact: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
-        .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
+        .padding(.horizontal, plain ? 0 : MfpSpace.s3).padding(.vertical, plain ? 0 : padY)
         // Circular, as the CSS: with 28 pt the continuous curve does not fit the height of the card and draws a line outside it.
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: corner, style: .circular))
-        .overlay { RoundedRectangle(cornerRadius: corner, style: .circular).strokeBorder(MfpColor.borderDefault) }
+        .background { if !plain { RoundedRectangle(cornerRadius: corner, style: .circular).fill(MfpColor.bgSurface) } }
+        .overlay { if !plain { RoundedRectangle(cornerRadius: corner, style: .circular).strokeBorder(MfpColor.borderDefault) } }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
@@ -521,9 +539,23 @@ public struct MfpEnergySummaryCompact: View {
 /// One item of a MealLog: name, meta ("2 fatias · 100 g"), calories; `action` opens the item actions.
 public struct MfpMealLogItem: Identifiable {
     public let id: String, name: String, kcal: String, meta: String?
+    /// What the dish is made of, under it (RF-ALI-DIARIO-018).
+    public let ingredients: MfpMealLogIngredients?
     public let action: (() -> Void)?
-    public init(id: String, name: String, kcal: String, meta: String? = nil, action: (() -> Void)? = nil) {
-        self.id = id; self.name = name; self.kcal = kcal; self.meta = meta; self.action = action
+    public init(id: String, name: String, kcal: String, meta: String? = nil, ingredients: MfpMealLogIngredients? = nil, action: (() -> Void)? = nil) {
+        self.id = id; self.name = name; self.kcal = kcal; self.meta = meta; self.ingredients = ingredients; self.action = action
+    }
+}
+
+/// The ingredients of an item of a MealLog; past `shown`, the rest is behind `more` ("Mais 3 ingredientes").
+public struct MfpMealLogIngredients: Equatable, Sendable {
+    public struct Row: Hashable, Sendable {
+        public let id: String, name: String, amount: String, kcal: String
+        public init(id: String, name: String, amount: String, kcal: String) { self.id = id; self.name = name; self.amount = amount; self.kcal = kcal }
+    }
+    public let label: String, items: [Row], shown: Int, more: String, less: String
+    public init(label: String, items: [Row], shown: Int, more: String, less: String) {
+        self.label = label; self.items = items; self.shown = shown; self.more = more; self.less = less
     }
 }
 
@@ -635,8 +667,9 @@ public struct MfpMealLogItems: View {
     public var body: some View {
         VStack(spacing: 0) {
             ForEach(items, id: \.id) { item in
-                Group {
+                VStack(spacing: 0) {
                     if let action = item.action { Button(action: action) { row(item) }.buttonStyle(.plain) } else { row(item) }
+                    if let ingredients = item.ingredients { IngredientRows(dish: item.name, ingredients) }
                 }
             }
         }
@@ -655,6 +688,52 @@ public struct MfpMealLogItems: View {
         .frame(minHeight: 52)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
+    }
+}
+
+public extension EnvironmentValues {
+    /// The ingredients of the dishes start all shown ("Mostrar menos"), as in the open state of the prototype.
+    @Entry var mfpIngredientsOpen = false
+}
+
+/// `mfp-meal-log__ingredients`: indented under the item, with a line on the left.
+private struct IngredientRows: View {
+    let dish: String
+    let ingredients: MfpMealLogIngredients
+    @State private var toggled = false
+    @Environment(\.mfpIngredientsOpen) private var startsOpen
+    private var open: Bool { toggled != startsOpen }
+    init(dish: String, _ ingredients: MfpMealLogIngredients) { self.dish = dish; self.ingredients = ingredients }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array((open ? ingredients.items : Array(ingredients.items.prefix(ingredients.shown))).enumerated()), id: \.offset) { _, i in
+                HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s2) {
+                    Text(i.name).foregroundStyle(MfpColor.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(i.amount)
+                    Text(i.kcal).frame(minWidth: 68, alignment: .trailing)
+                }
+                .font(sans(13)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                .frame(minHeight: 17.5)   // 13/1.35 as the CSS
+                .padding(.vertical, 3)
+                .accessibilityElement(children: .combine)
+            }
+            if ingredients.items.count > ingredients.shown {
+                let text = open ? ingredients.less : ingredients.more
+                Button { toggled.toggle() } label: {
+                    Text(text).font(sans(13, .semibold)).underline().foregroundStyle(MfpColor.textLink)
+                        .frame(minHeight: 44, alignment: .leading).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(dish): \(text)")
+                .padding(.bottom, -10)   // `.mfp-meal-log__more`: the 44 pt target goes into the margin of the list
+            }
+        }
+        .padding(.leading, 12)
+        .overlay(alignment: .leading) { Rectangle().fill(MfpColor.borderDefault).frame(width: 2) }
+        .padding(.horizontal, MfpSpace.s4).padding(.bottom, 10)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(ingredients.label)
     }
 }
 

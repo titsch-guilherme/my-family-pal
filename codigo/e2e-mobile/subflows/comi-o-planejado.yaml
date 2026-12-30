@@ -25,6 +25,18 @@ name: "registrar uma refeição como planejada"
           text: "Comi o planejado"
           below: ${REFEICAO}
       - waitForAnimationToEnd
+# No Android, as barras dos ingredientes deixam a folha mais alta que a tela, e o botão fica abaixo.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          when:
+            visible: ${"Registrar " + REFEICAO.toLowerCase()}
+          commands:
+            - scrollUntilVisible:
+                element: "Registrar tudo"
+                direction: DOWN
 - runFlow:
     when:
       visible: "Registrar tudo"

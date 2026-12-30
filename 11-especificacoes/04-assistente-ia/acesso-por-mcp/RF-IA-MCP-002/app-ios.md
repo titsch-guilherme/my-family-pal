@@ -7,8 +7,8 @@ rf: RF-IA-MCP-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: 0f274c345f3b7b66
-atualizado: 2026-12-24
+base: f0b0d4401c25a5ec
+atualizado: 2026-12-28
 ---
 
 # RF-IA-MCP-002 · app-ios — Conectar um cliente de IA com a conta do app
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r11 (2026-12-23) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-28-r26 (2026-12-28) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ConexaoMcp, HistoricoConversas |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ConexaoMcp](../../../../05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/README.md) | `aviso`, `avisoNovo`, `conectar`, `copiado`, `conectado`, `desconectar`, `desconectado`, `retirarAceite`, `aceiteRetirado`, `semAcesso` | compact, medium, expanded, large | [ConexaoMcp.dc.html](../../../../05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/ConexaoMcp.dc.html) | 3-aprovado |
+| [ConexaoMcp](../../../../05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/README.md) | `aviso`, `avisoNovo`, `conectar`, `copiado`, `conectado`, `pedido`, `pedidoParado`, `permitido`, `recusado`, `desconectar`, `desconectado`, `retirarAceite`, `aceiteRetirado`, `semAcesso` | compact, medium, expanded, large | [ConexaoMcp.dc.html](../../../../05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/ConexaoMcp.dc.html) | 3-aprovado |
 | [HistoricoConversas](../../../../05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/README.md) | `lista`, `apagar`, `apagada`, `apagar-tudo`, `vazia`, `comMcp`, `vaziaComMcp` | compact, medium, expanded, large | [HistoricoConversas.dc.html](../../../../05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
@@ -67,6 +67,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | HistoricoConversas | medium | NavigationRail | 1 | — | — | o próprio |
 | HistoricoConversas | expanded | NavigationRail | 1 | — | — | o próprio |
 | HistoricoConversas | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+
+- ConexaoMcp: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -173,6 +175,10 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-1003** (2026-12-23): **Em Conversas, no celular, a barra de navegação some; do tablet em diante ela continua.** É uma tela interna do Assistente, com "Voltar", e segue a `RN-APP-NAV-006`. A mesma rodada aprovou, em Assistente, o campo que cresce com a mensagem até 144 px e a opção sem os botões de foto e de ditado, que é a do web-app po…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-2047** (2026-12-26): **O PR 812 entra sem o resultado da suíte `app-ios/e2e` e sem a captura iOS `meta-nutricional-dia-a-dia` no portão.** A correção do achado 1 da revisão muda o `UnbalancedSplit` em `MemberSettingsViews.swift`, e por isso o portão passa a contar RF-ALI-MACRO-009 como tocado e a cobrar a capacidade 02/macros-por-membro…
+- **DEC-2049** (2026-12-26): **A exceção da DEC-2040 vale também para o PR 805.** O PR entra com 6 pendências do `RF-SAU-TREINO-001` no iOS: registro a revalidar, casos C01 a C03 sem teste mockado, e a aderência abaixo de 95% em `ios-treinos-plano-plano-semanal-expanded-nativo.png` e `ios-treinos-plano-plano-semanal-large-nativo.png`. As três c…
+- **DEC-2240** (2026-12-26): **O PR do iPhone que junta e substitui os PRs 805 e 806 pode entrar sem os casos C05 a C08 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Dona: a thread do login por senha nos apps, que os entrega no terceiro PR do iPhone, logo d…
+- **DEC-2433** (2026-12-28): **O PR 916 pode entrar sem os casos C05 a C07 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Motivo: o PR entrega o C08 (Google recusado ou de outra conta), e o login por senha ainda não existe no iPhone. Dona: a thread "Levar o…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -180,7 +186,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-IA-MCP-003` | **Login:** o cliente se conecta com o login do app, no navegador, e age como a pessoa que entrou. Só clientes de IA da lista aceita se autorizam; no início, os clientes Claude. O token serve só para este servidor: não abre `/api`, `/agent` nem o backoffice, e tokens desses lugares não abrem o servidor. **Sem dados pessoais:** o token fica com o cliente de IA, então leva só o identificador da pessoa e o acesso a este servidor; não leva e-mail, nome, foto, famílias nem papel, nem depois de renovado. O servidor busca no serviço o que precisar, a cada chamada. **Só com o Google:** na primeira versão, a página de login oferece só o Google. Quem usa e-mail e senha conecta ao entrar com o Google do mesmo e-mail, que fica ligado à conta (`RN-IDF-SENHA-009`) `[sugestão IA-P-33]`. |
+| `RN-IA-MCP-003` | **Login:** o cliente se conecta com o login do app, no navegador, e age como a pessoa que entrou. Qualquer cliente de IA se conecta, com cadastro automático: não há lista de clientes aceitos. O que protege os dados é o login da pessoa e a permissão que ela dá a cada cliente (`RN-IA-MCP-013`). O token serve só para este servidor: não abre `/api`, `/agent` nem o backoffice, e tokens desses lugares não abrem o servidor. **Sem dados pessoais:** o token fica com o cliente de IA, então leva só o identificador da pessoa e o acesso a este servidor; não leva e-mail, nome, foto, famílias nem papel, nem depois de renovado. O servidor busca no serviço o que precisar, a cada chamada. **Conta Google:** a página de login mostra também e-mail e senha, porque o provedor não deixa esconder, mas a conta que só tem senha é recusada. Ela conecta ao entrar com o Google do mesmo e-mail, que fica ligado à conta (`RN-IDF-SENHA-009`); com o Google ligado, a pessoa entra pelos dois. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/regras-de-negocio/README.md).
 
@@ -197,7 +203,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Endereço à mão no app | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 | C03 Quem não foi liberado não vê a opção | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 | C04 Sem login | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
-| C05 Cliente fora da lista | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
+| C05 Qualquer cliente de IA | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 | C06 Token de outro lugar | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 | C07 O token do cliente não abre o resto | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 | C08 O token não leva dados pessoais | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
@@ -208,7 +214,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-MCP-002 --componentes id-fam,mcp-mem,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-IA-MCP-002.md](../../../../06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-MCP-002 --componentes id-fam,mcp-mem,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -218,18 +224,18 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-IA-MCP-002` | `b9adf236502930df` |
-| Cenário | `Cliente fora da lista` | `e1e9df0abc52bdf6` |
 | Cenário | `Conectar` | `3357eb2b6673ae14` |
 | Cenário | `Conta de e-mail e senha` | `4e9a31d2719876d5` |
 | Cenário | `Endereço à mão no app` | `78d622f125c71465` |
 | Cenário | `O token do cliente não abre o resto` | `2724e66d5f2276e2` |
 | Cenário | `O token não leva dados pessoais` | `c76dd31cfec9e4cf` |
+| Cenário | `Qualquer cliente de IA` | `de2a669f32e64ae4` |
 | Cenário | `Quem não foi liberado não vê a opção` | `9e1a67778c9a8a8e` |
 | Cenário | `Sem login` | `eb03a4b97eef7bcc` |
 | Cenário | `Token de outro lugar` | `9202bbd39444e290` |
-| RN | `RN-IA-MCP-003` | `3b9589c6cb7864e3` |
-| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
-| Tela | `assistente-ia/ConexaoMcp` | `5252676fd158b6df` |
+| RN | `RN-IA-MCP-003` | `057b39699e64a8a6` |
+| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `206063dced22f3fa` |
+| Tela | `assistente-ia/ConexaoMcp` | `a363874904e08d73` |
 | Tela | `assistente-ia/HistoricoConversas` | `05bfe4559bffbaff` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -263,3 +269,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | RN `RN-IA-MCP-003` (2b554bcb→3b9589c6) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `assistente-ia/ConexaoMcp` (554e6741→b9562efc); Tela `assistente-ia/HistoricoConversas` (bc492838→94474f16) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/ConexaoMcp` (b9562efc→5252676f); Tela `assistente-ia/HistoricoConversas` (94474f16→05bfe455) |
+| 2026-12-28 | base alterada | Cenário `Cliente fora da lista` (removido); Cenário `Qualquer cliente de IA` (novo); Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (77420748→206063dc); RN `RN-IA-MCP-003` (3b9589c6→0a8a12c7); Tela `assistente-ia/ConexaoMcp` (5252676f→a3638749) |
+| 2026-12-28 | base alterada | RN `RN-IA-MCP-003` (0a8a12c7→057b3969) |

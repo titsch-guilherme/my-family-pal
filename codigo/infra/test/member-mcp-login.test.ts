@@ -40,29 +40,14 @@ const clientId = (template: Template, name: string): string => {
 };
 
 describe('login of the member MCP server', () => {
-  it('[RF-IA-MCP-002] Cliente fora da lista: only the documents of the Claude clients are accepted, with no wildcard', () => {
-    const { identity } = synth(devConfig);
-    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 1);
-    identity.hasResourceProperties('AWS::Cognito::CIMDPolicy', {
-      ClientId: { Ref: clientId(identity, 'mcp-members') },
-      URLPatterns: ['https://claude.ai/oauth/mcp-oauth-client-metadata', 'https://claude.ai/oauth/claude-code-client-metadata'],
+  it.each([['dev', devConfig, MCP], ['prod', prodConfig, 'https://my-family-pal.com/mcp']] as const)('[RF-IA-MCP-002] Qualquer cliente de IA: in %s any of them registers itself, only for a person who signs in and only for this server', (_, config, server) => {
+    const { identity } = synth(config);
+    identity.hasResourceProperties('AWS::Cognito::UserPool', {
+      DcrConfiguration: { EnableStatus: 'Enabled', OpenDcrEnabled: true, OpenDcrGrantTypes: ['code'], AllowedScopes: [`${server}/use`] },
     });
-    const accepting = (url: string) => () => validate({ ...devConfig, auth: { ...devConfig.auth, memberMcp: { clients: { [url]: 'Claude' } } } });
-    expect(accepting('https://claude.ai/oauth/*')).toThrow(/no wildcard/);
-    expect(accepting('http://claude.ai/oauth/x')).toThrow(/https/);
-  });
-
-  it('[RF-IA-MCP-002] Conta de e-mail e senha: members sign in with Google only, and the token only opens this server', () => {
-    const { identity } = synth(devConfig);
-    identity.hasResourceProperties('AWS::Cognito::UserPoolResourceServer', { Identifier: MCP, Scopes: [Match.objectLike({ ScopeName: 'use' })] });
-    identity.hasResourceProperties('AWS::Cognito::UserPoolClient', {
-      ClientName: 'mcp-members',
-      SupportedIdentityProviders: ['Google'],
-      ExplicitAuthFlows: ['ALLOW_REFRESH_TOKEN_AUTH'],
-      AllowedOAuthFlows: ['code'],
-      AllowedOAuthScopes: [{ 'Fn::Join': ['', [Match.anyValue(), '/use']] }],
-      GenerateSecret: false,
-    });
+    identity.hasResourceProperties('AWS::Cognito::UserPoolResourceServer', { Identifier: server, Scopes: [Match.objectLike({ ScopeName: 'use' })] });
+    // With a policy of these, the clients would be told to use it, and one that is not in the list would be refused.
+    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
   });
 
   it('[RF-IA-MCP-002] O token do cliente não abre o resto: the authorizer of /api only accepts the three apps', () => {
@@ -72,19 +57,36 @@ describe('login of the member MCP server', () => {
     expect(JSON.stringify(authorizer)).not.toMatch(/mcp/i);
   });
 
-  it('tells the trigger which scope is of an AI client, so that its token has no personal data', () => {
+  it('[RF-IA-MCP-002] O token não leva dados pessoais: the trigger knows the three apps, and takes any other client for an AI one', () => {
     const { identity } = synth(devConfig);
+    identity.hasResourceProperties('AWS::SSM::Parameter', {
+      Name: '/mfp/dev/auth/app-client-ids',
+      Value: { 'Fn::Join': ['', [{ Ref: clientId(identity, 'web-app') }, ',', { Ref: clientId(identity, 'android') }, ',', { Ref: clientId(identity, 'ios') }]] },
+    });
     identity.hasResourceProperties('AWS::Lambda::Function', {
       FunctionName: 'mfp-dev-identidade-familia-pretoken',
-      Environment: { Variables: Match.objectLike({ MCP_SCOPE: `${MCP}/use` }) },
+      Environment: { Variables: Match.objectLike({ APP_CLIENTS_PARAMETER: '/mfp/dev/auth/app-client-ids' }) },
     });
   });
 
-  it('prod has none of it until the owner approves the managed pages (DEC-947)', () => {
+  it('prod has it as dev, and only with the managed pages (DEC-947)', () => {
+    expect(prodConfig.auth.memberMcp).toEqual({ registrationsPerAddress: 20 });
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, loginPages: 'classic' } })).toThrow(/managed login/);
+  });
+
+  it('prod limits who registers clients by address, and nothing else of the login (ADR-0093)', () => {
     const { identity } = synth(prodConfig);
-    identity.resourceCountIs('AWS::Cognito::CIMDPolicy', 0);
-    identity.resourceCountIs('AWS::Cognito::UserPoolClient', 3);
-    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: { clients: memberMcp.clients } } })).toThrow(/managed login/);
+    const [acl] = Object.values(identity.findResources('AWS::WAFv2::WebACL')) as [{ Properties: { DefaultAction: unknown; Rules: Array<{ Statement: unknown; Action: unknown }> } }];
+    expect(acl.Properties.DefaultAction).toEqual({ Allow: {} });
+    expect(acl.Properties.Rules).toHaveLength(1);
+    expect(acl.Properties.Rules[0]).toMatchObject({
+      Action: { Block: { CustomResponse: { ResponseCode: 429 } } },
+      Statement: { RateBasedStatement: { Limit: 20, EvaluationWindowSec: 600, AggregateKeyType: 'IP', ScopeDownStatement: { ByteMatchStatement: { SearchString: '/oauth2/register' } } } },
+    });
+    identity.resourceCountIs('AWS::WAFv2::WebACLAssociation', 1);
+    expect(() => validate({ ...prodConfig, auth: { ...prodConfig.auth, memberMcp: {} } })).toThrow(/registrationsPerAddress/);
+    // It is paid: only prod has it.
+    synth(devConfig).identity.resourceCountIs('AWS::WAFv2::WebACL', 0);
   });
 
   it('[RF-IA-MCP-009] C03 Pessoa de verdade não entra pelo cliente de teste: a client apart, with password only, that the trigger and the server know', () => {

@@ -2729,8 +2729,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -2750,8 +2750,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -2891,8 +2891,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -2918,8 +2918,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -2972,8 +2972,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -2999,8 +2999,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -3026,8 +3026,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -3053,8 +3053,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5105,8 +5105,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5134,8 +5134,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5191,8 +5191,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5220,8 +5220,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5249,8 +5249,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -5278,8 +5278,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "b4dd7a18ef",
-      "capturado_em": "2026-12-27T22:09:11",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -6269,8 +6269,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -6291,8 +6291,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -6313,8 +6313,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6335,8 +6335,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6356,8 +6356,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6377,8 +6377,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6398,8 +6398,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6419,8 +6419,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {

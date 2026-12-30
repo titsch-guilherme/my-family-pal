@@ -295,8 +295,8 @@
             "properties": {
               "key": {
                 "type": "string",
-                "pattern": "^(failed-invite|draft-menu|no-menu):[A-Za-z0-9:._-]{1,120}$",
-                "description": "Aviso dispensado, por item: `failed-invite:<inviteId>`, `draft-menu:<menuId>`, `no-menu:<weekStart>` (RN-INI-RESUMO-010)."
+                "pattern": "^(mcp-request|failed-invite|draft-menu|no-menu):[A-Za-z0-9:._-]{1,120}$",
+                "description": "Aviso dispensado, por item: `mcp-request:<connectionId>`, `failed-invite:<inviteId>`, `draft-menu:<menuId>`, `no-menu:<weekStart>` (RN-INI-RESUMO-010)."
               },
               "dismissedAt": {
                 "type": "string",

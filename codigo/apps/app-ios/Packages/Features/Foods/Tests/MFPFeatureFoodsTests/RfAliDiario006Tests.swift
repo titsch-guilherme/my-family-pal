@@ -37,10 +37,19 @@ import Testing
     @Test("[RF-ALI-DIARIO-006] C03 Sem cardápio para a refeição") func rfAliDiario006C03() async throws {
         let m = await FoodsWorld().diary()
         // Only the dinner has a menu meal not logged yet (the lunch was logged from the menu).
-        let offered = Meal.allCases.filter { meal in
-            m.d.plannedMeals.contains { $0.meal == meal } && !m.d.entries(of: meal).contains { $0.kind == .planned }
-        }
-        #expect(offered == [.dinner])
+        let day = try #require(m.day)
+        #expect(Meal.allCases.filter { DiaryFmt.offered(day, m.d, $0) != nil } == [.dinner])
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C06 Refeição com registro: \"Comi o planejado\" sai, e volta quando o último registro é removido") func rfAliDiario006C06() async throws {
+        let m = await FoodsWorld().diary()
+        func offered() throws -> Bool { DiaryFmt.offered(try #require(m.day), m.d, .dinner) != nil }
+        #expect(try offered())
+        try await m.useCases.log(try #require(m.day).context, member: "guilherme", date: today, meal: .dinner, items: [.quick(values: Macros(250, 0, 0, 0), name: "Sopa")])
+        await m.load()
+        #expect(try !offered())
+        await m.remove(try #require(m.d.entries(of: .dinner).first))
+        #expect(try offered())
     }
 
     @Test("[RF-ALI-DIARIO-006] C04 Membro sem meta") func rfAliDiario006C04() async throws {

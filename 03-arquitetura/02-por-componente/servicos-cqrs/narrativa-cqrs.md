@@ -3,7 +3,7 @@ id: ARQ-CQRS-NARRATIVA
 status: proposto
 deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos, 03-arquitetura/01-sistema/04-dados, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033, ADR-0073, ADR-0078]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, servico-lista-de-espera]
-atualizado: 2026-12-21
+atualizado: 2026-12-28
 ---
 
 # Narrativa arquitetural do CQRS
@@ -50,7 +50,7 @@ Três propriedades sustentam o desenho:
 
 **[3] e [4] são provisórios.** O destino é o CloudFront, já escrito em [`edge-stack.ts`](../../../codigo/infra/lib/edge-stack.ts) e ainda não implantado, porque depende da verificação da conta. Até lá quem responde é o Amplify ([`preview-stack.ts`](../../../codigo/infra/lib/preview-stack.ts)). Para os serviços a troca não muda nada, porque o caminho continua `/api/<slug>/v1/...`.
 
-**[5] tem limite e exceções** ([`api-stack.ts`](../../../codigo/infra/lib/api-stack.ts)). O estágio aceita 20 requisições por segundo, com rajada de 50. O log de acesso não guarda corpo nem token. Ficam sem JWT as rotas que existem antes do login:
+**[5] tem limite e exceções** ([`api-stack.ts`](../../../codigo/infra/lib/api-stack.ts)). O estágio aceita 100 requisições por segundo, com rajada de 200, em `dev` e em `prod` (`DEC-2439`). O valor é de cada ambiente, em [`envs/`](../../../codigo/infra/envs). O log de acesso não guarda corpo nem token. Ficam sem JWT as rotas que existem antes do login:
 
 - prévia do convite e flags públicas;
 - cadastro e códigos de senha;

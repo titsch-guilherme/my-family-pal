@@ -117,7 +117,14 @@ ${block(diary.DIARY_FOODS)}
 
 type Entry = {
   entryId: string; meal: string; kind: string; name: string; values: Food['per100']; recordedBy: string; recordedAt: string; memberId: string; date: string;
-  sourceId?: string; quantity?: number; measureName?: string; measureId?: string; nutrients?: Record<string, number>; baseAmount?: number; baseUnit?: string;
+  sourceId?: string; quantity?: number; measureName?: string; measureId?: string; nutrients?: Record<string, number>; baseAmount?: number; baseUnit?: string; ingredients?: Ingredient[];
+};
+/** What a dish is made of: the fake calculates it from the recipe (FakeDishes.kt), so only what was adjusted is written. */
+type Ingredient = { foodId: string; recipeAmount: number; amount: number };
+const ingredients = (recipeId: string | undefined, portion: number, all: Ingredient[] | undefined) => {
+  if (!all) return '';
+  const adjusted = all.filter((i) => i.amount !== i.recipeAmount).map((i) => `IngredientAmount(${str(i.foodId)}, ${num(i.amount)})`);
+  return `, ingredients = plannedIngredients(${str(recipeId)}, ${num(portion)}${adjusted.length ? `, listOf(${adjusted.join(', ')})` : ''})`;
 };
 type Targets = { kcal: number | null; proteinG: number | null; carbsG: number | null; fatG: number | null; mode: string; percent: { carbs: number; protein: number; fat: number } | null; origin?: string };
 type Quick = { itemKind: string; itemId: string; name: string; values: Food['per100']; verified?: boolean; lastQuantity?: number; lastMeasureId?: string; measureName?: string; baseAmount?: number; baseUnit?: string; nutrients?: Record<string, number> };
@@ -132,7 +139,7 @@ function entry(e: Entry): string {
   return `    FakeEntry(${str(e.memberId)}, ${date(e.date)}, DiaryEntry(
         entryId = ${str(e.entryId)}, meal = Meal.${MEAL[e.meal]}, kind = EntryKind.${KIND[e.kind]}, name = ${str(e.name)}, values = ${macros(e.values)},
         recordedBy = ${str(e.recordedBy)}, recordedAt = ${str(e.recordedAt)}, sourceId = ${str(e.sourceId)}, quantity = ${opt(e.quantity)}, measureName = ${str(e.measureName)}, measureId = ${str(e.measureId)},
-        nutrients = ${map(e.nutrients ?? {})}, baseAmount = ${opt(e.baseAmount)}, liquid = ${e.baseUnit === 'mL'},
+        nutrients = ${map(e.nutrients ?? {})}, baseAmount = ${opt(e.baseAmount)}, liquid = ${e.baseUnit === 'mL'}${ingredients(e.sourceId, e.quantity ?? 1, e.ingredients)},
     )),`;
 }
 
@@ -144,8 +151,9 @@ const targets = (t: Targets | null) =>
 const quick = (q: Quick) =>
   `QuickItem(ItemKind.${q.itemKind === 'recipe' ? 'Recipe' : 'Food'}, ${str(q.itemId)}, ${str(q.name)}, ${macros(q.values)}, verified = ${q.verified === true}, lastQuantity = ${opt(q.lastQuantity)}, lastMeasureId = ${str(q.lastMeasureId)}, measureName = ${str(q.measureName)}, baseAmount = ${opt(q.baseAmount)}, liquid = ${q.baseUnit === 'mL'}, nutrients = ${map(q.nutrients ?? {})})`;
 
-type Planned = { meal: string; recipeId: string; recipeName: string; portion: number; kcal: number };
-const planned = (items: Planned[]) => `listOf(\n${items.map((p) => `    PlannedMeal(Meal.${MEAL[p.meal]}, ${str(p.recipeId)}, ${str(p.recipeName)}, ${num(p.portion)}, ${num(p.kcal)}),`).join('\n')}\n)`;
+type Planned = { meal: string; recipeId: string; recipeName: string; portion: number; kcal: number; ingredients?: Ingredient[] };
+const plannedMeal = (p: Planned) => `PlannedMeal(Meal.${MEAL[p.meal]}, ${str(p.recipeId)}, ${str(p.recipeName)}, ${num(p.portion)}, ${num(p.kcal)}${ingredients(p.recipeId, p.portion, p.ingredients)})`;
+const planned = (items: Planned[]) => `listOf(\n${items.map((p) => `    ${plannedMeal(p)},`).join('\n')}\n)`;
 
 type Daily = { foodId: string; name: string; composite: boolean; measureId: string; measureName: string; quantity: number; baseAmount: number; baseUnit: string; values: Food['per100'] };
 type Health = {
@@ -191,6 +199,7 @@ import com.myfamilypal.feature.foods.domain.DailyFood
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
@@ -215,6 +224,8 @@ ${d.ABOVE_TARGET_ENTRIES.map(entry).join('\n')}
 )
 
 internal val PLANNED_TODAY: List<PlannedMeal> = ${planned(d.PLANNED_TODAY)}
+/** The lunch still ahead, with 80 g of rice for Guilherme instead of the recipe's 46 g (prototype Diario, state \`registrarFlexivel\`). */
+internal val PLANNED_LUNCH: PlannedMeal = ${plannedMeal(d.PLANNED_LUNCH)}
 internal val PLANNED_TODAY_MARINA: List<PlannedMeal> = ${planned(ANDROID_ONLY.plannedMarina)}
 internal val PLANNED_TODAY_LIA: List<PlannedMeal> = ${planned(d.PLANNED_TODAY_LIA)}
 internal val PLANNED_TOMORROW: List<PlannedMeal> = ${planned(d.PLANNED_TOMORROW)}

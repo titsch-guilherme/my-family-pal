@@ -13,7 +13,8 @@
     ],
     "requirements": [
       "RF-IA-MCP-003",
-      "RF-IA-MCP-007"
+      "RF-IA-MCP-007",
+      "RF-IA-MCP-010"
     ]
   },
   "type": "object",
@@ -47,10 +48,11 @@
       "type": "string",
       "enum": [
         "member",
+        "refused",
         "notice_withdrawn",
         "access_revoked"
       ],
-      "description": "Quem ou o que desconectou: a própria pessoa, a retirada do aceite ou o fim da liberação."
+      "description": "Quem ou o que desconectou: a própria pessoa, a recusa do pedido do cliente, a retirada do aceite ou o fim da liberação."
     }
   },
   "required": [

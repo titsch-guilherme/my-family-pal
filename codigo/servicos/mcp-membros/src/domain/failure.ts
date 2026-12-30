@@ -44,6 +44,9 @@ export const accessNotGranted = (): ToolFailure =>
 export const consentRequired = (openInApp: AppPlace): ToolFailure =>
   new ToolFailure('consent_required', 'The person has to read and accept, in the app, the notice about the data that goes to the AI client. Nothing was read or changed.', 'open-app', { openInApp });
 
+export const approvalRequired = (openInApp: AppPlace): ToolFailure =>
+  new ToolFailure('client_approval_required', 'The person has to allow this AI client in the app: the time it works without that is over. Nothing was read or changed.', 'open-app', { openInApp });
+
 export const assistantPaused = (): ToolFailure =>
   new ToolFailure('assistant_paused', 'The team paused the assistant of this person or family, and this server with it. It works again when the pause ends, without connecting again. Nothing was read or changed.', 'ask-person');
 

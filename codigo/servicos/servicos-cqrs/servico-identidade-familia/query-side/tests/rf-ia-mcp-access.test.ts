@@ -25,7 +25,7 @@ const setup = async () => {
     envelope: (operation, subject) => systemEnvelope(operation, subject, 'system-mcp-gate'),
     onUseLost: () => undefined,
   });
-  const call = (connectionId: string) => gate({ userId: PEOPLE.guilherme.userId, connectionId, clientName: 'Claude', signedInAt: Math.floor(clock.now().getTime() / 1000) });
+  const call = (connectionId: string) => gate({ userId: PEOPLE.guilherme.userId, connectionId, clientId: 'https://claude.ai/client', clientName: 'Claude', site: 'claude.ai', signedInAt: Math.floor(clock.now().getTime() / 1000) });
   const later = (ms: number) => void (clock.current = new Date(clock.current.getTime() + ms));
   const change = (what: 'Grant' | 'Revoke') => admin.act(`Admin${what}MemberMcpAccess`, { familyId: ids.familyId, memberId: ids.guilhermeId }, { as: 'rafa' });
   const mine = async (who: Persona = PEOPLE.guilherme) => {
@@ -75,12 +75,30 @@ describe('the access of the person to the MCP', () => {
     later(1000);
     const first = clock.now().toISOString();
     await call('J1');
+    await h.commands.ok(PEOPLE.guilherme, 'AllowMcpClient', { connectionId: 'J1' });
     later(DAY);
     const second = clock.now().toISOString();
     await call('J2');
     expect((await mine()).clients).toEqual([{ connectionId: 'J2', name: 'Claude', connectedAt: second, lastUsedAt: second }, { connectionId: 'J1', name: 'Claude', connectedAt: first, lastUsedAt: first }]);
     later(29 * DAY);
     expect((await mine()).clients).toMatchObject([{ connectionId: 'J2' }]);
+  });
+
+  it('[RF-IA-MCP-010] C01 the client that was not allowed yet is a request, and not in the list; then the other way', async () => {
+    const { h, clock, call, later, change, mine } = await setup();
+    await change('Grant');
+    await h.commands.ok(PEOPLE.guilherme, 'AcceptMcpNotice', { noticeVersion: 1 });
+    later(1000);
+    const requestedAt = clock.now();
+    await call('J1');
+    expect(await mine()).toMatchObject({ clients: [], requests: [{ connectionId: 'J1', name: 'Claude', site: 'claude.ai', requestedAt: requestedAt.toISOString(), worksUntil: new Date(requestedAt.getTime() + DAY).toISOString() }] });
+    later(DAY + 7 * DAY);
+    expect(await mine()).toEqual(expect.not.objectContaining({ requests: expect.anything() }));
+    later(-8 * DAY);
+    await h.commands.ok(PEOPLE.guilherme, 'AllowMcpClient', { connectionId: 'J1' });
+    const after = await mine();
+    expect(after).not.toHaveProperty('requests');
+    expect(after.clients).toMatchObject([{ connectionId: 'J1' }]);
   });
 
   it('is of the person alone, and stops with the account', async () => {

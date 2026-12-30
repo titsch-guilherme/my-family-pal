@@ -228,8 +228,8 @@
     "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:nav.assistant": "47853929214006cd",
-    "DADOS": "dc8a09f128c75eaa",
-    "ROTEIRO": "74e851090d2ee39f",
+    "DADOS": "ecbd5037f98c64f5",
+    "ROTEIRO": "2ac8cbcd96c6c00c",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
     "TEXTO:assistant.mcp.address": "d4b05b7306057bb6",
@@ -253,8 +253,8 @@
     "TEXTO:assistant.mcp.noticeIntro": "940903265200b6c1",
     "TEXTO:assistant.mcp.noticeRevoke": "956d81c90b9b1dd4",
     "TEXTO:assistant.mcp.noticeTitle": "23d7fbef946aef3d",
-    "TEXTO:assistant.mcp.step1": "0f0c669743efdee1",
-    "TEXTO:assistant.mcp.step2": "ada844549355551b",
+    "TEXTO:assistant.mcp.step1": "098cffa103e2241f",
+    "TEXTO:assistant.mcp.step2": "a16c3d9e841875e0",
     "TEXTO:assistant.mcp.step3": "2c352ce517033ded",
     "TEXTO:assistant.mcp.title": "c83de015e6830d50",
     "TEXTO:assistant.mcp.updatedBody": "edbf7b7dcf86d621",
@@ -265,7 +265,7 @@
     "TEXTO:assistant.mcp.withdrawTitle": "da48058b2a5329f7",
     "TEXTO:assistant.mcp.withdrawn": "e89d9447d9ab7c1c",
     "TEXTO:assistant.actions.viaClient": "0423761986f82da2",
-    "TELA:ConexaoMcp": "1c5cb5f06d829b4f",
+    "TELA:ConexaoMcp": "218695a0dd6ebe50",
     "TEXTO:assistant.paused.body": "420d702e2cf717c2",
     "TEXTO:assistant.paused.bodyUntil": "562d6f8b668a98ef",
     "TEXTO:assistant.paused.title": "84fb66f78171c6df",
@@ -359,10 +359,21 @@
     "TEXTO:share.linkLabel": "9c1ac62fc24e8f67",
     "TEXTO:share.linkTitle": "2f304d46c491408d",
     "TEXTO:share.unknownLink": "a55a3abd15ae6bde",
-    "TEXTO:menu.clearDay": "de5c468c7689ff85",
-    "TEXTO:menu.clearDayTitle": "9d192588515a2250",
+    "TEXTO:menu.clearDay": "31afe2be73a70575",
+    "TEXTO:menu.clearDayTitle": "91483e761652e261",
     "TEXTO:menu.discard": "180b1a3daca96ac8",
-    "TEXTO:menu.discardTitle": "f7c6cb196c4c1c34"
+    "TEXTO:menu.discardTitle": "22ba910353f480dc",
+    "TEXTO:assistant.mcp.allow": "f616bf5d0fcca32c",
+    "TEXTO:assistant.mcp.allowed": "f454c57fe34a67ca",
+    "TEXTO:assistant.mcp.refuse": "d4acfd765ca06df9",
+    "TEXTO:assistant.mcp.refused": "31eafc09e20e86c0",
+    "TEXTO:assistant.mcp.requestBody": "9817f2313a29db3a",
+    "TEXTO:assistant.mcp.requestGrace": "84bd7864de279b5f",
+    "TEXTO:assistant.mcp.requestLocal": "fb9bbe1bf64854d8",
+    "TEXTO:assistant.mcp.requestMeta": "aed72c241e53196f",
+    "TEXTO:assistant.mcp.requestPaused": "1b37ef924504621c",
+    "TEXTO:assistant.mcp.requestTitle": "7d22e87e4f67c4a2",
+    "TEXTO:assistant.mcp.step4": "e59b18f0ec366a0f"
   },
   "mudancas": [
     {
@@ -2407,6 +2418,177 @@
       "sha": "078887d463",
       "de": "08244c574ecf099f",
       "para": "180b1a3daca96ac8"
+    },
+    {
+      "item": "TEXTO:menu.clearDay",
+      "classe": "mecanica",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T06:51:35",
+      "sha": "e0b5364069",
+      "de": "de5c468c7689ff85",
+      "para": "31afe2be73a70575"
+    },
+    {
+      "item": "TEXTO:menu.clearDayTitle",
+      "classe": "mecanica",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T06:51:36",
+      "sha": "e0b5364069",
+      "de": "9d192588515a2250",
+      "para": "91483e761652e261"
+    },
+    {
+      "item": "TEXTO:menu.discardTitle",
+      "classe": "mecanica",
+      "ref": "DEC-2364",
+      "em": "2026-12-28T06:51:36",
+      "sha": "e0b5364069",
+      "de": "f7c6cb196c4c1c34",
+      "para": "22ba910353f480dc"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:40",
+      "sha": "3066b8d9f",
+      "de": "dc8a09f128c75eaa",
+      "para": "ecbd5037f98c64f5"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:42",
+      "sha": "3066b8d9f",
+      "de": "74e851090d2ee39f",
+      "para": "2ac8cbcd96c6c00c"
+    },
+    {
+      "item": "TELA:ConexaoMcp",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:43",
+      "sha": "3066b8d9f",
+      "de": "1c5cb5f06d829b4f",
+      "para": "218695a0dd6ebe50"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.allow",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:45",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "f616bf5d0fcca32c"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.allowed",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:47",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "f454c57fe34a67ca"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.refuse",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:48",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "d4acfd765ca06df9"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.refused",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:50",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "31eafc09e20e86c0"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.requestBody",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:51",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "9817f2313a29db3a"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.requestGrace",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:53",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "84bd7864de279b5f"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.requestLocal",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:55",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "fb9bbe1bf64854d8"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.requestMeta",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:56",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "aed72c241e53196f"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.requestPaused",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:45:58",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "1b37ef924504621c"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.requestTitle",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:46:00",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "7d22e87e4f67c4a2"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.step1",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:46:01",
+      "sha": "3066b8d9f",
+      "de": "0f0c669743efdee1",
+      "para": "098cffa103e2241f"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.step2",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:46:03",
+      "sha": "3066b8d9f",
+      "de": "ada844549355551b",
+      "para": "a16c3d9e841875e0"
+    },
+    {
+      "item": "TEXTO:assistant.mcp.step4",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:46:05",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "e59b18f0ec366a0f"
     }
   ]
 }
