@@ -60,8 +60,9 @@ set -euo pipefail
 shutdown -P +${MAX_AGE_MINUTES - 5}
 trap 'shutdown -P now' EXIT
 export DEBIAN_FRONTEND=noninteractive
+# libatomic1: Node 26 does not start without it, and the plain Ubuntu image does not have it.
 apt-get update -q
-apt-get install -yq curl git iptables jq openjdk-21-jre-headless python3 unzip zip zstd
+apt-get install -yq curl git iptables jq libatomic1 openjdk-21-jre-headless python3 unzip zip zstd
 
 useradd --create-home --shell /bin/bash runner
 iptables -I OUTPUT -d 169.254.169.254 -m owner --uid-owner runner -j DROP
