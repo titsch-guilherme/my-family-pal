@@ -1,9 +1,9 @@
 ---
 id: ADR-0094
-status: proposto
+status: aprovado
 deriva_de: [ADR-0019, ADR-0078, 02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs]
 afeta: [servicos-cqrs, codigo/infra]
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # ADR-0094 — Cópia rápida dos eventos, publicada pelo comando

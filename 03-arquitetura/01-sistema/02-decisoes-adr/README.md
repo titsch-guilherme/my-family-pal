@@ -221,7 +221,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0091](0091-apresentacao-empacotada-e-registro-no-aparelho.md) | Apresentação empacotada no app, cenas nativas e registro no aparelho | aprovado |
 | [ADR-0092](0092-montagem-do-cardapio-previa-do-dia-e-ingredientes-no-diario.md) | Montagem do cardápio com prévia do dia no serviço, barra calculada no aparelho e ingredientes congelados no diário | aprovado |
 | [ADR-0093](0093-mcp-de-membros-aberto-a-qualquer-cliente.md) | MCP para membros aberto a qualquer cliente de IA, com permissão por cliente no app. Substitui a lista fechada do ADR-0084 (item 4) | aprovado (`DEC-2461`) |
-| [ADR-0094](0094-copia-rapida-dos-eventos-publicada-pelo-comando.md) | Cópia rápida dos eventos, publicada pelo próprio comando; o Pipe continua como garantia | proposto; a direção (opção B) foi aprovada pelo Guilherme em 2026-12-28, este texto ainda não |
+| [ADR-0094](0094-copia-rapida-dos-eventos-publicada-pelo-comando.md) | Cópia rápida dos eventos, publicada pelo próprio comando; o Pipe continua como garantia | aprovado pelo Guilherme em 2026-12-30 18:25 UTC ("ADR 94 aprovado"), com a `DEC-2345` |
 
 ## Relações importantes entre ADRs
 
