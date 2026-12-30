@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-002-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 15fb480be5b7177a
-atualizado: 2026-12-24
+base: 9b266ad569d260f3
+atualizado: 2026-12-30
 ---
 
 # RF-SAU-OBJETIVO-002 · app-ios — Criar objetivo
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r10 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Objetivos |
 | Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-06 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-06, SAU-P-38 |
 
 **Pronta.**
 
@@ -98,7 +98,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-button` | `danger`, `lg`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | Objetivos | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
 | Objetivos | `mfp-chip` | — | `MfpChip` | ✓ |
-| Objetivos | `mfp-date-field` | — | `MfpDateField` | falta |
+| Objetivos | `mfp-date-field` | — | `MfpDateField` | ✓ |
 | Objetivos | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Objetivos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | Objetivos | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
@@ -108,7 +108,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-progress` | `saude` | `MfpProgressBar` | ✓ |
 | Objetivos | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
 | Objetivos | `mfp-segmented` | — | `MfpSegmented` | falta |
-| Objetivos | `mfp-session-bar` | `paused`, `rest` | `MfpSessionBar` | falta |
+| Objetivos | `mfp-session-bar` | `paused`, `rest` | `MfpSessionBar` | ✓ |
 | Objetivos | `mfp-sheet` | `contained` | `MfpSheet` | falta |
 | Objetivos | `mfp-snackbar` | — | `MfpSnackbar` | falta |
 | Objetivos | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
@@ -168,10 +168,16 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-532** (2026-12-14): **iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta.** (1) Objetivos: o `GoalsSession` (um só no app) guarda o objetivo criado (`GoalRules.fromCreation`) com o `memberId` de quem criou; `withSaved` o acrescenta à leitura enquanto ela não o traz, por…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-643** (2026-12-17): **Dois desenhos de Objetivos aprovados.** `Objetivos` ganha `outroAdulto`: a Marina vê os objetivos do Guilherme, com "Saúde · Guilherme" na linha de cima e "Você" no chip dela (RF-SAU-OBJETIVO-001 C03). Ganha também `dependenteProprio`: o Theo, com conta vinculada, vê só o próprio perfil, sem chips de outros membro…
-- **DEC-652** (2026-12-19): **A carga na unidade de quem usa o app (RF-SAU-EXECUCAO-013) chega ao iPhone junto com a etapa B da execução.** O PR das unidades leva o web, o Android e, no iPhone, Objetivos, Medidas e Avaliação (RF-SAU-PROGRESSO-009). A sessão do iPhone ainda não tem a carga digitada nem a sugerida, e mexer nela puxaria o RF-SAU-…
 - **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-2047** (2026-12-26): **O PR 812 entra sem o resultado da suíte `app-ios/e2e` e sem a captura iOS `meta-nutricional-dia-a-dia` no portão.** A correção do achado 1 da revisão muda o `UnbalancedSplit` em `MemberSettingsViews.swift`, e por isso o portão passa a contar RF-ALI-MACRO-009 como tocado e a cobrar a capacidade 02/macros-por-membro…
+- **DEC-2049** (2026-12-26): **A exceção da DEC-2040 vale também para o PR 805.** O PR entra com 6 pendências do `RF-SAU-TREINO-001` no iOS: registro a revalidar, casos C01 a C03 sem teste mockado, e a aderência abaixo de 95% em `ios-treinos-plano-plano-semanal-expanded-nativo.png` e `ios-treinos-plano-plano-semanal-large-nativo.png`. As três c…
+- **DEC-2240** (2026-12-26): **O PR do iPhone que junta e substitui os PRs 805 e 806 pode entrar sem os casos C05 a C08 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Dona: a thread do login por senha nos apps, que os entrega no terceiro PR do iPhone, logo d…
+- **DEC-2295** (2026-12-27): **A escolha "De quem são os dados" some em Objetivos e Progresso quando só há uma pessoa (rodada r41 do 03),** como em Treinos e no Diário. Descartado: manter a fileira com o próprio dependente
+- **DEC-2380** (2026-12-27): (Faixa DEC-2380 a DEC-2389 do tempo das jornadas.) **A evidência de uma jornada em aparelho vence só pela área que ela cobre.** Troca o item 1 e a conferência manual do item 4 da `DEC-2252`; os itens 2 e 3 continuam. (1) Ela vence quando, no PR ou na `main`, depois da rodada, muda o fluxo dela, um subflow ou script…
+- **DEC-2433** (2026-12-28): **O PR 916 pode entrar sem os casos C05 a C07 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Motivo: o PR entrega o C08 (Google recusado ou de outra conta), e o login por senha ainda não existe no iPhone. Dona: a thread "Levar o…
+- **DEC-2435** (2026-12-28): **As oito jornadas da Saúde no iPhone valem com o app Dev do lote `83621a4a`, embora o Início do iPhone tenha entrado nele sem PR.** É exceção à `DEC-2382`, que pede PRs aprovados na fila. Condições: (1) o commit de lote descreve o que rodou: `git diff` vazio contra `83621a4a` em `codigo/apps/app-ios` e contra o com…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -181,7 +187,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|
 | `RN-SAU-OBJETIVO-001` | Um **objetivo** pertence a **um membro** e tem: tipo, título (1 a 80 caracteres; padrão gerado, ex.: "Chegar a 78 kg", editável), valor inicial, valor-alvo, unidade, prazo (opcional, data futura na criação) e estado. Pode haver vários objetivos ativos ao mesmo tempo. |
 | `RN-SAU-OBJETIVO-002` | **Tipos** (decidido em 2026-12-09, SAU-P-06): **peso corporal** (unidade kg); **medida corporal** (uma medida do catálogo [`ART-MEDIDAS`](../../../../_artefatos/catalogo-de-medidas/README.md): gordura corporal em %, circunferências em cm ou dobras cutâneas em mm; revisto em 2026-12-10, revisão r02); **outro/desempenho** (nome e unidade livres, ex.: "Corrida 5 km" em min; "Nadar 1.500 m contínuos" em min, alvo 30; "Nadar contínuo" em m, alvo 2.000). Valores armazenados em unidades internacionais (kg, cm); a exibição e a entrada seguem a unidade configurada no app (PQ-147). Tipo, nome da medida e unidade não mudam depois de criado. Valores positivos, até duas casas decimais. |
-| `RN-SAU-OBJETIVO-003` | O **valor inicial** é obrigatório e vira o primeiro registro de progresso (data de criação). O **valor atual** é o registro mais recente (`RN-SAU-PROGRESSO-003`). O alvo deve ser diferente do valor inicial; a **direção** (reduzir ou aumentar) é deduzida da comparação entre alvo e valor inicial. |
+| `RN-SAU-OBJETIVO-003` | O **valor inicial** é obrigatório e vira o primeiro registro de progresso (data de criação); quando já há outro objetivo ativo da mesma medida, vale a `RN-SAU-PROGRESSO-008`. O **valor atual** é o registro mais recente (`RN-SAU-PROGRESSO-003`). O alvo deve ser diferente do valor inicial; a **direção** (reduzir ou aumentar) é deduzida da comparação entre alvo e valor inicial. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/regras-de-negocio/README.md).
 
@@ -200,6 +206,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Desempenho | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` |
 | C04 Alvo igual ao valor atual | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` |
 | C05 Dependente com conta vinculada | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` |
+| C06 Outro objetivo da mesma medida | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-OBJETIVO-002] <título do cenário>`, para `grep -r RF-SAU-OBJETIVO-002 codigo/` achar todos.
 
@@ -215,19 +222,20 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-OBJETIVO-002` | `f0d541b54a4ee522` |
+| RF | `RF-SAU-OBJETIVO-002` | `b0781063d71f6287` |
 | Cenário | `Alvo igual ao valor atual` | `6b6d92577c38002e` |
 | Cenário | `Dependente com conta vinculada` | `d8a87080b9434a0c` |
 | Cenário | `Desempenho` | `7401d16ba6c2e699` |
 | Cenário | `Medida corporal` | `8a6402417fc4f25d` |
 | Cenário | `Objetivo de peso` | `330b1f2d18296bcc` |
+| Cenário | `Outro objetivo da mesma medida` | `9c1c0d501654bce5` |
 | RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` |
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` |
-| RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` |
+| RN | `RN-SAU-OBJETIVO-003` | `788cf2efa85fa503` |
 | Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` |
 | Contrato | `codigo/contratos/health/events/GoalCreated.v1.json` | `869ff5bc3aa39b6f` |
 | Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `568a86a898c9f878` |
-| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` |
+| Tela | `saude-e-exercicios/Objetivos` | `20b03e47f0d6a97d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -271,3 +279,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/Objetivos` (ef6feba9→d41b5bf0) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/Objetivos` (ef6feba9→d41b5bf0) |
+| 2026-12-30 | base alterada | Cenário `Outro objetivo da mesma medida` (novo); RF `RF-SAU-OBJETIVO-002` (f0d541b5→b0781063); RN `RN-SAU-OBJETIVO-003` (554f7e1a→788cf2ef); Tela `saude-e-exercicios/Objetivos` (d41b5bf0→20b03e47) |
+| 2026-12-30 | status a atualizar → implementada |  |
