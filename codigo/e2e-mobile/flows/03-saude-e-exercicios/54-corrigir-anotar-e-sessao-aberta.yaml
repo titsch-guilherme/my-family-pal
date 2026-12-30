@@ -142,6 +142,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Ações de Agachamento livre"
     timeout: 15000
+# No Android o aviso da sessão entra depois da lista e a empurra para baixo: sem esperar, o toque cai fora (DIV-2412).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Treino em andamento"
+          timeout: 15000
 - waitForAnimationToEnd
 - tapOn: "Agachamento livre"
 - extendedWaitUntil:

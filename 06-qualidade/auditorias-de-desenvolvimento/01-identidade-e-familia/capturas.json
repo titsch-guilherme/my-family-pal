@@ -2729,8 +2729,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -2750,8 +2750,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -6269,8 +6269,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -6291,8 +6291,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:23",
       "origem": "roborazzi"
     },
     {
@@ -6313,8 +6313,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6335,8 +6335,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6356,8 +6356,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6377,8 +6377,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6398,8 +6398,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -6419,8 +6419,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "73cbe6a5b1",
-      "capturado_em": "2026-12-28T03:19:13",
+      "sha": "610699a4",
+      "capturado_em": "2026-12-30T18:57:24",
       "origem": "roborazzi"
     },
     {
@@ -9436,8 +9436,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9457,8 +9457,8 @@
       "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
       "roteiro": "dependente-padroes-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:17",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11444,8 +11444,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "d61ca9f072",
-      "capturado_em": "2026-12-28T01:21:57",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11466,8 +11466,8 @@
       "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
       "roteiro": "preferencias-som-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "d61ca9f072",
-      "capturado_em": "2026-12-28T01:21:57",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11487,8 +11487,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11508,8 +11508,8 @@
       "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
       "roteiro": "preferencias-treinos",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11529,8 +11529,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11550,8 +11550,8 @@
       "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
       "roteiro": "preferencias-treinos-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "109fc596ce",
-      "capturado_em": "2026-12-27T08:50:20",
+      "sha": "610699a451",
+      "capturado_em": "2026-12-30T20:40:13",
       "origem": "swift-snapshot-testing"
     },
     {

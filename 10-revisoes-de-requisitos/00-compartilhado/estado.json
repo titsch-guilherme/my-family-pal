@@ -1911,14 +1911,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b93b99baf06b9a3d"
+        },
+        {
+          "rodada": "2026-12-28-r22",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dcec5d0a4b92baa9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r15",
-      "data": "2026-12-17",
+      "rodada": "2026-12-28-r22",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b93b99baf06b9a3d"
+      "hash": "dcec5d0a4b92baa9"
     },
     "RF:RF-APP-TELA-002": {
       "tipo": "RF",
@@ -1969,14 +1977,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "692a944d27cf063f"
+        },
+        {
+          "rodada": "2026-12-28-r22",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dd508dd54099fa0a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r15",
-      "data": "2026-12-17",
+      "rodada": "2026-12-28-r22",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "692a944d27cf063f"
+      "hash": "dd508dd54099fa0a"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -2049,14 +2065,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "724c3449c10350b6"
+        },
+        {
+          "rodada": "2026-12-28-r22",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a0366d3d636a7b0a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r15",
-      "data": "2026-12-17",
+      "rodada": "2026-12-28-r22",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "724c3449c10350b6"
+      "hash": "a0366d3d636a7b0a"
     },
     "CT:RF-APP-TELA-002": {
       "tipo": "CT",
@@ -2397,34 +2421,6 @@
     },
     {
       "rodada": "2026-12-14-r11",
-      "gerada_em": "2026-12-14T16:54:29",
-      "itens": 69,
-      "registrada_em": "2026-12-14T17:01:40",
-      "revisor": "Guilherme",
-      "aprovados": 7,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-14T17:01:40",
-        "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC"
-      }
-    },
-    {
-      "rodada": "2026-12-14-r11",
-      "gerada_em": "2026-12-14T16:54:40",
-      "itens": 69,
-      "registrada_em": "2026-12-14T17:01:40",
-      "revisor": "Guilherme",
-      "aprovados": 7,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-14T17:01:40",
-        "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC"
-      }
-    },
-    {
-      "rodada": "2026-12-14-r11",
       "gerada_em": "2026-12-14T16:54:47",
       "itens": 70,
       "registrada_em": "2026-12-14T17:01:40",
@@ -2488,20 +2484,6 @@
       "aprovados": 4,
       "rejeitados": 0,
       "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-17-r15",
-      "gerada_em": "2026-12-17T08:13:00",
-      "itens": 90,
-      "registrada_em": "2026-12-17T10:10:12",
-      "revisor": "Guilherme",
-      "aprovados": 11,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-17T10:10:12",
-        "confirmado_por": "Guilherme, chat do projeto, 2026-12-17 15:09 UTC (\"aprovar Rodada r15 do módulo 00\"), em resposta ao pedido da thread do módulo 00 que incluía a propagação"
-      }
     },
     {
       "rodada": "2026-12-17-r15",
@@ -2591,6 +2573,20 @@
       "propagado": {
         "em": "2026-12-28T12:18:14",
         "confirmado_por": "Guilherme, \"Aprovado todas as decisões\", chat do projeto, 2026-12-28 12:16 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-28-r22",
+      "gerada_em": "2026-12-28T12:24:12",
+      "itens": 93,
+      "registrada_em": "2026-12-28T12:30:37",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-28T12:30:37",
+        "confirmado_por": "Guilherme, mensagem \"aprovado\" na thread, 2026-12-28 12:30 UTC"
       }
     }
   ],
