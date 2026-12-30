@@ -27,10 +27,10 @@ const stored = async (kind: 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY', m
   (await world.healthCommands.repo.list(world.family.familyId, kind, memberId)) as unknown as Array<Json & { readonly id: string }>;
 
 /** One request to the assistant, whose model makes one call: what the person sees, and what the model reads. */
-const ask = async (tool: string, args: object = {}, sessionContext?: WorkoutContext) => {
+const ask = async (tool: string, args: object = {}, sessionContext?: WorkoutContext, who: Person = 'guilherme') => {
   world.wait(1000);
   world.model.add(call(tool, args), say('Pronto.'));
-  const { events } = await world.send({ text: 'pedido', ...(sessionContext ? { sessionContext } : {}) }, PEOPLE.guilherme.userId);
+  const { events } = await world.send({ text: 'pedido', ...(sessionContext ? { sessionContext } : {}) }, PEOPLE[who].userId);
   expect(events.flatMap(streamErrors)).toEqual([]);
   const parts: MessagePart[] = events.flatMap((event) => (event.type === 'part.added' ? [event.part] : []));
   const answer = world.lastAnswers()[0]?.content;
@@ -77,11 +77,33 @@ const panel = (over: Partial<WorkoutContext> = {}): WorkoutContext => ({
 describe('a workout in progress', () => {
   const start = (workoutId: string, memberId = me) => onScreen('StartWorkoutSession', { memberId, sessionId: `session-of-${memberId}`, workoutId });
 
+  it('[RF-SAU-EXECUCAO-001] C04 Já há uma sessão em andamento: nenhuma outra começa, e a resposta oferece continuar ou descartar', async () => {
+    const [first, second] = [await makeWorkout('Puxar 1'), await makeWorkout('Empurrar 1')];
+    await start(first);
+    await ask('start_workout_session', { workoutId: second });
+    const answer = world.lastAnswers()[0]?.content ?? '';
+    expect(answer).toContain('already in progress');
+    expect(answer).toContain('Puxar 1');
+    expect(answer).toMatch(/discard/i);
+    expect(await stored('SESSION')).toMatchObject([{ status: 'in_progress', workoutId: first }]);
+  });
+
   it('[RF-SAU-EXECUCAO-002] C02 Registrar com um toque: a série 1 fica feita com os valores do painel, e a 2 é a próxima', async () => {
     await start(await makeWorkout('Puxar 1', [asked(ROW, [12, 12], 14), asked('pull-up', [8])]));
     const { card } = await ask('log_workout_set', {}, panel({ suggestedWeightKg: 14, suggestedReps: 12 }));
     expect(card).toMatchObject({ type: 'result_card', title: 'Série 1 registrada', meta: 'Remada curvada com barra · 14 kg × 12' });
     expect((await ask('get_active_workout_session', {}, panel({ revision: 2, setIndex: 1 }))).data).toMatchObject({ session: { exercises: [{ setsDone: 1, setsLeft: 1 }, { setsDone: 0, setsLeft: 1 }] } });
+  });
+
+  it('[RF-SAU-EXECUCAO-003] C03 O treino não muda sozinho: a série acrescentada fica só na sessão', async () => {
+    const workoutId = await makeWorkout('Puxar 1', [asked(ROW, [10], 30)]);
+    const before = await stored('WORKOUT');
+    await start(workoutId);
+    await ask('log_workout_set', { reps: 10, loadKg: 30 }, panel({ setCount: 1 }));
+    await ask('log_workout_set', { exerciseIndex: 0, setIndex: 1, reps: 8, loadKg: 30 }, panel({ revision: 2, setCount: 1 }));
+    const [session] = await stored('SESSION');
+    expect((session?.exercises as Json[])[0]?.sets).toHaveLength(2);
+    expect(await stored('WORKOUT')).toEqual(before);
   });
 
   it('[RF-SAU-EXECUCAO-004] C01 Descanso automático: a série registrada leva o descanso do exercício ao painel', async () => {
@@ -144,6 +166,18 @@ describe('exercises', () => {
     expect(names.indexOf('Barra com remada')).toBeGreaterThan(starts.lastIndexOf(true));
   });
 
+  it('[RF-SAU-EXERCICIO-005] C03 Histórico de outro membro: o adulto vê o de Marina, e a dependente com conta vê só o próprio', async () => {
+    const { marinaId, liaId } = world.family;
+    for (const [index, memberId] of [marinaId, liaId].entries()) {
+      const workoutId = await makeWorkout('Puxar 1', undefined, memberId);
+      await onScreen('FinishWorkoutSession', { memberId, sessionId: `01JEHNN000000000000000000${index + 1}`, workoutId, startedAt: '2026-12-05T10:00:00.000Z', finishedAt: '2026-12-05T11:00:00.000Z', exercises: [{ exerciseId: ROW, sets: [doneSet('2026-12-05', 10, 20 + index)] }] });
+    }
+    expect((await ask('get_exercise_history', { memberId: marinaId, exerciseId: ROW })).data).toMatchObject({ items: [{ sets: [{ loadKg: 20 }] }] });
+    expect((await ask('get_exercise_history', { exerciseId: ROW }, undefined, 'lia')).data).toMatchObject({ items: [{ sets: [{ loadKg: 21 }] }] });
+    expect((await ask('get_exercise_history', { memberId: marinaId, exerciseId: ROW }, undefined, 'lia')).data).toBeUndefined();
+    expect(world.lastAnswers()[0]?.content).toContain('"error":"denied"');
+  });
+
   it('[RF-SAU-EXERCICIO-004] C01 Editar: os treinos mostram o nome novo, e a sessão feita mantém o antigo', async () => {
     await onScreen('CreateCustomExercise', PULL);
     const exerciseId = String(((await ask('search_exercises', { text: 'Barra com remada' })).data.items as Json[])[0]?.exerciseId);
@@ -156,6 +190,14 @@ describe('exercises', () => {
 });
 
 describe('goals', () => {
+  it('[RF-SAU-OBJETIVO-001] C03 Outro adulto: vê os objetivos de Marina, e não os próprios', async () => {
+    const { marinaId } = world.family;
+    await makeGoal();
+    const goalId = await makeGoal({ memberId: marinaId, initialValue: 70, targetValue: 65 });
+    const items = (await ask('list_goals', { memberId: marinaId })).data.items as Json[];
+    expect(items).toMatchObject([{ goalId, targetValue: 65 }]);
+  });
+
   it('[RF-SAU-OBJETIVO-002] C01 Objetivo de peso: fica ativo, e o valor atual é o primeiro registro, de hoje', async () => {
     await ask('create_goal', { type: 'body_weight', unit: 'kg', initialValue: 86, targetValue: 78, deadline: '2027-06-30' });
     expect(await stored('GOAL')).toMatchObject([{ status: 'active', initialValue: 86, targetValue: 78, deadline: '2027-06-30' }]);
@@ -284,6 +326,14 @@ describe('workouts and plans', () => {
   const cycle = (...ids: ReadonlyArray<string | null>) => ids.map((workoutId) => ({ workoutId }));
   const planOf = async (memberId = me) => (await stored('PLAN', memberId)).find(({ active }) => active);
 
+  it('[RF-SAU-TREINO-001] C03 Outro adulto: vê os treinos de Marina, e não os próprios', async () => {
+    const { marinaId } = world.family;
+    await makeWorkout('Meu treino');
+    const workoutId = await makeWorkout('Pernas', undefined, marinaId);
+    const items = (await ask('list_workouts', { memberId: marinaId })).data.items as Json[];
+    expect(items).toMatchObject([{ workoutId, name: 'Pernas' }]);
+  });
+
   it('[RF-SAU-TREINO-002] C01 Detalhe: os exercícios na ordem, com séries, repetições ou duração, e carga', async () => {
     const workoutId = await makeWorkout('Treino A', [asked(PRESS, [10, 10], 40), asked('push-up', [12]), { exerciseId: 'plank', sets: [{ durationSeconds: 45 }], restSeconds: 60 }]);
     const { data } = await ask('get_workout', { workoutId });
@@ -295,6 +345,13 @@ describe('workouts and plans', () => {
         { exerciseId: 'plank', sets: [{ durationSeconds: 45 }] },
       ],
     });
+  });
+
+  it('[RF-SAU-TREINO-003] C03 Treino sem exercícios: é recusado, e nada é criado', async () => {
+    const { card } = await ask('create_workout', { name: 'Vazio', exercises: [] });
+    expect(card).toBeUndefined();
+    expect(world.lastAnswers()[0]?.content).toMatch(/exercises/);
+    expect(await stored('WORKOUT')).toEqual([]);
   });
 
   it('[RF-SAU-TREINO-004] C01 Atualizar carga: o treino fica com 62,5 kg, e a sessão feita com 60 kg', async () => {
@@ -348,6 +405,20 @@ describe('workouts and plans', () => {
     expect(card).toMatchObject({ type: 'result_card', title: 'Treino B', target: { memberId, displayName } });
     expect(await stored('WORKOUT', memberId)).toMatchObject([{ name: 'Treino B', createdBy: me }]);
     expect(await stored('WORKOUT')).toEqual([]);
+  });
+
+  it.each([
+    ['A B C folga A B C folga', 8],
+    ['A B C D folga A B C D folga', 10],
+    ['A B C D E', 5],
+  ])('[RF-SAU-TREINO-010] C03 Ciclo de <tamanho> dias: %s tem %i posições', async (structure, size) => {
+    const ids: Record<string, string> = {};
+    for (const letter of new Set(structure.split(' ').filter((day) => day !== 'folga'))) ids[letter] = await makeWorkout(letter);
+    const days = cycle(...structure.split(' ').map((day) => ids[day] ?? null));
+    await ask('set_workout_plan', { plan: { name: 'Ciclo', model: 'cycle', cycle: days } });
+    const plan = await planOf();
+    expect(plan?.cycle).toHaveLength(size);
+    expect(plan?.cycle).toMatchObject(days);
   });
 
   it('[RF-SAU-TREINO-011] C01 Séries diferentes: 4 × 13, 9, 11, 11', async () => {
