@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-DIARIO-018
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # RF-ALI-DIARIO-018 — Ver no diário os ingredientes de cada prato
@@ -18,7 +18,7 @@ Requisito: [RF-ALI-DIARIO-018](../../../../01-requisitos-funcionais/02-alimentac
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 

@@ -100,6 +100,8 @@ data class ProgressEntry(
     val source: EntrySource = EntrySource.Manual,
     /** The service says a goal started from it, whichever goal: it can be corrected, never deleted. */
     val startsGoal: Boolean = false,
+    /** The goals the service counts it for (RN-SAU-PROGRESSO-008), decided when it was recorded; null when the service does not say. */
+    val goalIds: Set<String>? = null,
 )
 
 /**

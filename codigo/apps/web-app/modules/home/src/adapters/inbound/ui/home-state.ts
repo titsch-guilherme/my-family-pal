@@ -117,6 +117,13 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
     queryFn: ({ signal }) => gateway.failedInvites(familyId!, { signal }),
   });
 
+  // Few people have the MCP: a read that fails shows no error, and the other notices come in without it.
+  const mcpRequests = useQuery({
+    queryKey: [KEY, 'mcp-requests', memberId], ...ON_OPEN,
+    enabled: !!familyId && launched.assistant,
+    queryFn: ({ signal }) => gateway.mcpRequests(context.data!.userId, { signal }),
+  });
+
   const own = !!familyId && !!memberId && dependent;
   const ownTargets = useQuery({
     queryKey: [KEY, 'own-targets', familyId, memberId], ...ON_OPEN,
@@ -167,13 +174,13 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   // the first menu or for the guide to be dismissed (approved prototype, DIV-374).
   const guideMayAskMenu = launched.menu && launched.recipes && launched.diary && !guideDismissed && menus.data !== undefined && !menuOfWeek;
   const guideAsksMenu = guideMayAskMenu && nutrition.data?.setup.everHadMenu === false;
-  const waiting = (launched.menu && menus.data === undefined) || (isAdmin && invites.data === undefined) || (guideMayAskMenu && nutrition.data === undefined && !nutrition.isLoadingError);
+  const waiting = (launched.assistant && mcpRequests.isPending && mcpRequests.fetchStatus !== 'paused') || (launched.menu && menus.data === undefined) || (isAdmin && invites.data === undefined) || (guideMayAskMenu && nutrition.data === undefined && !nutrition.isLoadingError);
   const notices = useMemo(
     () =>
       waiting
         ? undefined
-        : noticeStack({ ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), ...(launched.menu && !guideAsksMenu ? { menu: menuOfWeek } : {}), weekStart: thisWeek }, dismissed),
-    [waiting, guideAsksMenu, launched.menu, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
+        : noticeStack({ mcpRequests: mcpRequests.data ?? [], ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), ...(launched.menu && !guideAsksMenu ? { menu: menuOfWeek } : {}), weekStart: thisWeek }, dismissed),
+    [waiting, guideAsksMenu, launched.menu, mcpRequests.data, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
   );
 
   const shown = useMemo(() => (members.data && memberId ? panelMembers(members.data, memberId) : undefined), [members.data, memberId]);
@@ -206,7 +213,7 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
           ? false
           : null;
 
-  const queries = { context, members, menus, nutrition, health, invites, conversations, earlier, ownTargets, ownGoals, ownPlan } as const;
+  const queries = { context, members, menus, nutrition, health, invites, mcpRequests, conversations, earlier, ownTargets, ownGoals, ownPlan } as const;
   return {
     queries,
     dependent,

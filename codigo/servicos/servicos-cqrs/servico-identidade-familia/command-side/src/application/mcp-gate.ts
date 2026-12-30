@@ -24,7 +24,7 @@ export const createMcpGate = ({ repo, clock, ids, uses, noticeVersion, envelope,
     const { userId } = signIn;
     const user = await repo.getUser(userId);
     const family = user?.familyId ? await repo.getFamily(user.familyId) : undefined;
-    let admission = admitMcpLogin(user, family, signIn, noticeVersion);
+    let admission = admitMcpLogin(user, family, signIn, noticeVersion, clock.now());
     if (admission.state === 'granted' && !isMcpClientKnown(user, signIn.connectionId)) {
       await run(
         { repo, clock, ids },
@@ -34,8 +34,12 @@ export const createMcpGate = ({ repo, clock, ids, uses, noticeVersion, envelope,
           allowSystem: true,
           // Asked again on the state that is written: the access may have ended, or another call connected the same login.
           apply: (draft) => {
-            admission = admitMcpLogin(draft.user(userId), draft.family, signIn, noticeVersion);
-            if (admission.state === 'granted' && !isMcpClientKnown(draft.user(userId), signIn.connectionId)) connectMcpClient(draft, userId, signIn);
+            const admit = () => admitMcpLogin(draft.user(userId), draft.family, signIn, noticeVersion, draft.ctx.now);
+            admission = admit();
+            if (admission.state !== 'granted' || isMcpClientKnown(draft.user(userId), signIn.connectionId)) return;
+            connectMcpClient(draft, userId, signIn);
+            // Now with the request to the person: a client that already had its first hours stops here.
+            admission = admit();
           },
           output: () => ({ aggregateId: userId, result: {} }),
         },

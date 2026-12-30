@@ -1,9 +1,26 @@
 appId: ${APP_ID}
 name: "gerar o primeiro cardápio da semana na tela"
 ---
+# No Android "Montar passo a passo" vem antes, e com o guia de primeiro uso o botão fica abaixo da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          timeout: 20000
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Gerar cardápio"
 - tapOn: "Gerar cardápio"
 - extendedWaitUntil:
     visible: "Gerar"

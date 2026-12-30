@@ -626,8 +626,8 @@
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
     "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
-    "TEXTO:menu.rangeSameMonth": "6181a623cebbfe35",
-    "TEXTO:menu.rangeTwoMonths": "1757823af13ba70e",
+    "TEXTO:menu.rangeSameMonth": "b6fa507155372096",
+    "TEXTO:menu.rangeTwoMonths": "85addec90cc43251",
     "TEXTO:ops.when": "6f734771a836e2ed",
     "TEXTO:rewards.acceptedToastOne": "a39bfed47e102947",
     "TEXTO:rewards.answered": "dbd94b7cd6c14e7a",
@@ -2214,6 +2214,24 @@
       "sha": "1ff3e53795",
       "de": "9e6fd4d0027fdbd6",
       "para": "a9a1333d41f442b2"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:42",
+      "sha": "73134ed34d",
+      "de": "6181a623cebbfe35",
+      "para": "b6fa507155372096"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-2380",
+      "em": "2026-12-27T21:43:44",
+      "sha": "73134ed34d",
+      "de": "1757823af13ba70e",
+      "para": "85addec90cc43251"
     }
   ]
 }

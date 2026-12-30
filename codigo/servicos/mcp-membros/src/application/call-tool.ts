@@ -1,4 +1,4 @@
-import { localDate, type MemberContext, type PreparedChange, type ToolContext, type ToolOutcome } from '@mfp/api-agente/tools';
+import { localDate, type ActionDraft, type MemberContext, type PreparedChange, type ToolContext, type ToolOutcome } from '@mfp/api-agente/tools';
 import { isOnlyInApp, placeOf, sharePlace } from '../domain/app-places.ts';
 import { CONFIRMATION_MS, highest, type Level } from '../domain/confirmation.ts';
 import { ToolFailure, confirmationInvalid, invalidArguments, onlyInApp, rateLimited, refused, serviceUnavailable, type AppPlace } from '../domain/failure.ts';
@@ -51,6 +51,8 @@ interface Change {
   readonly preview: Preview;
   readonly level: Level;
   readonly entry: Pick<ActionRecord, 'summary' | 'targetMemberId' | 'targetName'>;
+  /** Whose data the preview tells. */
+  readonly about: NonNullable<ActionDraft['mentions']>;
   readonly make: (idempotencyKey: string) => Promise<ToolOutcome>;
 }
 
@@ -117,11 +119,11 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
 
   const changeOf = async ({ tool }: Call, context: ToolContext, args: Arguments): Promise<Change | Refused> => {
     const found = await (tool.prepare ? tool.prepare(context, args) : tool.run(context, args));
-    if ('make' in found) return { preview: previewOfChange(found), level: 'none', entry: entryOf(found), make: found.make };
+    if ('make' in found) return { preview: previewOfChange(found), level: 'none', entry: entryOf(found), about: found.target ? [found.target] : [], make: found.make };
     if (isRefused(found)) return found;
     if (found.state !== 'to_confirm') throw new Error(`${tool.name}: a change answered ${found.state}.`);
-    const { step } = found.draft;
-    return { preview: previewOfDraft(found.draft), level: step.level, entry: entryOf(step), make: (idempotencyKey) => toolbox.send(step.command, { ...context, idempotencyKey }) };
+    const { step, mentions = [] } = found.draft;
+    return { preview: previewOfDraft(found.draft), level: step.level, entry: entryOf(step), about: [...(step.target ? [step.target] : []), ...mentions], make: (idempotencyKey) => toolbox.send(step.command, { ...context, idempotencyKey }) };
   };
 
   /** On record before it goes out, and again with what came of it. */
@@ -192,6 +194,8 @@ export const createCallTool = (deps: CallToolDeps): CallTool => {
     }
     if (level === 'none' && (await store.takeFreeChange(personId, now()))) return await make(call, context, change, 'none', newId());
 
+    // The preview tells of other people, even if nobody confirms it: on record as what was looked up, or it is not given.
+    for (const { memberId, displayName } of change.about.filter((each) => each.memberId !== member.memberId)) await recorderFor(call, member)(newId(), { kind: 'lookup', confirmation: 'none', targetMemberId: memberId, targetName: displayName, outcome: 'done' });
     const id = newId();
     const expiresAt = new Date(now().getTime() + CONFIRMATION_MS);
     await store.keep({ id, personId, connectionId, fingerprint }, expiresAt);

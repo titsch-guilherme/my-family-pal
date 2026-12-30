@@ -586,20 +586,26 @@ public struct TrainingView: View {
                 Group {
                     switch blocks[i] {
                     case .single(let item):
-                        if lifted {
-                            // tp-drop: o tracejado do lugar novo, com a linha solta por cima.
-                            Color.clear.frame(height: 73).dropSlot()
-                                .overlay(alignment: .topLeading) { exerciseRow(item, handle: true, lifted: true).liftedRow() }
-                                .zIndex(1)
-                        } else {
-                            exerciseRow(item, handle: true, drag: count > 1 ? (i, count, move) : nil)
+                        // A linha tocada continua na tela, invisível: sem ela, o sistema cancela o gesto uns 2 s depois e o
+                        // arrasto pela alça nunca termina (DIV-2335).
+                        ZStack(alignment: .topLeading) {
+                            exerciseRow(item, handle: true, drag: count > 1 ? (i, count, move) : nil).opacity(lifted ? 0 : 1)
+                            if lifted {
+                                // tp-drop: o tracejado do lugar novo, com a linha solta por cima.
+                                Color.clear.dropSlot()
+                                    .overlay(alignment: .topLeading) { exerciseRow(item, handle: true, lifted: true).liftedRow() }
+                                    .allowsHitTesting(false)
+                            }
                         }
+                        .zIndex(lifted ? 1 : 0)
                     case .superset(let id, let group):
                         // O superset não tem alça no protótipo (`.tp-ss .tp-ex__item`): move-se depois de tocar e segurar.
                         superset(id, group)
                     }
                 }
-                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, onMove: move))
+                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, ids: w.items.map(\.id), onMove: move, onHold: { id in
+                    if let item = w.items.first(where: { $0.id == id }) { open(item) }
+                }))
             }
         }
         .coordinateSpace(.named(DragOrder.space))
@@ -642,6 +648,7 @@ public struct TrainingView: View {
                 // Um toque, e não um Button: o Button tomaria o "tocar e segurar" que move o superset (RF-SAU-TREINO-012).
                 exerciseText(item)
                     .contentShape(.rect)
+                    .dragRow(order, id: lifted ? nil : item.id)
                     .simultaneousGesture(TapGesture().onEnded { open(item) })
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isButton)
@@ -928,6 +935,7 @@ public struct TrainingView: View {
         case .removedFromPlan(let name): snackbar.show(MfpSnackbarMessage(T.workoutsRemovedFromPlan(name)))
         case .archived(let name): snackbar.show(MfpSnackbarMessage(T.workoutsArchived(name)))
         case .notSaved: snackbar.show(MfpSnackbarMessage(T.workoutsSaveFailed, error: true))
+        case .needsExercise: snackbar.show(MfpSnackbarMessage(T.workoutsNeedOneExercise, error: true))
         case .failed: snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true))
         }
     }
@@ -1200,9 +1208,11 @@ private struct DragItemModifier: ViewModifier {
     let index: Int
     let count: Int
     let enabled: Bool
+    var ids: [String] = []
     let onMove: (Int, Int) -> Void
+    var onHold: (String) -> Void = { _ in }
 
     func body(content: Content) -> some View {
-        if enabled { content.dragItem(order, index: index, count: count, onMove: onMove) } else { content }
+        if enabled { content.dragItem(order, index: index, count: count, ids: ids, onMove: onMove, onHold: onHold) } else { content }
     }
 }

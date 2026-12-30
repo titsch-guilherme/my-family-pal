@@ -1507,7 +1507,17 @@
      "expanded",
      "large"
     ],
-    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
+    "passos": [
+     {
+      "esperar": "Ajustar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
+    ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita` dos dados de exemplo (04-assistente-ia.json): Proposta de receita com ingredientes a resolver"
   },
@@ -1535,7 +1545,17 @@
      "expanded",
      "large"
     ],
-    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
+    "passos": [
+     {
+      "esperar": "Ajustar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
+    ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-pronta` dos dados de exemplo (04-assistente-ia.json): Proposta de receita pronta para salvar"
   },
@@ -1563,7 +1583,17 @@
      "expanded",
      "large"
     ],
-    "passos": [{"esperar": "Receita salva"}, {"topo": true}, {"pausa": 200}]
+    "passos": [
+     {
+      "esperar": "Receita salva"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
+    ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `receita-salva` dos dados de exemplo (04-assistente-ia.json): Receita salva"
   },
@@ -2057,7 +2087,17 @@
      "expanded",
      "large"
     ],
-    "passos": [{"esperar": "Ajustar"}, {"topo": true}, {"pausa": 200}]
+    "passos": [
+     {
+      "esperar": "Ajustar"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
+    ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
   },
@@ -2086,14 +2126,22 @@
      "large"
     ]
    },
-   "so_evidencia": ["web", "and", "ios"],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
    "como_chegar": "Aba Assistente, com a conversa `foto-ilegivel` aberta sem a foto no aparelho: a marca \"Foto enviada\" fica no lugar da miniatura"
   },
   {
    "id": "assistente-foto-embalagem",
    "tela": "Assistente",
    "estado": "foto-embalagem",
-   "design_por_plataforma": {"web": {"estado": "foto-embalagem-web"}},
+   "design_por_plataforma": {
+    "web": {
+     "estado": "foto-embalagem-web"
+    }
+   },
    "rfs": [
     "RF-IA-CONVERSA-014"
    ],
@@ -2236,7 +2284,11 @@
      "large"
     ]
    },
-   "so_evidencia": ["web", "and", "ios"],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
    "como_chegar": "Aba Assistente, com um pedido ditado e enviado: a conversa guarda só o texto e a resposta vem em texto"
   },
   {
@@ -2264,14 +2316,22 @@
      "large"
     ]
    },
-   "so_evidencia": ["web", "and", "ios"],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
    "como_chegar": "Aba Assistente, num aparelho ou navegador que não transcreve a fala nele mesmo"
   },
   {
    "id": "assistente-microfone-negado",
    "tela": "Assistente",
    "estado": "microfone-negado",
-   "design_por_plataforma": {"web": {"estado": "microfone-negado-web"}},
+   "design_por_plataforma": {
+    "web": {
+     "estado": "microfone-negado-web"
+    }
+   },
    "rfs": [
     "RF-IA-CONVERSA-015"
    ],
@@ -3704,6 +3764,131 @@
     ]
    },
    "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"conectado\" do protótipo: Um app conectado"
+  },
+  {
+   "id": "conexao-mcp-pedido",
+   "tela": "ConexaoMcp",
+   "estado": "pedido",
+   "rfs": [
+    "RF-IA-MCP-010"
+   ],
+   "criterios": [
+    "RF-IA-MCP-010:C01",
+    "RF-IA-MCP-010:C02"
+   ],
+   "descricao": "Um app novo pede permissão",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp?state=pedido",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"pedido\" do protótipo: Um app novo pede permissão"
+  },
+  {
+   "id": "conexao-mcp-pedidoParado",
+   "tela": "ConexaoMcp",
+   "estado": "pedidoParado",
+   "rfs": [
+    "RF-IA-MCP-010"
+   ],
+   "criterios": [
+    "RF-IA-MCP-010:C03"
+   ],
+   "descricao": "Passadas 24 horas sem resposta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp?state=pedidoParado",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"pedidoParado\" do protótipo: Passadas 24 horas sem resposta"
+  },
+  {
+   "id": "conexao-mcp-permitido",
+   "tela": "ConexaoMcp",
+   "estado": "permitido",
+   "rfs": [
+    "RF-IA-MCP-010"
+   ],
+   "criterios": [
+    "RF-IA-MCP-010:C04"
+   ],
+   "descricao": "Pedido permitido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp?state=permitido",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Permitir Muse"
+     },
+     {
+      "pausa": 300
+     }
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"permitido\" do protótipo: Pedido permitido"
+  },
+  {
+   "id": "conexao-mcp-recusado",
+   "tela": "ConexaoMcp",
+   "estado": "recusado",
+   "rfs": [
+    "RF-IA-MCP-010"
+   ],
+   "criterios": [
+    "RF-IA-MCP-010:C05"
+   ],
+   "descricao": "Pedido recusado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp?state=recusado",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Recusar Muse"
+     },
+     {
+      "pausa": 300
+     }
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"recusado\" do protótipo: Pedido recusado"
   },
   {
    "id": "conexao-mcp-desconectar",

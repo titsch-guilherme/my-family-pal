@@ -21,4 +21,6 @@ export const placeOf = (tool: string, appOrigin: string): AppPlace => {
 
 export const sharePlace = (appOrigin: string): AppPlace => placeOf('share_invite_again', appOrigin);
 
+export const approvalPlace = (appOrigin: string): AppPlace => ({ url: new URL('/app/assistant/mcp', appOrigin).href, path: 'Assistant > Conversations > Connect another AI > Allow' });
+
 export const noticePlace = (appOrigin: string): AppPlace => ({ url: new URL('/app/assistant', appOrigin).href, path: 'Assistant > Conversations > AI clients (MCP)' });

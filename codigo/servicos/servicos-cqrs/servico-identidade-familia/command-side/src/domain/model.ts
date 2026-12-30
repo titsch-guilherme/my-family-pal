@@ -81,6 +81,23 @@ export interface McpClientConnection {
   readonly connectionId: string;
   readonly name: string;
   readonly connectedAt: string;
+  /** Absent: connected before each client had to be allowed (RN-IA-MCP-013). */
+  readonly clientId?: string | undefined;
+}
+
+/** What the person said of one AI client. `connectionId`: the login that asked, by which the app names the request. */
+export interface McpClientApproval {
+  readonly clientId: string;
+  readonly connectionId: string;
+  /** Said by the client itself. */
+  readonly name: string;
+  /** Where the login goes back to; absent: the device of the person. */
+  readonly site?: string | undefined;
+  readonly requestedAt: string;
+  /** Until when it works without an answer; absent: it already had that time. */
+  readonly worksUntil?: string | undefined;
+  /** `closed`: refused, disconnected or forgotten. Signing in by it asks again. */
+  readonly status: 'waiting' | 'allowed' | 'closed';
 }
 
 export interface McpAccess {
@@ -89,6 +106,8 @@ export interface McpAccess {
   /** Name of the operator. */
   readonly grantedBy: string;
   readonly clients: ReadonlyArray<McpClientConnection>;
+  /** Oldest first (ADR-0093). */
+  readonly approvals?: ReadonlyArray<McpClientApproval> | undefined;
   /** The person took the notice back: a sign-in from before this does not come in again (RN-IA-MCP-004). */
   readonly signInsSince?: string | undefined;
 }

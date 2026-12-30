@@ -112,7 +112,7 @@ test('[RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-009][RF-ALI-MACRO-004] 13 avisos do 
 
   await test.step('Bruno ajusta uma refeição e o aviso volta para a Ana (CARDAPIO-009 C06)', async () => {
     await main(bruno).getByRole('article').first().getByRole('link', { name: /^Ajustar / }).click();
-    const portion = bruno.getByRole('textbox', { name: 'Você' });
+    const portion = bruno.getByRole('textbox', { name: 'Porção, em porções' });
     await expect(portion).toHaveValue(/\d/);
     // The portion arrives in two reads (cached, then fresh); typing before the second one is overwritten.
     await bruno.waitForLoadState('networkidle');

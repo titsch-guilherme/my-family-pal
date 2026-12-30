@@ -11,7 +11,7 @@ import Testing
     @Test("[RNF-CQRS-CONS-001] ADR-0078: o Início conta quem acabou de entrar na família")
     func waitsForTheFamily() async throws {
         let (client, service) = await FamilyBehindTransport.client()
-        #expect(try await HTTPHomeGateway(client: client).otherMembers(familyId: "f-1", memberId: "m-1") == 1)
+        #expect(try await HTTPHomeGateway(client: client).members(familyId: "f-1").count == 2)
         #expect(await service.asked == ["2", "2"])
     }
 

@@ -61,6 +61,11 @@ export interface SessionProvider {
   handleRedirectCallback(url: string): Promise<{ readonly returnTo: string }>;
   signOut(): Promise<void>;
   /**
+   * Another account took this page over: until it loads again nobody gets a token, so what the previous person still had on
+   * its way never goes as the new one (DIV-2500).
+   */
+  withholdTokens?(): void;
+  /**
    * A service refused the live session because the account is blocked (RN-IDF-AUTH-013): ends it on this device and
    * leaves the status `blocked`. Does nothing without a session. A refused sign-in or refresh gets there by itself.
    */

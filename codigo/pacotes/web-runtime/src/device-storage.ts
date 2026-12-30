@@ -1,3 +1,5 @@
+import { sameAccount, type Account } from '@mfp/web-auth';
+
 // What this browser keeps of the family between visits (RN-IDF-AUTH-007 and -015, ADR-0038): the `mfp.` entries of the
 // storages (drafts, changes not sent yet, state of a workout). Choices of the browser itself stay.
 
@@ -15,13 +17,57 @@ const storages = (): Storage[] => {
   }
 };
 
+const forgetIn = (storage: Storage): void => {
+  for (const key of Object.keys(storage)) {
+    if (key.startsWith('mfp.') && !OF_THE_BROWSER.some((kept) => key.startsWith(kept))) storage.removeItem(key);
+  }
+};
+
 /** Erases from this browser's storages what the modules kept of the family. */
 export function forgetFamilyStorage(): void {
-  for (const storage of storages()) {
-    for (const key of Object.keys(storage)) {
-      if (key.startsWith('mfp.') && !OF_THE_BROWSER.some((kept) => key.startsWith(kept))) storage.removeItem(key);
-    }
+  storages().forEach(forgetIn);
+}
+
+/** Whose entries a storage has. Erased with them. */
+export const STORAGE_OWNER = 'mfp.account';
+
+/** The account written in `STORAGE_OWNER`; `null` when none was. */
+export const readOwner = (value: string | null): Account | null => {
+  try {
+    return JSON.parse(value ?? 'null') as Account | null;
+  } catch {
+    return {}; // not readable: nobody's
   }
+};
+
+const own = (storage: Storage, account: Account): void => {
+  try {
+    storage.setItem(STORAGE_OWNER, JSON.stringify(account));
+  } catch {
+    // storage full or blocked: only the change of account within this page is noticed
+  }
+};
+
+/**
+ * The account that signed in takes the storages: what another one left there is erased (ADR-0038 item 3), also after a page
+ * load, as when it comes back from Google. Each storage has its own owner, because another tab may have changed only the
+ * shared one: what the new account already kept there stays. Entries without an owner are from before it was written, and
+ * stay. Returns how to erase again only what was erased here, for what the previous person's screens write as they close.
+ */
+export function claimFamilyStorage(account: Account): () => void {
+  const taken = storages().filter((storage) => {
+    const owner = readOwner(storage.getItem(STORAGE_OWNER));
+    return owner !== null && !sameAccount(owner, account);
+  });
+  const erase = () => {
+    for (const storage of taken) {
+      forgetIn(storage);
+      own(storage, account);
+    }
+  };
+  erase();
+  for (const storage of storages()) own(storage, account);
+  return erase;
 }
 
 /**

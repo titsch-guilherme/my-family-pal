@@ -6,10 +6,10 @@ import type { AppParts } from './app.ts';
 import type { Config } from './config.ts';
 
 /** Token of a local run: the id of a person of the local services, such as `Bearer guilherme`, and the connection after a dot. */
-const localAuthenticator = (clientName: string): MemberAuthenticator => ({
+const localAuthenticator = (clientId: string, clientName: string): MemberAuthenticator => ({
   authenticate: (authorization) => {
     const [, personId, connectionId = 'local'] = /^Bearer (\w+)(?:\.(\w+))?$/.exec(authorization ?? '') ?? [];
-    return personId ? Promise.resolve({ personId, clientName, connectionId, signedInAt: new Date() }) : Promise.reject(new UnauthorizedError());
+    return personId ? Promise.resolve({ personId, clientId, clientName, connectionId, signedInAt: new Date() }) : Promise.reject(new UnauthorizedError());
   },
 });
 
@@ -34,7 +34,7 @@ const localAccess = (apiBaseUrl: string): AppParts['access'] => ({
 export const createLocalParts = (config: Config): AppParts => {
   assertLocalEnv(config.env);
   return {
-    authenticator: localAuthenticator(Object.values(config.clients)[0] as string),
+    authenticator: localAuthenticator('local-client', 'Claude'),
     access: localAccess(config.apiBaseUrl),
     controls: { read: () => Promise.resolve({ paused: false, levels: {} }) },
     tokens: { issue: ({ personId }) => Promise.resolve(personId) },

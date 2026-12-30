@@ -60,6 +60,44 @@ private let g = FakeGoalsGateway.self
         #expect(ProgressRules.start(of: goal("B", at.addingTimeInterval(60)), in: entries)?.entryId == "b")
     }
 
+    /// The start of the second goal was the last entry of the first (82.4) and was corrected to 81 later.
+    private func corrected(goalIds: Bool) throws -> (data: MemberHealth, first: Goal, second: Goal) {
+        func entry(_ id: String, _ value: Double, _ day: String, _ hour: String, start: Bool, of goals: String) throws -> ProgressEntry {
+            let ids = goalIds ? #","goalIds":[\#(goals)]"# : ""
+            let json = #"{"entryId":"\#(id)","measureId":"body-weight","value":\#(value),"unit":"kg","date":"\#(day)","isGoalInitial":\#(start),"createdBy":"m","createdAt":"\#(day)T\#(hour):00:00Z"\#(ids)}"#
+            return HTTPGoalsGateway.entry(try JSONDecoder().decode(ProgressEntryDTO.self, from: Data(json.utf8)), memberId: "m", order: 0)
+        }
+        func goal(_ id: String, _ initial: Double, _ day: String, _ hour: String) throws -> Goal {
+            let at = try #require(HTTPGoalsGateway.instant("\(day)T\(hour):00:00Z"))
+            return Goal(goalId: id, memberId: "m", type: .bodyWeight, measure: .bodyWeight, unit: "kg", title: id, initialValue: initial, targetValue: 75,
+                        currentValue: 0, deadline: nil, status: .active, entryCount: 1, createdOn: try #require(Day(iso: day)), createdAt: at)
+        }
+        let member = HealthMember(memberId: "m", displayName: "M", kind: .adult)
+        let data = MemberHealth(viewer: HealthViewer(familyId: "f", memberId: "m", kind: .adult, guardianOf: []), members: [member], member: member,
+                                goals: [try goal("A", 86, "2026-10-01", "10"), try goal("B", 81, "2026-12-08", "10")],
+                                entries: [try entry("a0", 86, "2026-10-01", "10", start: true, of: #""A""#),
+                                          try entry("a1", 82.4, "2026-12-07", "10", start: false, of: #""A""#),
+                                          try entry("b0", 81, "2026-12-08", "10", start: true, of: #""B""#)],
+                                assessments: [], today: Day(2026, 12, 8))
+        return (data, try #require(data.goal("A")), try #require(data.goal("B")))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C06 A partida de outro objetivo conta só para os objetivos que o serviço diz, mesmo corrigida (DIV-2336)")
+    func countsForTheGoalsTheServiceSays() throws {
+        let (data, first, second) = try corrected(goalIds: true)
+        #expect(data.history(of: first).map(\.entryId) == ["a1", "a0"] && first.currentValue == 82.4)
+        #expect(ProgressRules.start(of: first, in: data.history(of: first))?.entryId == "a0")
+        // The entries from before the goal are in its history too.
+        #expect(data.history(of: second).map(\.entryId) == ["b0", "a1", "a0"] && second.currentValue == 81)
+        #expect(ProgressRules.start(of: second, in: data.history(of: second))?.entryId == "b0")
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C06 Um serviço que não diz os objetivos de cada registro: vale a comparação de antes")
+    func olderService() throws {
+        let (data, first, _) = try corrected(goalIds: false)
+        #expect(data.history(of: first).map(\.entryId) == ["b0", "a1", "a0"] && first.currentValue == 81)
+    }
+
     @Test("[RF-SAU-PROGRESSO-004] C02 O registro inicial de outro objetivo não se exclui")
     func otherGoalStart() throws {
         let json = #"{"entryId":"e","measureId":"body-weight","value":81,"unit":"kg","date":"2026-12-08","isGoalInitial":false,"isOtherGoalInitial":true,"createdBy":"m"}"#

@@ -99,25 +99,29 @@ data class LibraryUi(
 
     val query_: ExerciseQuery get() = ExerciseQuery(query, muscle.muscles, equipment?.equipment.orEmpty())
 
-    /** Chosen exercises stay on top while the member keeps searching; then the results (RN-SAU-EXERCICIO-004). */
-    val rows: List<Exercise>
-        get() {
-            val all = data.catalog.exercises
-            // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
-            // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
-            // Without a search, the section "Mesmos músculos" shows the first suggestions (RN-SAU-TREINO-014).
-            // The workout's own exercises are not offered (r11: Remada unilateral, already in Puxar 1, is not listed).
-            if (mode == LibraryMode.Swap) {
-                val exclude = workout?.exercises?.map { it.exerciseId }.orEmpty().toSet() + listOfNotNull(swapping?.exerciseId)
-                val found = data.search(query_).filterNot { it.id in exclude }
-                if (query.isNotBlank()) return found
-                val source = all.firstOrNull { it.id == swapping?.exerciseId } ?: return found.take(SWAP_SUGGESTIONS)
-                val ids = found.map { it.id }.toSet()
-                return ExerciseSearch.swapSuggestions(all, source, exclude).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
-            }
-            val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
-            return pinned + data.search(query_).filterNot { it.id in selected }
+    /**
+     * Chosen exercises stay on top while the member keeps searching; then the results (RN-SAU-EXERCICIO-004).
+     * Searched once for each state: the screen reads them several times each time it draws (DIV-2411).
+     */
+    val rows: List<Exercise> by lazy(LazyThreadSafetyMode.NONE) { found() }
+
+    private fun found(): List<Exercise> {
+        val all = data.catalog.exercises
+        // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
+        // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
+        // Without a search, the section "Mesmos músculos" shows the first suggestions (RN-SAU-TREINO-014).
+        // The workout's own exercises are not offered (r11: Remada unilateral, already in Puxar 1, is not listed).
+        if (mode == LibraryMode.Swap) {
+            val exclude = workout?.exercises?.map { it.exerciseId }.orEmpty().toSet() + listOfNotNull(swapping?.exerciseId)
+            val found = data.search(query_).filterNot { it.id in exclude }
+            if (query.isNotBlank()) return found
+            val source = all.firstOrNull { it.id == swapping?.exerciseId } ?: return found.take(SWAP_SUGGESTIONS)
+            val ids = found.map { it.id }.toSet()
+            return ExerciseSearch.swapSuggestions(all, source, exclude).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
         }
+        val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
+        return pinned + data.search(query_).filterNot { it.id in selected }
+    }
 
     val recentOverline: Boolean get() = mode != LibraryMode.Swap && muscle == MuscleChip.All && equipment == null && rows.isNotEmpty()
 

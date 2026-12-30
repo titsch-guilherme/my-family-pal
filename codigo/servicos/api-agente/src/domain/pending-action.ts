@@ -55,6 +55,8 @@ export interface ActionStep {
 export interface ActionDraft {
   readonly step: ActionStep;
   readonly summary: ConfirmationSummary;
+  /** Whose restrictions the card tells, besides the target. */
+  readonly mentions?: ReadonlyArray<NonNullable<ConfirmationSummary['target']>>;
 }
 
 /** Something the assistant put together, for the person to review before it is saved (ADR-0054). Written by the system. */

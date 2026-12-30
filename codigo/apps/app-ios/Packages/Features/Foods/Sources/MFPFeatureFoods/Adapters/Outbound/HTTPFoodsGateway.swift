@@ -178,16 +178,18 @@ public actor HTTPFoodsGateway: FoodsGateway {
         return LogResult(entryIds: r.entryIds ?? [], warnings: r.warnings ?? [])
     }
 
-    public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) async throws {
+    public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?,
+                            ingredientAmounts: [IngredientAmount]) async throws {
         try await command(NutritionContracts.updateDiaryEntry, UpdateDiaryEntryBody(familyId: familyId, entryId: entryId, meal: meal?.rawValue,
-                                                                                     measureId: measureId, quantity: quantity))
+                                                                                     measureId: measureId, quantity: quantity, ingredientAmounts: Self.dto(ingredientAmounts)))
     }
 
     public func deleteEntry(familyId: String, entryId: String) async throws {
         try await command(NutritionContracts.deleteDiaryEntry, DiaryEntryRefBody(familyId: familyId, entryId: entryId))
     }
 
-    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?) async throws -> LogResult {
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?,
+                               ingredientAmounts: [IngredientAmount]) async throws -> LogResult {
         let swap: PlannedReplacementDTO? = switch replacement {
         case .food(let foodId, let measureId, let quantity): PlannedReplacementDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity)
         case .recipe(let recipeId, let servings): PlannedReplacementDTO(kind: "recipe", recipeId: recipeId, quantity: servings)
@@ -195,7 +197,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
         }
         let r = try await command(NutritionContracts.logPlannedMeal,
                                   LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
-                                                     servings: swap == nil ? servings : nil, replacement: swap),
+                                                     servings: swap == nil ? servings : nil, replacement: swap,
+                                                     ingredientAmounts: Self.dto(ingredientAmounts), locale: locale),
                                   as: EntryIdsResult.self)
         return LogResult(entryIds: r.entryIds ?? [])
     }
@@ -213,7 +216,9 @@ public actor HTTPFoodsGateway: FoodsGateway {
     }
 
     public func recipe(familyId: String, recipeId: String) async throws -> RecipeHit {
-        Self.recipe(try await query(NutritionContracts.getRecipe, ["familyId": familyId, "recipeId": recipeId]))
+        let d: RecipeDetailDTO = try await query(NutritionContracts.getRecipe, ["familyId": familyId, "recipeId": recipeId])
+        return RecipeHit(recipeId: d.recipeId, name: d.name, perServing: Self.macros(d.perServing), servings: d.servings, allergens: d.allergens ?? [],
+                         ingredients: d.ingredients?.map(Self.ingredient))
     }
 
     public func setFavorite(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Bool) async throws {
@@ -222,7 +227,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
     }
 
     public func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets {
-        var p = ["familyId": familyId, "memberId": memberId]
+        var p = ["familyId": familyId, "memberId": memberId, "locale": locale]
         if includeHistory { p["includeHistory"] = "true" }
         let r: MemberTargetsDTO = try await query(NutritionContracts.getMemberMacroTargets, p)
         return MemberTargets(targets: r.targets.map(Self.targets), staleSuggestion: r.staleSuggestion == true,
@@ -306,10 +311,22 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     static func body(_ i: FoodIngredient) -> CompositeIngredientBody { CompositeIngredientBody(foodId: i.foodId, measureId: i.measureId, quantity: i.quantity) }
 
+    /// Absent when nothing changed: the service keeps the amounts it has.
+    static func dto(_ amounts: [IngredientAmount]) -> [EatenAmountDTO]? {
+        amounts.isEmpty ? nil : amounts.map { EatenAmountDTO(foodId: $0.foodId, amount: $0.amount) }
+    }
+
+    static func ingredient(_ d: DishIngredientDTO) -> DishIngredient {
+        DishIngredient(foodId: d.foodId, name: d.name, liquid: d.unit == "mL",
+                       measure: d.measure.map { IngredientMeasure(measureId: $0.measureId, measureName: $0.measureName, baseAmount: $0.baseAmount) },
+                       flexible: d.flexible, recipeAmount: d.recipeAmount, amount: d.amount, recipeValues: macros(d.recipeValues))
+    }
+
     static func dto(_ i: LogItem) -> LogItemDTO {
         switch i {
-        case .food(let foodId, let measureId, let quantity): LogItemDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity)
-        case .recipe(let recipeId, let quantity): LogItemDTO(kind: "recipe", recipeId: recipeId, quantity: quantity)
+        case .food(let foodId, let measureId, let quantity, let amounts):
+            LogItemDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity, ingredientAmounts: dto(amounts))
+        case .recipe(let recipeId, let quantity, let amounts): LogItemDTO(kind: "recipe", recipeId: recipeId, quantity: quantity, ingredientAmounts: dto(amounts))
         case .quick(let values, let name): LogItemDTO(kind: "quick", quickName: name, quick: dto(values))
         }
     }
@@ -346,7 +363,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
         DiaryEntry(entryId: d.entryId, meal: Meal(rawValue: d.meal) ?? .breakfast, kind: EntryKind(rawValue: d.kind) ?? .food, name: d.name, values: macros(d.values),
                    recordedBy: d.recordedBy ?? "", recordedAt: d.recordedAt ?? "", sourceId: d.sourceId, quantity: d.quantity, measureName: d.measureName,
                    measureId: d.measureId, nutrients: d.nutrients ?? [:], warnings: d.warnings ?? [], baseAmount: d.baseAmount, liquid: d.baseUnit == "mL",
-                   fromMenu: d.fromMenu == true)
+                   fromMenu: d.fromMenu == true, ingredients: d.ingredients?.map(ingredient))
     }
 
     static func diary(_ d: FoodDiaryDTO) -> FoodDiary {
@@ -362,7 +379,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
             nutrients: d.nutrients ?? [:], partialNutrients: d.partialNutrients ?? [], estimated: d.estimated == true,
             plannedMeals: (d.plannedMeals ?? []).compactMap { p in
                 Meal(rawValue: p.meal).map { PlannedMeal(meal: $0, recipeId: p.recipeId, recipeName: p.recipeName, portion: p.portion, kcal: p.kcal,
-                                                                serving: p.itemKind == "food" ? p.serving.map { FoodServing($0.quantity, $0.measureName) } : nil) }
+                                                                serving: p.itemKind == "food" ? p.serving.map { FoodServing($0.quantity, $0.measureName) } : nil,
+                                                                ingredients: p.ingredients?.map(ingredient)) }
             })
     }
 
@@ -370,6 +388,13 @@ public actor HTTPFoodsGateway: FoodsGateway {
         QuickItem(itemKind: d.itemKind == "recipe" ? .recipe : .food, itemId: d.itemId, name: d.name, values: macros(d.values), verified: d.verified == true,
                   lastQuantity: d.lastQuantity, lastMeasureId: d.lastMeasureId, measureName: d.measureName, baseAmount: d.baseAmount,
                   liquid: d.baseUnit == "mL", nutrients: d.nutrients ?? [:])
+    }
+
+    /// Without `baseAmount` the quantity is already in g or mL.
+    static func ingredient(_ d: RecipeIngredientDTO) -> FoodIngredient {
+        let liquid = d.baseUnit == "mL", plain = liquid ? "milliliter" : "gram"
+        return FoodIngredient(foodId: d.foodId, measureId: d.measureId ?? plain, name: d.name, measureName: d.measureName ?? plain, quantity: d.quantity,
+                              values: macros(d.values), baseAmount: d.baseAmount ?? d.quantity, liquid: liquid, flexible: d.flexible == true)
     }
 
     static func recipe(_ d: RecipeItemDTO) -> RecipeHit {

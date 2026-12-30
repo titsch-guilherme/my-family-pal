@@ -102,11 +102,11 @@ const proposal = (definition: ToolDefinition, services: ServiceClient): Assistan
     const chosen = { ...targeted(definition, context, args), ...definition.fixedParams };
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
-    const { summary, line, record, accepted, requests } = described;
+    const { summary, line, record, accepted, requests, mentions } = described;
     // The highest, when a card does not say it.
     const level = confirmation === 'conditional' ? (described.level ?? 'reinforced') : confirmation;
     const body = { ...bodyOf(definition, context, chosen), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...accepted };
-    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body, ...(requests ? { requests } : {}) }, line, level, ...(record ? { record } : {}), ...(summary.target ? { target: summary.target } : {}) }, summary: { level, ...summary } } };
+    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body, ...(requests ? { requests } : {}) }, line, level, ...(record ? { record } : {}), ...(summary.target ? { target: summary.target } : {}) }, summary: { level, ...summary }, ...(mentions ? { mentions } : {}) } };
   };
 };
 
