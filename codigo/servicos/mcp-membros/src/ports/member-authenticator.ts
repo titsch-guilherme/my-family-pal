@@ -1,8 +1,12 @@
 /** The person behind the client, from the access token. It says who and by which connection, and nothing else (RN-IA-MCP-003). */
 export interface Connection {
   readonly personId: string;
-  /** Of the accepted list, such as `Claude`: goes on the record of what it did. */
+  /** The AI client, which the person allows once (RN-IA-MCP-013). */
+  readonly clientId: string;
+  /** What it calls itself, such as `Claude`: goes on the record of what it did. */
   readonly clientName: string;
+  /** Domains where the login of this client goes back to, for the person to know it. Absent: their own device. */
+  readonly clientSite?: string;
   /** The login of this client: the same after each renewal of the token. */
   readonly connectionId: string;
   /** When the person signed in for this connection. */

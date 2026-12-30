@@ -9,6 +9,23 @@ import com.myfamilypal.feature.menu.MenuWorld
 import com.myfamilypal.feature.menu.NEXT_WEEK
 import com.myfamilypal.feature.menu.adapters.inbound.Load
 import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel
+import com.myfamilypal.feature.menu.BREAD
+import com.myfamilypal.feature.menu.FRUIT
+import com.myfamilypal.feature.menu.HUMMUS
+import com.myfamilypal.feature.menu.OMELETTE
+import com.myfamilypal.feature.menu.PANCAKE
+import com.myfamilypal.feature.menu.PASTA
+import com.myfamilypal.feature.menu.PIE
+import com.myfamilypal.feature.menu.PORRIDGE
+import com.myfamilypal.feature.menu.RICE_EGG
+import com.myfamilypal.feature.menu.SALAD
+import com.myfamilypal.feature.menu.SHAKE
+import com.myfamilypal.feature.menu.SOUP
+import com.myfamilypal.feature.menu.TOFU
+import com.myfamilypal.feature.menu.dayOf
+import com.myfamilypal.feature.menu.planOf
+import com.myfamilypal.feature.menu.domain.MenuChoice
+import com.myfamilypal.feature.menu.fake.FakeMenuPersona
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.ShoppingList
@@ -39,14 +56,14 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
 
     @Test
     fun captura() {
-        val s = MenuScreens(compose, MenuWorld(), Moldura.de(v))
+        val s = MenuScreens(compose, if (v.caso.id.startsWith("cardapio-montar-")) MenuWorld(FakeMenuPersona.Planning, ::PrototypeDays) else MenuWorld(), Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
     }
 
     companion object {
-        private fun semana(rf: String, id: String, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, true, roteiro = roteiro)
-        private fun interna(rf: String, id: String, comFoco: Boolean = false, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, false, comFoco, roteiro)
+        private fun semana(rf: String, id: String, espera: Long = 2_000, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, true, espera = espera, roteiro = roteiro)
+        private fun interna(rf: String, id: String, comFoco: Boolean = false, roteiro: MenuScreens.() -> Unit) = Caso(listOf(rf), id, 0, false, comFoco, roteiro = roteiro)
 
         /** "Gerando": the panel while the generator works (the fake answers at once, so the state is set directly). */
         @Suppress("UNCHECKED_CAST")
@@ -54,7 +71,24 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             val field = MenuWeekViewModel::class.java.getDeclaredField("_state").apply { isAccessible = true }
             val flow = field.get(this) as MutableStateFlow<Load<MenuWeekViewModel.State>>
             val ready = flow.value as Load.Ready<MenuWeekViewModel.State>
-            flow.value = Load.Ready(ready.value.copy(generating = true))
+            flow.value = Load.Ready(ready.value.copy(generatingWeek = ready.value.weekStart))
+        }
+
+        private fun montar(id: String, espera: Long = 2_000, rf: String = "RF-ALI-CARDAPIO-016", roteiro: MenuScreens.() -> Unit) =
+            Caso(listOf(rf), "cardapio-montar-$id", 0, false, espera = espera, roteiro = roteiro)
+
+        /** The prototype's seven days (`AUTO`), breakfast to dinner. */
+        private val semanaMontada = listOf(
+            listOf(BREAD, TOFU, SHAKE, OMELETTE), listOf(PORRIDGE, RICE_EGG, HUMMUS, OMELETTE), listOf(PANCAKE, PASTA, SHAKE, SOUP), listOf(BREAD, RICE_EGG, FRUIT, PIE),
+            listOf(PORRIDGE, TOFU, SHAKE, PIE), listOf(PANCAKE, SALAD, HUMMUS, SOUP), listOf(BREAD, PASTA, FRUIT, OMELETTE),
+        ).mapIndexed { i, dishes -> dayOf(NEXT_WEEK.plusDays(i.toLong()), dishes) }
+        private val segunda = semanaMontada[0]
+        private val terca = NEXT_WEEK.plusDays(1)
+
+        /** The plan as it was left, at the first day still to choose or at [dia]. */
+        private fun MenuScreens.montagem(escolhas: List<MenuChoice>, dia: Int? = null) = plan(resume = true, plan = planOf(escolhas)).also { vm ->
+            dia?.let(vm::goTo)
+            idle()
         }
 
         private val dia8 = LocalDate.of(2026, 12, 8)
@@ -80,8 +114,17 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
                 tap("Mais ações")
                 clickLast("Gerar cardápio")
             },
-            semana("RF-ALI-CARDAPIO-002", "cardapio-gerando") {
-                week(NEXT_WEEK).apply { loadExtras() }.gerando()
+            semana("RF-ALI-CARDAPIO-018", "cardapio-gerando", espera = 100) {
+                week(NEXT_WEEK).gerando()
+                idle()
+            },
+            // The first phrase is always the same; the next ones are drawn, so the capture comes before them.
+            semana("RF-ALI-CARDAPIO-018", "cardapio-gerando-demorado") {
+                week(NEXT_WEEK).gerando()
+                settle(15_000)
+            },
+            semana("RF-ALI-CARDAPIO-018", "cardapio-gerando-movimento-reduzido", espera = 100) {
+                week(NEXT_WEEK).gerando()
                 idle()
             },
             semana("RF-ALI-CARDAPIO-005", "cardapio-rascunho") {
@@ -114,6 +157,32 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             semana("RF-ALI-CARDAPIO-012", "cardapio-duplicar-semana") {
                 week(NEXT_WEEK)
                 click("Repetir uma semana")
+            },
+            semana("RF-ALI-CARDAPIO-019", "cardapio-mais-acoes") {
+                week()
+                tap("Mais ações")
+            },
+            semana("RF-ALI-CARDAPIO-019", "cardapio-limpar-dia") {
+                week()
+                tap("Mais ações")
+                click("Limpar sábado, 12")
+            },
+            semana("RF-ALI-CARDAPIO-019", "cardapio-dia-limpo") {
+                week()
+                tap("Mais ações")
+                click("Limpar sábado, 12")
+                click("Limpar o dia")
+            },
+            semana("RF-ALI-CARDAPIO-020", "cardapio-descartar") {
+                week()
+                tap("Mais ações")
+                click("Descartar o cardápio")
+            },
+            semana("RF-ALI-CARDAPIO-020", "cardapio-descartado") {
+                week()
+                tap("Mais ações")
+                click("Descartar o cardápio")
+                click("Descartar")
             },
             semana("RF-ALI-CARDAPIO-008", "cardapio-semana-passada") { week(LocalDate.of(2026, 11, 30)) },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },
@@ -151,6 +220,41 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
                 meal(dia8, Meal.Lunch)
                 click("Trocar a receita")
                 clickInPlace("Salada de grão-de-bico")
+            },
+            semana("RF-ALI-CARDAPIO-016", "cardapio-montar-continuar") {
+                world.withPlan(planOf(semanaMontada.take(2).flatten()))
+                week(NEXT_WEEK)
+            },
+            montar("inicio") { plan() },
+            montar("dia") { montagem(segunda.take(1)) },
+            montar("todas") {
+                montagem(segunda.take(1))
+                clickInPlace("Ver todas")
+            },
+            montar("dia-pronto") { montagem(segunda, dia = 0) },
+            montar("repetir") {
+                montagem(segunda, dia = 0)
+                tapInPlace("Repetir café da manhã em outros dias")
+                listOf("Terça, 15", "Quarta, 16", "Quinta, 17").forEach { clickLast(it) }
+            },
+            montar("copiar") {
+                montagem(segunda + MenuChoice(terca, Meal.Breakfast, PORRIDGE))
+                clickInPlace("Copiar de segunda")
+            },
+            montar("copiar-primeiro") {
+                montagem(segunda.take(1))
+                clickInPlace("Copiar de domingo, 13")
+            },
+            montar("copiado") { montagem(segunda + MenuChoice(terca, Meal.Breakfast, PORRIDGE) + MenuChoice(terca, Meal.Lunch, OMELETTE)) },
+            montar("completando", espera = 100, rf = "RF-ALI-CARDAPIO-018") {
+                montagem(segunda)
+                clickInPlace("Completar com o app")
+            },
+            montar("resumo") { montagem(semanaMontada.flatten()) },
+            montar("substituir") {
+                world.withDraft()
+                montagem(semanaMontada.flatten())
+                clickInPlace("Criar cardápio")
             },
             interna("RF-ALI-CARDAPIO-014", "cardapio-hoje-flexivel") {
                 world.withFlexible()

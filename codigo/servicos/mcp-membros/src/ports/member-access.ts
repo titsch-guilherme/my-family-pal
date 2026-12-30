@@ -8,7 +8,7 @@ export type Access =
       readonly timeZone?: string;
     }
   /** `ended`: the person or the team ended this connection, or it was signed in before the access was granted. */
-  | { readonly state: 'not_granted' | 'consent_required' | 'ended' };
+  | { readonly state: 'not_granted' | 'consent_required' | 'approval_required' | 'ended' };
 
 /** Asked on every call, never kept: taking the access away is worth on the next one (RNF-MCPMEM-SEG-001). */
 export interface MemberAccess {

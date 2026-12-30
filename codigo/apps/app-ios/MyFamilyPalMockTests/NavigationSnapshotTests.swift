@@ -107,7 +107,7 @@ import UIKit
     }
 
     /// SwiftUI only builds its accessibility elements when something asks for them, as the interface tests do.
-    private static func readable() {
+    static func readable() {
         let root = ProcessInfo.processInfo.environment["IPHONE_SIMULATOR_ROOT"] ?? ""
         guard let library = dlopen(root + "/usr/lib/libAccessibility.dylib", RTLD_NOW),
               let symbol = dlsym(library, "_AXSSetAutomationEnabled") else { return }
@@ -115,7 +115,7 @@ import UIKit
     }
 
     /// The element VoiceOver reads with this label, found in the window the way an assistive technology walks it.
-    private static func element(in root: NSObject, _ matches: (String) -> Bool) -> NSObject? {
+    static func element(in root: NSObject, _ matches: (String) -> Bool) -> NSObject? {
         if root.isAccessibilityElement, root.accessibilityTraits.contains(.button), let label = root.accessibilityLabel, matches(label) { return root }
         var children = (root.accessibilityElements ?? []).compactMap { $0 as? NSObject }
         if children.isEmpty {
@@ -174,6 +174,21 @@ import UIKit
     func navPersonalizar() async throws {
         let d = await app()
         try await capture("nav-personalizar") { CustomizeNavigationView(router: d.router) }
+    }
+
+    /// Marked and not saved yet, as in the prototype: "Salvar" is available.
+    @Test("[RF-INI-ATALHO-002] C01 personalizar-atalhos")
+    func personalizarAtalhos() async throws { try await shortcuts("personalizar-atalhos", ["nutrition/recipes", "health/measurements"]) }
+
+    @Test("[RF-INI-ATALHO-002] C02 personalizar-atalhos-limite")
+    func personalizarAtalhosLimite() async throws {
+        try await shortcuts("personalizar-atalhos-limite", ["nutrition/recipes", "health/measurements", "health/workouts", "nutrition/diary"])
+    }
+
+    private func shortcuts(_ id: String, _ picked: [String]) async throws {
+        let d = await app()
+        let screen = CustomizeNavigationView(router: d.router)
+        try await capture(id) { screen } after: { _ = Task { try await screen.pick(picked) } }
     }
 
     /// Saved: the destination behind says so, with the new order in the bar.

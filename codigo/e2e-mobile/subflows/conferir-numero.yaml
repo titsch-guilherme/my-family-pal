@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "conferir um número já preenchido"
+---
+# No iPhone, enquanto a tela se move com o teclado, o apagar de um campo pode cair no vizinho e esvaziar o que já estava
+# certo. Vem depois do último número de uma sequência: lê o campo e, se o valor não é o digitado, preenche de novo. No
+# Android não faz nada.
+# env: CAMPO (em regex) e VALOR.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: ${CAMPO}
+          direction: UP
+      - copyTextFrom:
+          text: ${CAMPO}
+      - repeat:
+          times: 2
+          while:
+            true: ${maestro.copiedText.replace(/\./g, '') != VALOR.replace(/\./g, '')}
+          commands:
+            - runFlow: preencher-numero.yaml
+            - runFlow: conferir-teclado-fechado.yaml
+            - scrollUntilVisible:
+                element: ${CAMPO}
+                direction: UP
+            - copyTextFrom:
+                text: ${CAMPO}

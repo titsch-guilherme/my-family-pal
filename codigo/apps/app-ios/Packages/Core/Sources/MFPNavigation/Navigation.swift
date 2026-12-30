@@ -47,10 +47,18 @@ public enum Route: Hashable, Sendable {
     case recipesOfGroup(meal: String)
     /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
     case memberTargets(memberId: String)
+    /// Diário on a member (each ring of the Home's family diary, RF-INI-PAINEL-002).
+    case memberDiary(memberId: String)
+    /// Cardápio on today ("Cardápio de hoje" of the Home, RF-INI-PAINEL-003).
+    case menuToday
     case workouts
+    /// Treinos on the workout in progress ("Voltar ao treino" of the Home, RF-INI-PAINEL-004).
+    case workoutInProgress(workoutId: String?)
     /// Summary of a workout already saved, "Abrir resumo" of the assistant (RF-SAU-EXECUCAO-017).
     case savedWorkoutSummary(sessionId: String)
     case goals
+    /// Creating one's own goal, over Objetivos (the guide of a new family and the empty widget of the Home, RF-INI-PASSOS-004 C04).
+    case goalCreate
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).
     case measurements
     /// Customize navigation (RF-APP-NAV-010), next to the preferences of the own profile.

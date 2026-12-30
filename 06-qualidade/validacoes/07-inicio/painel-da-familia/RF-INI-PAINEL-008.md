@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/his
 afeta: [app-android, app-ios, web-app, servico-saude]
 rf: RF-INI-PAINEL-008
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Validação — RF-INI-PAINEL-008 Sequência de dias completos
@@ -61,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Sequência em andamento | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Sequência em andamento | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Sequência em andamento | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Sequência em andamento | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sequência cresce no dia feito | and, ios, web |  |  |  |  |  |
 | C02 Sequência cresce no dia feito | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Sequência cresce no dia feito | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/textos-do-painel.test.ts` | Local (Vitest) | E4 | passou |
@@ -70,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sequência cresce no dia feito | ali | — | N/A — acontece no app | — | — | — |
 | C02 Sequência cresce no dia feito | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 Sequência cresce no dia feito | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/02-painel-da-familia.yaml` | dev | E14 | passou |
+| C02 Sequência cresce no dia feito | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C03 Dia perdido zera a sequência | and, ios, web |  |  |  |  |  |
 | C03 Dia perdido zera a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Dia perdido zera a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/textos-do-painel.test.ts` | Local (Vitest) | E4 | passou |
@@ -78,22 +80,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Dia perdido zera a sequência | ali | — | N/A — acontece no app | — | — | — |
 | C03 Dia perdido zera a sequência | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Dia perdido zera a sequência | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 Dia perdido zera a sequência | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Dia perdido zera a sequência | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C04 A semana da família | and, ios, web |  |  |  |  |  |
 | C04 A semana da família | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C04 A semana da família | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 A semana da família | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
 | C04 A semana da família | ali | — | N/A — acontece no app | — | — | — |
 | C04 A semana da família | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C04 A semana da família | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C05 Registro atrasado refaz a sequência | and, ios, web |  |  |  |  |  |
 | C05 Registro atrasado refaz a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C05 Registro atrasado refaz a sequência | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Registro atrasado refaz a sequência | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Registro atrasado refaz a sequência | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C05 Registro atrasado refaz a sequência | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C06 Mudar o plano não muda os dias passados | and, ios, web |  |  |  |  |  |
 | C06 Mudar o plano não muda os dias passados | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C06 Mudar o plano não muda os dias passados | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/plan-log.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Mudar o plano não muda os dias passados | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Mudar o plano não muda os dias passados | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C06 Mudar o plano não muda os dias passados | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C07 O recorde é o maior entre os aparelhos | and, ios, web |  |  |  |  |  |
 | C07 O recorde é o maior entre os aparelhos | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C07 O recorde é o maior entre os aparelhos | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
@@ -103,6 +110,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 O recorde é o maior entre os aparelhos | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MemberPreferencesStoreTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C07 O recorde é o maior entre os aparelhos | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C07 O recorde é o maior entre os aparelhos | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeViewModelTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C07 O recorde é o maior entre os aparelhos | ios | unitário | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C07 O recorde é o maior entre os aparelhos | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelRulesTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C07 O recorde é o maior entre os aparelhos | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C08 Falha não quebra a sequência | and, ios, web |  |  |  |  |  |
 | C08 Falha não quebra a sequência | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E4 | passou |
 | C08 Falha não quebra a sequência | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
@@ -110,6 +120,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Falha não quebra a sequência | ali | — | N/A — acontece no app | — | — | — |
 | C08 Falha não quebra a sequência | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelStateTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C08 Falha não quebra a sequência | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomePanelTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C08 Falha não quebra a sequência | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/PanelStateTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C08 Falha não quebra a sequência | ios | mockado (ViewInspector + modelo, adaptadores simulados) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomePanelTests.swift` | Local (swift test, macOS) | E16 | passou |
 
 ## 2. Execuções
 
@@ -131,6 +143,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-26 | `215938f155` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E13 | 2026-12-26 | `783ffa472f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E14 | 2026-12-27 | `dd9a89ca10` | dev | passou | PR titsch-guilherme/my-family-pal#941; jornada 07/02 do Android no emulador do MacBook Air, com o app de dev do PR |
+| E15 | 2026-12-27 | `951ce7b6a5` | Local (swift test, macOS) | passou | branch `claude/project-thread-b7bvto`, PR a abrir; Home 141 e Core 172 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E16 | 2026-12-28 | `f9fece1223` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#993; Home 153 e Core 193 (em `4cb0b614da`, sem mudança no Core desde então) testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 

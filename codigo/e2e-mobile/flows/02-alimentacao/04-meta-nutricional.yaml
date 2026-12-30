@@ -63,6 +63,7 @@ onFlowComplete:
     visible: "Alterar meta"
     timeout: 15000
 
+# No iPhone, conferir-teclado-fechado vem depois de cada número: com o teclado ainda aberto, o próximo toque cai em outro campo.
 # Em branco não salva e diz o erro; acima do limite também (MACRO-001 C03).
 - tapOn: "Salvar"
 - extendedWaitUntil:
@@ -73,6 +74,11 @@ onFlowComplete:
     env:
       CAMPO: "Proteína, g"
       VALOR: "900"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Use gramas inteiros: .*"
@@ -86,15 +92,40 @@ onFlowComplete:
       CAMPO: "Carboidrato, g"
       VALOR: "300"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, g"
       VALOR: "160"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Gordura, g"
       VALOR: "70"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+      - runFlow:
+          file: ../../subflows/conferir-numero.yaml
+          env:
+            CAMPO: "Carboidrato, g"
+            VALOR: "300"
+      - runFlow:
+          file: ../../subflows/conferir-numero.yaml
+          env:
+            CAMPO: "Proteína, g"
+            VALOR: "160"
 - assertVisible: "Total: 2.470 kcal.*"
 - tapOn: "Salvar"
 - extendedWaitUntil:
@@ -133,20 +164,52 @@ onFlowComplete:
       CAMPO: "Calorias por dia, kcal"
       VALOR: "2000"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Carboidrato, %"
       VALOR: "50"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+# No iPhone o teclado pode voltar sozinho e levar o toque num campo ao "Salvar": a gordura muda antes da proteína, para a soma só
+# fechar 100% no último campo, e um toque perdido não salva a meta pela metade.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Gordura, %"
+            VALOR: "30"
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, %"
       VALOR: "25"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Gordura, %"
       VALOR: "30"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - assertVisible: "Ajuste para somar 100%"
 # O anel mostra a soma, e "Salvar" fica desativado (MACRO-009 C02).
 - runFlow:
@@ -171,6 +234,21 @@ onFlowComplete:
     env:
       CAMPO: "Proteína, %"
       VALOR: "20"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+      - runFlow:
+          file: ../../subflows/conferir-numero.yaml
+          env:
+            CAMPO: "Carboidrato, %"
+            VALOR: "50"
+      - runFlow:
+          file: ../../subflows/conferir-numero.yaml
+          env:
+            CAMPO: "Gordura, %"
+            VALOR: "30"
 - assertVisible: "Soma 100%. Em gramas: 250 g · 100 g · 67 g."
 - tapOn: "Salvar"
 - extendedWaitUntil:
@@ -192,6 +270,11 @@ onFlowComplete:
     env:
       CAMPO: "Calorias por dia, kcal"
       VALOR: "1800"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - assertVisible: "50"
 - assertVisible: "20"
 - assertVisible: "30"
@@ -214,15 +297,41 @@ onFlowComplete:
       CAMPO: "Carboidrato, %"
       VALOR: "40"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+# De novo no iPhone, a soma só fecha 100% no último campo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Gordura, %"
+            VALOR: "25"
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, %"
       VALOR: "30"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Gordura, %"
       VALOR: "30"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - scrollUntilVisible:
     element: "Restaurar a distribuição do objetivo.*"
     direction: DOWN
@@ -409,15 +518,30 @@ onFlowComplete:
       CAMPO: "Carboidrato, g"
       VALOR: ""
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Gordura, g"
       VALOR: ""
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, g"
       VALOR: "160"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Meta diária"

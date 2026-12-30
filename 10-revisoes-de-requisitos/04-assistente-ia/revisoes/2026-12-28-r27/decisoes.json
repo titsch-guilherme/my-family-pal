@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-28-r27",
+  "gerado_em": "2026-12-28T18:16:34",
+  "exportado_em": "2026-12-28T18:15:59Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado em 2026-12-28 18:15 UTC, na thread 'Implementar o MCP para membros', no cartão 'Aprova o plano para aceitar qualquer app de IA no MCP?' ('Aprovar o plano todo'), que dizia: as 24 h contam do login e o login mostra também e-mail e senha. Ele aprovou o plano, publicado em página; a redação das frases é da thread. O ADR-0093 foi aprovado no mesmo cartão (DEC-2461).",
+  "itens": {
+    "RF:RF-IA-MCP-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9f9e03418bf057c1",
+      "tipo": "RF",
+      "id": "RF-IA-MCP-010",
+      "titulo": "Permitir cada cliente de IA na primeira conexão"
+    },
+    "CAP:acesso-por-mcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6dcdf5e46164921d",
+      "tipo": "CAP",
+      "id": "CAP-IA-MCP",
+      "titulo": "acesso-por-mcp"
+    }
+  }
+}

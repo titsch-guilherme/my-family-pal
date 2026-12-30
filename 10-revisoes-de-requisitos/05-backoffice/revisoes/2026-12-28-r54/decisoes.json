@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-28-r54",
+  "gerado_em": "2026-12-28T12:03:03",
+  "exportado_em": "2026-12-28T12:01:57Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da thread \"Fechar o MCP do backoffice\", em 2026-12-28 12:01 UTC (\"Aprovar os três ajustes\").",
+  "itens": {
+    "CT:RF-BKO-ACESSO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cfbfef15e527137b",
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-003 · casos de teste",
+      "titulo": "Um login para o frontend, a API e o MCP"
+    },
+    "CT:RF-BKO-MCP-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2d4f6bb937dae636",
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-001 · casos de teste",
+      "titulo": "Conectar um cliente MCP com o login do operador"
+    }
+  }
+}

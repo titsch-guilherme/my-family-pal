@@ -5,7 +5,7 @@ import { AgentControls } from '../src/adapters/outbound/functions/agent-controls
 import { IdentityMemberAccess } from '../src/adapters/outbound/functions/identity-member-access.ts';
 import { IdentityServiceTokens } from '../src/adapters/outbound/functions/identity-service-tokens.ts';
 
-const CONNECTION = { personId: 'u-1', connectionId: 'J1', clientName: 'Claude', signedInAt: new Date('2026-12-28T15:00:00.000Z') };
+const CONNECTION = { personId: 'u-1', connectionId: 'J1', clientId: 'https://claude.ai/c', clientName: 'Claude', clientSite: 'claude.ai', signedInAt: new Date('2026-12-28T15:00:00.000Z') };
 
 const asking = (answer: unknown, FunctionError?: string) => {
   const sent: InvokeCommand['input'][] = [];
@@ -18,10 +18,10 @@ describe('the access, asked to the family service', () => {
     const { sent, access } = asking({ state: 'granted', familyId: 'f1', timeZone: 'America/Manaus' });
     expect(await access.check(CONNECTION)).toEqual({ state: 'granted', familyId: 'f1', timeZone: 'America/Manaus' });
     expect(sent.map(({ FunctionName }) => FunctionName)).toEqual(['the-gate']);
-    expect(JSON.parse(Buffer.from(sent[0]?.Payload as Uint8Array).toString())).toEqual({ userId: 'u-1', connectionId: 'J1', clientName: 'Claude', signedInAt: 1_798_470_000 });
+    expect(JSON.parse(Buffer.from(sent[0]?.Payload as Uint8Array).toString())).toEqual({ userId: 'u-1', connectionId: 'J1', clientId: 'https://claude.ai/c', clientName: 'Claude', site: 'claude.ai', signedInAt: 1_798_470_000 });
   });
 
-  it.each(['not_granted', 'consent_required', 'ended'] as const)('gives back %s', async (state) => {
+  it.each(['not_granted', 'consent_required', 'approval_required', 'ended'] as const)('gives back %s', async (state) => {
     expect(await asking({ state }).access.check(CONNECTION)).toEqual({ state });
   });
 
@@ -44,7 +44,7 @@ describe('the token for the services, from the family service', () => {
     const { sent, tokens } = asking({ token: 'a.b.c' });
     expect(await tokens.issue(CONNECTION, {})).toBe('a.b.c');
     expect(await tokens.issue(CONNECTION, { writes: 'nutrition' })).toBe('a.b.c');
-    const login = { userId: 'u-1', connectionId: 'J1', clientName: 'Claude', signedInAt: 1_798_470_000 };
+    const login = { userId: 'u-1', connectionId: 'J1', clientId: 'https://claude.ai/c', clientName: 'Claude', site: 'claude.ai', signedInAt: 1_798_470_000 };
     expect(sent.map(question)).toEqual([login, { ...login, writes: 'nutrition' }]);
     expect(sent.map(({ FunctionName }) => FunctionName)).toEqual(['the-issuer', 'the-issuer']);
   });

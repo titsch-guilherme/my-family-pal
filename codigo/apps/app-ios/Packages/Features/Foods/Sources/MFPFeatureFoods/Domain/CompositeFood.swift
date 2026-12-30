@@ -7,10 +7,13 @@ import Foundation
 public struct FoodIngredient: Equatable, Sendable, Identifiable {
     public let foodId: String, measureId: String, name: String, measureName: String, quantity: Double, values: Macros
     public let baseAmount: Double, liquid: Bool
+    /// Only in a recipe: the menu may change its amount for each member (RN-ALI-RECEITA-014).
+    public let flexible: Bool
     public var id: String { foodId }
-    public init(foodId: String, measureId: String, name: String, measureName: String, quantity: Double, values: Macros, baseAmount: Double, liquid: Bool = false) {
+    public init(foodId: String, measureId: String, name: String, measureName: String, quantity: Double, values: Macros, baseAmount: Double, liquid: Bool = false,
+                flexible: Bool = false) {
         self.foodId = foodId; self.measureId = measureId; self.name = name; self.measureName = measureName; self.quantity = quantity
-        self.values = values; self.baseAmount = baseAmount; self.liquid = liquid
+        self.values = values; self.baseAmount = baseAmount; self.liquid = liquid; self.flexible = flexible
     }
 }
 

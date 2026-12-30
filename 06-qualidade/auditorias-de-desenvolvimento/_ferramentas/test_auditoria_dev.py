@@ -123,6 +123,13 @@ class FaltaDaDecisaoTest(unittest.TestCase):
         self.assertEqual(regras["adiamentos"], {})
         self.assertEqual(len(regras["erros"]), 1)
 
+    def test_a_screen_replaced_on_every_platform_is_not_charged(self):
+        cfg = {"telas_por_plataforma": [{"tela": "Old", "plataformas": [], "decisao": "DEC-1"}, {"tela": "NoList", "decisao": "DEC-1"}]}
+        with mock.patch.object(ad, "config", return_value=cfg), mock.patch.object(ad, "decisoes_registradas", return_value={"DEC-1"}):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(list(regras["telas"]), ["Old"])
+        self.assertEqual(len(regras["erros"]), 1)
+
 
 class CaptureScriptChargeTest(unittest.TestCase):
     """`pronto` asks for a capture item per RF, screen and platform, unless a decision waives it."""

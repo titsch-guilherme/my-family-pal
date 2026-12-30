@@ -7,8 +7,6 @@ export interface Config {
   readonly apiBaseUrl: string;
   /** Families' pool of the environment. */
   readonly userPoolId: string;
-  /** Accepted AI clients: address of the document of each one, and its name. */
-  readonly clients: Readonly<Record<string, string>>;
   /** App client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
   readonly testClientId: string | undefined;
   readonly port: number;
@@ -23,15 +21,7 @@ const LOCAL_DEFAULTS = {
   RESOURCE_URL: 'http://localhost:4030/mcp',
   API_BASE_URL: 'http://127.0.0.1:4000',
   USER_POOL_ID: 'us-east-1_local',
-  MCP_CLIENTS: '{"https://claude.ai/oauth/mcp-oauth-client-metadata":"Claude"}',
 } as const;
-
-const clientsFrom = (text: string): Readonly<Record<string, string>> => {
-  const clients = JSON.parse(text) as Record<string, unknown>;
-  const entries = Object.entries(clients);
-  if (entries.length === 0 || entries.some(([id, name]) => !id || typeof name !== 'string' || !name)) throw new Error('MCP_CLIENTS needs the name of each accepted client.');
-  return clients as Record<string, string>;
-};
 
 /** Reads the environment configuration (Lambda variables set in IaC) and refuses dangerous combinations. */
 export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): Config => {
@@ -49,7 +39,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     resourceUrl: read('RESOURCE_URL'),
     apiBaseUrl: read('API_BASE_URL'),
     userPoolId: read('USER_POOL_ID'),
-    clients: { ...clientsFrom(read('MCP_CLIENTS')), ...(testClientId ? { [testClientId]: 'E2E' } : {}) },
     testClientId,
     port: Number(vars.PORT ?? 4030),
     version: vars.SERVICE_VERSION ?? 'dev',

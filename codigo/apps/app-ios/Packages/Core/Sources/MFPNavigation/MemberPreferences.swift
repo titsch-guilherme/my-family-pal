@@ -149,6 +149,8 @@ public struct MemberPreferences: Codable, Equatable, Sendable {
     public var language: Timed<AppLanguage?>?
     /// Units of the account (RF-IDF-MEMBRO-012); `nil` value = the default of the language.
     public var units: Timed<UnitChoice?>?
+    /// Record of the Home's streak, in days (RN-INI-PAINEL-009): the largest value stays, not the latest (INI-P-21).
+    public var homeBestStreak: Timed<Int>?
     /// Rest end sound of the account (RF-SAU-EXECUCAO-014); `nil` value = Classic.
     public var restSound: Timed<RestSound?>?
     /// Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`).
@@ -156,10 +158,10 @@ public struct MemberPreferences: Codable, Equatable, Sendable {
 
     public init(navigationOrder: Timed<[String]?>? = nil, homeShortcuts: Timed<[String]?>? = nil,
                 firstStepsDismissed: Timed<Bool>? = nil, language: Timed<AppLanguage?>? = nil, units: Timed<UnitChoice?>? = nil,
-                restSound: Timed<RestSound?>? = nil, dismissedNotices: [DismissedNotice] = []) {
+                homeBestStreak: Timed<Int>? = nil, restSound: Timed<RestSound?>? = nil, dismissedNotices: [DismissedNotice] = []) {
         self.navigationOrder = navigationOrder; self.homeShortcuts = homeShortcuts
         self.firstStepsDismissed = firstStepsDismissed; self.language = language; self.units = units
-        self.restSound = restSound; self.dismissedNotices = dismissedNotices
+        self.homeBestStreak = homeBestStreak; self.restSound = restSound; self.dismissedNotices = dismissedNotices
     }
 
     public func isDismissed(_ key: String) -> Bool { dismissedNotices.contains { $0.key == key } }
@@ -176,13 +178,15 @@ public struct MemberPreferences: Codable, Equatable, Sendable {
                                  homeShortcuts: newer(homeShortcuts, update.homeShortcuts),
                                  firstStepsDismissed: newer(firstStepsDismissed, update.firstStepsDismissed),
                                  language: newer(language, update.language), units: newer(units, update.units),
-                                 restSound: newer(restSound, update.restSound), dismissedNotices: dismissed)
+                                 homeBestStreak: largest(homeBestStreak, update.homeBestStreak), restSound: newer(restSound, update.restSound),
+                                 dismissedNotices: dismissed)
     }
 
     /// These preferences as an update (each field with its own time).
     var asUpdate: PreferencesUpdate {
         PreferencesUpdate(navigationOrder: navigationOrder, homeShortcuts: homeShortcuts, firstStepsDismissed: firstStepsDismissed,
-                          language: language, units: units, restSound: restSound, notices: dismissedNotices.map { NoticeChange(key: $0.key, dismissed: true, updatedAt: $0.dismissedAt) })
+                          language: language, units: units, homeBestStreak: homeBestStreak, restSound: restSound,
+                          notices: dismissedNotices.map { NoticeChange(key: $0.key, dismissed: true, updatedAt: $0.dismissedAt) })
     }
 }
 
@@ -199,15 +203,16 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
     public var firstStepsDismissed: Timed<Bool>?
     public var language: Timed<AppLanguage?>?
     public var units: Timed<UnitChoice?>?
+    public var homeBestStreak: Timed<Int>?
     public var restSound: Timed<RestSound?>?
     public var notices: [NoticeChange]
 
     public init(navigationOrder: Timed<[String]?>? = nil, homeShortcuts: Timed<[String]?>? = nil,
                 firstStepsDismissed: Timed<Bool>? = nil, language: Timed<AppLanguage?>? = nil, units: Timed<UnitChoice?>? = nil,
-                restSound: Timed<RestSound?>? = nil, notices: [NoticeChange] = []) {
+                homeBestStreak: Timed<Int>? = nil, restSound: Timed<RestSound?>? = nil, notices: [NoticeChange] = []) {
         self.navigationOrder = navigationOrder; self.homeShortcuts = homeShortcuts
         self.firstStepsDismissed = firstStepsDismissed; self.language = language; self.units = units
-        self.restSound = restSound; self.notices = notices
+        self.homeBestStreak = homeBestStreak; self.restSound = restSound; self.notices = notices
     }
 
     /// The later update wins per field and per notice key.
@@ -218,7 +223,7 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
                                  homeShortcuts: later.homeShortcuts ?? homeShortcuts,
                                  firstStepsDismissed: later.firstStepsDismissed ?? firstStepsDismissed,
                                  language: later.language ?? language, units: later.units ?? units,
-                                 restSound: later.restSound ?? restSound, notices: notices)
+                                 homeBestStreak: largest(homeBestStreak, later.homeBestStreak), restSound: later.restSound ?? restSound, notices: notices)
     }
 
     /// What of this update the service's read does not show yet: each field (and notice) newer than in `remote`;
@@ -234,11 +239,12 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
             return n.dismissed ? there.map { millis($0.dismissedAt) < millis(n.updatedAt) } ?? true
                                : there.map { millis($0.dismissedAt) < millis(n.updatedAt) } ?? false
         }
+        let record = homeBestStreak.flatMap { $0.value > remote.homeBestStreak?.value ?? 0 ? $0 : nil }
         let rest = PreferencesUpdate(navigationOrder: ahead(navigationOrder, remote.navigationOrder),
                                      homeShortcuts: ahead(homeShortcuts, remote.homeShortcuts),
                                      firstStepsDismissed: ahead(firstStepsDismissed, remote.firstStepsDismissed),
                                      language: ahead(language, remote.language), units: ahead(units, remote.units),
-                                     restSound: ahead(restSound, remote.restSound), notices: left)
+                                     homeBestStreak: record, restSound: ahead(restSound, remote.restSound), notices: left)
         return rest == PreferencesUpdate() ? nil : rest
     }
 }
@@ -279,6 +285,12 @@ private func newer<T>(_ a: Timed<T>?, _ b: Timed<T>?) -> Timed<T>? {
     guard let a else { return b }
     guard let b else { return a }
     return millis(b.updatedAt) >= millis(a.updatedAt) ? b : a  // a tie goes to the update (two changes in the same instant)
+}
+
+private func largest(_ a: Timed<Int>?, _ b: Timed<Int>?) -> Timed<Int>? {
+    guard let a else { return b }
+    guard let b else { return a }
+    return b.value > a.value ? b : a
 }
 
 /// The member's preferences on this device: one per signed-in member (the app sets the backend on sign-in and clears it
@@ -345,7 +357,8 @@ public final class MemberPreferencesStore {
     @discardableResult
     public func update(navigationOrder: Change<[String]?> = .keep, homeShortcuts: Change<[String]?> = .keep,
                        firstStepsDismissed: Bool? = nil, language: Change<AppLanguage?> = .keep, units: Change<UnitChoice?> = .keep,
-                       restSound: Change<RestSound?> = .keep, dismissNotice: String? = nil, restoreNotice: String? = nil) -> Task<Void, Never> {
+                       homeBestStreak: Int? = nil, restSound: Change<RestSound?> = .keep, dismissNotice: String? = nil,
+                       restoreNotice: String? = nil) -> Task<Void, Never> {
         let at = isoFractional.format(now())
         var update = PreferencesUpdate()
         if case .set(let value) = navigationOrder { update.navigationOrder = Timed(value, at: at) }
@@ -353,6 +366,7 @@ public final class MemberPreferencesStore {
         if let firstStepsDismissed { update.firstStepsDismissed = Timed(firstStepsDismissed, at: at) }
         if case .set(let value) = language { update.language = Timed(value, at: at) }
         if case .set(let value) = units { update.units = Timed(value, at: at) }
+        if let homeBestStreak { update.homeBestStreak = Timed(homeBestStreak, at: at) }
         if case .set(let value) = restSound { update.restSound = Timed(value, at: at) }
         if let dismissNotice { update.notices.append(NoticeChange(key: dismissNotice, dismissed: true, updatedAt: at)) }
         if let restoreNotice { update.notices.append(NoticeChange(key: restoreNotice, dismissed: false, updatedAt: at)) }

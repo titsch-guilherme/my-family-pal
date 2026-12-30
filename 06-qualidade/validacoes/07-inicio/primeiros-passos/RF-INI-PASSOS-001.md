@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/hist
 afeta: [web-app]
 rf: RF-INI-PASSOS-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Validação — RF-INI-PASSOS-001 Sugerir os primeiros passos
@@ -52,19 +52,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Família recém-criada | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C01 Família recém-criada | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
-| C01 Família recém-criada | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Família recém-criada | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/Adr0078FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C01 Família recém-criada | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Família recém-criada | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E7 | passou |
+| C01 Família recém-criada | ios | — | N/A — o painel substituiu a tela `Inicio` no iPhone (INI-P-25, DEC-319) | — | — | — |
 | C02 Cada passo leva à tela certa | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C02 Cada passo leva à tela certa | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
-| C02 Cada passo leva à tela certa | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Cada passo leva à tela certa | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E7 | passou |
+| C02 Cada passo leva à tela certa | ios | — | N/A — o painel substituiu a tela `Inicio` no iPhone (INI-P-25, DEC-319) | — | — | — |
 | C03 Membro que entra numa família já organizada | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C03 Membro que entra numa família já organizada | and | — | N/A — o painel substituiu a tela `Inicio` no Android (INI-P-25, DEC-319) | — | — | — |
-| C03 Membro que entra numa família já organizada | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Membro que entra numa família já organizada | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C03 Membro que entra numa família já organizada | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E7 | passou |
+| C03 Membro que entra numa família já organizada | ios | — | N/A — o painel substituiu a tela `Inicio` no iPhone (INI-P-25, DEC-319) | — | — | — |
 
 ## 2. Execuções
 

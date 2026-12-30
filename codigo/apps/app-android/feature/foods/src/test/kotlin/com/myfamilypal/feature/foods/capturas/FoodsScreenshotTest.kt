@@ -1,22 +1,30 @@
 package com.myfamilypal.feature.foods.capturas
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
-import com.myfamilypal.feature.foods.domain.Macros
-import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
-import com.myfamilypal.feature.foods.latte
-import com.myfamilypal.feature.foods.pot
 import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
+import com.myfamilypal.feature.foods.createLatte
+import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.domain.IngredientAmount
+import com.myfamilypal.feature.foods.domain.LogItem
+import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.RecipeHit
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.fake.FakePersona
+import com.myfamilypal.feature.foods.latte
 import com.myfamilypal.feature.foods.noTarget
-import com.myfamilypal.feature.foods.staleTarget
 import com.myfamilypal.feature.foods.openFood
 import com.myfamilypal.feature.foods.openReader
+import com.myfamilypal.feature.foods.pot
+import com.myfamilypal.feature.foods.staleTarget
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -52,7 +60,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             "alimentos-detalhe-dependente", "diario-lia-propria" -> FakePersona.Dependent
             else -> FakePersona.Adult
         }
-        val s = FoodsScreens(compose, FoodsWorld(persona), Moldura.de(v))
+        val s = FoodsScreens(compose, FoodsWorld(persona) { if (v.caso.id == "adicionar-alimento-receita") plainRecipes(it) else it }, Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
     }
@@ -94,6 +102,38 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             add(meal = "afternoon_snack")
             tap("Escolher Iogurte natural integral")
             tap("Escolher Granola")
+        }
+
+        /** The curry of the `receita` prototype, whose ingredients are not flexible (RF-ALI-DIARIO-019 C05). */
+        private fun plainRecipes(real: FoodsGateway) = object : FoodsGateway by real {
+            override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeHit> = when (val r = real.getRecipe(familyId, recipeId)) {
+                is MfpResult.Success -> MfpResult.Success(r.value.copy(ingredients = r.value.ingredients.map { it.copy(flexible = false) }))
+                is MfpResult.Failure -> r
+            }
+        }
+
+        /** The day of the flexible lunch (prototype `antesDoAlmoco`): only the breakfast, whose coffee is the composite food. */
+        private fun FoodsScreens.antesDoAlmoco() = runBlocking {
+            val day = world.state.diary
+            day.beforeLunch()
+            val coffee = world.gateway.createLatte()
+            world.gateway.logFood("f", "guilherme", DIARY_TODAY, Meal.Breakfast, listOf(LogItem.Food(coffee, quantity = 1.0)))
+            val made = day.entries.last()
+            day.entries = day.entries.dropLast(1).map { if (it.entry.entryId == "registro-003") made.copy(entry = made.entry.copy(measureName = "xícara", baseAmount = 210.0, recordedAt = it.entry.recordedAt)) else it }
+        }
+
+        private fun FoodsScreens.almocoRegistrado(vararg changes: IngredientAmount) {
+            antesDoAlmoco()
+            runBlocking { world.gateway.logPlannedMeal("f", "guilherme", DIARY_TODAY, Meal.Lunch, ingredientAmounts = changes.toList()) }
+            val day = world.state.diary
+            day.entries = day.entries.dropLast(1) + day.entries.last().let { it.copy(entry = it.entry.copy(recordedAt = "2026-12-12T12:40:00Z")) }
+            diary()
+        }
+
+        private fun FoodsScreens.registrarAlmoco() {
+            antesDoAlmoco()
+            diary()
+            click("Comi o planejado")
         }
 
         val casos: List<Caso<FoodsScreens>> = listOf(
@@ -144,6 +184,38 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Buscar alimento ou receita", "arroz")
                 click("Arroz branco cozido")
                 top()
+            },
+            diario("RF-ALI-DIARIO-019", "diario-registrar-flexivel") {
+                registrarAlmoco()
+                top()
+            },
+            diario("RF-ALI-DIARIO-019", "diario-registrar-outros") {
+                registrarAlmoco()
+                click("Outros ingredientes")
+                top()
+            },
+            diario("RF-ALI-DIARIO-019", "diario-registrar-sem-ingrediente") {
+                registrarAlmoco()
+                click("Outros ingredientes")
+                click("Creme de leite")
+                top()
+            },
+            diario("RF-ALI-DIARIO-018", "diario-ingredientes") {
+                almocoRegistrado()
+                scrollToMiddle("Peito de frango")
+            },
+            diario("RF-ALI-DIARIO-018", "diario-ingredientes-abertos") {
+                almocoRegistrado()
+                tap("Frango ao curry com arroz: Mais 3 ingredientes")
+                scrollToMiddle("Cebola")
+            },
+            diario("RF-ALI-DIARIO-019", "diario-ingredientes-sem-um") {
+                almocoRegistrado(IngredientAmount("alimento-creme-de-leite", 0.0))
+                scrollToMiddle("Leite de coco")
+            },
+            diario("RF-ALI-DIARIO-019", "diario-editar-flexivel", abas = false) {
+                almocoRegistrado(IngredientAmount("alimento-arroz-branco-cru", 60.0))
+                editEntry(world.state.diary.entries.last().entry.entryId)
             },
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
                 diary()
@@ -243,6 +315,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Quanto?", "6,8")
             },
             adicionar("RF-ALI-DIARIO-005", "adicionar-alimento-receita") { add(meal = "afternoon_snack", recipe = CURRY) },
+            adicionar("RF-ALI-DIARIO-019", "adicionar-alimento-receita-flexivel") {
+                antesDoAlmoco()
+                add(meal = "afternoon_snack", recipe = CURRY)
+            },
             adicionar("RF-ALI-RESTRICAO-005", "adicionar-alimento-aviso") {
                 add(meal = "afternoon_snack")
                 openFood("iogurte", "Iogurte natural integral")

@@ -41,6 +41,8 @@ import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.menu.adapters.inbound.MenuChanges
 import com.myfamilypal.feature.menu.adapters.inbound.MenuMealRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuMealViewModel
+import com.myfamilypal.feature.menu.adapters.inbound.MenuPlanRoute
+import com.myfamilypal.feature.menu.adapters.inbound.MenuPlanViewModel
 import com.myfamilypal.feature.menu.adapters.inbound.MenuRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuTodayRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuTodayViewModel
@@ -49,9 +51,13 @@ import com.myfamilypal.feature.menu.adapters.inbound.ShoppingRoute
 import com.myfamilypal.feature.menu.adapters.inbound.ShoppingViewModel
 import com.myfamilypal.feature.menu.application.MenuUseCases
 import com.myfamilypal.feature.menu.application.ShoppingUseCases
+import com.myfamilypal.feature.menu.domain.MenuChoice
 import com.myfamilypal.feature.menu.domain.MenuClock
+import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuMeal
+import com.myfamilypal.feature.menu.domain.MenuPlan
+import com.myfamilypal.feature.menu.domain.MenuPlans
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.ShoppingSnapshot
 import com.myfamilypal.feature.menu.domain.ShoppingSnapshots
@@ -92,7 +98,10 @@ class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (Menu
     val state = FakeMenuState(persona)
     val gateway = FakeMenuGateway(state)
     private val served = service(gateway)
-    val useCases = MenuUseCases(served, MenuClock { FAKE_MENU_TODAY })
+
+    /** What was planned step by step, as kept on the device. */
+    val plans = MemoryMenuPlans()
+    val useCases = MenuUseCases(served, plans, MenuClock { FAKE_MENU_TODAY })
     val changes = MenuChanges()
     val navigator = RecordingNavigator()
 
@@ -110,11 +119,45 @@ class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (Menu
     /** Marina's target is met today (the web's `targetMet` persona). */
     fun withTargetMet() = apply { state.withTargetMet() }
 
+    /** A menu left half made on this device. */
+    fun withPlan(plan: MenuPlan) = apply { plans.stored[plan.weekStart] = plan }
+    fun kept(weekStart: LocalDate = NEXT_WEEK) = plans.stored[weekStart]
+
     fun menu(weekStart: LocalDate) = state.menus[weekStart]
     fun meal(date: LocalDate, meal: Meal): MenuMeal? = state.menus[com.myfamilypal.feature.menu.domain.MenuRules.mondayOf(date)]?.meals?.firstOrNull { it.date == date && it.meal == meal }
 }
 
 val SHOPPING_NOW: Long = LocalDateTime.of(2026, 12, 12, 9, 30).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+class MemoryMenuPlans(val stored: MutableMap<LocalDate, MenuPlan> = mutableMapOf()) : MenuPlans {
+    override suspend fun read(ctx: MenuContext, weekStart: LocalDate) = stored[weekStart]
+    override suspend fun write(ctx: MenuContext, plan: MenuPlan) {
+        stored[plan.weekStart] = plan
+    }
+    override suspend fun remove(ctx: MenuContext, weekStart: LocalDate) {
+        stored -= weekStart
+    }
+}
+
+const val OMELETTE = "receita-omelete-de-legumes"
+const val BREAD = "receita-pao-com-ovos-mexidos"
+const val PORRIDGE = "receita-mingau-de-aveia"
+const val TOFU = "receita-tofu-xadrez"
+const val FRUIT = "receita-fruta-com-castanhas"
+const val PANCAKE = "receita-panqueca-de-banana"
+const val RICE_EGG = "receita-arroz-feijao-e-ovo"
+const val PASTA = "receita-macarrao-com-lentilha"
+const val SALAD = "receita-salada-de-grao-de-bico"
+const val SHAKE = "receita-vitamina-de-morango"
+const val HUMMUS = "receita-sanduiche-de-homus"
+const val SOUP = "receita-sopa-de-lentilha"
+const val PIE = "receita-escondidinho-de-legumes"
+
+/** A plan of the next week, last changed today. */
+fun planOf(choices: List<MenuChoice> = emptyList(), meals: List<Meal> = MenuPlan.FIRST_MEALS) = MenuPlan(NEXT_WEEK, meals, choices, savedOn = FAKE_MENU_TODAY)
+
+/** The four meals of a day, breakfast to dinner. */
+fun dayOf(date: LocalDate, dishes: List<String?> = listOf(BREAD, TOFU, FRUIT, OMELETTE)) = MenuPlan.FIRST_MEALS.zip(dishes) { meal, id -> MenuChoice(date, meal, id) }
 
 class MemoryShoppingSnapshots(var stored: ShoppingSnapshot? = null) : ShoppingSnapshots {
     override suspend fun read() = stored
@@ -165,6 +208,11 @@ class MenuScreens(
     }
 
     fun meal(date: LocalDate, meal: Meal) = MenuMealViewModel(world.useCases, world.changes).also { vm -> show { MenuMealRoute(date.toString(), meal.wire, vm) } }
+    /** The step by step of the next week, over what was kept of it ([plan] keeps one first). */
+    fun plan(resume: Boolean = false, plan: MenuPlan? = null): MenuPlanViewModel {
+        plan?.let(world::withPlan)
+        return MenuPlanViewModel(world.useCases, world.changes).also { vm -> show { MenuPlanRoute(NEXT_WEEK.toString(), resume, vm) } }
+    }
     fun today() = MenuTodayViewModel(world.useCases, world.changes).also { vm -> show { MenuTodayRoute(vm) } }
 
     fun shopping() = ShoppingViewModel(world.shopping, world.connectivity).also { vm -> show { ShoppingRoute(vm) } }
@@ -224,9 +272,19 @@ class MenuScreens(
         idle()
     }
 
+    /** "Gerar" of the sheet, and on to the menu without waiting for the phrases (RF-ALI-CARDAPIO-018 C03). */
+    fun generate() {
+        click("Gerar")
+        click("Ver agora")
+    }
+
     fun count(text: String, substring: Boolean = false) = compose.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().size
     fun exists(text: String, substring: Boolean = false) = assertTrue(count(text, substring) > 0, "expected the text \"$text\" on screen")
     fun absent(text: String, substring: Boolean = false) = assertEquals(0, count(text, substring), "did not expect the text \"$text\" on screen")
+
+    /** Whether a screen reader reaches the text. */
+    fun isHeard(text: String) =
+        compose.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().any { !it.config.contains(SemanticsProperties.HideFromAccessibility) }
 
     fun hasLabel(label: String, substring: Boolean = false) =
         compose.onAllNodesWithContentDescription(label, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -244,6 +302,8 @@ class MenuScreens(
 
     /** Clicks without scrolling the page first: a capture keeps the page where the prototype shows it under a sheet. */
     fun clickInPlace(text: String) = compose.onAllNodesWithText(text)[0].press(scroll = false)
+
+    fun tapInPlace(label: String) = compose.onAllNodesWithContentDescription(label)[0].press(scroll = false)
 
     fun clickLast(text: String, substring: Boolean = false) {
         val nodes = compose.onAllNodesWithText(text, substring = substring)

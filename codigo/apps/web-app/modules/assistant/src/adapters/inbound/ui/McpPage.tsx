@@ -1,10 +1,10 @@
 // Conectar outra IA (approved prototype assistente-ia/ConexaoMcp): the notice about the data that leaves the app, the address
-// of the MCP server and the apps connected to it (RF-IA-MCP-002, -003, -007). Only the team grants the access, never this screen.
+// of the MCP server, the apps connected to it and the ones that ask for permission (RF-IA-MCP-002, -003, -007, -010). Only the team grants the access, never this screen.
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, Screen, TopBar, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useRef, useState } from 'react';
-import type { McpAccess, McpClient } from '../../../domain/assistant-gateway.ts';
+import type { McpAccess, McpClient, McpRequest } from '../../../domain/assistant-gateway.ts';
 import { Glyph, LINK } from './Glyph.tsx';
 import { BackTo, NotLoaded } from './inner-screen.tsx';
 import { fullDate, momentInline } from './labels.ts';
@@ -76,7 +76,18 @@ export function McpPage() {
       ) : !accepted ? (
         <Notice isNew={granted.notice.acceptedVersion !== undefined} />
       ) : (
-        <Connection access={granted} onAsk={setAsking} />
+        <>
+          {granted.requests?.map((request) => (
+            <Request
+              key={request.connectionId}
+              request={request}
+              busy={isPending}
+              onAllow={() => change({ allow: request.connectionId }, t.assistant.mcp.allowed(request.name))}
+              onRefuse={() => change({ refuse: request.connectionId }, t.assistant.mcp.refused)}
+            />
+          ))}
+          <Connection access={granted} onAsk={setAsking} />
+        </>
       )}
     </Screen>
   );
@@ -124,6 +135,34 @@ function Notice({ isNew }: { readonly isNew: boolean }) {
   );
 }
 
+/** An app that is new to the person. It works for a while without the answer, and stops after that (RN-IA-MCP-013). */
+function Request({ request, busy, onAllow, onRefuse }: { readonly request: McpRequest; readonly busy: boolean; readonly onAllow: () => void; readonly onRefuse: () => void }) {
+  const { requestTitle, requestMeta, requestLocal, requestBody, requestGrace, requestPaused, allow, refuse } = t.assistant.mcp;
+  const { connectionId, name, site, requestedAt, worksUntil } = request;
+  const title = `mcp-request-${connectionId}`;
+  const works = worksUntil !== undefined && new Date(worksUntil) > new Date();
+  return (
+    <section className="mfp-card ast-section" aria-labelledby={title}>
+      <h2 className="mfp-card__title" id={title}>
+        {requestTitle(name)}
+      </h2>
+      <p className="ast-note">{requestMeta(site ?? requestLocal, momentInline(requestedAt))}</p>
+      <p className="mfp-card__body">{requestBody}</p>
+      <p className="mfp-card__body">
+        <strong>{works ? requestGrace(momentInline(worksUntil)) : requestPaused}</strong>
+      </p>
+      <div className="ast-card-actions">
+        <Button busy={busy} aria-label={`${allow} ${name}`} onClick={() => !busy && onAllow()}>
+          {allow}
+        </Button>
+        <Button variant="text" aria-label={`${refuse} ${name}`} onClick={() => !busy && onRefuse()}>
+          {refuse}
+        </Button>
+      </div>
+    </section>
+  );
+}
+
 function Connection({ access: { serverUrl, notice, clients }, onAsk }: { readonly access: Granted; readonly onAsk: (what: McpClient | 'withdraw') => void }) {
   const apps = <Clients clients={clients} onDisconnect={onAsk} />;
   const how = <HowTo serverUrl={serverUrl} />;
@@ -155,7 +194,7 @@ function HowTo({ serverUrl }: { readonly serverUrl: string }) {
       input.current?.select();
     }
   };
-  const { howTitle, address, copy: copyLabel, step1, step2, step3 } = t.assistant.mcp;
+  const { howTitle, address, copy: copyLabel, step1, step2, step3, step4 } = t.assistant.mcp;
   return (
     <section className="mfp-card ast-section" aria-labelledby="mcp-how">
       <h2 className="mfp-card__title" id="mcp-how">
@@ -168,7 +207,7 @@ function HowTo({ serverUrl }: { readonly serverUrl: string }) {
         </Button>
       </div>
       <ol className="ast-steps">
-        {[step1, step2, step3].map((step) => (
+        {[step1, step2, step3, step4].map((step) => (
           <li key={step}>{step}</li>
         ))}
       </ol>

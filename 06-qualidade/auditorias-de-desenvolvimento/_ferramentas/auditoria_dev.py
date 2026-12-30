@@ -72,6 +72,7 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
 - `contrato`: pasta de `codigo/contratos` (ex.: `nutrition`); `auditoria_prototipo.aceitos`: ver `auditar-prototipo.cjs`.
 - `telas_por_plataforma`: `[{"tela", "plataformas": ["web"|"and"|"ios"], "decisao": "DEC-NNN", "motivo"}]`: a tela só
   existe nessas plataformas; a auditoria não cobra captura nas outras (ex.: página da landing aberta no celular).
+  Lista vazia: outra tela a substituiu em todas.
 - `adiamentos`: `[{"rf", "telas": [...], "verificacoes": ["visual", "design", ...], "decisao": "DEC-NNN", "gatilho",
   "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
   conta como completo nem como parcial. Em `casos`, `criterios`, `base`, `design` e `visual`, `"componentes":
@@ -839,7 +840,8 @@ def regras_de_cobranca(mod: str) -> dict:
 
     def valida(e: dict, chave: str, obrigatorios: tuple) -> bool:
         nome = e.get("tela") or e.get("rf") or "?"
-        falta = [k for k in obrigatorios if not e.get(k)]
+        # `plataformas: []` é resposta: a tela saiu de todas (ex.: o painel no lugar da `Inicio`, DEC-319).
+        falta = [k for k in obrigatorios if not e.get(k) and not (k == "plataformas" and e.get(k) == [])]
         if falta:
             erros.append(f"config.json `{chave}` ({nome}): falta {', '.join(falta)}")
             return False

@@ -22,3 +22,20 @@ it('[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: logo depois
   expect(await createHttpHomeGateway(http).myContext()).toMatchObject({ family: { familyId: 'f-1' } });
   expect(asked).toEqual([undefined, 2, 2]);
 });
+
+it('[RF-IA-MCP-010] C02 Aviso no Início: lê os pedidos depois da resposta da pessoa, só com o nome; sem a liberação, nenhum', async () => {
+  const asked: unknown[] = [];
+  let data: unknown = { access: 'granted', requests: [{ connectionId: 'c-1', name: 'Muse', site: 'agent.meta.ai', requestedAt: '2026-12-08T12:38:00Z' }] };
+  const http: HttpClient = {
+    async request<T>(request: HttpRequest) {
+      asked.push([request.path, request.query]);
+      return { status: 200, headers: new Headers(), data: data as T, correlationId: 'c' };
+    },
+  };
+  const gateway = createHttpHomeGateway(http);
+  expect(await gateway.mcpRequests('u-1')).toEqual([{ connectionId: 'c-1', name: 'Muse' }]);
+  readYourWritesOf(http).record([{ aggregateId: 'u-1', version: 5 }]);
+  data = { access: 'not_granted' };
+  expect(await gateway.mcpRequests('u-1')).toEqual([]);
+  expect(asked).toEqual([['/api/family/v1/queries/GetMyMcpAccess', {}], ['/api/family/v1/queries/GetMyMcpAccess', { minVersion: 5 }]]);
+});

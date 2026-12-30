@@ -107,11 +107,10 @@ public struct SessionView: View {
             .scrollBounceBehavior(.always)
             // Deslizar para a esquerda vai ao próximo exercício (do último, ao resumo, RF-SAU-EXECUCAO-007 C05); para a direita,
             // ao anterior (RF-SAU-EXECUCAO-005 C05).
-            .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
-                let dx = v.translation.width, dy = v.translation.height
-                guard abs(dx) > 80, abs(dx) > 2 * abs(dy), !s.exercises.isEmpty else { return }
-                if dx < 0 { model.goNext() } else { model.goPrevious() }
-            })
+            .onSidewaysSwipe { side in
+                guard !s.exercises.isEmpty else { return }
+                if side == .left { model.goNext() } else { model.goPrevious() }
+            }
             // On a short screen the page scrolls and the clock keeps its size: it would split the height with the page and shrink.
             bottom(s, regular: regular).layoutPriority(1)
         }
