@@ -154,14 +154,15 @@ data class HealthSnapshot(
      * The history of a goal: without the entry of the measure it started from, which its initial entry repeats (DIV-175).
      * When its own read failed, the entries choose themselves by the service's rule, so the list never shows an entry that
      * "Atual" leaves out: the ones that count for the goal and the ones of the measure from before it started. An entry
-     * from a service that does not say its goals stays.
+     * from a service that does not say its goals stays. A goal just created may have no entry in the read yet: its own
+     * date says when it started.
      */
     fun history(goal: Goal): List<ProgressEntry> {
         val all = history(goal.memberId, goal.metric)
         goalEntries[goal.id]?.let { ids -> return all.filter { it.id in ids } }
         fun counts(e: ProgressEntry) = e.goalIds == null || goal.id in e.goalIds
-        val start = (all.firstOrNull { it.id == goal.initialEntryId } ?: all.lastOrNull(::counts))?.date
-        return all.filter { counts(it) || (start != null && it.date < start) }
+        val start = (all.firstOrNull { it.id == goal.initialEntryId } ?: all.lastOrNull(::counts))?.date ?: goal.initialDate
+        return all.filter { counts(it) || it.date < start }
     }
 
     fun goalsOf(memberId: String): List<Goal> = goals.filter { it.memberId == memberId }
