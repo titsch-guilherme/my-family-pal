@@ -67,7 +67,9 @@ onFlowComplete:
     commands:
       - runFlow: ../../subflows/voltar.yaml
       - waitForAnimationToEnd
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
@@ -221,7 +223,9 @@ onFlowComplete:
     commands:
       - runFlow: ../../subflows/voltar.yaml
       - waitForAnimationToEnd
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - waitForAnimationToEnd
 # Onde foi preciso voltar para sair do histórico, ele é aberto de novo.
 - runFlow:
