@@ -126,8 +126,9 @@ export const handler = async () => {
   const { runners } = await api('GET', 'actions/runners?per_page=100');
   const idle = unused(runners, instances, NAME);
   const busy = runners.some((runner) => runner.busy && runner.name.startsWith(`${NAME}-`));
-  // Jobs are being handed out again: forget the machines that waited in vain.
-  if (busy) for (const { id } of idle) await api('DELETE', `actions/runners/${id}`);
+  // Jobs are being handed out again: forget the machines that waited in vain. Until then one is enough to remember it, and
+  // a long outage does not fill the page above and hide the busy one.
+  for (const { id } of busy ? idle : idle.slice(1)) await api('DELETE', `actions/runners/${id}`);
   const max = allowed({ max: MAX, idle: idle.length, busy });
   if (max < MAX) console.warn(JSON.stringify({ message: 'machines left without a job, trying one at a time', idle: idle.length }));
   const count = missing({ queued, instances, max, now });

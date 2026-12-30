@@ -55,6 +55,8 @@ describe('how many machines start', () => {
     const booting = { ...machine(1), Tags: [{ Key: 'Runner', Value: 'mfp-dev-ci-runner-2' }] };
     const runners = [runner(1, 'offline'), runner(2, 'offline'), runner(3, 'online'), runner(4, 'offline', 'other-4')];
     expect(unused(runners, [booting], 'mfp-dev-ci-runner').map(({ id }) => id)).toEqual([1]);
+    // Spot took the machine back in the middle of the job.
+    expect(unused([{ ...runner(5, 'offline'), busy: true }], [], 'mfp-dev-ci-runner')).toEqual([]);
     expect(allowed({ max: 6, idle: 0, busy: false })).toBe(6);
     expect(allowed({ max: 6, idle: 1, busy: false })).toBe(1);
     expect(allowed({ max: 6, idle: 1, busy: true })).toBe(6);
