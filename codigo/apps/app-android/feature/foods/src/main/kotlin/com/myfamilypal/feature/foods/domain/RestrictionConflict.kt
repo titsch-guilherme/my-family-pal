@@ -1,7 +1,10 @@
 package com.myfamilypal.feature.foods.domain
 
-/** The food or recipe an item to log comes from, with the name it is shown by. */
-data class ItemSource(val kind: ItemKind, val id: String, val name: String)
+/**
+ * The food or recipe an item to log comes from, with the name it is shown by. [menuParts]: only for an item logged from the
+ * menu's own copy, which outlives the recipe (RN-ALI-RECEITA-006): the foods in it say what it has when the recipe is gone.
+ */
+data class ItemSource(val kind: ItemKind, val id: String, val name: String, val menuParts: List<String>? = null)
 
 /** What an item has that the member avoids: allergens, or the diet it does not fit (RN-ALI-DIARIO-012, RN-ALI-RESTRICAO-003). */
 data class RestrictionConflict(val name: String, val allergens: List<String>, val diet: String? = null)

@@ -123,7 +123,7 @@ private data class Line(
         get() = when {
             swap != null -> ItemSource(if (swap.food) ItemKind.Food else ItemKind.Recipe, swap.id, swap.name)
             // A food the family marked for the meal comes with what one serving of it is (RF-ALI-ALIMENTO-019).
-            else -> ItemSource(if (plan.serving != null) ItemKind.Food else ItemKind.Recipe, plan.recipeId, plan.recipeName)
+            else -> ItemSource(if (plan.serving != null) ItemKind.Food else ItemKind.Recipe, plan.recipeId, plan.recipeName, menuParts = plan.ingredients.orEmpty().map { it.foodId })
         }
 
     fun record(res: Resources): PlannedRecord {
@@ -187,17 +187,16 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
             lines.forEachIndexed { i, line -> PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next -> change(i, next) }, onSwap = { swapping = i }) }
             MfpButton(stringResource(R.string.diary_log_all), {
                 tried = true
-                if (chosen.all { it.valid }) {
-                    val records = chosen.map { it.record(res) }
-                    actions.logPlanned(meal, records, false, { asking = records to it }, onClose)
-                }
+                // What counts is what is checked, and in which quantity, when the reads of the warning end.
+                fun records() = lines.filter { it.checked }.let { now -> if (now.all { it.valid }) now.map { it.record(res) } else emptyList() }
+                actions.logPlanned(meal, ::records, false, { records, warning -> asking = records to warning }, onClose)
             }, Modifier.fillMaxWidth(), enabled = chosen.isNotEmpty(), busy = busy)
         }
     }
     asking?.let { (records, warning) ->
         RestrictionDialog(warning, memberName, onConfirm = {
             asking = null
-            actions.logPlanned(meal, records, true, {}, onClose)
+            actions.logPlanned(meal, { records }, true, { _, _ -> }, onClose)
         }, onDismiss = { asking = null })
     }
 }

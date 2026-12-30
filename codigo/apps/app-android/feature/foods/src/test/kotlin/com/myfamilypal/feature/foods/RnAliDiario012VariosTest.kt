@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.DishIngredient
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodServing
 import com.myfamilypal.feature.foods.domain.FoodsGateway
@@ -56,6 +57,7 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
     }
 
     private val omelette = PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.25, 512.5)
+    private fun part(foodId: String) = DishIngredient(foodId, foodId, recipeAmount = 50.0, amount = 50.0, recipeValues = Macros(80.0, 4.0, 5.0, 4.0))
     private val stroganoff = PlannedMeal(Meal.Dinner, "receita-strogonoff", "Strogonoff leve de frango", 1.0, 520.0)
 
     @Test
@@ -196,15 +198,51 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) sem ler a receita nada é registrado, e a receita excluída da família não trava`() {
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) sem ler a receita nada é registrado`() {
         dinner(omelette)
         val before = s.before
         reads.recipes = MfpError.Network()
         s.click("Registrar tudo")
         s.exists("conexão", substring = true)
         assertEquals(before, s.before)
-        reads.recipes = MfpError.NotFound("recipe-not-found")
+        reads.recipes = null
         s.click("Registrar tudo")
+        assertEquals(before + 1, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012, RN-ALI-RECEITA-006) a receita excluída depois do cardápio é conferida pelos ingredientes`() {
+        dinner(omelette.copy(ingredients = listOf(part("alimento-cebola"), part("alimento-leite-integral"))))
+        reads.recipes = MfpError.NotFound("recipe-not-found")
+        val before = s.before
+        s.click("Registrar tudo")
+        s.exists(reason)
+        assertEquals(before, s.before)
+        s.clickLast("Registrar")
+        assertEquals(before + 1, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012, RN-ALI-RECEITA-006) receita excluída e ingrediente que não se lê - nada é registrado`() {
+        dinner(omelette.copy(ingredients = listOf(part("alimento-excluido"))))
+        reads.recipes = MfpError.NotFound("recipe-not-found")
+        val before = s.before
+        s.click("Registrar tudo")
+        s.absent(reason)
+        s.exists("Registrar tudo")
+        assertEquals(before, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) o item desmarcado durante a leitura não é registrado`() {
+        dinner(omelette, PlannedMeal(Meal.Dinner, "alimento-iogurte-natural-integral", "Iogurte natural integral", 1.0, 104.0, FoodServing(1.0, "x", "pote", 170.0, false)))
+        reads.hold = CompletableDeferred()
+        val before = s.before
+        s.click("Registrar tudo")
+        s.click("Iogurte natural integral")
+        reads.hold!!.complete(Unit)
+        s.idle()
+        s.absent(reason)
         assertEquals(before + 1, s.before)
     }
 }

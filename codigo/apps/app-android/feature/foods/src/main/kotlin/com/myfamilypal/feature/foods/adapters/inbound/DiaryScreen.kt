@@ -115,7 +115,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
 internal class DiaryActions(
     val go: (LocalDate?, String?) -> Unit,
     val retry: () -> Unit,
-    val logPlanned: (Meal, List<PlannedRecord>, Boolean, (RestrictionWarning) -> Unit, () -> Unit) -> Unit,
+    val logPlanned: (Meal, () -> List<PlannedRecord>, Boolean, (List<PlannedRecord>, RestrictionWarning) -> Unit, () -> Unit) -> Unit,
     val searchSwap: (String) -> Unit,
     val swapFood: (String, (FoodDetail) -> Unit) -> Unit,
     val swapRecipe: (String, (RecipeHit) -> Unit) -> Unit,
