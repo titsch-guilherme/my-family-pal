@@ -130,6 +130,59 @@ import XCTest
         assertFieldAndActionOnItsSide("Nome do treino", action: "Salvar")
     }
 
+    func test_RF_APP_TELA_001_C07_newExerciseOnItsSide() {
+        openLibrary()
+        tap("Criar exercício da família")
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar e adicionar")
+    }
+
+    func test_RF_APP_TELA_001_C07_exerciseCopyOnItsSide() {
+        openLibrary()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'com barra'")).firstMatch
+        scroll(to: row)
+        row.tap()
+        let copy = app.buttons["Duplicar como exercício da família"].firstMatch
+        scroll(to: copy)
+        copy.tap()
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar")
+    }
+
+    func test_RF_APP_TELA_001_C07_menuServingsOnItsSide() {
+        launch()
+        tab("Alimentação")
+        tap("Cardápio")
+        let adjust = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Ajustar '")).firstMatch
+        scroll(to: adjust)
+        adjust.tap()
+        assertFieldAndActionOnItsSide("Você", action: "Salvar")
+    }
+
+    func test_RF_APP_TELA_001_C07_workoutNoteOnItsSide() {
+        launch()
+        tab("Saúde")
+        let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        // The summary takes a note only with a set logged; the other exercises are skipped.
+        tap("Registrar série")
+        settle()
+        for _ in 0..<20 where !app.buttons["Concluir treino"].firstMatch.exists {
+            for label in ["Agora não", "Pular descanso", "Pular exercício"] where app.buttons[label].firstMatch.exists {
+                app.buttons[label].firstMatch.tap()
+                break
+            }
+            settle()
+        }
+        tap("Concluir treino")
+        assertFieldAndActionOnItsSide("Nota do treino", action: "Salvar treino")
+    }
+
+    private func openLibrary() {
+        launch()
+        tab("Saúde")
+        tap("Biblioteca de exercícios")
+    }
+
     /// With the phone on its side: the focused field stays whole over the keyboard, and scrolling reaches the main action.
     private func assertFieldAndActionOnItsSide(_ label: String, action: String, line: UInt = #line) {
         XCTAssertTrue(field(label).waitForExistence(timeout: 5), "sem \(label)", line: line)
