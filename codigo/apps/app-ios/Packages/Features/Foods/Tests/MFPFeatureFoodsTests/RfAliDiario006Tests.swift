@@ -89,6 +89,52 @@ import Testing
         #expect(notices.count == 1 && notices[0].hasPrefix("Jantar registrado: Arroz branco cozido, 2 "))
     }
 
+    @Test("[RF-ALI-DIARIO-006] C07 Item com restrição - um aviso antes de gravar; Cancelar mantém a troca, Registrar grava") func rfAliDiario006C07() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let plan = try #require(m.d.plannedMeals.first { $0.meal == .dinner })
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [plan])
+        let ctx = try #require(m.day).context
+        await log.pickRecipe(0, try #require(try await m.useCases.searchRecipes(ctx, text: "curry").first))
+        let lines = log.lines, before = await w.state().entries.count
+        #expect(await log.askToLogAll() == false)
+        let warning = try #require(log.warning)
+        #expect(warning.total == 1 && warning.conflicts.map(\.name) == ["Frango ao curry com arroz"])
+        #expect(warning.conflicts[0].reasons == ["Contém leite: atenção à intolerância à lactose de Guilherme"])
+        log.cancelLog()
+        #expect(log.warning == nil && log.lines == lines)
+        #expect(await w.state().entries.count == before)
+        #expect(await log.askToLogAll() == false && log.warning != nil)
+        log.cancelLog()
+        #expect(await log.logAll())
+        #expect(m.d.entries.contains { $0.meal == .dinner && $0.name == "Frango ao curry com arroz" })
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C07 a receita apagada depois do cardápio avisa pelos ingredientes da cópia dele") func deletedRecipe() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let ctx = try #require(m.day).context
+        let yogurt = try #require(try await m.useCases.search(ctx, text: "iogurte natural integral", category: nil).items.first)
+        func ask(_ foods: [String]) async throws -> RestrictionWarning? {
+            try await m.useCases.restrictionWarning(ctx, member: "guilherme", memberName: "Guilherme", items: [ItemToLog(kind: .recipe, id: "gone", name: "Vitamina", menuCopy: foods)])
+        }
+        #expect(try await ask([yogurt.foodId])?.conflicts.map(\.name) == ["Vitamina"])
+        // Without the ingredients nobody knows what it has: it is not logged.
+        await #expect(throws: FoodsError.self) { try await ask([]) }
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C07 a leitura que falha não registra e a folha diz") func unreadPlanned() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [try #require(m.d.plannedMeals.first { $0.meal == .dinner })])
+        let before = await w.state().entries.count
+        await w.gateway.failReads(of: "guilherme", times: 1)
+        #expect(await log.askToLogAll() == false)
+        #expect(m.error == ActionError(FoodsError(.network, "offline")) && !log.checking && log.warning == nil)
+        #expect(await w.state().entries.count == before)
+        #expect(await log.askToLogAll())
+    }
+
     @Test("[RF-ALI-DIARIO-006] C01 Registrar tudo sem um item e com outra porção") func rfAliDiario006C01Lines() async throws {
         let w = FoodsWorld()
         let m = await w.diary()

@@ -6603,6 +6603,7 @@
         "count"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6610,6 +6611,7 @@
       "en-US": "Check 1 item",
       "pt-BR": "Atenção a 1 item",
       "destinos": [
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6620,6 +6622,7 @@
         "total"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ]
     },

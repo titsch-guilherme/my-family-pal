@@ -35,4 +35,91 @@ import Testing
         #expect(await w.state().entries.count == before)
         #expect(!m.done)
     }
+
+    private let milk = "Contém leite: atenção à intolerância à lactose de Guilherme"
+
+    /// Yogurt and granola of "Favoritos" and the chicken curry, for the afternoon snack: two with milk.
+    private func three(_ edit: (@Sendable (inout FakeFoodsState) -> Void)? = nil) async throws -> (FoodsWorld, AddFoodModel) {
+        let w = FoodsWorld(edit: edit)
+        let m = await w.add(meal: .afternoonSnack)
+        let quick = m.current!.quick.recent + m.current!.quick.favorites
+        for name in ["Iogurte natural integral", "Granola"] { m.toggle(.of(try #require(quick.first { $0.name == name }))) }
+        m.toggle(.of(try #require(await search(m, "curry")?.recipes.first { $0.name == "Frango ao curry com arroz" })))
+        #expect(m.current!.chosen.count == 3)
+        return (w, m)
+    }
+
+    @Test("[RF-ALI-DIARIO-017] C03 Itens com restrição - um aviso só, com os dois em conflito; Registrar grava os três") func rfAliDiario017C03() async throws {
+        let (w, m) = try await three()
+        let before = await w.state().entries.count
+        await m.logChosen()
+        let warning = try #require(m.warning)
+        #expect(warning.conflicts.map(\.name) == ["Iogurte natural integral", "Frango ao curry com arroz"])
+        #expect(warning.conflicts.allSatisfy { $0.reasons == [milk] } && warning.total == 3)
+        #expect(T.addFoodRestrictionListTitle("2") == "Atenção a 2 itens")
+        #expect(T.addFoodRestrictionListConfirm("3") == "O aviso não impede: registrar os 3 itens mesmo assim?")
+        #expect(await w.state().entries.count == before && !m.done)
+        await m.logWarned()
+        #expect(await w.state().entries.count == before + 3)
+        #expect(m.warning == nil && m.done)
+        #expect(noticeText(try #require(w.changes.notice)) == "3 itens registrados no lanche da tarde.")
+    }
+
+    @Test("[RF-ALI-DIARIO-017] C03 alérgeno e dieta do mesmo item - um motivo por linha") func allergenAndDiet() async throws {
+        let (_, m) = try await three { s in
+            s.restrictions["guilherme"] = DietaryRestrictions(diet: "vegetarian", restrictions: ["lactose-intolerance"], excludedAllergens: ["milk"])
+            for i in s.recipes.indices where s.recipes[i].recipeId == Curry.recipe { s.recipes[i].notForDiets = ["vegetarian", "vegan"] }
+        }
+        await m.logChosen()
+        let curry = try #require(m.warning?.conflicts.last)
+        #expect(curry.reasons == [milk, "Não combina com a dieta vegetariana de Guilherme"])
+    }
+
+    @Test("[RF-ALI-DIARIO-017] C04 Cancelar o aviso - nada registrado, e os três seguem escolhidos com as mesmas quantidades") func rfAliDiario017C04() async throws {
+        let (w, m) = try await three()
+        let chosen = m.current!.chosen, before = await w.state().entries.count
+        await m.logChosen()
+        m.cancelLog()
+        #expect(m.warning == nil && m.current!.chosen == chosen)
+        #expect(await w.state().entries.count == before && !m.done)
+        // Asked again, it warns again.
+        await m.logChosen()
+        #expect(m.warning != nil)
+    }
+
+    @Test("[RF-ALI-DIARIO-017] C03 o que não foi lido não registra e avisa; quando a leitura volta, pergunta", arguments: ["guilherme", Curry.recipe])
+    func unread(_ id: String) async throws {
+        let (w, m) = try await three()
+        let before = await w.state().entries.count
+        await w.gateway.failReads(of: id, times: 1)
+        await m.logChosen()
+        #expect(m.error == ActionError(FoodsError(.network, "offline")) && m.warning == nil && !m.checkingChosen)
+        #expect(await w.state().entries.count == before)
+        await m.logChosen()
+        #expect(m.warning?.conflicts.count == 2 && m.error == nil)
+    }
+
+    @Test("[RF-ALI-DIARIO-017] C03 item desmarcado enquanto as leituras chegam - não registra nem pergunta pelo pedido antigo") func changedMeanwhile() async throws {
+        let (w, m) = try await three()
+        let before = await w.state().entries.count
+        await w.gateway.holdReads(of: Curry.recipe)
+        let asked = Task { await m.logChosen() }
+        while await w.gateway.waitingReads(of: Curry.recipe) == 0 { await Task.yield() }
+        #expect(m.checkingChosen)
+        m.toggle(try #require(m.current!.chosen.last))
+        #expect(!m.checkingChosen)
+        await w.gateway.answerReads(of: Curry.recipe)
+        await asked.value
+        #expect(m.warning == nil && m.error == nil && !m.done)
+        #expect(await w.state().entries.count == before)
+        await m.logChosen()
+        #expect(m.warning?.conflicts.map(\.name) == ["Iogurte natural integral"] && m.warning?.total == 2)
+    }
+
+    @Test("[RF-ALI-DIARIO-017] C03 item apagado do catálogo - quem responde é o serviço") func deletedMeanwhile() async throws {
+        let (w, m) = try await three { $0.restrictions["guilherme"] = DietaryRestrictions(diet: nil, restrictions: ["peanut-allergy"], excludedAllergens: ["peanut"]) }
+        await w.gateway.update { $0.recipes.removeAll { $0.recipeId == Curry.recipe } }
+        await m.logChosen()
+        #expect(m.warning == nil && m.error?.code == "recipe-not-found")
+    }
 }

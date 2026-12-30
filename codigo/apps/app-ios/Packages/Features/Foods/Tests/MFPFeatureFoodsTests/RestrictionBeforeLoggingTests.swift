@@ -75,6 +75,18 @@ import Testing
         #expect(conflicts(m, curry) == ["milk"] && m.error == nil)
     }
 
+    @Test("[RF-ALI-DIARIO-003] C06 Alimento com restrição do membro - a dieta também avisa (RN-ALI-DIARIO-012)") func diet() async {
+        let w = FoodsWorld { s in
+            s.restrictions["guilherme"] = DietaryRestrictions(diet: "vegetarian", restrictions: [], excludedAllergens: [])
+            for i in s.recipes.indices where s.recipes[i].recipeId == Curry.recipe { s.recipes[i].notForDiets = ["vegetarian"] }
+        }
+        let m = await w.add(meal: .lunch)
+        await m.openDetail(curry)
+        #expect(await m.readyToLog(curry))
+        let h = HowMuch(curry, food: nil, recipe: m.detailRecipe, quantity: "1", excluded: m.current?.excluded ?? [], diet: m.current?.diet)
+        #expect(h.conflicts.isEmpty && h.dietConflict)
+    }
+
     @Test("[RF-ALI-DIARIO-003] C01 Buscar e registrar um alimento - quem não tem restrição registra mesmo sem os detalhes") func withoutRestrictions() async {
         let w = FoodsWorld { $0.restrictions = [:] }
         await w.gateway.failReads(of: Curry.recipe)

@@ -62,7 +62,14 @@ struct AddFoodView: View {
                 MfpDialogBody(T.addFoodDiscardBody(Fmt.joinNames(s?.chosen.map(\.name) ?? [])))
             }
         }
+        .mfpDialog(isPresented: Binding(get: { model.warning != nil }, set: { if !$0 { model.cancelLog() } })) {
+            if let warning = model.warning {
+                RestrictionDialog(warning: warning, onCancel: { model.cancelLog() }, onLog: { Task { await model.logWarned() } })
+            }
+        }
         .task { await model.load() }
+        // Left by the system's back gesture while the reads were on their way; the warning itself covers the screen.
+        .onDisappear { if model.warning == nil { model.cancelLog() } }
         .onChange(of: model.logs) { _, _ in
             // Logged: back to the list to add more; the snackbar says what was logged, with "Ver diário".
             detail = nil; quickOpen = false
@@ -86,7 +93,7 @@ struct AddFoodView: View {
                 if let scan = s.scan {
                     ScanContent(model: model, scan: scan, showError: detail == nil) { onNavigate(.create(barcode: $0)) }
                 } else {
-                    AddFoodContent(model: model, s: s, showError: detail == nil && !quickOpen, onDetail: open, onQuick: { quickOpen = true },
+                    AddFoodContent(model: model, s: s, showError: detail == nil && !quickOpen, onDetail: open, onQuick: { model.cancelLog(); quickOpen = true },
                                    onCreate: { createOpen = true }, onNewFood: { onNavigate(.create(barcode: nil)) },
                                    onNewRecipe: navigator?.allows(.recipes) != false ? { navigator?.go(to: .recipes) } : nil)
                 }
@@ -95,7 +102,7 @@ struct AddFoodView: View {
             if case .typing = scan {
                 FoodsDock(title: T.addFoodSearch, busy: model.busy) { Task { await model.searchTyped() } }
             } else if scan == nil, chosenCount > 0, let s {
-                FoodsDock(title: T.addFoodLogCount(String(chosenCount)), busy: model.busy) { Task { await model.log(s.chosen) } }
+                FoodsDock(title: T.addFoodLogCount(String(chosenCount)), busy: model.busy || model.checkingChosen) { Task { await model.logChosen() } }
             }
         }
         .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : nil) { sheet($0) }
@@ -111,6 +118,7 @@ struct AddFoodView: View {
 
     /// The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
     private func back(_ scan: Scan?, _ chosenCount: Int) {
+        model.cancelLog()
         if let scan {
             if scan == .camera { model.closeScanner() } else { model.openScanner() }
         } else if chosenCount > 0 {
@@ -321,7 +329,7 @@ private struct HowMuchPage: View {
     private var recipe: RecipeHit? { model.detailRecipe.flatMap { item.kind == .recipe && $0.recipeId == item.itemId ? $0 : nil } }
     /// With what the model has now, which may be more than when the screen was drawn.
     private var howMuch: HowMuch {
-        HowMuch(item, food: food, recipe: recipe, measureId: measureId, quantity: quantity, excluded: (model.current ?? s).excluded, changed: changed)
+        HowMuch(item, food: food, recipe: recipe, measureId: measureId, quantity: quantity, excluded: (model.current ?? s).excluded, diet: (model.current ?? s).diet, changed: changed)
     }
 
     /// "Registrar": a dish with a restriction of the member asks first (RF-ALI-DIARIO-003 C06).
@@ -329,24 +337,19 @@ private struct HowMuchPage: View {
         guard await model.readyToLog(item) else { return }
         let h = howMuch
         guard h.quantity != nil else { return }
-        if h.conflicts.isEmpty { await model.log([h.chosen]) } else { confirm = true }
+        if h.conflicts.isEmpty && !h.dietConflict { await model.log([h.chosen]) } else { confirm = true }
     }
 
     var body: some View {
         let food = food
         let h = howMuch
         let measures = h.measures, chosenMeasureId = h.measureId, q = h.quantity, values = h.values, conflicts = h.conflicts
-        let conflictNames = Fmt.lower(Fmt.joinNames(conflicts.map(Fmt.allergenName)))
         let favorite = s.isFavorite(item.id)
         let foundCode = s.found.flatMap { $0.foodId == item.itemId && item.kind == .food ? $0.code : nil }
         let liquid = food?.liquid ?? false
         let options = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: liquid)) }
-        // One warning per allergen with the member's restriction (DEC-740): the banner and the confirmation title.
-        let warnings = conflicts.map { a in
-            let name = Fmt.lower(Fmt.allergenName(a))
-            let r = restrictionOf(a, s.restrictions)
-            return T.nutritionRestrictionWarning(name, r.map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
-        }
+        // One warning per allergen and one for the diet: the banners and the confirmation title.
+        let conflict = RestrictionConflict(item.name, allergens: conflicts, notForDiets: h.dietConflict ? [s.diet].compactMap { $0 } : [], own: s.own, member: s.memberName)
         // A family recipe says the restriction in its line, as the prototype (receita); a food warns in a banner.
         let recipeConflict = item.kind == .recipe && item.servings != nil ? conflicts.first : nil
         let note: String = {
@@ -387,7 +390,7 @@ private struct HowMuchPage: View {
                     .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                     .onAppear { AccessibilityNotification.Announcement(T.addFoodProductFoundAt(item.name)).post() }
             }
-            if recipeConflict == nil { ForEach(warnings, id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) } }
+            if recipeConflict == nil { ForEach(conflict.reasons, id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) } }
             HStack(alignment: .top, spacing: MfpSpace.s3) {
                 // Grams or millilitres as the measure: the unit inside the field (prototype AdicionarAlimento `liquido`, "250 mL").
                 MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal,
@@ -429,11 +432,8 @@ private struct HowMuchPage: View {
             PickerSheet(label: T.nutritionMeasure, value: chosenMeasureId, options: options, pick: { measureId = $0 }, close: { picking = false })
         }
         .mfpDialog(isPresented: $confirm) {
-            // The warning as the title, the question below, "Registrar" filled (prototype AdicionarAlimento `aviso`).
-            MfpDialog(warnings.joined(separator: " "), actions: [
-                MfpDialogAction(T.commonCancel) { confirm = false },
-                MfpDialogAction(T.nutritionLog, variant: .primary) { confirm = false; Task { await model.log([next()]) } },
-            ], onDismiss: { confirm = false }) { MfpDialogBody(T.addFoodRestrictionConfirm(item.name, conflictNames)) }
+            RestrictionDialog(warning: RestrictionWarning(conflicts: [conflict], total: 1), onCancel: { confirm = false },
+                              onLog: { confirm = false; Task { await model.log([next()]) } })
         }
     }
 }

@@ -71,6 +71,8 @@ public struct HowMuch: Sendable {
     public let quantity: Double?
     public let values: Macros
     public let conflicts: [String]
+    /// The item is not for the member's diet.
+    public let dietConflict: Bool
     public let chosen: Chosen
     /// The ingredients of a recipe or composite food in this quantity, with what was changed; nil in a plain food.
     public let dish: Dish?
@@ -78,7 +80,7 @@ public struct HowMuch: Sendable {
 
     /// `recipe`: QRY-GetRecipe, for its ingredients; `changed`: them as the member left them.
     public init(_ item: Chosen, food: FoodDetail?, recipe: RecipeHit? = nil, measureId picked: String = "", quantity text: String, excluded: [String] = [],
-                changed: Dish? = nil) {
+                diet: String? = nil, changed: Dish? = nil) {
         measures = food.map(DiaryFmt.recordableMeasures) ?? []
         let initial = item.measureId
             ?? measures.first { $0.name == item.measureName || $0.kind == item.measureName }?.measureId
@@ -110,6 +112,7 @@ public struct HowMuch: Sendable {
         let savedValues = q == nil || savedAmounts.isEmpty ? nil : saved?.values
         // "Recentes" and "Favoritos" do not bring the allergens: they come from the details.
         conflicts = (food?.allergens ?? recipe?.allergens ?? item.allergens).filter { excluded.contains($0) }
+        dietConflict = diet.map { (food?.notForDiets ?? recipe?.notForDiets ?? []).contains($0) } ?? false
         var c = item
         // While the ingredients are still being read, what was changed before stays.
         if start != nil {
@@ -182,6 +185,8 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         public var excluded: [String] = []
         /// The member's restrictions, for "atenção à intolerância à lactose" (DEC-740).
         public var restrictions: [String] = []
+        public var diet: String?
+        public var own: DietaryRestrictions { DietaryRestrictions(diet: diet, restrictions: restrictions, excludedAllergens: excluded) }
         public var text = ""
         public var search: Load<Search>?
         public var tab: Tab = .recent
@@ -205,7 +210,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
         public static func == (a: State, b: State) -> Bool {
             a.context == b.context && a.memberId == b.memberId && a.date == b.date && a.meal == b.meal && a.diary == b.diary && a.quick == b.quick
-                && a.excluded == b.excluded && a.restrictions == b.restrictions && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
+                && a.excluded == b.excluded && a.restrictions == b.restrictions && a.diet == b.diet && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
                 && a.found?.foodId == b.found?.foodId && a.found?.code == b.found?.code
         }
     }
@@ -391,7 +396,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             do {
                 let r = try await useCases.restrictions(context, member: member)
                 restrictionsKnown = true
-                update { $0.excluded = r.excludedAllergens; $0.restrictions = r.restrictions }
+                update { $0.excluded = r.excludedAllergens; $0.restrictions = r.restrictions; $0.diet = r.diet }
                 return nil
             } catch {
                 return error
@@ -413,7 +418,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         _ = await restrictionsReading?.value
         var failure = restrictionsKnown ? nil : await readRestrictions(s.context, s.memberId).value
         // The details only tell what conflicts: without restrictions there is nothing to wait for.
-        if failure == nil, current?.excluded.isEmpty == false {
+        if failure == nil, let own = current?.own, own.diet != nil || !own.excludedAllergens.isEmpty {
             _ = await detailReading?.value
             guard asked == opened else { return false }
             if c.itemId != (c.kind == .food ? detailFood?.foodId : detailRecipe?.recipeId) { failure = await readDetail(s.context, c).value }
@@ -422,6 +427,49 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         if let failure { error = ActionError(failure) }
         return failure == nil
     }
+
+    /// What "Registrar N itens" asked about: an answer about anything else is late.
+    private struct Asking: Equatable { let id: Int, chosen: [Chosen], meal: Meal, opened: Int, scan: Scan? }
+    private var asking: Asking?
+    private var asks = 0
+    private func asked(_ s: State) -> Asking { Asking(id: asks, chosen: s.chosen, meal: s.meal, opened: opened, scan: s.scan) }
+    /// "Registrar N itens" is waiting for the items and the restrictions of what is chosen now.
+    public var checkingChosen: Bool { current.map { asking == asked($0) } ?? false }
+    /// The chosen items conflict with the member's restrictions: "Registrar" asks first.
+    public private(set) var warning: RestrictionWarning?
+
+    /// "Registrar N itens" (RF-ALI-DIARIO-017 C03): logs, or asks once about everything that conflicts. What fails to be read is
+    /// not logged, and `error` says so.
+    public func logChosen() async {
+        guard !busy, !checkingChosen, let s = current, !s.chosen.isEmpty else { return }
+        clearError()
+        asks += 1
+        let mine = asked(s)
+        asking = mine
+        let answer: Result<RestrictionWarning?, Error>
+        do {
+            answer = .success(try await useCases.restrictionWarning(s.context, member: s.memberId, memberName: s.memberName,
+                                                                    items: s.chosen.map { ItemToLog(kind: $0.kind, id: $0.itemId, name: $0.name) }))
+        } catch {
+            answer = .failure(error)
+        }
+        guard asking == mine, let now = current, asked(now) == mine else { return }
+        asking = nil
+        switch answer {
+        case .failure(let error): self.error = ActionError(error)
+        case .success(let found?): warning = found
+        case .success(nil): await log(s.chosen)
+        }
+    }
+
+    /// "Registrar" of the warning: everything that is chosen.
+    public func logWarned() async {
+        warning = nil
+        if let s = current { await log(s.chosen) }
+    }
+
+    /// "Cancelar" of the warning, or the list was left: nothing is logged and what was chosen stays (C04).
+    public func cancelLog() { asking = nil; warning = nil }
 
     /// RF-ALI-DIARIO-009 C01: the heart of "Quanto?".
     public func setFavorite(_ c: Chosen, _ favorite: Bool) async {

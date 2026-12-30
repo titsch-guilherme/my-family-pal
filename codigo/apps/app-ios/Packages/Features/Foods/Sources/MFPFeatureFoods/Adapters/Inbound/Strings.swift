@@ -95,6 +95,9 @@ enum T {
     static var addFoodHowMuch: String { pick("Quanto?", "How much?") }
     static func addFoodRecipeSubtitle(_ count: String, _ allergen: String, _ restriction: String, _ member: String) -> String { pick("Receita da família · rende \(count) porções · contém \(allergen): atenção à \(restriction) de \(member)", "Family recipe · makes \(count) servings · contains \(allergen): mind \(member)'s \(restriction)") }
     static func addFoodRestrictionConfirm(_ name: String, _ allergen: String) -> String { pick("\(name) está marcado com \(allergen). O aviso não impede: registrar mesmo assim?", "\(name) is marked as containing \(allergen). The warning doesn't stop you: log it anyway?") }
+    static func addFoodRestrictionListTitle(_ count: String) -> String { pick("Atenção a \(count) itens", "Check \(count) items") }
+    static var addFoodRestrictionListTitleOne: String { pick("Atenção a 1 item", "Check 1 item") }
+    static func addFoodRestrictionListConfirm(_ total: String) -> String { pick("O aviso não impede: registrar os \(total) itens mesmo assim?", "The warning doesn't stop you: log the \(total) items anyway?") }
     static var addFoodScanTitle: String { pick("Ler código de barras", "Scan barcode") }
     static var addFoodScanHint: String { pick("Aponte para o código de barras", "Point at the barcode") }
     static var addFoodFlashlight: String { pick("Lanterna", "Flashlight") }

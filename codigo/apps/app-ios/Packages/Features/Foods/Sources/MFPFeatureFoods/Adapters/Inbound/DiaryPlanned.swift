@@ -157,7 +157,45 @@ public final class PlannedLog {
         self.recipes = recipes; self.foods = foods
     }
 
-    /// "Registrar tudo": nothing when no line is checked or one is invalid (the fields say why).
+    /// The lines "Registrar tudo" asked about: an answer about others is late.
+    private var asking: (id: Int, lines: [Line])?
+    private var asks = 0
+    /// "Registrar tudo" is waiting for the items and the restrictions of what is on screen now.
+    public var checking: Bool { asking?.lines == lines && swapping == nil }
+    /// What is checked conflicts with the member's restrictions: "Registrar tudo" asks first.
+    public private(set) var warning: RestrictionWarning?
+
+    /// "Registrar tudo" (RF-ALI-DIARIO-006 C07): logs, or asks once about everything that conflicts. What fails to be read is not
+    /// logged, and the sheet says so. Whether it logged.
+    public func askToLogAll() async -> Bool {
+        submitted = true
+        guard !diary.busy, !checking, !chosen.isEmpty, !chosen.contains(where: invalid), let d = diary.day else { return false }
+        diary.clearError()
+        asks += 1
+        let mine = asks
+        asking = (mine, lines)
+        let items = chosen.map { l in
+            l.swap.map { ItemToLog(kind: $0.kind, id: $0.id, name: $0.name) }
+                ?? ItemToLog(kind: l.plan.serving == nil ? .recipe : .food, id: l.plan.recipeId, name: l.name, menuCopy: (l.plan.ingredients ?? []).map(\.foodId))
+        }
+        do {
+            let found = try await diary.useCases.restrictionWarning(d.context, member: d.memberId, memberName: d.memberName, items: items)
+            guard checking, asking?.id == mine else { return false }
+            asking = nil
+            if let found { warning = found; return false }
+        } catch {
+            guard checking, asking?.id == mine else { return false }
+            asking = nil
+            diary.error = ActionError(error)
+            return false
+        }
+        return await logAll()
+    }
+
+    /// "Cancelar" of the warning, or the sheet was closed: nothing is logged and the lines stay as they are.
+    public func cancelLog() { asking = nil; warning = nil }
+
+    /// Logs what is checked: nothing when no line is checked or one is invalid (the fields say why).
     public func logAll() async -> Bool {
         submitted = true
         guard !chosen.isEmpty, !chosen.contains(where: invalid) else { return false }
@@ -205,18 +243,24 @@ struct PlannedMealSheet: View {
                         pick: { log.setMeasure(i, $0) }, nested: true, close: { picking = nil })
         } else {
             MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy,
-                              onDismiss: close) {
+                              onDismiss: { log.cancelLog(); close() }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     if let totals = log.dayTotals { DaySummaryCompact(targets: log.diary.day?.diary.value?.targets, totals: totals, inSheet: true) }
                     if let e = log.diary.error { MfpBanner(commandErrorText(e), tone: .danger) }
                     ForEach($log.lines) { $line in lineView($line) }
                     // Inside the sheet's content, under the items, as the prototype (not in a dock).
-                    MfpButton(T.diaryLogAll, busy: log.diary.busy) { Task { if await log.logAll() { close() } } }
+                    MfpButton(T.diaryLogAll, busy: log.diary.busy || log.checking) { Task { if await log.askToLogAll() { close() } } }
                         .disabled(log.chosen.isEmpty)
                 }
                 // The prototype's 36 pt from the edge for the items and the button (sheet body plus the list's inset), 16 pt below
                 // the title: the sheet leaves the first 8.
                 .padding(.horizontal, MfpSpace.s4 + MfpSpace.s5).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
+            }
+            .mfpDialog(isPresented: Binding(get: { log.warning != nil }, set: { if !$0 { log.cancelLog() } })) {
+                if let warning = log.warning {
+                    RestrictionDialog(warning: warning, onCancel: { log.cancelLog() },
+                                      onLog: { log.cancelLog(); Task { if await log.logAll() { close() } } })
+                }
             }
         }
     }
