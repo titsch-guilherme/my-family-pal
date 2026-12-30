@@ -1,5 +1,6 @@
 import { GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
+import type { EventRelay } from '@mfp/service-kit/event-relay';
 import type { RecordKind } from '../../../domain/events.ts';
 import { ConcurrentUpdateError, type BaseCatalog, type Commit, type StoredRecord, type WriteStore } from '../../../ports/write-store.ts';
 import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
@@ -39,11 +40,13 @@ export class DynamoWriteStore implements WriteStore {
   readonly #client: DocumentClientLike;
   readonly #table: string;
   readonly #now: () => Date;
+  readonly #relay: EventRelay | undefined;
 
-  constructor(client: DocumentClientLike, tableName: string, now: () => Date = () => new Date()) {
+  constructor(client: DocumentClientLike, tableName: string, now: () => Date = () => new Date(), relay?: EventRelay) {
     this.#client = client;
     this.#table = tableName;
     this.#now = now;
+    this.#relay = relay;
   }
 
   async get<T>(familyId: string, kind: RecordKind, id: string): Promise<StoredRecord<T> | undefined> {
@@ -93,7 +96,8 @@ export class DynamoWriteStore implements WriteStore {
       });
     }
     const stateCount = transactItems.length;
-    for (const event of commit.events) transactItems.push({ Put: { TableName, Item: toOutboxItem(toCloudEvent(event, commit.meta), now) } });
+    const cloudEvents = commit.events.map((event) => toCloudEvent(event, commit.meta));
+    for (const event of cloudEvents) transactItems.push({ Put: { TableName, Item: toOutboxItem(event, now) } });
     if (commit.idempotency) transactItems.push(idempotencyPut(TableName, commit.idempotency, now));
     const idempotencyIndex = commit.idempotency ? transactItems.length - 1 : -1;
     try {
@@ -110,6 +114,7 @@ export class DynamoWriteStore implements WriteStore {
       }
       throw error;
     }
+    await this.#relay?.publish(cloudEvents);
   }
 }
 

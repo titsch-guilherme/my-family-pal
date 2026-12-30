@@ -232,7 +232,11 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     const put = (error: Error) =>
       new DynamoTimeline({ send: () => Promise.reject(error) }, 'table').put({ userId: 'U' }, { id: 'E', at: '2026-12-24T00:00:00.000Z', type: 'account', event: 'SignedIn', actorType: 'user' });
     await expect(put(cancelled('ConditionalCheckFailed', 'None'))).resolves.toBeUndefined();
-    // Two writes at the same time: the queue delivers the event again.
+    // Two writes at the same time: tried again at once, and by the queue only if they never stop meeting.
+    let sends = 0;
+    const busy = new DynamoTimeline({ send: () => (++sends < 3 ? Promise.reject(cancelled('TransactionConflict', 'None')) : Promise.resolve({})) }, 'table');
+    await busy.put({ userId: 'U' }, { id: 'E', at: '2026-12-24T00:00:00.000Z', type: 'account', event: 'SignedIn', actorType: 'user' });
+    expect(sends).toBe(3);
     await expect(put(cancelled('TransactionConflict', 'None'))).rejects.toThrow('cancelled');
     await expect(put(new Error('throttled'))).rejects.toThrow('throttled');
   });

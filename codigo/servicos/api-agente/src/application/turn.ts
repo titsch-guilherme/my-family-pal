@@ -354,9 +354,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       } catch (error) {
         if (error instanceof TurnEnd) throw error;
         // Stopping or failing halfway still costs, so it still counts.
-        if (signal.aborted || received > 0) {
+        const written = received + (error instanceof ModelError ? error.withheld : 0);
+        if (signal.aborted || written > 0) {
           usage.input += estimatedInput(request);
-          usage.output += Math.ceil(received / CHARS_PER_TOKEN);
+          usage.output += Math.ceil(written / CHARS_PER_TOKEN);
         }
         checkSignals();
         if (!(error instanceof ModelError)) throw error;

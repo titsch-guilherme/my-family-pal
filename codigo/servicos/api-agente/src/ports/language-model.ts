@@ -53,11 +53,14 @@ export type ModelEvent =
 /** The provider did not answer. `temporary`: worth one more attempt. */
 export class ModelError extends Error {
   readonly temporary: boolean;
+  /** Characters that the model wrote and the loop did not receive: they were paid for. */
+  readonly withheld: number;
 
-  constructor(temporary: boolean, cause?: unknown) {
+  constructor(temporary: boolean, cause?: unknown, withheld = 0) {
     super('The language model did not answer.', { cause });
     this.name = 'ModelError';
     this.temporary = temporary;
+    this.withheld = withheld;
   }
 }
 

@@ -15,3 +15,4 @@ resumo: "Web: aviso único de restrição em Registrar N itens e em Comi o plane
 - **Jornadas 05 e 23:** passaram com as telas desta branch contra a API de dev. A 05 falha no web publicado, sem a correção. Repetir em dev depois do deploy.
 - **PR 1034:** com capturas e registros, junto com a DIV-2475. As três chaves novas do catálogo só têm o destino web; Android e iPhone acrescentam o seu.
 - **Jornadas do 02 (30/12):** com as telas do PR e a API de dev, 29 de 30. A 28 falhava também no web publicado: o arroz calculado já estava no fim da barra, e o roteiro só sabia aumentar. Roteiro corrigido; 28, 05, 07 e 23 passaram com o código final.
+- **Fim:** Na main em 2026-12-30 (3ed54d8f28); as jornadas 05, 07, 23 e 28 passaram em dev depois do deploy (DEC-2592).

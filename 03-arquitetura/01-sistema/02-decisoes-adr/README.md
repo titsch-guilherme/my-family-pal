@@ -222,6 +222,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0092](0092-montagem-do-cardapio-previa-do-dia-e-ingredientes-no-diario.md) | Montagem do cardápio com prévia do dia no serviço, barra calculada no aparelho e ingredientes congelados no diário | aprovado |
 | [ADR-0093](0093-mcp-de-membros-aberto-a-qualquer-cliente.md) | MCP para membros aberto a qualquer cliente de IA, com permissão por cliente no app. Substitui a lista fechada do ADR-0084 (item 4) | aprovado (`DEC-2461`; na falta do parâmetro dos apps, `DEC-2462`) |
 | [ADR-0094](0094-copia-rapida-dos-eventos-publicada-pelo-comando.md) | Cópia rápida dos eventos, publicada pelo próprio comando; o Pipe continua como garantia | aprovado pelo Guilherme em 2026-12-30 18:25 UTC ("ADR 94 aprovado"), com a `DEC-2345` |
+| [ADR-0095](0095-modelo-do-assistente-pela-api-da-anthropic.md) | Modelo do assistente pela API da Anthropic, com a identidade da função e o filtro do Bedrock à parte. Substitui, em `dev`, o provedor do ADR-0024 | aprovado (`DEC-2531`) |
 
 ## Relações importantes entre ADRs
 
@@ -250,6 +251,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0092 (montagem do cardápio e ingredientes no diário) | **Atualiza** ADR-0050 (porção fica em 1 na receita com ingrediente flexível); ADR-0017 (contratos), ADR-0042 (sem conexão), ADR-0006 (Lambda) |
 | ADR-0093 (MCP de membros aberto) | **Substitui** a lista fechada de clientes do ADR-0084 (item 4); **complementa** o ADR-0015 (gatilho de emissão do token) |
 | ADR-0094 (cópia rápida dos eventos) | **Complementa** ADR-0019 (outbox e Pipe seguem como garantia); ADR-0078 (espera pela versão), ADR-0073 (métrica sem alarme) |
+| ADR-0095 (modelo pela API da Anthropic) | **Substitui**, em `dev`, o provedor do ADR-0024; **complementa** o ADR-0052 (segundo adaptador da porta do modelo) |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 
@@ -266,6 +268,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0095**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0096**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.
