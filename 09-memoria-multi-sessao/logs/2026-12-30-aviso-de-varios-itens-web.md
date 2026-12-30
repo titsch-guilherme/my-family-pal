@@ -12,4 +12,4 @@ resumo: "Web: aviso único de restrição em Registrar N itens e em Comi o plane
 - **Receita apagada depois do cardápio:** o registro usa a cópia do cardápio; o que ela contém vem dos ingredientes do plano.
 - **Limite do C07:** o cardápio tem um prato por refeição (`DEC-2362`). O caso com dois itens é provado nos testes de tela; a jornada 23 prova o mesmo com um item.
 - **Jornadas 05 e 23:** passaram com as telas desta branch contra a API de dev. A 05 falha no web publicado, sem a correção. Repetir em dev depois do deploy.
-- **Falta:** capturas, gate, registros de validação e o PR, depois do PR 1019 e do gate da Saúde. As três chaves novas do catálogo só têm o destino web; Android e iPhone acrescentam o seu.
+- **PR 1034:** com capturas e registros, junto com a DIV-2475. As três chaves novas do catálogo só têm o destino web; Android e iPhone acrescentam o seu.
