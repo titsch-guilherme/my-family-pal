@@ -18,7 +18,7 @@ const seconds = (time: number): number => Math.ceil(time / 1_000);
 const wasRefused = (error: unknown): boolean => (error as Error).name === 'ConditionalCheckFailedException';
 
 /**
- * Table of the server, all of it with `ttl`, by `PK=PERSON#<id>`:
+ * Table of the server, all of it with `ttl`, by `PK=PERSON#<id>` (and the use of each client, in `dynamo-client-uses.ts`):
  * - calls: `SK=CALLS#<minute>` and `CALLS#<day>`, in UTC;
  * - last changes: `SK=CHANGES`, the times that still count;
  * - confirmations that wait: `SK=CONFIRMATION#<id>`, with a hash of what was shown and no data of the family.
