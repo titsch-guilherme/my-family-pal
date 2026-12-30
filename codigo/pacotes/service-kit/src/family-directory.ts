@@ -1,6 +1,7 @@
 // The members of a family that a service keeps from the identity events (`SK=DIRECTORY` of its read table). A deleted
 // family leaves a mark, so an event of it that arrives late, by either path of ADR-0094, never brings the members back.
 import { PutCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { cancellationCodes, isTransactionConflict, sendPastConflicts } from './transactions.ts';
 
 export interface DirectoryClient {
   send(command: unknown): Promise<unknown>;
@@ -31,22 +32,22 @@ export const putFamilyItem = async (
   const Item = { ...item, [versionAttribute]: (expectedVersion ?? 0) + 1 };
   try {
     if (expectedVersion !== undefined) {
-      await client.send(new PutCommand({ TableName, Item, ConditionExpression: `${versionAttribute} = :v`, ExpressionAttributeValues: { ':v': expectedVersion } }));
+      await sendPastConflicts(client, new PutCommand({ TableName, Item, ConditionExpression: `${versionAttribute} = :v`, ExpressionAttributeValues: { ':v': expectedVersion } }));
       return 'stored';
     }
     const ConditionExpression = 'attribute_not_exists(PK)';
-    await client.send(
+    await sendPastConflicts(
+      client,
       new TransactWriteCommand({
         TransactItems: [{ ConditionCheck: { TableName, Key: { PK: item.PK, SK: DELETED_SK }, ConditionExpression } }, { Put: { TableName, Item, ConditionExpression } }],
       }),
     );
     return 'stored';
   } catch (error) {
-    const { name, CancellationReasons: reasons = [] } = error as { name?: string; CancellationReasons?: { Code?: string }[] };
-    if (name === 'ConditionalCheckFailedException') return 'conflict';
-    if (name !== 'TransactionCanceledException') throw error;
-    if (reasons[0]?.Code === 'ConditionalCheckFailed') return 'deleted';
-    if (reasons.some(({ Code }) => Code === 'ConditionalCheckFailed' || Code === 'TransactionConflict')) return 'conflict';
+    if ((error as Error).name === 'ConditionalCheckFailedException') return 'conflict';
+    const codes = cancellationCodes(error);
+    if (codes[0] === 'ConditionalCheckFailed') return 'deleted';
+    if (codes.includes('ConditionalCheckFailed') || isTransactionConflict(error)) return 'conflict';
     throw error;
   }
 };
@@ -61,7 +62,8 @@ export const putFamilyDirectory = (
 
 export const deleteFamilyDirectory = async (client: DirectoryClient, TableName: string, PK: string): Promise<void> => {
   const expiresAt = Math.floor(Date.now() / 1000) + MARK_TTL_S;
-  await client.send(
+  await sendPastConflicts(
+    client,
     new TransactWriteCommand({
       TransactItems: [{ Put: { TableName, Item: { PK, SK: DELETED_SK, entity: 'DeletedDirectory', expiresAt } } }, { Delete: { TableName, Key: { PK, SK } } }],
     }),
