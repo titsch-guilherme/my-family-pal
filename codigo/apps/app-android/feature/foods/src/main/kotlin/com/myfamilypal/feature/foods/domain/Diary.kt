@@ -139,6 +139,7 @@ data class RecipeHit(
     val perServing: Macros,
     val servings: Int? = null,
     val allergens: List<String> = emptyList(),
+    val notForDiets: List<String> = emptyList(),
     /** Of the whole recipe; only when it is opened (QRY-GetRecipe). */
     val ingredients: List<FoodIngredient> = emptyList(),
 )

@@ -1,0 +1,210 @@
+package com.myfamilypal.feature.foods
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodServing
+import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.RecipeHit
+import com.myfamilypal.feature.foods.fake.DIARY_TODAY
+import com.myfamilypal.feature.foods.fake.FakeRecipe
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlinx.coroutines.CompletableDeferred
+
+/** One warning for several items, in "Registrar N itens" and in "Registrar tudo" of "Comi o planejado" (DIV-2472). */
+class RnAliDiario012VariosTest : FoodsScreenTest() {
+    private class Reads(private val real: FoodsGateway) : FoodsGateway by real {
+        var hold: CompletableDeferred<Unit>? = null
+        var restrictions: MfpError? = null
+        var foods: MfpError? = null
+        var recipes: MfpError? = null
+
+        override suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions> = restrictions?.let { MfpResult.Failure(it) } ?: real.getDietaryRestrictions(familyId, memberId)
+        override suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail> {
+            hold?.await()
+            return foods?.let { MfpResult.Failure(it) } ?: real.getFood(familyId, foodId)
+        }
+        override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeHit> = recipes?.let { MfpResult.Failure(it) } ?: real.getRecipe(familyId, recipeId)
+    }
+
+    private lateinit var reads: Reads
+    override fun world() = FoodsWorld { real -> Reads(real).also { reads = it } }
+
+    private val reason = "Contém leite: atenção à intolerância à lactose de Guilherme"
+    private val diary get() = s.world.state.diary
+
+    private fun chooseThree() {
+        s.add(meal = "afternoon_snack")
+        s.tap("Escolher Iogurte natural integral")
+        s.tap("Escolher Granola")
+        s.type("Buscar alimento ou receita", "frango ao curry")
+        s.tap("Escolher Frango ao curry com arroz")
+        s.click("Escolhidos (3)")
+    }
+
+    /** The dinner of the prototype `trocarRestricao`: the omelette, to be swapped or not, and the chickpea salad. */
+    private fun dinner(vararg meals: PlannedMeal) {
+        diary.recipes = diary.recipes + FakeRecipe("receita-strogonoff", "Strogonoff leve de frango", Macros(520.0, 40.0, 40.0, 20.0), listOf("milk"), 4)
+        diary.planned["guilherme"] = mapOf(DIARY_TODAY to meals.toList())
+        s.diary()
+        s.click("Comi o planejado")
+    }
+
+    private val omelette = PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.25, 512.5)
+    private val stroganoff = PlannedMeal(Meal.Dinner, "receita-strogonoff", "Strogonoff leve de frango", 1.0, 520.0)
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) C03 Itens com restrição - um aviso só, e Registrar grava os três`() {
+        chooseThree()
+        val before = s.before
+        s.click("Registrar 3 itens")
+        s.exists("Atenção a 2 itens")
+        s.exists("O aviso não impede: registrar os 3 itens mesmo assim?")
+        assertEquals(2, s.count(reason))
+        assertEquals(before, s.before, "nothing is logged before the answer")
+        s.clickLast("Registrar")
+        assertEquals(before + 3, s.before)
+        assertEquals(setOf("Iogurte natural integral", "Granola", "Frango ao curry com arroz"), s.logged().takeLast(3).map { it.name }.toSet())
+        s.exists("3 itens registrados no lanche da tarde.")
+        s.absent("Atenção a 2 itens")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) C04 Cancelar o aviso - nada é registrado e os três seguem escolhidos com a quantidade`() {
+        chooseThree()
+        s.click("Iogurte natural integral")
+        s.type("Quanto?", "3")
+        s.clickLast("Escolher")
+        s.click("Escolhidos (3)")
+        val before = s.before
+        s.click("Registrar 3 itens")
+        s.click("Cancelar")
+        s.absent("Atenção a 2 itens")
+        assertEquals(before, s.before)
+        s.exists("Escolhidos (3)")
+        s.click("Registrar 3 itens")
+        s.clickLast("Registrar")
+        assertEquals(3.0, s.logged().last { it.name == "Iogurte natural integral" }.quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) um item só escolhido mostra o aviso de um item`() {
+        s.add(meal = "afternoon_snack")
+        s.tap("Escolher Iogurte natural integral")
+        val before = s.before
+        s.click("Registrar 1 ite", substring = true)
+        s.exists(reason)
+        s.exists("Iogurte natural integral está marcado com leite. O aviso não impede: registrar mesmo assim?")
+        assertEquals(before, s.before)
+        s.clickLast("Registrar")
+        assertEquals(before + 1, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) sem ler as restrições ou um alimento, nada é registrado e a pessoa tenta de novo`() {
+        s.world
+        reads.restrictions = MfpError.Network()
+        chooseThree()
+        val before = s.before
+        s.click("Registrar 3 itens")
+        s.exists("conexão", substring = true)
+        reads.restrictions = null
+        reads.foods = MfpError.Network()
+        s.click("Registrar 3 itens")
+        s.exists("conexão", substring = true)
+        assertEquals(before, s.before)
+        s.absent("Atenção a 2 itens")
+        reads.foods = null
+        s.click("Registrar 3 itens")
+        s.exists("Atenção a 2 itens")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) o item tirado durante a leitura não entra no aviso nem no diário`() {
+        chooseThree()
+        val before = s.before
+        reads.hold = CompletableDeferred()
+        s.click("Registrar 3 itens")
+        s.tap("Tirar Iogurte natural integral dos escolhidos")
+        reads.hold!!.complete(Unit)
+        s.idle()
+        s.exists("Atenção a 1 item")
+        s.exists("O aviso não impede: registrar os 2 itens mesmo assim?")
+        s.clickLast("Registrar")
+        assertEquals(before + 2, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) a dieta e o alérgeno do mesmo item aparecem os dois`() {
+        diary.restrictions["guilherme"] = DietaryRestrictions("vegan", listOf("lactose-intolerance"), listOf("milk"))
+        diary.recipes = diary.recipes.map { if (it.recipeId == "receita-frango-ao-curry-com-arroz") it.copy(notForDiets = listOf("vegan")) else it }
+        chooseThree()
+        s.click("Registrar 3 itens")
+        assertEquals(1, s.count("Não combina com a dieta vegana de Guilherme"))
+        assertEquals(2, s.count(reason))
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) C07 Item com restrição - o trocado avisa antes, e Registrar grava os dois`() {
+        dinner(omelette, PlannedMeal(Meal.Dinner, "receita-salada-de-grao-de-bico", "Salada de grão-de-bico", 1.0, 350.0))
+        s.tap("Trocar Omelete de legumes")
+        s.type("Buscar alimento ou receita", "strogonoff")
+        s.click("Strogonoff leve de frango")
+        val before = s.before
+        s.click("Registrar tudo")
+        s.exists("Atenção a 1 item")
+        s.exists(reason)
+        s.exists("O aviso não impede: registrar os 2 itens mesmo assim?")
+        assertEquals(before, s.before)
+        s.click("Cancelar")
+        assertEquals(before, s.before)
+        s.exists("No lugar de Omelete de legumes · 520 kcal")
+        s.click("Registrar tudo")
+        s.clickLast("Registrar")
+        assertEquals(before + 2, s.before)
+        s.absent("Registrar jantar")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) C07 Item com restrição - o que veio do cardápio, sem troca, também avisa`() {
+        dinner(omelette, stroganoff)
+        s.click("Registrar tudo")
+        s.exists("Atenção a 1 item")
+        s.exists(reason)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) um item só no planejado mostra o aviso de um item`() {
+        dinner(omelette, stroganoff)
+        s.click("Omelete de legumes")
+        val before = s.before
+        s.click("Registrar tudo")
+        s.exists("Strogonoff leve de frango está marcado com leite. O aviso não impede: registrar mesmo assim?")
+        assertEquals(before, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) o alimento do cardápio é lido como alimento`() {
+        dinner(PlannedMeal(Meal.Dinner, "alimento-iogurte-natural-integral", "Iogurte natural integral", 1.0, 104.0, FoodServing(1.0, "x", "pote", 170.0, false)))
+        s.click("Registrar tudo")
+        s.exists(reason)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) sem ler a receita nada é registrado, e a receita excluída da família não trava`() {
+        dinner(omelette)
+        val before = s.before
+        reads.recipes = MfpError.Network()
+        s.click("Registrar tudo")
+        s.exists("conexão", substring = true)
+        assertEquals(before, s.before)
+        reads.recipes = MfpError.NotFound("recipe-not-found")
+        s.click("Registrar tudo")
+        assertEquals(before + 1, s.before)
+    }
+}

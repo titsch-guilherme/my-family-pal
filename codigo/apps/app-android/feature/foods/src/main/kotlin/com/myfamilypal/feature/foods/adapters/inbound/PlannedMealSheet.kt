@@ -38,6 +38,8 @@ import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.IngredientAmount
+import com.myfamilypal.feature.foods.domain.ItemKind
+import com.myfamilypal.feature.foods.domain.ItemSource
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Measure
@@ -55,13 +57,16 @@ private const val MAX_QUANTITY = 10_000.0
 
 /** One item "Registrar tudo" sends: [servings] when it is not the planned portion, or what was eaten instead. */
 data class PlannedRecord(
-    val name: String,
+    /** What is eaten, planned or in its place: its allergens and diets are read before logging (RN-ALI-DIARIO-012). */
+    val source: ItemSource,
     val amount: String,
     val servings: Double? = null,
     val replacement: LogItem? = null,
     /** The ingredients changed or taken out (RN-ALI-DIARIO-022); the others go as the menu or the recipe has them. */
     val ingredientAmounts: List<IngredientAmount> = emptyList(),
-)
+) {
+    val name get() = source.name
+}
 
 /** What the member ate in place of the planned item: the measures it is logged in and the kcal of one of each. */
 private data class Swap(val id: String, val name: String, val kcalPer: Map<String, Double>, val food: Boolean = false, val liquid: Boolean = false, val measures: List<Measure> = emptyList(), val dish: Dish? = null) {
@@ -114,15 +119,22 @@ private data class Line(
     private fun sameCalories(kcal: Double, of: Swap, measure: String) =
         DiaryRules.swapQuantity(kcal, of.kcalPer[measure] ?: 0.0, DiaryRules.quantityStep(measure), if (FoodUnits.plain(measure)) 100.0 else 1.0)
 
+    private val source
+        get() = when {
+            swap != null -> ItemSource(if (swap.food) ItemKind.Food else ItemKind.Recipe, swap.id, swap.name)
+            // A food the family marked for the meal comes with what one serving of it is (RF-ALI-ALIMENTO-019).
+            else -> ItemSource(if (plan.serving != null) ItemKind.Food else ItemKind.Recipe, plan.recipeId, plan.recipeName)
+        }
+
     fun record(res: Resources): PlannedRecord {
         val q = amount ?: 0.0
         val changed = changes
         return when {
-            swap == null -> PlannedRecord(name, DiaryFormat.plannedPortion(res, q, plan.serving), servings = q.takeIf { it != plan.portion }, ingredientAmounts = changed)
-            !swap.food -> PlannedRecord(name, DiaryFormat.plannedPortion(res, q), replacement = LogItem.Recipe(swap.id, q), ingredientAmounts = changed)
+            swap == null -> PlannedRecord(source, DiaryFormat.plannedPortion(res, q, plan.serving), servings = q.takeIf { it != plan.portion }, ingredientAmounts = changed)
+            !swap.food -> PlannedRecord(source, DiaryFormat.plannedPortion(res, q), replacement = LogItem.Recipe(swap.id, q), ingredientAmounts = changed)
             else -> {
                 val m = swap.measures.firstOrNull { it.measureId == measureId }
-                PlannedRecord(name, DiaryFormat.quantityText(res, q, m?.name ?: m?.kind), replacement = LogItem.Food(swap.id, measureId, q), ingredientAmounts = changed)
+                PlannedRecord(source, DiaryFormat.quantityText(res, q, m?.name ?: m?.kind), replacement = LogItem.Food(swap.id, measureId, q), ingredientAmounts = changed)
             }
         }
     }
@@ -135,14 +147,15 @@ private data class Line(
     }
 }
 
-/** [diary]: the day so far, for what is left of it while the bars move; [memberName]: whose diary it is, when not the person's own. */
+/** [diary]: the day so far, for what is left of it while the bars move; [memberName]: whose diary it is, and [self] when it is the person's own. */
 @Composable
-internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memberName: String?, results: DiaryViewModel.SwapResults, busy: Boolean, error: ActionError?, actions: DiaryActions, onClose: () -> Unit) {
+internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memberName: String, self: Boolean, results: DiaryViewModel.SwapResults, busy: Boolean, error: ActionError?, actions: DiaryActions, onClose: () -> Unit) {
     val res = LocalContext.current.resources
     val meal = planned.first().meal
     var lines by remember { mutableStateOf(planned.map(Line::of)) }
     var swapping by remember { mutableStateOf<Int?>(null) }
     var tried by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf<Pair<List<PlannedRecord>, RestrictionWarning>?>(null) }
     val us = FoodUnits.us
     var shownIn by remember { mutableStateOf(us) }
     if (shownIn != us) {
@@ -171,12 +184,21 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (chosen.any { it.adjusted?.hasFlexible == true }) DaySummaryCompact(chosen.fold(diary) { day, line -> day.with(line.values) }, inSheet = true)
             if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-            lines.forEachIndexed { i, line -> PlannedLine(line, memberName, tried, onChange = { next -> change(i, next) }, onSwap = { swapping = i }) }
+            lines.forEachIndexed { i, line -> PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next -> change(i, next) }, onSwap = { swapping = i }) }
             MfpButton(stringResource(R.string.diary_log_all), {
                 tried = true
-                if (chosen.all { it.valid }) actions.logPlanned(meal, chosen.map { it.record(res) }, onClose)
+                if (chosen.all { it.valid }) {
+                    val records = chosen.map { it.record(res) }
+                    actions.logPlanned(meal, records, false, { asking = records to it }, onClose)
+                }
             }, Modifier.fillMaxWidth(), enabled = chosen.isNotEmpty(), busy = busy)
         }
+    }
+    asking?.let { (records, warning) ->
+        RestrictionDialog(warning, memberName, onConfirm = {
+            asking = null
+            actions.logPlanned(meal, records, true, {}, onClose)
+        }, onDismiss = { asking = null })
     }
 }
 

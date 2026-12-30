@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -69,6 +68,8 @@ import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
+import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.conflictOf
 import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
@@ -143,6 +144,7 @@ internal fun AddFoodScreen(
 
     // "Quanto?" of one item is a screen of its own (prototype AdicionarAlimento: detalhe, liquido, receita).
     val asking by vm.asking.collectAsStateWithLifecycle()
+    val askingList by vm.askingList.collectAsStateWithLifecycle()
     val open = detail
     if (s != null && open != null && scan == null) {
         val item = s.current(open)
@@ -159,8 +161,7 @@ internal fun AddFoodScreen(
             mealName = DiaryFormat.mealName(res, s.meal),
             memberName = s.memberName,
             foundCode = s.found?.takeIf { it.first == item.id && item.kind == ItemKind.Food }?.second,
-            excluded = s.excluded.orEmpty(),
-            restrictions = s.restrictions,
+            avoids = s.avoids,
             favorite = s.isFavorite(item.key),
             busy = busy,
             error = error,
@@ -198,7 +199,7 @@ internal fun AddFoodScreen(
         dock = when {
             scan is Scan.Typing -> ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), large = true, busy = busy) } })
             scan == null && chosenCount > 0 -> ({
-                MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), large = true, busy = busy) }
+                MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), vm::registerChosen, Modifier.fillMaxWidth(), large = true, busy = busy) }
             })
             else -> null
         },
@@ -230,6 +231,7 @@ internal fun AddFoodScreen(
             }
         }
     }
+    askingList?.let { (items, warning) -> RestrictionDialog(warning, s.memberName, onConfirm = { vm.log(items) }, onDismiss = vm::cancelChosen) }
     if (discardOpen) {
         MfpDialog(
             title = stringResource(R.string.add_food_discard_title, chosenCount.toString()),
@@ -431,8 +433,7 @@ private fun HowMuchScreen(
     food: FoodDetail?,
     mealName: String,
     memberName: String,
-    excluded: List<String>,
-    restrictions: List<String>,
+    avoids: DietaryRestrictions?,
     foundCode: String? = null,
     favorite: Boolean,
     busy: Boolean,
@@ -477,8 +478,7 @@ private fun HowMuchScreen(
     }
     val adjusted = ingredientAmounts.isNotEmpty()
     val values = if (dish != null && q != null && adjusted) dish.values else Chosen.scale(unitValues, q ?: 0.0)
-    val conflicts = (food?.allergens ?: recipe?.allergens ?: item.allergens).filter { it in excluded }
-    val conflictNames = FoodsFormat.lower(FoodsFormat.joinNames(conflicts.map(FoodsFormat::allergenName)))
+    val conflict = avoids?.conflictOf(item.name, food?.allergens ?: recipe?.allergens ?: item.allergens, food?.notForDiets ?: recipe?.notForDiets ?: emptyList())
     val liquid = food?.liquid ?: false
     fun next(): Chosen {
         val saved = dish?.settled
@@ -494,18 +494,13 @@ private fun HowMuchScreen(
     val latest by rememberUpdatedState { if (q == null) null else next() }
     val register = { onRegister(next()) { latest() } }
     // Why each allergen is avoided: "Contém leite: atenção à intolerância à lactose de Guilherme" (as the food detail).
-    fun restrictionOf(a: String) = restrictions.firstOrNull { id -> NutritionNames.restrictions.firstOrNull { it.id == id }?.allergens?.contains(a) == true }
-        ?.let { id -> FoodsFormat.lower(NutritionNames.restrictions.first { it.id == id }.name()) }
-    val warnings = conflicts.map { a ->
-        val name = FoodsFormat.lower(FoodsFormat.allergenName(a))
-        stringResource(R.string.nutrition_restriction_warning, name, restrictionOf(a) ?: name, memberName)
-    }
+    val warnings = if (avoids != null && conflict != null) RestrictionFormat.reasons(LocalContext.current.resources, avoids, conflict, memberName) else emptyList()
     // A family recipe says it in its line (prototype `receita`); a food warns in a banner (`detalhe`).
-    val recipeConflict = conflicts.firstOrNull()?.takeIf { item.kind == ItemKind.Recipe && item.servings != null }
+    val recipeConflict = conflict?.allergens?.firstOrNull()?.takeIf { item.kind == ItemKind.Recipe && item.servings != null }
     val note = when {
         recipeConflict != null -> {
             val name = FoodsFormat.lower(FoodsFormat.allergenName(recipeConflict))
-            stringResource(R.string.add_food_recipe_subtitle, item.servings.toString(), name, restrictionOf(recipeConflict) ?: name, memberName)
+            stringResource(R.string.add_food_recipe_subtitle, item.servings.toString(), name, RestrictionFormat.restrictionOf(avoids, recipeConflict), memberName)
         }
         else -> food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, f.brand.takeIf { f.branded }, f.barcode?.takeIf { f.branded }?.let { stringResource(R.string.foods_barcode_line, it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
     }
@@ -631,16 +626,8 @@ private fun HowMuchScreen(
         }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     }
-    if (asking != null) {
-        MfpDialog(
-            // Prototype AdicionarAlimento `aviso`: the warning as the title, the question below.
-            title = warnings.joinToString(" "),
-            body = stringResource(R.string.add_food_restriction_confirm, item.name, conflictNames),
-            confirm = stringResource(R.string.nutrition_log),
-            dismiss = stringResource(R.string.common_cancel),
-            onConfirm = { onLog(asking) },
-            onDismiss = onCancel,
-        )
+    if (asking != null && avoids != null && conflict != null) {
+        RestrictionDialog(RestrictionWarning(avoids, listOf(conflict), total = 1), memberName, onConfirm = { onLog(asking) }, onDismiss = onCancel)
     }
 }
 

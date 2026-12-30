@@ -94,6 +94,9 @@
     <string name="add_food_how_much">Quanto?</string>
     <string name="add_food_recipe_subtitle">Receita da família · rende %1$s porções · contém %2$s: atenção à %3$s de %4$s</string>
     <string name="add_food_restriction_confirm">%1$s está marcado com %2$s. O aviso não impede: registrar mesmo assim?</string>
+    <string name="add_food_restriction_list_title">Atenção a %1$s itens</string>
+    <string name="add_food_restriction_list_title_one">Atenção a 1 item</string>
+    <string name="add_food_restriction_list_confirm">O aviso não impede: registrar os %1$s itens mesmo assim?</string>
     <string name="add_food_scan_title">Ler código de barras</string>
     <string name="add_food_scan_hint">Aponte para o código de barras</string>
     <string name="add_food_flashlight">Lanterna</string>

@@ -194,6 +194,22 @@
    "como_chegar": "AdicionarAlimento, estado `escolhidos` do protótipo: Vários escolhidos de uma vez"
   },
   {
+   "id": "adicionar-alimento-aviso-varios",
+   "tela": "AdicionarAlimento",
+   "estado": "avisoVarios",
+   "rfs": [
+    "RF-ALI-DIARIO-017"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Um aviso só para os itens com restrição, antes de registrar os três",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "AdicionarAlimento, estado `avisoVarios` do protótipo: Registrar 3 itens com iogurte, granola e frango ao curry escolhidos"
+  },
+  {
    "id": "adicionar-alimento-descartar",
    "tela": "AdicionarAlimento",
    "estado": "descartar",
@@ -5205,6 +5221,22 @@
     ]
    },
    "como_chegar": "Diario, estado `trocarItem` do protótipo: troca de um item com a quantidade que mantém as calorias"
+  },
+  {
+   "id": "diario-aviso-planejado",
+   "tela": "Diario",
+   "estado": "avisoPlanejado",
+   "rfs": [
+    "RF-ALI-DIARIO-006"
+   ],
+   "criterios": [
+    "C07"
+   ],
+   "descricao": "Aviso de restrição do item trocado antes de \"Registrar tudo\"",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Diario, estado `avisoPlanejado` do protótipo: Registrar tudo com a omelete trocada pelo strogonoff e a salada"
   },
   {
    "id": "diario-comi-planejado",

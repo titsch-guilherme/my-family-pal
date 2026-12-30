@@ -94,6 +94,9 @@
     <string name="add_food_how_much">How much?</string>
     <string name="add_food_recipe_subtitle">Family recipe · makes %1$s servings · contains %2$s: mind %4$s\'s %3$s</string>
     <string name="add_food_restriction_confirm">%1$s is marked as containing %2$s. The warning doesn\'t stop you: log it anyway?</string>
+    <string name="add_food_restriction_list_title">Check %1$s items</string>
+    <string name="add_food_restriction_list_title_one">Check 1 item</string>
+    <string name="add_food_restriction_list_confirm">The warning doesn\'t stop you: log the %1$s items anyway?</string>
     <string name="add_food_scan_title">Scan barcode</string>
     <string name="add_food_scan_hint">Point at the barcode</string>
     <string name="add_food_flashlight">Flashlight</string>

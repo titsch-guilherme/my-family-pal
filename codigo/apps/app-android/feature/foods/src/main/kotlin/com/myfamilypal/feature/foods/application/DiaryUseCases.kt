@@ -2,6 +2,15 @@ package com.myfamilypal.feature.foods.application
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
+import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.ItemSource
+import com.myfamilypal.feature.foods.domain.RestrictionConflict
+import com.myfamilypal.feature.foods.domain.conflictOf
+import com.myfamilypal.feature.foods.domain.none
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodDiary
@@ -51,6 +60,35 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
         val done = log(context, memberId, date, meal, listOf(item))
         val gone = ((done as? MfpResult.Failure)?.error as? MfpError.Validation)?.code == "ingredient-not-in-dish"
         return asRecipe(item)?.takeIf { gone }?.let { log(context, memberId, date, meal, listOf(it)) } ?: done
+    }
+
+    /**
+     * RN-ALI-DIARIO-012: which of the [items] have something the member avoids, read from each food and recipe, since the lists
+     * do not always bring it. Any read that fails fails it all, and then nothing is logged; only an item that is gone (a recipe
+     * removed after the menu was approved) has nothing left to read and does not hold the others. [items] is asked again after
+     * the reads, because the person may change them meanwhile: the answer is about the items it returns.
+     */
+    suspend fun <T> conflicts(context: FoodsContext, avoids: DietaryRestrictions, items: () -> List<T>, source: (T) -> ItemSource): MfpResult<Pair<List<T>, List<RestrictionConflict>>> {
+        if (avoids.none) return MfpResult.Success(items() to emptyList())
+        val read = mutableMapOf<Pair<ItemKind, String>, RestrictionConflict?>()
+        while (true) {
+            val now = items()
+            val sources = now.map(source)
+            val missing = sources.filter { it.kind to it.id !in read }.distinctBy { it.kind to it.id }
+            if (missing.isEmpty()) return MfpResult.Success(now to sources.mapNotNull { s -> read[s.kind to s.id]?.copy(name = s.name) })
+            val answers = coroutineScope { missing.map { s -> async { conflictOf(context, avoids, s) } }.awaitAll() }
+            missing.zip(answers).forEach { (s, answer) ->
+                when (answer) {
+                    is MfpResult.Success -> read[s.kind to s.id] = answer.value
+                    is MfpResult.Failure -> if (answer.error is MfpError.NotFound) read[s.kind to s.id] = null else return answer
+                }
+            }
+        }
+    }
+
+    private suspend fun conflictOf(context: FoodsContext, avoids: DietaryRestrictions, item: ItemSource): MfpResult<RestrictionConflict?> = when (item.kind) {
+        ItemKind.Food -> gateway.getFood(context.familyId, item.id).map { avoids.conflictOf(item.name, it.allergens, it.notForDiets) }
+        ItemKind.Recipe -> gateway.getRecipe(context.familyId, item.id).map { avoids.conflictOf(item.name, it.allergens, it.notForDiets) }
     }
 
     suspend fun logPlanned(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount> = emptyList()) =
