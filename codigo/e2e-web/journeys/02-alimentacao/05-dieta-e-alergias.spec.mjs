@@ -4,6 +4,7 @@
 // without allergen data. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
+//   RF-ALI-DIARIO-017 · C03 Itens com restrição; C04 Cancelar o aviso
 //   RF-ALI-RESTRICAO-001 · C01 Escolher uma dieta; C02 Uma dieta por vez; C03 Sem dieta
 //   RF-ALI-RESTRICAO-002 · C01 Marcar alergias; C02 Salvar só quando muda; C03 Aviso de saúde
 //   RF-ALI-RESTRICAO-005 · C01 Detalhe do alimento; C02 Receita; C03 Alimento sem informação
@@ -30,7 +31,7 @@ const openFoods = async (page) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Alimentos' })).toBeVisible();
 };
 
-test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias', async ({ page, env, accounts }) => {
+test('[RF-ALI-DIARIO-017][RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias', async ({ page, env, accounts }) => {
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre Dieta e alergias pelo diário', async () => {
     const account = await accounts.create(NAME);
     await openSignIn(page, env);
@@ -144,5 +145,37 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await main(page).getByRole('link', { name: /^Vitamina de iogurte / }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Vitamina de iogurte' })).toBeVisible();
     await expect(main(page)).toContainText(`Contém leite (iogurte, natural, desnatado): atenção à intolerância à lactose de ${NAME}.`);
+  });
+
+  await test.step('vários itens, dois com leite: um aviso só; "Cancelar" não grava e mantém as escolhas; "Registrar" grava os três (DIARIO-017 C03 e C04)', async () => {
+    const YOGURT = 'Iogurte, natural, desnatado';
+    const SMOOTHIE = 'Vitamina de iogurte';
+    const BREAD = 'Pão da padaria';
+    await nav(page).getByRole('link', { name: 'Diário' }).click();
+    const breakfast = main(page).getByRole('article', { name: 'Café da manhã' });
+    await breakfast.getByRole('link', { name: 'Adicionar' }).click();
+    for (const [query, name] of [['iogurte natural desnatado', YOGURT], [SMOOTHIE, SMOOTHIE], [BREAD, BREAD]]) {
+      await page.getByRole('searchbox', { name: 'Buscar alimento ou receita' }).fill(query);
+      await main(page).getByRole('button', { name: `Escolher ${name}` }).first().click();
+    }
+    await page.getByRole('tab', { name: 'Escolhidos (3)' }).click();
+    const lines = main(page).locator('.mfp-food-item');
+    const chosen = await lines.allInnerTexts();
+    expect(chosen).toHaveLength(3);
+    const log = page.getByRole('button', { name: 'Registrar 3 itens' });
+    await log.click();
+    const warning = page.getByRole('alertdialog', { name: 'Atenção a 2 itens' });
+    await expect(warning.getByRole('listitem')).toHaveCount(2);
+    for (const name of [YOGURT, SMOOTHIE]) await expect(warning.getByRole('listitem').filter({ hasText: name })).toContainText(MILK_WARNING);
+    await expect(warning).toContainText('O aviso não impede: registrar os 3 itens mesmo assim?');
+    await warning.getByRole('button', { name: 'Cancelar' }).click();
+    await expect(warning).toBeHidden();
+    expect(await lines.allInnerTexts()).toEqual(chosen);
+    await log.click();
+    await warning.getByRole('button', { name: 'Registrar' }).click();
+    await expect(page.getByRole('status').filter({ hasText: '3 itens registrados no café da manhã.' })).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Diário' }).click();
+    // Once each: what was cancelled was not logged.
+    for (const name of [YOGURT, SMOOTHIE, BREAD]) await expect(breakfast.getByRole('button', { name: new RegExp(`^${name}, `) })).toHaveCount(1);
   });
 });

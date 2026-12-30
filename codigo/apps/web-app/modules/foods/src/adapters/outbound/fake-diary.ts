@@ -40,6 +40,7 @@ export interface FakeRecipe {
 export const FAKE_DIARY_RECIPES: FakeRecipe[] = [
   { recipeId: 'receita-frango-ao-curry-com-arroz', name: 'Frango ao curry com arroz', perServing: { kcal: 620, proteinG: 43, carbsG: 65, fatG: 19 }, allergens: ['milk'], servings: 4 },
   { recipeId: 'receita-omelete-de-legumes', name: 'Omelete de legumes', perServing: { kcal: 410, proteinG: 27, carbsG: 6, fatG: 31 }, allergens: ['egg'], servings: 2 },
+  { recipeId: 'receita-strogonoff-leve-de-frango', name: 'Strogonoff leve de frango', perServing: { kcal: 520, proteinG: 38, carbsG: 48, fatG: 19 }, allergens: ['milk'], servings: 4 },
   { recipeId: 'receita-feijoada', name: 'Feijoada', perServing: { kcal: 810, proteinG: 48, carbsG: 62, fatG: 40 }, allergens: [], servings: 8 },
   { recipeId: 'receita-salada-de-grao-de-bico', name: 'Salada de grão-de-bico', perServing: { kcal: 350, proteinG: 14, carbsG: 45, fatG: 12 }, allergens: [], servings: 3 },
 ];
