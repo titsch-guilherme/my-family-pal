@@ -90,6 +90,8 @@ Um projeto Firebase por ambiente (`dev`, `prod`), configuração por build varia
 
 Proposta: **Amazon Bedrock** ([ADR-0024](../02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md)). **Decisão adiada (2026-12-07)** para o início da implementação do `api-agente`; já decidido: inferência na região primária `us-east-1` por enquanto (PQ-053) e metas de custo do LLM (PQ-038: US$ 1,00/família/mês, teto US$ 3,00).
 
+**Atualização de 2026-12-30:** a AWS não libera os modelos do Bedrock para a conta de `dev`. O responsável escolheu a **API direta da Anthropic, só em `dev`** (`DEC-2530`, [ADR-0095](../02-decisoes-adr/0095-modelo-do-assistente-pela-api-da-anthropic.md)), sem chave guardada, com o Bedrock Guardrails chamado à parte e a inferência só nos Estados Unidos (`DEC-1001`). Ainda não está ligada.
+
 | Critério | Amazon Bedrock | API direta de um fornecedor de modelo | Outra nuvem (ex.: Vertex AI) |
 |---|---|---|---|
 | Acesso | IAM da conta do ambiente; sem chave de API | Chave de API em segredo | Credenciais de outra nuvem |

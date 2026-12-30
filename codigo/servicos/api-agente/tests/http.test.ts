@@ -48,7 +48,27 @@ describe('model configuration', () => {
     });
   });
 
+  const claude = {
+    MODEL_PROVIDER: 'anthropic',
+    MODEL_ID: 'claude-haiku-5-5',
+    MODEL_ORGANIZATION_ID: '00000000-0000-4000-8000-000000000000',
+    MODEL_FEDERATION_RULE_ID: 'fdrl_01Ab',
+    MODEL_SERVICE_ACCOUNT_ID: 'svac_01Ab',
+    MODEL_WORKSPACE_ID: 'wrkspc_01Ab',
+  };
+  it('reads a model of the API of Anthropic (ADR-0095)', () => {
+    expect(loadConfig({ ...aws, ...claude }).model).toMatchObject({ provider: 'anthropic',
+      modelId: 'claude-haiku-5-5',
+      access: { organizationId: '00000000-0000-4000-8000-000000000000', federationRuleId: 'fdrl_01Ab', serviceAccountId: 'svac_01Ab', workspaceId: 'wrkspc_01Ab' },
+      guardrail: { id: 'g', version: '1' } });
+  });
+
   it.each([
+    ['a provider it does not know', { MODEL_PROVIDER: 'other' }],
+    ['a profile of Bedrock in the other provider', { ...claude, MODEL_ID: model.MODEL_ID }],
+    ['no workspace', { ...claude, MODEL_WORKSPACE_ID: undefined }],
+    ['a key in the place of an id', { ...claude, MODEL_SERVICE_ACCOUNT_ID: 'sk-ant-example' }],
+    ['no content filter in the other provider', { ...claude, GUARDRAIL_ID: undefined }],
     ['a model called from anywhere in the world (DEC-1001)', { MODEL_ID: 'global.anthropic.claude-haiku-5-5' }],
     ['a model of another geography', { MODEL_ID: 'eu.anthropic.claude-haiku-5-5' }],
     ['a profile that does not say where it runs', { MODEL_ID: 'arn:aws:bedrock:us-east-1:111122223333:application-inference-profile/abc' }],
