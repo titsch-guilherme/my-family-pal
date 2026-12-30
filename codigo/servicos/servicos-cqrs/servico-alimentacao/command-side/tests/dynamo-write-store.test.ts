@@ -42,7 +42,7 @@ describe('DynamoWriteStore (tabela -write, uma TransactWriteItems)', () => {
   });
 });
 
-describe('events published by the command itself (ADR-0019, evolution of 2026-12-28)', () => {
+describe('events published by the command itself (ADR-0093)', () => {
   const event = { type: 'FoodUpdated', major: 1, eventId: 'E1', kind: 'food', aggregateId: 'A1', familyId: 'F1', occurredAt: '2026-12-28T12:00:00.000Z', data: { foodId: 'A1' } };
   const withEvent = { ...commit, events: [event] } as unknown as Commit;
 

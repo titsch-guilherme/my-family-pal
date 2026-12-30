@@ -231,6 +231,19 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
   });
 
+  it('svc-alimentacao: only the command of the people publishes the early copy, and only the projector takes it (ADR-0093)', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!;
+    const publishers = statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map(({ id }) => id.replace(/ServiceRole.*|Role.*/, ''));
+    expect(publishers.sort()).toEqual(['Command', 'OutboxPipe']);
+    const onBus = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).filter((p) => p['Environment']?.Variables?.EVENT_BUS_NAME);
+    expect(onBus.map((p) => p['FunctionName'])).toEqual([`mfp-${env}-alimentacao-command`]);
+    const early = ofType(stack, 'AWS::Events::Rule').filter(([, r]) => JSON.stringify(r.Properties).includes('direct.')) as [string, Resource][];
+    expect(early.map(([id]) => id.replace(/[0-9A-F]{8}$/, ''))).toEqual(['NutritionEvents']);
+    expect((early[0]?.[1].Properties?.['EventPattern'] as { 'detail-type': unknown[] })['detail-type']).toEqual(
+      ['mfp.nutrition.', 'mfp.family.', 'mfp.health.', 'direct.mfp.nutrition.', 'direct.mfp.family.MemberJoined.'].map((prefix) => ({ prefix })),
+    );
+  });
+
   it('svc-alimentacao: the branded products are on a table apart from the families and read from the load bucket', () => {
     const data = stacks.find((s) => s.name === `mfp-${env}-svc-alimentacao-data`)!;
     const stack = services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!;

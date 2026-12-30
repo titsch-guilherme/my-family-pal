@@ -9,7 +9,7 @@ import type { MirroredRecord } from '../src/ports/read-model.ts';
 import { FAMILY } from './helpers.ts';
 
 // The command publishes its events on the bus itself and the Pipe delivers them again, later and in the order of the
-// commits (ADR-0019, evolution of 2026-12-28). Each delivery re-reads the write table as it is at that moment, so the test
+// commits (ADR-0093). Each delivery re-reads the write table as it is at that moment, so the test
 // replays the commits one by one with the deliveries of both paths between them.
 
 /** The write table and the outbox after one command. */
@@ -49,10 +49,10 @@ const history = async (): Promise<Commit[]> => {
   await act('LogFood', { ...log, meal: 'dinner' });
   await act('DeleteDiaryEntry', { entryId: entryIds[0] });
   await act('SetDietaryRestrictions', { memberId: MEMBERS.guilherme, restrictions: ['lactose-intolerance'], diet: null });
-  const favorite = { itemKind: 'recipe', itemId: recipes[1] };
-  await act('SetFavorite', { ...favorite, favorite: true });
-  await act('SetFavorite', { ...favorite, favorite: false });
-  await act('SetFavorite', { ...favorite, favorite: true });
+  const favorite = { memberId: MEMBERS.guilherme, itemKind: 'recipe', itemId: recipes[1] };
+  await act('SetFavoriteItem', { ...favorite, favorite: true });
+  await act('SetFavoriteItem', { ...favorite, favorite: false });
+  await act('SetFavoriteItem', { ...favorite, favorite: true });
   await act('GenerateWeeklyMenu', { weekStart: WEEK });
   await act('ApproveWeeklyMenu', { menuId: menuOf(h)?.menuId });
   await act('AddShoppingItems', { texts: ['Leite'] });

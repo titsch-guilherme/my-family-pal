@@ -31,6 +31,13 @@ Em `dev`, a mediana do atraso é 0,56 s, mas quem grava logo depois de uma troca
 | Projetores da saúde, da alimentação e das tarefas | só `MemberJoined` | É o primeiro evento de um membro, então nada pode passar à frente dele. Os seguintes (vínculo de conta, papel, saída) se apoiam uns nos outros e precisam da ordem do Pipe |
 | Exclusão de conta, exportação de dados, linha do tempo e demais reações | nada | Agem uma vez por evento; a pressa não ajuda |
 
+**Quem pede a cópia rápida dos eventos da alimentação**
+
+| Consumidor | O que pede | Por que é seguro |
+|---|---|---|
+| Projetor da alimentação | todos (`direct.mfp.nutrition.`) | Relê da tabela de escrita o que o evento aponta. A cópia só avança de versão, e o que foi excluído deixa uma marca |
+| Recálculo das receitas, sugestões de alimentos, exportação de dados e linha do tempo | nada | Agem uma vez por evento, e ninguém espera por eles na tela |
+
 ## Alternativas consideradas
 
 (A) os apps esperarem até 45 s com um aviso novo, que não tira a demora e não alcança quem não atualizar o app; (C) deixar como está, com erro e "Tentar de novo" nos casos raros. Entregar a cópia rápida a todos os consumidores, sem prefixo, também foi descartado na implementação: uma cópia perdida seguida de outra mais nova faria os outros serviços ignorarem para sempre a mais antiga.
