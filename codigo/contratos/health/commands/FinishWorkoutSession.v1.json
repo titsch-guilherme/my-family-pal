@@ -58,6 +58,11 @@
       "maxLength": 64,
       "description": "Treino de origem; null em treino livre."
     },
+    "workoutVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "`version` do treino que a sessão copiou, lida em GetWorkout ao começar. Se o treino tem versão maior, alguém o editou depois e ele não é atualizado (RN-SAU-EXECUCAO-006). A sessão aberta no serviço já tem a dela, que vale; sem nenhuma, comparam-se as horas."
+    },
     "startedAt": {
       "type": "string",
       "format": "date-time"

@@ -81,6 +81,27 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     expect(await screen.findByText('Treino salvo. Próximo: Dia 3, Pernas 1.')).toBeTruthy();
   });
 
+  it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: vale a versão do treino, não o relógio do aparelho (DIV-2349)', async () => {
+    const openWith = (version: number, updatedAt: string) =>
+      open('/workouts/session/summary?state=resumo', {
+        edit: (f) => {
+          const read = f.library.getWorkout.bind(f.library);
+          f.library.getWorkout = async (...args) => ({ ...(await read(...args)), updatedAt, version });
+          f.state.session.sessions.set(GUILHERME, { ...f.state.session.sessions.get(GUILHERME)!, workoutVersion: 3 });
+        },
+      });
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString();
+    const yesterday = new Date(Date.now() - 86_400_000).toISOString();
+    // The device is behind: the workout saved before the start has a later hour, and it is the version the session copied.
+    await openWith(3, tomorrow);
+    expect(await screen.findByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeTruthy();
+    cleanup();
+    // The device is ahead: the edit has an earlier hour than the start, and it is a newer version.
+    await openWith(4, yesterday);
+    await heading('Treino concluído');
+    await waitFor(() => expect(screen.queryByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeNull());
+  });
+
   it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão: a edição chega com a opção já marcada', async () => {
     const fake = await open('/workouts/session/summary?state=resumo');
     await heading('Treino concluído');
