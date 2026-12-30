@@ -7,7 +7,9 @@ import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
+import { amplifyApexDomain } from './amplify-apex-domain.ts';
 import { publishSite, siteBucket } from './amplify-site.ts';
+import type { ApexZoneRef } from './apex-zone.ts';
 import { webDist } from './paths.ts';
 import { amplifyCustomHeaders, cognitoLoginOrigin, NO_INDEX_ROBOTS } from './web-headers.ts';
 
@@ -19,8 +21,10 @@ export const catalogFilesParameter = (env: string): string => `/mfp/${env}/backo
 const BRANCH = 'main';
 
 export interface BackofficeWebStackProps extends StackProps {
-  /** Host of the dashboard; its zone, or the one above it, is in this account, where Amplify writes the records. */
+  /** Host of the dashboard. */
   readonly domain: string;
+  /** Zone of the host when it is the apex zone of mfp-shared (prod). Absent = a zone of this account, where Amplify writes the records. */
+  readonly apexZone?: ApexZoneRef;
   readonly version: string;
 }
 
@@ -50,12 +54,6 @@ export class BackofficeWebStack extends Stack {
       branchName: BRANCH,
       stage: config.name === 'prod' ? 'PRODUCTION' : 'DEVELOPMENT',
     });
-    const domain = new amplify.CfnDomain(this, 'Domain', {
-      appId: app.attrAppId,
-      domainName: props.domain,
-      subDomainSettings: [{ branchName: BRANCH, prefix: '' }],
-    });
-    domain.addDependency(branch);
 
     const bucket = siteBucket(this);
     const files = new s3deploy.BucketDeployment(this, 'Files', {
@@ -86,9 +84,19 @@ export class BackofficeWebStack extends Stack {
       prune: false,
       memoryLimit: 512,
     });
-    publishSite(this, { app, branch, bucket, deployments: [files], version: props.version });
+    const publish = publishSite(this, { app, branch, bucket, deployments: [files], version: props.version });
 
     new CfnOutput(this, 'Url', { value: `https://${props.domain}` });
+    if (props.apexZone) {
+      amplifyApexDomain(this, config, { app, branch: BRANCH, zone: props.apexZone, domain: props.domain, prefixes: [''], functionPrefix: `mfp-${config.name}-backoffice-domain`, after: publish });
+      return;
+    }
+    const domain = new amplify.CfnDomain(this, 'Domain', {
+      appId: app.attrAppId,
+      domainName: props.domain,
+      subDomainSettings: [{ branchName: BRANCH, prefix: '' }],
+    });
+    domain.addDependency(branch);
     new CfnOutput(this, 'DomainStatus', { value: domain.attrDomainStatus });
   }
 }

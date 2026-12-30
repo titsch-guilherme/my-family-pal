@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
@@ -106,9 +107,7 @@ import kotlinx.coroutines.launch
 /** Line icons of the Cardapio prototype (24x24, stroke 2). */
 internal object MenuIcons {
     val More: ImageVector by lazy { mfpStrokeIcon("MenuMore", "M5 12h.01M12 12h.01M19 12h.01", 2.5f) }
-    val Swap: ImageVector by lazy { mfpStrokeIcon("MenuSwap", "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7") }
     val Copy: ImageVector by lazy { mfpStrokeIcon("MenuCopy", "M8 8h11v12H8zM5 16V4h11") }
-    val Clear: ImageVector by lazy { mfpStrokeIcon("MenuClear", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Calendar: ImageVector by lazy { mfpStrokeIcon("MenuCalendar", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4") }
     val Search: ImageVector by lazy { mfpStrokeIcon("MenuSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
     /** Warning triangle of the menu banners (prototype Cardapio, `avisos` and `refeicao`). */
@@ -417,9 +416,9 @@ internal fun MacroCoverage(macros: List<Pair<String, Boolean>>, modifier: Modifi
 private const val MET = "met"
 
 @Composable
-internal fun SheetAction(icon: ImageVector?, title: String, enabled: Boolean = true, onClick: () -> Unit) {
-    val tint = if (enabled) MfpTheme.colors.textPrimary else MfpTheme.colors.textDisabled
-    MfpListItem(title = title, leading = icon?.let { i -> { Icon(i, contentDescription = null, tint = tint) } }, enabled = enabled, onClick = onClick)
+internal fun SheetAction(icon: ImageVector?, title: String, enabled: Boolean = true, meta: String? = null, danger: Boolean = false, onClick: () -> Unit) {
+    val tint = if (!enabled) MfpTheme.colors.textDisabled else if (danger) MfpTheme.colors.dangerFg else MfpTheme.colors.textPrimary
+    MfpListItem(title = title, meta = meta, titleColor = if (danger) MfpTheme.colors.dangerFg else Color.Unspecified, leading = icon?.let { i -> { Icon(i, contentDescription = null, tint = tint) } }, enabled = enabled, onClick = onClick)
 }
 
 /** Destination section selector (RN-APP-NAV-008), provided by the shell. */
@@ -478,6 +477,8 @@ internal fun noticeText(res: android.content.res.Resources, notice: MenuNotice):
     is MenuNotice.Approved -> res.getString(R.string.menu_approved, MenuFormat.weekRangeShort(res, notice.weekStart))
     is MenuNotice.WeekRepeated -> res.getString(R.string.menu_week_repeated, MenuFormat.weekRangeShort(res, notice.weekStart))
     is MenuNotice.Planned -> res.getString(R.string.menu_plan_created, MenuFormat.weekRangeShort(res, notice.weekStart))
+    is MenuNotice.DayCleared -> res.getString(R.string.menu_day_cleared, MenuFormat.dayLong(res, notice.date))
+    is MenuNotice.Discarded -> res.getString(R.string.menu_discarded, MenuFormat.weekRangeShort(res, notice.weekStart))
     MenuNotice.MealSaved -> res.getString(R.string.menu_meal_saved)
     MenuNotice.MealCleared -> res.getString(R.string.menu_meal_cleared)
     is MenuNotice.MealRepeated -> res.getString(if (notice.days == 1) R.string.menu_meal_repeated else R.string.menu_meal_repeated_plural, notice.days.toString())

@@ -72,7 +72,6 @@ export class McpMembersStack extends Stack {
         RESOURCE_URL: memberMcpUrl(config),
         API_BASE_URL: servicesApi.apiEndpoint,
         USER_POOL_ID: props.userPool.userPoolId,
-        MCP_CLIENTS: JSON.stringify(props.memberMcp.clients),
         ...(props.memberMcp.testClientCallbacks ? { TEST_CLIENT_ID: ssm.StringParameter.valueForStringParameter(this, memberMcpTestClientParameter(config)) } : {}),
         TABLE_NAME: table.tableName,
         EVENT_BUS_NAME: props.bus.eventBusName,
@@ -84,6 +83,8 @@ export class McpMembersStack extends Stack {
       1024,
     );
     pseudonym.grantRead(server);
+    // The name and the return addresses a client registered with, for the person to see who asks (RN-IA-MCP-013).
+    props.userPool.grant(server, 'cognito-idp:DescribeUserPoolClient');
     table.grant(server, 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem');
     props.key.grantEncryptDecrypt(server);
     server.addToRolePolicy(

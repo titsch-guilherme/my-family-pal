@@ -189,8 +189,10 @@ onFlowComplete:
     file: ../../subflows/salvar-dialogo.yaml
     env:
       AJUDA: "Aparece para toda a família. Até 60 caracteres."
-- extendedWaitUntil:
-    visible: "Lia Souza \\(você\\)"
+# The profile stays where it was scrolled to, and since "Trocar senha" the name at the top no longer fits with the end.
+- scrollUntilVisible:
+    element: "Lia Souza \\(você\\)"
+    direction: UP
     timeout: 20000
 - runFlow: ../../subflows/voltar-para-familia.yaml
 - assertVisible: "Lia Souza \\(você\\)"

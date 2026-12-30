@@ -32,6 +32,11 @@ interface MenuGateway {
     /** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
     suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>): MfpResult<Unit>
     suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>): MfpResult<Unit>
+    /** CMD-ClearMenuDay (RF-ALI-CARDAPIO-019): every meal of the day. */
+    suspend fun clearDay(familyId: String, menuId: String, date: LocalDate): MfpResult<Unit>
+
+    /** CMD-DiscardWeeklyMenu (RF-ALI-CARDAPIO-020): there is no undo. */
+    suspend fun discardMenu(familyId: String, menuId: String): MfpResult<Unit>
     suspend fun duplicateWeek(familyId: String, sourceWeekStart: LocalDate, targetWeekStart: LocalDate, replaceExisting: Boolean): MfpResult<Unit>
     suspend fun listRecipes(familyId: String): MfpResult<List<RecipeOption>>
     suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeInfo>

@@ -79,8 +79,8 @@
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
       "dados": "app com adaptadores simulados",
-      "sha": "0f73274866",
-      "capturado_em": "2026-12-27T10:22:57",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -100,8 +100,8 @@
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
       "dados": "app com adaptadores simulados",
-      "sha": "0f73274866",
-      "capturado_em": "2026-12-27T10:22:57",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {
@@ -207,8 +207,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "0f73274866",
-      "capturado_em": "2026-12-27T10:22:57",
+      "sha": "8c8e85c83",
+      "capturado_em": "2026-12-28T08:05:29",
       "origem": "roborazzi"
     },
     {

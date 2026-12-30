@@ -50,7 +50,7 @@ Três propriedades sustentam o desenho:
 
 **[3] e [4] são provisórios.** O destino é o CloudFront, já escrito em [`edge-stack.ts`](../../../codigo/infra/lib/edge-stack.ts) e ainda não implantado, porque depende da verificação da conta. Até lá quem responde é o Amplify ([`preview-stack.ts`](../../../codigo/infra/lib/preview-stack.ts)). Para os serviços a troca não muda nada, porque o caminho continua `/api/<slug>/v1/...`.
 
-**[5] tem limite e exceções** ([`api-stack.ts`](../../../codigo/infra/lib/api-stack.ts)). O estágio aceita, em `prod`, 20 requisições por segundo, com rajada de 50; em `dev`, 100 e 200, por causa das jornadas E2E (`DEC-2439`). O valor é de cada ambiente, em [`envs/`](../../../codigo/infra/envs). O log de acesso não guarda corpo nem token. Ficam sem JWT as rotas que existem antes do login:
+**[5] tem limite e exceções** ([`api-stack.ts`](../../../codigo/infra/lib/api-stack.ts)). O estágio aceita 100 requisições por segundo, com rajada de 200, em `dev` e em `prod` (`DEC-2439`). O valor é de cada ambiente, em [`envs/`](../../../codigo/infra/envs). O log de acesso não guarda corpo nem token. Ficam sem JWT as rotas que existem antes do login:
 
 - prévia do convite e flags públicas;
 - cadastro e códigos de senha;
