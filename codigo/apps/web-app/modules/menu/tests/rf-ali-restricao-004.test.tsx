@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { restrictionsOfAll } from '../src/adapters/inbound/ui/format.ts';
 import { createFakeMenuGateway } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { dishName } from './adjust-steps.ts';
 import { click, NEXT_WEEK, renderMenu } from './harness.tsx';
@@ -128,6 +129,29 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
   it('[RF-ALI-RESTRICAO-004] sem restrição de ninguém, a folha de gerar diz isso (DIV-2580)', async () => {
     await renderMenu(`/menu?week=${NEXT_WEEK}`, { gateway: { getRestrictions: (_familyId, memberId) => Promise.resolve(none(memberId)) } });
     expect(await within(await generateSheet()).findByText(NOTE)).toBeTruthy();
+  });
+
+  it('[RF-ALI-RESTRICAO-004] sem a lista de membros, a folha de gerar não diz que ninguém tem restrição (DIV-2580)', async () => {
+    expect(restrictionsOfAll([], [])).toBeNull();
+    const { fake } = await members();
+    // What the gateway gives when only the read of the members fails.
+    await renderMenu(`/menu?week=${NEXT_WEEK}`, { gateway: { getContext: async () => ({ ...(await fake.getContext())!, members: [] }), getRestrictions: (_familyId, memberId) => Promise.resolve(none(memberId)) } });
+    const sheet = await generateSheet();
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(within(sheet).queryByText(/restrições de cada um/)).toBeNull();
+  });
+
+  it('[RF-ALI-RESTRICAO-004] aberta de novo, a folha de gerar lê as restrições outra vez (DIV-2580)', async () => {
+    const { idOf } = await members();
+    const marina = idOf('Marina');
+    let diet: string | null = null;
+    await renderMenu(`/menu?week=${NEXT_WEEK}`, { gateway: { getRestrictions: (_familyId, memberId) => Promise.resolve({ ...none(memberId), diet: memberId === marina ? diet : null }) } });
+    const sheet = await generateSheet();
+    expect(await within(sheet).findByText(NOTE)).toBeTruthy();
+    fireEvent.click(within(sheet).getAllByRole('button', { name: 'Fechar' })[0]!);
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: /^Gerar cardápio/ })).toBeNull());
+    diet = 'vegetarian';
+    expect(await within(await generateSheet()).findByText(/dieta vegetariana para Marina/)).toBeTruthy();
   });
 
   // Marina's read fails; the others are read, with the restrictions they have.
