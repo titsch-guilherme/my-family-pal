@@ -94,7 +94,7 @@ Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos
 2. Na conta `mfp-dev`, em IAM → Account settings, ligar **Outbound web identity federation** e copiar o endereço do emissor (`https://<uuid>.tokens.sts.global.api.aws`).
 3. Em [Workload identity](https://platform.claude.com/keys/workload-identity) → Connect workload → AWS, registrar o emissor e uma regra com o ARN **exato** da role da função `mfp-dev-agente-chat`, sem `*`, a audiência `https://api.anthropic.com` e o espaço de trabalho de `dev`.
 4. Num PR, trocar `assistant.model` em `envs/dev.ts` para `provider: 'anthropic'`, com o id do modelo sem o `us.` e os quatro ids em `access`. Eles não são segredo.
-5. **Passa** quando o assistente em `dev` responder a uma mensagem. Se responder que está indisponível, o motivo da recusa aparece no histórico da página Workload identity.
+5. **Passa** quando o assistente em `dev` responder a uma mensagem. A regra aceita só a role do chat: o mesmo pedido com outra identidade, mesmo de administrador, recebe 401 (`match_subject_prefix` no histórico). Se a função for recriada, o nome da role muda e a regra precisa do novo ARN. Se responder que está indisponível, o motivo da recusa aparece no histórico da página Workload identity.
 
 ### 3.4 Ligar, trocar o token ou desligar os runners próprios
 
