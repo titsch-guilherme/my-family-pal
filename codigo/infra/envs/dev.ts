@@ -64,8 +64,7 @@ export const dev: EnvConfig = {
   preview: { inPipeline: true, webApp: true },
   // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
   // Prod keeps it hidden until each capability passes its own G0.
-  // The Assistant is shown in dev before its model answers (DEC-1651): until then it says that it is unavailable
-  // (07-devops/operacao §3.3).
+  // The Assistant has been shown in dev since before its model answered (DEC-1651).
   // Tasks (module 08) stays hidden until all its screens and its service are there. When it comes in, the assistant also
   // offers it in the navigation and in the shortcuts (api-agente, src/domain/navigation.ts).
   webApp: { hiddenModules: ['tasks'] },
@@ -74,8 +73,15 @@ export const dev: EnvConfig = {
     dependentPhotos: true,
     // The cheapest Claude of today. Its reasoning would come out of the 1,000 tokens of an answer.
     model: {
-      provider: 'bedrock',
-      id: 'us.anthropic.claude-haiku-5-5',
+      provider: 'anthropic',
+      id: 'claude-haiku-5-5',
+      // Only the role of the chat gets a token with these ids: they are not secrets (07-devops/operacao §3.3).
+      access: {
+        organizationId: '3a080bbc-7283-4b64-977c-4dc24099f6d2',
+        federationRuleId: 'fdrl_01XGWMWQeiGHTgikN3MmXRg7',
+        serviceAccountId: 'svac_01SNmqmSAw9oym3TThHLbaaT',
+        workspaceId: 'wrkspc_01LeWEvbQfwdG8BBcQo9Pc5C',
+      },
       prices: { input: 0.11, output: 0.55, cacheRead: 0.011, cacheWrite: 0.1375 },
       fields: { thinking: { type: 'disabled' } },
     },

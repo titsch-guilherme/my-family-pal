@@ -71,23 +71,31 @@ export class FilteredLanguageModel implements LanguageModel {
     let waiting = '';
     let size = FIRST_PIECE;
     let isRefused = false;
-    for await (const event of this.#model.stream(request, signal)) {
-      if (event.type === 'text') {
-        // A refused answer is still read to the end, because its count of tokens comes last.
-        if (isRefused) continue;
-        waiting += event.delta;
-        while (waiting.length >= size && !isRefused) {
-          const piece = waiting.slice(0, cutAt(waiting, size));
-          waiting = waiting.slice(piece.length);
-          size = PIECE;
-          isRefused = !(await this.#passes('OUTPUT', [{ text: { text: piece } }], signal));
-          if (!isRefused) yield { type: 'text', delta: piece };
+    let withheld = 0;
+    try {
+      for await (const event of this.#model.stream(request, signal)) {
+        if (event.type === 'text') {
+          withheld += event.delta.length;
+          // A refused answer is still read to the end, because its count of tokens comes last.
+          if (isRefused) continue;
+          waiting += event.delta;
+          while (waiting.length >= size) {
+            const piece = waiting.slice(0, cutAt(waiting, size));
+            waiting = waiting.slice(piece.length);
+            size = PIECE;
+            isRefused = !(await this.#passes('OUTPUT', [{ text: { text: piece } }], signal));
+            if (isRefused) break;
+            withheld -= piece.length;
+            yield { type: 'text', delta: piece };
+          }
+          continue;
         }
-        continue;
+        if (!isRefused && waiting.trim()) isRefused = !(await this.#passes('OUTPUT', [{ text: { text: waiting } }], signal));
+        if (!isRefused && waiting) yield { type: 'text', delta: waiting };
+        yield isRefused ? { ...event, stop: 'filtered', blocks: [] } : event;
       }
-      if (!isRefused && waiting.trim()) isRefused = !(await this.#passes('OUTPUT', [{ text: { text: waiting } }], signal));
-      if (!isRefused && waiting) yield { type: 'text', delta: waiting };
-      yield isRefused ? { ...event, stop: 'filtered', blocks: [] } : event;
+    } catch (error) {
+      throw error instanceof ModelError ? new ModelError(error.temporary, error.cause, withheld) : error;
     }
   }
 }

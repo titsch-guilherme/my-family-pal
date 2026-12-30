@@ -74,4 +74,17 @@ describe('FilteredLanguageModel (RNF-AGENTE-SEG-015)', () => {
     };
     await expect(run(['Oi'], fails)).rejects.toMatchObject({ name: 'ModelError', temporary: false });
   });
+
+  it.each([
+    ['in the request', 'agora', 0],
+    ['in the first piece', 'abcd', 205],
+    ['in a later piece', 'mau', 1_005],
+  ])('a filter that fails %s says how much of the answer nobody received', async (_name, failsAt, withheld) => {
+    const fails = (text: string) => {
+      if (text.includes(failsAt)) throw new Error('Error 002');
+      return false;
+    };
+    const deltas = failsAt === 'mau' ? [words(200), 'mau  '.repeat(201)] : [words(205)];
+    await expect(run(deltas, fails)).rejects.toMatchObject({ name: 'ModelError', temporary: false, withheld });
+  });
 });

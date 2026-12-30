@@ -1,3 +1,4 @@
+import { STSServiceException } from '@aws-sdk/client-sts';
 import { APIConnectionError, APIError } from '@anthropic-ai/sdk';
 import type { MessageCreateParamsStreaming, RawMessageStreamEvent } from '@anthropic-ai/sdk/resources/messages';
 import { describe, expect, it } from 'vitest';
@@ -130,7 +131,7 @@ describe('ClaudeLanguageModel', () => {
 
   const access = { organizationId: 'org', federationRuleId: 'fdrl_1', serviceAccountId: 'svac_1', workspaceId: 'wrkspc_1' };
   /** Calls the model once with the network replaced, and returns what was sent. */
-  const callWith = async (answers: Readonly<Record<string, () => Response>>) => {
+  const callWith = async (answers: Readonly<Record<string, () => Response>>, identity = () => Promise.resolve('signed-by-aws')) => {
     const sent: Request[] = [];
     const before = globalThis.fetch;
     globalThis.fetch = (url, init) => {
@@ -139,7 +140,7 @@ describe('ClaudeLanguageModel', () => {
       return Promise.resolve(answers[new URL(request.url).pathname]!());
     };
     try {
-      const model = new ClaudeLanguageModel(createClaudeClient(access, () => Promise.resolve('signed-by-aws')), { modelId: 'claude-model', fields: undefined });
+      const model = new ClaudeLanguageModel(createClaudeClient(access, identity), { modelId: 'claude-model', fields: undefined });
       const error: unknown = await model.stream(request, new AbortController().signal).next().catch((e: unknown) => e);
       return { sent, error };
     } finally {
@@ -163,5 +164,12 @@ describe('ClaudeLanguageModel', () => {
     const { sent, error } = await callWith({ '/v1/oauth/token': () => Response.json({ error: 'x' }, { status }) });
     expect(error).toMatchObject({ name: 'ModelError', temporary });
     expect(sent).toHaveLength(1);
+  });
+
+  it.each([[403, false], [503, true]])('AWS refusing the identity with %i says whether to try again', async (httpStatusCode, temporary) => {
+    const refusal = new STSServiceException({ name: 'AccessDenied', $fault: 'client', message: 'text', $metadata: { httpStatusCode } });
+    const { sent, error } = await callWith({}, () => Promise.reject(refusal));
+    expect(error).toMatchObject({ name: 'ModelError', temporary });
+    expect(sent).toHaveLength(0);
   });
 });
