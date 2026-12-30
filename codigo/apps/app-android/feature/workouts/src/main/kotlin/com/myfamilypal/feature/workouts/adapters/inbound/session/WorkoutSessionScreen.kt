@@ -103,6 +103,7 @@ import com.myfamilypal.core.designsystem.components.MfpSetTimerState
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpLowWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -542,6 +543,8 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
     // RN-APP-TELA-003: with the keyboard open the rest is one line with its own "Pular", and the set can be logged.
     val panel = mfpFooterPanel()
     val typing = panel != MfpFooterPanel.Full
+    // On a phone on its side the full panel would take the place of the sets (DIV-2493).
+    val low = mfpLowWindow()
     // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
     val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
     Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
@@ -570,6 +573,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 skipText = stringResource(R.string.session_skip_rest_short),
                 skipLabel = stringResource(R.string.session_skip_rest),
                 onSkip = vm::skipRest,
+                low = low,
             )
         } else if (s.restDone != null) {
             val r = s.restDone
@@ -581,6 +585,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 next = nextSetText(ui, r.exerciseIndex, r.setIndex)?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_set_n, (r.setIndex ?: 0) + 1), it) },
                 done = true,
                 oneLine = typing,
+                low = low,
             )
         }
         // ex-dock: swap + the main action.

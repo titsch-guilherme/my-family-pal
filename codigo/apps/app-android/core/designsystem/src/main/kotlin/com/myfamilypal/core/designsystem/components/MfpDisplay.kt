@@ -537,6 +537,10 @@ fun MfpTopBar(
 @Composable
 fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
 
+/** A phone on its side: the window is wide and has less than 480 dp of height. */
+@Composable
+fun mfpLowWindow(): Boolean = !mfpCompactWindow() && LocalConfiguration.current.screenHeightDp < 480
+
 // ---------------------------------------------------------------------------------------------- ActionDock
 
 /**

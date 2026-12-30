@@ -115,4 +115,25 @@ class RfAppTela001Test {
         val s = assertNotNull(runBlocking { world.drafts.byId("session-1") })
         assertEquals(2, s.exercises[pullover].doneSets)
     }
+
+    /** DIV-2493: the full panel, the top bar and the action took the whole height, and the sets had none. */
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w844dp-h390dp-land-xhdpi")
+    fun `(RF-SAU-EXECUCAO-004) Celular deitado, a serie aparece com o descanso contando e os ajustes continuam`() {
+        resting()
+        val rest = compose.onNodeWithText("DESCANSO").box()
+        val set = load().performScrollTo().assertIsDisplayed().box()
+        assertTrue(set.bottom <= rest.top, "serie $set, descanso $rest")
+
+        compose.onNodeWithContentDescription("Mais 15 segundos").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("01:15").assertIsDisplayed()
+        compose.onNodeWithText("Pausar").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Retomar").assertIsDisplayed()
+        compose.onNodeWithText("Usar 1:15 sempre").assertIsDisplayed()
+        compose.onNodeWithText("Pular descanso").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("DESCANSO EM PAUSA").assertDoesNotExist()
+    }
 }

@@ -586,6 +586,8 @@ private fun SetTableAction(icon: ImageVector, text: String, onClick: () -> Unit,
  * the top corners, ±15 s outlined pills (64 × 48), "DESCANSO" overline, Fraunces 48 time, next set, and the 4 dp track
  * with the remaining fraction. `done` switches to `success-bg/fg` and announces it. Under the track, [pauseText]
  * ("Pausar", or "Retomar" while [paused], with the time dimmed) and [keepText] ("Usar 1:15 sempre", after ±15 s).
+ * [low]: the same controls side by side, with the 24 time and no track, for a phone on its side, where the panel would
+ * leave no height for the sets.
  */
 @Composable
 fun MfpRestTimer(
@@ -612,6 +614,7 @@ fun MfpRestTimer(
     skipText: String = "",
     skipLabel: String = skipText,
     onSkip: (() -> Unit)? = null,
+    low: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val bg = if (done) c.successBg else c.bgBrand
@@ -623,11 +626,24 @@ fun MfpRestTimer(
                 .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(label.uppercase(), color = fg.copy(alpha = 0.85f), modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-                Text(time, color = fg, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = 24.sp, lineHeight = 25.2.sp, fontFeatureSettings = "tnum"))
-            }
+            RestLine(label, time, fg, Modifier.weight(1f))
             if (!done && onSkip != null) RestAdjust(skipText, skipLabel, fg, onSkip, minHeight = 44.dp)
+        }
+        return
+    }
+    if (low) {
+        FlowRow(
+            modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 44.dp)
+                .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (!done) RestAdjust(minusText, minusLabel, fg, onMinus)
+            RestLine(label, time, fg, dimmed = paused)
+            if (!done) RestAdjust(plusText, plusLabel, fg, onPlus)
+            if (!done && pauseText != null) RestAction(pauseText, if (paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, fg, onTogglePause)
+            if (!done && keepText != null) RestAction(keepText, null, fg, onKeep)
         }
         return
     }
@@ -657,6 +673,15 @@ fun MfpRestTimer(
                 if (keepText != null) RestAction(keepText, null, fg, onKeep)
             }
         }
+    }
+}
+
+/** The label and the 24 sp time on one baseline. */
+@Composable
+private fun RestLine(label: String, time: String, color: Color, modifier: Modifier = Modifier, dimmed: Boolean = false) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(label.uppercase(), color = color.copy(alpha = 0.85f), modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
+        Text(time, color = if (dimmed) color.copy(alpha = 0.7f) else color, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = 24.sp, lineHeight = 25.2.sp, fontFeatureSettings = "tnum"))
     }
 }
 
