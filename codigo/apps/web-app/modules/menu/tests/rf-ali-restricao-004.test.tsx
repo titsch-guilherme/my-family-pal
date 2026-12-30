@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { createFakeMenuGateway } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { dishName } from './adjust-steps.ts';
 import { click, NEXT_WEEK, renderMenu } from './harness.tsx';
@@ -116,5 +116,28 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     await pickCurry('Escolher a receita');
     expect((await question()).textContent).toMatch(/leite/i);
     expect(h.calls.updateMeal).not.toHaveBeenCalled();
+  });
+
+  const NOTE = 'Usa as receitas da família, as metas e as restrições de cada um (sem restrições à mesa).';
+  const none = (memberId: string) => ({ memberId, diet: null, restrictions: [], excludedAllergens: [] });
+  const generateSheet = async () => {
+    await click('Gerar cardápio');
+    return screen.findByRole('dialog', { name: /^Gerar cardápio/ });
+  };
+
+  it('[RF-ALI-RESTRICAO-004] sem restrição de ninguém, a folha de gerar diz isso (DIV-2580)', async () => {
+    await renderMenu(`/menu?week=${NEXT_WEEK}`, { gateway: { getRestrictions: (_familyId, memberId) => Promise.resolve(none(memberId)) } });
+    expect(await within(await generateSheet()).findByText(NOTE)).toBeTruthy();
+  });
+
+  it('[RF-ALI-RESTRICAO-004] sem ler as de todos, a folha não diz que não há restrição (DIV-2580)', async () => {
+    const { idOf } = await members();
+    const marina = idOf('Marina');
+    const read = vi.fn((_familyId: string, memberId: string) => (memberId === marina ? Promise.reject(new Error('unavailable')) : Promise.resolve(none(memberId))));
+    await renderMenu(`/menu?week=${NEXT_WEEK}`, { gateway: { getRestrictions: read } });
+    const sheet = await generateSheet();
+    await waitFor(() => expect(read).toHaveBeenCalledWith(expect.anything(), marina, expect.anything()));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(within(sheet).queryByText(/sem restrições à mesa/)).toBeNull();
   });
 });

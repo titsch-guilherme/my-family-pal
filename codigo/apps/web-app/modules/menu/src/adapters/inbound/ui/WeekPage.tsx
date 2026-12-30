@@ -477,12 +477,14 @@ function GenerateSheet(props: {
   const [lateSnack, setLateSnack] = useState(menu?.includeLateSnack ?? false);
   const [replaceIt, setReplaceIt] = useState(true);
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
-  // RN-ALI-RESTRICAO-004: the note names, per member, the restrictions the generator respects.
-  const loaded = (restrictions.data ?? []).some((r) => r.diet || r.excludedAllergens.length > 0);
+  // RN-ALI-RESTRICAO-004: the note names, per member, the restrictions the generator respects. It only says that there are
+  // none at the table after reading everyone's (DIV-2580): a read still on its way, or that failed, is not "none".
+  const known = restrictions.data ?? [];
+  const noted = known.some((r) => r.diet || r.excludedAllergens.length > 0) || (context.members.length > 0 && known.length === context.members.length);
   const exists = menu !== null;
   return (
     <Sheet open title={`${t.menu.generate} · ${weekRangeShort(props.weekStart)}`} onClose={props.onClose} closeLabel={t.common.close}>
-      {loaded ? <p className="mfp-nutri-note">{t.menu.generateBody(tableRestrictionsText(context.members, restrictions.data ?? []))}</p> : null}
+      {noted ? <p className="mfp-nutri-note">{t.menu.generateBody(tableRestrictionsText(context.members, known))}</p> : null}
       <div className="mfp-nutri-sheet-body">
         <Checkbox label={t.menu.includeLateSnack} checked={lateSnack} onChange={(e) => setLateSnack(e.target.checked)} />
         {exists ? (
