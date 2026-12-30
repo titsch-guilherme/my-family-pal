@@ -44,6 +44,7 @@ import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuRules
 import java.text.Normalizer
 import java.time.LocalDate
@@ -58,6 +59,7 @@ private enum class MealSheet { Swap, Repeat }
 fun MenuMealRoute(date: String, meal: String, viewModel: MenuMealViewModel = hiltViewModel()) {
     LaunchedEffect(date, meal) { viewModel.load(date, meal) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val empty by viewModel.empty.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     val title = stringResource(R.string.menu_adjust_meal)
@@ -66,7 +68,10 @@ fun MenuMealRoute(date: String, meal: String, viewModel: MenuMealViewModel = hil
         is Load.Failed -> MenuFrame(title, snackbar) { MenuLoadError(viewModel::retry) }
         is Load.Ready -> {
             val v = s.value
-            if (v == null) {
+            val none = empty
+            if (v == null && none != null) {
+                EmptyMeal(none, viewModel, snackbar)
+            } else if (v == null) {
                 MenuFrame(title, snackbar) { MfpEmptyState(title = stringResource(R.string.menu_meal_not_found), module = MfpModule.Alimentacao) }
             } else {
                 MealEditor(v, viewModel, snackbar)
@@ -112,7 +117,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
         // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
         val allergens = MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor).filterIsInstance<MenuRules.Conflict.Allergen>()
-        conflictTexts(allergens, s).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
+        conflictTexts(allergens, s.context).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
         PeopleChips(s.context, s.member.memberId, vm::select)
         // Another person starts over: what was being typed, or announced, was about the one before.
         key(s.member.memberId) {
@@ -137,33 +142,62 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         MealSheet.Repeat -> RepeatMealSheet(s, busy, onClose = { sheet = null }) { dates, meal -> vm.repeat(dates, meal) { sheet = null } }
         null -> Unit
     }
-    confirm?.let { c ->
-        val reasons = listOfNotNull(
-            c.otherMeals?.let { stringResource(R.string.menu_incompatible_meal, it.joinToString(", ") { m -> MenuFormat.mealInText(res, m) }, MenuFormat.mealInText(res, s.meal.meal)) },
-        ) + conflictTexts(c.conflicts, s)
-        MfpDialog(
-            title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, s.meal.meal)),
-            body = reasons.joinToString(" "),
-            confirm = stringResource(R.string.menu_use_anyway),
-            dismiss = stringResource(R.string.common_cancel),
-            onConfirm = vm::confirmPick,
-            onDismiss = vm::cancelPick,
-        )
+    confirm?.let { ConfirmDish(it, s.meal.meal, s.context, vm) }
+}
+
+/** A meal without a dish: opens on the choice of one, which goes into the menu at once (RF-ALI-CARDAPIO-019 C03). */
+@Composable
+private fun EmptyMeal(s: MenuMealViewModel.Empty, vm: MenuMealViewModel, snackbar: SnackbarHostState) {
+    val res = LocalContext.current.resources
+    val busy by vm.busy.collectAsStateWithLifecycle()
+    val error by vm.error.collectAsStateWithLifecycle()
+    val confirm by vm.confirm.collectAsStateWithLifecycle()
+    val dishes by vm.dishes.collectAsStateWithLifecycle()
+    var open by rememberSaveable { mutableStateOf(true) }
+    val choose = stringResource(R.string.menu_choose_recipe)
+    MenuFrame(stringResource(R.string.menu_adjust_meal), snackbar, gap = 12.dp) {
+        Note("${MenuFormat.dayLong(res, s.slot.date)} · ${MenuFormat.mealName(res, s.slot.meal)}")
+        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        MfpEmptyState(title = stringResource(R.string.menu_no_meal), module = MfpModule.Alimentacao, actions = { MfpButton(choose, { vm.loadDishes(); open = true }, busy = busy) })
     }
+    if (open) {
+        DishSheet(choose, s.slot.meal, dishes, onClose = { open = false }) { dish ->
+            open = false
+            vm.pick(dish)
+        }
+    }
+    confirm?.let { ConfirmDish(it, s.slot.meal, s.context, vm) }
+}
+
+/** A dish of other meals or with a restriction of someone at the table asks first (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04). */
+@Composable
+private fun ConfirmDish(c: MenuMealViewModel.Confirm, meal: Meal, context: MenuContext, vm: MenuMealViewModel) {
+    val res = LocalContext.current.resources
+    val reasons = listOfNotNull(
+        c.otherMeals?.let { stringResource(R.string.menu_incompatible_meal, it.joinToString(", ") { m -> MenuFormat.mealInText(res, m) }, MenuFormat.mealInText(res, meal)) },
+    ) + conflictTexts(c.conflicts, context)
+    MfpDialog(
+        title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, meal)),
+        body = reasons.joinToString(" "),
+        confirm = stringResource(R.string.menu_use_anyway),
+        dismiss = stringResource(R.string.common_cancel),
+        onConfirm = vm::confirmPick,
+        onDismiss = vm::cancelPick,
+    )
 }
 
 /** RN-ALI-RESTRICAO-006: "Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme". */
 @Composable
-private fun conflictTexts(conflicts: List<MenuRules.Conflict>, s: MenuMealViewModel.State): List<String> = conflicts.map { c ->
+private fun conflictTexts(conflicts: List<MenuRules.Conflict>, context: MenuContext): List<String> = conflicts.map { c ->
     when (c) {
         is MenuRules.Conflict.Allergen -> {
-            val name = s.context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
+            val name = context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
             val allergen = MenuFormat.allergenName(c.allergen)
             val what = if (c.sources.isNotEmpty()) "$allergen (${c.sources.joinToString(", ")})" else allergen
             stringResource(R.string.nutrition_restriction_warning, what, c.restriction?.let(MenuFormat::restrictionName) ?: allergen, name)
         }
         is MenuRules.Conflict.Diet -> {
-            val name = s.context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
+            val name = context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
             stringResource(R.string.diary_diet_warning, MenuFormat.dietName(c.diet), name)
         }
         is MenuRules.Conflict.Unnamed -> "${MenuFormat.restrictionCodeName(c.code)}.".replaceFirstChar { it.uppercase() }

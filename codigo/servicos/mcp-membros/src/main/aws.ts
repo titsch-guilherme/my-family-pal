@@ -1,4 +1,5 @@
 import { ulid } from '@mfp/service-kit';
+import { CognitoAiClients, createCognitoClient } from '../adapters/outbound/auth/cognito-ai-clients.ts';
 import { createDocumentClient, DynamoMemberStore } from '../adapters/outbound/dynamodb/dynamo-member-store.ts';
 import { createEventBridgeClient, EventActionRecords } from '../adapters/outbound/eventbridge/event-action-records.ts';
 import { AgentControls } from '../adapters/outbound/functions/agent-controls.ts';
@@ -16,6 +17,7 @@ export const createAwsParts = (vars: Readonly<Record<string, string | undefined>
   };
   const functions = createLambdaClient();
   return {
+    clients: new CognitoAiClients(createCognitoClient(), read('USER_POOL_ID')),
     access: new IdentityMemberAccess(functions, read('ACCESS_FUNCTION')),
     controls: new AgentControls(functions, read('CONTROLS_FUNCTION')),
     tokens: new IdentityServiceTokens(functions, read('TOKENS_FUNCTION')),

@@ -211,12 +211,16 @@ describe('HTTP gateway of the assistant', () => {
     await gateway.acceptMcpNotice(1);
     await gateway.mcpAccess();
     await gateway.disconnectMcpClient('m1');
+    await gateway.allowMcpClient('m2');
+    await gateway.refuseMcpClient('m3');
     await gateway.withdrawMcpNotice();
     expect(requests).toMatchObject([
       { method: 'GET', path: '/api/family/v1/queries/GetMyMcpAccess', query: {} },
       { method: 'POST', path: '/api/family/v1/commands/AcceptMcpNotice', body: { noticeVersion: 1, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone } },
       { method: 'GET', path: '/api/family/v1/queries/GetMyMcpAccess', query: { minVersion: 7 } },
       { method: 'POST', path: '/api/family/v1/commands/DisconnectMcpClient', body: { connectionId: 'm1' } },
+      { method: 'POST', path: '/api/family/v1/commands/AllowMcpClient', body: { connectionId: 'm2' } },
+      { method: 'POST', path: '/api/family/v1/commands/RefuseMcpClient', body: { connectionId: 'm3' } },
       { method: 'POST', path: '/api/family/v1/commands/WithdrawMcpNotice', body: {} },
     ]);
     expect(requests.filter(({ method }) => method === 'POST').every(({ idempotencyKey }) => idempotencyKey)).toBe(true);
@@ -228,6 +232,8 @@ describe('HTTP gateway of the assistant', () => {
         request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status, problem: { type: 'about:blank', title: 'No', status, code } })),
       } as unknown as StreamingHttpClient);
     await expect(refused(404, 'mcp-client-not-found').disconnectMcpClient('m1')).resolves.toBeUndefined();
+    await expect(refused(404, 'mcp-request-not-found').refuseMcpClient('m1')).resolves.toBeUndefined();
+    await expect(refused(404, 'mcp-request-not-found').allowMcpClient('m1')).rejects.toBeInstanceOf(HttpError);
     await expect(refused(409, 'mcp-access-not-granted').disconnectMcpClient('m1')).rejects.toBeInstanceOf(HttpError);
   });
 });
