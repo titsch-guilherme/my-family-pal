@@ -101,6 +101,10 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, cm"
 - inputText: "96"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, cm"
 - inputText: "86"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -186,6 +190,10 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, kg"
 - inputText: "86"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, kg"
 - inputText: "78"
 - runFlow: ../../subflows/fechar-teclado.yaml

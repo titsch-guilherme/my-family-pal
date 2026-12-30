@@ -109,6 +109,7 @@ onFlowComplete:
     commands:
       - tapOn: "Valor de partida, kg"
       - inputText: "86"
+      - runFlow: ../../subflows/esperar-teclado.yaml
       - tapOn: "Alvo, kg"
       - inputText: "78"
 - runFlow:
