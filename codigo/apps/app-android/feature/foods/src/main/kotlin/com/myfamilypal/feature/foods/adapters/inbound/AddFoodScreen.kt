@@ -199,7 +199,7 @@ internal fun AddFoodScreen(
         dock = when {
             scan is Scan.Typing -> ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), large = true, busy = busy) } })
             scan == null && chosenCount > 0 -> ({
-                MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), vm::registerChosen, Modifier.fillMaxWidth(), large = true, busy = busy) }
+                MfpActionDock(nutri = true) { MfpButton(if (chosenCount == 1) stringResource(R.string.add_food_log_count_one) else stringResource(R.string.add_food_log_count, chosenCount.toString()), vm::registerChosen, Modifier.fillMaxWidth(), large = true, busy = busy) }
             })
             else -> null
         },
@@ -234,8 +234,8 @@ internal fun AddFoodScreen(
     askingList?.let { (items, warning) -> RestrictionDialog(warning, s.memberName, onConfirm = { vm.log(items) }, onDismiss = vm::cancelChosen) }
     if (discardOpen) {
         MfpDialog(
-            title = stringResource(R.string.add_food_discard_title, chosenCount.toString()),
-            body = stringResource(R.string.add_food_discard_body, FoodsFormat.joinNames(s.chosen.map { it.name })),
+            title = if (chosenCount == 1) stringResource(R.string.add_food_discard_title_one) else stringResource(R.string.add_food_discard_title, chosenCount.toString()),
+            body = FoodsFormat.joinNames(s.chosen.map { it.name }).let { if (chosenCount == 1) stringResource(R.string.add_food_discard_body_one, it) else stringResource(R.string.add_food_discard_body, it) },
             confirm = stringResource(R.string.add_food_discard),
             dismiss = stringResource(R.string.add_food_keep_choosing),
             // As the web and the prototype `descartar`: nothing is logged yet, so leaving is not destructive.
@@ -369,7 +369,8 @@ private fun AddFoodContent(
                     )
                 }
             }
-            Note(stringResource(R.string.add_food_chosen_summary, s.chosen.size.toString(), DiaryFormat.kcal(s.chosen.sumOf { it.values.kcal })))
+            val kcal = DiaryFormat.kcal(s.chosen.sumOf { it.values.kcal })
+            Note(if (s.chosen.size == 1) stringResource(R.string.add_food_chosen_summary_one, kcal) else stringResource(R.string.add_food_chosen_summary, s.chosen.size.toString(), kcal))
         }
         else -> {
             val recent = s.tab == AddFoodViewModel.Tab.Recent

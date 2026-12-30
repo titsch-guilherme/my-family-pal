@@ -6381,6 +6381,16 @@
         "web:foods"
       ]
     },
+    "addFood.chosenSummaryOne": {
+      "en-US": "Selected: 1 item · {kcal} kcal. You can adjust its amount and measure before logging.",
+      "pt-BR": "Escolhido: 1 item · {kcal} kcal. A quantidade e a medida podem ser ajustadas antes de registrar.",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods"
+      ]
+    },
     "addFood.discardTitle": {
       "en-US": "Discard {count} selected items?",
       "pt-BR": "Descartar {count} itens escolhidos?",
@@ -6393,6 +6403,13 @@
         "web:foods"
       ]
     },
+    "addFood.discardTitleOne": {
+      "en-US": "Discard 1 selected item?",
+      "pt-BR": "Descartar 1 item escolhido?",
+      "destinos": [
+        "android:foods"
+      ]
+    },
     "addFood.discardBody": {
       "en-US": "{names} have not been logged yet.",
       "pt-BR": "{names} ainda não foram registrados.",
@@ -6403,6 +6420,16 @@
         "android:foods",
         "ios:foods",
         "web:foods"
+      ]
+    },
+    "addFood.discardBodyOne": {
+      "en-US": "{name} has not been logged yet.",
+      "pt-BR": "{name} ainda não foi registrado.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods"
       ]
     },
     "addFood.keepChoosing": {
@@ -6445,6 +6472,13 @@
         "android:foods",
         "ios:foods",
         "web:foods"
+      ]
+    },
+    "addFood.logCountOne": {
+      "en-US": "Log 1 item",
+      "pt-BR": "Registrar 1 item",
+      "destinos": [
+        "android:foods"
       ]
     },
     "addFood.loggedCount": {
@@ -7874,6 +7908,16 @@
         "android:foods",
         "ios:foods",
         "web:foods"
+      ]
+    },
+    "diary.copiedCountOne": {
+      "en-US": "1 item copied to {meal}.",
+      "pt-BR": "1 item copiado para o {meal}.",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "android:foods"
       ]
     },
     "diary.estimated": {

@@ -17,6 +17,16 @@ class RfAliDiario010Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-010) C01 copiar uma refeição de um item fala no singular (DIV-2475)`() {
+        val d = s.world.state.diary
+        val source = d.entries.filter { it.memberId == "guilherme" && it.date == d.today.minusDays(1) && it.entry.meal == Meal.AfternoonSnack }
+        d.entries = d.entries - source.drop(1).toSet()
+        s.diary()
+        s.copyFrom("Ontem · Lanche da tarde", meal = 2)
+        s.exists("1 item copiado para o lanche da tarde.")
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-010) C02 Refeição de destino já tem itens`() {
         s.diary()
         val before = snack().size

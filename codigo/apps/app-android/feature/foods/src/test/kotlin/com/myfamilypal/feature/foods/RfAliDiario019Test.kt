@@ -135,7 +135,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         drag("Arroz branco cru", 46.0)
         s.exists("620")
         s.click("Escolher")
-        logWarned("Registrar 1 itens")
+        logWarned("Registrar 1 item")
         assertEquals(LogItem.Recipe(CURRY, 1.0), sent.logged.last())
     }
 
@@ -391,7 +391,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         s.openFood("frango", "Frango ao curry com arroz")
         typeZero()
         s.click("Escolher")
-        logWarned("Registrar 1 itens")
+        logWarned("Registrar 1 item")
         val item = assertIs<LogItem.Recipe>(sent.logged.single())
         assertEquals(coconutOut, item.ingredientAmounts)
     }

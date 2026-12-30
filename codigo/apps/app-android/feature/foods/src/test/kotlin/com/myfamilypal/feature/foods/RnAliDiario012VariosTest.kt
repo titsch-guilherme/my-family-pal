@@ -99,7 +99,7 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
         s.add(meal = "afternoon_snack")
         s.tap("Escolher Iogurte natural integral")
         val before = s.before
-        s.click("Registrar 1 ite", substring = true)
+        s.click("Registrar 1 item")
         s.exists(reason)
         s.exists("Iogurte natural integral está marcado com leite. O aviso não impede: registrar mesmo assim?")
         assertEquals(before, s.before)

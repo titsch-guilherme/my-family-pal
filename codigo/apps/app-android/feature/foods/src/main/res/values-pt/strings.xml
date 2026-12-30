@@ -75,12 +75,16 @@
     <string name="add_food_choose_one">Escolher</string>
     <string name="add_food_unchoose">Tirar %1$s dos escolhidos</string>
     <string name="add_food_chosen_summary">Escolhidos: %1$s itens · %2$s kcal. Quantidade e medida de cada um podem ser ajustadas antes de registrar.</string>
+    <string name="add_food_chosen_summary_one">Escolhido: 1 item · %1$s kcal. A quantidade e a medida podem ser ajustadas antes de registrar.</string>
     <string name="add_food_discard_title">Descartar %1$s itens escolhidos?</string>
+    <string name="add_food_discard_title_one">Descartar 1 item escolhido?</string>
     <string name="add_food_discard_body">%1$s ainda não foram registrados.</string>
+    <string name="add_food_discard_body_one">%1$s ainda não foi registrado.</string>
     <string name="add_food_keep_choosing">Continuar escolhendo</string>
     <string name="add_food_discard">Descartar</string>
     <string name="add_food_overline">Diário · %1$s</string>
     <string name="add_food_log_count">Registrar %1$s itens</string>
+    <string name="add_food_log_count_one">Registrar 1 item</string>
     <string name="add_food_logged_count">%1$s itens registrados no %2$s.</string>
     <string name="add_food_view_diary">Ver diário</string>
     <string name="add_food_create_what">Cadastrar o quê?</string>
@@ -221,6 +225,7 @@
     <string name="diary_copy_hint">Escolha o dia e a refeição de origem. Os itens são somados aos que já existem.</string>
     <string name="diary_pick_another_date">Escolher outra data</string>
     <string name="diary_copied_count">%1$s itens copiados para o %2$s.</string>
+    <string name="diary_copied_count_one">1 item copiado para o %1$s.</string>
     <string name="diary_estimated">Estimado</string>
     <string name="diary_planned_banner">Planejado no cardápio. Consumo estimado se seguir o planejado.</string>
     <string name="diary_no_menu_for_day">Ainda não há cardápio para este dia.</string>
