@@ -71,6 +71,7 @@ export const prod: EnvConfig = {
     throttle: { rate: 5, burst: 10 },
     // The same model as dev.
     model: {
+      provider: 'bedrock',
       id: 'us.anthropic.claude-haiku-5-5',
       prices: { input: 0.11, output: 0.55, cacheRead: 0.011, cacheWrite: 0.1375 },
       fields: { thinking: { type: 'disabled' } },

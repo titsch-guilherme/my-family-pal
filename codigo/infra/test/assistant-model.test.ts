@@ -1,4 +1,4 @@
-// The model of the assistant on the API of Anthropic (ADR-0093). The one on Bedrock is checked in environment-stacks.test.ts,
+// The model of the assistant on the API of Anthropic (ADR-0095). The one on Bedrock is checked in environment-stacks.test.ts,
 // on the stack of dev.
 import { App, Stack } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';

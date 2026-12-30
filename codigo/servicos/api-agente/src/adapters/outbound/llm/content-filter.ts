@@ -26,7 +26,7 @@ const cutAt = (text: string, size: number): number => {
 const NOTHING_USED = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 
 /**
- * Amazon Bedrock Guardrails around a model of another provider (RNF-AGENTE-SEG-015, ADR-0093): reads the request of now
+ * Amazon Bedrock Guardrails around a model of another provider (RNF-AGENTE-SEG-015, ADR-0095): reads the request of now
  * before the model does, and each piece of the answer before the person does. When the filter does not answer, nothing passes.
  */
 export class FilteredLanguageModel implements LanguageModel {

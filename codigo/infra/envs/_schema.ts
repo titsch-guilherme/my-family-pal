@@ -108,7 +108,7 @@ export interface EnvConfig {
           readonly id: `us.${string}`;
         }
       | {
-          /** The API of Anthropic (ADR-0093). Needs the role of the chat registered there (07-devops/operacao). */
+          /** The API of Anthropic (ADR-0095). Needs the role of the chat registered there (07-devops/operacao). */
           readonly provider: 'anthropic';
           readonly id: `claude-${string}`;
           /** Ids of the account of Anthropic. They are not secrets: only the role of the chat gets a token with them. */

@@ -56,7 +56,7 @@ describe('model configuration', () => {
     MODEL_SERVICE_ACCOUNT_ID: 'svac_01Ab',
     MODEL_WORKSPACE_ID: 'wrkspc_01Ab',
   };
-  it('reads a model of the API of Anthropic (ADR-0093)', () => {
+  it('reads a model of the API of Anthropic (ADR-0095)', () => {
     expect(loadConfig({ ...aws, ...claude }).model).toMatchObject({ provider: 'anthropic',
       modelId: 'claude-haiku-5-5',
       access: { organizationId: '00000000-0000-4000-8000-000000000000', federationRuleId: 'fdrl_01Ab', serviceAccountId: 'svac_01Ab', workspaceId: 'wrkspc_01Ab' },

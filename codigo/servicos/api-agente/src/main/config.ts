@@ -6,7 +6,7 @@ import type { RequestQuota } from '../ports/usage-repository.ts';
 
 export type StoreKind = 'memory' | 'dynamodb';
 
-/** Who runs the model (ADR-0093). The content filter is the same with both. */
+/** Who runs the model (ADR-0095). The content filter is the same with both. */
 export type ModelConfig = (
   | ({ readonly provider: 'bedrock' } & BedrockConfig)
   | ({ readonly provider: 'anthropic'; readonly access: ClaudeAccess; readonly guardrail: BedrockConfig['guardrail'] } & ClaudeConfig)

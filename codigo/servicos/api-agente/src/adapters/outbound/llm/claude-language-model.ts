@@ -56,7 +56,7 @@ const awsIdentity = (): (() => Promise<string>) => {
 
 /**
  * The API of Anthropic, reached with the role of the function: its AWS identity is exchanged for a short token, so there is
- * no key to keep (ADR-0093). Retries belong to the loop, which counts each one in the limits of the request (ADR-0063 §6).
+ * no key to keep (ADR-0095). Retries belong to the loop, which counts each one in the limits of the request (ADR-0063 §6).
  */
 export const createClaudeClient = (access: ClaudeAccess, identityTokenProvider = awsIdentity()): ClaudeClientLike => {
   const credentials = oidcFederationProvider({
@@ -190,7 +190,7 @@ class Answer {
   }
 }
 
-/** Claude through the Messages API of Anthropic (ADR-0093). It has no content filter of its own: see `content-filter.ts`. */
+/** Claude through the Messages API of Anthropic (ADR-0095). It has no content filter of its own: see `content-filter.ts`. */
 export class ClaudeLanguageModel implements LanguageModel {
   readonly modelId: string;
   readonly #client: ClaudeClientLike;

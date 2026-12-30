@@ -1,4 +1,4 @@
-// The model of the assistant, on Amazon Bedrock or on the API of Anthropic (ADR-0093), and its content filter
+// The model of the assistant, on Amazon Bedrock or on the API of Anthropic (ADR-0095), and its content filter
 // (RNF-AGENTE-SEG-015), which is the same with both.
 import { createHash } from 'node:crypto';
 import { Stack } from 'aws-cdk-lib';
