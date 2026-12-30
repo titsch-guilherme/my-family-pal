@@ -337,6 +337,15 @@
       "clicar": "Registrar 2 itens"
      },
      {
+      "pausa": 500
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
+     },
+     {
       "pausa": 800
      }
     ],
