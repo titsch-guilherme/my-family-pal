@@ -396,7 +396,6 @@ public struct MfpScreen<Content: View, Dock: View>: View {
     let content: Content
     let dock: Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
 
     public init(maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, @ViewBuilder content: () -> Content,
                 @ViewBuilder dock: () -> Dock = { EmptyView() }) {
@@ -405,7 +404,6 @@ public struct MfpScreen<Content: View, Dock: View>: View {
 
     public var body: some View {
         let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
-        let place = MfpActionPlace.with(spaceAboveKeyboard: MfpKeyboard.shared.top, textScale: textScale)
         ScrollView {
             // The content keeps its place in the tree when the action moves, so the field does not lose the focus.
             VStack(spacing: 0) {
@@ -415,12 +413,12 @@ public struct MfpScreen<Content: View, Dock: View>: View {
                     .padding(.top, MfpSpace.s2)
                     .padding(.bottom, MfpSpace.s6)
                     .frame(maxWidth: .infinity)
-                if place == .scrolls { dock }
+                MfpAction(.scrolls) { dock }
             }
         }
         .mfpScrollsWithKeyboard()
         .mfpScrollsToTopOnReselect()
-        .safeAreaInset(edge: .bottom, spacing: 0) { if place == .fixed { dock } }
+        .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { dock } }
         .background(MfpColor.bgApp)
     }
 }

@@ -92,6 +92,60 @@ import XCTest
         shareAnswersTheFirstTap(action)
     }
 
+    // The forms with a page of their own follow the same rule (DIV-2593).
+
+    func test_RF_APP_TELA_001_C07_newFoodOnItsSide() {
+        openNewFood()
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar")
+    }
+
+    func test_RF_APP_TELA_001_C07_newRecipeOnItsSide() {
+        launch()
+        tab("Alimentação")
+        tap("Receitas")
+        tap("Adicionar")
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar receita")
+    }
+
+    func test_RF_APP_TELA_001_C07_newGoalOnItsSide() {
+        launch()
+        tab("Saúde")
+        tap("Objetivos")
+        tap("Novo objetivo")
+        let performance = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Desempenho'")).firstMatch
+        XCTAssertTrue(performance.waitForExistence(timeout: 5))
+        performance.tap()
+        tap("Continuar")
+        assertFieldAndActionOnItsSide("Nome do desempenho", action: "Continuar")
+    }
+
+    func test_RF_APP_TELA_001_C07_workoutNameOnItsSide() {
+        launch()
+        tab("Saúde")
+        let day = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Dia 2'")).firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 6))
+        day.tap()
+        tap("Ações do treino")
+        tap("Editar treino")
+        assertFieldAndActionOnItsSide("Nome do treino", action: "Salvar")
+    }
+
+    /// With the phone on its side: the focused field stays whole over the keyboard, and scrolling reaches the main action.
+    private func assertFieldAndActionOnItsSide(_ label: String, action: String, line: UInt = #line) {
+        XCTAssertTrue(field(label).waitForExistence(timeout: 5), "sem \(label)", line: line)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        let field = field(label)
+        scroll(to: field)
+        field.tap()
+        assertAboveKeyboard(field, label: label, line: line)
+        let button = app.buttons[action].firstMatch
+        scroll(to: button, above: 1)
+        settle()
+        XCTAssertTrue(hittable(button), line: line)
+        XCTAssertTrue(app.frame.contains(button.frame), "a ação inteira na tela: \(button.frame)", line: line)
+    }
+
     /// "Adicionar membro" with the phone on its side, "Bento" typed in "Nome" and the keyboard open.
     private func addMemberOnItsSide(_ arguments: [String] = []) -> XCUIElement {
         launch(arguments)
