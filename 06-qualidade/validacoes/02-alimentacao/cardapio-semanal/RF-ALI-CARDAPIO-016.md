@@ -127,23 +127,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C15 Copiar no primeiro dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C16 Copiar o dia inteiro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C17 Sem dia anterior | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Começar pelo passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Gerar direto, sem o passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Escolher as refeições de um dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Proporções calculadas a cada escolha | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C05 Sugestões respeitam as restrições | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C06 Repetir em outros dias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C07 Completar com o app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C08 Criar o rascunho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C09 Semana que já tem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C10 Deixar uma refeição sem planejar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C11 Parar e continuar depois | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C12 Receita excluída enquanto a montagem estava parada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C13 Sem permissão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C14 Copiar o jantar de ontem no almoço | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C15 Copiar no primeiro dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C16 Copiar o dia inteiro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C17 Sem dia anterior | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Começar pelo passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 Gerar direto, sem o passo a passo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Escolher as refeições de um dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 Proporções calculadas a cada escolha | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C05 Sugestões respeitam as restrições | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C06 Repetir em outros dias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C07 Completar com o app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C08 Criar o rascunho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C09 Semana que já tem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C10 Deixar uma refeição sem planejar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C11 Parar e continuar depois | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C12 Receita excluída enquanto a montagem estava parada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C13 Sem permissão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C14 Copiar o jantar de ontem no almoço | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C15 Copiar no primeiro dia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C16 Copiar o dia inteiro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C17 Sem dia anterior | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio016Tests.swift` | Local (swift test, macOS) | E5 | passou |
 
 ## 2. Execuções
 
@@ -155,6 +155,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-28 | `d43c4e6079e8b29904f056e577f0f3f1f7198f3a` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1007: suíte do módulo 02 inteira no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-30 | `9215b126ca` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-30 | `61d04aecf7` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029, com a main em 27cfa6fa4f: pacote Menu inteiro, 198 testes; C02 passa a provar "Gerar direto", e C12 também cobre a receita apagada depois de calculada; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
