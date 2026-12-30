@@ -162,7 +162,7 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     await click('Começar');
     fireEvent.click((await screen.findAllByRole('button', { name: 'Ver todas' }))[0]!);
     const curry = await screen.findByRole('button', { name: /^Frango ao curry com arroz/ });
-    await waitFor(() => expect(curry.textContent).toMatch(/leite/i));
+    await waitFor(() => expect(curry.textContent).toMatch(/Vegetariana\. Leite\./));
     expect(curry.textContent).not.toContain('Guilherme');
   });
 });
