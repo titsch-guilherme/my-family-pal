@@ -30066,6 +30066,13 @@
         "web:admin-users-families"
       ]
     },
+    "opsTimeline.eventWeeklyMenuDiscarded": {
+      "en-US": "Weekly menu discarded",
+      "pt-BR": "Cardápio descartado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsTimeline.eventHealthProfileUpdated": {
       "en-US": "Health profile changed",
       "pt-BR": "Perfil de saúde alterado",
