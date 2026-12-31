@@ -1,5 +1,12 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -775,7 +782,17 @@ private fun MealLogIngredients(of: String, dish: MfpMealLogIngredients) {
             .semantics { contentDescription = dish.label },
     ) {
         (if (open) dish.items else dish.items.take(dish.shown)).forEach { i ->
-            Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val line = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 3.dp)
+            // In a larger font the column of 68 dp grows with the calories, and what does not fit beside the name goes below it.
+            if (LocalDensity.current.fontScale > 1f) {
+                return@forEach MfpBesideOrBelow(line, { Text(i.name, style = style, color = c.textPrimary) }, {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(i.amount, style = style, color = c.textSecondary)
+                        Text(i.kcal, style = style.copy(textAlign = TextAlign.End), color = c.textSecondary, softWrap = false, modifier = Modifier.widthIn(min = 68.dp))
+                    }
+                })
+            }
+            Row(line, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(i.name, style = style, color = c.textPrimary, modifier = Modifier.weight(1f).alignByBaseline())
                 Text(i.amount, style = style, color = c.textSecondary, modifier = Modifier.alignByBaseline())
                 Text(i.kcal, style = style.copy(textAlign = TextAlign.End), color = c.textSecondary, modifier = Modifier.width(68.dp).alignByBaseline())
@@ -924,13 +941,16 @@ fun MfpFilterChip(
 
 /** Tabs (mfp-tabs): text tabs over a 1 dp rule, 4 apart; the selected one in bold with a 3 dp `action-primary-bg` line. */
 @Composable
-fun MfpTabs(label: String, tabs: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun MfpTabs(label: String, tabs: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) = Tabs(label, tabs, selected, onSelect, modifier, rememberScrollState())
+
+@Composable
+private fun Tabs(label: String, tabs: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier, scroll: ScrollState, onSelectedPlaced: (LayoutCoordinates) -> Unit = {}) {
     val c = MfpTheme.colors
     Row(
         modifier
             .fillMaxWidth()
             .drawBehind { drawRect(c.borderDefault, Offset(0f, size.height - 1.dp.toPx()), Size(size.width, 1.dp.toPx())) }
-            .horizontalScroll(rememberScrollState())
+            .horizontalScroll(scroll)
             .selectableGroup()
             .semantics { contentDescription = label },
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -939,6 +959,7 @@ fun MfpTabs(label: String, tabs: List<String>, selected: Int, onSelect: (Int) ->
             val on = i == selected
             Box(
                 Modifier
+                    .then(if (on) Modifier.onGloballyPositioned(onSelectedPlaced) else Modifier)
                     .heightIn(min = 48.dp)
                     .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) })
                     .drawBehind { if (on) drawRect(c.actionPrimaryBg, Offset(0f, size.height - 3.dp.toPx()), Size(size.width, 3.dp.toPx())) }
@@ -948,6 +969,31 @@ fun MfpTabs(label: String, tabs: List<String>, selected: Int, onSelect: (Int) ->
                 Text(text, style = sans(15f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.textPrimary else c.textSecondary, maxLines = 1)
             }
         }
+    }
+}
+
+/**
+ * In a larger font, a SegmentedControl whose labels do not fit becomes Tabs that scroll, with the selected one in sight, and
+ * no label is cut (SegmentedControl README, "Com fonte grande"). [padding] is what each option adds to its label; [equal]
+ * is for options that share the width in equal parts.
+ */
+@Composable
+internal fun MfpTabsWhenCut(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier, padding: Dp, equal: Boolean = false, segmented: @Composable (Modifier) -> Unit) {
+    if (LocalDensity.current.fontScale <= 1f) return segmented(modifier)
+    val measurer = rememberTextMeasurer()
+    val style = sans(14f, 1.2f, FontWeight.Bold)
+    BoxWithConstraints(modifier) {
+        val widths = options.map { with(LocalDensity.current) { measurer.measure(it, style, maxLines = 1).size.width.toDp() } + padding }
+        val room = maxWidth - 8.dp - 4.dp * (options.size - 1)
+        if (if (equal) widths.all { it <= room / options.size } else widths.fold(0.dp, Dp::plus) <= room) return@BoxWithConstraints segmented(Modifier)
+        val scroll = rememberScrollState()
+        var place by remember { mutableStateOf<IntRange?>(null) }
+        LaunchedEffect(place, scroll.viewportSize) {
+            val p = place ?: return@LaunchedEffect
+            if (scroll.viewportSize == 0) return@LaunchedEffect
+            if (p.first < scroll.value) scroll.scrollTo(p.first) else if (p.last > scroll.value + scroll.viewportSize) scroll.scrollTo(p.last - scroll.viewportSize)
+        }
+        Tabs(label, options, selected, onSelect, Modifier, scroll) { at -> at.positionInParent().x.toInt().let { place = it..it + at.size.width } }
     }
 }
 
@@ -974,7 +1020,12 @@ fun MfpMiniAvatar(name: String, tone: Int) {
  * (DEC-1675). The navigation variant is [MfpSectionNav].
  */
 @Composable
-fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, inline: Boolean = false, wrap: Boolean = false) {
+fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, inline: Boolean = false, wrap: Boolean = false) =
+    if (wrap) Segments(label, options, selected, onSelect, modifier, inline, true)
+    else MfpTabsWhenCut(label, options, selected, onSelect, modifier, padding = 32.dp, equal = !inline) { Segments(label, options, selected, onSelect, it, inline, false) }
+
+@Composable
+private fun Segments(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier, inline: Boolean, wrap: Boolean) {
     val c = MfpTheme.colors
     Row(
         modifier
