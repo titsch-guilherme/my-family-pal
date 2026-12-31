@@ -391,11 +391,11 @@ private struct HowMuchPage: View {
                     .onAppear { AccessibilityNotification.Announcement(T.addFoodProductFoundAt(item.name)).post() }
             }
             if recipeConflict == nil { ForEach(conflict.reasons, id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) } }
-            HStack(alignment: .top, spacing: MfpSpace.s3) {
+            MfpQuantityRow { width in
                 // Grams or millilitres as the measure: the unit inside the field (prototype AdicionarAlimento `liquido`, "250 mL").
                 MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal,
                          unit: FoodUnits.plainBase(chosenMeasureId))
-                    .frame(width: 120)
+                    .frame(width: width)
                 if !measures.isEmpty {
                     PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options, chevron: false) { picking = true }
                 } else {

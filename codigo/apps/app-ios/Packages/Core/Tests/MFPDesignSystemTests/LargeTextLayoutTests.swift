@@ -56,6 +56,16 @@ struct LargeTextLayoutTests {
         #expect(ring(true) == 182)
     }
 
+    // MARK: "Quantidade" and "Medida"
+
+    @Test func theQuantityAndTheMeasureGoOneBelowTheOtherWithAnAccessibilityFont() {
+        func row(_ size: DynamicTypeSize) -> CGFloat {
+            height(MfpQuantityRow { width in Color.red.frame(width: width, height: 40); Color.blue.frame(height: 40) }, size)
+        }
+        #expect(row(.xxxLarge) == 40)
+        #expect(row(.accessibility1) == 92)
+    }
+
     // MARK: The sections of a destination (DIV-2394)
 
     @Test func theSectionsTakeTheirRowAndStayOnOneLine() {

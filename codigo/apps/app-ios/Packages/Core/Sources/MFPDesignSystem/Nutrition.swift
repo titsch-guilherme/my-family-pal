@@ -1119,3 +1119,19 @@ private struct ScannerCorners: View {
         .accessibilityHidden(true)
     }
 }
+
+/// "Quantidade" and "Medida" side by side (`.sx-qty`: 120 pt, the second field takes the rest, 12 apart). With accessibility
+/// text the label breaks inside a word at 120 pt, so the fields go one below the other.
+public struct MfpQuantityRow<Fields: View>: View {
+    private let fields: (_ firstWidth: CGFloat?) -> Fields
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// - Parameter fields: the two fields; the first takes the width it is given (nil: the whole row).
+    public init(@ViewBuilder fields: @escaping (_ firstWidth: CGFloat?) -> Fields) { self.fields = fields }
+
+    public var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s3)) : AnyLayout(HStackLayout(alignment: .top, spacing: MfpSpace.s3))
+        layout { fields(stacked ? nil : 120) }
+    }
+}

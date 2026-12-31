@@ -544,9 +544,9 @@ struct FoodMeasuresView: View {
         .accessibilityLabel(T.foodsMeasures)
         Panel {
             PanelHeading(T.foodsNewMeasure)
-            HStack(alignment: .top, spacing: MfpSpace.s3) {
+            MfpQuantityRow { width in
                 // 120 pt and the amount beside it (prototype `.sx-qty`).
-                PickerField(label: T.nutritionMeasure, value: model.kind, options: kindOptions, chevron: false) { picking = true }.frame(width: 120)
+                PickerField(label: T.nutritionMeasure, value: model.kind, options: kindOptions, chevron: false) { picking = true }.frame(width: width)
                 MfpField(T.foodsEqualsTo, text: $model.equals, error: model.submitted && model.amountInvalid ? T.foodsErrorPositive : nil, kind: .decimal, unit: FoodUnits.label(unit))
                     .focused($focus, equals: .amount).frame(maxWidth: .infinity)
             }

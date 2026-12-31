@@ -295,9 +295,9 @@ struct PlannedMealSheet: View {
                         description: l.swap != nil ? T.diaryInsteadOf(l.plan.recipeName, total) : T.diaryFromMenuItem(total))
             if l.checked {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    HStack(alignment: .top, spacing: MfpSpace.s3) {
+                    MfpQuantityRow { width in
                         MfpField(T.diaryQuantity, text: line.quantity, error: log.error(l), kind: .decimal)
-                            .frame(width: 120)   // prototype `.sx-qty`: 120 pt, the measure takes the rest
+                            .frame(width: width)
                         PickerField(label: T.nutritionMeasure, value: l.measureId, options: log.measureOptions(l), chevron: false) { log.openMeasures(l.id) }
                     }
                     if l.swap != nil { Note(T.diarySwapSuggested) }
