@@ -114,6 +114,9 @@ class AssistantHarness(
 
     private fun showing(text: String) = compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().size
 
+    /** What the empty field asks for, when that is not its own name. */
+    val hint: String? get() = this.field.fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+
     fun sees(vararg texts: String) = texts.forEach { compose.onNode(hasText(it, substring = true)).assertIsDisplayed() }
     fun offers(vararg suggestions: String) = suggestions.forEach { compose.onNode(hasText(it) and hasClickAction()).performScrollTo().assertIsDisplayed() }
     fun seesTimes(text: String, times: Int) = assertEquals(times, showing(text), text)

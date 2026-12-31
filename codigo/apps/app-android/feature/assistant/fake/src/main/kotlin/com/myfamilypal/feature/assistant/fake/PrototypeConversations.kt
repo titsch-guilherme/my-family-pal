@@ -35,9 +35,9 @@ object PrototypeConversations {
     private const val CHICKEN = "quais receitas com frango temos?"
     private const val CHICKEN_PART = "Vocês têm 3 receitas com frango: Frango ao curry com arroz integral,"
 
-    private fun text(value: String) = MessagePart.Text(value)
+    internal fun text(value: String) = MessagePart.Text(value)
 
-    private fun exchange(id: String, request: String, state: MessageState, vararg parts: MessagePart) = Conversation(
+    internal fun exchange(id: String, request: String, state: MessageState, vararg parts: MessagePart) = Conversation(
         conversationId = "conv-$id",
         messages = listOf(
             Message("$id-1", Role.User, MessageState.Complete, listOf(text(request))),
@@ -48,7 +48,7 @@ object PrototypeConversations {
     private fun workout(actionId: String, title: String, workoutId: String) =
         MessagePart.ResultCard(actionId, ActionDomain.Health, title, "Criado", link = CardLink("health.workout", workoutId))
 
-    val byState: Map<String, Conversation> = mapOf(
+    val byState: Map<String, Conversation> = PrototypeDecisions.byState + mapOf(
         "pensando" to exchange("pensando", WEIGHT, MessageState.Streaming, MessagePart.ToolStatus("assistant.status.thinking", ToolState.Running)),
         "respondendo" to exchange("respondendo", CHICKEN, MessageState.Streaming, MessagePart.ToolStatus("assistant.status.reading", ToolState.Running), text(CHICKEN_PART)),
         "interrompida" to exchange("interrompida", CHICKEN, MessageState.Interrupted, text(CHICKEN_PART)),

@@ -7,7 +7,10 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 
 /** The service under the control of the test: each answer says only what the test makes it say, when it says so. */
@@ -45,6 +48,16 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
         val call = Asked(request, conversationId).also { asked += it }
         for (event in call.line) onEvent(event)
         return call.end
+    }
+
+    val decided = mutableListOf<Pair<String, Decision>>()
+
+    /** What the next touch on a card becomes, when the test says so. */
+    var resolution = CompletableDeferred<MfpResult<Resolution>>()
+
+    override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {
+        decided += pendingActionId to decision
+        return resolution.await()
     }
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> {

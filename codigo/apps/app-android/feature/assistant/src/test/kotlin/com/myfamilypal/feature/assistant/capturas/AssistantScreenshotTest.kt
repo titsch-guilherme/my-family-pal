@@ -5,7 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.core.auth.Session
@@ -40,7 +43,7 @@ import java.util.Locale
 
 /** A state of the module 04 `roteiro-de-captura.json` (ADR-0044): the name cites the RFs, like the other tests. */
 class Caso(val estado: String, vararg val rfs: String) {
-    override fun toString() = rfs.joinToString("") { "[RF-IA-CONVERSA-$it]" } + " assistente-$estado"
+    override fun toString() = rfs.joinToString("") { if (it[0].isDigit()) "[RF-IA-CONVERSA-$it]" else "[RF-IA-$it]" } + " assistente-$estado"
 }
 
 class Variante(val caso: Caso, val escuro: Boolean) {
@@ -104,6 +107,9 @@ class AssistantScreenshotTest(private val v: Variante) {
         // The connection falls with the screen already open, as in the web capture.
         if (estado == "sem-conexao" || estado == "nao-enviada") compose.runOnIdle { connectivity.set(false) }
         compose.waitForIdle()
+        // The screen opens at the end of the conversation. The prototype and the web capture show its beginning.
+        if (PrototypeConversations.byState[estado] != null) repeat(6) { compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeDown() } }
+        compose.waitForIdle()
         compose.mainClock.autoAdvance = false
         repeat(4) {
             compose.mainClock.advanceTimeBy(500)
@@ -138,6 +144,28 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("muitos-pedidos", "012"),
             Caso("indisponivel", "012"),
             Caso("longa", "012"),
+            Caso("escolha", "004", "REGISTRO-001"),
+            Caso("confirmacao", "LIMITES-004", "LIMITES-005", "LIMITES-001"),
+            Caso("reforcada", "LIMITES-004"),
+            Caso("confirmada", "LIMITES-005"),
+            Caso("cancelada", "LIMITES-005"),
+            Caso("expirada", "LIMITES-005"),
+            Caso("lote", "LIMITES-011"),
+            Caso("so-na-tela", "LIMITES-004"),
+            Caso("sem-permissao", "LIMITES-010"),
+            Caso("plano", "PLANOS-001"),
+            Caso("ajustar", "PLANOS-001"),
+            Caso("plano-ajustado", "PLANOS-001"),
+            Caso("plano-salvo", "PLANOS-001"),
+            Caso("plano-dependente", "PLANOS-001"),
+            Caso("plano-expirado", "PLANOS-001"),
+            Caso("plano-descartado", "PLANOS-001"),
+            Caso("plano-falha", "PLANOS-001"),
+            Caso("refeicao", "REGISTRO-001"),
+            Caso("refeicao-marcas", "REGISTRO-001"),
+            Caso("refeicao-dependente", "REGISTRO-001"),
+            Caso("refeicao-registrada", "REGISTRO-001"),
+            Caso("refeicao-falha", "REGISTRO-001"),
         )
 
         @JvmStatic

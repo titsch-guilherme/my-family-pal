@@ -94,6 +94,10 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
     val field = remember { FocusRequester() }
     /** "Ajustar" was touched: the field asks what to change. */
     var isAdjusting by rememberSaveable { mutableStateOf(false) }
+    val adjust: () -> Unit = {
+        isAdjusting = true
+        field.requestFocus()
+    }
     BoxWithConstraints(modifier.fillMaxSize().background(MfpTheme.colors.bgApp)) {
         val margin = if (mfpCompactWindow()) 16.dp else 24.dp
         val side = maxOf(margin, (maxWidth - COLUMN) / 2)
@@ -119,10 +123,7 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                     onChoose = actions.choose.takeIf { state.isFieldEnabled && !state.conversation.isBusy },
                     // A card already shown can still be decided when the limit or a pause begins: it calls no model.
                     onDecide = actions.decide.takeIf { state.online && !state.conversation.isAnswering },
-                    onAdjust = {
-                        isAdjusting = true
-                        field.requestFocus()
-                    }.takeIf { state.isFieldEnabled },
+                    onAdjust = adjust.takeIf { state.isFieldEnabled },
                     onOpen = actions.open,
                     banner = stateBanner(state),
                 )

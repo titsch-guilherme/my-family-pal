@@ -7,9 +7,11 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.Role
 import kotlinx.coroutines.delay
 
@@ -54,6 +56,14 @@ class FakeAssistantGateway(
         keep(answer, MessageState.Complete)
         onEvent(AnswerEvent.Completed(messageId))
         return MfpResult.Success(Unit)
+    }
+
+    /** Any touch works, and shows when the conversation is read again. */
+    override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {
+        delay(stepMs)
+        val resolution = if (decision == Decision.Confirm) Resolution.Done else Resolution.Rejected
+        stored.replaceAll { _, talk -> talk.copy(deciding = pendingActionId).decided(resolution).copy(outdated = false) }
+        return MfpResult.Success(resolution)
     }
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> = MfpResult.Success(Unit)
