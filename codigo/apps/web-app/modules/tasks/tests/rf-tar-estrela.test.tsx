@@ -217,6 +217,19 @@ describe('RF-TAR-ESTRELA-006 Dar ou tirar estrelas', () => {
     expect(await send('Dar 2 estrelas', 3)).not.toBe(first);
   });
 
+  it('a double click gives them once', async () => {
+    const { calls } = await open();
+    type('Motivo', 'Ajudou');
+    const button = screen.getByRole('button', { name: 'Dar 1 estrela' });
+    act(() => {
+      button.click();
+      button.click();
+    });
+    await screen.findByText('Theo ganhou 1 estrela.');
+    expect(calls.adjustStars).toHaveBeenCalledOnce();
+    expect(await balance()).toBe('16estrelas de Theo');
+  });
+
   it('without a connection nothing is sent, and what was written stays', async () => {
     const { calls } = await open();
     type('Motivo', 'Ajudou');
@@ -405,6 +418,33 @@ describe('RF-TAR-ESTRELA-005 Resgatar uma recompensa', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Aceitar' }));
     await screen.findByText(said);
     await waitFor(() => expect(calls.listRewards.mock.calls.length).toBeGreaterThan(1));
+  });
+
+  it.each(['Aceitar', 'Recusar'])('[RF-TAR-ESTRELA-005] C03 a double click on "%s" answers once', async (name) => {
+    const { calls } = await renderTasks('/tasks/rewards?requests=1', { which: 'request' });
+    const button = await screen.findByRole('button', { name });
+    act(() => {
+      button.click();
+      button.click();
+    });
+    await screen.findByText(/^Pedido (aceito|recusado)/);
+    expect(calls.decideRequest).toHaveBeenCalledOnce();
+    expect(screen.queryByText('Este pedido já teve resposta.')).toBeNull();
+  });
+
+  it('[RF-TAR-ESTRELA-005] C01 a double click redeems once', async () => {
+    const state = createFakeTasksState();
+    state.stars.accounts.set('lia', { ...state.stars.accounts.get('lia')!, total: 30 });
+    const { calls } = await renderTasks('/tasks/rewards?member=lia', { state });
+    await use('Sorvete no parque', 'Resgatar');
+    const button = within(await dialog('Resgatar para Lia?')).getByRole('button', { name: 'Resgatar' });
+    act(() => {
+      button.click();
+      button.click();
+    });
+    await screen.findByText('Resgate feito. Lia ficou com 20 estrelas.');
+    expect(calls.redeemReward).toHaveBeenCalledOnce();
+    expect(state.stars.accounts.get('lia')?.total).toBe(20);
   });
 
   it('[RF-TAR-ESTRELA-005] C04 says how many are missing, and does not offer it', async () => {
