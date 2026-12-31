@@ -568,7 +568,7 @@ fun MfpFieldRow(fields: List<@Composable () -> Unit>, modifier: Modifier = Modif
  * largura da tela menos 2×24 até 560 dp, sobre o véu `scrim` do design system. Simples = título em pergunta e uma frase;
  * reforçada = ícone de 28 dp (triângulo de alerta em `danger-fg`, ou `icon`), lista do que muda (14/1,5 `text-primary`,
  * marcadores com recuo de 20) e botão de perigo com o verbo. Ações à direita (Text + confirmatória), 8 dp entre elas; a
- * ação destrutiva não fecha pelo véu.
+ * ação destrutiva não fecha pelo véu. O que passa da altura da tela rola, e as ações ficam sempre à vista (RNF-USAB-005).
  */
 @Composable
 fun MfpDialog(
@@ -622,22 +622,25 @@ fun MfpDialog(
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                if (icon != null) Icon(icon, contentDescription = null, tint = iconTint ?: if (danger) c.dangerFg else c.textSecondary, modifier = Modifier.size(28.dp))
-                Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.semantics { heading() })
-                // mfp-dialog__body: 15/1.5 text-secondary.
-                if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = c.textSecondary)
-                if (items.isNotEmpty()) {
-                    // proto-consequences: 14/1.5 text-primary, bullets indented 20, 4 apart.
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        items.forEach { item ->
-                            Row {
-                                Text("•", style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = c.textPrimary, modifier = Modifier.width(20.dp).padding(start = 6.dp))
-                                Text(item, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = c.textPrimary)
+                // RNF-USAB-005: with a large font or a short screen the text scrolls, and the actions below stay in sight.
+                Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    if (icon != null) Icon(icon, contentDescription = null, tint = iconTint ?: if (danger) c.dangerFg else c.textSecondary, modifier = Modifier.size(28.dp))
+                    Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.semantics { heading() })
+                    // mfp-dialog__body: 15/1.5 text-secondary.
+                    if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = c.textSecondary)
+                    if (items.isNotEmpty()) {
+                        // proto-consequences: 14/1.5 text-primary, bullets indented 20, 4 apart.
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            items.forEach { item ->
+                                Row {
+                                    Text("•", style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = c.textPrimary, modifier = Modifier.width(20.dp).padding(start = 6.dp))
+                                    Text(item, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = c.textPrimary)
+                                }
                             }
                         }
                     }
+                    content?.invoke()
                 }
-                content?.invoke()
                 // mfp-dialog__actions: flex-wrap, end-aligned, 8 apart; a confirm label that does not fit goes to its own line.
                 // Android rounds each label up, so a row that fits in the prototype to the pixel can miss by a fraction: the
                 // row may start 2 dp earlier, over the transparent padding of the dismiss button.
