@@ -121,8 +121,10 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `search_foods` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 | `QRY-SearchFoods` |
 | `add_food_measure` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-010 | `CMD-AddFoodMeasure` |
 | `add_food_to_family_catalog` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-009 | `CMD-AddFoodToFamilyCatalog` |
+| `create_composite_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019, RF-ALI-ALIMENTO-021 | `CMD-CreateCompositeFood` |
 | `create_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-005, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-016, RF-ALI-RESTRICAO-006 | `CMD-CreateFood` |
 | `delete_food` | C | catalogo-de-alimentos | adulto da família | — | simples | — | RF-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-009 | `CMD-DeleteFood` |
+| `update_composite_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-021 | `CMD-UpdateCompositeFood` |
 | `update_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-009, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013 | `CMD-UpdateFood` |
 | `get_recipe` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009, RF-ALI-RECEITA-012 | `QRY-GetRecipe` |
 | `search_recipes` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-001 | `QRY-SearchRecipes` |
