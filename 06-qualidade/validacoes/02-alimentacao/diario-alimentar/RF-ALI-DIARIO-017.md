@@ -65,7 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | and | mockado (Compose na JVM + gateway em memória) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | mockado (Testing Library + gateway em memória) | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
