@@ -55,20 +55,21 @@ onFlowComplete:
     env:
       CAMPO: "Quanto\\?"
       VALOR: "100"
+# "Quanto?" já mostra a frase da dieta numa faixa: quem diz que a pergunta abriu ou fechou é o texto dela.
 - tapOn: "Registrar"
 - extendedWaitUntil:
-    visible: "Não combina com a dieta vegetariana de Marina Teste"
+    visible: "O aviso não impede: registrar mesmo assim\\?"
     timeout: 20000
-- assertVisible: "O aviso não impede: registrar mesmo assim\\?"
+- assertVisible: "Não combina com a dieta vegetariana de Marina Teste"
 - takeScreenshot: ${PLAT}-e2e-02-38-aviso-da-dieta
 - tapOn: "Cancelar"
 - extendedWaitUntil:
-    notVisible: "Não combina com a dieta .*"
+    notVisible: "O aviso não impede: registrar mesmo assim\\?"
     timeout: 10000
 - assertNotVisible: ".* registrado n[oa] .*"
 - tapOn: "Registrar"
 - extendedWaitUntil:
-    visible: "Não combina com a dieta vegetariana de Marina Teste"
+    visible: "O aviso não impede: registrar mesmo assim\\?"
     timeout: 20000
 - tapOn:
     text: "Registrar"
