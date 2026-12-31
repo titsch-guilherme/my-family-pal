@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-017
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # RF-SAU-EXECUCAO-017 — Atualizar o treino pelo resumo de um treino já salvo
@@ -17,10 +17,10 @@ Requisito: [RF-SAU-EXECUCAO-017](../../../../01-requisitos-funcionais/03-saude-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
