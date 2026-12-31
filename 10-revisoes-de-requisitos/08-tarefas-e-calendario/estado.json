@@ -1121,14 +1121,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "485122c7e646084d"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2e82dd434dd74d10"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "485122c7e646084d"
+      "hash": "2e82dd434dd74d10"
     },
     "RF:RF-TAR-HABITO-001": {
       "tipo": "RF",
@@ -1352,14 +1360,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6d7bf000986ad0b3"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a21a4f7701f19635"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6d7bf000986ad0b3"
+      "hash": "a21a4f7701f19635"
     },
     "RF:RF-TAR-QUADRO-001": {
       "tipo": "RF",
@@ -1583,14 +1599,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3a00be12ceeb4992"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8b0771d04c5463aa"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3a00be12ceeb4992"
+      "hash": "8b0771d04c5463aa"
     },
     "RF:RF-TAR-ROTINA-001": {
       "tipo": "RF",
@@ -1843,14 +1867,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e0d7668fbb67f284"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b359fcd80d1dd7bd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e0d7668fbb67f284"
+      "hash": "b359fcd80d1dd7bd"
     },
     "CT:RF-TAR-AGENDA-001": {
       "tipo": "CT",
@@ -3019,14 +3051,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1e6cd8bcef107791"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c32d192e1a8df087"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1e6cd8bcef107791"
+      "hash": "c32d192e1a8df087"
     },
     "TELA:tarefas-e-calendario/AgendasConectadas": {
       "tipo": "TELA",
@@ -3119,14 +3159,22 @@
           "hash": "c34cd9342513e640",
           "hash_anterior": "097320195edc709c",
           "feedback": "correção mecânica (DEC-1250: telas e componentes aprovados na r04); DIV-1240"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "681cb944ac5e7bb3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r04",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c34cd9342513e640",
+      "hash": "681cb944ac5e7bb3",
       "rfs_hash": {
         "RF-TAR-MODELO-001": "b629f175cff8d79e",
         "RF-TAR-MODELO-002": "bf9da36e8ee686eb",
@@ -3377,14 +3425,22 @@
           "hash": "d990e1dfafaff174",
           "hash_anterior": "37b5bcaada97f37e",
           "feedback": "correção mecânica (DEC-1254: textos pré-aprovados, nome do membro sem artigo); DIV-1242"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6ad765589c635da8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r05",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d990e1dfafaff174",
+      "hash": "6ad765589c635da8",
       "rfs_hash": {
         "RF-TAR-CHORE-001": "e4636252f90f2350",
         "RF-TAR-CHORE-004": "81b8dbab5d03d378",
@@ -3543,17 +3599,23 @@
           "hash": "5aa19e79dfaea0e1",
           "hash_anterior": "5aa19e79dfaea0e1",
           "feedback": "correção mecânica (DEC-1255: o filtro se chama Pendentes, como a tela já mostra); DIV-1243"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7cd8757849a439e4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r05",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5aa19e79dfaea0e1",
+      "hash": "7cd8757849a439e4",
       "rfs_hash": {
-        "RF-APP-DADOS-004": null,
-        "RF-APP-DADOS-006": null,
         "RF-TAR-CHORE-002": "3bf7db99bb6ca5a6",
         "RF-TAR-CHORE-003": "ef1a8478d70a6f59",
         "RF-TAR-CHORE-005": "f397b32d38e8dc51",
@@ -3659,14 +3721,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1dcc69e16e5aa84b"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7c15c0d2784ad46f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r04",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1dcc69e16e5aa84b",
+      "hash": "7c15c0d2784ad46f",
       "rfs_hash": {}
     },
     "FLUXO:tarefas-e-calendario/03-estrelas-e-recompensas": {
@@ -3839,6 +3909,153 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "2ee5e2552a7665d2"
+    },
+    "PQ:TAR-P-25": {
+      "tipo": "PQ",
+      "id": "TAR-P-25",
+      "titulo": "Uma tarefa editada em \"esta e as próximas\" fica dividida em partes. O que \"Excluir tudo\" e \"Esta e as próximas\" apagam nela?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1c7ddd89e67c224d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1c7ddd89e67c224d"
+    },
+    "PQ:TAR-P-26": {
+      "tipo": "PQ",
+      "id": "TAR-P-26",
+      "titulo": "O modelo da caixa guarda a data em que a repetição termina?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7a011f1260bde4d7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7a011f1260bde4d7"
+    },
+    "PQ:TAR-P-27": {
+      "tipo": "PQ",
+      "id": "TAR-P-27",
+      "titulo": "Num modelo que se repete todo mês, em que dia cai a tarefa? Hoje o app guarda o dia de hoje sem mostrar",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "repetir sempre no mesmo dia do mes (penultima terça do mes, ultima terça do mes, primeira terça do mes, segunda terça do mes, terceira terça do mes)",
+          "hash": "4592e49bcdfe439a"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "repetir sempre no mesmo dia do mes (penultima terça do mes, ultima terça do mes, primeira terça do mes, segunda terça do mes, terceira terça do mes)",
+      "hash": "4592e49bcdfe439a"
+    },
+    "PQ:TAR-P-28": {
+      "tipo": "PQ",
+      "id": "TAR-P-28",
+      "titulo": "O que o app diz quando alguém marca a tarefa enquanto outra pessoa edita \"só esta\"? Hoje aparece como falha de conexão",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e98605c499944b35"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e98605c499944b35"
+    },
+    "PQ:TAR-P-29": {
+      "tipo": "PQ",
+      "id": "TAR-P-29",
+      "titulo": "No calendário que abre no campo de data opcional, como a pessoa volta a ficar sem data?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4daa31bb37b92abf"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4daa31bb37b92abf"
+    },
+    "PQ:TAR-P-30": {
+      "tipo": "PQ",
+      "id": "TAR-P-30",
+      "titulo": "Por quanto tempo a produção guarda o arquivo de eventos da família, usado para refazer dados de um serviço novo? O documento de dados diz 30 dias e a produção guarda 365",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "25a36195e6617776"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "25a36195e6617776"
+    },
+    "PQ:TAR-P-31": {
+      "tipo": "PQ",
+      "id": "TAR-P-31",
+      "titulo": "Os 24 textos curtos que o app ganhou em 2026-12-24 (PR 588) podem ficar como estão?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e257051021f78aa6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r08",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e257051021f78aa6"
     }
   },
   "rodadas": [
@@ -3936,7 +4153,11 @@
       "rodada": "2026-12-31-r08",
       "gerada_em": "2026-12-31T16:50:41",
       "itens": 196,
-      "registrada_em": null
+      "registrada_em": "2026-12-31T19:03:09",
+      "revisor": "Guilherme",
+      "aprovados": 15,
+      "rejeitados": 1,
+      "pendentes": 0
     }
   ],
   "auditorias": [
