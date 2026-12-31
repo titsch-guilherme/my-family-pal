@@ -14,8 +14,8 @@ export interface TurnLimits {
   readonly corrections: number;
 }
 
-/** The one limit the team does not change: how long an answer may be. */
-export const DEFAULT_OUTPUT_TOKENS = 1_000;
+/** The one limit the team does not change: how long an answer may be, with room for a plan of a whole week (DEC-2533). */
+export const DEFAULT_OUTPUT_TOKENS = 4_000;
 
 export const turnLimitsOf = ({ requestLimits: { durationSeconds, ...limits } }: UsageSettings, outputTokensPerCall: number): TurnLimits => ({
   ...limits,
