@@ -439,6 +439,10 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     // eslint-disable-next-line react-hooks/exhaustive-deps -- where the focus was right before the rest ended
   }, [restEnded]);
 
+  // Said once, with the exercise of the moment: going to another one with the panel still there does not say it again.
+  const [endWords, setEndWords] = useState('');
+  if (restEnded !== (endWords !== '')) setEndWords(!restEnded ? '' : restExercise && restSetIndex >= 0 ? t.session.restDoneNotification(restSetIndex + 1, restExercise.exerciseName) : t.session.restDone);
+
   // What was typed belongs to the exercise, not to its position.
   const draftsOf = (e: number) => `${exerciseKey(latest.current.exercises, e)}:`;
   const key = (e: number, s: number, field: 'load' | 'reps') => `${draftsOf(e)}${s}:${field}`;
@@ -670,7 +674,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       </p>
       {/* There before the rest ends: a region that arrives with its text is not always read. */}
       <p className="mfp-visually-hidden" role="status" aria-live="assertive">
-        {restEnded ? (restExercise && restSetIndex >= 0 ? t.session.restDoneNotification(restSetIndex + 1, restExercise.exerciseName) : t.session.restDone) : ''}
+        {endWords}
       </p>
       <div className="mfp-sx-progress">
         {total > 0 ? <StepProgress label={t.session.exercises} steps={sessionSteps(session, index, started)} onSelect={(i) => (i < total ? goTo(i) : void openSummary())} /> : null}

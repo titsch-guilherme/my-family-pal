@@ -44,6 +44,17 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     await waitFor(() => expect(fake.device.notices).toEqual(['Descanso acabou: série 2 de Pullover com halter']));
   });
 
+  it('[RF-SAU-EXECUCAO-004] C08 O fim do descanso é dito uma vez só, com o exercício dele, mesmo indo para outro', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    fake.state.household.now = NOW + 60_000;
+    const said = 'Descanso acabou: série 2 de Pullover com halter';
+    const region = await screen.findByText(said);
+    await click('Próximo exercício');
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Pullover com halter' })).toBeNull());
+    expect(region.textContent).toBe(said);
+  });
+
   it('[RF-SAU-EXECUCAO-004] C04 Treino visível fora do app (apps mobile)', async () => {
     // Live Activity and the fixed notification exist only on iOS and Android (ADR-0039, DEC-026): the web-app keeps the
     // rest inside the tab, with the same "Pular descanso" and "+15 s".
