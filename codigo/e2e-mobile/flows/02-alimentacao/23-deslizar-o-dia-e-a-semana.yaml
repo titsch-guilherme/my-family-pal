@@ -3,10 +3,11 @@ name: "[RF-ALI-DIARIO-002][RF-ALI-CARDAPIO-008] 23 deslizar o dia e a semana"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 23 — Mudar de dia no Diário e de semana no Cardápio deslizando a tela (módulo 02, Android). Caixa preta contra
+# Jornada 23 — Mudar de dia no Diário e de semana no Cardápio deslizando a tela (módulo 02, Android e iPhone). Caixa preta contra
 # dev (ADR-0066): uma conta de teste vazia. Nada é simulado. As setas estão nas jornadas 03 e 09. Precisa do app com o
 # gesto (DIV-1954).
 #
