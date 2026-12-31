@@ -25,7 +25,13 @@ Conferido no iPhone 18 Pro Max simulado, com o app Mock:
 Falta conferir:
 
 - iPad mini e iPad de 13 polegadas em 200%: a ferramenta espera a permissão de uso desses simuladores no Mac.
-- O número do selo cobria parte do ícone de Família na barra em 200%. Agora ele não cresce, como o rótulo, e o visualizador de conteúdo grande mostra também o aviso ("Família, 1 convite falhou"). Escrito, sem compilar.
+- O número do selo cobria parte do ícone de Família na barra em 200%. Agora ele não cresce, como o rótulo, e o visualizador de conteúdo grande mostra também o aviso ("Família, 1 convite falhou"). Compilado e visto no app.
+
+## Arranjo da DEC-2388
+
+Em 2026-12-31 o responsável aceitou a `INI-P-27`. Suíte Core no simulador: 70 testes, nenhuma falha. No iPhone 18 Pro Max, dia em andamento: em 200% em pé e deitado, e na letra máxima em pé, os círculos viram cartão com o anel ao lado, as refeições mostram o nome inteiro e nenhum widget corta texto. Na letra comum, o topo do painel está como antes.
+
+Falta ver com letra grande: widgets vazios, dia completo, erro e carregando.
 
 ## Só num iPhone de verdade
 
