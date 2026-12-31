@@ -11,7 +11,7 @@ import { MAX_TO_BUY, withAdded, withChecked, withMoved, withText, without, type 
 /** `planning`: the recipes of the prototype's step by step and the menu of the week before (RF-ALI-CARDAPIO-016).
  * `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). `flexible`: the
  * bread, the rice and the chicken are flexible, as in `semanaFlexivel` (RF-ALI-CARDAPIO-014). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet' | 'planning';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet' | 'planning' | 'unreadMember';
 
 export const FAKE_TODAY = '2026-12-12';
 const FAMILY = 'familia-exemplo';
@@ -652,6 +652,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
     },
     async getRestrictions(_familyId, memberId) {
       await wait(latency);
+      if (state.persona === 'unreadMember' && memberId === 'lia') throw new Error('restrictions unavailable');
       return RESTRICTIONS[memberId] ?? { memberId, diet: null, restrictions: [], excludedAllergens: [] };
     },
     // RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts).
