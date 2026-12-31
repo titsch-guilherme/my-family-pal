@@ -48,9 +48,23 @@ tags:
     visible: "Pular descanso"
     timeout: 10000
 - pressKey: Home
-- swipe:
-    start: 50%, 0%
-    end: 50%, 70%
+# Com o emulador carregado, o gesto pode não abrir a central. O ícone da barra de status também diz a série, depois de
+# "Notificação do My Family Pal: "; o título sem dois-pontos só existe com a central aberta, e é por ele que se espera.
+- repeat:
+    times: 3
+    while:
+      notVisible: "[^:]*Série \\d+ de \\d+.*"
+    commands:
+      - swipe:
+          start: 50%, 0%
+          end: 50%, 70%
+      - extendedWaitUntil:
+          visible: "[^:]*Série \\d+ de \\d+.*"
+          timeout: 5000
+          optional: true
+- extendedWaitUntil:
+    visible: "[^:]*Série \\d+ de \\d+.*"
+    timeout: 5000
 - runFlow:
     when:
       visible: "Aguarde"
@@ -63,7 +77,7 @@ tags:
     commands:
       - swipe:
           from:
-            text: ".*Série \\d+ de \\d+.*"
+            text: "[^:]*Série \\d+ de \\d+.*"
           direction: DOWN
 - extendedWaitUntil:
     visible: "Pular descanso"
