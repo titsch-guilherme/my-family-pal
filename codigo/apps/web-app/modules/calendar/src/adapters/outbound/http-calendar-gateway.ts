@@ -7,6 +7,7 @@ import type { CalendarItem, Meal, Member, When } from '../../domain/calendar.ts'
 import { EventRefusedError, type CalendarGateway, type Call, type EventRefusal, type MenuMeal, type Period } from '../../domain/calendar-gateway.ts';
 import type { EventDetail } from '../../domain/event.ts';
 import { createHttpAgendasGateway } from './http-agendas-gateway.ts';
+import { createHttpRemindersGateway } from './http-reminders-gateway.ts';
 
 interface MyContext {
   readonly family: { readonly familyId: string; readonly name: string; readonly memberId: string; readonly kind: string } | null;
@@ -106,6 +107,7 @@ export function createHttpCalendarGateway(http: HttpClient): CalendarGateway {
   };
   return {
     ...createHttpAgendasGateway(http, written),
+    ...createHttpRemindersGateway(http),
     async getContext(call) {
       const context = await readMyContext<MyContext>(http, call?.signal);
       if (!context.family) return null;

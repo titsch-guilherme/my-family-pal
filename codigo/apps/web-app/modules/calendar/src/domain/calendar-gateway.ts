@@ -2,6 +2,7 @@ import type { AgendasGateway } from './agendas-gateway.ts';
 import type { CalendarItem, FamilyContext, Meal } from './calendar.ts';
 import type { EventDeletion, EventDetail, EventUpdate, NewEvent } from './event.ts';
 import type { FoundEvents } from './search.ts';
+import type { RemindersGateway } from './reminders.ts';
 
 export interface Call {
   readonly signal?: AbortSignal;
@@ -47,7 +48,7 @@ export class EventRefusedError extends Error {
 }
 
 /** Port of the calendar: servico-tarefas-e-calendario and the owners of the layers, or the fake of the local build. */
-export interface CalendarGateway extends AgendasGateway {
+export interface CalendarGateway extends AgendasGateway, RemindersGateway {
   /** `null` while the person has no family. */
   getContext(call?: Call): Promise<FamilyContext | null>;
   /** Events of the family and of the connected agendas; up to 42 days. */

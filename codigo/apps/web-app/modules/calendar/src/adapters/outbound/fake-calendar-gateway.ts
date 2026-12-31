@@ -4,6 +4,7 @@ import { daysOf, isOver, type CalendarItem, type FamilyContext, type When } from
 import { EventRefusedError, type CalendarGateway, type Call, type MenuMeal, type WorkoutPlan } from '../../domain/calendar-gateway.ts';
 import { addDays, dateOf, daysBetween, instantOf, localDate, WEEKDAYS, weekStartOf } from '../../domain/dates.ts';
 import type { EventChanges, EventDetail, NewEvent, Recurrence, Reminder } from '../../domain/event.ts';
+import type { ReminderChoices } from '../../domain/reminders.ts';
 import { createFakeAgendas, createFakeAgendasGateway, type FakeAgendas, type FakeAgendasCase } from './fake-agendas.ts';
 
 export type FakeCase = 'month' | 'empty' | 'dependent' | 'otherAdult' | 'mealsFailed' | 'loading' | 'freeDay' | Exclude<FakeAgendasCase, 'connected' | 'none'>;
@@ -36,6 +37,7 @@ export interface FakeCalendarState {
   loading: boolean;
   plans: Record<string, WorkoutPlan>;
   agendas: FakeAgendas;
+  reminders: ReminderChoices;
 }
 
 const timed = (day: string, start: string, end: string): When => ({ allDay: false, start: instantOf(day, start), end: instantOf(day, end) });
@@ -116,6 +118,7 @@ export function createFakeCalendarState(which: FakeCase = 'month'): FakeCalendar
     plans: { guilherme: { model: 'cycle', next: { workoutId: 'w-pull-1', name: 'Puxar 1' } } },
     loading: which === 'loading',
     agendas: createFakeAgendas(which === 'empty' ? 'none' : which === 'reauth' || which === 'stale' || which === 'limit' ? which : 'connected'),
+    reminders: { chores: true, events: true, hideDetails: false },
   };
 }
 
@@ -207,6 +210,8 @@ export function createFakeCalendarGateway(state: FakeCalendarState, now: () => D
 
   return {
     ...createFakeAgendasGateway(state.agendas, me, now, answer),
+    getReminders: (_input, call) => answer(() => state.reminders, call),
+    updateReminders: ({ familyId: _family, ...changes }) => answer(() => void (state.reminders = { ...state.reminders, ...changes })),
     getContext: (call) => answer(() => state.context, call),
     listEvents: ({ from, to }, call) => state.loading ? new Promise(() => {}) : answer(() => shown().flatMap((e) => itemsOf(e, from, to)).filter((item) => inPeriod(item, from, to) && mine(item)), call),
     listChores: ({ from, to }, call) => answer(() => state.chores.filter((item) => inPeriod(item, from, to) && mine(item)), call),

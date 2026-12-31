@@ -22,6 +22,7 @@ export const keys = {
   plan: (familyId: string, memberId: string) => ['calendar', familyId, 'plan', memberId] as const,
   event: (familyId: string, eventId: string, day: string | null) => ['calendar', familyId, 'event', eventId, day] as const,
   agendas: (familyId: string) => ['calendar', familyId, 'agendas'] as const,
+  reminders: (familyId: string) => ['calendar', familyId, 'reminders'] as const,
   search: (familyId: string, text: string, today: string) => ['calendar', familyId, 'search', text, today] as const,
 };
 

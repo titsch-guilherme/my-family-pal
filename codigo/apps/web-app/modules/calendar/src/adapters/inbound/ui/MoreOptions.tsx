@@ -8,6 +8,7 @@ import { localDate } from '../../../domain/dates.ts';
 import { AGENDAS_PATH, Option, Rows } from './AgendaParts.tsx';
 import { clockTime, momentText } from './format.ts';
 import { Glyph, ICON, WARNING } from './icons.tsx';
+import { REMINDERS_PATH } from './RemindersPage.tsx';
 import { t } from './texts.ts';
 
 const statusText = (connections: Connections | undefined, today: string): string | undefined => {
@@ -29,6 +30,7 @@ export const MoreOptions = ({ connections, today, onRefresh, onClose }: MenuProp
   <Sheet open unsaved={false} title={t.planner.moreOptions} closeLabel={t.common.close} onClose={onClose}>
     <Rows>
       <Option to={AGENDAS_PATH} icon={ICON.link} title={t.agendas.title} meta={statusText(connections, today)} />
+      <Option to={REMINDERS_PATH} icon={ICON.bell} title={t.reminders.title} />
       <ListItem
         as="button"
         leading={

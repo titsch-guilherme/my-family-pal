@@ -20,6 +20,15 @@ const entry = { kind: 'event', eventId: 'e1', occurrenceDate: null, occurrenceKe
 const period = { familyId: 'f1', from: '2026-12-01', to: '2026-12-31', today: '2026-12-08' };
 
 describe('HTTP gateway of the calendar', () => {
+  it('asks the notifications service for the choices of the reminders, without the devices, and sends only what changed', async () => {
+    const { http, sent } = client({ GetReminderPreferences: { data: { chores: true, events: false, hideDetails: false, devices: [{ deviceId: 'aparelho-1', platform: 'ios' }] } }, UpdateReminderPreferences: {} });
+    const gateway = createHttpCalendarGateway(http);
+    expect(await gateway.getReminders({ familyId: 'f1' })).toEqual({ chores: true, events: false, hideDetails: false });
+    await gateway.updateReminders({ familyId: 'f1', hideDetails: true });
+    expect(sent.map((r) => r.path.split('?')[0])).toEqual(['/api/notifications/v1/queries/GetReminderPreferences', '/api/notifications/v1/commands/UpdateReminderPreferences']);
+    expect(sent[1]?.body).toEqual({ familyId: 'f1', hideDetails: true });
+  });
+
   it('reads the family with who is an adult and who has an account', async () => {
     const { http } = client({
       GetMyContext: { data: { userId: 'u1', family: { familyId: 'f1', name: 'Família', memberId: 'm1', kind: 'adult' } } },
