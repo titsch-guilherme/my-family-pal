@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-002
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-30
 ---
 
@@ -99,6 +99,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Outro objetivo da mesma medida | ios | mockado (casos de uso + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E33 | passou |
 | C06 Outro objetivo da mesma medida | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/58-desempenho-e-historico-do-objetivo.yaml` | dev | E30 | passou |
 | C06 Outro objetivo da mesma medida | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/58-desempenho-e-historico-do-objetivo.yaml` | dev (simulador de iPhone) | E31 | passou |
+| C07 Voltar um passo | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Voltar um passo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Voltar um passo | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Trocar a medida | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Trocar a medida | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Trocar a medida | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 
