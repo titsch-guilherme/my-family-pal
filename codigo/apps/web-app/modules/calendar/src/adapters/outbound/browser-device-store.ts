@@ -1,0 +1,49 @@
+// localStorage of this browser. Without it (blocked, private window) the choices last until the page is loaded again.
+import { isView } from '../../domain/calendar.ts';
+import type { DeviceStore } from '../../domain/device-store.ts';
+import { EVERYTHING, LAYERS, type CalendarFilter } from '../../domain/filter.ts';
+
+const VIEW = 'mfp.calendar.view';
+const FILTER = 'mfp.calendar.filter';
+const memory = new Map<string, string>();
+
+const read = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key) ?? memory.get(key) ?? null;
+  } catch {
+    return memory.get(key) ?? null;
+  }
+};
+const write = (key: string, value: string) => {
+  memory.set(key, value);
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Kept in memory for this page.
+  }
+};
+
+const idsOf = (list: unknown): string[] => (Array.isArray(list) ? list.filter((id): id is string => typeof id === 'string') : []);
+
+const readFilter = (): CalendarFilter => {
+  try {
+    const { hiddenMemberIds, layers } = JSON.parse(read(FILTER) ?? '{}') as { readonly [K in keyof CalendarFilter]?: unknown };
+    return {
+      hiddenMemberIds: idsOf(hiddenMemberIds),
+      layers: Array.isArray(layers) ? LAYERS.filter((layer) => layers.includes(layer)) : [],
+    };
+  } catch {
+    // Not what this version writes: back to how it starts.
+    return EVERYTHING;
+  }
+};
+
+export const browserDeviceStore: DeviceStore = {
+  view: () => {
+    const view = read(VIEW);
+    return isView(view) ? view : null;
+  },
+  setView: (view) => write(VIEW, view),
+  filter: readFilter,
+  setFilter: (filter) => write(FILTER, JSON.stringify(filter)),
+};

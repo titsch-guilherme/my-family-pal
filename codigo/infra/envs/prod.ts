@@ -65,8 +65,8 @@ export const prod: EnvConfig = {
   // No service in prod yet (ADR-0051 decision 6, DEC-167): out of the web-app until theirs is deployed here. The
   // Assistant is shown before its model answers, as in dev: the screen that connects another AI is inside it. The
   // servico-alimentacao is up in prod with the base catalog loaded: foods, recipes and menu are shown, together (DEC-344).
-  // Tasks (module 08) stays hidden until all its screens are there and its service is deployed here.
-  webApp: { hiddenModules: ['tasks'] },
+  // Tasks and Calendar (module 08) stay hidden until all their screens are there and their services are deployed here.
+  webApp: { hiddenModules: ['tasks', 'calendar'] },
   // No `dependentPhotos`: `validate` refuses it in prod (RN-IA-CONVERSA-024).
   assistant: {
     throttle: { rate: 5, burst: 10 },

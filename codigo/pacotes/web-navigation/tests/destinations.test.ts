@@ -12,12 +12,12 @@ import {
   type DestinationId,
 } from '../src/index.ts';
 
-/** Where tasks (module 08) is not launched yet. */
+/** Where tasks and calendar (module 08) are not launched yet. */
 const FIVE = DEFAULT_ORDER.slice(0, 5);
 
 describe('RF-APP-NAV-001 destinations and default order', () => {
-  it('Home, Food, Health, Assistant, Family and Tasks, in that order', () => {
-    expect(DEFAULT_ORDER).toEqual(['home', 'nutrition', 'health', 'assistant', 'family', 'tasks']);
+  it('Home, Food, Health, Assistant, Family, Tasks and Calendar, in that order', () => {
+    expect(DEFAULT_ORDER).toEqual(['home', 'nutrition', 'health', 'assistant', 'family', 'tasks', 'calendar']);
   });
 
   it('a new module goes at the end and, in the bar, into "More"', () => {

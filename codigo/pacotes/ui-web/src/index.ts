@@ -266,5 +266,21 @@ export {
   type WidgetLook,
   type WidgetMemberRingProps,
 } from './widget.tsx';
-export { MonthGrid, TaskItem, type HabitDayState, type HabitGridDay, type HabitGridProps, type TaskItemProps, type TaskItemState } from './planner.tsx';
+export {
+  EventItemContent,
+  MonthGrid,
+  TaskItem,
+  eventItemClass,
+  type EventGridDay,
+  type EventGridEvent,
+  type EventGridProps,
+  type EventItemContentProps,
+  type EventLook,
+  type HabitDayState,
+  type HabitGridDay,
+  type HabitGridProps,
+  type MonthGridProps,
+  type TaskItemProps,
+  type TaskItemState,
+} from './planner.tsx';
 export { WorkoutCoach, WorkoutCoachCollapsed, WorkoutCoachStrip, type CoachValue, type WorkoutCoachProps } from './workout-coach.tsx';

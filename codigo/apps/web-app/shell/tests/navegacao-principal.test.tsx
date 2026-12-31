@@ -489,7 +489,7 @@ describe('Lacunas da navegação principal no web', () => {
   });
 
   it('[RF-APP-NAV-001] C04 destino novo entra no fim da ordem salva pelo membro', () => {
-    expect(normalizeOrder(['home', 'assistant', 'nutrition', 'health'])).toEqual(['home', 'assistant', 'nutrition', 'health', 'family', 'tasks']);
+    expect(normalizeOrder(['home', 'assistant', 'nutrition', 'health'])).toEqual(['home', 'assistant', 'nutrition', 'health', 'family', 'tasks', 'calendar']);
   });
 
   it('[RF-APP-NAV-002] C05 mudar a largura não perde o lugar', async () => {

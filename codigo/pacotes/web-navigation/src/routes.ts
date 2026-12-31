@@ -120,6 +120,11 @@ export const routes = {
     root: () => '/tasks',
     day: (date: string) => `/tasks?date=${seg(date)}`,
   },
+  /** The family calendar (module 08): `?view=` is `agenda`, `week` or `month`, and `?date=` picks the day. */
+  calendar: {
+    root: () => '/calendar',
+    day: (date: string) => `/calendar?date=${seg(date)}`,
+  },
 } as const;
 
 /**
