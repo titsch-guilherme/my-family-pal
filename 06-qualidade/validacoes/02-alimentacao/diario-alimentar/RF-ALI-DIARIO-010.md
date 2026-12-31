@@ -57,11 +57,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Copiar o café da manhã de ontem | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-010.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Copiar o café da manhã de ontem | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario010Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Copiar o café da manhã de ontem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario010Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Copiar o café da manhã de ontem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario010Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C01 Copiar o café da manhã de ontem | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-010.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Refeição de destino já tem itens | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-010.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Refeição de destino já tem itens | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario010Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C02 Refeição de destino já tem itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario010Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Refeição de destino já tem itens | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario010Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Refeição de destino já tem itens | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-010.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; aviso de cópia no singular (DIV-2475); suíte `foods` do web-app 356 de 356 |
+| E4 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; aviso de cópia no singular (DIV-2475); pacote `Foods` do app-ios 340 de 340 |
 
 ## 3. RNF verificados junto
 
