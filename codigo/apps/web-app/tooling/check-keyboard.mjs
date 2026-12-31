@@ -374,6 +374,22 @@ for (const [route, font] of [['foods/new', 2], ['recipes/new', 2], ['foods/new',
   await page.context().close();
 }
 
+// The narrow field beside the measure: the value typed is read whole.
+for (const [width, font] of [[320, 2], [360, 2], [320, 1], [360, 1]]) {
+  const page = await open('foods/alimento-pao-de-queijo-da-vo/measures', { width, height: 640 });
+  if (font === 2) await doubleFont(page, '#root *');
+  const field = page.locator('.mfp-nutri-qty .mfp-field--unit input');
+  await field.fill('250');
+  const seen = await field.evaluate((input) => {
+    const style = getComputedStyle(input);
+    const text = document.createElement('canvas').getContext('2d');
+    text.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    return { room: input.getBoundingClientRect().width - 2 * parseFloat(style.borderLeftWidth) - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), value: Math.ceil(text.measureText(input.value).width), beside: Math.abs(input.getBoundingClientRect().top - input.closest('.mfp-nutri-qty').querySelector('select').getBoundingClientRect().top) < 4 };
+  });
+  check(`"Equivale a" on ${width}, text at ${font * 100}%: "250" is read whole`, seen.room >= seen.value && (font === 2 || seen.beside), seen);
+  await page.context().close();
+}
+
 await browser.close();
 const failures = results.filter((r) => !r.ok);
 if (junit) {
