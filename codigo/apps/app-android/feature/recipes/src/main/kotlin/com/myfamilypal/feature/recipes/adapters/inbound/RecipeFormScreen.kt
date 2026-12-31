@@ -24,13 +24,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -119,6 +123,7 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
     @Composable fun shown(field: FormField) = if (s.showErrors && field in errors) fieldText(field) else null
     // The first field to correct may be far above the button (DIV-1163): a text field gets the focus, a list is scrolled to.
     val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     val focus = remember { listOf(FormField.Name, FormField.Servings, FormField.PrepMinutes).associateWith { FocusRequester() } }
     val place = remember { listOf(FormField.Meals, FormField.Ingredients).associateWith { BringIntoViewRequester() } }
     var attempt by remember { mutableIntStateOf(0) }
@@ -127,7 +132,14 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
         vm.save()
         FormField.entries.firstOrNull { it in errors }?.let { field ->
             focus[field]?.let { runCatching { it.requestFocus() } }
-            place[field]?.let { scope.launch { it.bringIntoView() } }
+            place[field]?.let {
+                // Nothing to type in there; and the message of the ingredients only has a place in the next frame.
+                focusManager.clearFocus()
+                scope.launch {
+                    withFrameNanos { }
+                    it.bringIntoView()
+                }
+            }
         }
     }
     RecipesFrame(
@@ -157,6 +169,7 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
             val mealsError = shown(FormField.Meals)
             Text(
                 mealsError ?: stringResource(R.string.recipes_meals_hint),
+                if (mealsError != null) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier,
                 style = MaterialTheme.typography.bodySmall.copy(lineHeight = 17.4.sp),
                 color = if (mealsError != null) MfpTheme.colors.dangerFg else MfpTheme.colors.textSecondary,
             )
@@ -196,7 +209,7 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
                 }
             }
         }
-        shown(FormField.Ingredients)?.let { Text(it, Modifier.bringIntoViewRequester(place.getValue(FormField.Ingredients)), color = MfpTheme.colors.dangerFg, fontSize = 13.sp) }
+        shown(FormField.Ingredients)?.let { Text(it, Modifier.bringIntoViewRequester(place.getValue(FormField.Ingredients)).semantics { liveRegion = LiveRegionMode.Polite }, color = MfpTheme.colors.dangerFg, fontSize = 13.sp) }
         MfpButton(stringResource(R.string.recipes_add_ingredient), vm::openSearch, Modifier.fillMaxWidth(), style = MfpButtonStyle.Secondary, icon = RecipeIcons.Plus)
         val servings = form.servings.trim().toIntOrNull()
         if (servings != null && servings in 1..50 && form.ingredients.isNotEmpty()) {

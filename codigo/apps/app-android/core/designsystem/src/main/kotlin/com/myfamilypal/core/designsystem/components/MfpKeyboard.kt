@@ -53,10 +53,11 @@ fun Modifier.mfpKeepInView(focused: Boolean): Modifier {
 
 /**
  * Scrolls to the block when it appears and at each [attempt] that keeps it: a refusal at the top of a form scrolled down
- * would go unseen (DIV-1163).
+ * would go unseen (DIV-1163). A notice that leaves while the command runs and comes back with its answer needs no
+ * [attempt] (DIV-2651).
  */
 @Composable
-fun Modifier.mfpShowAtEach(attempt: Int): Modifier {
+fun Modifier.mfpShowAtEach(attempt: Int = 0): Modifier {
     val requester = remember { BringIntoViewRequester() }
     LaunchedEffect(requester, attempt) {
         // Once it has a place in the page.

@@ -545,7 +545,11 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     fun save(): FormField? {
         val c = (state.value as? Load.Ready)?.value ?: return null
         _state.value = Load.Ready(c.copy(submitted = true))
-        if (!c.canSave || c.errors.isNotEmpty()) return c.errors.keys.firstOrNull()
+        if (!c.canSave || c.errors.isNotEmpty()) {
+            // The fields say what is wrong now; the last answer of the service is old.
+            clearError()
+            return c.errors.keys.firstOrNull()
+        }
         run({ useCases.save(c.context, c.toSave, c.foodId) }) { id ->
             val code = barcode
             ingredientFor?.let { createdFood.give(id, it) }

@@ -57,6 +57,13 @@ class RfAliReceita003Test : RecipesScreenTest() {
         s.click("Salvar receita")
         s.idle(1_000)
         compose.onNodeWithText("Café da manhã").assertIsDisplayed()
+        // The message of the ingredients only exists after the attempt.
+        s.click("Café da manhã")
+        s.type("Rende (porções)", "2")
+        compose.onNodeWithText("Mingau de aveia").performScrollTo()
+        s.click("Salvar receita")
+        s.idle(1_000)
+        compose.onNodeWithText("ao menos um ingrediente", substring = true).assertIsDisplayed()
     }
 
     private fun addIngredient(search: String, name: String, quantity: String) {

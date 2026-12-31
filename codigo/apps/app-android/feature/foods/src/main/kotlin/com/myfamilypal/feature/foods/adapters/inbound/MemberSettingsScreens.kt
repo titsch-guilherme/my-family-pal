@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
@@ -48,6 +49,7 @@ import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -230,7 +232,7 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
                 if (s.dependent) RemoveRow { removeOpen = true }
             }
         }
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
     }
     if (removeOpen) {
         MfpDialog(
@@ -308,6 +310,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
     var pp by rememberSaveable { mutableStateOf(startSplit.protein.toString()) }
     var pf by rememberSaveable { mutableStateOf(startSplit.fat.toString()) }
     var tried by rememberSaveable { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
 
     val c = parseWhole(gc)
     val p = parseWhole(gp)
@@ -338,6 +341,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
 
     fun save() {
         tried = true
+        attempt++
         val input = if (!percentMode) {
             if (!gramsOk || !anyMacro) return
             TargetsInput(false, null, p, c, f, origin = TargetsOrigin.Manual)
@@ -370,8 +374,8 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
                 MacroFields("g", gc, { gc = it }, gp, { gp = it }, gf, { gf = it })
                 // RN-ALI-MACRO-002: the derived calories show only when the three macros are set (DIV-325).
                 if (gramsOk && c != null && p != null && f != null) Note(stringResource(R.string.targets_total_kcal, DiaryFormat.kcal(gramsKcal)))
-                if (tried && !gramsOk) MfpBanner(stringResource(R.string.targets_grams_invalid), tone = MfpTone.Danger)
-                if (tried && gramsOk && !anyMacro) MfpBanner(stringResource(R.string.targets_macro_required), tone = MfpTone.Danger)
+                if (tried && !gramsOk) MfpBanner(stringResource(R.string.targets_grams_invalid), Modifier.mfpShowAtEach(attempt), tone = MfpTone.Danger)
+                if (tried && gramsOk && !anyMacro) MfpBanner(stringResource(R.string.targets_macro_required), Modifier.mfpShowAtEach(attempt), tone = MfpTone.Danger)
             } else {
                 MfpField(
                     label = stringResource(R.string.targets_kcal_per_day_field),
@@ -400,7 +404,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
             if (s.dependent && !s.self) Note(stringResource(R.string.targets_dependent_no_suggestion))
             Note(stringResource(R.string.targets_health_notice))
         }
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
     }
 }
 
@@ -523,7 +527,7 @@ private fun RestrictionsEdit(
     ) { s ->
         RestrictionsBanner(s)
         content(s)
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
     }
 }
 
