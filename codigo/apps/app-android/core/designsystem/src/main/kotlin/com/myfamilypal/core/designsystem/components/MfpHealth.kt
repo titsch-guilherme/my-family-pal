@@ -18,7 +18,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -374,14 +373,14 @@ data class MfpSetCell(
 
 /**
  * Set table head: "Série · Carga · Reps · ✓" in 12 sp medium `text-secondary`, 32 dp. With `repsOnly` the table has
- * three columns (44 · 2fr · 48), as `.mfp-set-table--reps`.
+ * three columns (44 · 2fr · 48), as `.mfp-set-table--reps`. "Carga (kg)" takes a second line with a large font (DIV-2636).
  */
 @Composable
 fun MfpSetTableHead(columns: List<String>, modifier: Modifier = Modifier, repsOnly: Boolean = false) {
     val c = MfpTheme.colors
     SetGrid(modifier.heightIn(min = 32.dp), repsOnly) { slot ->
         val text = if (slot == SLOT_CHECK) columns.getOrNull(if (repsOnly) 2 else 3) else columns.getOrNull(slot)
-        if (text != null) Text(text, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.24.sp), maxLines = 1)
+        if (text != null) Text(text, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.24.sp), maxLines = 2)
     }
 }
 
@@ -637,12 +636,14 @@ fun MfpRestTimer(
     low: Boolean = false,
     /** With [done]: the focus of the screen reader was on a control that went away ([MfpReaderFocus]). */
     takesReaderFocus: Boolean = false,
+    /** With [done]: false when the end was already announced and the panel only changed its form. */
+    announces: Boolean = true,
 ) {
     val c = MfpTheme.colors
     val bg = if (done) c.successBg else c.bgBrand
     val fg = if (done) c.successFg else c.textOnBrand
     // With the focus, the reader says the whole panel by itself; announcing it as well would cut that short.
-    val announce = if (!done) Modifier else if (takesReaderFocus) Modifier.takesReaderFocus() else Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
+    val announce = if (!done) Modifier else if (takesReaderFocus) Modifier.takesReaderFocus() else if (!announces) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
     if (oneLine) {
         // kf-rest: padding 8 16, label and 24 sp time on the same baseline 12 apart, the pill with 44.
         Row(
@@ -697,14 +698,6 @@ fun MfpRestTimer(
             }
         }
     }
-}
-
-/** One stop for the screen reader, which goes to it when it shows. */
-@Composable
-private fun Modifier.takesReaderFocus(): Modifier {
-    val requester = remember { FocusRequester() }
-    LaunchedEffect(requester) { requester.requestFocus() }
-    return focusRequester(requester).focusable().semantics(mergeDescendants = true) {}
 }
 
 /** The label and the 24 sp time on one baseline. */
