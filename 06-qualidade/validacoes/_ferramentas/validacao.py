@@ -75,6 +75,11 @@ ALCANCE = {
 }
 SEM_VALIDACAO = "—"
 
+_spec = importlib.util.spec_from_file_location(
+    "codigo_do_pr", os.path.join(os.path.dirname(os.path.abspath(__file__)), "codigo_do_pr.py"))
+codigo_do_pr = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(codigo_do_pr)
+
 R = ""
 rr = None  # módulo revisao_requisitos
 
@@ -586,6 +591,12 @@ def descrever_dif(d: dict) -> str:
     return f"{d['tipo']} `{d['artefato']}` {d['mudanca']}"
 
 
+def descrever_falta(d: dict) -> str:
+    """Como `descrever_dif`, sempre com os componentes que faltam: é o que o aviso da DEC-2661 precisa dizer."""
+    txt = descrever_dif(d)
+    return txt if d["mudanca"] == "pendente" else f"{txt} falta em {', '.join(d['componentes'])}"
+
+
 def cmd_revalidar(a) -> None:
     rid = a.requisito.strip().upper()
     p = caminho_por_id(rid)
@@ -734,11 +745,11 @@ def checar_registro(p: str, estrito: bool = False, do_pr: set[str] | None = None
         if fechada:
             difs = diferencas(reg, base_atual(rid))
             dele, outros = separar_do_pr(reg, difs, do_pr)
-            for ds, destino, nota in ((dele, erros if estrito else avisos, ""),
-                                      (outros, avisos, " (falta só em componentes que este PR não muda, DEC-2661)")):
+            for ds, destino, descrever, nota in ((dele, erros if estrito else avisos, descrever_dif, ""),
+                                                 (outros, avisos, descrever_falta, " (falta só em componentes que este PR não muda, DEC-2661)")):
                 if ds:
                     alvo, ret = criterios_impactados(reg, ds)
-                    destino.append("a revalidar: " + "; ".join(descrever_dif(d) for d in ds)
+                    destino.append("a revalidar: " + "; ".join(map(descrever, ds))
                                    + f" → critérios {', '.join(sorted(alvo)) or '—'}" + (f"; retirar {len(ret)}" if ret else "") + nota)
 
     cobertos = 0
@@ -844,18 +855,23 @@ def rfs_mudados(base: str) -> set[str]:
 
 def componentes_do_pr(base: str) -> set[str] | None:
     """Componentes cujo código o PR muda desde o merge-base com `base` (DEC-2661); None quando não dá para saber
-    (pacote usado por vários componentes). Contrato não conta: quem o muda é o código que o acompanha."""
+    (pacote usado por vários componentes). Só conta código escrito à mão: README e arquivo gerado não dizem em que
+    componente o PR trabalha. Contrato também não: ele alcança todos, e o PR que só o muda deve tudo."""
     git = lambda *a: subprocess.run(["git", "-C", R, *a], capture_output=True, text=True, check=True).stdout
     mb = git("merge-base", base, "HEAD").strip() or base
     sigla = {nome: s for s, nome in COMPONENTES.items()}
     out: set[str] = set()
     for arq in git("diff", "--name-only", "--no-renames", mb).splitlines():
+        if not codigo_do_pr.conta_no_portao(arq, set()) or codigo_do_pr.arquivo_gerado(R, arq, mb):
+            continue
         if m := re.match(r"codigo/pacotes/([^/]+)/", arq):
             if m.group(1) not in PACOTES_WEB:
                 return None
             out |= PACOTES_WEB[m.group(1)]
         elif m := re.match(r"codigo/(?:apps|servicos(?:/servicos-cqrs)?)/([^/]+)/", arq):
             out.add(sigla.get(m.group(1), m.group(1)))
+        elif arq.startswith("codigo/infra/"):
+            out.add("infra")
     return out
 
 
@@ -887,7 +903,7 @@ def a_revalidar(rid: str, do_pr: set[str] | None = None) -> tuple[str | None, st
         return None, None
     difs = diferencas(reg, base_atual(rid))
     dele, outros = separar_do_pr(reg, difs, do_pr)
-    return tuple("; ".join(descrever_dif(d) for d in ds) or None for ds in (dele, outros))
+    return "; ".join(map(descrever_dif, dele)) or None, "; ".join(map(descrever_falta, outros)) or None
 
 
 def cmd_verificar(a) -> None:
