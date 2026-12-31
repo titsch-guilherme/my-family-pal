@@ -129,7 +129,7 @@ export class AgenteStack extends Stack {
     pseudonym.grantRead(chat);
     if (props.settings.model) {
       assistantModel(this, prefix, props.settings.model, chat);
-      assistantDashboard(this, `mfp-${config.name}-assistente`, chat.logGroup, props.settings.model.id);
+      assistantDashboard(this, `mfp-${config.name}-assistente`, chat.logGroup, props.settings.model);
     }
 
     // A proposal is saved by several commands: when one fails and the ones before it cannot be undone, part of it stays

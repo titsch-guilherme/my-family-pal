@@ -55,6 +55,11 @@ describe('observability stack', () => {
     });
   });
 
+  it('sends the alarms by e-mail in prod, and in dev to nobody (DIV-2453)', () => {
+    observability('prod').template.hasResourceProperties('AWS::SNS::Subscription', { Protocol: 'email' });
+    observability('dev').template.resourceCountIs('AWS::SNS::Subscription', 0);
+  });
+
   it('lets CloudWatch publish to the alarm topic, whose TLS policy replaces the default one', () => {
     for (const name of ['dev', 'prod'] as const) {
       observability(name).template.hasResourceProperties('AWS::SNS::TopicPolicy', {

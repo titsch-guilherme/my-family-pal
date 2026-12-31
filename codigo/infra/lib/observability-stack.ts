@@ -1,6 +1,6 @@
 // `mfp-<env>-observability`: what the environment's telemetry shares (ADR-0010, ADR-0011, ADR-0012, ADR-0014;
 // 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles):
-// - alarm topic (e-mail from `MFP_ALARM_EMAIL_<ENV>`) and the log volume alarm;
+// - alarm topic (in prod, e-mail from `MFP_ALARM_EMAIL_PROD`) and the log volume alarm;
 // - X-Ray sampling rule (dev 100%; prod 1 req/s reserved + 10%), for the Lambdas with Active Tracing;
 // - CloudWatch Logs data protection policy of the account (prod), the second barrier after redaction at the source;
 // - CloudWatch RUM app monitors of the web apps (public PutRumEvents by resource policy, no Cognito, no cookies);
@@ -48,7 +48,7 @@ export class ObservabilityStack extends Stack {
     const prefix = `mfp-${config.name}`;
     const obs = config.observability;
 
-    // Alarm topic. dev: e-mail only, "alto" at most (alertas-e-slos §2); prod adds AWS Chatbot later (no channel yet).
+    // Alarm topic. dev: nobody subscribes, "alto" at most (alertas-e-slos §2); prod: e-mail, and AWS Chatbot later (no channel yet).
     const topic = new sns.Topic(this, 'Alarms', { topicName: `${prefix}-alarms`, displayName: `My Family Pal ${config.name} alarms`, enforceSSL: true });
     allowAlarmsToPublish(topic);
     if (obs.alarmEmail) topic.addSubscription(new subscriptions.EmailSubscription(obs.alarmEmail));

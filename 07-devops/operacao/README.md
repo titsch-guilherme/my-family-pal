@@ -46,7 +46,7 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Restaurar tabela DynamoDB (PITR) e objetos S3 (versionamento) | Perda/corrupção de dados |
 | Rotacionar segredos (Google OAuth, provedores de mensagem; pseudonimização em 3.1) | Vazamento ou rotina |
 | Indisponibilidade do Google/Cognito no login | Falha de IdP |
-| Indisponibilidade ou cota do provedor de LLM (Bedrock proposto; ADR-0024 adiado) | Assistente degradado |
+| Indisponibilidade ou cota do provedor de LLM (Bedrock, ADR-0024, ou API da Anthropic, ADR-0095) | Assistente degradado |
 | Alarme de orçamento/anomalia de custo | Gasto inesperado (consultar o dashboard de custos, 1.1; LLM acima do teto por família aciona a degradação de RNF-CUSTOS-006) |
 | Incluir/remover testador do `dev` | Mudança na allowlist de e-mails (parâmetro SSM `/mfp/dev/auth/allowed-emails`; PQ-073) |
 | Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
@@ -87,6 +87,14 @@ Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos
 2. Conferir o acesso, com o id de `assistant.model` em `envs/<ambiente>.ts` sem o `us.`: `aws bedrock get-foundation-model-availability --model-id anthropic.claude-haiku-5-5 --region us-east-1 --profile mfp-dev`.
 3. Se `agreementAvailability.status` não for `AVAILABLE`, fazer a primeira chamada, que inicia a assinatura: `aws bedrock-runtime converse --model-id us.anthropic.claude-haiku-5-5 --messages '[{"role":"user","content":[{"text":"oi"}]}]' --region us-east-1 --profile mfp-dev`. A assinatura pode levar até 15 minutos; enquanto isso, a resposta é `AccessDeniedException`.
 4. **Passa** quando o passo 3 devolver um texto. Depois, mandar uma mensagem ao assistente em dev e ver o painel `mfp-dev-assistente` no CloudWatch.
+
+**Pela API da Anthropic** (ADR-0095, só em `dev`). Os passos 1 a 3 são do responsável: criam conta, cobrança e uma permissão entre as duas contas. Nenhuma chave de API é criada.
+
+1. Em [platform.claude.com](https://platform.claude.com), criar a conta da organização, com cartão, crédito e um limite de gasto mensal, e um espaço de trabalho para `dev`.
+2. Na conta `mfp-dev`, em IAM → Account settings, ligar **Outbound web identity federation** e copiar o endereço do emissor (`https://<uuid>.tokens.sts.global.api.aws`).
+3. Em [Workload identity](https://platform.claude.com/keys/workload-identity) → Connect workload → AWS, registrar o emissor e uma regra com o ARN **exato** da role da função `mfp-dev-agente-chat`, sem `*`, a audiência `https://api.anthropic.com` e o espaço de trabalho de `dev`.
+4. Num PR, trocar `assistant.model` em `envs/dev.ts` para `provider: 'anthropic'`, com o id do modelo sem o `us.` e os quatro ids em `access`. Eles não são segredo.
+5. **Passa** quando o assistente em `dev` responder a uma mensagem. A regra aceita só a role do chat: o mesmo pedido com outra identidade, mesmo de administrador, recebe 401 (`match_subject_prefix` no histórico). Se a função for recriada, o nome da role muda e a regra precisa do novo ARN. Se responder que está indisponível, o motivo da recusa aparece no histórico da página Workload identity.
 
 ### 3.4 Ligar, trocar o token ou desligar os runners próprios
 

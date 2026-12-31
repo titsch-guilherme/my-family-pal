@@ -1,4 +1,5 @@
-import { ulid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
+import { createMetrics, ulid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
+import type { EventRelay } from '@mfp/service-kit/event-relay';
 import { diaryCommands } from '../application/diary-commands.ts';
 import { foodCommands } from '../application/food-commands.ts';
 import { memberCommands } from '../application/member-commands.ts';
@@ -11,6 +12,7 @@ import type { BaseRecipe } from '../domain/recipe.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/routes.ts';
 import type { MemberDirectory } from '../ports/directory.ts';
 import type { BaseCatalog, BaseRecipes, Clock, IdGenerator, WriteStore } from '../ports/write-store.ts';
+import { SERVICE_NAME } from '../service-info.ts';
 import type { Config } from './config.ts';
 
 export interface Container {
@@ -53,7 +55,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     const { DynamoIdempotencyStore } = await import('../adapters/outbound/dynamodb/dynamo-idempotency-store.ts');
     const { DynamoDirectory } = await import('../adapters/outbound/dynamodb/dynamo-directory.ts');
     const client = createDocumentClient();
-    store ??= new DynamoWriteStore(client, tableName);
+    store ??= new DynamoWriteStore(client, tableName, undefined, await eventRelay(config));
     if (!baseCatalog) {
       baseCatalog = new DynamoBaseCatalog<BaseFood>(client, tableName);
       if (config.brandedTableName) {
@@ -72,4 +74,11 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     idempotencyStore,
     handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...appRecipeCommands(deps), ...menuCommands(deps), ...menuPreview(deps), ...shoppingCommands(deps) },
   };
+};
+
+/** The bus, where the function has one: the client of EventBridge is not loaded by the others. */
+const eventRelay = async ({ eventBusName, env }: Config): Promise<EventRelay | undefined> => {
+  if (!eventBusName) return undefined;
+  const { createEventRelay } = await import('@mfp/service-kit/event-relay');
+  return createEventRelay({ bus: eventBusName, metrics: createMetrics({ service: SERVICE_NAME, env }) });
 };

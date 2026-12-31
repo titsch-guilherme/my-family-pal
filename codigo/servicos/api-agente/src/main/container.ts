@@ -17,12 +17,13 @@ import type { ActionLog } from '../ports/action-log.ts';
 import type { Authenticator } from '../ports/authenticator.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
+import type { LanguageModel } from '../ports/language-model.ts';
 import type { DependentsReader, MemberContextReader } from '../ports/member-context.ts';
 import type { PhotoStore } from '../ports/photo-store.ts';
 import type { UsageRepository } from '../ports/usage-repository.ts';
 import type { TeamControlsReader } from '../ports/team-controls.ts';
 import type { UsageSettingsReader } from '../ports/usage-settings.ts';
-import type { Config } from './config.ts';
+import type { Config, ModelConfig } from './config.ts';
 
 export interface Container {
   readonly config: Config;
@@ -75,11 +76,20 @@ const dynamoStores = async (config: Config): Promise<Stores> => {
   return { conversations: new DynamoConversationRepository(client, config.tableName, config.sharedTableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName), settings: new DynamoUsageSettingsReader(client, config.tableName), controls: new DynamoControlsStore(client, config.tableName) };
 };
 
-const bedrockAssistant = async ({ model }: Config, services: ServiceClient, listMyActions: ListMyActions): Promise<Assistant | undefined> => {
-  if (!model) return undefined;
-  const { BedrockLanguageModel, createBedrockClient } = await import('../adapters/outbound/llm/bedrock-language-model.ts');
-  return { model: new BedrockLanguageModel(createBedrockClient(), model), prices: model.prices, tools: createToolCatalog(services, listMyActions) };
+const languageModelOf = async (model: ModelConfig): Promise<LanguageModel> => {
+  if (model.provider === 'bedrock') {
+    const { BedrockLanguageModel, createBedrockClient } = await import('../adapters/outbound/llm/bedrock-language-model.ts');
+    return new BedrockLanguageModel(createBedrockClient(), model);
+  }
+  const { ClaudeLanguageModel, createClaudeClient } = await import('../adapters/outbound/llm/claude-language-model.ts');
+  const claude = new ClaudeLanguageModel(createClaudeClient(model.access), model);
+  if (!model.guardrail) return claude;
+  const { FilteredLanguageModel, createGuardrailClient } = await import('../adapters/outbound/llm/content-filter.ts');
+  return new FilteredLanguageModel(claude, createGuardrailClient(), model.guardrail);
 };
+
+const assistantOf = async ({ model }: Config, services: ServiceClient, listMyActions: ListMyActions): Promise<Assistant | undefined> =>
+  model && { model: await languageModelOf(model), prices: model.prices, tools: createToolCatalog(services, listMyActions) };
 
 const s3Photos = async ({ photoBucket }: Config): Promise<PhotoStore | undefined> => {
   if (!photoBucket) return undefined;
@@ -102,7 +112,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const family = new HttpMemberContextReader(services);
   const members = overrides.members ?? family;
   const listMyActions = listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock });
-  const assistant = overrides.assistant ?? (await bedrockAssistant(config, services, listMyActions));
+  const assistant = overrides.assistant ?? (await assistantOf(config, services, listMyActions));
   const availability =
     overrides.availability ?? createAvailabilityReader({ usage, clock, settings, controls, hasModel: assistant !== undefined });
   return {

@@ -6381,6 +6381,16 @@
         "web:foods"
       ]
     },
+    "addFood.chosenSummaryOne": {
+      "en-US": "Selected: 1 item · {kcal} kcal. You can adjust its amount and measure before logging.",
+      "pt-BR": "Escolhido: 1 item · {kcal} kcal. A quantidade e a medida podem ser ajustadas antes de registrar.",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
     "addFood.discardTitle": {
       "en-US": "Discard {count} selected items?",
       "pt-BR": "Descartar {count} itens escolhidos?",
@@ -6393,6 +6403,13 @@
         "web:foods"
       ]
     },
+    "addFood.discardTitleOne": {
+      "en-US": "Discard 1 selected item?",
+      "pt-BR": "Descartar 1 item escolhido?",
+      "destinos": [
+        "web:foods"
+      ]
+    },
     "addFood.discardBody": {
       "en-US": "{names} have not been logged yet.",
       "pt-BR": "{names} ainda não foram registrados.",
@@ -6402,6 +6419,16 @@
       "destinos": [
         "android:foods",
         "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.discardBodyOne": {
+      "en-US": "{name} has not been logged yet.",
+      "pt-BR": "{name} ainda não foi registrado.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
         "web:foods"
       ]
     },
@@ -6444,6 +6471,13 @@
       "destinos": [
         "android:foods",
         "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.logCountOne": {
+      "en-US": "Log 1 item",
+      "pt-BR": "Registrar 1 item",
+      "destinos": [
         "web:foods"
       ]
     },
@@ -6593,6 +6627,33 @@
       "destinos": [
         "android:foods",
         "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.restrictionListTitle": {
+      "en-US": "Check {count} items",
+      "pt-BR": "Atenção a {count} itens",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.restrictionListTitleOne": {
+      "en-US": "Check 1 item",
+      "pt-BR": "Atenção a 1 item",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.restrictionListConfirm": {
+      "en-US": "The warning doesn't stop you: log the {total} items anyway?",
+      "pt-BR": "O aviso não impede: registrar os {total} itens mesmo assim?",
+      "parametros": [
+        "total"
+      ],
+      "destinos": [
         "web:foods"
       ]
     },
@@ -7843,6 +7904,16 @@
       "destinos": [
         "android:foods",
         "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copiedCountOne": {
+      "en-US": "1 item copied to {meal}.",
+      "pt-BR": "1 item copiado para o {meal}.",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
         "web:foods"
       ]
     },
