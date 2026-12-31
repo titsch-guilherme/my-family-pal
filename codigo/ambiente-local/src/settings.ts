@@ -60,9 +60,10 @@ export interface WorkerDefinition {
   /** File of the command side that exports `handler`. */
   readonly entry: string;
   /** The handler is also called with an empty event at this interval, as the schedule does in AWS. */
-  readonly everySeconds: number;
-  readonly queueVariable: string;
-  readonly keyVariable: string;
+  readonly everySeconds?: number;
+  /** Variable of the command side with the queue, when something there writes to it. */
+  readonly queueVariable?: string;
+  readonly keyVariable?: string;
   /** What the key is named after when two services share it; by default, the consumer. */
   readonly keyOf?: string;
 }
@@ -74,6 +75,8 @@ export interface ServiceDefinition {
   readonly queryPort: number;
   readonly subscriptions: readonly Subscription[];
   readonly workers?: readonly WorkerDefinition[];
+  /** The queries read the write table: the service has no projector. */
+  readonly singleTable?: boolean;
 }
 
 export const loadServices = (file = path.join(LOCAL_ROOT, 'config/services.json')): ServiceDefinition[] =>
@@ -126,9 +129,9 @@ export const servicePath = (service: string, side: 'command' | 'query'): string 
 const workerVariables = ({ workers = [] }: ServiceDefinition, sqs: string): Record<string, string> =>
   Object.fromEntries(
     workers.flatMap(({ consumer, queueVariable, keyVariable, keyOf = consumer }) => [
-      [queueVariable, `${sqs}/000000000000/${queueName(consumer)}`],
+      ...(queueVariable ? [[queueVariable, `${sqs}/000000000000/${queueName(consumer)}`]] : []),
       // In place of KMS: the same in every process and every run, and it protects nothing.
-      [keyVariable, createHash('sha256').update(keyOf).digest('base64')],
+      ...(keyVariable ? [[keyVariable, createHash('sha256').update(keyOf).digest('base64')]] : []),
     ]),
   );
 
@@ -143,7 +146,7 @@ export const serviceEnv = (
     ...FAKE_AWS_ENV,
     SERVICE_ENV: 'local',
     STORE: 'dynamodb',
-    TABLE_NAME: tableName(service.name, side === 'command' ? 'write' : 'read'),
+    TABLE_NAME: tableName(service.name, side === 'command' || service.singleTable ? 'write' : 'read'),
     PORT: String((side === 'command' ? service.commandPort : service.queryPort) + portOffset(env)),
     AWS_ENDPOINT_URL_DYNAMODB: endpoints.dynamodb,
     AWS_ENDPOINT_URL_SQS: endpoints.sqs,

@@ -90,6 +90,7 @@ const byStack: Record<string, Ack[]> = {
   'svc-saude': SERVICE_STACK,
   'svc-alimentacao': SERVICE_STACK,
   'svc-tarefas-e-calendario': SERVICE_STACK,
+  'svc-notificacoes': SERVICE_STACK,
   'svc-lista-de-espera': [...SERVICE_STACK, ...CDK_CUSTOM_RESOURCES],
   api: [
     {
@@ -153,6 +154,17 @@ const EXPORT_OBJECTS: Ack[] = [
 
 /** Constructs whose finding is narrower than their stack. */
 const byConstruct: Record<string, Record<string, Ack[]>> = {
+  'svc-notificacoes': {
+    DataExport: EXPORT_OBJECTS,
+    Intake: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason:
+          'The schedules are named after the reminders, so the intake creates and deletes any of the schedule group of ' +
+          'the service, and of no other (checked by test/environment-stacks.test.ts).',
+      },
+    ],
+  },
   identity: {
     PreSignUp: [
       {
