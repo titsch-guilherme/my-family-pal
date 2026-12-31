@@ -204,11 +204,13 @@ import XCTest
 
     func test_RF_APP_TELA_001_C07_setDuringTheRestOnItsSide() {
         restInTheWorkout()
+        // The field is chosen upright: on its side, with the keyboard closed, the rest covers the sets (DIV-2417).
+        let field = currentSet
+        scroll(to: field)
+        field.tap()
+        _ = keyboardTop()
         XCUIDevice.shared.orientation = .landscapeLeft
         settle()
-        let field = currentSet
-        scroll(to: field, above: 1)
-        field.tap()
         let top = min(keyboardTop(), app.buttons["Registrar série"].firstMatch.frame.minY)
         settle()
         XCTAssertGreaterThanOrEqual(field.frame.minY, 0)

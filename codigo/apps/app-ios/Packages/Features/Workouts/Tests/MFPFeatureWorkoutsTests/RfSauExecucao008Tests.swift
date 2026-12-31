@@ -61,6 +61,27 @@ import Testing
         #expect(updated.items.map(\.exercise.id) == original.items.map(\.exercise.id) && updated.items.map(\.sets) == original.items.map(\.sets))
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C02 A opção cita todas as trocas, os descansos e os supersets de hoje (RN-SAU-EXECUCAO-006)")
+    func everyChangeIsListed() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        let first = s.exercises[0].exercise, second = s.exercises[1].exercise
+        let one = ex("one-arm-dumbbell-row"), two = ex("plank")
+        SessionRules.go(&s, to: 0)
+        SessionRules.swap(&s, to: one, history: [])
+        SessionRules.go(&s, to: 1)
+        SessionRules.swap(&s, to: two, history: [])
+        s.exercises[2].restChanged = true
+        s.exercises[2].restSeconds = 75
+        SessionRules.unlinkSuperset(&s, exercise: 0, at: w.clock.now)
+        SessionRules.linkSuperset(&s, exercise: 0, at: w.clock.now)
+        let c = SessionRules.changes(s, language: .ptBR)
+        #expect(c.swaps == [.init(from: first.name(.ptBR), to: one.name(.ptBR)), .init(from: second.name(.ptBR), to: two.name(.ptBR))])
+        #expect(c.rests == [.init(exercise: s.exercises[2].exercise.name(.ptBR), seconds: 75)])
+        #expect(c.supersets.first?.prefix(2) == [one.name(.ptBR), two.name(.ptBR)])
+        #expect(SavedSummaryView.lines(c, workoutName: "Puxar 1")?.split(separator: "\n").count == 3 + c.supersets.count)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo")
     func updateLoads() async throws {
         let w = await World()

@@ -302,19 +302,19 @@ public struct MfpField: View {
                     .onSubmit { onSubmit?() }
                     .accessibilityLabel(spokenLabel ?? unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
-                    // mfp-field--unit: o número termina 56 pt dentro da borda de 1 (padding-right: 56).
-                    .padding(.trailing, unit == nil ? 0 : 43)
+                // mfp-field--unit: 500 16, 14 pt from the border of 1; the number ends 56 pt from it, or before a unit that large
+                // text made wider.
+                if let unit {
+                    Text(unit).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textSecondary)
+                        .lineLimit(1).fixedSize()
+                        .padding(.trailing, 1)
+                        .frame(minWidth: 35, alignment: .trailing)
+                        .accessibilityHidden(true)
+                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, kind == .longText ? 12 : 0)
             .frame(minHeight: 48)
-            .overlay(alignment: .trailing) {
-                // mfp-field__unit: 500 16, a 14 pt da borda (right: 14px dentro da borda de 1).
-                if let unit {
-                    Text(unit).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.trailing, 15)
-                        .accessibilityHidden(true)
-                }
-            }
             .background(readOnly || !enabled ? MfpColor.bgSubtle : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
             // O erro só muda a cor da borda (`.mfp-field--error .mfp-field__input { border-color }`); o foco engrossa.
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(border, lineWidth: focused ? 2 : 1) }
