@@ -356,6 +356,24 @@ for (const [width, height, font] of [[360, 640, 2], [320, 568, 2], [320, 568, 1]
   await page.context().close();
 }
 
+// --- The unit at the end of a field ("kcal", "min") with a larger font: whole, and what is typed does not run over it.
+for (const [route, font] of [['foods/new', 2], ['recipes/new', 2], ['foods/new', 1], ['recipes/new', 1]]) {
+  const page = await open(route, { width: 360, height: 640 });
+  if (font === 2) await doubleFont(page, '#root *');
+  await page.waitForTimeout(100);
+  const units = await page.locator('.mfp-field__unit').evaluateAll((all) =>
+    all.map((unit) => {
+      const input = unit.parentElement.querySelector('input');
+      const [field, range] = [input.getBoundingClientRect(), document.createRange()];
+      range.selectNodeContents(unit);
+      const text = range.getBoundingClientRect();
+      return { unit: unit.textContent, gap: Math.round(text.left - (field.right - parseFloat(getComputedStyle(input).paddingRight))), end: Math.round(field.right - text.right) };
+    }),
+  );
+  check(`Units of the fields of ${route}, text at ${font * 100}%: whole and apart from the value`, units.length > 0 && units.every((u) => u.gap >= 4 && u.end >= 0), units);
+  await page.context().close();
+}
+
 await browser.close();
 const failures = results.filter((r) => !r.ok);
 if (junit) {
