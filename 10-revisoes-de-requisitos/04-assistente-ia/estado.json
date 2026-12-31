@@ -186,6 +186,20 @@
           "hash": "3ae54854543b11ff",
           "hash_anterior": "1649200a7f90338f",
           "feedback": "correção mecânica (DEC-054: destino é mecânico); DIV-2137"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-30",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: propagação da decisão já tomada nos RFs do cardápio aos destinos do catálogo",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "f295d15736b2198d",
+          "hash_anterior": "4f5fbef4da20a293",
+          "feedback": "correção mecânica (DEC-054: propagação da decisão já tomada nos RFs do cardápio aos destinos do catálogo); DIV-2137"
         }
       ],
       "decisao": "aprovado",
@@ -193,7 +207,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4f5fbef4da20a293"
+      "hash": "f295d15736b2198d"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
