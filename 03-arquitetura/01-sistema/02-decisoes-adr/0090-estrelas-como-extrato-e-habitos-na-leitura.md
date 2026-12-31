@@ -3,7 +3,7 @@ id: ADR-0090
 status: aprovado
 deriva_de: [DEC-1247, DEC-1241, 01-requisitos-funcionais/08-tarefas-e-calendario, ADR-0086, ADR-0087]
 afeta: [servico-tarefas-e-calendario, app-android, app-ios, web-app, codigo/contratos]
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 ---
 
@@ -21,9 +21,9 @@ aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 1. **Ficam no `servico-tarefas-e-calendario`**, numa quarta parte interna, `rewards`. A estrela depende da conclusão da tarefa e precisa entrar na mesma transação.
 2. **Extrato só de acréscimo.** Cada ganho, estorno, resgate e ajuste é uma linha que não muda nem é apagada, com membro, quantidade, motivo e autor. Corrigir é lançar outra linha.
 3. **Saldo gravado junto.** O item de saldo do membro (total e reservado) muda na mesma transação do DynamoDB que grava a linha. O resgate só passa se o saldo cobrir o custo.
-4. **Uma vez por ocorrência.** A linha de ganho usa a `occurrenceKey` e o número da marcação como chave. Marcar duas vezes não soma duas vezes, e desmarcar estorna exatamente o valor que entrou.
+4. **Uma vez por ocorrência.** A linha usa como chave o membro e o id do evento que a criou (`STAR#<membro>~<id>`), a mesma forma para ganho, resgate, ajuste e correção; quem garante uma vez só é a marcação da ocorrência, gravada na mesma transação. Marcar duas vezes não soma duas vezes, e desmarcar estorna exatamente o valor que entrou.
 5. **Pedido do dependente reserva o saldo.** Aceitar transforma a reserva em resgate; recusar ou excluir a recompensa a devolve.
-6. **Hábito calculado na leitura**, com a mesma função do ADR-0087: dias previstos, feitos, sequência e recorde de até 12 meses. Nada novo é gravado.
+6. **Hábito calculado na leitura**, com a mesma função do ADR-0087: dias previstos, feitos, sequência e recorde de até 12 meses. Nenhum resultado é gravado; a tarefa que nasce de "esta e as próximas" guarda só de qual ela continua (`follows`), para o histórico seguir junto.
 7. **Cronômetro só no aparelho.** O app guarda o instante de término, não um contador, e por isso acerta ao voltar do segundo plano. No Android e no iOS, o aviso do fim é uma notificação local agendada, sem passar pelo `servico-notificacoes` (ADR-0089).
 8. **Sem ranking por contrato.** `QRY-GetStars` devolve um membro por vez ou todos na ordem da família para adultos, sem posição nem soma comparada.
 

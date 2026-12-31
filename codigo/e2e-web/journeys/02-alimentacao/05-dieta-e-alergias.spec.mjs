@@ -1,9 +1,10 @@
 // Journey 05 — Diet and allergies of a member (module 02, nutrition). Black box against the real dev environment
-// (ADR-0066): an empty test account creates its family, opens "Dieta e alergias", walks the diets, marks an intolerance
-// and an allergy, and then sees the warnings on a base item, on its family copy, on a recipe and their absence on a food
+// (ADR-0066): an empty test account creates its family, opens "Dieta e alergias", walks the diets, logs a food that does
+// not fit the diet, marks an intolerance and an allergy, and then sees the warnings on a base item, on its family copy, on a recipe and their absence on a food
 // without allergen data. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
+//   RF-ALI-DIARIO-003 · C07 Alimento que não combina com a dieta
 //   RF-ALI-DIARIO-017 · C03 Itens com restrição; C04 Cancelar o aviso
 //   RF-ALI-RESTRICAO-001 · C01 Escolher uma dieta; C02 Uma dieta por vez; C03 Sem dieta
 //   RF-ALI-RESTRICAO-002 · C01 Marcar alergias; C02 Salvar só quando muda; C03 Aviso de saúde
@@ -26,12 +27,19 @@ const chooseDiet = async (page, label) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Dieta e alergias' })).toBeVisible();
 };
 
+const openRestrictions = async (page) => {
+  await nav(page).getByRole('link', { name: 'Diário' }).click();
+  await main(page).getByRole('button', { name: 'Mais ações' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Dieta e alergias' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Dieta e alergias' })).toBeVisible();
+};
+
 const openFoods = async (page) => {
   await nav(page).getByRole('link', { name: 'Alimentos' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Alimentos' })).toBeVisible();
 };
 
-test('[RF-ALI-DIARIO-017][RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias', async ({ page, env, accounts }) => {
+test('[RF-ALI-DIARIO-003][RF-ALI-DIARIO-017][RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-RESTRICAO-006] 05 dieta e alergias', async ({ page, env, accounts }) => {
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre Dieta e alergias pelo diário', async () => {
     const account = await accounts.create(NAME);
     await openSignIn(page, env);
@@ -42,10 +50,7 @@ test('[RF-ALI-DIARIO-017][RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RES
     // Without a reload the nutrition screens ask with an empty family (DIV-186); no case counted here is that scenario.
     await page.reload();
     await nav(page).getByRole('link', { name: 'Alimentação' }).click();
-    await nav(page).getByRole('link', { name: 'Diário' }).click();
-    await main(page).getByRole('button', { name: 'Mais ações' }).click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Dieta e alergias' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Dieta e alergias' })).toBeVisible();
+    await openRestrictions(page);
   });
 
   await test.step('a primeira vez avisa que os avisos dependem dos dados e não substituem orientação médica (RESTRICAO-002 C03)', async () => {
@@ -65,6 +70,29 @@ test('[RF-ALI-DIARIO-017][RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RES
     await expect(diet(page)).not.toContainText('Vegetariana');
     await chooseDiet(page, 'Sem dieta específica');
     await expect(diet(page)).toContainText('Sem dieta específica');
+  });
+
+  await test.step('vegetariana e sem alergia, registrar frango avisa da dieta e pergunta; "Registrar" registra mesmo assim (DIARIO-003 C07)', async () => {
+    const CHICKEN = 'Frango, peito, sem pele, sem osso, só a carne, grelhado';
+    await chooseDiet(page, 'Vegetariana');
+    await nav(page).getByRole('link', { name: 'Diário' }).click();
+    const logged = main(page).getByRole('article', { name: 'Almoço' }).getByRole('button', { name: `${CHICKEN}, 100 g` });
+    await main(page).getByRole('article', { name: 'Almoço' }).getByRole('link', { name: 'Adicionar' }).click();
+    await page.getByRole('searchbox', { name: 'Buscar alimento ou receita' }).fill('peito de frango grelhado');
+    await main(page).getByRole('button', { name: new RegExp(`^${CHICKEN} `) }).first().click();
+    await page.getByLabel('Quanto?').fill('100');
+    await page.getByRole('combobox', { name: 'Medida' }).selectOption({ label: 'gramas' });
+    await page.getByRole('button', { name: 'Registrar' }).click();
+    const warning = page.getByRole('alertdialog', { name: `Não combina com a dieta vegetariana de ${NAME}` });
+    await expect(warning).toContainText('O aviso não impede: registrar mesmo assim?');
+    await expect(page.getByRole('status').filter({ hasText: `${CHICKEN} registrado` })).toHaveCount(0);
+    await warning.getByRole('button', { name: 'Registrar' }).click();
+    await expect(page.getByRole('status').filter({ hasText: `${CHICKEN} registrado no almoço.` })).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Diário' }).click();
+    await expect(logged).toHaveCount(1);
+    // The next steps are about allergies alone.
+    await openRestrictions(page);
+    await chooseDiet(page, 'Sem dieta específica');
   });
 
   await test.step('sem mudança o Salvar fica desativado; intolerância à lactose e alergia a amendoim ficam nas restrições (RESTRICAO-002 C02 e C01)', async () => {
