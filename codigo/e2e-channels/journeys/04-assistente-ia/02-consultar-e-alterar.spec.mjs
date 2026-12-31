@@ -112,13 +112,17 @@ test('[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consult
       return first.kind === 'preview' ? ofAna.call(tool, { ...args, confirmation_id: first.data.confirmation_id }) : first;
     };
     const other = (await ofAna.call('search_foods', { text: 'leite' })).data.items[0].foodId;
-    const line = (id, quantity) => ({ foodId: id, measureId: 'gram', quantity });
-    const created = await made('create_composite_food', { name: 'Omelete da casa', servingName: '1 fatia', servings: 4, ingredients: [line(foodId, 200), { ...line(other, 100), measureId: 'milliliter' }] });
+    // The first result of a search may be solid or liquid, and each has only its own plain measure.
+    const line = async (id, quantity) => {
+      const { state } = await ana.app.query('nutrition', 'GetFood', { familyId, foodId: id });
+      return { foodId: id, measureId: state === 'liquid' ? 'milliliter' : 'gram', quantity };
+    };
+    const created = await made('create_composite_food', { name: 'Omelete da casa', servingName: '1 fatia', servings: 4, ingredients: [await line(foodId, 200), await line(other, 100)] });
     expect(created).toMatchObject({ kind: 'done', data: { item: { title: 'Omelete da casa' } } });
     const compositeId = created.data.item.id;
     const compositionIs = (servings, servingAmount) => ana.app.query('nutrition', 'GetFood', { familyId, foodId: compositeId }, ({ composition }) => composition.servings === servings && composition.servingAmount === servingAmount);
     await compositionIs(4, 75);
-    expect(await made('update_composite_food', { foodId: compositeId, servings: 2, ingredients: [line(foodId, 200)] })).toMatchObject({ kind: 'done' });
+    expect(await made('update_composite_food', { foodId: compositeId, servings: 2, ingredients: [await line(foodId, 200)] })).toMatchObject({ kind: 'done' });
     await compositionIs(2, 100);
   });
 
