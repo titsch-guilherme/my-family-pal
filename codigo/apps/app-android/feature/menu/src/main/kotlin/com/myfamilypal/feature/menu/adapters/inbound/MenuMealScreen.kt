@@ -118,7 +118,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
         val allergens = MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor).filterIsInstance<MenuRules.Conflict.Allergen>()
         conflictTexts(allergens, s.context).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
-        PeopleChips(s.context, s.member.memberId, vm::select)
+        PeopleChips(s.context.copy(members = s.people), s.member.memberId, vm::select)
         // Another person starts over: what was being typed, or announced, was about the one before.
         key(s.member.memberId) {
             DayImpact(s, Modifier.stayInSight(scroll))
