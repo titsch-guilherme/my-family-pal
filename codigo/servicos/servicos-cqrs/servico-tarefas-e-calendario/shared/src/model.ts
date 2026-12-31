@@ -295,6 +295,24 @@ export interface ConnectionCredential extends Doc {
   readonly cipher: string | null;
 }
 
+/** A connection the person started and has not finished in the browser (ADR-0088). It works once and for a few minutes. */
+export interface PendingConnection extends Doc {
+  readonly kind: 'PENDING';
+  /** The `state` that goes to the provider and comes back. */
+  readonly id: string;
+  readonly startedBy: string;
+  readonly platform: Platform;
+  /** The account to connect again; `null`: a new one. */
+  readonly connectionId: string | null;
+  /** PKCE: useless without the code, which only the person who authorizes receives. */
+  readonly verifier: string;
+  readonly used: boolean;
+  /** In seconds, for the TTL of the table. */
+  readonly expiresAt: number;
+}
+
+export type Platform = 'web' | 'android' | 'ios';
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
@@ -307,6 +325,7 @@ export interface DocMap {
   readonly CALEVENT: CalendarEvent;
   readonly CONNECTION: CalendarConnection;
   readonly CREDENTIAL: ConnectionCredential;
+  readonly PENDING: PendingConnection;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];

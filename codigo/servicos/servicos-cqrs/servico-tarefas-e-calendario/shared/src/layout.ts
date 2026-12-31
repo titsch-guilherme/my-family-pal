@@ -12,6 +12,7 @@
 //                                                    LASTS#<day>#<id>     a long or repeating one, by its last day
 //   CONNECTION#<id>           a connected account or link
 //   CREDENTIAL#<id>           its token or link, encrypted, only in the write table
+//   PENDING#<state>           a connection being authorized, only in the write table, for minutes
 // The board then reads its period with range queries, whatever the size of the history.
 import { addDays } from './dates.ts';
 import { daysOf, isLong, lastDayOf, NEVER_ENDS, SHORT_DAYS } from './calendar.ts';

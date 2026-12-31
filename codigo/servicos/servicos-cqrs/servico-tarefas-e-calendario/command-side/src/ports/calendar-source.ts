@@ -1,4 +1,4 @@
-import type { EventWhen } from '@mfp/servico-tarefas-e-calendario-shared';
+import type { EventWhen, Platform } from '@mfp/servico-tarefas-e-calendario-shared';
 
 /** One occurrence as the calendar outside has it. */
 export interface SourceEvent {
@@ -44,6 +44,23 @@ export interface CalendarLinks {
   check(url: string): Promise<void>;
 }
 
+/** An account the person has just authorized. */
+export interface AuthorizedAccount {
+  /** What reads the calendars from now on; it is encrypted before anything else. */
+  readonly secret: string;
+  /** E-mail of the account. */
+  readonly label: string;
+  readonly calendars: ReadonlyArray<{ readonly providerId: string; readonly name: string }>;
+}
+
+/** Accounts of a provider, connected apart from the sign-in of the app and only to read (RN-TAR-AGENDA-002). */
+export interface CalendarAccounts {
+  /** Where the person authorizes; `challenge` is the PKCE one (S256) and `account` the one to connect again. */
+  authorizationUrl(request: { readonly platform: Platform; readonly state: string; readonly challenge: string; readonly account: string | null }): string;
+  /** @throws SourceError */
+  connect(request: { readonly platform: Platform; readonly code: string; readonly verifier: string }): Promise<AuthorizedAccount>;
+}
+
 export type SourceProblem =
   /** Not HTTPS, not public or with a user in the address: it was not opened. */
   | 'not-allowed'
@@ -51,7 +68,9 @@ export type SourceProblem =
   | 'too-large'
   | 'unreachable'
   /** The provider no longer accepts the token. */
-  | 'access-removed';
+  | 'access-removed'
+  /** The person did not leave a permission on. */
+  | 'permission-missing';
 
 /** The message never has the address nor the token. */
 export class SourceError extends Error {

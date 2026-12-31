@@ -6,10 +6,13 @@ import {
   calendarIdOf,
   calendarsOf,
   enabledCalendars,
+  MAX_ACCOUNTS,
   MAX_ENABLED_CALENDARS,
   type CalendarConnection,
   type CalendarDetail,
   type CalendarInConnection,
+  type PendingConnection,
+  type Platform,
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
 import type { DisconnectReason } from './events.ts';
@@ -84,6 +87,76 @@ export const subscribeLink = (work: Work, connections: Connections, { calendarId
   return id;
 };
 
+/** Time to choose an account and read what it asks for. */
+const PENDING_SECONDS = 15 * 60;
+
+const findAccount = (connections: Connections, connectionId: string): CalendarConnection => {
+  const connection = connections.find((c) => c.id === connectionId && c.provider === 'google');
+  if (!connection) throw new NotFoundError('Esta conta não está mais conectada.', 'connection-not-found');
+  return connection;
+};
+
+const checkRoomForAccount = (connections: Connections): void => {
+  if (connections.filter((c) => c.provider === 'google').length >= MAX_ACCOUNTS) throw new DomainError('account-limit', `A família já tem ${MAX_ACCOUNTS} contas conectadas. Desconecte uma para conectar outra.`, 422);
+};
+
+export interface StartInput {
+  readonly platform: Platform;
+  readonly connectionId?: string;
+}
+
+/** RF-TAR-AGENDA-001, and -005 with the account to connect again. @returns that account and until when the authorization is worth. */
+export const startAccount = (work: Work, connections: Connections, { platform, connectionId }: StartInput, state: string, verifier: string): { readonly account: string | null; readonly expiresAt: string } => {
+  assertAdult(work.actor);
+  const again = connectionId === undefined ? undefined : findAccount(connections, connectionId);
+  if (again) assertConnectedBy(work, again);
+  else checkRoomForAccount(connections);
+  const expiresAt = Math.floor(work.ctx.now.getTime() / 1000) + PENDING_SECONDS;
+  work.put({ kind: 'PENDING', id: state, startedBy: work.actor.memberId, platform, connectionId: connectionId ?? null, verifier, used: false, expiresAt });
+  return { account: again?.accountLabel ?? null, expiresAt: new Date(expiresAt * 1000).toISOString() };
+};
+
+/** What was started, only for who started it, once and in time. */
+export const pendingAccount = (work: Work, state: string): PendingConnection => {
+  assertAdult(work.actor);
+  const pending = work.get('PENDING', state);
+  if (!pending || pending.used || pending.startedBy !== work.actor.memberId || pending.expiresAt * 1000 <= work.ctx.now.getTime()) throw connectionExpired();
+  return pending;
+};
+
+export const connectionExpired = (): DomainError => new DomainError('connection-expired', 'A autorização venceu. Comece a conexão de novo.', 422);
+
+export interface Account {
+  readonly label: string;
+  readonly calendars: ReadonlyArray<{ readonly providerId: string; readonly name: string }>;
+}
+
+/** The connection the account goes to: the one to connect again, or the one this person already has with it. */
+export const connectionOf = (work: Work, connections: Connections, { connectionId }: PendingConnection, { label }: Account): CalendarConnection | undefined => {
+  if (connectionId === null) return connections.find((c) => c.provider === 'google' && c.connectedBy === work.actor.memberId && c.accountLabel === label);
+  const connection = findAccount(connections, connectionId);
+  assertConnectedBy(work, connection);
+  if (connection.accountLabel !== label) throw new DomainError('other-account', 'Esta é outra conta do Google. Escolha a mesma conta para reconectar.', 422);
+  return connection;
+};
+
+/** The choices made before stay; a calendar seen for the first time starts off (RN-TAR-AGENDA-003, -011). */
+export const finishAccount = (work: Work, connections: Connections, state: string, account: Account, connectionId: string, cipher: string): CalendarConnection['calendars'] => {
+  const pending = pendingAccount(work, state);
+  const before = connectionOf(work, connections, pending, account);
+  if (!before) checkRoomForAccount(connections);
+  const known = new Map(before?.calendars.map((calendar) => [calendar.providerId, calendar]));
+  let position = Math.max(-1, ...(before?.calendars ?? []).map(({ calendarId }) => Number(calendarId.split('-')[1])));
+  const calendars = account.calendars.map(
+    ({ providerId, name }) => known.get(providerId) ?? { calendarId: calendarIdOf(connectionId, (position += 1)), providerId, name, enabled: false, detail: 'full' as const, ownerMemberId: work.actor.memberId },
+  );
+  store(work, { id: connectionId, provider: 'google', connectedBy: work.actor.memberId, accountLabel: account.label, calendars, deleted: false, createdAt: before?.createdAt ?? work.now });
+  work.put({ kind: 'CREDENTIAL', id: connectionId, cipher });
+  work.put({ ...pending, used: true });
+  work.emit('CalendarAccountConnected', { connectionId, provider: 'google' }, connectionId);
+  return calendars;
+};
+
 /** RF-TAR-AGENDA-003. */
 export const updateCalendar = (work: Work, connections: Connections, { calendarId, ...choices }: UpdateCalendarInput): void => {
   assertAdult(work.actor);
@@ -113,8 +186,7 @@ export const removeLink = (work: Work, connections: Connections, calendarId: str
 /** RF-TAR-AGENDA-006 C01. */
 export const disconnectAccount = (work: Work, connections: Connections, connectionId: string): void => {
   assertAdult(work.actor);
-  const connection = connections.find((c) => c.id === connectionId && c.provider === 'google');
-  if (!connection) throw new NotFoundError('Esta conta não está mais conectada.', 'connection-not-found');
+  const connection = findAccount(connections, connectionId);
   assertMayDisconnect(work, connection);
   end(work, connection, 'requested');
 };

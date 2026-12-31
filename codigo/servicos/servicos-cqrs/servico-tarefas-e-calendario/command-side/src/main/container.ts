@@ -1,9 +1,11 @@
+import { randomBytes } from 'node:crypto';
 import { ulid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
 import { createFieldCipher, type FieldCipher } from '@mfp/service-kit/crypto';
+import { GoogleCalendars } from '../adapters/outbound/calendars/google-calendar.ts';
 import { LinkCalendarSource } from '../adapters/outbound/calendars/link-source.ts';
 import { createCalendarSync, type CalendarSync } from '../application/calendar-sync.ts';
 import { createCommandHandlers, type CommandHandlers } from '../application/commands.ts';
-import type { CalendarLinks, CalendarSource, SyncRequests } from '../ports/calendar-source.ts';
+import { SourceError, type CalendarAccounts, type CalendarLinks, type CalendarSource, type SyncRequests } from '../ports/calendar-source.ts';
 import type { Clock, TaskRepository, IdGenerator, MemberDirectory } from '../ports/task-repository.ts';
 import type { ExternalCopy } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Config } from './config.ts';
@@ -26,6 +28,7 @@ export interface Overrides {
   readonly ids?: IdGenerator;
   readonly cipher?: FieldCipher;
   readonly links?: CalendarLinks & CalendarSource;
+  readonly accounts?: CalendarAccounts & CalendarSource;
   readonly sync?: SyncRequests;
   readonly copy?: ExternalCopy;
 }
@@ -34,6 +37,15 @@ const AWS = 'the AWS composition only builds DynamoDB adapters; the in-memory on
 
 const systemClock: Clock = { now: () => new Date() };
 const ulidGenerator: IdGenerator = { next: () => ulid() };
+
+const googleOf = ({ google }: Config): GoogleCalendars | undefined => {
+  if (!google) return undefined;
+  const { returnUrl, ...client } = google;
+  return new GoogleCalendars({ ...client, redirects: { web: returnUrl, android: `${returnUrl}/android`, ios: `${returnUrl}/ios` } });
+};
+
+/** An account connected while there was a client: it stays as it is until there is one again. */
+const withoutClient: CalendarSource = { read: () => Promise.reject(new SourceError('unreachable')), revoke: () => Promise.reject(new SourceError('unreachable')) };
 
 /**
  * Composition root of the AWS artifacts (Lambda entry point): DynamoDB adapters only, loaded by dynamic import. The
@@ -57,13 +69,14 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   }
   const cipher = overrides.cipher ?? (await createFieldCipher({ env: config.env, mode: 'kms', kmsKeyId: config.calendarKeyId }));
   const links = overrides.links ?? new LinkCalendarSource();
+  const accounts = overrides.accounts ?? googleOf(config);
   const clock = overrides.clock ?? systemClock;
   const ids = overrides.ids ?? ulidGenerator;
   return {
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
     idempotencyStore,
-    handlers: createCommandHandlers({ repo, directory, clock, ids, cipher, links, sync }),
-    calendars: createCalendarSync({ repo, copy, sources: { link: links, google: links }, cipher, clock, ids, sync }),
+    handlers: createCommandHandlers({ repo, directory, clock, ids, cipher, links, accounts, newSecret: () => randomBytes(32).toString('base64url'), sync }),
+    calendars: createCalendarSync({ repo, copy, sources: { link: links, google: accounts ?? withoutClient }, cipher, clock, ids, sync }),
   };
 };

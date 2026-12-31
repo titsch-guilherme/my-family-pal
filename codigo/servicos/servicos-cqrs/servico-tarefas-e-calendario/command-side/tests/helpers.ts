@@ -23,6 +23,7 @@ export const testConfig: Config = {
   readTableName: undefined,
   calendarKeyId: undefined,
   syncQueueUrl: undefined,
+  google: undefined,
 };
 
 export type Person = 'guilherme' | 'jessica' | 'theo' | 'maya' | 'outsider';

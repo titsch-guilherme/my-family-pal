@@ -1,4 +1,5 @@
-import { actingMember, assertToday, connectionIdOf, loadWindow, occurrencesOf, parseKey, type AnyDoc, type CalendarConnection, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
+import { createHash } from 'node:crypto';
+import { actingMember, assertToday, connectionIdOf, enabledCalendars, loadWindow, occurrencesOf, parseKey, type AnyDoc, type CalendarConnection, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import type { FieldCipher } from '@mfp/service-kit/crypto';
 import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
@@ -12,7 +13,7 @@ import * as tasks from '../domain/tasks.ts';
 import * as templates from '../domain/templates.ts';
 import { versionsOf } from '../domain/versions.ts';
 import { Work } from '../domain/work.ts';
-import { SourceError, type CalendarLinks, type SourceProblem, type SyncRequests } from '../ports/calendar-source.ts';
+import { SourceError, type CalendarAccounts, type CalendarLinks, type SourceProblem, type SyncRequests } from '../ports/calendar-source.ts';
 import { ConcurrentUpdateError, type Clock, type IdGenerator, type MemberDirectory, type TaskRepository } from '../ports/task-repository.ts';
 
 export interface CommandDeps {
@@ -23,6 +24,10 @@ export interface CommandDeps {
   /** Encrypts links and tokens with the key of the service (ADR-0041, ADR-0088). */
   readonly cipher: FieldCipher;
   readonly links: CalendarLinks;
+  /** `undefined`: the environment has no client registered with Google. */
+  readonly accounts: CalendarAccounts | undefined;
+  /** 32 random bytes in base64url: the `state` and the PKCE verifier of a connection. */
+  readonly newSecret: () => string;
   readonly sync: SyncRequests;
 }
 
@@ -53,6 +58,16 @@ const LINK_PROBLEMS: Readonly<Record<SourceProblem, readonly [string, string]>> 
   'too-large': ['link-too-large', 'Esta agenda é grande demais para trazer.'],
   unreachable: ['link-unreachable', 'O link não respondeu. Confira o endereço e tente de novo.'],
   'access-removed': ['link-unreachable', 'O link não respondeu. Confira o endereço e tente de novo.'],
+  'permission-missing': ['link-unreachable', 'O link não respondeu. Confira o endereço e tente de novo.'],
+};
+
+const unavailable = (): DomainError => new DomainError('google-unavailable', 'O Google não respondeu. Tente de novo daqui a pouco.', 503);
+
+const accountProblem = (error: unknown): unknown => {
+  if (!(error instanceof SourceError)) return error;
+  if (error.problem === 'access-removed') return connections.connectionExpired();
+  if (error.problem === 'permission-missing') return new DomainError('permission-missing', 'Sem a permissão de ver agendas e eventos, não dá para trazer a agenda.', 422);
+  return unavailable();
 };
 
 /** What encrypts a credential is bound to its connection: copied to another one, it does not open. */
@@ -222,24 +237,70 @@ export const createCommandHandlers = (deps: CommandDeps) => {
 
   type OnConnections = ReadonlyArray<CalendarConnection>;
   /** A command about the connected calendars: reads them all, at most 25 documents, for the limits of the family. */
-  const onConnections = (env: CommandEnvelope, familyId: string, credentialOf: string | undefined, apply: (work: Work, all: OnConnections) => Outcome) =>
+  const onConnections = (env: CommandEnvelope, familyId: string, also: { readonly credential?: string; readonly pending?: string }, apply: (work: Work, all: OnConnections) => Outcome) =>
     run(
       deps,
       env,
       familyId,
       async () => {
-        const [all, credential] = await Promise.all([repo.connections(familyId), credentialOf ? repo.get(familyId, 'CREDENTIAL', credentialOf) : undefined]);
-        return { docs: [...all, ...(credential ? [credential] : [])], read: all };
+        const [all, credential, pending] = await Promise.all([
+          repo.connections(familyId),
+          also.credential ? repo.get(familyId, 'CREDENTIAL', also.credential) : undefined,
+          also.pending ? repo.get(familyId, 'PENDING', also.pending) : undefined,
+        ]);
+        return { docs: [...all, ...(credential ? [credential] : []), ...(pending ? [pending] : [])], read: all };
       },
       apply,
     );
 
+  /** The rules run once with nothing to save, before anything outside is called. */
+  const rehearse = async (env: CommandEnvelope, familyId: string, docs: ReadonlyArray<AnyDoc>): Promise<{ readonly work: Work; readonly all: OnConnections }> => {
+    const directory = await deps.directory.get(familyId);
+    const work = new Work({ now: clock.now(), newId: () => '-' }, directory as Work['directory'], actingMember(directory, env.actor.userId), docs);
+    return { work, all: await repo.connections(familyId) };
+  };
+
+  const startCalendarConnection = async (env: CommandEnvelope, { familyId, ...input }: Fam & connections.StartInput): Promise<CommandOutput> => {
+    const { accounts } = deps;
+    if (!accounts) throw unavailable();
+    const [state, verifier] = [deps.newSecret(), deps.newSecret()];
+    return onConnections(env, familyId, {}, (work, all) => {
+      const { account, expiresAt } = connections.startAccount(work, all, input, state, verifier);
+      const challenge = createHash('sha256').update(verifier).digest('base64url');
+      return { aggregateId: input.connectionId ?? familyId, result: { authorizationUrl: accounts.authorizationUrl({ platform: input.platform, state, challenge, account }), state, expiresAt } };
+    });
+  };
+
+  /** The code is exchanged here: the app never sees a token. */
+  const finishCalendarConnection = async (env: CommandEnvelope, { familyId, state, code }: Fam & { readonly state: string; readonly code: string }): Promise<CommandOutput> => {
+    const { accounts } = deps;
+    if (!accounts) throw unavailable();
+    const started = await repo.get(familyId, 'PENDING', state);
+    const { work, all } = await rehearse(env, familyId, started ? [started] : []);
+    const pending = connections.pendingAccount(work, state);
+    const { secret, ...account } = await accounts.connect({ platform: pending.platform, code, verifier: pending.verifier }).catch((error: unknown) => {
+      throw accountProblem(error);
+    });
+    const before = connections.connectionOf(work, all, pending, account);
+    const connectionId = before?.id ?? deps.ids.next();
+    const cipher = await deps.cipher.encrypt(secret, cipherContext(familyId, connectionId));
+    const output = await onConnections(env, familyId, { credential: connectionId, pending: state }, (fresh, now) => {
+      // Connected or disconnected meanwhile, in another window: the token was encrypted for the other case.
+      if (connections.connectionOf(fresh, now, pending, account)?.id !== before?.id) throw new ConflictError('Outra alteração foi feita ao mesmo tempo; tente de novo.', 'concurrent-update');
+      const calendars = connections.finishAccount(fresh, now, state, account, connectionId, cipher);
+      const result = calendars.map(({ calendarId, name, enabled, detail, ownerMemberId }) => ({ calendarId, name, enabled, detail, ownerMemberId, lastSyncedAt: null, problem: null }));
+      return { aggregateId: connectionId, result: { connectionId, calendars: result } };
+    });
+    // Connected again: what was already on comes back now, not when its turn would come.
+    if (before) await deps.sync.request(familyId, enabledCalendars([before]).map(({ calendar }) => calendar.calendarId), 'due');
+    return output;
+  };
+
   /** The link is opened only after everything else is right, so that this is not a way to open addresses. */
   const subscribeCalendarLink = async (env: CommandEnvelope, { familyId, url, ...input }: Fam & connections.LinkInput & { readonly url: string }): Promise<CommandOutput> => {
     const connectionId = input.calendarId === undefined ? deps.ids.next() : connectionIdOf(input.calendarId);
-    const directory = await deps.directory.get(familyId);
-    const work = new Work({ now: clock.now(), newId: () => '-' }, directory as Work['directory'], actingMember(directory, env.actor.userId), []);
-    connections.subscribeLink(work, await repo.connections(familyId), input, connectionId, '');
+    const { work, all: connected } = await rehearse(env, familyId, []);
+    connections.subscribeLink(work, connected, input, connectionId, '');
     try {
       await deps.links.check(url);
     } catch (error) {
@@ -248,33 +309,35 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       throw new DomainError(code, message, 422, [{ pointer: '/url', detail: error.problem }]);
     }
     const cipher = await deps.cipher.encrypt(url, cipherContext(familyId, connectionId));
-    return onConnections(env, familyId, connectionId, (fresh, all) => {
+    return onConnections(env, familyId, { credential: connectionId }, (fresh, all) => {
       const calendarId = connections.subscribeLink(fresh, all, input, connectionId, cipher);
       return { aggregateId: calendarId, result: { calendarId } };
     });
   };
 
   return {
+    startCalendarConnection,
+    finishCalendarConnection,
     subscribeCalendarLink,
     updateExternalCalendar: (env: CommandEnvelope, body: Fam & connections.UpdateCalendarInput) =>
-      onConnections(env, body.familyId, undefined, (work, all) => {
+      onConnections(env, body.familyId, {}, (work, all) => {
         connections.updateCalendar(work, all, body);
         return { aggregateId: body.calendarId };
       }),
     removeExternalCalendar: (env: CommandEnvelope, body: OnCalendar) =>
-      onConnections(env, body.familyId, undefined, (work, all) => {
+      onConnections(env, body.familyId, {}, (work, all) => {
         connections.removeLink(work, all, body.calendarId);
         return { aggregateId: body.calendarId };
       }),
     disconnectCalendarAccount: (env: CommandEnvelope, body: Fam & { readonly connectionId: string }) =>
-      onConnections(env, body.familyId, undefined, (work, all) => {
+      onConnections(env, body.familyId, {}, (work, all) => {
         connections.disconnectAccount(work, all, body.connectionId);
         return { aggregateId: body.connectionId };
       }),
     /** Accepted: the calendars are read later. One that was read less than a minute ago is not read again. */
     refreshExternalCalendar: async (env: CommandEnvelope, body: Fam & { readonly calendarId?: string }): Promise<CommandOutput> => {
       let calendarIds: ReadonlyArray<string> = [];
-      const output = await onConnections(env, body.familyId, undefined, (work, all) => {
+      const output = await onConnections(env, body.familyId, {}, (work, all) => {
         calendarIds = connections.calendarsToRefresh(work, all, body.calendarId);
         return { aggregateId: body.calendarId ?? body.familyId };
       });

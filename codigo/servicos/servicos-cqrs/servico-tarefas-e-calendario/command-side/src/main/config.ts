@@ -16,7 +16,12 @@ export interface Config {
   readonly calendarKeyId: string | undefined;
   /** Queue of the calendar synchronization; without it, in local/test, nobody is told. */
   readonly syncQueueUrl: string | undefined;
+  /** OAuth client of the calendars, apart from the one of the sign-in (ADR-0088). Without it nobody connects an account. */
+  readonly google: { readonly clientId: string; readonly clientSecret: string; readonly returnUrl: string } | undefined;
 }
+
+/** Variables that the IaC passes as the name of a secret. */
+export const SECRET_VARIABLES = ['PSEUDONYM_SECRET', 'GOOGLE_CALENDAR_CLIENT_SECRET'] as const;
 
 /** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
 export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): Config => {
@@ -28,6 +33,8 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
   const tableName = vars.TABLE_NAME;
   if (store === 'dynamodb' && !tableName) throw new Error('TABLE_NAME é obrigatório com STORE=dynamodb.');
   if (!local && (!vars.CALENDAR_KMS_KEY_ID || !vars.CALENDAR_SYNC_QUEUE_URL)) throw new Error('CALENDAR_KMS_KEY_ID and CALENDAR_SYNC_QUEUE_URL are required outside local/test (ADR-0088).');
+  const { GOOGLE_CALENDAR_CLIENT_ID: clientId, GOOGLE_CALENDAR_CLIENT_SECRET: clientSecret, GOOGLE_CALENDAR_RETURN_URL: returnUrl } = vars;
+  if (clientId && (!clientSecret || !returnUrl)) throw new Error('GOOGLE_CALENDAR_CLIENT_ID needs GOOGLE_CALENDAR_CLIENT_SECRET and GOOGLE_CALENDAR_RETURN_URL.');
   return {
     env,
     store,
@@ -39,5 +46,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     readTableName: vars.READ_TABLE_NAME ?? tableName?.replace(/-write$/, '-read'),
     calendarKeyId: vars.CALENDAR_KMS_KEY_ID,
     syncQueueUrl: vars.CALENDAR_SYNC_QUEUE_URL,
+    google: clientId && clientSecret && returnUrl ? { clientId, clientSecret, returnUrl } : undefined,
   };
 };

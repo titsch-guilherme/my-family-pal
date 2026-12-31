@@ -11,6 +11,7 @@ import DeleteReward from '@mfp/contracts/planner/commands/DeleteReward.v1.json' 
 import DeleteTask from '@mfp/contracts/planner/commands/DeleteTask.v1.json' with { type: 'json' };
 import DeleteTaskTemplate from '@mfp/contracts/planner/commands/DeleteTaskTemplate.v1.json' with { type: 'json' };
 import DisconnectCalendarAccount from '@mfp/contracts/planner/commands/DisconnectCalendarAccount.v1.json' with { type: 'json' };
+import FinishCalendarConnection from '@mfp/contracts/planner/commands/FinishCalendarConnection.v1.json' with { type: 'json' };
 import RedeemReward from '@mfp/contracts/planner/commands/RedeemReward.v1.json' with { type: 'json' };
 import RefreshExternalCalendar from '@mfp/contracts/planner/commands/RefreshExternalCalendar.v1.json' with { type: 'json' };
 import RemoveExternalCalendar from '@mfp/contracts/planner/commands/RemoveExternalCalendar.v1.json' with { type: 'json' };
@@ -18,6 +19,7 @@ import ReopenTaskOccurrence from '@mfp/contracts/planner/commands/ReopenTaskOccu
 import SaveReward from '@mfp/contracts/planner/commands/SaveReward.v1.json' with { type: 'json' };
 import SaveTaskTemplate from '@mfp/contracts/planner/commands/SaveTaskTemplate.v1.json' with { type: 'json' };
 import SkipTaskOccurrence from '@mfp/contracts/planner/commands/SkipTaskOccurrence.v1.json' with { type: 'json' };
+import StartCalendarConnection from '@mfp/contracts/planner/commands/StartCalendarConnection.v1.json' with { type: 'json' };
 import SubscribeCalendarLink from '@mfp/contracts/planner/commands/SubscribeCalendarLink.v1.json' with { type: 'json' };
 import UnskipTaskOccurrence from '@mfp/contracts/planner/commands/UnskipTaskOccurrence.v1.json' with { type: 'json' };
 import UpdateEvent from '@mfp/contracts/planner/commands/UpdateEvent.v1.json' with { type: 'json' };
@@ -63,6 +65,8 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['CreateEvent', CreateEvent, handlers.createEvent],
     ['UpdateEvent', UpdateEvent, handlers.updateEvent],
     ['DeleteEvent', DeleteEvent, handlers.deleteEvent],
+    ['StartCalendarConnection', StartCalendarConnection, handlers.startCalendarConnection],
+    ['FinishCalendarConnection', FinishCalendarConnection, handlers.finishCalendarConnection],
     ['SubscribeCalendarLink', SubscribeCalendarLink, handlers.subscribeCalendarLink],
     ['UpdateExternalCalendar', UpdateExternalCalendar, handlers.updateExternalCalendar],
     ['RefreshExternalCalendar', RefreshExternalCalendar, handlers.refreshExternalCalendar],

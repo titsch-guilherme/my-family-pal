@@ -18,6 +18,8 @@ import { MessagingStack } from '../lib/messaging-stack.ts';
 import { ObservabilityStack } from '../lib/observability-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
+import { TarefasECalendarioDataStack } from '../lib/services/tarefas-e-calendario-data-stack.ts';
+import { TarefasECalendarioStack } from '../lib/services/tarefas-e-calendario-stack.ts';
 
 const ACCOUNT = '111111111111';
 const synth = (base: EnvConfig) => {
@@ -44,8 +46,37 @@ const synth = (base: EnvConfig) => {
     version: 'test',
     alarms: observability.alarms,
   });
-  return { data: Template.fromStack(svcData), svc: Template.fromStack(svc), api: Template.fromStack(apiStack), stacks: { data, svcData } };
+  const plannerData = new TarefasECalendarioDataStack(app, 'svc-planner-data', config, data.key, { env });
+  const planner = new TarefasECalendarioStack(app, 'svc-planner', config, {
+    env,
+    key: data.key,
+    writeTable: plannerData.writeTable,
+    readTable: plannerData.readTable,
+    calendarKey: plannerData.calendarKey,
+    bus: messaging.bus,
+    api: new apigw.HttpApi(new Stack(app, 'planner-api', { env }), 'Api'),
+    authorizer: new HttpJwtAuthorizer('Cognito', 'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_test', { jwtAudience: ['client'] }),
+    version: 'test',
+    alarms: observability.alarms,
+  });
+  return { planner: Template.fromStack(planner), data: Template.fromStack(svcData), svc: Template.fromStack(svc), api: Template.fromStack(apiStack), stacks: { data, svcData } };
 };
+
+describe('Google calendars in svc-tarefas-e-calendario (ADR-0088)', () => {
+  const variables = (config: EnvConfig) =>
+    Object.values(synth(config).planner.findResources('AWS::Lambda::Function'))
+      .map(({ Properties: p }) => [String(p.FunctionName).replace('mfp-dev-tarefas-e-calendario-', ''), p.Environment?.Variables ?? {}] as const)
+      .filter(([, vars]) => 'GOOGLE_CALENDAR_CLIENT_ID' in vars);
+
+  it('only the two functions that talk to Google get the client, and the secret goes by name', () => {
+    const functions = variables({ ...dev, googleCalendar: { clientId: 'client', clientSecretName: 'mfp/dev/planner/google-calendar-client-secret' } });
+    expect(functions.map(([name]) => name).sort()).toEqual(['calendarsync', 'command']);
+    for (const [, vars] of functions) expect(vars).toMatchObject({ GOOGLE_CALENDAR_CLIENT_SECRET_ID: 'mfp/dev/planner/google-calendar-client-secret', GOOGLE_CALENDAR_RETURN_URL: 'https://dev.my-family-pal.com/app/calendar/callback' });
+  });
+  it('an environment without the client has none of it', () => {
+    expect(variables({ ...dev, googleCalendar: undefined } as unknown as EnvConfig)).toEqual([]);
+  });
+});
 
 describe('mfp-<env>-svc-saude-data', () => {
   const { data: t, stacks } = synth(dev);

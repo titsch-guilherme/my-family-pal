@@ -12,6 +12,7 @@ import * as targets from 'aws-cdk-lib/aws-events-targets';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import type * as s3 from 'aws-cdk-lib/aws-s3';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
@@ -75,7 +76,19 @@ export class TarefasECalendarioStack extends Stack {
       enforceSSL: true,
       deadLetterQueue: { queue: syncDlq, maxReceiveCount: 5 },
     });
-    const calendars = { CALENDAR_KMS_KEY_ID: props.calendarKey.keyArn, CALENDAR_SYNC_QUEUE_URL: syncQueue.queueUrl };
+    // Google accounts, where the environment has the client. The value of the secret is read at the cold start.
+    const google = config.googleCalendar;
+    const calendars = {
+      CALENDAR_KMS_KEY_ID: props.calendarKey.keyArn,
+      CALENDAR_SYNC_QUEUE_URL: syncQueue.queueUrl,
+      ...(google
+        ? {
+            GOOGLE_CALENDAR_CLIENT_ID: google.clientId,
+            GOOGLE_CALENDAR_CLIENT_SECRET_ID: google.clientSecretName,
+            GOOGLE_CALENDAR_RETURN_URL: `${config.domain.origin}/app/calendar/callback`,
+          }
+        : {}),
+    };
 
     // Command side: writes the aggregates and the outbox in one transaction; reads the member directory the projector
     // keeps in the read table (consistent read) for every access check.
@@ -109,6 +122,11 @@ export class TarefasECalendarioStack extends Stack {
     props.calendarKey.grantDecrypt(calendarSync);
     syncQueue.grantSendMessages(calendarSync);
     calendarSync.addEventSource(new SqsEventSource(syncQueue, { batchSize: 1, maxConcurrency: 5, reportBatchItemFailures: true }));
+    if (google) {
+      // The access to the environment key through Secrets Manager comes with the pseudonymization secret.
+      const secret = secretsmanager.Secret.fromSecretNameV2(this, 'GoogleCalendarSecret', google.clientSecretName);
+      for (const reader of [command, calendarSync]) secret.grantRead(reader);
+    }
     const calendarEvents = (id: string, name: string, source: string, slug: string, types: ReadonlyArray<string>) =>
       new events.Rule(this, id, {
         ruleName: `${prefix}-${name}`,
