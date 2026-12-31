@@ -21,7 +21,7 @@ const roleOf = ({ kind, role }: Member): TextKey => {
 export const askToChoose = (services: ServiceClient): Omit<AssistantTool, 'validate'> => ({
   name: 'ask_to_choose',
   description:
-    'Shows one button for each option, when what the person said matches more than one member of the family or more than one item, such as a food or a workout. The options are all of the one thing you ask about: with several in doubt, ask about one at a time. Write the question in the same step. It ends the request: the touch arrives as the next message.',
+    'Shows one button for each option, when what the person said matches more than one member of the family or more than one item, such as a food or a workout. The options are all of the one thing you ask about: rice and beans never go in the same question. With several in doubt, ask about one at a time. Write the question in the same step. It ends the request: the touch arrives as the next message.',
   inputSchema: {
     type: 'object',
     additionalProperties: false,
