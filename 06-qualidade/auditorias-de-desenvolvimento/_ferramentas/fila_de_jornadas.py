@@ -23,6 +23,8 @@ Entre os dois Macs quem reparte é o coordenador, com `--jornadas`: uma fila nã
 from __future__ import annotations
 
 import argparse
+import fcntl
+import hashlib
 import json
 import os
 import shutil
@@ -31,6 +33,7 @@ import statistics
 import subprocess
 import sys
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -38,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # o -I tira a pasta do
 import auditoria_dev as ad  # noqa: E402
 import jornadas_do_pr as jp  # noqa: E402
 
+ESPERA_DO_FIM = 10   # segundos para o Maestro acabar sozinho depois do sinal de parada
 VEZES = 5   # quantas passagens recentes entram na mediana
 
 
@@ -84,6 +88,37 @@ def ocupados(lista: list[Aparelho], processos: str) -> list[str]:
             out.append("há outro Maestro neste Mac sem --device: não dá para saber o aparelho dele")
         out += [f"{a.nome} já está com outro Maestro" for a in lista if a.serial == dele]
     return out
+
+
+def travar(lista: list[Aparelho], pasta: Path) -> list:
+    """Reserva cada aparelho neste Mac e o `_local` desta worktree até a fila terminar; para se outra fila já os tem.
+
+    O `ocupados` só vê o Maestro que está rodando: entre uma jornada e outra de outra fila não há nenhum. E duas filas na mesma
+    worktree apagariam a pasta e o resultado uma da outra. O sistema solta a trava quando o processo acaba, mesmo com `kill -9`.
+    """
+    comum = Path(ad.raiz_imagens(), "filas-de-jornadas")
+    presas = []
+    for nome, arq in [("esta worktree", pasta / "fila.lock"),
+                      *((a.nome, comum / f"{hashlib.sha256(a.serial.encode()).hexdigest()[:16]}.lock") for a in lista)]:
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        f = open(arq, "w")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            for x in (f, *presas):
+                x.close()
+            raise SystemExit(f"A fila não começou: {nome} já está com outra fila de jornadas.") from None
+        presas.append(f)
+    return presas
+
+
+def sinalizar(grupo: int, sinal: int) -> bool:
+    """Manda o sinal ao grupo de processos; False se ele já acabou (no Mac, o grupo que só tem processo morto responde EPERM)."""
+    try:
+        os.killpg(grupo, sinal)
+        return True
+    except (ProcessLookupError, PermissionError):
+        return False
 
 
 def tempos(registro: Path) -> dict[tuple[str, str], float]:
@@ -158,8 +193,8 @@ def comando(j: Jornada, a: Aparelho, destino: Path) -> tuple[list[str], dict[str
 class Fila:
     """Uma linha de execução por aparelho; `trava` protege a fila, os resultados e a junção no `_local/testes`."""
 
-    def __init__(self, fila: list[Jornada], lista: list[Aparelho], pasta: Path):
-        self.faltam, self.lista, self.pasta = list(fila), lista, pasta
+    def __init__(self, fila: list[Jornada], lista: list[Aparelho], pasta: Path, sha: str):
+        self.faltam, self.lista, self.pasta, self.sha = list(fila), lista, pasta, sha
         self.resultados: dict[Jornada, tuple[str, str]] = {}   # jornada → (resultado, aparelho)
         self.trava, self.parar, self.vivos = threading.Lock(), False, set()
 
@@ -174,13 +209,16 @@ class Fila:
         except KeyboardInterrupt:
             with self.trava:
                 self.parar = True
-                for p in self.vivos:   # o grupo inteiro: o Maestro não pode ficar órfão no aparelho
-                    try:
-                        os.killpg(p.pid, signal.SIGTERM)
-                    except ProcessLookupError:
-                        pass
+                grupos = [p.pid for p in self.vivos]
+                for g in grupos:   # o grupo inteiro: o Maestro não pode ficar órfão no aparelho
+                    sinalizar(g, signal.SIGTERM)
             for t in linhas:
                 t.join()
+            prazo = time.monotonic() + ESPERA_DO_FIM
+            while (grupos := [g for g in grupos if sinalizar(g, 0)]) and time.monotonic() < prazo:
+                time.sleep(0.1)
+            for g in grupos:   # o Maestro que não atendeu ao SIGTERM
+                sinalizar(g, signal.SIGKILL)
 
     def _aparelho(self, a: Aparelho) -> None:
         while True:
@@ -226,7 +264,7 @@ class Fila:
         casos = {c["nome"]: c["status"] for c in ad.casos_junit(str(xml))}
         perdido = j.titulo not in casos or bool(ad.APARELHO_PERDIDO.search(xml.read_text(encoding="utf-8")))
         with self.trava:
-            juntar(j, xml)
+            juntar(j, xml, self.sha)
         if j.titulo not in casos:
             return "sem resultado", True
         if casos[j.titulo] == "passou" and codigo:
@@ -234,8 +272,11 @@ class Fila:
         return casos[j.titulo], perdido
 
 
-def juntar(j: Jornada, xml: Path) -> None:
-    """Põe o resultado de uma jornada no arquivo do módulo que o portão lê, como o `testes --jornadas` faz."""
+def juntar(j: Jornada, xml: Path, sha: str) -> None:
+    """Põe o resultado de uma jornada no arquivo do módulo que o portão lê, como o `testes --jornadas` faz.
+
+    `sha`: o do começo da fila, que é o do app instalado. Commit novo na worktree com a fila rodando não vira prova dele.
+    """
     meta = Path(f"{xml}.meta.json")
     if not meta.is_file():   # nem chegou ao Maestro: o resultado anterior fica
         return
@@ -249,7 +290,9 @@ def juntar(j: Jornada, xml: Path) -> None:
     novo.unlink(missing_ok=True)
     if xml.is_file():
         shutil.copyfile(xml, novo)
-    junto = ad.juntar_rodada_parcial(antes, str(novo), json.loads(meta.read_text(encoding="utf-8")), {j.titulo})
+    # O `saida_de` da rodada de uma jornada só não vale para o conjunto: a junção calcula o dele.
+    desta = {k: v for k, v in json.loads(meta.read_text(encoding="utf-8")).items() if k != "saida_de"} | {"sha": sha}
+    junto = ad.juntar_rodada_parcial(antes, str(novo), desta, {j.titulo})
     os.replace(novo, final)
     meta_final.write_text(json.dumps(junto, ensure_ascii=False, indent=2), encoding="utf-8")
     ad.importar_capturas_da_suite(j.modulo, s, str(xml)[:-len(".xml")])
@@ -299,13 +342,17 @@ def main() -> int:
         for j in fila:
             print(f"  {minutos(j.segundos):>7}  {j.rotulo}")
         return 0
-    if motivos := ocupados(lista, subprocess.run(["ps", "-Ao", "command"], capture_output=True, text=True).stdout):
+    pasta, sha = Path(ad.R, ad.PASTA, ad.LOCAL, "fila"), ad.sha_atual()
+    travas = travar(lista, pasta)   # noqa: F841 — presas até o processo acabar
+    # O `ww` é do Mac: sem ele, o `ps` corta a linha na largura da janela, antes do `maestro.cli` que vem depois do classpath.
+    if motivos := ocupados(lista, subprocess.run(["ps", "-Awwo", "command"], capture_output=True, text=True).stdout):
         sys.exit("A fila não começou: " + "; ".join(sorted(set(motivos))) + ".")
     if shutil.which("caffeinate"):   # o Mac não dorme com a fila rodando; com a tampa fechada, dorme mesmo assim
         subprocess.Popen(["caffeinate", "-ims", "-w", str(os.getpid())])
     signal.signal(signal.SIGTERM, signal.default_int_handler)   # `kill` para a fila como o Ctrl-C
-    pasta, sha = Path(ad.R, ad.PASTA, ad.LOCAL, "fila"), ad.sha_atual()
-    f = Fila(fila, lista, pasta)
+    if signal.getsignal(signal.SIGHUP) != signal.SIG_IGN:   # janela fechada; com `nohup`, segue
+        signal.signal(signal.SIGHUP, signal.default_int_handler)
+    f = Fila(fila, lista, pasta, sha)
     f.rodar()
     texto, passou = resumo(fila, f.resultados, sha, ad.agora())
     pasta.mkdir(parents=True, exist_ok=True)

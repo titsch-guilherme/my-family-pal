@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import signal
+import subprocess
 import sys
 import tempfile
 import threading
@@ -56,7 +57,7 @@ class QueueTest(unittest.TestCase):
         def comando(j, a, destino):
             self.usos.append((a.nome, j.nome))
             return [sys.executable, "-I", "-c", FAKE, str(destino), j.titulo, (modos or {}).get(j.nome, "passou"), str(espera)], {}
-        f = fj.Fila(fila, aparelhos, self.pasta / "fila")
+        f = fj.Fila(fila, aparelhos, self.pasta / "fila", "novo")
         with mock.patch.object(fj, "comando", comando), contextlib.redirect_stdout(io.StringIO()):
             f.rodar()
         return f
@@ -141,6 +142,40 @@ class QueueTest(unittest.TestCase):
         self.assertLess(time.monotonic() - comeco, 10)
         self.assertEqual((f.resultados[fila[0]][0], fila[1] in f.resultados, self.final.exists()), ("interrompida", False, False))
 
+    def test_a_commit_made_during_the_queue_is_not_what_the_result_proves(self):
+        with mock.patch.object(sys.modules[__name__], "FAKE", FAKE.replace('"sha": "novo"', '"sha": "outro"')):
+            self.run_queue([jornada("1")], fj.aparelhos(["A"], [], []))
+        meta = json.loads(Path(f"{self.final}.meta.json").read_text())
+        self.assertEqual((meta["sha"], meta["jornadas"]["[RF] 1"]["sha"]), ("novo", "novo"))
+
+    def test_the_old_exit_code_is_not_blamed_on_the_new_journey(self):
+        """An old run that ended in error with every test green keeps its error until all of it runs again."""
+        self.final.parent.mkdir(parents=True)
+        self.final.write_text('<testsuites><testsuite><testcase name="[RF] antiga"/></testsuite></testsuites>')
+        Path(f"{self.final}.meta.json").write_text(json.dumps({"sha": "velho", "data": "ontem", "codigo_saida": 1}))
+        xml = self.pasta / "x.xml"
+        Path(f"{xml}.meta.json").write_text(json.dumps({"sha": "novo", "data": "agora", "codigo_saida": 2, "saida_de": ["[RF] 1"]}))
+        fj.juntar(jornada("1"), xml, "novo")
+        self.run_queue([jornada("1")], fj.aparelhos(["A"], [], []))
+        self.assertNotEqual(json.loads(Path(f"{self.final}.meta.json").read_text())["codigo_saida"], 0)
+
+    def test_a_process_that_ignores_the_stop_does_not_outlive_the_queue(self):
+        pid = self.pasta / "pid"
+        teimoso = f"import os,signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); open({str(pid)!r},'w').write(str(os.getpid())); time.sleep(60)"
+        cmd = ["sh", "-c", f'"{sys.executable}" -I -c "$0" & wait', teimoso]
+        antigo = signal.signal(signal.SIGALRM, signal.default_int_handler)
+        self.addCleanup(signal.signal, signal.SIGALRM, antigo)
+        f = fj.Fila([jornada("1")], fj.aparelhos(["A"], [], []), self.pasta / "fila", "novo")
+        signal.setitimer(signal.ITIMER_REAL, 1)
+        with mock.patch.object(fj, "comando", lambda *a: (cmd, {})), mock.patch.object(fj, "ESPERA_DO_FIM", 0.3), contextlib.redirect_stdout(io.StringIO()):
+            f.rodar()
+        for _ in range(50):   # the init process may take a moment to reap it
+            estado = subprocess.run(["ps", "-o", "stat=", "-p", pid.read_text()], capture_output=True, text=True).stdout.strip()
+            if not estado or estado.startswith("Z"):
+                return
+            time.sleep(0.1)
+        self.fail(f"still alive: {estado}")
+
 
 class PlanTest(unittest.TestCase):
     def test_each_platform_only_uses_its_devices(self):
@@ -162,6 +197,19 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(fj.ocupados(lista, f"{java} --device AAA test y"), ["iPhone 1 já está com outro Maestro"])
         self.assertEqual(fj.ocupados(lista, f"{java} --device=AAA test y"), ["iPhone 1 já está com outro Maestro"])
         self.assertEqual(len(fj.ocupados(lista, f"{java} test y")), 1)
+
+    def test_a_second_queue_does_not_share_a_device_or_a_worktree(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(fj.ad, "raiz_imagens", lambda: d):
+            a, b, c = (fj.aparelhos([x], [], []) for x in "ABC")
+            primeira = fj.travar(a, Path(d, "w1"))
+            for lista, pasta, quem in ((a, "w2", "iPhone 1"), (b, "w1", "esta worktree")):
+                with self.assertRaisesRegex(SystemExit, quem):
+                    fj.travar(lista, Path(d, pasta))
+            outra = fj.travar(c, Path(d, "w3"))
+            for f in primeira:
+                f.close()
+            for f in (*outra, *fj.travar(a, Path(d, "w1"))):
+                f.close()
 
     def test_measured_time_is_the_median_of_the_last_passes(self):
         with tempfile.TemporaryDirectory() as d:
