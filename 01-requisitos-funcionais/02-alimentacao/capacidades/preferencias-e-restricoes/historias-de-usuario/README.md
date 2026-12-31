@@ -121,14 +121,14 @@ Cenário: Troca manual de receita
   Quando alguém troca uma receita por outra que tem amendoim
   Então o app avisa que "Lia" tem alergia a amendoim e pede confirmação antes de trocar
 
-Cenário: Restrições de alguém não lidas na página da refeição [sugestão ALI-P-68]
+Cenário: Restrições de alguém não lidas na página da refeição (decidido em 2026-12-31, ALI-P-68)
   Dado que o app não conseguiu ler as restrições de "Lia"
   E que o almoço tem leite, e "Guilherme" é intolerante à lactose
   Quando o usuário abre o almoço no cardápio
   Então vê "Não foi possível ler as restrições de Lia.", com "Tentar de novo"
   E continua vendo o aviso do leite para "Guilherme"
 
-Cenário: Trocar a receita sem ler as restrições de alguém [sugestão ALI-P-69]
+Cenário: Trocar a receita sem ler as restrições de alguém (decidido em 2026-12-31, ALI-P-69)
   Dado que o app não conseguiu ler as restrições de "Lia"
   E que "Strogonoff leve de frango" tem leite, e "Guilherme" é intolerante à lactose
   Quando o usuário escolhe "Strogonoff leve de frango" para o almoço
@@ -144,8 +144,8 @@ Cenário: Trocar a receita sem ler as restrições de alguém [sugestão ALI-P-6
 | C02 Dieta de um membro | ali | — | — | and, ios, web |
 | C03 Poucas receitas compatíveis | ali | — | and, ios, web | and, ios, web |
 | C04 Troca manual de receita | ali | — | — | and, ios, web |
-| C05 Restrições de alguém não lidas na página da refeição [sugestão ALI-P-68] | and, ios, web | — | and, ios, web | — |
-| C06 Trocar a receita sem ler as restrições de alguém [sugestão ALI-P-69] | and, ios, web | — | and, ios, web | — |
+| C05 Restrições de alguém não lidas na página da refeição (decidido em 2026-12-31, ALI-P-68) | and, ios, web | — | and, ios, web | — |
+| C06 Trocar a receita sem ler as restrições de alguém (decidido em 2026-12-31, ALI-P-69) | and, ios, web | — | and, ios, web | — |
 
 ### RF-ALI-RESTRICAO-005 — Avisos de restrição no alimento, na receita e no diário
 

@@ -8071,6 +8071,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1b0ee5a65f9770e3"
+        },
+        {
+          "rodada": "2026-12-31-r55",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r55)",
+          "divergencias": [
+            "DIV-2363"
+          ],
+          "hash": "7d4cfc8c294f3c7e",
+          "hash_anterior": "1b0ee5a65f9770e3",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r55)); DIV-2363"
         }
       ],
       "decisao": "aprovado",
@@ -8078,7 +8092,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b0ee5a65f9770e3"
+      "hash": "7d4cfc8c294f3c7e"
     }
   },
   "rodadas": [

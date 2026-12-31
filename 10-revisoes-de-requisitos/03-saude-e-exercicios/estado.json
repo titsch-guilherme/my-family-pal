@@ -7563,6 +7563,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3dd44b64e72236c6"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "6ab1d71fdc2d7b65",
+          "hash_anterior": "3dd44b64e72236c6",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7570,7 +7592,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3dd44b64e72236c6"
+      "hash": "6ab1d71fdc2d7b65"
     },
     "PQ:SAU-P-44": {
       "tipo": "PQ",
@@ -7584,6 +7606,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e589991b118f1417"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "b4e56c48c6ee52c9",
+          "hash_anterior": "e589991b118f1417",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7591,7 +7635,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e589991b118f1417"
+      "hash": "b4e56c48c6ee52c9"
     },
     "PQ:SAU-P-45": {
       "tipo": "PQ",
@@ -7605,6 +7649,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "903a00055cd98db1"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "7d42697319b618c1",
+          "hash_anterior": "903a00055cd98db1",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7612,7 +7678,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "903a00055cd98db1"
+      "hash": "7d42697319b618c1"
     },
     "PQ:SAU-P-46": {
       "tipo": "PQ",
@@ -7626,6 +7692,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "eee61f8b59d93a5d"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "c50be249e200d71a",
+          "hash_anterior": "eee61f8b59d93a5d",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7633,7 +7721,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "eee61f8b59d93a5d"
+      "hash": "c50be249e200d71a"
     },
     "PQ:SAU-P-47": {
       "tipo": "PQ",
@@ -7647,6 +7735,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "16449951dcdbd18d"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "1506ff9d6ad8952a",
+          "hash_anterior": "16449951dcdbd18d",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7654,7 +7764,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "16449951dcdbd18d"
+      "hash": "1506ff9d6ad8952a"
     },
     "PQ:SAU-P-48": {
       "tipo": "PQ",
@@ -7668,6 +7778,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0ff119daa41b8d74"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "0b31dd378f320cf6",
+          "hash_anterior": "0ff119daa41b8d74",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7675,7 +7807,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0ff119daa41b8d74"
+      "hash": "0b31dd378f320cf6"
     },
     "PQ:SAU-P-49": {
       "tipo": "PQ",
@@ -7689,6 +7821,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "63863c91e8461074"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "efba3997c36bb760",
+          "hash_anterior": "63863c91e8461074",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7696,7 +7850,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "63863c91e8461074"
+      "hash": "efba3997c36bb760"
     },
     "PQ:SAU-P-50": {
       "tipo": "PQ",
@@ -7710,6 +7864,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "31b05c0512f500e7"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "22cc8b4263a9647c",
+          "hash_anterior": "31b05c0512f500e7",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7717,7 +7893,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "31b05c0512f500e7"
+      "hash": "22cc8b4263a9647c"
     },
     "PQ:SAU-P-51": {
       "tipo": "PQ",
@@ -7731,6 +7907,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "abb49c35eafa4dda"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "8f23aac83bb77dd4",
+          "hash_anterior": "abb49c35eafa4dda",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
         }
       ],
       "decisao": "aprovado",
@@ -7738,7 +7936,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "abb49c35eafa4dda"
+      "hash": "8f23aac83bb77dd4"
     }
   },
   "rodadas": [

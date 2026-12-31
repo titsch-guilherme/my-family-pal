@@ -72,14 +72,14 @@ Cenário: Outro objetivo da mesma medida
   Então os dois objetivos mostram 81 kg como valor atual
   E, se o valor informado fosse 82,4 kg, o histórico do primeiro objetivo não ganharia um registro repetido
 
-Cenário: Voltar um passo [sugestão SAU-P-45]
+Cenário: Voltar um passo (decidido em 2026-12-31, SAU-P-45)
   Dado que o usuário está nos valores de um objetivo de "Cintura", com a partida e o alvo digitados
   Quando toca em "Voltar"
   Então vê a escolha da medida, com "Cintura" marcada
   E, ao continuar com a mesma medida, a partida e o alvo ainda estão lá
   E "Voltar" só sai do formulário no primeiro passo
 
-Cenário: Trocar a medida [sugestão SAU-P-46]
+Cenário: Trocar a medida (decidido em 2026-12-31, SAU-P-46)
   Dado que o usuário digitou a partida e o alvo do desempenho "Correr", em min
   Quando volta e muda o nome para "Correr na rua"
   Então a partida e o alvo ficam vazios
@@ -163,17 +163,17 @@ Cenário: Alvo atingido
   Dado que o último registro atingiu o alvo
   Então o app avisa "Você chegou a {alvo}!", com o valor do alvo, e oferece "Concluir objetivo"
   E o objetivo só muda de estado se o usuário aceitar
-  E, ao aceitar, o app mostra "Objetivo concluído." [sugestão SAU-P-51]
+  E, ao aceitar, o app mostra "Objetivo concluído." (decidido em 2026-12-31, SAU-P-51)
 
 Cenário: Arquivar
   Quando o dono arquiva um objetivo ativo
   Então ele sai da lista principal e fica em "Arquivados", com o histórico preservado
-  E o app mostra "Objetivo arquivado." [sugestão SAU-P-51]
+  E o app mostra "Objetivo arquivado." (decidido em 2026-12-31, SAU-P-51)
 
 Cenário: Reativar
   Quando o dono reativa um objetivo Arquivado ou Concluído
   Então ele volta a Ativo
-  E o app mostra "Objetivo reativado." [sugestão SAU-P-51]
+  E o app mostra "Objetivo reativado." (decidido em 2026-12-31, SAU-P-51)
 ```
 
 **Casos de teste**
@@ -194,7 +194,7 @@ Cenário: Reativar
 Cenário: Objetivo sem registros além do inicial
   Quando o dono confirma a exclusão (confirmação simples)
   Então o objetivo e seu registro inicial são removidos
-  E o app mostra "Objetivo excluído." [sugestão SAU-P-51]
+  E o app mostra "Objetivo excluído." (decidido em 2026-12-31, SAU-P-51)
 
 Cenário: Objetivo com histórico
   Dado que o objetivo tem 12 registros

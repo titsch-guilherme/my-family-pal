@@ -84,7 +84,7 @@ Limpar o dia e descartar o cardápio (pedido do responsável em 2026-12-27, `RF-
 - "Mais ações" abre a folha `maisAcoes`, com "Gerar cardápio", "Repetir uma semana", "Limpar <dia>" e "Descartar o cardápio". As duas novas pedem confirmação (`limparDia`, `descartar`).
 - `diaLimpo` mostra cada refeição como "Sem refeição", com "Escolher"; `descartado` é a semana sem cardápio outra vez.
 
-Restrições que o app não conseguiu ler (proposta de 2026-12-31, `RF-ALI-RESTRICAO-004` C05 e C06, `ALI-P-68`, `ALI-P-69`):
+Restrições que o app não conseguiu ler (decidido em 2026-12-31, `RF-ALI-RESTRICAO-004` C05 e C06, `ALI-P-68`, `ALI-P-69`):
 
 - `refeicaoNaoLida` é `refeicao` com o aviso "Não foi possível ler as restrições de Lia." e "Tentar de novo", abaixo do aviso do leite, que continua.
 - `trocarNaoLida` é a pergunta da troca, o diálogo que os apps já usam, com a frase sobre Lia no fim.

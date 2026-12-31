@@ -232,7 +232,7 @@ Cenário: Som desligado
   Quando o descanso termina
   Então o aparelho só vibra
 
-Cenário: Celular deitado [sugestão SAU-P-47]
+Cenário: Celular deitado (decidido em 2026-12-31, SAU-P-47)
   Dado o celular deitado, com o teclado fechado e a letra padrão
   Quando o descanso está correndo
   Então a série atual aparece inteira, sem rolar, acima da faixa do descanso
@@ -453,7 +453,7 @@ Cenário: O treino mudou durante a sessão
   Então o resumo não mostra as opções de atualizar o treino, e "Salvar treino" guarda só a sessão
   E, se a edição chegar com uma opção já marcada, a sessão é salva, o treino não muda e o app avisa que ele não foi atualizado
 
-Cenário: Uma linha para cada mudança [sugestão SAU-P-43]
+Cenário: Uma linha para cada mudança (decidido em 2026-12-31, SAU-P-43)
   Dado que na sessão do "Puxar 1" o usuário acrescentou a "Prancha" e fez 5 séries de "Pullover com halter", que tinha 4
   Quando chega ao resumo
   Então "Atualizar o treino com essas mudanças" mostra "Prancha entra em “Puxar 1”" e "Pullover com halter · 5 séries"
@@ -882,7 +882,7 @@ Cenário: Resumo de um dependente
   Quando toca em "Abrir resumo"
   Então vê o resumo da Lia, e as opções mudam o treino da Lia
 
-Cenário: Linhas do que muda no treino salvo [sugestão SAU-P-44]
+Cenário: Linhas do que muda no treino salvo (decidido em 2026-12-31, SAU-P-44)
   Dado que na sessão salva do "Puxar 1" o usuário acrescentou a "Prancha"
   Quando abre o resumo
   Então "Atualizar o treino com essas mudanças" mostra "Prancha entra em “Puxar 1”"

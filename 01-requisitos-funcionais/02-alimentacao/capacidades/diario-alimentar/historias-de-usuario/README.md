@@ -134,7 +134,7 @@ Cenário: Cadastrar a partir da busca
 Cenário: Quantidade inválida
   Quando informa 0 ou deixa a quantidade em branco
   Então "Registrar" fica desativado
-  Quando informa mais que o limite de 10 kg ou 10 L [sugestão ALI-P-72]
+  Quando informa mais que o limite de 10 kg ou 10 L (decidido em 2026-12-31, ALI-P-72)
   Então o campo diz "Informe uma quantidade menor." e "Registrar" fica desativado
 
 Cenário: Alimento com restrição do membro
@@ -143,7 +143,7 @@ Cenário: Alimento com restrição do membro
   Então o app mostra o aviso "Contém amendoim: atenção à alergia a amendoim de Lia"
   E deixa registrar mesmo assim (RN-ALI-DIARIO-012)
 
-Cenário: Alimento que não combina com a dieta [sugestão ALI-P-71]
+Cenário: Alimento que não combina com a dieta (decidido em 2026-12-31, ALI-P-71)
   Dado que "Marina" é vegetariana e não tem alergia
   Quando toca em "Registrar" num alimento que não serve para a dieta vegetariana
   Então o app mostra "Não combina com a dieta vegetariana de Marina" e pergunta "O aviso não impede: registrar mesmo assim?"
@@ -160,7 +160,7 @@ Cenário: Alimento que não combina com a dieta [sugestão ALI-P-71]
 | C04 Cadastrar a partir da busca | ali | — | and, ios, web | and, ios, web |
 | C05 Quantidade inválida | ali | — | — | and, ios, web |
 | C06 Alimento com restrição do membro | ali | — | and, ios, web | and, ios, web |
-| C07 Alimento que não combina com a dieta [sugestão ALI-P-71] | and, ios, web | — | — | and, ios, web |
+| C07 Alimento que não combina com a dieta (decidido em 2026-12-31, ALI-P-71) | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-004 — Registrar pelo leitor de código de barras
 
@@ -291,7 +291,7 @@ Cenário: Item com restrição (decidido em 2026-12-28, DEC-2544)
   Então o jantar ganha os dois itens
   E o mesmo aviso aparece quando o item em conflito já veio do cardápio, sem troca
 
-Cenário: Prato que saiu do catálogo [sugestão ALI-P-70]
+Cenário: Prato que saiu do catálogo (decidido em 2026-12-31, ALI-P-70)
   Dado que "Guilherme" é intolerante à lactose
   E que "Omelete de legumes", planejada para o jantar, foi apagada do catálogo com os ingredientes
   Quando ele toca em "Registrar tudo" na folha "Registrar jantar"
@@ -311,7 +311,7 @@ Cenário: Prato que saiu do catálogo [sugestão ALI-P-70]
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | — | and, ios, web | and, ios, web |
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | and, ios, web | — | — | and, ios, web |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | and, ios, web | — | and, ios, web | and, ios, web |
-| C08 Prato que saiu do catálogo [sugestão ALI-P-70] | and, ios, web | — | — | and, ios, web |
+| C08 Prato que saiu do catálogo (decidido em 2026-12-31, ALI-P-70) | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 
