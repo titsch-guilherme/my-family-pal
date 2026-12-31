@@ -211,12 +211,14 @@ public struct QuickItem: Equatable, Sendable, Identifiable {
 /// A family recipe in the diary search (QRY-SearchRecipes, QRY-GetRecipe): recorded by servings (RF-ALI-DIARIO-005).
 public struct RecipeHit: Equatable, Sendable, Identifiable {
     public let recipeId: String, name: String, perServing: Macros, servings: Int?, allergens: [String]
+    /// Diets an ingredient does not fit; only QRY-GetRecipe brings them.
+    public let notForDiets: [String]
     /// Of the whole recipe; only QRY-GetRecipe brings them.
     public let ingredients: [FoodIngredient]?
     public var id: String { recipeId }
     public init(recipeId: String, name: String, perServing: Macros, servings: Int? = nil, allergens: [String] = [],
-                ingredients: [FoodIngredient]? = nil) {
-        self.ingredients = ingredients
+                notForDiets: [String] = [], ingredients: [FoodIngredient]? = nil) {
+        self.ingredients = ingredients; self.notForDiets = notForDiets
         self.recipeId = recipeId; self.name = name; self.perServing = perServing; self.servings = servings; self.allergens = allergens
     }
 }

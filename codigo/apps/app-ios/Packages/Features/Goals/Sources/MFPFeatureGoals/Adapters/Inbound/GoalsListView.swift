@@ -143,6 +143,9 @@ public struct GoalsListView: View {
     }
 }
 
+/// A drag that closes a dialog: down, and more down than sideways.
+func givesUp(_ drag: CGSize) -> Bool { drag.height >= 80 && drag.height > abs(drag.width) * 2 }
+
 /// "Excluir objetivo?": over Objetivos and over a goal opened from Medidas. `onDone` runs after the goal is deleted or
 /// archived, for the screen underneath to read again.
 @MainActor @ViewBuilder func goalDeleteDialog(_ g: Goal, model: GoalsListModel, onDone: @escaping () -> Void = {}) -> some View {
@@ -154,6 +157,11 @@ public struct GoalsListView: View {
             MfpDialogBody(T.goalsDeleteBody(g.entryCount, GFmt.typeLabel(g).lowercased(with: GFmt.locale)))
             MfpCheckbox(T.goalsDeleteConfirm(g.entryCount), isOn: Bindable(model).deleteAck)
         }
+        // "Arquivar" is a choice, not a way out (DIV-2615): a drag down or the VoiceOver escape gives up, as the Sheet says.
+        // Touching the scrim does nothing, because the dialog deletes.
+        .contentShape(Rectangle())
+        .gesture(DragGesture(minimumDistance: 20).onEnded { if givesUp($0.translation) { model.deleting = nil } })
+        .accessibilityAction(.escape) { model.deleting = nil }
     } else {
         MfpDialog(T.goalsDeleteTitle(g.title), actions: [
             MfpDialogAction(T.commonCancel) { model.deleting = nil },

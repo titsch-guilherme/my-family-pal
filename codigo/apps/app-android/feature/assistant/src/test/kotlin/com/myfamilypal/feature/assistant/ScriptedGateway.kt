@@ -1,0 +1,54 @@
+package com.myfamilypal.feature.assistant
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantGateway
+import com.myfamilypal.feature.assistant.domain.AssistantRequest
+import com.myfamilypal.feature.assistant.domain.AssistantStart
+import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import kotlinx.coroutines.channels.Channel
+
+/** The service under the control of the test: each answer says only what the test makes it say, when it says so. */
+class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(PrototypeConversations.start("inicio"))) : AssistantGateway {
+    class Asked(val request: AssistantRequest, val conversationId: String?) {
+        internal val line = Channel<AnswerEvent>(Channel.UNLIMITED)
+        internal var end: MfpResult<Unit> = MfpResult.Success(Unit)
+
+        fun says(vararg events: AnswerEvent) = events.forEach { line.trySend(it) }
+
+        /** The answer is over: well, or because the connection fell or the request was refused. */
+        fun ends(error: MfpError? = null) {
+            if (error != null) end = MfpResult.Failure(error)
+            line.close()
+        }
+    }
+
+    val asked = mutableListOf<Asked>()
+    val stopped = mutableListOf<Pair<String, String>>()
+    var starts = 0
+    var reads = 0
+    var stored: MfpResult<Conversation> = MfpResult.Failure(MfpError.Network())
+
+    override suspend fun start(): MfpResult<AssistantStart> {
+        starts++
+        return start
+    }
+
+    override suspend fun conversation(conversationId: String): MfpResult<Conversation> {
+        reads++
+        return stored
+    }
+
+    override suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+        val call = Asked(request, conversationId).also { asked += it }
+        for (event in call.line) onEvent(event)
+        return call.end
+    }
+
+    override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> {
+        stopped += conversationId to messageId
+        return MfpResult.Success(Unit)
+    }
+}

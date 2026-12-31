@@ -1,5 +1,5 @@
 import type { SiteLocale } from '@mfp/web-navigation';
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createGetInvitePreview, type GetInvitePreview } from '../application/get-invite-preview.ts';
 import type { InvitePreviewGateway } from '../application/invite-preview-gateway.ts';
 import type { InviteStoreListings } from '../domain/invite-plan.ts';
@@ -35,4 +35,12 @@ export function useInviteFallback(): InviteFallbackDeps {
   const value = useContext(InviteContext);
   if (!value) throw new Error('InviteFallbackProvider ausente');
   return value;
+}
+
+/** The language of the invite page: the pre-rendered en-US first, then the visitor's. */
+export function useInviteLocale(): SiteLocale {
+  const { resolveLocale } = useInviteFallback();
+  const [locale, setLocale] = useState<SiteLocale>('en-US');
+  useEffect(() => setLocale(resolveLocale()), [resolveLocale]);
+  return locale;
 }

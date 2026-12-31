@@ -21,6 +21,8 @@ import Testing
         #expect(await m.copy(from: yesterday.date, fromMeal: .afternoonSnack, toMeal: .afternoonSnack))
         #expect(notices == ["2 itens copiados para o lanche da tarde."])
         #expect(await snack(w).contains { $0.entry.name == "Granola" })
+        // With one item, the singular (DIV-2475).
+        #expect(noticeText(.copied(count: 1, meal: .afternoonSnack)) == "1 item copiado para o lanche da tarde.")
     }
 
     @Test("[RF-ALI-DIARIO-010] C02 Refeição de destino já tem itens") func rfAliDiario010C02() async throws {

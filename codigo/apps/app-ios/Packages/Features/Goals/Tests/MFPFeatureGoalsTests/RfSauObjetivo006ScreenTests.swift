@@ -62,4 +62,12 @@ import ViewInspector
         let after = try await w.goal(goal.goalId)
         #expect(after.status == .archived && after.entryCount == goal.entryCount)
     }
+
+    @Test("[RF-SAU-OBJETIVO-006] C02 Objetivo com histórico: só arrastar para baixo fecha o aviso (DIV-2615)")
+    func dragDown() {
+        #expect(givesUp(CGSize(width: 10, height: 120)))
+        #expect(!givesUp(CGSize(width: 0, height: 40)))
+        #expect(!givesUp(CGSize(width: 0, height: -120)))
+        #expect(!givesUp(CGSize(width: 90, height: 120)))
+    }
 }

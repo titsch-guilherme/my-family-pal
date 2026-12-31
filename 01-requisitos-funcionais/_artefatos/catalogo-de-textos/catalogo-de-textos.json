@@ -6389,6 +6389,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6409,6 +6410,7 @@
       "pt-BR": "Descartar 1 item escolhido?",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6432,6 +6434,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6482,6 +6485,7 @@
       "pt-BR": "Registrar 1 item",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6663,6 +6667,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6671,6 +6676,7 @@
       "pt-BR": "Atenção a 1 item",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6682,6 +6688,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7948,6 +7955,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -11516,6 +11524,7 @@
       "pt-BR": "Você disse",
       "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
       "destinos": [
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -11524,6 +11533,7 @@
       "pt-BR": "Assistente disse",
       "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
       "destinos": [
+        "android:assistant",
         "web:assistant"
       ]
     },
