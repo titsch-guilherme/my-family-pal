@@ -123,15 +123,25 @@ struct DayImpact: View {
 
 /// `position: sticky; top: 0`: stays in sight at the top of the scroll while what comes after goes under it. With the
 /// accessibility text sizes it would take the whole screen, and with the phone on its side it would cover the field being
-/// typed (RN-APP-TELA-002, DIV-2446), so there it scrolls.
+/// typed (RN-APP-TELA-002, DIV-2446), so there it scrolls. The same with a keyboard that leaves no room for the field under
+/// it, as on an iPad mini on its side (DIV-2613).
 struct SticksToTop: ViewModifier {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var height
     func body(content: Content) -> some View {
         let sticks = !typeSize.isAccessibilitySize && height != .compact
+        let keyboard = MfpKeyboard.shared.top
         content
-            .visualEffect { view, geo in view.offset(y: sticks ? max(0, -geo.frame(in: .scrollView).minY) : 0) }
+            .visualEffect { view, geo in
+                view.offset(y: sticks && Self.leavesRoom(cardHeight: geo.size.height, aboveKeyboard: keyboard) ? max(0, -geo.frame(in: .scrollView).minY) : 0)
+            }
             .zIndex(1)
+    }
+
+    /// The top bar (64) and the bar of an amount with its number (130) have to fit with the card above the keyboard.
+    nonisolated static func leavesRoom(cardHeight: CGFloat, aboveKeyboard space: CGFloat?) -> Bool {
+        guard let space else { return true }
+        return space >= 64 + cardHeight + 130
     }
 }
 
