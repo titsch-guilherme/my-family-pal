@@ -63,7 +63,12 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         /** By member, once it was read; null without a target. */
         val targets: Map<String, MacroTargets?> = emptyMap(),
     ) {
-        val member: Member get() = context.members.firstOrNull { it.memberId == selected } ?: context.members.first()
+        /**
+         * Who can be adjusted. Without the list (only its read failed), the person adjusts their own amounts (DIV-2583); what is
+         * said of restrictions keeps to [context], as nobody was read there.
+         */
+        val people: List<Member> get() = context.members.ifEmpty { listOf(Member(context.memberId, "", dependent = false)) }
+        val member: Member get() = people.firstOrNull { it.memberId == selected } ?: people.first()
 
         /** The meal on screen: the menu's, or the one the service worked out. */
         val shown: MenuMeal get() = recalculated?.adjusted?.meal ?: meal
@@ -93,7 +98,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         /** What saving sends, only what changed; null without any. */
         val change: MealChange?
             get() {
-                val edited = context.members.map { it.memberId }.filter(::isEdited)
+                val edited = people.map { it.memberId }.filter(::isEdited)
                 val served = edited.filter { portionFor(it).servings != calculated(it).servings }
                 // With another serving, the flexible ingredients go as they are on screen: the service does not choose others for them.
                 val amounts = edited.flatMap { id ->
@@ -167,7 +172,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
             }
             val meal = menu?.meals?.firstOrNull { it.date == day && it.meal == slot }
-            if (menu == null || !ctx.canEdit || ctx.members.isEmpty() || MenuRules.isPastWeek(menu.weekStart, today)) {
+            if (menu == null || !ctx.canEdit || MenuRules.isPastWeek(menu.weekStart, today)) {
                 _state.value = Load.Ready(null)
                 return@launch
             }

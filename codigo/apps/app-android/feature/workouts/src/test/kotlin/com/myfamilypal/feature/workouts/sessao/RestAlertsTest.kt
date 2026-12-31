@@ -113,6 +113,34 @@ class RestAlertsTest {
         assertTrue(vibrator.isVibrating)
     }
 
+    private fun Notification.text() = extras.getCharSequence(Notification.EXTRA_TEXT).toString()
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C04 com leitor de tela a notificacao so muda quando ha o que dizer (DIV-2630)`() {
+        val o = resting.copy(restEndsAt = now.plusSeconds(60))
+        val at = { s: Long, x: OngoingSession -> AndroidRestAlerts.contentForReader(x, now.plusSeconds(s)) }
+        assertEquals(at(0, o), at(59, o), "the seconds do not post it again")
+        assertNotEquals(at(59, o), at(60, o), "the end of the rest does")
+        assertNotEquals(at(5, o), at(5, o.copy(restEndsAt = now.plusSeconds(75))), "and so does +15 s")
+        val n = AndroidRestAlerts.ongoingNotification(app, o, now, reader = true)
+        assertEquals("Descanso · Puxar 1", n.text())
+        assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER), "the system counts")
+        assertEquals(0, n.extras.getInt(Notification.EXTRA_PROGRESS_MAX), "no bar standing still")
+        assertEquals(listOf("Pular descanso", "+15 s"), n.actions.map { it.title.toString() })
+        assertEquals("Descanso: 01:00 · Puxar 1", AndroidRestAlerts.ongoingNotification(app, o, now).text())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 com leitor de tela o relogio da serie tambem nao muda a cada segundo (DIV-2630)`() {
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        val o = AndroidRestAlerts.of(runBlocking { w.sessions.startTimer(w.start(SessionSeed.CARDIO_CORE), 0, 1200) }, rest = null)
+        val start = w.clock.instant()
+        assertEquals(AndroidRestAlerts.contentForReader(o, start.plusSeconds(10)), AndroidRestAlerts.contentForReader(o, start.plusSeconds(700)))
+        assertNotEquals(AndroidRestAlerts.contentForReader(o, start.plusSeconds(700)), AndroidRestAlerts.contentForReader(o, start.plusSeconds(1200)))
+        assertEquals("Alvo: 20:00 · Cardio e core", AndroidRestAlerts.ongoingNotification(app, o, start.plusSeconds(10), reader = true).text())
+        assertEquals("Alvo de 20:00 alcançado · Cardio e core", AndroidRestAlerts.ongoingNotification(app, o, start.plusSeconds(1200), reader = true).text())
+    }
+
     @Test
     fun `(RF-SAU-EXECUCAO-016) C11 a contagem que chega ao fim fora do app avisa que registrou`() {
         val w = SessionWorld().apply { SessionSeed.timed(store) }
