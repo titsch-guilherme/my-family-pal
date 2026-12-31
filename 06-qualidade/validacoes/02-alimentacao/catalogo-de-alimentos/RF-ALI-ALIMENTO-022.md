@@ -84,7 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-27 | `da3d306bf` | dev (Playwright, web-app publicado) | passou | Jornada web `26-ingrediente-pelo-codigo-de-barras`, da nuvem contra dev: C02, C03 e C04 |
 | E4 | 2026-12-27 | `2eac6e441` | Local (swift test, macOS) | passou | PR do iPhone do RF-ALI-RECEITA-013 e do RF-ALI-ALIMENTO-022; suítes Core (132), Foods (271) e Recipes (68), num Mac; a câmera é simulada nos testes |
 | E5 | 2026-12-27 | `485f4f6ca` | Local (swift test, macOS) | passou | suítes do iPhone na MMB: Core (159), Foods (271), Recipes (69), Menu (105) e 128 capturas, sem falha; a câmera é simulada nos testes; PR titsch-guilherme/my-family-pal#915 |
-| E6 | 2026-12-31 | `b4aba2891f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, na nuvem, sem falha; "Pelos ingredientes" sai do cadastro aberto pelo código de barras também a partir da receita (ALI-P-73) |
+| E6 | 2026-12-31 | `3e432f0549` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, na nuvem, sem falha; "Pelos ingredientes" sai do cadastro aberto pelo código de barras também a partir da receita (ALI-P-73) |
 
 ## 3. RNF verificados junto
 

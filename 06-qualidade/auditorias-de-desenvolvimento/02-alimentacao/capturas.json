@@ -20,8 +20,8 @@
       "descricao": "Aviso de restrição antes de registrar, não bloqueia",
       "roteiro": "adicionar-alimento-aviso",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -43,8 +43,8 @@
       "descricao": "Aviso de restrição antes de registrar, não bloqueia",
       "roteiro": "adicionar-alimento-aviso",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -393,8 +393,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -421,8 +421,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -612,8 +612,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -635,8 +635,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -795,8 +795,8 @@
       "descricao": "Calorias rápidas",
       "roteiro": "adicionar-alimento-calorias-rapidas",
       "dados": "app com adaptadores simulados",
-      "sha": "b86a06439b",
-      "capturado_em": "2026-12-31T10:20:50",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -817,8 +817,8 @@
       "descricao": "Calorias rápidas",
       "roteiro": "adicionar-alimento-calorias-rapidas",
       "dados": "app com adaptadores simulados",
-      "sha": "b86a06439b",
-      "capturado_em": "2026-12-31T10:20:50",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -1315,8 +1315,8 @@
       "descricao": "Detalhe e Quanto?",
       "roteiro": "adicionar-alimento-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -1345,8 +1345,8 @@
       "descricao": "Detalhe e Quanto?",
       "roteiro": "adicionar-alimento-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -2611,8 +2611,8 @@
       "descricao": "Alimento líquido em mL",
       "roteiro": "adicionar-alimento-liquido",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -2633,8 +2633,8 @@
       "descricao": "Alimento líquido em mL",
       "roteiro": "adicionar-alimento-liquido",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -2698,8 +2698,8 @@
       "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
       "roteiro": "adicionar-alimento-liquido-imperial",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -2719,8 +2719,8 @@
       "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
       "roteiro": "adicionar-alimento-liquido-imperial",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -2956,8 +2956,8 @@
       "descricao": "Código não encontrado",
       "roteiro": "adicionar-alimento-nao-encontrado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:20",
       "origem": "roborazzi"
     },
     {
@@ -2979,8 +2979,8 @@
       "descricao": "Código não encontrado",
       "roteiro": "adicionar-alimento-nao-encontrado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -3491,8 +3491,8 @@
       "descricao": "Itens registrados",
       "roteiro": "adicionar-alimento-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -3513,8 +3513,8 @@
       "descricao": "Itens registrados",
       "roteiro": "adicionar-alimento-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:37",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -3867,8 +3867,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -3889,8 +3889,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -4560,8 +4560,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -4587,8 +4587,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -5136,8 +5136,8 @@
       "descricao": "Cadastro com dado obrigatório em branco",
       "roteiro": "alimentos-criar-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -5157,8 +5157,8 @@
       "descricao": "Cadastro com dado obrigatório em branco",
       "roteiro": "alimentos-criar-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -5655,8 +5655,8 @@
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -5689,8 +5689,8 @@
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -9301,8 +9301,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -9325,8 +9325,8 @@
       "descricao": "Avisos do cardápio, com a pilha aberta",
       "roteiro": "cardapio-avisos",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -10482,8 +10482,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -10511,8 +10511,8 @@
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -13107,8 +13107,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -13133,8 +13133,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -13774,8 +13774,8 @@
       "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
       "roteiro": "cardapio-refeicao-nao-lida",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -13795,8 +13795,8 @@
       "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
       "roteiro": "cardapio-refeicao-nao-lida",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:38",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -14482,8 +14482,8 @@
       "descricao": "Trocar a receita com restrições de Lia não lidas",
       "roteiro": "cardapio-trocar-nao-lida",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -14503,8 +14503,8 @@
       "descricao": "Trocar a receita com restrições de Lia não lidas",
       "roteiro": "cardapio-trocar-nao-lida",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -14610,8 +14610,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:21",
       "origem": "roborazzi"
     },
     {
@@ -14633,8 +14633,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -15087,8 +15087,8 @@
       "descricao": "Comi o planejado com restrição: um aviso só, antes de gravar",
       "roteiro": "diario-aviso-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -15109,8 +15109,8 @@
       "descricao": "Comi o planejado com restrição: um aviso só, antes de gravar",
       "roteiro": "diario-aviso-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -15262,8 +15262,8 @@
       "descricao": "Comi o planejado: jantar do cardápio registrado",
       "roteiro": "diario-comi-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -15283,8 +15283,8 @@
       "descricao": "Comi o planejado: jantar do cardápio registrado",
       "roteiro": "diario-comi-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -15775,8 +15775,8 @@
       "descricao": "Alterar um registro",
       "roteiro": "diario-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:36",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -15797,8 +15797,8 @@
       "descricao": "Alterar um registro",
       "roteiro": "diario-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:36",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -16473,8 +16473,8 @@
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -16505,8 +16505,8 @@
       "descricao": "Hoje, com meta",
       "roteiro": "diario-hoje",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -17254,8 +17254,8 @@
       "descricao": "Ações de um registro",
       "roteiro": "diario-item-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -17275,8 +17275,8 @@
       "descricao": "Ações de um registro",
       "roteiro": "diario-item-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -19385,8 +19385,8 @@
       "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
       "roteiro": "diario-registrar-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -19409,8 +19409,8 @@
       "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
       "roteiro": "diario-registrar-planejado",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -19742,8 +19742,8 @@
       "descricao": "Registro removido, com Desfazer",
       "roteiro": "diario-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:46",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -19763,8 +19763,8 @@
       "descricao": "Registro removido, com Desfazer",
       "roteiro": "diario-removido",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:46",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -19909,8 +19909,8 @@
       "descricao": "Sem conexão: só leitura",
       "roteiro": "diario-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -19929,8 +19929,8 @@
       "descricao": "Sem conexão: só leitura",
       "roteiro": "diario-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -20070,8 +20070,8 @@
       "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
       "roteiro": "diario-trocar-item",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:39",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -20091,8 +20091,8 @@
       "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
       "roteiro": "diario-trocar-item",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -21735,8 +21735,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -21759,8 +21759,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -22625,8 +22625,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:51",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -22651,8 +22651,8 @@
       "descricao": "Calorias e % com restaurar padrão",
       "roteiro": "meta-nutricional-percentual",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:51",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:22",
       "origem": "roborazzi"
     },
     {
@@ -23172,8 +23172,8 @@
       "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
       "roteiro": "meta-nutricional-soma",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:52",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -23193,8 +23193,8 @@
       "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
       "roteiro": "meta-nutricional-soma",
       "dados": "app com adaptadores simulados",
-      "sha": "24297a8bd4",
-      "capturado_em": "2026-12-28T09:16:53",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -23837,8 +23837,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -23859,8 +23859,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -26309,8 +26309,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -26331,8 +26331,8 @@
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -26838,8 +26838,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -26861,8 +26861,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -27022,8 +27022,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
@@ -27045,8 +27045,8 @@
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "app com adaptadores simulados",
-      "sha": "40774940dc",
-      "capturado_em": "2026-12-31T17:39:40",
+      "sha": "3e432f0549",
+      "capturado_em": "2026-12-31T18:11:23",
       "origem": "roborazzi"
     },
     {
