@@ -41,8 +41,11 @@ class MfpReaderFocus internal constructor(private val view: View) {
         inside = on && here()
     }
 
+    /** Whether the reader is on and its focus is nowhere on the screen, as after the keyboard that had it closes. */
+    val lost: Boolean get() = on && focused() == null
+
     /** Whether the focus is inside the part now. */
-    internal fun here(): Boolean = focused()?.let { place.contains(Offset(it.exactCenterX(), it.exactCenterY())) } == true
+    fun here(): Boolean = focused()?.let { place.contains(Offset(it.exactCenterX(), it.exactCenterY())) } == true
 
     internal fun focused(): Rect? =
         view.accessibilityNodeProvider?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.let { node -> Rect().also(node::getBoundsInScreen) }

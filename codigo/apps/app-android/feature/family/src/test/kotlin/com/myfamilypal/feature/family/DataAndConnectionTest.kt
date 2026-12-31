@@ -200,6 +200,29 @@ class DataAndConnectionTest {
     }
 
     @Test
+    fun `the rename dialog closes after saving, also when the phone turned meanwhile`() {
+        val w = World()
+        val saving = CompletableDeferred<Unit>()
+        val slow = object : FamilyGateway by w.gateway {
+            override suspend fun renameFamily(familyId: String, name: String): MfpResult<Unit> { saving.await(); return w.gateway.renameFamily(familyId, name) }
+        }
+        val vm = FamilyViewModel(FamilyUseCases(slow), w.data)
+        val tester = StateRestorationTester(compose)
+        tester.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { FamilyRoute(vm) } } }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Renomear a família").performClick()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextReplacement("Os Silva")
+        compose.onNodeWithText("Salvar").performClick()
+        tester.emulateSavedInstanceStateRestore()
+        assertTrue(count("Nome da família") > 0, "open while it saves")
+        saving.complete(Unit)
+        compose.mainClock.advanceTimeBy(2_000)
+        compose.waitForIdle()
+        assertEquals("Os Silva", runBlocking { w.family() }.name)
+        assertEquals(0, count("Nome da família"))
+    }
+
+    @Test
     fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - a failed first read leaves the skeleton for the error`() {
         val w = World()
         val g = Controlled(w.gateway).apply { hold = CompletableDeferred(); networkDown = true }

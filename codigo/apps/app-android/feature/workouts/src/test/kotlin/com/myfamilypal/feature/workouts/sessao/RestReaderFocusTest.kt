@@ -239,6 +239,57 @@ class RestReaderFocusTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-004) Fechar o teclado sem mudar nada leva o leitor de tela sem lugar ao botao principal`() {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        compose.onNodeWithContentDescription("Carga da série 1", substring = true).performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        keyboard(0)
+        settled()
+        assertEquals(0, done())
+        compose.onNodeWithText("Registrar série").assertIsFocused()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Fechar o teclado deixa o leitor de tela no controle que a pessoa escolheu`() {
+        listOf("Trocar", "Mais ações do exercício").forEachIndexed { i, control ->
+            if (i == 0) logWithTheKeyboard { readerTo(compose.onNodeWithContentDescription(control)); keyboard(0) } else {
+                compose.onNodeWithText("Pular descanso").performClick()
+                val load = compose.onNodeWithContentDescription("Carga da série 2", substring = true)
+                load.performClick()
+                keyboard(SimulatedKeyboard.HEIGHT)
+                load.performTextReplacement("17")
+                readerTo(compose.onNodeWithContentDescription(control))
+                keyboard(0)
+            }
+            settled()
+            assertEquals(i + 1, done())
+            assertTrue(compose.onAllNodes(isFocused() and hasText("Pular descanso")).fetchSemanticsNodes().isEmpty(), control)
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Fechar o teclado com o leitor de tela em Pular leva ao botao principal`() {
+        logWithTheKeyboard { keyboard(0) }
+        val load = compose.onNodeWithContentDescription("Carga da série 2", substring = true)
+        load.performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        load.performTextReplacement("17")
+        readerTo(compose.onNodeWithContentDescription("Pular descanso"))
+        keyboard(0)
+        assertEquals(2, done())
+        compose.onNodeWithText("Pular descanso").assertIsFocused()
+    }
+
+    private fun settled() {
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-004) Sem leitor de tela o foco nao vai ao botao principal`() {
         shadowOf(ApplicationProvider.getApplicationContext<Context>().getSystemService(AccessibilityManager::class.java)).setTouchExplorationEnabled(false)
         logWithTheKeyboard { keyboard(0) }
