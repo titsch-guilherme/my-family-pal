@@ -411,7 +411,8 @@
       "cenario": "C02",
       "titulo": "Treino de hoje com botão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-001",
@@ -433,7 +434,8 @@
       "cenario": "C03",
       "titulo": "Sessão já em andamento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-001",
@@ -455,7 +457,8 @@
       "cenario": "C05",
       "titulo": "Sair do modo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-001",
@@ -477,7 +480,8 @@
       "cenario": "C01",
       "titulo": "O que o painel mostra",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -563,7 +567,8 @@
       "cenario": "C05",
       "titulo": "Painel recolhido com o teclado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -584,7 +589,8 @@
       "cenario": "C06",
       "titulo": "Mesma sessão da tela de execução",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -606,7 +612,8 @@
       "cenario": "C07",
       "titulo": "Treino de dependente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-002",
@@ -628,7 +635,8 @@
       "cenario": "C01",
       "titulo": "Um toque",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-003",
@@ -650,7 +658,8 @@
       "cenario": "C02",
       "titulo": "Ajustar antes de registrar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-003",
@@ -672,7 +681,8 @@
       "cenario": "C07",
       "titulo": "Desfazer",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-003",
@@ -738,7 +748,8 @@
       "cenario": "C01",
       "titulo": "Começa sozinho",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-004",
@@ -760,7 +771,8 @@
       "cenario": "C02",
       "titulo": "Ajustar e pular",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-004",
@@ -846,7 +858,8 @@
       "cenario": "C03",
       "titulo": "Pular exercício",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-006",
@@ -867,7 +880,8 @@
       "cenario": "C01",
       "titulo": "Todas as séries feitas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-007",
@@ -889,7 +903,8 @@
       "cenario": "C02",
       "titulo": "Concluir pelo painel",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-007",
@@ -933,7 +948,8 @@
       "cenario": "C02",
       "titulo": "Reabrir o app",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-modo-treino"
     },
     {
       "rf": "RF-IA-TREINO-008",
@@ -996,7 +1012,8 @@
       "cenario": "C01",
       "titulo": "Confirmação por botão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-conversar-e-confirmar"
     },
     {
       "rf": "RF-IA-LIMITES-005",
@@ -1255,7 +1272,8 @@
       "cenario": "C01",
       "titulo": "Abrir o assistente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-conversar-e-confirmar"
     },
     {
       "rf": "RF-IA-CONVERSA-001",
@@ -1341,7 +1359,8 @@
       "cenario": "C01",
       "titulo": "Sugestões para administrador",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-conversar-e-confirmar"
     },
     {
       "rf": "RF-IA-CONVERSA-006",
@@ -1385,7 +1404,8 @@
       "cenario": "C04",
       "titulo": "Tocar em uma sugestão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-conversar-e-confirmar"
     },
     {
       "rf": "RF-IA-CONVERSA-006",
@@ -1625,7 +1645,8 @@
       "cenario": "C04",
       "titulo": "Parar a resposta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-conversar-e-confirmar"
     },
     {
       "rf": "RF-IA-CONVERSA-011",
@@ -2029,7 +2050,8 @@
       "cenario": "C07",
       "titulo": "Sem dados",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-conversar-e-confirmar"
     },
     {
       "rf": "RF-IA-CONVERSA-016",
