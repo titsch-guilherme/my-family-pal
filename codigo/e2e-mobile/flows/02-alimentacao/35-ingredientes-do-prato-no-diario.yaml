@@ -212,9 +212,8 @@ onFlowComplete:
       ALIMENTO: "Cebola da casa"
       GRAMAS: "20"
 - tapOn: "Salvar receita"
-# O app ainda escreve "1 porções" nesta linha; com o singular corrigido, volta a exigir "1 porção".
 - extendedWaitUntil:
-    visible: "1 porç(ão|ões) · Para Almoço e jantar"
+    visible: "1 porção · Para Almoço e jantar"
     timeout: 20000
 - runFlow:
     file: ../../subflows/marcar-ingrediente-flexivel.yaml

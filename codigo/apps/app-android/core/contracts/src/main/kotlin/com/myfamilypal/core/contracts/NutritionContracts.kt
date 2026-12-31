@@ -333,7 +333,7 @@ fun TargetsDto.toWire(): JsonObject = buildJsonObject {
 
 // ---------------------------------------------------------------------------------------------- recipes
 
-@Serializable data class RecipeItemDto(val recipeId: String, val name: String, val perServing: MacrosDto, val servings: Int? = null, val meals: List<String>? = null, val prepMinutes: Int? = null, val allergens: List<String>? = null, val ingredients: List<RecipeIngredientDto>? = null)
+@Serializable data class RecipeItemDto(val recipeId: String, val name: String, val perServing: MacrosDto, val servings: Int? = null, val meals: List<String>? = null, val prepMinutes: Int? = null, val allergens: List<String>? = null, val notForDiets: List<String>? = null, val ingredients: List<RecipeIngredientDto>? = null)
 @Serializable data class RecipePageDto(val items: List<RecipeItemDto> = emptyList(), val nextCursor: String? = null)
 
 @Serializable

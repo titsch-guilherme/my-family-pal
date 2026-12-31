@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+name: "escolher uma opção num campo de lista"
+---
+# Toca no campo de lista e escolhe a opção. No Android o campo se chama "Rótulo: valor"; no iPhone o rótulo é o nome do
+# botão e o valor vem à parte. O campo fica no meio da tela antes do toque: na beirada, o toque cai atrás do cabeçalho.
+# env: CAMPO (o rótulo, em regex) e OPCAO (em regex).
+- scrollUntilVisible:
+    element: "${CAMPO}(:.*)?"
+    direction: DOWN
+    centerElement: true
+    timeout: 40000
+- tapOn: "${CAMPO}(:.*)?"
+- extendedWaitUntil:
+    visible: ${OPCAO}
+    timeout: 15000
+- waitForAnimationToEnd
+- tapOn:
+    text: ${OPCAO}
+    index: -1
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "${CAMPO}: ${OPCAO}"
+          timeout: 15000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          notVisible: "Fechar"
+          timeout: 15000
+      - assertVisible: ${OPCAO}

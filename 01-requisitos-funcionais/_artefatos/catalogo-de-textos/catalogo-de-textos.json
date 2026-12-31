@@ -6388,6 +6388,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -6407,6 +6408,7 @@
       "en-US": "Discard 1 selected item?",
       "pt-BR": "Descartar 1 item escolhido?",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -6429,6 +6431,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -6478,6 +6481,7 @@
       "en-US": "Log 1 item",
       "pt-BR": "Registrar 1 item",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -6637,6 +6641,7 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -6644,6 +6649,7 @@
       "en-US": "Check 1 item",
       "pt-BR": "Atenção a 1 item",
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -6654,6 +6660,7 @@
         "total"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -7919,6 +7926,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
