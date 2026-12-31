@@ -21,7 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The diary, "Comi o planejado" and "Quanto?" in a larger system font, on usual and narrow phones: every text whole, no
- * word broken in the middle and nothing over another (05-design/adaptatividade §8, "Fonte em 200 %"; DIV-2477).
+ * word broken in the middle and nothing over another (05-design/adaptatividade §8, "Fonte em 200 %"; DIV-2478).
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "pt-rBR")
