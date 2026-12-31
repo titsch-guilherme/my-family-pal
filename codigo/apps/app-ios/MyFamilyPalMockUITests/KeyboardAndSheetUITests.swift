@@ -92,6 +92,115 @@ import XCTest
         shareAnswersTheFirstTap(action)
     }
 
+    // The forms with a page of their own follow the same rule (DIV-2593).
+
+    func test_RF_APP_TELA_001_C07_newFoodOnItsSide() {
+        openNewFood()
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar")
+    }
+
+    func test_RF_APP_TELA_001_C07_newRecipeOnItsSide() {
+        launch()
+        tab("Alimentação")
+        tap("Receitas")
+        tap("Adicionar")
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar receita")
+    }
+
+    func test_RF_APP_TELA_001_C07_newGoalOnItsSide() {
+        launch()
+        tab("Saúde")
+        tap("Objetivos")
+        // A goal of the example has reached its target: the dialog that offers to close it comes first.
+        tap("Agora não")
+        tap("Novo objetivo")
+        let performance = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Desempenho'")).firstMatch
+        XCTAssertTrue(performance.waitForExistence(timeout: 5))
+        performance.tap()
+        tap("Continuar")
+        assertFieldAndActionOnItsSide("Nome do desempenho", action: "Continuar")
+    }
+
+    func test_RF_APP_TELA_001_C07_workoutNameOnItsSide() {
+        launch()
+        tab("Saúde")
+        let day = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Dia 2'")).firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 6))
+        day.tap()
+        tap("Ações do treino")
+        tap("Editar treino")
+        assertFieldAndActionOnItsSide("Nome do treino", action: "Salvar")
+    }
+
+    func test_RF_APP_TELA_001_C07_newExerciseOnItsSide() {
+        openLibrary()
+        tap("Criar exercício da família")
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar e adicionar")
+    }
+
+    func test_RF_APP_TELA_001_C07_exerciseCopyOnItsSide() {
+        openLibrary()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'com barra'")).firstMatch
+        scroll(to: row)
+        row.tap()
+        let copy = app.buttons["Duplicar como exercício da família"].firstMatch
+        scroll(to: copy)
+        copy.tap()
+        assertFieldAndActionOnItsSide("Nome", action: "Salvar")
+    }
+
+    func test_RF_APP_TELA_001_C07_menuServingsOnItsSide() {
+        launch()
+        tab("Alimentação")
+        tap("Cardápio")
+        let adjust = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Ajustar '")).firstMatch
+        scroll(to: adjust)
+        adjust.tap()
+        assertFieldAndActionOnItsSide("Porção", action: "Salvar")
+    }
+
+    func test_RF_APP_TELA_001_C07_workoutNoteOnItsSide() {
+        launch()
+        tab("Saúde")
+        let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        // The summary takes a note only with a set logged; the other exercises are skipped.
+        tap("Registrar série")
+        settle()
+        for _ in 0..<20 where !app.buttons["Concluir treino"].firstMatch.exists {
+            for label in ["Agora não", "Pular descanso", "Pular exercício"] where app.buttons[label].firstMatch.exists {
+                app.buttons[label].firstMatch.tap()
+                break
+            }
+            settle()
+        }
+        tap("Concluir treino")
+        assertFieldAndActionOnItsSide("Nota do treino", action: "Salvar treino")
+    }
+
+    private func openLibrary() {
+        launch()
+        tab("Saúde")
+        tap("Biblioteca de exercícios")
+    }
+
+    /// With the phone on its side: the focused field stays whole over the keyboard, and scrolling reaches the main action.
+    private func assertFieldAndActionOnItsSide(_ label: String, action: String, line: UInt = #line) {
+        XCTAssertTrue(field(label).waitForExistence(timeout: 5), "sem \(label)", line: line)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        let field = field(label)
+        scroll(to: field)
+        field.tap()
+        assertAboveKeyboard(field, label: label, line: line)
+        let button = app.buttons[action].firstMatch
+        scroll(to: button, above: 1)
+        settle()
+        XCTAssertTrue(hittable(button), line: line)
+        XCTAssertTrue(app.frame.contains(button.frame), "a ação inteira na tela: \(button.frame)", line: line)
+    }
+
     /// "Adicionar membro" with the phone on its side, "Bento" typed in "Nome" and the keyboard open.
     private func addMemberOnItsSide(_ arguments: [String] = []) -> XCUIElement {
         launch(arguments)
@@ -366,8 +475,12 @@ import XCTest
         let top = keyboardTop()
         XCTAssertLessThanOrEqual(field.frame.maxY, top, "\(label) atrás do teclado", line: line)
         XCTAssertTrue(field.isHittable, line: line)
-        let title = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", label)).allElementsBoundByIndex.last { $0.frame.maxY <= field.frame.minY + 2 }
-        if let title { XCTAssertTrue(title.isHittable, "rótulo de \(label) fora da tela", line: line) }
+        // Only the text right above the field: the same name ("Você") can be elsewhere on the screen.
+        let title = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", label)).allElementsBoundByIndex.last { (field.frame.minY - 24...field.frame.minY + 2).contains($0.frame.maxY) }
+        guard let title else { return }
+        // By its frame, not `isHittable`, which is false for a name that starts right at the top of what scrolls.
+        let page = app.scrollViews.allElementsBoundByIndex.map(\.frame).filter { $0.contains(CGPoint(x: field.frame.midX, y: field.frame.midY)) }
+        XCTAssertGreaterThanOrEqual(title.frame.minY, (page.map(\.minY).max() ?? 0) - 1, "rótulo de \(label) fora da tela", line: line)
     }
 
     private func waitForFocus(_ field: XCUIElement, line: UInt = #line) {
@@ -381,9 +494,10 @@ import XCTest
         // `isHittable` alone is true for a field under the button at the bottom.
         let floor = app.frame.height * limit
         for _ in 0..<10 where !(element.exists && element.isHittable && element.frame.maxY < floor) {
-            // A drag that starts on the keyboard does not scroll the form behind it.
+            // A drag that starts on the keyboard, or on the bar over the number pad, does not scroll the form behind it.
             let keyboard = app.keyboards.firstMatch
-            let start = keyboard.exists ? min(0.55, keyboard.frame.minY / app.frame.height * 0.8) : 0.55
+            let top = !keyboard.exists ? nil : nextKey.exists ? min(keyboard.frame.minY, nextKey.frame.minY) : keyboard.frame.minY
+            let start = top.map { min(0.55, $0 / app.frame.height * 0.8) } ?? 0.55
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start))
             from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: min(0.25, start / 2))),
                        withVelocity: .default, thenHoldForDuration: 0.1)

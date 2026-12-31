@@ -46,6 +46,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -104,6 +105,8 @@ import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpLowWindow
+import com.myfamilypal.core.designsystem.components.mfpReaderFocus
+import com.myfamilypal.core.designsystem.components.rememberMfpReaderFocus
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -548,10 +551,16 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
     val keep = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) }
     // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
     val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
-    Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
+    val reader = rememberMfpReaderFocus()
+    // Each second of the rest, so that the end knows where the focus was.
+    if (rest != null) SideEffect { reader.look() }
+    Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).mfpReaderFocus(reader)) {
         ClockAnnouncer(ui)
         if (panel == MfpFooterPanel.Hidden) Unit else if (counting != null) {
-            SetClock(counting, s.exercises[s.current], onTogglePause = vm::toggleClock, onCancel = vm::cancelClock)
+            // On a phone on its side the panel does not fit above the action: it scrolls, and the action stays (DIV-2631).
+            Column(if (low) Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()) else Modifier) {
+                SetClock(counting, s.exercises[s.current], onTogglePause = vm::toggleClock, onCancel = vm::cancelClock)
+            }
         } else if (rest != null) {
             val left = rest.remainingSeconds(ui.now)
             MfpRestTimer(
@@ -587,6 +596,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 done = true,
                 oneLine = typing,
                 low = low,
+                takesReaderFocus = reader.inside && !typing,
             )
         }
         // ex-dock: swap + the main action.
@@ -820,7 +830,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
             MfpButton(stringResource(R.string.common_done), vm::close, Modifier.fillMaxWidth())
         }
-        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(if (e != null) R.string.session_add_after else R.string.workouts_add_exercise), vm::close, scrolls = false) {
+        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(if (e != null) R.string.session_add_after else R.string.workouts_add_exercise), vm::close, scrolls = !o.searching) {
             val catalog = ui.catalog
             val v = catalog?.vocabulary
             val all = catalog?.exercises.orEmpty()
@@ -837,24 +847,14 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                 if (current == null) emptyList() else ExerciseSearch.swapSuggestions(all, current, inWorkout).take(3)
             }
             if (list.isNotEmpty() && v != null) {
-                // Lazy: without a search the list is the whole library.
                 val shape = RoundedCornerShape(16.dp)
-                LazyColumn(Modifier.weight(1f, fill = false).fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
-                    itemsIndexed(list, key = { _, x -> x.id }) { i, x ->
-                        if (i > 0) HorizontalDivider(color = c.borderDefault)
-                        MfpListItem(
-                            title = x.name,
-                            meta = pickerMeta(x, v),
-                            divided = true,
-                            // ex-art at 44 dp: the glyph on the module tile, as the head of the screen.
-                            leading = {
-                                Box(Modifier.size(44.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-                                    Icon(exerciseGlyph(x.equipment, x.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
-                                }
-                            },
-                            onClick = { vm.pick(x) },
-                        )
-                    }
+                val box = Modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)
+                // Lazy in the search, whose list is the whole library. The suggestions, at most three, scroll with the sheet:
+                // on a phone on its side the text above them can take all of it (DIV-2632).
+                if (o.searching) {
+                    LazyColumn(Modifier.weight(1f, fill = false).then(box)) { itemsIndexed(list, key = { _, x -> x.id }) { i, x -> PickerRow(i, x, v) { vm.pick(x) } } }
+                } else {
+                    Column(box) { list.forEachIndexed { i, x -> PickerRow(i, x, v) { vm.pick(x) } } }
                 }
             }
             if (o.swap && !o.searching) MfpButton(stringResource(R.string.workouts_search_other), vm::searchOther, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, icon = MfpHealthGlyphs.Search)
@@ -879,6 +879,25 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
         }
     }
+}
+
+/** One exercise of the in-session sheets, with the line that parts it from the one above. */
+@Composable
+private fun PickerRow(i: Int, x: Exercise, v: ExerciseVocabulary, onClick: () -> Unit) {
+    val c = MfpTheme.colors
+    if (i > 0) HorizontalDivider(color = c.borderDefault)
+    MfpListItem(
+        title = x.name,
+        meta = pickerMeta(x, v),
+        divided = true,
+        // ex-art at 44 dp: the glyph on the module tile, as the head of the screen.
+        leading = {
+            Box(Modifier.size(44.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+                Icon(exerciseGlyph(x.equipment, x.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
+            }
+        },
+        onClick = onClick,
+    )
 }
 
 /** "Costas · bíceps · cabo": primary muscles, up to two secondary muscles and the equipment (the lists of the in-session sheets). */

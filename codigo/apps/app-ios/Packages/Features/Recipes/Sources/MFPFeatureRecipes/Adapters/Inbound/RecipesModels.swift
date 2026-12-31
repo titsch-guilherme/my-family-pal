@@ -33,6 +33,8 @@ public enum RecipesScreen: Hashable, Sendable {
     case app(String)
     case create
     case edit(String)
+    /// The family's shopping list, opened from this section (RF-ALI-COMPRAS-008). The app gives the screen.
+    case shopping
 }
 
 /// Navigation inside Receitas. The module keeps it, so a trip to register a missing food comes back to the form.

@@ -79,6 +79,19 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     await waitFor(() => expect(state.goals.find((g) => g.memberId === MARINA)).toMatchObject({ type: 'performance', performanceName: 'Corrida 5 km', unit: 'min', targetValue: 28 }));
   });
 
+  it('[RF-SAU-OBJETIVO-002] C03 "Voltar" sai do formulário: o que foi digitado para o peso não fica no desempenho (DIV-2415)', async () => {
+    await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click('Continuar');
+    type('Valor de partida', '81,4');
+    type('Alvo', '78');
+    await click('Voltar', 'link');
+    await click('Criar o primeiro objetivo');
+    await click(/^Desempenho/, 'radio');
+    await click('Continuar');
+    type('Unidade', 'km');
+    expect(['Valor de partida', 'Alvo'].map((label) => (screen.getByLabelText(label) as HTMLInputElement).value)).toEqual(['', '']);
+  });
+
   it('[RF-SAU-OBJETIVO-002] C04 Alvo igual ao valor atual', async () => {
     const { state } = await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
     await click('Continuar');

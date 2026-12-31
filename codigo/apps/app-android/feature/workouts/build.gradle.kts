@@ -20,6 +20,8 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     testImplementation(libs.robolectric)
+    // Runs the real worker of the workout notification (RF-SAU-EXECUCAO-004)
+    testImplementation(libs.androidx.work.testing)
     // In-memory adapters and seeds (ADR-0051): tests only, never the app's dev or prod classpath
     testImplementation(project(":feature:workouts:fake"))
     // HTTP adapters against canned answers (contract tests of the health gateway)

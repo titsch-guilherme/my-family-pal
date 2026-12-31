@@ -122,11 +122,13 @@ struct DayImpact: View {
 }
 
 /// `position: sticky; top: 0`: stays in sight at the top of the scroll while what comes after goes under it. With the
-/// accessibility text sizes it would take the whole screen, so it scrolls.
+/// accessibility text sizes it would take the whole screen, and with the phone on its side it would cover the field being
+/// typed (RN-APP-TELA-002, DIV-2446), so there it scrolls.
 struct SticksToTop: ViewModifier {
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var height
     func body(content: Content) -> some View {
-        let sticks = !typeSize.isAccessibilitySize
+        let sticks = !typeSize.isAccessibilitySize && height != .compact
         content
             .visualEffect { view, geo in view.offset(y: sticks ? max(0, -geo.frame(in: .scrollView).minY) : 0) }
             .zIndex(1)

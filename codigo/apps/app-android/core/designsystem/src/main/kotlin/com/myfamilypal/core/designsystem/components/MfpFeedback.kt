@@ -528,7 +528,8 @@ fun MfpField(
                     // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).
                     // A fixed slot, so the number ends at the same place whatever the unit ("mm", "cm", "kg").
                     unit != null -> ({
-                        Box(Modifier.width(54.dp), contentAlignment = Alignment.CenterEnd) {
+                        // It grows with the font size, so that "min" does not become "mi" (DIV-2634).
+                        Box(Modifier.widthIn(min = 54.dp, max = 160.dp), contentAlignment = Alignment.CenterEnd) {
                             Text(unit, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp), color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(end = 8.dp))
                         }
                     })
@@ -686,7 +687,8 @@ private fun Modifier.startOverhang(extra: Dp) = layout { measurable, constraints
  * `dimBehind = false` deixa o véu para a tela, que escurece só o conteúdo (`mfp-scrim--contained`, a barra do topo fica clara).
  *
  * Arrastar é o gesto da folha do Material 3 (RN-APP-TELA-004 e -005): pela alça, pelo cabeçalho e pelo conteúdo no topo.
- * O conteúdo rola por dentro quando não cabe; `actions` fica fixo embaixo dele, acima do teclado (RN-APP-TELA-007).
+ * O conteúdo rola por dentro quando não cabe; `actions` fica fixo embaixo dele, acima do teclado (RN-APP-TELA-007). Se o
+ * cabeçalho e as ações não deixam espaço nem para um campo (celular deitado, letra grande), a folha inteira rola.
  * `busy` segura a folha enquanto a ação é enviada. Com algo digitado ou uma escolha trocada, fechar pergunta
  * antes de descartar (RN-APP-TELA-006, DEC-631): a folha descobre sozinha pelos campos, caixas e datas; `unsaved` dá a
  * resposta da tela quando ela sabe melhor (uma linha incluída ou removida). Ocupa no máximo 90% da altura da tela.
@@ -717,6 +719,7 @@ fun MfpSheet(
     val dirty by rememberUpdatedState(unsaved ?: typed.any)
     val dismiss by rememberUpdatedState(onDismiss)
     val finger = remember { FingerDown() }
+    val room = remember { MfpTypingRoom() }
     // mfp-sheet: at most 90% of the screen, less the handle above the content.
     val tallest = (LocalConfiguration.current.screenHeightDp * 0.9f).dp - HANDLE
     // On the parts of the sheet, not on its `modifier`: that one covers the top of the window, over the scrim.
@@ -755,10 +758,10 @@ fun MfpSheet(
         },
     ) {
         // The sheet covers the navigation, so what stays above it does not come to the sheet's own dock.
-        CompositionLocalProvider(LocalMfpTypedFields provides typed, LocalMfpAboveNavigation provides null, LocalMfpTypingRoom provides null) {
-            Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp)) {
+        CompositionLocalProvider(LocalMfpTypedFields provides typed, LocalMfpAboveNavigation provides null, LocalMfpTypingRoom provides room) {
+            Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).mfpSheetRoom(room, padding = 40.dp).padding(top = 16.dp, bottom = 24.dp)) {
                 if (title != null) {
-                    Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.mfpSheetPart(room, MfpFixedPart.TopBar).padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
                         MfpIconButton(MfpGlyphs.Close, closeLabel, ::close, enabled = !busy)
                     }
@@ -768,7 +771,7 @@ fun MfpSheet(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     content = content,
                 )
-                if (actions != null) Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = actionsGap), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)
+                if (actions != null) Column(Modifier.mfpSheetPart(room, MfpFixedPart.MainAction).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = actionsGap), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)
             }
         }
         if (asking) MfpDialog(
