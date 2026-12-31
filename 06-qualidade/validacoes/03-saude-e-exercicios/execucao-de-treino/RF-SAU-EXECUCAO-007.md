@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 |
 | RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E17 |
 | Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `4c074622ef306f61` | E34 |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `db14dfc5b1c405f5` | E35 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `6bd0b1161e66d3b7` | E41 |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E35 |
@@ -62,13 +62,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Resumo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E38 | passou |
+| C01 Resumo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C01 Resumo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E35 | passou |
-| C02 Recordes em destaque | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E38 | passou |
+| C02 Recordes em destaque | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C02 Recordes em destaque | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E35 | passou |
-| C03 Séries não feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E38 | passou |
+| C03 Séries não feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C03 Séries não feitas | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E35 | passou |
-| C04 Volume com halteres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E38 | passou |
+| C04 Volume com halteres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E41 | passou |
 | C04 Volume com halteres | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E35 | passou |
 | C01 Resumo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local | E40 | passou |
 | C01 Resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
@@ -80,15 +80,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Volume com halteres | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E38 | passou |
-| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E38 | passou |
-| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E38 | passou |
-| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E38 | passou |
-| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E38 | passou |
+| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
+| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
+| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
+| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
+| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
 | C05 Ir ao resumo e voltar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C05 Ir ao resumo e voltar | ios | mockado (app simulado, toque real) | `codigo/apps/app-ios/MyFamilyPalMockUITests/WorkoutSwipeUITests.swift` | Local (Xcode, simulador de iPhone) | E40 | passou |
-| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E38 | passou |
-| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E38 | passou |
+| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E41 | passou |
+| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E41 | passou |
 | C06 Corrigir uma série no resumo | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C06 Corrigir uma série no resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E40 | passou |
 | C06 Corrigir uma série no resumo | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E40 | passou |
@@ -101,7 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Ir ao resumo e voltar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
 | C06 Corrigir uma série no resumo | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E35 | passou |
 | C06 Corrigir uma série no resumo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
-| C04 Volume com halteres | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E39 | passou |
+| C04 Volume com halteres | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E41 | passou |
 
 ## 2. Execuções
 
@@ -149,6 +149,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E38 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: servico-saude command-side 332 e query-side 186; web workouts 507 |
 | E39 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: api-agente 741, com o campo opcional novo do contrato |
 | E40 | 2026-12-31 | `aca6b3becc` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1062](https://github.com/titsch-guilherme/my-family-pal/pull/1062); app-ios: Core 206, Workouts 632, Goals 205, capturas do 03 138 em `98ddc0b6c1`, `WorkoutSwipeUITests` 2 no 18 Pro e no 18 Pro Max; jornadas contra dev em `6f20f7f447`, mesmo código do app: 03/07, 48 e 53, de primeira (DIV-2445) |
+| E41 | 2026-12-31 | `7906289413` | Local (Vitest) | passou | [PR 1094](https://github.com/titsch-guilherme/my-family-pal/pull/1094): servico-saude query-side 191 e command-side 332; web workouts 511; api-agente 793; campos opcionais novos em `workoutChanges` |
 
 ## 3. RNF verificados junto
 
@@ -191,6 +192,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V28 | 2026-12-31 | só agente: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em agente, and, ios | C04 | — | E39 |
 | V29 | 2026-12-31 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios | — | C01: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C02: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C03: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C04: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C05: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C06: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349) | E35 |
 | V30 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios | — | C01: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C02: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C03: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C04: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C05: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349); C06: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349) | E34 |
+| V31 | 2026-12-31 | só sau, web: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` db14dfc5→6bd0b116 | C01, C02, C03, C04, C05, C06 | — | E41 |
+| V32 | 2026-12-31 | só agente: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em agente, and, ios | C04 | — | E41 |
+| V33 | 2026-12-31 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios | — | C01: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C02: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C03: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C04: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C05: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C06: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610) | E41 |
+| V34 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em ios | — | C01: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C02: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C03: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C04: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C05: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C06: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610) | E41 |
 
 ## 5. Critérios retirados
 
