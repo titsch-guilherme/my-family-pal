@@ -34,7 +34,7 @@ import {
   type MenuMember,
   type WeeklyMenu,
 } from '../domain/menu.ts';
-import { hasMeasure, picked, type PlateItem } from '../domain/menu-items.ts';
+import { hasMeasure, picked, wholeFood, type PlateItem } from '../domain/menu-items.ts';
 import { chosenDishes, plansLateSnack, type FindItem, type MealChoice, type PickedItem } from '../domain/menu-plan.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
@@ -232,11 +232,13 @@ export const dishFor = async (deps: MenuDeps, familyId: string, menu: WeeklyMenu
   if (planned) return planned;
   const onPlate = menu.meals.flatMap((m) => m.items ?? []).find((i) => i.recipe.food && i.recipe.recipeId === recipeId)?.recipe;
   if (onPlate) {
+    // Alone, the dish is stored as it is, so it needs the measures that the copy of a plate leaves out.
+    const alone = (recipe: RecipeSnapshot): RecipeSnapshot => ({ ...recipe, food: wholeFood(recipe.food!) });
     const pick: PickedItem = { itemKind: 'food', itemId: recipeId, quantity: 1 };
     const current = (await itemFinder(deps, familyId, [pick], locale))(pick);
-    if (!current?.food) return onPlate;
+    if (!current?.food) return alone(onPlate);
     const { measureId, quantity } = current.food;
-    return hasMeasure(onPlate.food!, measureId) ? picked(onPlate, quantity, measureId).recipe : snapshotOf(current);
+    return hasMeasure(onPlate.food!, measureId) ? alone(picked(onPlate, quantity, measureId).recipe) : snapshotOf(current);
   }
   const recipe = await deps.store.get<Recipe>(familyId, 'recipe', recipeId);
   const marked = recipe ? undefined : await deps.store.get<FoodMenuMeals>(familyId, 'foodmeals', recipeId);

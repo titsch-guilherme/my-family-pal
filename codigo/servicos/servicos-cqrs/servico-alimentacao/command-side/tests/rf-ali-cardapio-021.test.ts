@@ -149,6 +149,9 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos', () =
     expect(mealOf(w.h, SATURDAY, 'dinner')!.recipe).toMatchObject({ recipeId: w.ids.ovo, perServing: { kcal: 75 }, food: { measureId: w.pick('ovo', 1).measureId, quantity: 1 } });
     await w.change({ meal: 'dinner', recipeId: w.ids.arroz });
     expect(mealOf(w.h, SATURDAY, 'dinner')!.recipe).toMatchObject({ recipeId: w.ids.arroz, perServing: { kcal: 120 }, food: { measureId: 'gram', quantity: 100 } });
+    // The copy of a plate leaves out the measures every food has; alone, the food has them again, for its diary entry.
+    await w.change({ meal: 'dinner', recipeId: w.ids.ovo });
+    expect(mealOf(w.h, SATURDAY, 'dinner')!.recipe.food.basis.measures.map((m: any) => m.measureId)).toEqual(expect.arrayContaining(['gram', 'ounce']));
   });
 
   it('[RF-ALI-CARDAPIO-021] C07 Aviso de restrição para quem come', async () => {
