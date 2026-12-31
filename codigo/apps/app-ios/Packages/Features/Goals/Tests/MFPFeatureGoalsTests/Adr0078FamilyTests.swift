@@ -19,6 +19,13 @@ import Testing
         #expect(await service.asked == [nil, "5"])
     }
 
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: Objetivos e Medidas abrem na família nova mesmo quando outra tela leu a conta no meio (DIV-2346)")
+    func anotherReadForgetsTheVersion() async throws {
+        let (client, service) = await AccountBehindTransport.client(overtaken: true)
+        #expect(try await HTTPGoalsGateway(client: client).viewer().familyId == "f-1")
+        #expect(await service.asked == [nil, nil])
+    }
+
     @Test("[RNF-CQRS-CONS-001] ADR-0078: sem mudança na conta, Objetivos e Medidas lê a pessoa uma vez só")
     func readsTheAccountOnce() async throws {
         let (client, service) = await AccountBehindTransport.client(accepted: nil)

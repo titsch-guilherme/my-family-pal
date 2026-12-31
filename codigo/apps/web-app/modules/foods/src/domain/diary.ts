@@ -109,6 +109,8 @@ export interface RecipeHit {
   readonly perServing: Macros;
   readonly servings?: number;
   readonly allergens?: readonly string[];
+  /** Diets an ingredient does not fit; only when it is opened (QRY-GetRecipe). */
+  readonly notForDiets?: readonly string[];
   /** Of the whole recipe; only when it is opened (QRY-GetRecipe). */
   readonly ingredients?: readonly (FoodIngredient & { readonly flexible?: boolean })[];
 }

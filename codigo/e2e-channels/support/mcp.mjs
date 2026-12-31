@@ -10,8 +10,11 @@ export const typeSecret = async (field, secret) => {
   });
 };
 
-/** Types the e-mail and password on the sign-in page of the families' pool, which Cognito serves in English. */
-const answerWith = (browser, account) => async (address) => {
+/**
+ * Types the e-mail and password on the sign-in page of the families' pool, which Cognito serves in English, and waits for
+ * `outcome` on the page that comes next.
+ */
+export const answerWith = (browser, account, outcome = CONNECTED) => async (address) => {
   const context = await browser.newContext({ locale: 'en-US' });
   try {
     const page = await context.newPage();
@@ -23,7 +26,7 @@ const answerWith = (browser, account) => async (address) => {
     if (!(await password.isVisible())) await next.click();
     await typeSecret(password, account.password);
     await page.getByRole('button', { name: /^(Sign in|Continue)$/ }).click();
-    await page.getByText(CONNECTED).waitFor();
+    await page.getByText(outcome).first().waitFor();
   } finally {
     await context.close();
   }

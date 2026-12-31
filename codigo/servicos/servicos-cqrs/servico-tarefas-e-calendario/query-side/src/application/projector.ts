@@ -1,9 +1,10 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
 import { applyFamilyEvent, type DocKind } from '@mfp/servico-tarefas-e-calendario-shared';
-import { DirectoryConflictError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
-export type ProjectionOutcome = 'applied' | 'ignored';
+export type ProjectionOutcome = 'applied' | 'skipped' | 'ignored';
 
 const PLANNER = `mfp.${SERVICE_SLUG}.`;
 const FAMILY = 'mfp.family.';
@@ -63,10 +64,12 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
       const stored = await read.getDirectory(familyId);
       const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
+      const isKnown = isDeepStrictEqual(next, stored?.directory);
       try {
-        await read.putDirectory(next, stored?.version);
-        return 'applied';
+        if (!isKnown) await read.putDirectory(next, stored?.version);
+        return isKnown ? 'skipped' : 'applied';
       } catch (error) {
+        if (error instanceof FamilyDeletedError) return 'skipped';
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
       }
     }
