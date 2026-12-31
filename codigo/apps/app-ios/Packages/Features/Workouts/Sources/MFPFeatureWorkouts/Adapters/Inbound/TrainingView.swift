@@ -415,7 +415,8 @@ public struct TrainingView: View {
             dayList(d)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(T.workoutsPlanDays)
-            HStack(spacing: MfpSpace.s2) {
+            // Side by side, a large text would break "Adicionar" in the middle.
+            (largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s2)) : AnyLayout(HStackLayout(spacing: MfpSpace.s2))) {
                 addButton(T.workoutsAddWorkout)
                 // Only while one more day fits in the cycle (RN-SAU-TREINO-010, DIV-2176).
                 if !weekly, d.days.count < PlanRules.maxPositions {
