@@ -117,16 +117,14 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
 
 @Composable
 private fun Greeting(state: AssistantUiState, side: Dp) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = side, end = side, top = 8.dp, bottom = 24.dp)) {
-            stateBanner(state)?.let { banner -> Box(Modifier.padding(bottom = 16.dp)) { banner() } }
-            // The greeting stays in the middle of what the banner leaves, and scrolls when that is less than its height.
-            Spacer(Modifier.weight(1f))
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                MfpEmptyState(stringResource(R.string.assistant_greeting), icon = SPARK, module = MfpModule.Assistente, heading = true)
-            }
-            Spacer(Modifier.weight(1f))
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = side, end = side, top = 8.dp, bottom = 24.dp)) {
+        stateBanner(state)?.let { banner -> Box(Modifier.padding(bottom = 16.dp)) { banner() } }
+        // The greeting stays in the middle of what the banner leaves, and scrolls when that is less than its height.
+        Spacer(Modifier.weight(1f))
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            MfpEmptyState(stringResource(R.string.assistant_greeting), icon = SPARK, module = MfpModule.Assistente, heading = true)
         }
+        Spacer(Modifier.weight(1f))
     }
 }
 

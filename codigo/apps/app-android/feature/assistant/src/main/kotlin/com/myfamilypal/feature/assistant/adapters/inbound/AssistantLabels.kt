@@ -79,7 +79,7 @@ internal fun shortDay(date: LocalDate): String {
 
 @Composable
 @ReadOnlyComposable
-internal fun appLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+internal fun appLocale(): Locale = LocalConfiguration.current.locales[0]
 
 private fun dateOf(text: String): LocalDate? = try {
     LocalDate.parse(text.take(10))
