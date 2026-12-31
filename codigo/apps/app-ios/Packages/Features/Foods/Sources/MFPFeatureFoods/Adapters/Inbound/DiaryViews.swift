@@ -409,7 +409,7 @@ private struct MealBlock: View {
                     .disabled(model.busy)
             }
         } actions: {
-            HStack(spacing: 4) {
+            MfpActionRow(spacing: 4, stackedAlignment: .leading) {
                 MfpButton(T.nutritionAdd, variant: .text, size: .small, glyph: MfpGlyph.add, fullWidth: false) { if model.canChange() { onNavigate(.add(meal: meal)) } }
                 MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, glyph: FoodGlyph.copy, fullWidth: false) { onCopy(meal) }
             }
@@ -509,9 +509,9 @@ struct EditEntryPage: View {
                 if edit.dish != nil { total }
                 if hasQuantity {
                     // 120 pt for how much and the measure beside it (prototype `.sx-qty`).
-                    HStack(alignment: .top, spacing: MfpSpace.s3) {
+                    MfpQuantityRow { width in
                         MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
-                            .frame(width: measures.isEmpty && edit.dish == nil ? nil : 120)
+                            .frame(width: measures.isEmpty && edit.dish == nil ? nil : width)
                         if !measures.isEmpty {
                             PickerField(label: T.nutritionMeasure, value: measureId, options: measureOptions, chevron: false) { picking = .measure }
                         } else if edit.dish != nil {

@@ -10,6 +10,15 @@ name: "registrar um alimento no diário"
 - inputText: ${BUSCA}
 # O alimento pode ser o segundo da lista, atrás do teclado, quando uma receita da família tem o mesmo nome.
 - runFlow: fechar-teclado.yaml
+# No iPhone, com a busca lenta, rolar antes do resultado deixa o alimento debaixo da barra de status, e o toque volta a lista ao topo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ${ALIMENTO}
+          timeout: 10000
+          optional: true
 - scrollUntilVisible:
     element: ${ALIMENTO}
     direction: DOWN

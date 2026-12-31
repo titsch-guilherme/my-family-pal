@@ -29,6 +29,72 @@ struct LargeTextLayoutTests {
         #expect(height(summary(macros: true), .accessibility3) > height(summary(macros: false), .accessibility3) + 20)
     }
 
+    // MARK: The day summary of the Diário (DIV-2394)
+
+    private func day(_ size: DynamicTypeSize, width: CGFloat = 370) -> CGSize {
+        let macros = [(MfpMacroBar.Kind.carbs, "Carboidrato"), (.protein, "Proteína"), (.fat, "Gordura")].map { MfpEnergyMacro($0.0, label: $0.1, text: "163 / 220 g", percent: 50, description: "") }
+        let view = MfpEnergySummary(label: "", progress: 0.5, centerLabel: "Restam", centerValue: "1.100", centerUnit: "kcal",
+                                    sides: (("Consumido", "1.100"), ("Meta", "2.200")), macros: macros)
+        return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
+    }
+
+    @Test(arguments: [DynamicTypeSize.xLarge, .xxxLarge, .accessibility1, .accessibility3, .accessibility5])
+    func theDaySummaryNeverPassesTheEdge(size: DynamicTypeSize) {
+        #expect(day(size).width <= 370)
+    }
+
+    @Test func theSidesAndTheMacrosGoDownWithAnAccessibilityFont() {
+        // The ring, the sides and the three macros one under the other: more than twice the usual height.
+        #expect(day(.accessibility3).height > 2 * day(.large).height)
+    }
+
+    @Test func withoutATargetTheRingStillGrowsWithItsText() {
+        func height(_ size: DynamicTypeSize) -> CGFloat {
+            self.height(MfpEnergySummary(label: "", progress: 0, centerLabel: "Consumido", centerValue: "1.247", centerUnit: "kcal"), size)
+        }
+        #expect(height(.accessibility3) > height(.large) + 40)
+    }
+
+    @Test func theRingGrowsOnlyOverTheUsualSize() {
+        func ring(_ grows: Bool) -> CGFloat {
+            height(MfpRingLayout(side: 112, stroke: 12, grows: grows) { Color.clear; Color.clear.frame(width: 120, height: 90) }, .large)
+        }
+        #expect(ring(false) == 112)
+        #expect(ring(true) == 182)
+    }
+
+    // MARK: "Quantidade" and "Medida"
+
+    @Test func theQuantityAndTheMeasureGoOneBelowTheOtherWithAnAccessibilityFont() {
+        func row(_ size: DynamicTypeSize) -> CGFloat {
+            height(MfpQuantityRow { width in Color.red.frame(width: width, height: 40); Color.blue.frame(height: 40) }, size)
+        }
+        #expect(row(.xxxLarge) == 40)
+        #expect(row(.accessibility1) == 92)
+    }
+
+    // MARK: Buttons side by side
+
+    @Test func theButtonsGoOneBelowTheOtherOnlyWhenTheirLabelsDoNotFit() {
+        func row(_ size: DynamicTypeSize, _ width: CGFloat) -> CGFloat {
+            height(MfpActionRow(spacing: 4) { Text("Adicionar").font(.body).frame(minHeight: 40); Text("Copiar de outro dia").font(.body).frame(minHeight: 40) }, width: width, size)
+        }
+        #expect(row(.large, 370) == 40)
+        #expect(row(.accessibility2, 900) < 60)
+        #expect(row(.accessibility2, 370) > 80)
+    }
+
+    // MARK: The sections of a destination (DIV-2394)
+
+    @Test func theSectionsTakeTheirRowAndStayOnOneLine() {
+        func nav(_ size: DynamicTypeSize) -> CGSize {
+            let view = MfpSectionNav(label: "", sections: [("Diário", true), ("Cardápio", false), ("Receitas", false), ("Alimentos", false)]) { _ in }
+            return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: 370, height: CGFloat.greatestFiniteMagnitude))
+        }
+        #expect(nav(.large).height == 48)
+        #expect(nav(.accessibility3).width <= 370)
+    }
+
     // MARK: The tabs of the guide and the title of a square widget (DIV-2393)
 
     @Test func labelsThatDoNotFitBecomeTabs() {

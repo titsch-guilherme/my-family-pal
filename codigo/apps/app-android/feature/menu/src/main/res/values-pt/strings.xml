@@ -94,6 +94,8 @@
     <string name="menu_without_for">sem %1$s para %2$s</string>
     <string name="menu_diet_for">dieta %1$s para %2$s</string>
     <string name="menu_no_restrictions_at_table">sem restrições à mesa</string>
+    <string name="menu_restrictions_unread">Não foi possível ler as restrições de %1$s.</string>
+    <string name="menu_restrictions_unread_many">Não foi possível ler as restrições de %1$s.</string>
     <string name="menu_draft_banner">Rascunho. Ajuste o que quiser e aprove para a família ver como cardápio da semana.</string>
     <string name="menu_approve">Aprovar</string>
     <string name="menu_protein_not_met_title">Meta de proteína de %1$s não atendida</string>

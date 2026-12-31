@@ -93,6 +93,19 @@ export const pseudonymSecretAccess = (scope: Stack, config: EnvConfig, key: kms.
   };
 };
 
+/** Queue of a worker with its DLQ (5 receives, 14 days): `<id>Queue` and `<id>Dlq`. */
+export const workerQueue = (scope: Stack, id: string, name: string, timeout: number): { queue: sqs.Queue; dlq: sqs.Queue } => {
+  const common = { encryption: sqs.QueueEncryption.SQS_MANAGED, enforceSSL: true };
+  const dlq = new sqs.Queue(scope, `${id}Dlq`, { ...common, queueName: `${name}-dlq`, retentionPeriod: Duration.days(14) });
+  const queue = new sqs.Queue(scope, `${id}Queue`, {
+    ...common,
+    queueName: name,
+    visibilityTimeout: Duration.seconds(6 * timeout),
+    deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
+  });
+  return { queue, dlq };
+};
+
 /** Queue of a projector with its DLQ (5 receives, 14 days), feeding the function with partial batch failures. */
 export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function, name: 'Projector' | 'Timeline' = 'Projector'): { queue: sqs.Queue; dlq: sqs.Queue } => {
   const dlq = new sqs.Queue(scope, `${name}Dlq`, {
@@ -196,6 +209,19 @@ export const subscribe = (
     ruleName: props.ruleName,
     eventBus: props.bus,
     eventPattern: { source: [props.source], detailType: [`mfp.${props.slug}.`, ...(props.early ?? [])].map((prefix) => ({ prefix })) as unknown as string[] },
+    targets: [new targets.SqsQueue(props.queue)],
+  });
+
+/** The same, for a consumer of only some of the events of `source`. */
+export const subscribeTo = (
+  scope: Stack,
+  id: string,
+  props: { ruleName: string; bus: events.IEventBus; source: string; slug: string; types: readonly string[]; queue: sqs.IQueue },
+): events.Rule =>
+  new events.Rule(scope, id, {
+    ruleName: props.ruleName,
+    eventBus: props.bus,
+    eventPattern: { source: [props.source], detailType: props.types.map((type) => ({ prefix: `mfp.${props.slug}.${type}.` })) as unknown as string[] },
     targets: [new targets.SqsQueue(props.queue)],
   });
 

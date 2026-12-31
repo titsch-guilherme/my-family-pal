@@ -10,10 +10,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -27,9 +28,12 @@ import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFieldPlace
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpFieldPlace
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.feature.foods.R
@@ -39,6 +43,7 @@ import com.myfamilypal.feature.foods.domain.FoodRules
 import com.myfamilypal.feature.foods.domain.FormBasis
 import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.Macros
+import kotlinx.coroutines.launch
 
 /** Optional nutrients offered by the form, as in the prototype; on edit, also the ones the food already informs. */
 private val FORM_NUTRIENTS = listOf("fiber", "sugars", "sodium")
@@ -78,9 +83,14 @@ internal fun FoodFormScreen(
     onAddIngredient: () -> Unit,
     onSave: () -> FormField?,
 ) {
-    val focus = remember { FormField.entries.associateWith { FocusRequester() } }
+    val places = remember { FormField.entries.associateWith { MfpFieldPlace() } }
+    val scope = rememberCoroutineScope()
     val mainLabel = stringResource(R.string.common_main_action)
-    val save = { onSave()?.let { field -> runCatching { focus.getValue(field).requestFocus() } } }
+    var attempt by remember { mutableIntStateOf(0) }
+    val save = {
+        attempt++
+        onSave()?.let { field -> scope.launch { places.getValue(field).show() } }
+    }
     FoodsFrame(
         title = stringResource(if (editing) R.string.foods_edit_food else R.string.foods_create_food),
         snackbar = snackbar,
@@ -94,11 +104,11 @@ internal fun FoodFormScreen(
         when (state) {
             Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> FoodsLoadError(null)
-            is Load.Ready -> FormBody(state.value, error, focus, onEdit, onAddIngredient)
+            is Load.Ready -> FormBody(state.value, error, attempt, places, onEdit, onAddIngredient)
         }
     }
     val barcodeTaken = error?.code == "barcode-in-family"
-    LaunchedEffect(barcodeTaken) { if (barcodeTaken) runCatching { focus.getValue(FormField.Barcode).requestFocus() } }
+    LaunchedEffect(barcodeTaken) { if (barcodeTaken) places.getValue(FormField.Barcode).show() }
 }
 
 @Composable
@@ -114,15 +124,15 @@ internal fun errorText(error: FieldError?): String? = when (error) {
 }
 
 @Composable
-private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: Map<FormField, FocusRequester>, onEdit: ((FoodForm) -> FoodForm) -> Unit, onAddIngredient: () -> Unit) {
+private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, attempt: Int, places: Map<FormField, MfpFieldPlace>, onEdit: ((FoodForm) -> FoodForm) -> Unit, onAddIngredient: () -> Unit) {
     val form = c.form
     val errors = c.shownErrors
     val barcodeTaken = error?.code == "barcode-in-family"
     val unit = FoodUnits.label(LocalContext.current.resources, form.liquid)
     val optional = stringResource(R.string.nutrition_optional)
-    fun Modifier.at(field: FormField) = this.focusRequester(focus.getValue(field))
+    fun Modifier.at(field: FormField) = mfpFieldPlace(places.getValue(field))
 
-    if (error != null && !barcodeTaken) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+    if (error != null && !barcodeTaken) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(attempt), tone = MfpTone.Danger)
 
     val name = @Composable {
         MfpField(stringResource(R.string.nutrition_name), form.name, { v -> onEdit { it.copy(name = v) } }, Modifier.at(FormField.Name), error = errorText(errors[FormField.Name]), maxLength = 80)

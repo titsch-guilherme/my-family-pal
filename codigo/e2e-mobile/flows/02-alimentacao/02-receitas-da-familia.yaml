@@ -96,6 +96,10 @@ onFlowComplete:
     env:
       CAMPO: "Modo de preparo"
 - inputText: "Amasse a banana, misture com a aveia e doure."
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 # Campo de várias linhas: no iPhone a tecla de retorno quebra a linha, e o botão fica acima do teclado.
 - runFlow:
     when:
