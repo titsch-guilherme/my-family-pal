@@ -36,6 +36,32 @@ import ViewInspector
         try view.inspect().find(where: { (try? $0.accessibilityLabel().string()) == T.sessionEditSetN(n) && (try? $0.callOnTapGesture()) != nil })
     }
 
+    @Test("[RF-SAU-EXECUCAO-004] C01 O fim do descanso é anunciado ao leitor de tela, uma vez e com a série que vem")
+    func restEndIsAnnounced() async throws {
+        let (w, m, _) = try await pullover()
+        var said: [String] = [], ended = 0
+        m.announce = { said.append($0) }
+        var last = m.restShown
+        #expect(last == 60)
+        // Second by second, as the screen; three more after the end.
+        for _ in 0..<63 {
+            w.clock.advance(1)
+            let v = m.restShown
+            if v != last, m.restChanged(from: last, to: v) { ended += 1 }
+            last = v
+        }
+        #expect(said == ["Descanso acabou: série 2 de Pullover com halter"] && ended == 1)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C02 Pular ou encurtar o descanso não anuncia o fim")
+    func skippedRestIsNotAnnounced() async throws {
+        let (_, m, _) = try await pullover()
+        m.announce = { Issue.record("anunciou \($0)") }
+        #expect(!m.restChanged(from: 60, to: 0))
+        m.skipRest()
+        #expect(m.restShown == nil && !m.restChanged(from: 2, to: m.restShown))
+    }
+
     @Test("[RF-SAU-EXECUCAO-002] C07 Tocar numa série já feita abre a correção dela")
     func correctFromTheRow() async throws {
         let (w, m, i) = try await pullover()

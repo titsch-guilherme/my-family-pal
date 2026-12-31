@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -89,7 +90,7 @@ internal fun CustomizeNavigationScreen(
     LaunchedEffect(shownShortcuts) { picked = shownShortcuts }
     val shortcutsChanged = picked != shownShortcuts
     val arranged = MfpDestination.arrange(draft)
-    val rowHeight = with(LocalDensity.current) { 72.dp.toPx() }
+    val density = LocalDensity.current
 
     var pendingAnnounce by remember { mutableStateOf<MfpDestination?>(null) }
     val announcement = pendingAnnounce?.let { d ->
@@ -121,11 +122,14 @@ internal fun CustomizeNavigationScreen(
                         val downLabel = stringResource(R.string.navigation_move_down, name)
                         var dragged by remember(d) { mutableFloatStateOf(0f) }
                         var dragging by remember(d) { mutableStateOf(false) }
+                        // A larger font makes the row taller: a place is the row and the gap after it, 72 dp at least.
+                        var rowHeight by remember(d) { mutableFloatStateOf(with(density) { 72.dp.toPx() }) }
                         MfpListItem(
                             title = name,
                             meta = if (fixed) stringResource(R.string.navigation_fixed) else null,
                             leading = { MfpListItemIcon(look.icon, module = look.module) },
                             modifier = Modifier
+                                .onSizeChanged { rowHeight = with(density) { maxOf(72.dp.toPx(), it.height + 8.dp.toPx()) } }
                                 .alpha(if (dragging) 0.6f else 1f)
                                 .semantics {
                                     if (!fixed) {

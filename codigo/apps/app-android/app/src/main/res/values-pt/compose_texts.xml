@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a screen reader says of the area outside a sheet: Compose brings "Fechar planilha" (a spreadsheet) in Portuguese. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="close_sheet" tools:override="true">@string/common_close</string>
+</resources>

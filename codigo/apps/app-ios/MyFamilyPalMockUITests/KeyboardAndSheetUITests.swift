@@ -46,6 +46,29 @@ import XCTest
         XCTAssertFalse(action.exists)
     }
 
+    func test_RF_APP_TELA_001_C03_setDuringTheRest() {
+        restInTheWorkout()
+        XCTAssertTrue(app.buttons["Mais 15 segundos"].firstMatch.exists)
+        let field = currentSet
+        field.tap()
+        let top = keyboardTop(), skip = app.buttons["Pular descanso"].firstMatch, log = logOverTheKeyboard
+        XCTAssertTrue(log.waitForExistence(timeout: 4))
+        // One under the other: the set, the rest in one line, without its adjustments, and the action.
+        XCTAssertFalse(app.buttons["Mais 15 segundos"].firstMatch.exists)
+        XCTAssertTrue(hittable(field) && hittable(skip) && hittable(log))
+        XCTAssertLessThanOrEqual(field.frame.maxY, skip.frame.minY)
+        XCTAssertLessThanOrEqual(skip.frame.maxY, log.frame.minY)
+        XCTAssertLessThanOrEqual(log.frame.maxY, top)
+        let time = app.staticTexts.matching(NSPredicate(format: "label MATCHES '0[0-9]:[0-9]{2}'")).firstMatch
+        let before = time.label
+        keep("tela-treino-teclado")
+        expectation(for: NSPredicate(format: "label != %@", before), evaluatedWith: time)
+        waitForExpectations(timeout: 4)
+        log.tap()
+        // The first touch logs it: the next set is the current one.
+        XCTAssertTrue(app.buttons["Registrar série 3"].firstMatch.waitForExistence(timeout: 5))
+    }
+
     func test_RF_APP_TELA_001_C04_nextFieldBehindTheKeyboard() {
         // Calorias rápidas is a page (prototype AdicionarAlimento `caloriasRapidas`): calories first, then the description.
         openQuickCalories()
@@ -177,6 +200,43 @@ import XCTest
         }
         tap("Concluir treino")
         assertFieldAndActionOnItsSide("Nota do treino", action: "Salvar treino")
+    }
+
+    func test_RF_APP_TELA_001_C07_setDuringTheRestOnItsSide() {
+        restInTheWorkout()
+        // The field is chosen upright: on its side, with the keyboard closed, the rest covers the sets (DIV-2417).
+        let field = currentSet
+        scroll(to: field)
+        field.tap()
+        _ = keyboardTop()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        let top = min(keyboardTop(), app.buttons["Registrar série"].firstMatch.frame.minY)
+        settle()
+        XCTAssertGreaterThanOrEqual(field.frame.minY, 0)
+        XCTAssertLessThanOrEqual(field.frame.maxY, top, "a série atrás do teclado")
+        XCTAssertTrue(hittable(field))
+    }
+
+    /// The first set logged, with its rest going on.
+    private func restInTheWorkout() {
+        launch()
+        tab("Saúde")
+        let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        tap("Registrar série")
+        let notNow = app.buttons["Agora não"].firstMatch
+        if notNow.waitForExistence(timeout: 2) { notNow.tap() }
+        XCTAssertTrue(app.buttons["Pular descanso"].firstMatch.waitForExistence(timeout: 5))
+        settle()
+    }
+
+    private var currentSet: XCUIElement { field("Repetições da série 2") }
+    /// The action of the footer, and not the bar of the number pad, which has the same name.
+    private var logOverTheKeyboard: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label == 'Registrar série'")).allElementsBoundByIndex.min { $0.frame.minY < $1.frame.minY }
+            ?? app.buttons["Registrar série"].firstMatch
     }
 
     private func openLibrary() {

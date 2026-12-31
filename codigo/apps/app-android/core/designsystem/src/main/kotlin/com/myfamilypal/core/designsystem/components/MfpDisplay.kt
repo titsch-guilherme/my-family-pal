@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -51,6 +52,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -140,6 +142,8 @@ fun MfpAvatar(
         Text(
             if (placeholder) placeholderText else avatarInitial(name),
             color = if (placeholder) c.textSecondary else fg,
+            // The line may be taller than the circle in a larger font: the initial stays in the middle, and whole.
+            modifier = Modifier.wrapContentSize(unbounded = true),
             fontSize = (diameter.value * 0.4f).sp,
             fontWeight = FontWeight.Bold,
         )
@@ -342,16 +346,21 @@ fun MfpListItem(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading?.invoke()
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        val larger = LocalDensity.current.fontScale > 1f
+        val text = @Composable { place: Modifier -> Column(place, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             seal?.invoke()
             if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) titleColor else c.textDisabled, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // One line at the usual size; in a larger font the name wraps, never cut (ListItem README, "Com fonte grande").
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) titleColor else c.textDisabled, maxLines = if (larger) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
             notice?.invoke()
-        }
-        if (trailing != null || chevron) {
+        } }
+        // In a larger font the badge goes below what it would squeeze (ListItem README); the chevron stays at the end.
+        val apart = larger && trailing != null
+        if (apart) MfpBesideOrBelow(Modifier.weight(1f), { text(Modifier) }, { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { trailing.invoke() } }, belowGap = 6.dp, atStart = true) else text(Modifier.weight(1f))
+        if ((trailing != null && !apart) || chevron) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                trailing?.invoke()
+                if (!apart) trailing?.invoke()
                 if (chevron) Icon(MfpIcons.ChevronRight, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp))
             }
         }

@@ -199,7 +199,10 @@ fun MfpSegmented(
     modifier: Modifier = Modifier,
     inline: Boolean = false,
     label: String? = null,
-) {
+) = MfpTabsWhenCut(label.orEmpty(), items, selected, onSelect, modifier, padding = 32.dp) { Segments(items, selected, onSelect, it, inline, label) }
+
+@Composable
+private fun Segments(items: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier, inline: Boolean, label: String?) {
     val c = MfpTheme.colors
     val container = (if (inline) modifier else modifier.fillMaxWidth())
         .background(c.bgSubtle, CircleShape)

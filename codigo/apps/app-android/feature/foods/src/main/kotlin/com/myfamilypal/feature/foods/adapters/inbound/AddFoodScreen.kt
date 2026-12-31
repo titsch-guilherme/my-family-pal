@@ -17,13 +17,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -58,6 +60,7 @@ import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNutritionFacts
+import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpScannerFrame
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTabs
@@ -110,17 +113,20 @@ internal fun AddFoodScreen(
     val navigator = LocalMfpNavigator.current
     val res = LocalContext.current.resources
     val s = (state as? Load.Ready)?.value
-    var detail by remember { mutableStateOf<Chosen?>(null) }
+    var detail by retain { mutableStateOf<Chosen?>(null) }
     val detailRecipe by vm.detailRecipe.collectAsStateWithLifecycle()
     val opening by vm.opening.collectAsStateWithLifecycle()
     LaunchedEffect(opening, s != null) { if (opening != null && s != null) detail = vm.takeOpening() }
-    var createOpen by remember { mutableStateOf(false) }
-    var quickOpen by remember { mutableStateOf(false) }
-    var discardOpen by remember { mutableStateOf(false) }
+    var createOpen by retain { mutableStateOf(false) }
+    var quickOpen by retain { mutableStateOf(false) }
+    var discardOpen by retain { mutableStateOf(false) }
     val logs by vm.logs.collectAsStateWithLifecycle()
     val scroll = com.myfamilypal.core.navigation.rememberDestinationScrollState()
+    // Drawn again after a rotation, the same log does not close what was opened since.
+    var seenLogs by retain { mutableIntStateOf(0) }
     LaunchedEffect(logs) {
-        if (logs > 0) {
+        if (logs > seenLogs) {
+            seenLogs = logs
             detail = null
             quickOpen = false
             // Back to the top, where the day's summary already counts what was just logged (as the web).
@@ -280,9 +286,9 @@ private fun AddFoodContent(
     MfpField(label = placeholder, value = s.text, onValueChange = vm::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
     FlowRow(Modifier.chipRows(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
-        MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode)
-        MfpFilterChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick, icon = FoodIcons.Flash)
-        if (s.context.canEdit) MfpFilterChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate, icon = MfpGlyphs.Add)
+        MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode, action = true)
+        MfpFilterChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick, icon = FoodIcons.Flash, action = true)
+        if (s.context.canEdit) MfpFilterChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate, icon = MfpGlyphs.Add, action = true)
     }
     if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     val tabs = listOf(
@@ -466,10 +472,10 @@ private fun HowMuchScreen(
         ?: measures.firstOrNull()?.measureId
         ?: ""
     // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
-    var measureId by remember(item.key, FoodUnits.us) { mutableStateOf("") }
+    var measureId by retain(item.key, FoodUnits.us) { mutableStateOf("") }
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
     val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(item.quantity, item.measureId ?: item.measureName))
-    var quantity by remember(item.key, FoodUnits.us) { mutableStateOf(initialText) }
+    var quantity by retain(item.key, FoodUnits.us) { mutableStateOf(initialText) }
     val chosenMeasureId = measureId.ifEmpty { initialMeasure }
     val measure = measures.firstOrNull { it.measureId == chosenMeasureId }
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
@@ -477,7 +483,7 @@ private fun HowMuchScreen(
     val unitValues = if (food != null && measure != null) Chosen.scale(food.per100, measure.baseAmount / 100) else recipe?.perServing ?: item.unitValues
     // The ingredients follow the quantity, with what the person changed (RN-ALI-DIARIO-022).
     val start = remember(recipe, food) { recipe?.let { Dish.of(it) } ?: Dish.of(food?.composition) }
-    var changed by remember(item.key) { mutableStateOf<Dish?>(null) }
+    var changed by retain(item.key) { mutableStateOf<Dish?>(null) }
     fun portion(quantity: Double, measureId: String?) = quantity * (measures.firstOrNull { it.measureId == measureId }?.baseAmount ?: 1.0)
     val kept = changed ?: start?.let { if (item.ingredientAmounts.isEmpty()) it else it.at(portion(item.quantity, initialMeasure)).withAmounts(item.ingredientAmounts) }
     val dish = if (q == null) kept else kept?.at(portion(q, chosenMeasureId))
@@ -501,7 +507,9 @@ private fun HowMuchScreen(
             measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
         )
     }
-    val latest by rememberUpdatedState { if (q == null) null else next() }
+    // Kept when the device turns: a "Registrar" already waiting reads what the new screen has, and not what the old one had.
+    var latest by retain { mutableStateOf({ null as Chosen? }) }
+    latest = { if (q == null) null else next() }
     val register = { onRegister(next()) { latest() } }
     // Why each allergen is avoided: "Contém leite: atenção à intolerância à lactose de Guilherme" (as the food detail).
     val warnings = if (avoids != null && conflict != null) RestrictionFormat.reasons(LocalContext.current.resources, avoids, conflict, memberName) else emptyList()
@@ -536,7 +544,13 @@ private fun HowMuchScreen(
         dock = {
             MfpActionDock(nutri = true) {
                 val choose = @Composable { MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, style = MfpButtonStyle.Outline, large = true, enabled = q != null) }
-                if (mfpCompactWindow()) {
+                if (mfpCompactWindow() && LocalDensity.current.fontScale > 1f) {
+                    // In a larger font, Registrar goes below when its word would not fit beside Escolher.
+                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        choose()
+                        MfpButton(stringResource(R.string.nutrition_log), register, Modifier.weight(1f), large = true, enabled = q != null, busy = busy)
+                    }
+                } else if (mfpCompactWindow()) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         choose()
                         MfpButton(stringResource(R.string.nutrition_log), register, Modifier.weight(1f), large = true, enabled = q != null, busy = busy)
@@ -580,33 +594,25 @@ private fun HowMuchScreen(
             )
         }
         if (recipeConflict == null) warnings.forEach { MfpBanner(it, tone = MfpTone.Warning) }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val howMuch = stringResource(R.string.add_food_how_much)
+        val measureLabel = stringResource(R.string.nutrition_measure)
+        val (chosenOption, options) = if (measures.isNotEmpty()) {
+            chosenMeasureId to measures.map { it.measureId to DiaryFormat.measureOption(res, it, liquid) }
+        } else {
+            "one" to listOf("one" to DiaryFormat.measureLabel(res, item.measureName, 1.0))
+        }
+        MfpShortFieldRow(howMuch to null, measureLabel to options.firstOrNull { it.first == chosenOption }?.second, narrow = { short ->
             MfpField(
-                label = stringResource(R.string.add_food_how_much),
+                label = howMuch,
                 value = quantity,
                 onValueChange = { quantity = it },
-                modifier = Modifier.width(120.dp),
+                modifier = short,
                 kind = MfpFieldKind.Decimal,
                 error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
             )
-            Box(Modifier.weight(1f)) {
-                if (measures.isNotEmpty()) {
-                    PickerField(
-                        label = stringResource(R.string.nutrition_measure),
-                        value = chosenMeasureId,
-                        options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, liquid) },
-                        onPick = { measureId = it },
-                    )
-                } else {
-                    PickerField(
-                        label = stringResource(R.string.nutrition_measure),
-                        value = "one",
-                        options = listOf("one" to DiaryFormat.measureLabel(res, item.measureName, 1.0)),
-                        onPick = {},
-                    )
-                }
-            }
-        }
+        }, wide = { rest ->
+            PickerField(measureLabel, chosenOption, options, onPick = { if (measures.isNotEmpty()) measureId = it }, rest)
+        })
         if (dish != null) DishIngredients(dish, { changed = it })
         val caloriesLabel = stringResource(R.string.nutrition_calories)
         Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
@@ -647,12 +653,12 @@ private fun HowMuchScreen(
  */
 @Composable
 private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onLog: (LogItem.Quick) -> Unit, onClose: () -> Unit) {
-    var name by remember { mutableStateOf("") }
-    var kcalText by remember { mutableStateOf("") }
-    var carbs by remember { mutableStateOf("") }
-    var protein by remember { mutableStateOf("") }
-    var fat by remember { mutableStateOf("") }
-    var tried by remember { mutableStateOf(false) }
+    var name by retain { mutableStateOf("") }
+    var kcalText by retain { mutableStateOf("") }
+    var carbs by retain { mutableStateOf("") }
+    var protein by retain { mutableStateOf("") }
+    var fat by retain { mutableStateOf("") }
+    var tried by retain { mutableStateOf(false) }
     fun number(text: String): Double? = if (text.isBlank()) null else typedNumber(text).toDoubleOrNull() ?: Double.NaN
     val k = number(kcalText)
     val kcalOk = k != null && !k.isNaN() && k == Math.floor(k) && k >= 1 && k <= 5000

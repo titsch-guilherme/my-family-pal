@@ -208,6 +208,7 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let trailing: Trailing
     private var seal: String?
     private var notice: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// A success seal over the title ("Melhor para o dia").
     public func seal(_ text: String?) -> Self { var c = self; c.seal = text; return c }
@@ -224,33 +225,27 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     }
 
     public var body: some View {
+        // In a larger font the name wraps, never cut, and `trailing` goes below what it would squeeze (README, "Com fonte
+        // grande"); the chevron stays at the end. At the usual size nothing changes.
+        let larger = typeSize > .large
         let row = HStack(spacing: MfpSpace.s3) {
             leading
-            VStack(alignment: .leading, spacing: 2) {
-                if let seal { MfpBadge(seal, tone: .success).padding(.bottom, 4) }
-                if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
-                // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
-                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(1)
-                    .mfpLineHeight(seal == nil && notice == nil ? MfpFont.sansNaturalLineHeight : 1.3, size: 16)
-                // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
-                if let meta {
-                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
-                        .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+            if larger, showsTrailing {
+                MfpBesideOrBelow(gap: MfpSpace.s3, belowGap: 6) {
+                    content(titleLines: nil)
+                    HStack(spacing: MfpSpace.s2) { trailing }
+                    words(title, MfpFont.sans(16, .body, .bold))
+                    words(shownMeta ?? "", MfpFont.meta)
                 }
-                if let notice {
-                    HStack(alignment: .top, spacing: 6) {
-                        MfpStrokeIcon("M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z", size: 16, lineWidth: 1.33)
-                        Text(notice).font(MfpFont.sans(13, .footnote, .medium)).mfpLineHeight(1.35, size: 13).fixedSize(horizontal: false, vertical: true)
-                    }
-                    .foregroundStyle(MfpColor.warningFg).padding(.top, 4)
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
+                // aqui somava um terceiro vão e quebrava metas que cabem no protótipo ("Conta Google · Administrador").
+                content(titleLines: larger ? nil : 1).frame(maxWidth: .infinity, alignment: .leading)
             }
-            // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
-            // aqui somava um terceiro vão e quebrava metas que cabem no protótipo ("Conta Google · Administrador").
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if showsTrailing || chevron {
+            if larger ? chevron : (showsTrailing || chevron) {
                 HStack(spacing: MfpSpace.s2) {
-                    trailing
+                    if !larger { trailing }
                     if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
                 }
             }
@@ -274,6 +269,75 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                         .strokeBorder(selected ? MfpColor.borderFocus : MfpColor.borderDefault, lineWidth: selected ? 2 : 1)
                 }
         }
+    }
+
+    /// mfp-list-item__meta: o separador " · " quebra depois do ponto, como no navegador.
+    private var shownMeta: String? { meta?.replacingOccurrences(of: " · ", with: "\u{00A0}· ") }
+
+    private func content(titleLines: Int?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let seal { MfpBadge(seal, tone: .success).padding(.bottom, 4) }
+            if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
+            // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
+            Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(titleLines)
+                .mfpLineHeight(seal == nil && notice == nil ? MfpFont.sansNaturalLineHeight : 1.3, size: 16)
+            // mfp-list-item__meta 13/1.4.
+            if let shownMeta {
+                Text(shownMeta).font(MfpFont.meta)
+                    .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+            }
+            if let notice {
+                HStack(alignment: .top, spacing: 6) {
+                    MfpStrokeIcon("M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z", size: 16, lineWidth: 1.33)
+                    Text(notice).font(MfpFont.sans(13, .footnote, .medium)).mfpLineHeight(1.35, size: 13).fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(MfpColor.warningFg).padding(.top, 4)
+            }
+        }
+    }
+
+    /// Only measured: as wide as the widest piece of the text that no line can break ("Google ·" is one).
+    private func words(_ text: String, _ font: Font) -> some View {
+        VStack(spacing: 0) {
+            ForEach(Array(text.split(separator: " ").enumerated()), id: \.offset) { Text($0.element).font(font).lineLimit(1) }
+        }
+        .hidden().accessibilityHidden(true)
+    }
+}
+
+/// The text and what ends its row: side by side while the text keeps half of the width and its widest words (the subviews
+/// after the second, never seen); otherwise the second goes below the text.
+struct MfpBesideOrBelow: Layout {
+    let gap: CGFloat
+    let belowGap: CGFloat
+
+    private struct Plan { var below = false; var text = CGSize.zero; var end = CGSize.zero; var height: CGFloat = 0 }
+
+    private func plan(_ width: CGFloat, _ subviews: Subviews) -> Plan {
+        let ideal = subviews[1].sizeThatFits(.unspecified)
+        guard ideal.width > 0 else {
+            let text = subviews[0].sizeThatFits(ProposedViewSize(width: width, height: nil))
+            return Plan(text: text, height: text.height)
+        }
+        let left = width - gap - ideal.width
+        let below = left < width / 2 || subviews.dropFirst(2).contains { $0.sizeThatFits(.unspecified).width > left }
+        let text = subviews[0].sizeThatFits(ProposedViewSize(width: below ? width : left, height: nil))
+        let end = below ? subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil)) : ideal
+        return Plan(below: below, text: text, end: end, height: below ? text.height + belowGap + end.height : max(text.height, end.height))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let end = subviews[1].sizeThatFits(.unspecified).width
+        let width = proposal.width ?? subviews[0].sizeThatFits(.unspecified).width + (end > 0 ? gap + end : 0)
+        return CGSize(width: width, height: plan(width, subviews).height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let p = plan(bounds.width, subviews)
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: p.below ? bounds.minY : bounds.midY - p.text.height / 2), proposal: ProposedViewSize(width: p.text.width, height: nil))
+        let x = p.below ? bounds.minX : bounds.maxX - p.end.width
+        subviews[1].place(at: CGPoint(x: x, y: p.below ? bounds.maxY - p.end.height : bounds.midY - p.end.height / 2), proposal: ProposedViewSize(p.end))
+        for word in subviews.dropFirst(2) { word.place(at: bounds.origin, proposal: .zero) }
     }
 }
 

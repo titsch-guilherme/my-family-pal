@@ -92,7 +92,7 @@ public struct SavedSummaryView: View {
                     MfpCheckbox(T.summarySaveAsNew, isOn: $model.saveAsNew, description: T.summarySaveAsNewHelp)
                     if model.saveAsNew { MfpField(T.workoutsWorkoutName, text: $model.newWorkoutName, maxLength: 60) }
                 } else {
-                    if model.offersUpdate { MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: Self.lines(s)) }
+                    if model.offersUpdate { MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: s.changes.flatMap { Self.lines($0, workoutName: s.workoutName) }) }
                     if model.offersLoads { MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads) }
                 }
             }
@@ -102,9 +102,8 @@ public struct SavedSummaryView: View {
     }
 
     /// Uma linha por mudança com nome: trocas, descansos e supersets.
-    static func lines(_ s: SavedSession) -> String? {
-        guard let c = s.changes else { return nil }
-        let all = c.swaps.map { T.summaryUpdateWorkoutHelp($0.from, $0.to, s.workoutName ?? "") }
+    static func lines(_ c: SavedChanges, workoutName: String?) -> String? {
+        let all = c.swaps.map { T.summaryUpdateWorkoutHelp($0.from, $0.to, workoutName ?? "") }
             + c.rests.map { T.healthJoinDot($0.exercise, T.sessionRestChip(Fmt.clock($0.seconds))) }
             + c.supersets.map { T.healthJoinDot(T.workoutsSuperset, Fmt.list($0)) }
         return all.isEmpty ? nil : all.joined(separator: "\n")
