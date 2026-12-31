@@ -6,6 +6,8 @@ tags:
 ---
 # ExecucaoTreino · segundoPlano (ADR-0039): registrar uma série, sair do app durante o descanso e abrir a central de
 # notificações: a notificação fixa "Treino em andamento" com o exercício, a série, a contagem e "Pular descanso"/"+15 s".
+# O app de dev com um treino aberto deixa a própria notificação "Treino em andamento" na central: ela sai com ele.
+- stopApp: com.myfamilypal.app.dev
 - runFlow: ../../subflows/entrar.yaml
 # Um aviso "não está respondendo" de outro app do emulador não faz parte do fluxo.
 - runFlow:

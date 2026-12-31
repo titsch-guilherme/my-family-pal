@@ -3,6 +3,8 @@ package com.myfamilypal.feature.goals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.domain.GoalStatus
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -10,6 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 
 /**
  * RF-SAU-OBJETIVO-006, mocked layer (DEC-261): deleting a goal, drawn over the in-memory service in Portuguese on a phone. The rules alone
@@ -47,5 +50,18 @@ class RfSauObjetivo006ScreenTest {
         app.tap("Entendo que os 10 registros serão apagados")
         app.tap("Excluir")
         assertTrue(app.state.goals.none { it.id == "g-weight" })
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) C02 Objetivo com histórico - the system back gives up without deleting or archiving`() {
+        val app = HealthScreens(compose)
+        app.goal("g-weight")
+        app.tap("Mais ações")
+        app.tap("Excluir")
+        app.sees("Excluir “Chegar a 78 kg”?")
+        compose.runOnIdle { @Suppress("DEPRECATION") ShadowDialog.getShownDialogs().last { it.isShowing }.onBackPressed() }
+        compose.waitForIdle()
+        app.doesNotSee("Excluir “Chegar a 78 kg”?")
+        assertEquals(GoalStatus.Active, app.state.goals.single { it.id == "g-weight" }.status)
     }
 }
