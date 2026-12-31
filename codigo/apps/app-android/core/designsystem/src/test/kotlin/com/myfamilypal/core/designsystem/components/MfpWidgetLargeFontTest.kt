@@ -85,6 +85,10 @@ class MfpWidgetLargeFontTest {
         val (head, value) = listOf("Dia completo", "3 de 5").map { text(it).getUnclippedBoundsInRoot() }
         assertTrue("the head is above the value", value.top > head.bottom)
         assertEquals(box("day").left + 17.dp + 72.dp + 16.dp, value.left)
+        // Without a head, as when it fails: the ring still beside the text, from the top of the card.
+        val alone = text("6 dias").getUnclippedBoundsInRoot()
+        assertEquals(box("streak").left + 17.dp + 72.dp + 16.dp, alone.left)
+        assertTrue("nothing above the ring and the text", (alone.top + alone.bottom) / 2 < box("streak").top + 17.dp + maxOf(72.dp, alone.bottom - alone.top))
     }
 
     @Test
