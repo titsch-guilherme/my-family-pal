@@ -234,6 +234,18 @@ describe('[RF-TAR-AGENDA-004] Manter as agendas atualizadas', () => {
     expect(found.some((e) => !e.when.allDay && e.when.start.startsWith('2026-12-24'))).toBe(true);
   });
 
+  it('a long text in an event of every day is read once, not once per day', async () => {
+    const t = await setup();
+    const long = `DESCRIPTION:${'<b>a\\n</b>'.repeat(200_000)}`;
+    t.pages[SCHOOL] = { body: calendar(event('1', 'Aula', '20261201', ['RRULE:FREQ=DAILY']).replace(/DESCRIPTION:.*/, () => long)) };
+    const started = performance.now();
+    const found = await t.shown(await t.id());
+    expect(found.length).toBeGreaterThan(300);
+    expect(found.every((e) => e.notes?.length === 8000)).toBe(true);
+    // It took more than 30 seconds, and more memory than the function has.
+    expect(performance.now() - started).toBeLessThan(4000);
+  });
+
   it('a choice that changes while the calendar is read is followed', async () => {
     const t = await setup();
     const id = await t.id();

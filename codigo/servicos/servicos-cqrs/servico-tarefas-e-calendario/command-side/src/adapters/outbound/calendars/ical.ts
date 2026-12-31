@@ -194,6 +194,14 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
   const list = (event: Component, name: string): Written[] => all(event, name).flatMap((prop) => prop.value.split(',').flatMap((value) => written(prop, value.split('/')[0]) ?? []));
   const [low, high] = [Date.parse(`${from}T00:00:00Z`), Date.parse(`${to}T00:00:00Z`) + DAY - 1];
 
+  /** Once per event, not per day of it: a long text in an event that repeats would be read hundreds of times. */
+  const texts = new Map<Component, Pick<SourceEvent, 'title' | 'location' | 'notes'>>();
+  const textsOf = (event: Component) => {
+    const found = texts.get(event) ?? { title: textOf(event, 'SUMMARY'), location: textOf(event, 'LOCATION'), notes: textOf(event, 'DESCRIPTION') };
+    texts.set(event, found);
+    return found;
+  };
+
   /** The event moved to start at a time, if it touches the period. */
   const at = (event: Component, uid: string, start: Written, wall: number, recurrence: string | null): SourceEvent[] => {
     const own = written(one(event, 'DTSTART')) ?? start;
@@ -213,7 +221,7 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
       if (instant + Math.max(0, length) < low - DAY || instant > high + DAY) return [];
       when = { allDay: false, start: iso(instant), end: length > 0 ? iso(Math.min(LAST, instant + length)) : null };
     }
-    return [{ key: `${uid}\n${recurrence ?? ''}`, title: textOf(event, 'SUMMARY'), when, location: textOf(event, 'LOCATION'), notes: textOf(event, 'DESCRIPTION'), recurring: recurrence !== null }];
+    return [{ key: `${uid}\n${recurrence ?? ''}`, ...textsOf(event), when, recurring: recurrence !== null }];
   };
 
   const byUid = new Map<string, Component[]>();

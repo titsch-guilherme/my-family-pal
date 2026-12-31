@@ -62,14 +62,26 @@ interface Copied {
   readonly digest: string;
 }
 
-const cut = (text: string | null, most: number): string | null => {
-  const plain = plainText(text);
-  return plain && plain.length > most ? `${plain.slice(0, most - 1)}…` : plain;
+type Cut = (text: string | null) => string | null;
+
+/** Each text is cleaned and cut once: every day of an event that repeats has the same one, and it may be long. */
+const cutter = (most: number): Cut => {
+  const done = new Map<string | null, string | null>();
+  return (text) => {
+    let short = done.get(text);
+    if (short === undefined) {
+      const plain = plainText(text);
+      short = plain && plain.length > most ? `${plain.slice(0, most - 1)}…` : plain;
+      done.set(text, short);
+    }
+    return short;
+  };
 };
+const cutters = () => ({ title: cutter(LIMITS.title), location: cutter(LIMITS.location), notes: cutter(LIMITS.notes) });
 
 /** What the copy keeps: with "Busy only" the text is thrown away before anything is written (RN-TAR-AGENDA-007). */
-const copied = ({ key, title, when, location, notes, recurring }: SourceEvent, detail: CalendarDetail): Copied => {
-  const text = detail === 'full' ? { title: cut(title, LIMITS.title), location: cut(location, LIMITS.location), notes: cut(notes, LIMITS.notes) } : { title: null, location: null, notes: null };
+const copied = ({ key, title, when, location, notes, recurring }: SourceEvent, detail: CalendarDetail, cut: ReturnType<typeof cutters>): Copied => {
+  const text = detail === 'full' ? { title: cut.title(title), location: cut.location(location), notes: cut.notes(notes) } : { title: null, location: null, notes: null };
   const event = { id: '', ...text, when, recurring };
   return { sk: copySk(when, hash(key, 20)), event, digest: hash(JSON.stringify(event), 16) };
 };
@@ -112,7 +124,8 @@ export const createCalendarSync = ({ repo, copy, sources, cipher, clock, ids, sy
   const write = async (ref: CopyRef, answer: SourceAnswer, detail: CalendarDetail, everything: boolean): Promise<{ readonly added: number; readonly updated: number; readonly removed: number }> => {
     if (answer.kind === 'same' || (answer.kind === 'changes' && answer.changed.length + answer.removed.length === 0)) return { added: 0, updated: 0, removed: 0 };
     const source = answer.kind === 'all' ? [...answer.events].sort((a, b) => (startOf(a) < startOf(b) ? -1 : 1)).slice(0, MAX_COPIED) : answer.changed;
-    const next = new Map(source.map((event) => copied(event, detail)).map((c) => [c.sk, c]));
+    const cut = cutters();
+    const next = new Map(source.map((event) => copied(event, detail, cut)).map((c) => [c.sk, c]));
     const before = await copy.digests(ref);
     const puts = [...next.values()].filter(({ sk, digest }) => everything || before.get(sk) !== digest);
     // In an answer with only the changes, an event that went to another day leaves the day it was on.
