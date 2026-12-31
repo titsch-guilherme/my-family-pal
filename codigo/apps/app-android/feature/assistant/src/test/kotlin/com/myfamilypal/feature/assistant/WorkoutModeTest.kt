@@ -2,6 +2,7 @@ package com.myfamilypal.feature.assistant
 
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -211,6 +212,25 @@ class WorkoutModeTest {
         app.dictation.ends()
         app.settle()
         assertEquals("fiz dez com trinta", app.requests.single().text)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-015) C03 Parar de ouvir no modo treino deixa o texto para revisar`() {
+        val app = training(dictation = ScriptedDictation(isSupported = true))
+        app.tap("Ditar")
+        app.dictation.hears("fiz dez com trinta")
+        app.settle()
+        app.tap("Parar de ouvir")
+        app.dictation.ends()
+        app.settle()
+        assertEquals(emptyList(), app.requests)
+        app.field.assertTextEquals("fiz dez com trinta")
+        // The next one ends by itself, and goes.
+        app.tap("Ditar")
+        app.dictation.hears("quilos")
+        app.dictation.ends()
+        app.settle()
+        assertEquals("fiz dez com trinta quilos", app.requests.single().text)
     }
 
     @Test

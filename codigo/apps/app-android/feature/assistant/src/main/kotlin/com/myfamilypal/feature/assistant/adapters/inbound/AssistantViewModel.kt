@@ -163,7 +163,10 @@ class AssistantViewModel(
 
     /** The touch being answered: how to stop it. Whatever comes from an older one is ignored. */
     private var hearing: Hearing? = null
-    private class Hearing { var stop: () -> Unit = {} }
+    private class Hearing {
+        var stop: () -> Unit = {}
+        var isStoppedByTouch = false
+    }
 
     val uiState: StateFlow<AssistantUiState> = combine(talk.conversation, own, connectivity.online, coach.current, ::stateOf)
         .stateIn(viewModelScope, SharingStarted.Eagerly, stateOf(talk.conversation.value, own.value, connectivity.online.value, coach.current.value))
@@ -297,7 +300,8 @@ class AssistantViewModel(
                 if (hearing === mine) {
                     hearing = null
                     // With the hands on the weights, the end of the speech is the touch on "Enviar" (RN-IA-CONVERSA-020).
-                    if (reason == DictationEnd.Ended && text != before && coach.current.value.isWorkoutMode) send(text.trim())
+                    // Who touches "Parar de ouvir" wants to review it first.
+                    if (reason == DictationEnd.Ended && !mine.isStoppedByTouch && text != before && coach.current.value.isWorkoutMode) send(text.trim())
                     own.value = own.value.copy(
                         dictation = when (reason) {
                             DictationEnd.Denied -> DictationState.Denied
@@ -312,7 +316,9 @@ class AssistantViewModel(
 
     /** "Parar de ouvir": what was already said still comes, and the end is told by the device. */
     fun stopDictation() {
-        hearing?.stop?.invoke()
+        val mine = hearing ?: return
+        mine.isStoppedByTouch = true
+        mine.stop()
     }
 
     /** Nothing said from here on reaches the field. */
