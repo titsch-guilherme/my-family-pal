@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -38,6 +39,7 @@ import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.rememberMfpChoice
@@ -132,9 +134,9 @@ internal fun EditEntryScreen(
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
     val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(entry.quantity ?: 1.0, entry.measureId ?: entry.measureName))
     // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
-    var quantity by remember(entry.entryId, FoodUnits.us) { mutableStateOf(initialText) }
-    var measureId by remember(entry.entryId, FoodUnits.us) { mutableStateOf(entry.measureId.orEmpty()) }
-    var meal by remember(entry.entryId) { mutableStateOf(entry.meal) }
+    var quantity by retain(entry.entryId, FoodUnits.us) { mutableStateOf(initialText) }
+    var measureId by retain(entry.entryId, FoodUnits.us) { mutableStateOf(entry.measureId.orEmpty()) }
+    var meal by retain(entry.entryId) { mutableStateOf(entry.meal) }
     val hasQuantity = entry.kind != EntryKind.Quick
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
     val untouched = quantity == initialText && measureId == entry.measureId.orEmpty()
@@ -144,7 +146,7 @@ internal fun EditEntryScreen(
     val measure = measures.firstOrNull { it.measureId == measureId }
     // The ingredients of a dish follow the quantity, and each one can be changed (RN-ALI-DIARIO-022).
     val start = remember(entry) { entry.ingredients?.let { Dish(entry.baseAmount ?: entry.quantity ?: 1.0, it) } }
-    var changed by remember(entry.entryId) { mutableStateOf<Dish?>(null) }
+    var changed by retain(entry.entryId) { mutableStateOf<Dish?>(null) }
     val dish = (changed ?: start)?.let { kept ->
         when {
             q == null || start == null -> kept
@@ -187,32 +189,27 @@ internal fun EditEntryScreen(
             if (dish != null) Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) { BigCalories(values.kcal) }
             if (hasQuantity) {
                 // .mfp-nutri-qty: the quantity 120 dp wide, the measure takes the rest.
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val quantityLabel = stringResource(R.string.diary_quantity)
+                val measureLabel = stringResource(R.string.nutrition_measure)
+                val quantityField = @Composable { m: Modifier ->
                     MfpField(
-                        label = stringResource(R.string.diary_quantity),
+                        label = quantityLabel,
                         value = quantity,
                         onValueChange = { quantity = it },
                         kind = MfpFieldKind.Decimal,
                         error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
-                        modifier = if (measures.isNotEmpty() || dish != null) Modifier.width(120.dp) else Modifier.weight(1f),
+                        modifier = m,
                     )
-                    if (measures.isNotEmpty()) {
-                        PickerField(
-                            label = stringResource(R.string.nutrition_measure),
-                            value = measureId,
-                            options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, foodOfEntry!!.liquid) },
-                            onPick = { measureId = it },
-                            modifier = Modifier.weight(1f),
-                        )
-                    } else if (dish != null) {
-                        PickerField(
-                            label = stringResource(R.string.nutrition_measure),
-                            value = ONE,
-                            options = listOf(ONE to DiaryFormat.measureLabel(res, entry.measureName, 1.0)),
-                            onPick = {},
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
+                }
+                val (chosen, options) = if (measures.isNotEmpty()) {
+                    measureId to measures.map { it.measureId to DiaryFormat.measureOption(res, it, foodOfEntry!!.liquid) }
+                } else {
+                    ONE to listOf(ONE to DiaryFormat.measureLabel(res, entry.measureName, 1.0))
+                }
+                if (measures.isEmpty() && dish == null) quantityField(Modifier) else {
+                    MfpShortFieldRow(quantityLabel to null, measureLabel to options.firstOrNull { it.first == chosen }?.second, narrow = quantityField, wide = { rest ->
+                        PickerField(measureLabel, chosen, options, onPick = { if (measures.isNotEmpty()) measureId = it }, rest)
+                    })
                 }
             }
             PickerField(
@@ -248,10 +245,10 @@ internal fun CopyMealSheet(
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
-    var other by remember { mutableStateOf(false) }
-    var otherDate by remember { mutableStateOf(day.date.minusDays(1)) }
-    var otherMeal by remember { mutableStateOf(toMeal) }
-    var picking by remember { mutableStateOf(false) }
+    var other by retain { mutableStateOf(false) }
+    var otherDate by retain { mutableStateOf(day.date.minusDays(1)) }
+    var otherMeal by retain { mutableStateOf(toMeal) }
+    var picking by retain { mutableStateOf(false) }
     val mealLower = FoodsFormat.lower(DiaryFormat.mealName(res, toMeal))
     val title = if (day.date == day.today) stringResource(R.string.diary_copy_to_title, mealLower) else "${stringResource(R.string.diary_copy_meal_from_other_day)} · ${DiaryFormat.mealName(res, toMeal)}"
     MfpSheet(onDismiss = onClose, title = title, closeLabel = stringResource(R.string.common_close), busy = busy) {

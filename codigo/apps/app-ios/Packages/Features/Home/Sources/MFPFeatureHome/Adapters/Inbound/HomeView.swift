@@ -229,7 +229,8 @@ private struct HomeBody: View {
                         MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, color: MfpColor.textOnBrand)
                             .accessibilityAddTraits(.isHeader)
                     }
-                    HStack(spacing: MfpSpace.s2) {
+                    // Side by side while both fit; with a large font "Dispensar" goes to the next line (DIV-2392).
+                    MfpCluster(spacing: MfpSpace.s2) {
                         MfpButton(action, variant: .onBrandSecondary, fullWidth: false) {
                             if familyData { changingFamilyData(route) } else { actions.navigate(route) }
                         }

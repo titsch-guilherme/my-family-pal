@@ -68,11 +68,13 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.cssLineBox
+import kotlin.math.hypot
 
 // Components of the nutrition screens (module 02): FoodItem, FoodBadge, MacroSplit, NutritionFacts, Fab, EnergySummary,
 // EnergySummaryCompact, MealLog, MealCard, Chip and SegmentedControl (filter variant). Measures from
@@ -451,28 +453,71 @@ fun MfpEnergySummary(
     ) {
         val narrow = maxWidth + 32.dp <= 360.dp
         val value = if (sides == null) 0f else if (over) 1f else progress.coerceIn(0f, 1f)
+        val centerStyles = Triple(sans(12f, 1.3f, FontWeight.SemiBold).copy(letterSpacing = 0.72.sp), display(if (narrow) 26f else 34f, 1.05f), sans(12f, 1.3f, FontWeight.Medium))
+        // In a larger font the ring grows with its center, the sides go below it and the macros one below the other, only
+        // when they no longer fit (adaptatividade, "Fonte em 200 %": nothing cut, nothing over another).
+        val density = LocalDensity.current
+        val larger = density.fontScale > 1f
+        val measurer = rememberTextMeasurer()
+        fun width(text: String, style: TextStyle) = with(density) { measurer.measure(text, style, maxLines = 1).size.width.toDp() }
+        fun height(text: String, style: TextStyle) = with(density) { measurer.measure(text, style, maxLines = 1).size.height.toDp() }
+        val ringSize = (if (narrow) 112.dp else 148.dp).let { usual ->
+            if (!larger) usual else {
+                val texts = listOf(centerLabel.uppercase() to centerStyles.first, centerValue to centerStyles.second, centerUnit to centerStyles.third)
+                val wide = texts.maxOf { (text, style) -> width(text, style) }
+                val tall = texts.fold(2.dp) { sum, (text, style) -> sum + height(text, style) }
+                // The corners of the center touch the inside of the ring (12 dp thick), with 4 dp around it.
+                hypot(wide.value, tall.value).dp.plus(32.dp).coerceIn(usual, maxOf(usual, maxWidth))
+            }
+        }
+        val word = sideWord()
+        val number = sideNumber(narrow)
+        val sidesBelow = larger && sides != null && sides.toList().any { (name, amount) ->
+            maxOf(width(name, word), width(amount, number)) > (maxWidth - ringSize - 24.dp) / 2
+        }
+        val macroGap = if (narrow) 6.dp else 8.dp
+        val macroPadding = if (narrow) 8.dp else 10.dp
+        val macroLabel = sans(13f, 1.3f, FontWeight.Medium)
+        val macrosBelow = larger && macros.any { width(it.label, macroLabel) > (maxWidth - macroGap * (macros.size - 1)) / macros.size - macroPadding * 2 }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Side(sides?.first, narrow, Modifier.weight(1f))
-                val ringSize = if (narrow) 112.dp else 148.dp
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = if (sidesBelow) Arrangement.Center else Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (!sidesBelow) Side(sides?.first, narrow, Modifier.weight(1f))
                 Box(Modifier.size(ringSize).then(if (ringLabel != null) Modifier.semantics { contentDescription = ringLabel; role = Role.Image } else Modifier), contentAlignment = Alignment.Center) {
                     EnergyRing(value, c.progressTrack, 12.dp, ringSize)
                     // The center is read as one phrase ("Restam 953 kcal"): the uppercase label would be spelled out.
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clearAndSetSemantics { contentDescription = "$centerLabel $centerValue $centerUnit" }) {
-                        Text(centerLabel.uppercase(), style = sans(12f, 1.3f, FontWeight.SemiBold).copy(letterSpacing = 0.72.sp), color = c.moduleAlimentacaoFg)
-                        Text(centerValue, style = display(if (narrow) 26f else 34f, 1.05f), color = c.textPrimary)
-                        Text(centerUnit, style = sans(12f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, modifier = Modifier.padding(top = 2.dp))
+                        Text(centerLabel.uppercase(), style = centerStyles.first, color = c.moduleAlimentacaoFg)
+                        Text(centerValue, style = centerStyles.second, color = c.textPrimary)
+                        Text(centerUnit, style = centerStyles.third, color = c.moduleAlimentacaoFg, modifier = Modifier.padding(top = 2.dp))
                     }
                 }
-                Side(sides?.second, narrow, Modifier.weight(1f))
+                if (!sidesBelow) Side(sides?.second, narrow, Modifier.weight(1f))
             }
-            if (macros.isNotEmpty()) {
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp)) {
+            if (sidesBelow) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Side(sides.first, narrow, Modifier.weight(1f))
+                    Side(sides.second, narrow, Modifier.weight(1f))
+                }
+            }
+            if (macrosBelow) {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(macroGap)) {
+                    macros.forEach { m ->
+                        Column(Modifier.fillMaxWidth().background(c.bgSurface, RoundedCornerShape(12.dp)).padding(macroPadding)) {
+                            FlowRow(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(m.label, style = macroLabel, color = c.textSecondary, modifier = Modifier.padding(end = 8.dp))
+                                Text(m.text, style = sans(if (narrow) 13f else 14f, 1.25f, FontWeight.SemiBold, tabular = true), color = c.textPrimary)
+                            }
+                            MacroBarTrack(m.percent, macroColor(m.kind), 6.dp, m.description)
+                        }
+                    }
+                }
+            } else if (macros.isNotEmpty()) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(macroGap)) {
                     macros.forEach { m ->
                         Column(
-                            Modifier.weight(1f).fillMaxHeight().background(c.bgSurface, RoundedCornerShape(12.dp)).padding(if (narrow) 8.dp else 10.dp),
+                            Modifier.weight(1f).fillMaxHeight().background(c.bgSurface, RoundedCornerShape(12.dp)).padding(macroPadding),
                         ) {
-                            Text(m.label, style = sans(13f, 1.3f, FontWeight.Medium), color = c.textSecondary, softWrap = false, overflow = TextOverflow.Visible)
+                            Text(m.label, style = macroLabel, color = c.textSecondary, softWrap = false, overflow = TextOverflow.Visible)
                             Text(m.text, style = sans(if (narrow) 13f else 14f, 1.25f, FontWeight.SemiBold, tabular = true), color = c.textPrimary, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
                             Spacer(Modifier.weight(1f))
                             MacroBarTrack(m.percent, macroColor(m.kind), 6.dp, m.description)
@@ -487,13 +532,18 @@ fun MfpEnergySummary(
 }
 
 @Composable
+private fun sideWord() = sans(13f, 1.3f, FontWeight.Medium)
+@Composable
+private fun sideNumber(narrow: Boolean) = display(if (narrow) 18f else 22f, 1.2f)
+
+@Composable
 private fun Side(side: Pair<String, String>?, narrow: Boolean, modifier: Modifier) {
     val c = MfpTheme.colors
     Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         if (side != null) {
             // As the web, the side words do not wrap: in a 300 dp column "Consumido" passes its share and stays whole.
-            Text(side.first, style = sans(13f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center, softWrap = false, overflow = TextOverflow.Visible)
-            Text(side.second, style = display(if (narrow) 18f else 22f, 1.2f), color = c.textPrimary, softWrap = false, overflow = TextOverflow.Visible)
+            Text(side.first, style = sideWord(), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center, softWrap = false, overflow = TextOverflow.Visible)
+            Text(side.second, style = sideNumber(narrow), color = c.textPrimary, softWrap = false, overflow = TextOverflow.Visible)
         }
     }
 }
@@ -625,20 +675,39 @@ fun MfpMealLog(
             Canvas(Modifier.fillMaxWidth().height(1.dp)) {
                 drawLine(c.borderStrong, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = size.height, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 3f)))
             }
-            Row(
+            PlannedStrip(
                 // The small button draws 8 dp of touch target above and below the prototype's 40 px, inside its 10 px here; the text keeps the 10 px.
                 Modifier.fillMaxWidth().background(c.bgSubtle).padding(horizontal = 16.dp, vertical = if (plannedAction != null) 2.dp else 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.weight(1f).padding(vertical = if (plannedAction != null) 8.dp else 0.dp))
-                plannedAction?.invoke()
-            }
+                text = { Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.padding(vertical = if (plannedAction != null) 8.dp else 0.dp)) },
+                action = plannedAction,
+            )
         }
         if (actions != null) {
             Rule(c.borderDefault)
             // The prototype's 8 px around 40 px buttons: the small buttons keep a 48 dp touch target and draw taller than the 40 px, so none here.
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+        }
+    }
+}
+
+/**
+ * What the menu has and "Comi o planejado" beside it, 12 dp apart. In a larger font the button goes below when the text
+ * would be left with less than half of the line, where the words break (adaptatividade, "Fonte em 200 %").
+ */
+@Composable
+private fun PlannedStrip(modifier: Modifier, text: @Composable () -> Unit, action: (@Composable () -> Unit)?) {
+    val larger = LocalDensity.current.fontScale > 1f
+    Layout(contents = listOf(text, action ?: {}), modifier = modifier) { (texts, actions), constraints ->
+        val gap = 12.dp.roundToPx()
+        val width = constraints.maxWidth
+        val button = actions.firstOrNull()?.measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val beside = if (button == null) width else (width - button.width - gap).coerceAtLeast(0)
+        val below = larger && button != null && beside < maxOf(width / 2, texts.first().minIntrinsicWidth(Constraints.Infinity))
+        val label = texts.first().measure(Constraints.fixedWidth(if (below) width else beside))
+        val height = if (below) label.height + button!!.height else maxOf(label.height, button?.height ?: 0)
+        layout(width, height) {
+            label.placeRelative(0, if (below) 0 else (height - label.height) / 2)
+            button?.placeRelative(width - button.width, if (below) label.height else (height - button.height) / 2)
         }
     }
 }
