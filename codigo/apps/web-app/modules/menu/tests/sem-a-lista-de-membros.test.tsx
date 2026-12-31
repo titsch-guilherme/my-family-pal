@@ -40,7 +40,7 @@ describe('DIV-2583 Cardápio sem a lista de membros', () => {
     // Also after everything the page reads has answered.
     await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
     expect(screen.getAllByText(text).length).toBeGreaterThan(0);
-    expect(screen.queryByText('Não foi possível carregar. Tente de novo.')).toBeNull();
+    expect(screen.queryByText(/^Não foi possível carregar/)).toBeNull();
   });
 
   it('[RF-ALI-CARDAPIO-015] "Ajustar refeição" abre, e a própria quantidade é salva', async () => {
