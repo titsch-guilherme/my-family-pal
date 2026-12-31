@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 89a2a054b13ed290
-atualizado: 2026-12-30
+base: ee6dc7c8a8939b3b
+atualizado: 2026-12-31
 ---
 
 # RF-SAU-EXERCICIO-001 · app-ios — Buscar e filtrar exercícios da biblioteca
@@ -228,7 +228,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `544a27aede97781f` |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `dc3dfa5dbe9c081b` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `055145cdb1055049` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -277,3 +277,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (4edc440f→544a27ae) |
 | 2026-12-30 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (74642d7f→055145cd) |
 | 2026-12-30 | status a atualizar → implementada |  |
+| 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (544a27ae→dc3dfa5d) |
+| 2026-12-31 | status a atualizar → implementada |  |
