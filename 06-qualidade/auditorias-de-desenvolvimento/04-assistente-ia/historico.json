@@ -53,5 +53,16 @@
     "cenarios": 305,
     "capturas": 476,
     "relatorio": "2026-12-28-auditoria-dev.html"
+  },
+  {
+    "data": "2026-12-31",
+    "sha": "d04bde12cf",
+    "completos": 0,
+    "adiados": 0,
+    "total": 61,
+    "cenarios_ok": 72,
+    "cenarios": 312,
+    "capturas": 492,
+    "relatorio": "2026-12-31-auditoria-dev.html"
   }
 ]

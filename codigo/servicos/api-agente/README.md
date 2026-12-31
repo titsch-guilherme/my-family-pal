@@ -88,11 +88,13 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
 | `REQUIRED_SCOPE` | `mfp-agent/chat` na AWS. Vazia, o escopo não é cobrado |
 | `ALLOWED_ORIGINS` (separadas por vírgula) | Só na Lambda: origens do web-app que podem ler as respostas |
-| `MODEL_ID` | Perfil de inferência `us.…`; outro valor impede o serviço de subir. Vazio: assistente indisponível |
+| `MODEL_PROVIDER` | Quem opera o modelo (ADR-0095): `bedrock` (padrão) ou `anthropic` (API direta da Anthropic) |
+| `MODEL_ID` | No Bedrock, perfil de inferência `us.…`; na API da Anthropic, id sem prefixo (`claude-…`). Outro valor impede o serviço de subir. Vazio: assistente indisponível |
+| `MODEL_ORGANIZATION_ID`, `MODEL_FEDERATION_RULE_ID`, `MODEL_SERVICE_ACCOUNT_ID`, `MODEL_WORKSPACE_ID` | Ids da conta da Anthropic, obrigatórios com `anthropic`. Não são segredos: a função troca a identidade da sua role por um token curto, e não há chave guardada |
 | `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
 | `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
 | `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo: lê o pedido atual e a resposta, não o histórico. Obrigatório com um modelo fora do ambiente local |
-| `TURN_OUTPUT_TOKENS` | Tamanho máximo de uma resposta do modelo. Padrão: 1000 |
+| `TURN_OUTPUT_TOKENS` | Tamanho máximo de uma resposta do modelo. Padrão: 4000 (`DEC-2533`) |
 | `REQUESTS_PER_MINUTE`, `REQUESTS_PER_DAY` | Cota por pessoa (`RNF-AGENTE-CUSTOS-002`). Padrão: 10, 200 |
 
 O teto mensal da família (`RNF-CUSTOS-006`) e os limites de um pedido (ADR-0063) não são variáveis: a equipe os muda no backoffice, e o serviço os lê da tabela a cada pedido. Os padrões e as faixas estão em `src/domain/usage-settings.ts`; um valor fora da faixa vale como o padrão.

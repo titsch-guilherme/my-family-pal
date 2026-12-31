@@ -146,6 +146,19 @@ import XCTest
         tap("Treinos")
     }
 
+    // MARK: RF-INI-RESUMO-005
+
+    func test_RF_INI_RESUMO_005_C01_theEntryOpensTheAssistant() {
+        launch()
+        tap("Peça algo ao assistente…")
+        XCTAssertTrue(button("Peça algo ao assistente…").waitForNonExistence(timeout: 5), "o Início deu lugar ao Assistente")
+        // The arrival is still the placeholder of module 04, without the message field (DIV-1341).
+        let selected = navigation.buttons.allElementsBoundByIndex.filter(\.isSelected).map(\.label)
+        XCTAssertEqual(selected, ["Assistente"])
+        RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.7))
+        KeyboardAndSheetUITests.save(XCUIScreen.main.screenshot(), as: "painel-abrir-assistente")
+    }
+
     private let standard = ["Início", "Alimentação", "Saúde", "Assistente", "Família"]
 
     /// The saved order outlives the app, so a test that stopped halfway must not change the next one.

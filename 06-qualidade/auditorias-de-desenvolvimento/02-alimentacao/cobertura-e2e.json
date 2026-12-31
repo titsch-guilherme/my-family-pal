@@ -950,7 +950,8 @@
       "cenario": "C01",
       "titulo": "Ver o impacto enquanto arrasta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-015",
@@ -973,7 +974,8 @@
       "cenario": "C02",
       "titulo": "Trocar de pessoa sem perder o ajuste",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-015",
@@ -996,7 +998,8 @@
       "cenario": "C03",
       "titulo": "Ajustar a porção pela barra",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-015",
@@ -1019,7 +1022,8 @@
       "cenario": "C04",
       "titulo": "Digitar o valor",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-015",
@@ -1042,7 +1046,8 @@
       "cenario": "C05",
       "titulo": "Pessoa sem meta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-015",
@@ -1065,7 +1070,8 @@
       "cenario": "C06",
       "titulo": "Voltar ao calculado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-015",
@@ -1088,7 +1094,8 @@
       "cenario": "C01",
       "titulo": "Começar pelo passo a passo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1111,7 +1118,8 @@
       "cenario": "C02",
       "titulo": "Gerar direto, sem o passo a passo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1134,7 +1142,8 @@
       "cenario": "C03",
       "titulo": "Escolher as refeições de um dia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1157,7 +1166,8 @@
       "cenario": "C04",
       "titulo": "Proporções calculadas a cada escolha",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1180,7 +1190,8 @@
       "cenario": "C05",
       "titulo": "Sugestões respeitam as restrições",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1203,7 +1214,8 @@
       "cenario": "C06",
       "titulo": "Repetir em outros dias",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1226,7 +1238,8 @@
       "cenario": "C07",
       "titulo": "Completar com o app",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1249,7 +1262,8 @@
       "cenario": "C08",
       "titulo": "Criar o rascunho",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1272,7 +1286,8 @@
       "cenario": "C09",
       "titulo": "Semana que já tem cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1295,7 +1310,8 @@
       "cenario": "C10",
       "titulo": "Deixar uma refeição sem planejar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1318,7 +1334,8 @@
       "cenario": "C11",
       "titulo": "Parar e continuar depois",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1341,7 +1358,8 @@
       "cenario": "C12",
       "titulo": "Receita excluída enquanto a montagem estava parada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1356,14 +1374,16 @@
       "cenario": "C13",
       "titulo": "Sem permissão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
       "cenario": "C13",
       "titulo": "Sem permissão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1386,7 +1406,8 @@
       "cenario": "C14",
       "titulo": "Copiar o jantar de ontem no almoço",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1409,7 +1430,8 @@
       "cenario": "C15",
       "titulo": "Copiar no primeiro dia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1432,7 +1454,8 @@
       "cenario": "C16",
       "titulo": "Copiar o dia inteiro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-016",
@@ -1455,7 +1478,8 @@
       "cenario": "C01",
       "titulo": "Receita com flexível fica em 1 porção",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-017",
@@ -1478,7 +1502,8 @@
       "cenario": "C04",
       "titulo": "Trocar por uma receita com flexível",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-017",
@@ -1501,7 +1526,8 @@
       "cenario": "C02",
       "titulo": "O cardápio fica pronto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-018",
@@ -1524,7 +1550,8 @@
       "cenario": "C03",
       "titulo": "Pronto antes da terceira frase",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-018",
@@ -1547,7 +1574,8 @@
       "cenario": "C08",
       "titulo": "Completar com o app",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "33-montar-o-cardapio-passo-a-passo"
     },
     {
       "rf": "RF-ALI-CARDAPIO-018",
@@ -1570,7 +1598,8 @@
       "cenario": "C01",
       "titulo": "Limpar o dia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1593,7 +1622,8 @@
       "cenario": "C02",
       "titulo": "Cancelar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1616,7 +1646,8 @@
       "cenario": "C03",
       "titulo": "Escolher de novo depois de limpar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1639,7 +1670,8 @@
       "cenario": "C04",
       "titulo": "O diário não muda",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-019",
@@ -1662,7 +1694,8 @@
       "cenario": "C01",
       "titulo": "Descartar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1685,7 +1718,8 @@
       "cenario": "C02",
       "titulo": "Cancelar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1708,7 +1742,8 @@
       "cenario": "C03",
       "titulo": "O diário não muda",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1731,7 +1766,8 @@
       "cenario": "C04",
       "titulo": "A lista de compras acompanha",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -1754,7 +1790,8 @@
       "cenario": "C05",
       "titulo": "Criar outro depois de descartar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-020",
@@ -4480,7 +4517,8 @@
       "cenario": "C06",
       "titulo": "Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "34-limpar-o-dia-e-descartar-o-cardapio"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -4509,7 +4547,8 @@
       "cenario": "C07",
       "titulo": "Item com restrição (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "23-planejado-no-diario-e-metas"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -5321,7 +5360,8 @@
       "cenario": "C03",
       "titulo": "Itens com restrição (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
@@ -5342,7 +5382,8 @@
       "cenario": "C04",
       "titulo": "Cancelar o aviso (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-DIARIO-018",

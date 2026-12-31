@@ -15,7 +15,8 @@ public struct HTTPAccountGateway: AccountGateway {
 
     public func getMyContext() async throws -> AccountContext? {
         do {
-            let d: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
+            // Right after "Criar família" or an accepted invite, a plain read could come without the family (DIV-2346).
+            let d = try await client.myContext()
             return AccountContext(userId: d.userId, displayName: d.displayName, familyName: d.family?.name, memberId: d.family?.memberId, termsAcceptedVersion: d.termsAcceptedVersion, currentTermsVersion: d.currentTermsVersion)
         } catch let APIError.problem(p) where p.status == 404 {
             return nil

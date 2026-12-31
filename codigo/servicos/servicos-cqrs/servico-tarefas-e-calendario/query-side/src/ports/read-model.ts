@@ -12,8 +12,9 @@ export interface ReadModelRepository extends TaskReader {
   /** Writes the document and its copies only if it is newer than the stored one. */
   putIfNewer(doc: AnyDoc): Promise<void>;
   getDirectory(familyId: string): Promise<StoredDirectory | undefined>;
-  /** @throws DirectoryConflictError when `expectedVersion` is no longer the stored one. */
+  /** @throws DirectoryConflictError when `expectedVersion` is no longer the stored one. FamilyDeletedError: the family is gone. */
   putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined): Promise<void>;
+  /** For good: a late event of the family never brings its members back. */
   deleteDirectory(familyId: string): Promise<void>;
 }
 
@@ -26,6 +27,13 @@ export class DirectoryConflictError extends Error {
   constructor() {
     super('The family projection changed concurrently.');
     this.name = 'DirectoryConflictError';
+  }
+}
+
+export class FamilyDeletedError extends Error {
+  constructor() {
+    super('The family was deleted.');
+    this.name = 'FamilyDeletedError';
   }
 }
 

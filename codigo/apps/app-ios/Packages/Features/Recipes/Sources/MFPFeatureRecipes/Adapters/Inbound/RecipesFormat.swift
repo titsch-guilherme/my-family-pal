@@ -57,6 +57,9 @@ enum RFmt {
 
     static func mealsText(_ meals: [Meal]) -> String { joinNames(RecipeRules.groupsOfMeals(meals).map(groupName)) }
 
+    /// "4 porções", "1 porção".
+    static func servingsText(_ count: Int) -> String { count == 1 ? "1 \(T.nutritionServing)" : T.recipesServingsCount(String(count)) }
+
     /// "40 min", "3 h", "1 h 30 min".
     static func prepText(_ minutes: Int) -> String {
         if minutes < 60 { return T.recipesMinutes(String(minutes)) }

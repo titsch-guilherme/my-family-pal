@@ -223,6 +223,33 @@ struct World {
         if case .failed(let e) = model.state { #expect(e.kind == .notFound) } else { Issue.record("esperava não encontrado") }
     }
 
+    @Test("[RF-IDF-FAMILIA-002] C03 a falha passageira na releitura mantém o perfil, com o aviso (DIV-2490)", arguments: [
+        HTTPFamilyGateway.domainError(.unexpectedStatus(429)), HTTPFamilyGateway.domainError(.unexpectedStatus(500)),
+        FamilyError(.unauthorized), FamilyError(.conflict), FamilyError(.validation), .familyNotProjected,
+    ])
+    func passingFailureKeepsTheProfile(error: FamilyError) async {
+        let w = World(), gateway = FlakyGateway(base: w.gateway)
+        let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        await model.refresh()
+        gateway.connection.failure = error
+        await model.refresh()
+        #expect(model.state.value?.member.memberId == "m-lia1" && model.refreshFailed)
+        gateway.connection.failure = nil
+        await model.refresh()
+        #expect(!model.refreshFailed)
+    }
+
+    @Test("[RF-IDF-FAMILIA-002] C03 quem saiu da família com o perfil aberto termina em não encontrado",
+          arguments: [FamilyError(.notFound, "member-not-found"), FamilyError(.forbidden, "not-a-family-member")])
+    func goneMemberLeavesTheScreen(error: FamilyError) async {
+        let w = World(), gateway = FlakyGateway(base: w.gateway)
+        let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        await model.refresh()
+        gateway.connection.failure = error
+        await model.refresh()
+        #expect(model.state == .failed(error))
+    }
+
     @Test("[RF-IDF-FAMILIA-007] C01 o dependente removido some da lista na hora, mesmo com a leitura atrasada")
     func removedDependentLeavesTheListAtOnce() async {
         // E2E journey 02 against dev (2026-12-13): back on the list, the removed dependent was still there.

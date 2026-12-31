@@ -16,19 +16,23 @@ private final class TestClock: @unchecked Sendable {
     var now = World.now
 }
 
-/// Serviço que fica sem conexão quando o teste pede: toda chamada falha com erro de rede.
-private final class Connection: @unchecked Sendable { var offline = false }
+/// Serviço que falha quando o teste pede: toda chamada responde com `failure`; a da conta, a do perfil e a dos convites, com a delas.
+final class Connection: @unchecked Sendable {
+    var failure, account, profile, invites: FamilyError?
+    /// A conta responde mesmo com `failure` nas outras chamadas.
+    var accountAnswers = false
+}
 
-private struct FlakyGateway: FamilyGateway {
+struct FlakyGateway: FamilyGateway {
     let base: FakeFamilyGateway
     let connection = Connection()
-    private func check() throws { if connection.offline { throw FamilyError(.network) } }
+    private func check(_ own: FamilyError? = nil) throws { if let failure = own ?? connection.failure { throw failure } }
 
-    func getMyContext() async throws -> MyContext? { try check(); return try await base.getMyContext() }
+    func getMyContext() async throws -> MyContext? { if !connection.accountAnswers { try check(connection.account) }; return try await base.getMyContext() }
     func getFamily(_ f: String) async throws -> FamilySummary { try check(); return try await base.getFamily(f) }
     func listMembers(_ f: String) async throws -> [MemberItem] { try check(); return try await base.listMembers(f) }
-    func getMemberProfile(_ f: String, memberId: String) async throws -> MemberProfile { try check(); return try await base.getMemberProfile(f, memberId: memberId) }
-    func listPendingInvites(_ f: String) async throws -> [PendingInvite] { try check(); return try await base.listPendingInvites(f) }
+    func getMemberProfile(_ f: String, memberId: String) async throws -> MemberProfile { try check(connection.profile); return try await base.getMemberProfile(f, memberId: memberId) }
+    func listPendingInvites(_ f: String) async throws -> [PendingInvite] { try check(connection.invites); return try await base.listPendingInvites(f) }
     func getInvitePreview(_ t: String) async throws -> InvitePreview { try check(); return try await base.getInvitePreview(t) }
     func getInviteShareLink(_ f: String, inviteId: String) async throws -> URL { try check(); return try await base.getInviteShareLink(f, inviteId: inviteId) }
     func createFamily(name: String) async throws -> String { try check(); return try await base.createFamily(name: name) }
@@ -396,7 +400,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         let base = FakeFamilyGateway(now: { World.now })
         let gateway = FlakyGateway(base: base)
         let before = try await base.listMembers("f-1").count
-        gateway.connection.offline = true
+        gateway.connection.failure = FamilyError(.network)
         let model = AddMemberModel(useCases: FamilyUseCases(gateway: gateway), flash: FamilyFlash())
         model.name = "Rafa"
         #expect(await model.submit() == nil)

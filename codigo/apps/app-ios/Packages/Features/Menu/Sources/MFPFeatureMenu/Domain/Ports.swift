@@ -19,14 +19,19 @@ func asMenuError(_ error: Error) -> MenuError { error as? MenuError ?? MenuError
 public protocol MenuGateway: Sendable {
     func context() async throws -> MenuContext?
     func weeklyMenu(familyId: String, weekStart: MenuDay) async throws -> WeeklyMenu?
-    /// Returns the warnings of the new menu.
-    func generateMenu(familyId: String, weekStart: MenuDay, replaceExisting: Bool, includeLateSnack: Bool) async throws -> [String]
-    /// No `recipeId`, `servings` nor `amounts` leaves the meal empty.
-    func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange], amounts: [IngredientAmount]) async throws
+    /// Returns the warnings of the new menu. `choices`: the step by step (RN-ALI-CARDAPIO-022); a meal without a choice stays empty.
+    func generateMenu(familyId: String, weekStart: MenuDay, replaceExisting: Bool, includeLateSnack: Bool, choices: [MealChoice]?) async throws -> [String]
+    func updateMeal(familyId: String, menuId: String, change: MealChange) async throws
     func approveMenu(familyId: String, menuId: String) async throws
     func duplicateMeal(familyId: String, menuId: String, from: Slot, to: [Slot]) async throws
     func duplicateWeek(familyId: String, sourceWeekStart: MenuDay, targetWeekStart: MenuDay, replaceExisting: Bool) async throws
-    func listRecipes(familyId: String) async throws -> [RecipeOption]
+    /// CMD-ClearMenuDay (RF-ALI-CARDAPIO-019).
+    func clearDay(familyId: String, menuId: String, date: MenuDay) async throws
+    /// CMD-DiscardWeeklyMenu (RF-ALI-CARDAPIO-020): there is no undo.
+    func discardMenu(familyId: String, menuId: String) async throws
+    func previewDay(familyId: String, _ input: PreviewInput) async throws -> DayPreview
+    /// QRY-GetMemberMacroTargets: nil without a target.
+    func targets(familyId: String, memberId: String) async throws -> MacroTargets?
     func recipe(familyId: String, recipeId: String) async throws -> RecipeInfo
     /// QRY-GetFood of a food of the menu, for the warnings of "Ajustar refeição" (RF-ALI-ALIMENTO-019 C05).
     func food(familyId: String, foodId: String) async throws -> RecipeInfo
@@ -37,6 +42,13 @@ public protocol MenuGateway: Sendable {
     /// Closes a warning of the menu for this member only, on all of their devices, until the menu changes
     /// (CMD-DismissMenuWarnings, RN-ALI-CARDAPIO-015).
     func dismissWarnings(familyId: String, menuId: String, codes: [String]) async throws
+}
+
+/// The menus being made step by step, on this device and for whoever started them (RN-ALI-CARDAPIO-022).
+public protocol MenuPlans: Sendable {
+    func read(familyId: String, memberId: String, weekStart: MenuDay) async -> PlanDraft?
+    func write(familyId: String, memberId: String, _ plan: PlanDraft) async
+    func remove(familyId: String, memberId: String, weekStart: MenuDay) async
 }
 
 /// "Today" of the menu screens: fixed on 12/12/2026 in the Mock variant (the web's `FAKE_TODAY`), the device's date otherwise.

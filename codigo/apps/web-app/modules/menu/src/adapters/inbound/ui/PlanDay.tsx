@@ -9,7 +9,7 @@ import { addDays, hasKcalTarget, isTargetMet, type Coverage, type Dish, type Mea
 import { accept, choiceOf, choose, copySource, copyWholeDay, isDayReady, openMeals, reopen, repeatConflicts, type PlanDraft } from '../../../domain/plan.ts';
 import { DishNotice, DishSheet } from './dish-sheet.tsx';
 import { commandErrorText } from './error-text.ts';
-import { dayInText, dayLong, dishNotice, listText, macrosLine, mealInText, mealName, nameOf, plannedAmount, weekdayInText } from './format.ts';
+import { dayInText, dayLong, dishNotice, listText, macrosLine, mealInText, mealName, nameOf, plannedAmount, restrictionsOfAll, weekdayInText } from './format.ts';
 import { CheckIcon, CopyIcon, PlusIcon } from './icons.tsx';
 import { Loading } from './MenuBar.tsx';
 import { MacroLine, toneOf, useMemberUnits } from './menu-view.tsx';
@@ -56,7 +56,8 @@ export function PlanDay(props: {
   }, [lostKey]);
 
   const dishOf = (id: string) => dishes.data?.find((d) => d.recipeId === id);
-  const noticeOf = (dish: Dish, meal: Meal) => dishNotice(dish, meal, context.members, restrictions.data ?? []);
+  // Without everyone's, the notice says what the dish has and names nobody: the names would leave somebody out.
+  const noticeOf = (dish: Dish, meal: Meal) => dishNotice(dish, meal, context.members, restrictionsOfAll(context.members, restrictions.data) ?? []);
   const pick = (meal: Meal, recipeId: string | null) => {
     setSheet(null);
     setPicked(null);
