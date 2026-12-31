@@ -84,6 +84,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RestrictionBeforeLoggingTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C06 Alimento com restrição do membro | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Alimento que não combina com a dieta | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Alimento que não combina com a dieta | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Alimento que não combina com a dieta | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 
