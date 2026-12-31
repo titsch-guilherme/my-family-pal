@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.assistant.adapters.outbound.endOf
+import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.DictationEnd
 import com.myfamilypal.feature.assistant.domain.Message
@@ -74,12 +75,13 @@ class DictationTest {
     }
 
     @Test
-    fun `(RF-IA-CONVERSA-015) sent while still speaking, nothing said later reaches the next message`() {
+    fun `(RF-IA-CONVERSA-015) C04 O servidor só recebe texto - sent while still speaking, and nothing said later reaches the next message`() {
         val app = app()
         app.tap("Ditar")
         app.hears("oi")
         app.tap("Enviar")
         assertEquals(1, app.dictation.stops)
+        app.requests.single().run { assertEquals(AssistantRequest("oi", clientMessageId, locale, isDictated = true), this) }
         app.hears("oi tudo bem")
         app.field.assertTextEquals("")
         app.doesNotSee("Ouvindo…")

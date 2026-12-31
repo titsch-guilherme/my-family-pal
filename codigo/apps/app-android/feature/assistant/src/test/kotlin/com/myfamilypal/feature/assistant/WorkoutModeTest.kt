@@ -1,11 +1,13 @@
 package com.myfamilypal.feature.assistant
 
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.common.MfpResult
@@ -25,6 +27,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -108,6 +111,22 @@ class WorkoutModeTest {
     }
 
     @Test
+    fun `(RF-IA-TREINO-002) C01 O que o painel mostra`() {
+        workout.workout = PrototypeWorkouts.start
+        training().sees("Exercício 1 de 7 · 00:20 de treino", "Barra fixa", "Série 1 de 4", "Peso do corpo", "8")
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-002) C04 Tela acesa - only while the panel is open`() {
+        val app = training()
+        assertTrue(staysOn)
+        app.tap("Sair do modo treino")
+        assertFalse(staysOn)
+    }
+
+    private val staysOn get() = (compose.onRoot().fetchSemanticsNode().root as ViewRootForTest).view.keepScreenOn
+
+    @Test
     fun `(RF-IA-TREINO-002) C02 Sempre à vista - o painel não sai com a conversa grande`() {
         val app = training()
         repeat(6) { turn ->
@@ -170,6 +189,28 @@ class WorkoutModeTest {
         assertEquals(listOf("log"), workout.done)
         app.sees("01:30", "Depois: série 3 · 30 kg × 10")
         assertEquals(emptyList(), app.requests)
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-004) C01 Começa sozinho - the rest counts, and the next set shows`() {
+        val app = training()
+        app.tap("Registrar série")
+        app.sees("01:30", "Depois: série 3 · 30 kg × 10")
+        workout.clock = workout.clock.plusSeconds(10)
+        compose.mainClock.advanceTimeBy(1_100)
+        app.sees("01:20")
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-015) C03 Envio ao fim da fala no modo treino`() {
+        val app = training(dictation = ScriptedDictation(isSupported = true))
+        app.tap("Ditar")
+        app.dictation.hears("fiz dez com trinta")
+        app.settle()
+        assertEquals(emptyList(), app.requests)
+        app.dictation.ends()
+        app.settle()
+        assertEquals("fiz dez com trinta", app.requests.single().text)
     }
 
     @Test

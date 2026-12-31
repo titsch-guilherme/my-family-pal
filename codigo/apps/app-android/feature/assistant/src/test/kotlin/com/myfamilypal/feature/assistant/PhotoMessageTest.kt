@@ -93,7 +93,7 @@ class PhotoMessageTest {
     }
 
     @Test
-    fun `(RF-IA-RECEITA-001) a file that cannot go says why, until something else is asked`() {
+    fun `(RF-IA-RECEITA-001) C10 Arquivo não aceito - says why, until something else is asked`() {
         val app = app(reduce = { if (it == "camera") ReducedPhoto.Unreadable else ReducedPhoto.NotAccepted })
         app.tap("Anexar foto")
         app.tap("Escolher da galeria")
@@ -107,10 +107,33 @@ class PhotoMessageTest {
     }
 
     @Test
-    fun `(RF-IA-RECEITA-001) the assistant asks for a photo - its button opens the same ways`() {
+    fun `(RF-IA-RECEITA-001) C02 Escolher a foto - the button of the assistant opens the same ways`() {
         val app = app(Conversation("c1", listOf(answer(MessagePart.Text("Tire uma foto da receita."), MessagePart.PickPhoto))))
         app.tap("Escolher foto")
         app.sees("Tirar foto", "Escolher da galeria")
+    }
+
+    @Test
+    fun `(RF-IA-RECEITA-001) C09 Foto não é guardada - said before it goes, and only its mark stays`() {
+        val app = app()
+        app.tap("Anexar foto")
+        app.tap("Escolher da galeria")
+        app.sees("A foto não fica guardada.")
+        app.send("cria esta receita")
+        app.sees("Foto enviada")
+        app.hasNoButton("Remover foto")
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) C11 Dependente com conta manda uma foto - in her own name`() {
+        val gateway = ScriptedGateway(MfpResult.Success(PrototypeConversations.start("inicio-dependente").copy(takesPhotos = true)))
+        val app = app(gateway = gateway)
+        app.sees("Em nome de Lia")
+        app.tap("Anexar foto")
+        app.tap("Tirar foto")
+        app.sees("A foto não fica guardada.")
+        app.send("o que é isto?")
+        assertEquals("camera" to "o que é isto?", app.sentPhoto to app.requests.single().text)
     }
 
     @Test

@@ -64,6 +64,17 @@ class AssistantScreenTest {
     }
 
     @Test
+    fun `(RF-IA-LIMITES-010) C01 Usuário removido com conversa aberta - the request is refused, and the app says so in its entry`() {
+        val app = AssistantHarness(compose, initial = old("quais receitas temos?"))
+        app.gateway.start = MfpResult.Failure(MfpError.Forbidden("not-a-family-member"))
+        app.send("e de sobremesa?")
+        app.ends(MfpError.Forbidden("not-a-family-member"))
+        app.leaveOpen(8)
+        // "Você não faz mais parte da família…" is shown by the entry of the app (module 01).
+        assertEquals(listOf<MfpRoute>(MfpRoute.AccountStart), app.wentTo)
+    }
+
+    @Test
     fun `(RF-IA-CONVERSA-006) C01 Sugestões para administrador - includes inviting someone`() {
         AssistantHarness(compose).offers("Montar o cardápio da semana", "Registrar o que comi", "Criar um treino", "Convidar alguém")
     }

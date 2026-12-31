@@ -12,6 +12,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.assistant.domain.ActionDomain
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.CardState
 import com.myfamilypal.feature.assistant.domain.Chosen
@@ -19,6 +20,7 @@ import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
+import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
@@ -192,6 +194,26 @@ class DecisionCardsTest {
         val app = shown("lote")
         app.sees("Fazer 6 alterações", "A · Peito e tríceps: descanso de 60 s em 4 exercícios", "Mobilidade: descanso de 60 s em 3 exercícios", "6.")
         app.doesNotSee("Alteração")
+    }
+
+    @Test
+    fun `(RF-IA-LIMITES-011) C03 Falha no meio do lote - what was done and what was not`() {
+        val app = shown("lote")
+        val batch = PrototypeConversations.byState.getValue("lote")
+        val answer = batch.messages.last()
+        val confirmed = answer.parts.map { if (it is MessagePart.Confirmation) it.copy(state = CardState.Done) else it }
+        app.gateway.stored = MfpResult.Success(
+            batch.copy(
+                messages = batch.messages.dropLast(1) + answer.copy(
+                    parts = confirmed + MessagePart.ResultCard("a-1", ActionDomain.Health, "Peito e tríceps") +
+                        MessagePart.Notice(NoticeKind.Error, "assistant.error.partial", mapOf("item" to "Mobilidade")),
+                ),
+            ),
+        )
+        app.tap("Confirmar")
+        app.resolves(Resolution.Failed)
+        app.sees("Não foi salvo: Mobilidade")
+        app.hasNoButton("Confirmar")
     }
 
     @Test
