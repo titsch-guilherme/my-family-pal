@@ -5175,8 +5175,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b8e0004d3e",
-      "comparado_em": "2026-12-31T13:36:41"
+      "sha": "1ad31d9bcb",
+      "comparado_em": "2026-12-31T14:14:11"
     },
     {
       "arquivo": "and-preferencias-compact-nativo.png",
@@ -5198,8 +5198,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b8e0004d3e",
-      "comparado_em": "2026-12-31T13:36:42"
+      "sha": "1ad31d9bcb",
+      "comparado_em": "2026-12-31T14:14:12"
     },
     {
       "arquivo": "and-preferencias-dependente-compact-escuro-nativo.png",
@@ -5405,8 +5405,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b8e0004d3e",
-      "comparado_em": "2026-12-31T13:36:43"
+      "sha": "1ad31d9bcb",
+      "comparado_em": "2026-12-31T14:14:14"
     },
     {
       "arquivo": "and-preferencias-medium-nativo.png",
@@ -5428,8 +5428,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "b8e0004d3e",
-      "comparado_em": "2026-12-31T13:36:44"
+      "sha": "1ad31d9bcb",
+      "comparado_em": "2026-12-31T14:14:15"
     },
     {
       "arquivo": "and-preferencias-som-descanso-compact-escuro-nativo.png",

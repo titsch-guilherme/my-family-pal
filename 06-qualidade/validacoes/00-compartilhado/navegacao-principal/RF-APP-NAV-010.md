@@ -17,36 +17,36 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-APP-NAV-010` | `c19f3a2794f44f15` | E2 | — |
-| Cenário | `Reordenar os destinos (decidido em 2026-12-10, APP-P-07)` | `385106fae6b48cbf` | E2 | — |
-| Cenário | `Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07)` | `70fb6686223f6a03` | E2 | — |
-| Cenário | `Mais de cinco destinos na barra` | `880e0a00a51142b6` | E2 | — |
-| Cenário | `Cinco destinos ou menos` | `60856af1c360f8b5` | E2 | — |
-| Cenário | `Destino atual dentro de "Mais"` | `2536f4ca1766b2df` | E2 | — |
-| Cenário | `Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)` | `b23054f95828a7da` | E2 | — |
-| Cenário | `Restaurar a ordem padrão` | `05708024f5c2683a` | E2 | — |
-| Cenário | `A ordem é de cada membro` | `1093850e8902a914` | E2 | — |
-| RN | `RN-APP-NAV-001` | `ed793803da8316fa` | E2 | — |
-| RN | `RN-APP-NAV-002` | `73402bc0b4462379` | E2 | — |
-| RN | `RN-APP-NAV-013` | `cb8054b35b19df22` | E2 | — |
-| Tela | `compartilhado/NavegacaoPrincipal` | `c80090f4133ecc44` | E14 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E4 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E14 | ios |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E10 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E10 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E4 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E14 | ios |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-APP-NAV-010` | `c19f3a2794f44f15` | E2 |
+| Cenário | `Reordenar os destinos (decidido em 2026-12-10, APP-P-07)` | `385106fae6b48cbf` | E2 |
+| Cenário | `Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07)` | `70fb6686223f6a03` | E2 |
+| Cenário | `Mais de cinco destinos na barra` | `880e0a00a51142b6` | E2 |
+| Cenário | `Cinco destinos ou menos` | `60856af1c360f8b5` | E2 |
+| Cenário | `Destino atual dentro de "Mais"` | `2536f4ca1766b2df` | E2 |
+| Cenário | `Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)` | `b23054f95828a7da` | E2 |
+| Cenário | `Restaurar a ordem padrão` | `05708024f5c2683a` | E2 |
+| Cenário | `A ordem é de cada membro` | `1093850e8902a914` | E2 |
+| RN | `RN-APP-NAV-001` | `ed793803da8316fa` | E2 |
+| RN | `RN-APP-NAV-002` | `73402bc0b4462379` | E2 |
+| RN | `RN-APP-NAV-013` | `cb8054b35b19df22` | E2 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `c80090f4133ecc44` | E15 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E4 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E15 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E10 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E10 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E4 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E15 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -55,44 +55,44 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C02 Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C02 Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Mais de cinco destinos na barra | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C03 Mais de cinco destinos na barra | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C03 Mais de cinco destinos na barra | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C04 Cinco destinos ou menos | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C04 Cinco destinos ou menos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C04 Cinco destinos ou menos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C04 Cinco destinos ou menos | web | unidade | `codigo/pacotes/web-navigation/tests/destinations.test.ts` | Local (Vitest) | E14 | passou |
 | C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C07 Restaurar a ordem padrão | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C08 A ordem é de cada membro | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Mais de cinco destinos na barra | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Mais de cinco destinos na barra | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C05 Destino atual dentro de "Mais" | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C05 Destino atual dentro de "Mais" | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C05 Destino atual dentro de "Mais" | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C05 Destino atual dentro de "Mais" | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E14 | passou |
 | C07 Restaurar a ordem padrão | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C07 Restaurar a ordem padrão | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C07 Restaurar a ordem padrão | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C08 A ordem é de cada membro | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C08 A ordem é de cada membro | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C08 A ordem é de cada membro | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/CustomizeNavigationReorderTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
-| C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
+| C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C03 Mais de cinco destinos na barra | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MoreDestinationsMockedTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C03 Mais de cinco destinos na barra | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/MoreDestinationsScreenTests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C03 Mais de cinco destinos na barra | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/MoreDestinationsScreenTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C05 Destino atual dentro de "Mais" | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MoreDestinationsMockedTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C05 Destino atual dentro de "Mais" | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (JVM, Gradle) | E13 | passou |
-| C05 Destino atual dentro de "Mais" | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/MoreDestinationsScreenTests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
-| C05 Destino atual dentro de "Mais" | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C05 Destino atual dentro de "Mais" | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/MoreDestinationsScreenTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
+| C05 Destino atual dentro de "Mais" | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MoreDestinationsMockedTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/MoreDestinationsScreenTests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/MoreDestinationsScreenTests.swift` | Local (Xcode, simulador de iPhone) | E15 | passou |
 
 ## 2. Execuções
 
@@ -114,6 +114,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-19 | `f7bfd8f85` | Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro | passou | PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 354; iPhone: Core 112, Família 228, Metas 92 e Conta 30 testes; capturas do 00 (47) e do 01 (120) refeitas e comparadas, todas as telas deste PR acima de 95%; interface `NavigationUITests` 8 de 8; jornadas do Maestro no iPhone contra dev: 00 (1 de 1, abrindo Personalizar navegação por Preferências) e 01 (4 de 4) |
 | E13 | 2026-12-31 | `b8e0004d3e` | Local Linux (nuvem): Gradle, suíte JVM do app Android (Robolectric e Roborazzi) | passou | [PR 1091](https://github.com/titsch-guilherme/my-family-pal/pull/1091); Android: o arrasto, o foco do TalkBack e a ordem ainda não salva (DIV-2670 a 2672); capturas de Personalizar navegação e das Preferências refeitas, acima de 95% |
 | E14 | 2026-12-31 | `b8e0004d3e` | Local Linux (nuvem): Vitest | passou | [PR 1091](https://github.com/titsch-guilherme/my-family-pal/pull/1091), que não muda o web; shell 223 testes e web-navigation 86, sem falha |
+| E15 | 2026-12-31 | `b8e0004d3e` | Local (Xcode, simulador de iPhone 18 Pro, iOS 27.2, MacBook Air) | passou | [PR 1091](https://github.com/titsch-guilherme/my-family-pal/pull/1091), que não muda o iPhone; AppRouterTests, DestinationsTests, NavigationSnapshotTests, MoreDestinationsScreenTests e NavigationUITests, sem falha nem pulado; capturas não comparadas de novo com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -137,6 +138,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-18 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and | C01, C02, C03, C04, C05, C06, C07, C08 | — | E11 |
 | V10 | 2026-12-31 | só and: Tela `compartilhado/NavegacaoPrincipal` 716e1995→c80090f4; Componente `Chip` e8dd6477→7b4bc821; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06, C07, C08 | — | E13 |
 | V11 | 2026-12-31 | só web: Tela `compartilhado/NavegacaoPrincipal` falta em ios, web; Componente `Chip` falta em ios, web; Componente `Snackbar` falta em ios, web | C01, C02, C03, C04, C05, C06, C07, C08 | — | E14 |
+| V12 | 2026-12-31 | só ios: Tela `compartilhado/NavegacaoPrincipal` falta em ios; Componente `Chip` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08 | — | E15 |
 
 ## 5. Critérios retirados
 

@@ -520,8 +520,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "b8e0004d3e",
-      "capturado_em": "2026-12-31T13:36:34",
+      "sha": "1ad31d9bcb",
+      "capturado_em": "2026-12-31T14:13:37",
       "origem": "roborazzi"
     },
     {
@@ -541,8 +541,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b8e0004d3e",
-      "capturado_em": "2026-12-31T13:36:34",
+      "sha": "1ad31d9bcb",
+      "capturado_em": "2026-12-31T14:13:38",
       "origem": "roborazzi"
     },
     {
@@ -583,8 +583,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "b8e0004d3e",
-      "capturado_em": "2026-12-31T13:36:34",
+      "sha": "1ad31d9bcb",
+      "capturado_em": "2026-12-31T14:13:38",
       "origem": "roborazzi"
     },
     {
@@ -605,8 +605,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b8e0004d3e",
-      "capturado_em": "2026-12-31T13:36:34",
+      "sha": "1ad31d9bcb",
+      "capturado_em": "2026-12-31T14:13:38",
       "origem": "roborazzi"
     },
     {
