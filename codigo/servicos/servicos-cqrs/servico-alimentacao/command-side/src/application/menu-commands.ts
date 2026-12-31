@@ -29,15 +29,17 @@ import {
   type DismissedMenuWarnings,
   type FoodMenuMeals,
   type IngredientAmount,
+  type ItemAmount,
   type MenuConstraint,
   type MenuMember,
   type WeeklyMenu,
 } from '../domain/menu.ts';
-import { chosenDishes, plansLateSnack, type MealChoice } from '../domain/menu-plan.ts';
+import { picked, type PlateItem } from '../domain/menu-items.ts';
+import { chosenDishes, plansLateSnack, type FindItem, type MealChoice, type PickedItem } from '../domain/menu-plan.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
-import { listMenus, weekOf } from './menu-records.ts';
+import { listMenus, packed, weekOf } from './menu-records.ts';
 import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
 import { familyFoods, foodLoader, shoppingList } from './shopping-commands.ts';
 
@@ -65,6 +67,10 @@ export interface UpdateMenuMealBody {
   readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
   /** Amounts of flexible ingredients set by hand (RN-ALI-CARDAPIO-018). */
   readonly ingredientAmounts?: ReadonlyArray<IngredientAmount>;
+  /** The meal as it should be, with several foods and recipes (RN-ALI-CARDAPIO-026), in the place of `recipeId`. */
+  readonly items?: ReadonlyArray<PickedItem>;
+  /** How much a member eats of an item, set by hand (RN-ALI-CARDAPIO-026 e). */
+  readonly itemAmounts?: ReadonlyArray<ItemAmount>;
   /** Members back to the calculated amounts in this meal (RN-ALI-CARDAPIO-020). */
   readonly recalculate?: ReadonlyArray<string>;
   /** The app's language, for the name of a marked base food (DEC-1565). */
@@ -99,7 +105,7 @@ export interface ClearMenuDayBody extends MenuRef {
 }
 
 export const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
-  record: { familyId: menu.familyId, kind: 'menu', id: menu.weekStart, version: menu.version, data: menu },
+  record: { familyId: menu.familyId, kind: 'menu', id: menu.weekStart, version: menu.version, data: packed(menu) },
   expectedVersion,
 });
 
@@ -164,6 +170,49 @@ export const loadDishes = async (deps: MenuDeps, familyId: string, locale: Local
   };
   const [recipes, marked, foods] = await Promise.all([listRecipes(deps.store, familyId), markedFoods(), familyFoods(deps, familyId)]);
   return [...recipes.map((r): Dish => r.data), ...marked].map((dish) => withOpenComposites(dish, foods));
+};
+
+/** RN-ALI-CARDAPIO-027: any food or recipe someone may pick, marked for a meal or not. `dishes` are the family's (`loadDishes`). */
+export const itemFinder = async (deps: MenuDeps, familyId: string, picks: ReadonlyArray<PickedItem>, locale: Locale | undefined, dishes?: ReadonlyArray<Dish>): Promise<FindItem> => {
+  if (picks.length === 0) return () => undefined;
+  const foods = await familyFoods(deps, familyId);
+  const load = async ({ itemKind, itemId }: PickedItem): Promise<Dish | undefined> => {
+    const known = dishes?.find((d) => d.recipeId === itemId && !d.food === (itemKind === 'recipe'));
+    if (known) return known;
+    if (itemKind === 'recipe') return dishes ? undefined : (await deps.store.get<Recipe>(familyId, 'recipe', itemId))?.data;
+    const food = foods.get(itemId) ?? (await deps.baseCatalog.get(itemId));
+    return food && !('active' in food && !food.active) ? dishOfFood(named(food, locale), []) : undefined;
+  };
+  const distinct = [...new Map(picks.map((p) => [`${p.itemKind}#${p.itemId}`, p])).entries()];
+  const found = new Map(
+    await Promise.all(
+      distinct.map(async ([key, pick]) => {
+        const dish = await load(pick);
+        return [key, dish && withOpenComposites(dish, foods)] as const;
+      }),
+    ),
+  );
+  return ({ itemKind, itemId }) => found.get(`${itemKind}#${itemId}`);
+};
+
+/**
+ * The items a meal should have. One that the meal already has stays as it was copied, so a change to another item does not
+ * change it; a food, from any meal of the menu (RF-ALI-ALIMENTO-019).
+ */
+export const plateItems = async (deps: MenuDeps, familyId: string, menu: WeeklyMenu, slot: { readonly date: string; readonly meal: Meal }, picks: ReadonlyArray<PickedItem>, locale: Locale | undefined): Promise<PlateItem[]> => {
+  const copies = menu.meals.flatMap((m) => (m.items ?? [m]).map(({ recipe }) => ({ recipe, here: m.date === slot.date && m.meal === slot.meal })));
+  const copyOf = ({ itemKind, itemId }: PickedItem) => {
+    const same = copies.filter(({ recipe, here }) => recipe.recipeId === itemId && !recipe.food === (itemKind === 'recipe') && (here || recipe.food));
+    return (same.find((c) => c.here) ?? same[0])?.recipe;
+  };
+  const find = await itemFinder(deps, familyId, picks.filter((p) => !copyOf(p)), locale);
+  return picks.map((pick) => {
+    const dish = find(pick);
+    if (dish && (dish.ingredients.length === 0 || dish.servings < 1)) throw new DomainError('recipe-not-eligible', 'The recipe has no ingredient or serving.');
+    const recipe = copyOf(pick) ?? (dish && snapshotOf(dish));
+    if (!recipe) throw new NotFoundError('Recipe or food not found in the family.', 'recipe-not-found');
+    return picked(recipe, pick.quantity, pick.measureId);
+  });
 };
 
 /**
@@ -237,6 +286,8 @@ export function menuCommands(deps: MenuDeps) {
         const [dishes, members] = await Promise.all([loadDishes(deps, body.familyId, body.locale), loadMembers(deps, body.familyId)]);
         const choices = body.plan?.choices ?? [];
         const constraints = body.options?.constraints ?? [];
+        const findItem = await itemFinder(deps, body.familyId, choices.flatMap((c) => c.items ?? []), body.locale, dishes);
+        const chosen = chosenDishes(choices, dishes, weekStart, { findItem, locale: body.locale });
         const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, dishes) : new Map<string, string | null>();
         const menu = newMenu({
           familyId: body.familyId,
@@ -247,7 +298,7 @@ export function menuCommands(deps: MenuDeps) {
           includeLateSnack: plansLateSnack(body.options?.includeLateSnack, choices, current.menu?.includeLateSnack),
           constraints,
           categoryOf: (foodId) => categories.get(foodId) ?? null,
-          ...(body.plan ? { plan: { chosen: chosenDishes(choices, dishes, weekStart), missing: body.plan.missing, past: { before: today(env), meals: current.menu?.meals ?? [] } } } : {}),
+          ...(body.plan ? { plan: { chosen, missing: body.plan.missing, past: { before: today(env), meals: current.menu?.meals ?? [] } } } : {}),
           createdBy: member.memberId,
           now: now(),
           previousVersion: current.version,
@@ -263,11 +314,14 @@ export function menuCommands(deps: MenuDeps) {
     /** CMD-UpdateMenuMeal (RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-005 C02). */
     updateMenuMeal: (env: CommandEnvelope, body: UpdateMenuMealBody): Promise<CommandOutput> =>
       changeMenu(env, body, async (menu, members, by, at) => {
-        const recipe = body.recipeId ? await dishFor(deps, body.familyId, menu, body.recipeId, body.locale) : undefined;
+        const items = body.items ? await plateItems(deps, body.familyId, menu, body, body.items, body.locale) : undefined;
+        const recipe = body.recipeId && !items ? await dishFor(deps, body.familyId, menu, body.recipeId, body.locale) : undefined;
         const input = {
           date: body.date,
           meal: body.meal,
           ...(recipe ? { recipe } : {}),
+          ...(items ? { items, locale: body.locale } : {}),
+          ...(body.itemAmounts?.length ? { itemAmounts: body.itemAmounts } : {}),
           ...(body.servings?.length ? { servings: body.servings } : {}),
           ...(body.ingredientAmounts?.length ? { ingredientAmounts: body.ingredientAmounts } : {}),
           ...(body.recalculate?.length ? { recalculate: body.recalculate } : {}),

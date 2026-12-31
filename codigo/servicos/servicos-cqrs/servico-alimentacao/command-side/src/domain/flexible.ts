@@ -73,13 +73,18 @@ export interface Adjustable {
 const helpsWith = ({ values }: FlexibleIngredient, macro: Macro): boolean =>
   macro === 'kcal' ? values.kcal > 0 : values.kcal > 0 && values[macro] * KCAL_PER_GRAM[macro] >= SERVES_SHARE * values.kcal;
 
-/** The amount times `factor`, in whole steps and within the limits; the current one when no step fits. */
-const moved = ({ ingredient, amount }: Adjustable, current: number, factor: number): number => {
+/** Where the amount of an ingredient may go, in whole steps; `any` is false when no step fits. */
+const limitsOf = ({ ingredient, amount }: Adjustable) => {
   const step = ingredient.measure ? ingredient.measure.baseAmount * FLEX_UNIT_STEP : FLEX_STEP;
   const lowest = Math.ceil((amount * FLEX_MIN) / step - EPSILON);
   const highest = Math.floor((amount * FLEX_MAX) / step + EPSILON);
-  if (lowest > highest) return current;
-  const next = Math.min(highest, Math.max(lowest, Math.round((current * factor) / step))) * step;
+  return { step, lowest: lowest * step, highest: highest * step, any: lowest <= highest };
+};
+
+/** The amount times `factor`, in whole steps and within the limits; the current one when no step fits. */
+const moved = ({ step, lowest, highest, any }: ReturnType<typeof limitsOf>, current: number, factor: number): number => {
+  if (!any) return current;
+  const next = Math.min(highest, Math.max(lowest, Math.round((current * factor) / step) * step));
   return factor > 1 ? Math.max(current, next) : Math.min(current, next);
 };
 
@@ -98,35 +103,55 @@ const FACTORS = {
  */
 export function fitDay(adjustables: ReadonlyArray<Adjustable>, eaten: Macros, targets: DayTargets): { readonly amounts: number[]; readonly distance: number } {
   const counted = MACROS.filter((macro) => targets[macro]);
-  const distancesOf = (amounts: ReadonlyArray<number>) =>
-    new Map(
-      counted.map((macro) => {
-        const total = adjustables.reduce((sum, { ingredient, amount }, i) => sum + ((amounts[i]! - amount) / ingredient.amount) * ingredient.values[macro], eaten[macro]);
-        const percent = (total / targets[macro]!) * 100;
-        // Met as the coverage shows it, in whole points; out of the range, the exact distance tells two amounts apart.
-        return [macro, { out: metDistance(Math.round(percent)) && metDistance(percent), low: percent < MET_MIN }] as const;
-      }),
-    );
-  const sumOf = (distances: ReturnType<typeof distancesOf>) => [...distances.values()].reduce((sum, { out }) => sum + out, 0);
+  // A meal may have ten recipes and the day is fitted once for each change of the servings (RN-ALI-CARDAPIO-026), so what
+  // does not depend on the amounts is worked out once: what a gram gives of each macro, and the limits.
+  const perAmount = counted.map((macro) => adjustables.map(({ ingredient }) => ingredient.values[macro] / ingredient.amount));
+  const helps = counted.map((macro) => adjustables.map(({ ingredient }) => helpsWith(ingredient, macro)));
+  const limits = adjustables.map(limitsOf);
+  const outOf = (amounts: ReadonlyArray<number>, m: number): { readonly out: number; readonly low: boolean } => {
+    let total = eaten[counted[m]!];
+    const gives = perAmount[m]!;
+    for (let i = 0; i < amounts.length; i++) total += (amounts[i]! - adjustables[i]!.amount) * gives[i]!;
+    const percent = (total / targets[counted[m]!]!) * 100;
+    // Met as the coverage shows it, in whole points; out of the range, the exact distance tells two amounts apart.
+    return { out: metDistance(Math.round(percent)) && metDistance(percent), low: percent < MET_MIN };
+  };
+  const distancesOf = (amounts: ReadonlyArray<number>) => counted.map((_, m) => outOf(amounts, m));
+  const sumOf = (distances: ReturnType<typeof distancesOf>) => distances.reduce((sum, { out }) => sum + out, 0);
 
   let amounts = adjustables.map(({ amount, from }) => from ?? amount);
   let distances = distancesOf(amounts);
-  const improve = (macro: Macro): boolean => {
-    const { low } = distances.get(macro)!;
+  const improve = (macro: number): boolean => {
+    const { low } = distances[macro]!;
+    const now = sumOf(distances);
+    const moving = adjustables.flatMap((_, i) => (helps[macro]![i] ? [i] : []));
     let best: { readonly amounts: number[]; readonly distances: typeof distances } | undefined;
+    /** The factor that takes one more step of some ingredient: the amounts are the same until it. */
+    let turn = 1;
     for (const factor of low ? FACTORS.up : FACTORS.down) {
-      const next = adjustables.map((a, i) => (helpsWith(a.ingredient, macro) ? moved(a, amounts[i]!, factor) : amounts[i]!));
+      if (low ? factor < turn - EPSILON : factor > turn + EPSILON) continue;
+      const next = [...amounts];
+      turn = low ? Infinity : 0;
+      for (const i of moving) {
+        const { step, lowest, highest, any } = limits[i]!;
+        next[i] = moved(limits[i]!, amounts[i]!, factor);
+        if (!any || (low ? next[i]! >= highest : next[i]! <= lowest)) continue;
+        const steps = Math.round((amounts[i]! * factor) / step);
+        const following = ((steps + (low ? 0.5 : -0.5)) * step) / amounts[i]!;
+        turn = low ? Math.min(turn, following) : Math.max(turn, following);
+      }
       const reached = distancesOf(next);
-      if (counted.some((m) => distances.get(m)!.out === 0 && reached.get(m)!.out > 0) || sumOf(reached) >= sumOf(distances)) continue;
-      if (reached.get(macro)!.out < (best?.distances ?? distances).get(macro)!.out) best = { amounts: next, distances: reached };
-      if (reached.get(macro)!.out === 0) break;
+      if (distances.some((d, m) => d.out === 0 && reached[m]!.out > 0) || sumOf(reached) >= now) continue;
+      if (reached[macro]!.out < (best?.distances ?? distances)[macro]!.out) best = { amounts: next, distances: reached };
+      if (reached[macro]!.out === 0) break;
     }
     if (!best) return false;
     ({ amounts, distances } = best);
     return true;
   };
   // Every change shortens the total distance and the amounts move in whole steps, so this ends.
-  const order = () => counted.filter((m) => distances.get(m)!.out > 0).sort((a, b) => Number(a === 'kcal') - Number(b === 'kcal') || distances.get(b)!.out - distances.get(a)!.out);
+  const kcal = counted.indexOf('kcal');
+  const order = () => counted.flatMap((_, m) => (distances[m]!.out > 0 ? [m] : [])).sort((a, b) => Number(a === kcal) - Number(b === kcal) || distances[b]!.out - distances[a]!.out);
   while (order().some(improve));
   return { amounts, distance: sumOf(distances) };
 }
@@ -143,5 +168,5 @@ export function amountsForKcal(recipe: RecipeSnapshot, kcal: number): Readonly<R
   const flexibleKcal = adjustables.reduce((sum, a) => sum + a.ingredient.values.kcal, 0);
   if (flexibleKcal <= 0) return {};
   const factor = Math.max(0, 1 + (kcal - recipe.perServing.kcal) / flexibleKcal);
-  return Object.fromEntries(adjustables.map((a) => [a.ingredient.foodId, moved(a, a.amount, factor)]));
+  return Object.fromEntries(adjustables.map((a) => [a.ingredient.foodId, moved(limitsOf(a), a.amount, factor)]));
 }
