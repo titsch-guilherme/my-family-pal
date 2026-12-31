@@ -103,9 +103,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func workout(_ id: String) -> Workout? { workoutsById[id] }
     /// Someone else edits the workout at this time, of the clock of the service.
     public func edit(_ id: String, name: String, at time: Date) {
+        let version = nextVersion(id)
         workoutsById[id]?.name = name
         workoutsById[id]?.updatedAt = time
-        workoutsById[id]?.version = nextVersion(id)
+        workoutsById[id]?.version = version
     }
     /// The workout as a service that says the version answers it (DIV-2349); from here on each change grows it.
     public func setVersion(_ id: String, _ version: Int, updatedAt: Date? = nil) {
