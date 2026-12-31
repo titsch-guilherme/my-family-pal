@@ -497,8 +497,8 @@ public struct MfpRestTimer: View {
                 if let plus { adjust(plus, height: 44) }
                 if let first = actions.first { action(first, height: 44) }
             }
-            // The time comes 96 pt after the buttons, not at the far edge; a narrow phone takes from this space first.
-            Spacer(minLength: 0).frame(maxWidth: done ? .infinity : 86)
+            // The time comes 96 pt after the buttons, not at the far edge; large text takes from this space first.
+            Spacer(minLength: 0).frame(maxWidth: done ? .infinity : 86).layoutPriority(-1)
             HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) {
                 Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85).mfpReader(reader, at: .rest)
                 if done { Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpReader(reader, at: .rest) }
@@ -506,7 +506,7 @@ public struct MfpRestTimer: View {
                     .fixedSize().layoutPriority(1).mfpReader(reader, at: .rest)
             }
             .lineLimit(1)
-            if !done { Spacer(minLength: 0) }
+            if !done { Spacer(minLength: 0).layoutPriority(-1) }
         }
         .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
         .padding(.horizontal, MfpSpace.s4).padding(.vertical, 6)

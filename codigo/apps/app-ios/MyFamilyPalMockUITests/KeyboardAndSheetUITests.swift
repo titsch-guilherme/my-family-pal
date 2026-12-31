@@ -267,6 +267,8 @@ import XCTest
         settle()
         XCTAssertTrue(hittable(currentSet))
         keep("tela-treino-deitado-letra-grande")
+        let pause = app.buttons["Pausar"].firstMatch
+        XCTAssertLessThanOrEqual(pause.frame.height, 50, "“Pausar” numa linha só, sem partir a palavra: \(pause.frame)")
         let skip = app.buttons["Pular descanso"].firstMatch
         scroll(to: skip, above: 1)
         settle()
