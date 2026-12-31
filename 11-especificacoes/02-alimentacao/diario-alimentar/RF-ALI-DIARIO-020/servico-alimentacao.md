@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-DIARIO-020-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread Editar cada valor do registro rápido)
 rf: RF-ALI-DIARIO-020
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-31 | criada | gerada a partir do RF aprovado |
+| 2026-12-31 | status a fazer → implementada | Claude (thread Editar cada valor do registro rápido) |

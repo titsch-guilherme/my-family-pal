@@ -19,40 +19,40 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ALI-DIARIO-020` | `6776edb3519d9602` | — |
-| Cenário | `Mudar só as calorias` | `cd24a8e265b1cbd6` | — |
-| Cenário | `Mudar só um macro` | `cb7737a63174cf93` | — |
-| Cenário | `Preencher ou apagar um macro` | `a50581d37fc9ab4f` | — |
-| Cenário | `Mudar a descrição` | `94bf3e18434a4095` | — |
-| Cenário | `Macros acima das calorias` | `8a5da580da61e87b` | — |
-| Cenário | `Valor fora do limite ao alterar` | `f916f22f58f9b5f1` | — |
-| RN | `RN-ALI-DIARIO-023` | `97a9a082f02790ac` | — |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | — |
-| Tela | `alimentacao/Diario` | `db6d6e6a5c0e8f76` | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
-| Componente | `EnergySummary` | `78a26a322201cfa5` | — |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | — |
-| Componente | `Fab` | `721c3d9673ee8979` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `MacroSplit` | `86205948271f3231` | — |
-| Componente | `MealLog` | `79c4e265749b3e59` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Slider` | `6680928fe2752492` | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-ALI-DIARIO-020` | `6776edb3519d9602` | E1 |
+| Cenário | `Mudar só as calorias` | `cd24a8e265b1cbd6` | E1 |
+| Cenário | `Mudar só um macro` | `cb7737a63174cf93` | E1 |
+| Cenário | `Preencher ou apagar um macro` | `a50581d37fc9ab4f` | E1 |
+| Cenário | `Mudar a descrição` | `94bf3e18434a4095` | E1 |
+| Cenário | `Macros acima das calorias` | `8a5da580da61e87b` | E1 |
+| Cenário | `Valor fora do limite ao alterar` | `f916f22f58f9b5f1` | E1 |
+| RN | `RN-ALI-DIARIO-023` | `97a9a082f02790ac` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E1 |
+| Tela | `alimentacao/Diario` | `db6d6e6a5c0e8f76` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EnergySummary` | `78a26a322201cfa5` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `MealLog` | `79c4e265749b3e59` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -60,12 +60,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Mudar só as calorias | ali |  |  |  |  |  |
-| C02 Mudar só um macro | ali |  |  |  |  |  |
-| C03 Preencher ou apagar um macro | ali |  |  |  |  |  |
-| C04 Mudar a descrição | ali |  |  |  |  |  |
-| C05 Macros acima das calorias | ali |  |  |  |  |  |
-| C06 Valor fora do limite ao alterar | ali |  |  |  |  |  |
+| C01 Mudar só as calorias | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Mudar só um macro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Preencher ou apagar um macro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Mudar a descrição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Macros acima das calorias | ali | N/A | N/A — a linha do aviso é da tela; o serviço grava o que foi digitado, o que o C02 confere | — | — | — |
+| C06 Valor fora do limite ao alterar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -85,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-31 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 
 ## 5. Critérios retirados
 
