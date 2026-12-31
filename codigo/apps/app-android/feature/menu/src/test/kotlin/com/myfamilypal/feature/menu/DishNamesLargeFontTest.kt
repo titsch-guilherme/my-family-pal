@@ -10,7 +10,7 @@ import org.junit.Test
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** ListItem README: with a large font the name wraps and is never cut, in the suggestions and in "Ver todas" (DIV-2477). */
+/** ListItem README: with a large font the name wraps and is never cut, in the suggestions and in "Ver todas" (DIV-2478). */
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "pt-rBR-w411dp-h2400dp-notnight-xhdpi", fontScale = 2f)
 class DishNamesLargeFontTest : MenuScreenTest() {

@@ -22,7 +22,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** A dialog with a field in the 150 dp that the keyboard leaves on a phone on its side (review of PR 1066, DIV-2477). */
+/** A dialog with a field in the 150 dp that the keyboard leaves on a phone on its side (review of PR 1066, DIV-2478). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "pt-rBR-w640dp-h150dp-land-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

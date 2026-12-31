@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -508,7 +507,9 @@ private fun HowMuchScreen(
             measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
         )
     }
-    val latest by rememberUpdatedState { if (q == null) null else next() }
+    // Kept when the device turns: a "Registrar" already waiting reads what the new screen has, and not what the old one had.
+    var latest by retain { mutableStateOf({ null as Chosen? }) }
+    latest = { if (q == null) null else next() }
     val register = { onRegister(next()) { latest() } }
     // Why each allergen is avoided: "Contém leite: atenção à intolerância à lactose de Guilherme" (as the food detail).
     val warnings = if (avoids != null && conflict != null) RestrictionFormat.reasons(LocalContext.current.resources, avoids, conflict, memberName) else emptyList()
