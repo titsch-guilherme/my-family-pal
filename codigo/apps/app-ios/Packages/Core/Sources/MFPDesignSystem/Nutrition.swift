@@ -474,6 +474,8 @@ public struct MfpEnergySummaryCompact: View {
 
     /// Width of the grid (the content box), for the macros' `minmax(88px, 34%)`.
     @State private var gridWidth: CGFloat = 324
+    /// Side of a macro's letter: 10 pt at the usual size, and it grows with the letter, so the rows never overlap (DIV-2392).
+    @ScaledMetric(relativeTo: .caption2) private var letterSide: CGFloat = 10
 
     /// Without its own card, inside another one (prototype Cardapio, `sx-impact`).
     public func inCard() -> Self { var c = self; c.plain = true; return c }
@@ -514,8 +516,8 @@ public struct MfpEnergySummaryCompact: View {
                 VStack(spacing: 5) {
                     ForEach(macros, id: \.self) { m in
                         HStack(spacing: 6) {
-                            // 10/1 as the CSS: each row is 10 pt high, 5 pt apart.
-                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: 10, height: 10).accessibilityHidden(true)
+                            // 10/1 as the CSS: each row is 10 pt high at the usual size, 5 pt apart.
+                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: letterSide, height: letterSide).accessibilityHidden(true)
                             MacroTrack(percent: m.percent, color: m.kind.tint, height: 5, description: m.description)
                         }
                     }

@@ -36,6 +36,7 @@ public struct MfpSetupGuide<Tabs: View, Footer: View>: View {
     let displayTitle: Bool
     let tabs: Tabs
     let footer: Footer
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     public init(overline: String, title: String, body: String? = nil, steps: [MfpSetupGuideStep],
                 progressText: @escaping (Int, Int) -> String, doneText: String,
@@ -51,10 +52,14 @@ public struct MfpSetupGuide<Tabs: View, Footer: View>: View {
         let ordered = steps.filter { !$0.done } + steps.filter(\.done)
         MfpCard {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                HStack(alignment: .top, spacing: MfpSpace.s3) {
-                    header.frame(maxWidth: .infinity, alignment: .leading)
-                    if let dismissTitle, let onDismiss {
-                        MfpButton(dismissTitle, variant: .text, size: .small, fullWidth: false, action: onDismiss)
+                // With an accessibility font the button goes below the title: beside it, both would break mid-word (DIV-2392).
+                if typeSize.isAccessibilitySize {
+                    header
+                    dismissButton
+                } else {
+                    HStack(alignment: .top, spacing: MfpSpace.s3) {
+                        header.frame(maxWidth: .infinity, alignment: .leading)
+                        dismissButton.fixedSize(horizontal: true, vertical: false)
                     }
                 }
                 tabs
@@ -69,6 +74,12 @@ public struct MfpSetupGuide<Tabs: View, Footer: View>: View {
                 }
                 footer
             }
+        }
+    }
+
+    @ViewBuilder private var dismissButton: some View {
+        if let dismissTitle, let onDismiss {
+            MfpButton(dismissTitle, variant: .text, size: .small, fullWidth: false, action: onDismiss)
         }
     }
 
