@@ -1,9 +1,10 @@
 ---
 id: ADR-0096
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao (RF-ALI-CARDAPIO-021; RN-ALI-CARDAPIO-026, -027), ADR-0050, ADR-0092, ADR-0017]
 afeta: [servico-alimentacao, api-agente, codigo/contratos/nutrition, app-android, app-ios, web-app]
 atualizado: 2026-12-31
+aprovado_em: 2026-12-31   # revisão holística (02-alimentacao)
 ---
 
 # ADR-0096 — Refeição do cardápio com vários itens, numa entrada só por refeição
@@ -17,7 +18,7 @@ atualizado: 2026-12-31
 - **Tempo:** o dia com receitas de ingrediente flexível, 6 pessoas e 5 refeições leva 12 ms com um item por refeição e 3,8 s com três, porque a busca move cada item em separado.
 - **Tamanho:** o cardápio é um documento só, e o banco aceita até 400 KB. Com 6 pessoas e as 35 refeições da semana, só alimentos: 57 KB com 1 item, 172 KB com 3, 287 KB com 5 e 459 KB com 8. Com uma receita flexível em cada refeição: 128 KB com 1 item e 245 KB com 3.
 
-## Decisão (proposta)
+## Decisão
 
 1. **Uma entrada por dia e refeição, com `items` dentro.** `items` é um campo novo e opcional nas respostas. Cada item tem o alimento ou a receita, a quantidade e a medida da porção de partida e a quantidade de cada membro.
 2. **Os campos de hoje resumem o prato inteiro:** o nome junto, os valores somados de 1 porção e a porção do prato de cada membro. O app antigo mostra a refeição certa, sem os itens separados.
@@ -50,4 +51,4 @@ atualizado: 2026-12-31
 
 ## Perguntas em aberto
 
-ALI-P-79 a ALI-P-83.
+Nenhuma: ALI-P-79 a ALI-P-83 foram decididas na r38 (`DEC-2700`).

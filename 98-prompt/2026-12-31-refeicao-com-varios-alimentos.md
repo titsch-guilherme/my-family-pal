@@ -9,3 +9,7 @@ Pedido do responsável (2026-12-31, 15:38 UTC), na íntegra:
 > Create food MCP não expoe hoje criar alimento por ingredientes, quero criar alimentos compostos pelo mcp
 
 Esta iteração trata só da primeira melhoria. A segunda é de outra thread.
+
+Aprovação dele (2026-12-31, 19:02 UTC):
+
+> aprovado, apenas o o icone de codigo de barras na busca, deve manter o mesmo atual

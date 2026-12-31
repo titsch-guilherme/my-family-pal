@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "cb05760d0",
-  "gerado_em": "2026-12-31T15:51:47",
+  "sha": "77c3f339e",
+  "gerado_em": "2026-12-31T19:04:49",
   "tamanhos": [
     "compact",
     "medium",
@@ -12,7 +12,7 @@
     "AdicionarAlimento": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "etapa": "3-aprovado",
-      "hash": "172c35bf089fc7ef",
+      "hash": "69e63b04b1722021",
       "estados": [
         "busca",
         "resultados",
@@ -50,77 +50,12 @@
         "fora": 0
       },
       "bloqueios": 0
-    },
-    "Cardapio": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "d66813cb51b577d9",
-      "estados": [
-        "semana",
-        "semanaAtendida",
-        "semanaFlexivel",
-        "semanaVarios",
-        "guia",
-        "vazio",
-        "montarContinuar",
-        "montarInicio",
-        "montarDia",
-        "montarVarios",
-        "montarVariosPronto",
-        "montarDiaPronto",
-        "montarCopiar",
-        "montarCopiarPrimeiro",
-        "montarCopiado",
-        "montarRepetir",
-        "montarCompletando",
-        "montarResumo",
-        "montarSubstituir",
-        "gerar",
-        "gerando",
-        "gerandoDemorado",
-        "gerandoMovimentoReduzido",
-        "rascunho",
-        "avisos",
-        "doisAvisos",
-        "aprovar",
-        "aprovado",
-        "refeicao",
-        "refeicaoNaoLida",
-        "trocarNaoLida",
-        "trocarSemLista",
-        "refeicaoFlexivel",
-        "refeicaoFlexivelAjustada",
-        "refeicaoFlexivelMarina",
-        "refeicaoFlexivelLia",
-        "refeicaoVarios",
-        "trocarReceita",
-        "duplicarRefeicao",
-        "duplicarSemana",
-        "maisAcoes",
-        "limparDia",
-        "diaLimpo",
-        "descartar",
-        "descartado",
-        "semanaPassada",
-        "hoje",
-        "hojeFlexivel"
-      ],
-      "renderizacoes": 192,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 478,
-        "dado": 4,
-        "fora": 0
-      },
-      "bloqueios": 0
     }
   },
   "resumo": {
-    "telas": 2,
-    "estados": 73,
-    "renderizacoes": 292,
+    "telas": 1,
+    "estados": 25,
+    "renderizacoes": 100,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -131,8 +66,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 701,
-      "dado": 15,
+      "catalogo": 223,
+      "dado": 11,
       "fora": 0
     }
   }
