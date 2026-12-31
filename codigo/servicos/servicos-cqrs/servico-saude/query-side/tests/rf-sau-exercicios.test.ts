@@ -34,6 +34,19 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
     expect((await search(h, { muscle: 'back', equipment: 'cable' })).map((i) => i.exerciseId)).toContain('face-pull');
   });
 
+  it('[RF-SAU-EXERCICIO-001] the essential exercises alone bring every muscle in one page (DEC-2537)', async () => {
+    const h = await makeHarness();
+    await h.save(customExercise('X-REMADA', 'Remada com elástico', { primaryMuscles: ['back'], equipment: 'band' }));
+    const { items, nextToken } = await h.ok<{ items: (Item & { curated: boolean })[]; nextToken: string | null }>(PEOPLE.guilherme, 'SearchExercises', { curated: 'true' });
+    expect(nextToken).toBeNull();
+    expect(items.every((i) => i.curated && i.origin === 'base')).toBe(true);
+    expect(items.map((i) => i.exerciseId)).toEqual(expect.arrayContaining(['barbell-bench-press', 'lat-pulldown', 'back-squat', 'romanian-deadlift', 'overhead-press']));
+    for (const muscle of ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'abs', 'lower_back', 'glutes', 'quadriceps', 'hamstrings', 'calves', 'cardio']) expect(items.some((i) => i.primaryMuscles.includes(muscle)), muscle).toBe(true);
+    // Together with another filter, and off when it is false.
+    expect((await search(h, { curated: 'true', muscle: 'chest', equipment: 'barbell' })).map((i) => i.exerciseId)).toContain('barbell-bench-press');
+    expect((await search(h, { curated: 'false', text: 'remada' })).map((i) => i.exerciseId)).toContain('X-REMADA');
+  });
+
   it('[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app', async () => {
     const h = await makeHarness();
     const english = await search(h, { text: 'row' }, { 'accept-language': 'en-US,en;q=0.9' });
