@@ -541,8 +541,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "e63388ace9",
-      "capturado_em": "2026-12-27T05:57:21",
+      "sha": "76039cb795",
+      "capturado_em": "2026-12-31T13:15:05",
       "origem": "roborazzi"
     },
     {
@@ -605,8 +605,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "e63388ace9",
-      "capturado_em": "2026-12-27T05:57:21",
+      "sha": "76039cb795",
+      "capturado_em": "2026-12-31T13:15:05",
       "origem": "roborazzi"
     },
     {
