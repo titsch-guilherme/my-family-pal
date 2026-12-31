@@ -71,7 +71,8 @@ fun MfpProposalCard(
         AssistantCardHeader(header, PROPOSAL, if (resolved) c.textSecondary else c.moduleAssistenteFg, title, subtitle, announce)
         if (targetName != null && targetText != null) {
             Row(
-                Modifier.background(c.bgSubtle, CircleShape).padding(start = 4.dp, top = 4.dp, end = 10.dp, bottom = 4.dp),
+                // The prototype's paragraph keeps the margin of one line around it.
+                Modifier.padding(vertical = 13.dp).background(c.bgSubtle, CircleShape).padding(start = 4.dp, top = 4.dp, end = 10.dp, bottom = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

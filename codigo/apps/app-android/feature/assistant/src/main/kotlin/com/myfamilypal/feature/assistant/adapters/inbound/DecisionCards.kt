@@ -220,7 +220,8 @@ private fun Expired(text: Int, wasTouched: Boolean, onAskAgain: (() -> Unit)?) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun Choices(part: MessagePart.Choice, onChoose: ((Chosen, label: String) -> Unit)?) {
-    FlowRow(Modifier.fillMaxWidth(.88f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    // As wide as the bubbles, and a hair more: whole pixels made two short options miss the line by one.
+    FlowRow(Modifier.fillMaxWidth(.885f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for ((id, label) in part.options) {
             val isSelected = id == part.selectedOptionId
             MfpChip(

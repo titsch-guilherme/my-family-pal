@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import kotlin.math.floor
 
 private val SHIELD: ImageVector by lazy { mfpStrokeIcon("ConfirmShield", "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4") }
 private val TRASH: ImageVector by lazy { mfpStrokeIcon("ConfirmTrash", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13") }
@@ -127,9 +129,15 @@ private fun Changes(changes: List<String>) {
 
 // ---------------------------------------------------------------------------------------------- Shared with MfpProposalCard
 
+/**
+ * The line goes down to a whole pixel: the text layout always rounds it up, and over the many lines of a card that
+ * pushed the buttons down by two or three dp.
+ */
 @Composable
-internal fun cardStyle(size: Float, line: Float, weight: FontWeight = FontWeight.Normal) =
-    MaterialTheme.typography.bodyMedium.copy(fontSize = size.sp, lineHeight = (size * line).sp, fontWeight = weight)
+internal fun cardStyle(size: Float, line: Float, weight: FontWeight = FontWeight.Normal): TextStyle {
+    val height = with(LocalDensity.current) { (floor((size * line).sp.toPx()) - 0.05f).toSp() }
+    return MaterialTheme.typography.bodyMedium.copy(fontSize = size.sp, lineHeight = height, fontWeight = weight)
+}
 
 /** Up to 88 % of the width at the start, as the bubbles of the assistant. Resolved, it steps back: dashed over the subtle background. */
 @Composable

@@ -15,12 +15,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -100,6 +102,8 @@ fun MfpChatBubble(
             Modifier
                 .fillMaxWidth(if (isUser) .8f else .88f)
                 .wrapContentWidth(if (isUser) Alignment.End else Alignment.Start)
+                // As wide as the longest content asks, and a card inside takes all of it.
+                .width(IntrinsicSize.Max)
                 .background(bg, shape)
                 // CSS border-box: the 1 dp border takes room, and a Compose border does not.
                 .then(if (border != null) Modifier.border(1.dp, border, shape).padding(1.dp) else Modifier)

@@ -59,7 +59,7 @@ import kotlinx.coroutines.flow.collectLatest
 
 private val HEALTH: ImageVector by lazy { mfpStrokeIcon("Health", MfpNavGlyphs.HEALTH) }
 private val FOOD: ImageVector by lazy { mfpStrokeIcon("Food", MfpNavGlyphs.FOOD) }
-private val FAMILY: ImageVector by lazy { mfpStrokeIcon("Family", MfpNavGlyphs.FAMILY) }
+private val FAMILY: ImageVector by lazy { mfpStrokeIcon("Person", "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7") }
 
 /** What stands on its own in the conversation: text and result cards share a bubble, the rest goes between bubbles. */
 internal sealed interface Block {
