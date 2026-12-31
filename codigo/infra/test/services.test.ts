@@ -16,6 +16,8 @@ import { prod } from '../envs/prod.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
 import { ObservabilityStack } from '../lib/observability-stack.ts';
+import { NotificacoesDataStack } from '../lib/services/notificacoes-data-stack.ts';
+import { NotificacoesStack } from '../lib/services/notificacoes-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
 import { TarefasECalendarioDataStack } from '../lib/services/tarefas-e-calendario-data-stack.ts';
@@ -47,19 +49,29 @@ const synth = (base: EnvConfig) => {
     alarms: observability.alarms,
   });
   const plannerData = new TarefasECalendarioDataStack(app, 'svc-planner-data', config, data.key, { env });
-  const planner = new TarefasECalendarioStack(app, 'svc-planner', config, {
+  const notificationsData = new NotificacoesDataStack(app, 'svc-notifications-data', config, data.key, { env });
+  const others = (id: string) => ({
     env,
     key: data.key,
-    writeTable: plannerData.writeTable,
-    readTable: plannerData.readTable,
-    calendarKey: plannerData.calendarKey,
     bus: messaging.bus,
-    api: new apigw.HttpApi(new Stack(app, 'planner-api', { env }), 'Api'),
+    api: new apigw.HttpApi(new Stack(app, `${id}-api`, { env }), 'Api'),
     authorizer: new HttpJwtAuthorizer('Cognito', 'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_test', { jwtAudience: ['client'] }),
     version: 'test',
     alarms: observability.alarms,
   });
-  return { planner: Template.fromStack(planner), data: Template.fromStack(svcData), svc: Template.fromStack(svc), api: Template.fromStack(apiStack), stacks: { data, svcData } };
+  const notifications = new NotificacoesStack(app, 'svc-notifications', config, {
+    ...others('notifications'),
+    writeTable: notificationsData.writeTable,
+    reminderKey: notificationsData.reminderKey,
+  });
+  const planner = new TarefasECalendarioStack(app, 'svc-planner', config, {
+    ...others('planner'),
+    writeTable: plannerData.writeTable,
+    readTable: plannerData.readTable,
+    calendarKey: plannerData.calendarKey,
+    reminderKey: notificationsData.reminderKey,
+  });
+  return { planner: Template.fromStack(planner), notifications: Template.fromStack(notifications), data: Template.fromStack(svcData), svc: Template.fromStack(svc), api: Template.fromStack(apiStack), stacks: { data, svcData } };
 };
 
 describe('Google calendars in svc-tarefas-e-calendario (ADR-0088)', () => {
@@ -75,6 +87,25 @@ describe('Google calendars in svc-tarefas-e-calendario (ADR-0088)', () => {
   });
   it('an environment without the client has none of it', () => {
     expect(variables({ ...dev, googleCalendar: undefined } as unknown as EnvConfig)).toEqual([]);
+  });
+});
+
+describe('push in svc-notificacoes (ADR-0089)', () => {
+  const push = { projectId: 'firebase', projectNumber: '123', pool: 'aws', provider: 'mfp-dev', serviceAccount: 'push@firebase.iam.gserviceaccount.com' };
+  const withFcm = (config: EnvConfig) =>
+    Object.values(synth(config).notifications.findResources('AWS::Lambda::Function'))
+      .map(({ Properties: p }) => [String(p.FunctionName).replace('mfp-dev-notificacoes-', ''), p.Environment?.Variables ?? {}] as const)
+      .filter(([, vars]) => 'FCM_PROJECT_ID' in vars);
+
+  it('only the delivery reaches FCM, with the role of the function and no key', () => {
+    const functions = withFcm({ ...dev, push });
+    expect(functions.map(([name]) => name)).toEqual(['delivery']);
+    const credentials = JSON.parse(functions[0]![1].FCM_CREDENTIALS) as Record<string, unknown>;
+    expect(credentials).toMatchObject({ type: 'external_account', audience: '//iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/aws/providers/mfp-dev' });
+    expect(credentials).not.toHaveProperty('private_key');
+  });
+  it('an environment without the federation sends nothing', () => {
+    expect(withFcm({ ...dev, push: undefined } as unknown as EnvConfig)).toEqual([]);
   });
 });
 

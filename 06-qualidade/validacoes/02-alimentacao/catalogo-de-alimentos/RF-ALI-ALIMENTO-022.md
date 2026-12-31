@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Código digitado` | `98188a8bafa3b748` | E1 | — |
 | Cenário | `Código não encontrado` | `18f8ae37c74ab255` | E1 | — |
 | Cenário | `Desistir do código` | `baef6af74f3d6f6a` | E1 | — |
-| RN | `RN-ALI-ALIMENTO-024` | `f55152dc5df4f9b9` | E6 | and, ios |
+| RN | `RN-ALI-ALIMENTO-024` | `f55152dc5df4f9b9` | E6, E7 | ios |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 | — |
 | Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E1 | — |
@@ -57,20 +57,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Produto encontrado pela câmera | web | N/A | N/A — o web não tem câmera: o código é digitado (ADR-0048, DEC-741), provado no C02 | — | — | — |
-| C01 Produto encontrado pela câmera | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Produto encontrado pela câmera | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C01 Produto encontrado pela câmera | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento022Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C02 Código digitado | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-022.test.tsx` | Local (Vitest) | E6 | passou |
 | C02 Código digitado | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/26-ingrediente-pelo-codigo-de-barras.spec.mjs` | dev | E3 | passou |
-| C02 Código digitado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Código digitado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C02 Código digitado | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento022Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C03 Código não encontrado | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-022.test.tsx` | Local (Vitest) | E6 | passou |
 | C03 Código não encontrado | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/26-ingrediente-pelo-codigo-de-barras.spec.mjs` | dev | E3 | passou |
-| C03 Código não encontrado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Código não encontrado | and | mockado | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/IngredientBarcodeMockedTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Código não encontrado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C03 Código não encontrado | and | mockado | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/IngredientBarcodeMockedTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Código não encontrado | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento022Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C04 Desistir do código | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-022.test.tsx` | Local (Vitest) | E6 | passou |
 | C04 Desistir do código | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/26-ingrediente-pelo-codigo-de-barras.spec.mjs` | dev | E3 | passou |
-| C04 Desistir do código | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Desistir do código | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 Desistir do código | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento022Tests.swift` | Local (swift test, macOS) | E5 | passou |
 
 ## 2. Execuções
@@ -85,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-27 | `2eac6e441` | Local (swift test, macOS) | passou | PR do iPhone do RF-ALI-RECEITA-013 e do RF-ALI-ALIMENTO-022; suítes Core (132), Foods (271) e Recipes (68), num Mac; a câmera é simulada nos testes |
 | E5 | 2026-12-27 | `485f4f6ca` | Local (swift test, macOS) | passou | suítes do iPhone na MMB: Core (159), Foods (271), Recipes (69), Menu (105) e 128 capturas, sem falha; a câmera é simulada nos testes; PR titsch-guilherme/my-family-pal#915 |
 | E6 | 2026-12-31 | `8d71f5478f` | Local (Vitest e Chromium, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: foods 366, sem falha; o cadastro aberto pelo código não oferece "Pelos ingredientes" (r37) |
+| E7 | 2026-12-31 | `3e432f0549` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, na nuvem, sem falha; "Pelos ingredientes" sai do cadastro aberto pelo código de barras também a partir da receita (ALI-P-73) |
 
 ## 3. RNF verificados junto
 
@@ -100,6 +101,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-26 | validação inicial | C01, C02, C03, C04 | — | E1 |
 | V2 | 2026-12-26 | Tela `alimentacao/Alimentos` 1b4e5ba6→c1985651 | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E1 |
 | V3 | 2026-12-31 | só web: RN `RN-ALI-ALIMENTO-024` 888cfff0→f55152dc | C01 | C02: os testes do web rodaram de novo na E6, e a jornada contra dev só abre o cadastro pelo código com "Por porção do rótulo", sem tocar na opção que saiu; C03: os testes do web rodaram de novo na E6, e a jornada contra dev só abre o cadastro pelo código com "Por porção do rótulo", sem tocar na opção que saiu; C04: os testes do web rodaram de novo na E6, e a jornada contra dev só abre o cadastro pelo código com "Por porção do rótulo", sem tocar na opção que saiu | E6 |
+| V4 | 2026-12-31 | só and: RN `RN-ALI-ALIMENTO-024` 888cfff0→f55152dc | C01, C02, C03, C04 | — | E7 |
 
 ## 5. Critérios retirados
 

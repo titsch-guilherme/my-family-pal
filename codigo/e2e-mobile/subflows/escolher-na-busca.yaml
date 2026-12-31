@@ -13,6 +13,15 @@ name: "escolher um alimento da busca, sem abrir a quantidade"
 - eraseText: 40
 - inputText: ${BUSCA}
 - runFlow: fechar-teclado.yaml
+# No iPhone, com a busca lenta, rolar antes do resultado leva a linha para debaixo da barra de status.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ${"Escolher " + ALIMENTO}
+          timeout: 10000
+          optional: true
 - scrollUntilVisible:
     element: ${"Escolher " + ALIMENTO}
     direction: DOWN

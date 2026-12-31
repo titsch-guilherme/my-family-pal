@@ -21,8 +21,8 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 | Provedor de LLM | Assistente | `api-agente` | Proposto: Amazon Bedrock (ADR-0024, **decisão adiada** até a implementação do `api-agente`); inferência na região primária `us-east-1` (PQ-053) |
 | Base de alimentos / código de barras | Composição nutricional, busca por código | `servico-alimentacao` | Direção decidida (PQ-147): catálogo dos EUA primeiro — USDA FoodData Central e Open Food Facts; TACO/TBCA secundária (seção 5) |
 | Google Calendar | Ler as agendas que a pessoa escolher | `servico-tarefas-e-calendario` | Aprovado (ADR-0088); o código está no serviço, desligado até o ambiente ter `googleCalendar` em `envs`; pede verificação de escopos sensíveis antes de `prod` |
-| Agendas por link (iCalendar: iCloud, Outlook, escola, time, feriados) | Ler agendas publicadas | `servico-tarefas-e-calendario` | Aprovado (ADR-0088), ainda sem código |
-| Firebase Cloud Messaging | Lembretes no Android e no iOS | `servico-notificacoes` | Aprovado (ADR-0089), ainda sem código; pede chave do APNs no Firebase |
+| Agendas por link (iCalendar: iCloud, Outlook, escola, time, feriados) | Ler agendas publicadas | `servico-tarefas-e-calendario` | Aprovado (ADR-0088); o código está no serviço |
+| Firebase Cloud Messaging | Lembretes no Android e no iOS | `servico-notificacoes` | Aprovado (ADR-0089), serviço escrito; falta a federação de acesso no Firebase e, para o iOS, a chave do APNs |
 
 ## 1. Google (login via Cognito)
 

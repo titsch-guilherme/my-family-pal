@@ -1,5 +1,5 @@
 {
-  "$comment": "CQRS services started by the full profile. Ports are the base ports (before MFP_LOCAL_PORT_OFFSET). Tables mirror ADR-0020 (PK/SK; the write table has Streams for the outbox). Subscriptions: event type -> consumer queue, as EventBridge rules do in AWS (ADR-0019). Workers: functions of the command side with their own queue, also called every `everySeconds` as the AWS schedule does; `queueVariable` and `keyVariable` name the variables with the queue and the local key, and `keyOf` names a key that two services share.",
+  "$comment": "CQRS services started by the full profile. Ports are the base ports (before MFP_LOCAL_PORT_OFFSET). Tables mirror ADR-0020 (PK/SK; the write table has Streams for the outbox). Subscriptions: event type -> consumer queue, as EventBridge rules do in AWS (ADR-0019). Workers: functions of the command side with their own queue, also called every `everySeconds` as the AWS schedule does; `queueVariable` and `keyVariable` name the variables with the queue and the local key, and `keyOf` names a key that two services share. `singleTable`: the queries read the write table (no projector).",
   "services": [
     {
       "name": "servico-identidade-familia",
@@ -48,6 +48,21 @@
       "workers": [
         { "consumer": "servico-tarefas-e-calendario-calendar-sync", "entry": "src/main/calendar-sync-local.ts", "everySeconds": 60, "queueVariable": "CALENDAR_SYNC_QUEUE_URL", "keyVariable": "CALENDAR_LOCAL_KEY" },
         { "consumer": "servico-tarefas-e-calendario-reminders", "entry": "src/main/reminders-local.ts", "everySeconds": 60, "queueVariable": "REMINDER_QUEUE_URL", "keyVariable": "REMINDER_LOCAL_KEY", "keyOf": "reminders" }
+      ]
+    },
+    {
+      "name": "servico-notificacoes",
+      "slug": "notifications",
+      "commandPort": 4150,
+      "queryPort": 4151,
+      "singleTable": true,
+      "subscriptions": [
+        { "eventTypePrefix": "mfp.planner.Reminder", "consumer": "servico-notificacoes-intake" },
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-notificacoes-intake" }
+      ],
+      "workers": [
+        { "consumer": "servico-notificacoes-intake", "entry": "src/main/intake-local.ts" },
+        { "consumer": "servico-notificacoes-delivery", "entry": "src/main/delivery-local.ts", "everySeconds": 5, "queueVariable": "DELIVERY_QUEUE_URL", "keyVariable": "REMINDER_LOCAL_KEY", "keyOf": "reminders" }
       ]
     }
   ]

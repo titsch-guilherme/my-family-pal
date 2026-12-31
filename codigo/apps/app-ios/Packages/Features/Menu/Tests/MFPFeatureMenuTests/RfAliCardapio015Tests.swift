@@ -168,6 +168,13 @@ import Testing
         #expect(w.changes.take() == nil)
     }
 
+    @Test("[RF-ALI-CARDAPIO-015] C04 Digitar o valor - o impacto no dia só fica preso no topo com espaço para o campo (RN-APP-TELA-002, DIV-2613)",
+          arguments: [(nil, 118, true), (516, 118, true), (430, 88, false), (344, 88, false)] as [(CGFloat?, CGFloat, Bool)])
+    func impactOverTheField(aboveKeyboard: CGFloat?, top: CGFloat, sticks: Bool) {
+        // No keyboard, an iPhone upright, one that only the status bar leaves without room, and an iPad mini on its side.
+        #expect(SticksToTop.leavesRoom(under: top, cardHeight: 220, aboveKeyboard: aboveKeyboard) == sticks)
+    }
+
     @Test("[RF-ALI-CARDAPIO-015] C06 a pergunta da prévia segue o contrato: POST, com o que falta escolher como nulo (ADR-0092)")
     func previewContract() async throws {
         let transport = StubTransport(body: Data(#"{"date":"2026-12-12","partial":false,"meals":[],"coverage":[],"suggestions":[],"unavailable":[]}"#.utf8))

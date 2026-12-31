@@ -28,6 +28,7 @@ Conjunto de microsserviços com separação entre commands (escrita) e queries (
 | servico-alimentacao | 02 | `nutrition` | [ficha](servico-alimentacao/README.md) |
 | servico-saude | 03 | `health` | [ficha](servico-saude/README.md) |
 | servico-tarefas-e-calendario | 08 | `planner` | [ficha](servico-tarefas-e-calendario/README.md) |
+| servico-notificacoes | 08 (recurso comum) | `notifications` | [ficha](servico-notificacoes/README.md) |
 | servico-backoffice | 05 | `backoffice` | [ficha](servico-backoffice/README.md) |
 
 ## Requisitos de origem

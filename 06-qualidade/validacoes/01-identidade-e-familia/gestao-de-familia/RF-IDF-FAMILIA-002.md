@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-FAMILIA-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IDF-FAMILIA-002 Tela Família (gerenciar membros)
@@ -89,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-28 | `be96dd7fc` | Local Linux: Vitest e Playwright (serviço, web-app); CI ci-app-android (Android); Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#1005. Neste PR: serviço 297 command-side e 192 query-side; web família 240, conta 49, shell 215, ui-web 138, web-auth 72, Início 176 e teclado 25; capturas do web `familia-admin`, `familia-membro` e `membro-adulto` refeitas, de 99,2% a 100%. O PR não muda o Android nem o iPhone, e a prova deles vem de antes: Android, [ci-app-android na main em `8c3ea942f`](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52238860265) e capturas de 27/12 em `b4dd7a18ef`; iPhone, família 260 em `178650638` (titsch-guilherme/my-family-pal#916) e capturas de 27/12 em `109fc596ce`. Os contratos da família são os mesmos nesses SHAs |
 | E12 | 2026-12-28 | `8e04574ca` | CI ci-app-android; jornadas em dev, no emulador Android e no simulador do iPhone | passou | PR titsch-guilherme/my-family-pal#1006, com o conserto da DIV-2490: [ci-app-android no PR](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52243323389). Jornadas no Android, com o app de `8e04574ca`: `01/03-convites-entre-duas-contas` e, com o roteiro de `99ecae32f`, `01/02-administrar-a-familia`. No iPhone, que o PR não muda, a `01/02` na junção `e5f012376` (7cab644f2 com a ponta do PR 1011), com o app de `52a0bdb2`, cujo código é o mesmo; só um teste do Início difere |
 | E13 | 2026-12-30 | `f8ff18c8c2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1033; Família 267 testes; a falha passageira mantém o perfil ou oferece nova tentativa (DIV-2490) |
+| E14 | 2026-12-31 | `ce9f731de6` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 01/02 passou inteira, com o campo do nome achado pelo título "Nome da família" |
 
 ## 3. RNF verificados junto
 
