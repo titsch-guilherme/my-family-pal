@@ -1,0 +1,235 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-31-r42",
+  "gerado_em": "2026-12-31T08:54:38",
+  "exportado_em": "2026-12-31T13:29:48Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem no chat do projeto em 2026-12-31 13:29 UTC (\"Pode aprovar os 3\"), em resposta à pergunta do coordenador \"Posso registrar as três como aprovadas, ou você quer mudar alguma?\", que resumia as 20 decisões das rodadas r42 do 03, r37 do 02 e r55 do 05 com o link das três páginas e recomendava aprovar todas. O preenchimento deste arquivo é da thread \"Fechar o web e o serviço da Saúde\".",
+  "itens": {
+    "PQ:SAU-P-43": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3dd44b64e72236c6",
+      "tipo": "PQ",
+      "id": "SAU-P-43",
+      "titulo": "\"Atualizar o treino com essas mudanças\" leva o exercício acrescentado e as séries a mais ou a menos, mas não diz isso na tela. Que linhas mostrar? (DIV-2610, DIV-2633)"
+    },
+    "PQ:SAU-P-44": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e589991b118f1417",
+      "tipo": "PQ",
+      "id": "SAU-P-44",
+      "titulo": "No resumo de um treino **já salvo**, o serviço não diz quais são essas outras mudanças. Mostrar as mesmas linhas ali também? (DIV-2610)"
+    },
+    "PQ:SAU-P-45": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "903a00055cd98db1",
+      "tipo": "PQ",
+      "id": "SAU-P-45",
+      "titulo": "O que \"Voltar\" faz no meio de \"Novo objetivo\"? Android e iPhone recuam um passo; o web e o protótipo saem do formulário e perdem o que foi digitado (DIV-2418)"
+    },
+    "PQ:SAU-P-46": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eee61f8b59d93a5d",
+      "tipo": "PQ",
+      "id": "SAU-P-46",
+      "titulo": "Confirmação: em \"Novo objetivo\" de desempenho, corrigir o nome do exercício apaga a partida e o alvo já digitados. Fica assim? (DIV-2415)"
+    },
+    "PQ:SAU-P-47": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "16449951dcdbd18d",
+      "tipo": "PQ",
+      "id": "SAU-P-47",
+      "titulo": "Com o celular deitado e o descanso correndo, nenhuma série aparece no Android nem no iPhone. O que sai do topo? (DIV-2417)"
+    },
+    "PQ:SAU-P-48": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0ff119daa41b8d74",
+      "tipo": "PQ",
+      "id": "SAU-P-48",
+      "titulo": "Com o celular deitado e o teclado aberto, a busca de exercícios não mostra nenhum resultado. O que sai? (DIV-2612)"
+    },
+    "PQ:SAU-P-49": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "63863c91e8461074",
+      "tipo": "PQ",
+      "id": "SAU-P-49",
+      "titulo": "Com o celular deitado e a letra em 200%, o Android corta nomes e quebra palavras nas telas de duas colunas da Saúde. Como arrumar? (DIV-2635)"
+    },
+    "PQ:SAU-P-50": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "31b05c0512f500e7",
+      "tipo": "PQ",
+      "id": "SAU-P-50",
+      "titulo": "No iPhone, o que a barra acima do teclado numérico diz na série atual? Dois textos aprovados discordam: \"Próximo\" na carga e nada nas repetições, ou \"Registrar série\" nos dois (DIV-2448)"
+    },
+    "PQ:SAU-P-51": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "abb49c35eafa4dda",
+      "tipo": "PQ",
+      "id": "SAU-P-51",
+      "titulo": "O que o app diz depois de concluir, arquivar, reativar ou excluir um objetivo? O iPhone mostra só o nome do objetivo (DIV-2187)"
+    },
+    "RF:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8918a0d6e884b6b8",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso"
+    },
+    "RF:RF-SAU-EXECUCAO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "02159363c73bd1b2",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-008",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino"
+    },
+    "RF:RF-SAU-EXECUCAO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2d7a81b2149d707b",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-017",
+      "titulo": "Atualizar o treino pelo resumo de um treino já salvo"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eb53a640244654ca",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "RF:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fa53498cd32c6d91",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5ab6956c1489e216",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "RF:RF-SAU-OBJETIVO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d44ccdd0197a1b1f",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-002",
+      "titulo": "Criar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "141e2385bcea4e6b",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-005",
+      "titulo": "Concluir e arquivar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b18fc9f305791d54",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-006",
+      "titulo": "Excluir objetivo"
+    },
+    "CAP:objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5e800f24a59362d1",
+      "tipo": "CAP",
+      "id": "CAP-SAU-OBJETIVO",
+      "titulo": "objetivos"
+    },
+    "CT:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1f58f64b18dd2d75",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-004 · casos de teste",
+      "titulo": "Timer de descanso"
+    },
+    "CT:RF-SAU-EXECUCAO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eb811973aa7ec5b3",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-008 · casos de teste",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino"
+    },
+    "CT:RF-SAU-EXECUCAO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "426baf410632b5ed",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-017 · casos de teste",
+      "titulo": "Atualizar o treino pelo resumo de um treino já salvo"
+    },
+    "CT:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1bbf186ba437655e",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-001 · casos de teste",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "CT:RF-SAU-OBJETIVO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b16b494de75b500",
+      "tipo": "CT",
+      "id": "RF-SAU-OBJETIVO-002 · casos de teste",
+      "titulo": "Criar objetivo"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bea0fa993b7317ba",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a1d889b2e7fa03c2",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f4f3b1cc79d18936",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "53a6e6184b54a7d3",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    }
+  }
+}

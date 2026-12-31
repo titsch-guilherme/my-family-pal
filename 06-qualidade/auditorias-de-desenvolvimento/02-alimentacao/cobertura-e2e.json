@@ -4257,6 +4257,27 @@
       "jornada": "24-dependente-com-conta-e-alergias"
     },
     {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C07",
+      "titulo": "Alimento que não combina com a dieta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C07",
+      "titulo": "Alimento que não combina com a dieta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C07",
+      "titulo": "Alimento que não combina com a dieta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-ALI-DIARIO-004",
       "cenario": "C03",
       "titulo": "Digitar o código",
@@ -4558,6 +4579,27 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "23-planejado-no-diario-e-metas"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C08",
+      "titulo": "Prato que saiu do catálogo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C08",
+      "titulo": "Prato que saiu do catálogo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C08",
+      "titulo": "Prato que saiu do catálogo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
