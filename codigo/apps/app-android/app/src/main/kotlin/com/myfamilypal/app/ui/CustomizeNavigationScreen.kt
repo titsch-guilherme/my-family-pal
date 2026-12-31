@@ -8,8 +8,10 @@ import com.myfamilypal.core.navigation.PreferencesState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -20,11 +22,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,17 +82,15 @@ internal fun CustomizeNavigationScreen(
     val fallback = remember { MutableStateFlow<List<String>?>(null) }
     val saved by (store?.order ?: fallback).collectAsStateWithLifecycle()
     val order = MfpDestination.normalize(saved, factory)
-    var draft by remember { mutableStateOf(order) }
-    LaunchedEffect(saved) { draft = MfpDestination.normalize(saved, factory) }
-    var confirming by remember { mutableStateOf(false) }
+    var draft by rememberDraft(order)
+    var confirming by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     // Shortcuts: the ones shown today are the starting point (default included); saved only if the member changed them.
     val prefsFallback = remember { MutableStateFlow(PreferencesState()) }
     val prefs by (preferences?.state ?: prefsFallback).collectAsStateWithLifecycle()
     val chosenShortcuts = prefs.preferences.homeShortcuts?.value
     val shownShortcuts = HomeShortcuts.resolve(chosenShortcuts, order).map { it.id }
-    var picked by remember { mutableStateOf(shownShortcuts) }
-    LaunchedEffect(shownShortcuts) { picked = shownShortcuts }
+    var picked by rememberDraft(shownShortcuts)
     val shortcutsChanged = picked != shownShortcuts
     val arranged = MfpDestination.arrange(draft)
     val density = LocalDensity.current
@@ -109,11 +112,28 @@ internal fun CustomizeNavigationScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.navigation_customize_body), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
-            listOf(arranged.bar to R.string.navigation_in_bar, arranged.more to R.string.navigation_in_more).forEach { (group, title) ->
-                if (group.isEmpty()) return@forEach
-                if (arranged.more.isNotEmpty()) Text(stringResource(title), style = MaterialTheme.typography.labelMedium, color = c.textSecondary)
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    group.forEach { d ->
+            // One list for both groups, each row under its own key: the row that moves, also from one group to the other,
+            // stays the same one, with the finger or the TalkBack focus on it (DIV-2670, DIV-2671).
+            Column {
+                val rows = arranged.bar + arranged.more
+                rows.forEachIndexed { place, d ->
+                    val title = when {
+                        arranged.more.isEmpty() -> null
+                        place == 0 -> R.string.navigation_in_bar
+                        place == arranged.bar.size -> R.string.navigation_in_more
+                        else -> null
+                    }
+                    if (title != null) {
+                        Text(
+                            stringResource(title),
+                            modifier = Modifier.padding(top = if (place == 0) 0.dp else 12.dp, bottom = 12.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = c.textSecondary,
+                        )
+                    } else if (place > 0) {
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    key(d) {
                         val look = TopLevelDestination.of(d)
                         val name = stringResource(look.label)
                         val index = draft.indexOf(d)
@@ -186,8 +206,9 @@ internal fun CustomizeNavigationScreen(
                 enabled = draft != factory || order != factory || chosenShortcuts != null,
                 modifier = Modifier.widthIn(min = 0.dp),
             )
-            Text(announcement, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.size(1.dp))
         }
+        // Outside the part that scrolls: out of sight, TalkBack would not read the new place (DIV-2671).
+        Text(announcement, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.size(1.dp))
         MfpActionDock {
             MfpButton(
                 stringResource(R.string.common_save),
@@ -212,6 +233,9 @@ internal fun CustomizeNavigationScreen(
             dismiss = stringResource(R.string.common_cancel),
             onConfirm = {
                 confirming = false
+                // With nothing saved yet, no answer of the store would undo what was changed here.
+                draft = factory
+                picked = HomeShortcuts.resolve(null, factory).map { it.id }
                 scope.launch {
                     store?.save(null)
                     // "Restaurar padrão" also puts the shortcuts back to the default (RN-INI-ATALHO-003).
@@ -221,4 +245,18 @@ internal fun CustomizeNavigationScreen(
             onDismiss = { confirming = false },
         )
     }
+}
+
+/** What is being changed over [source]: it outlives the turning of the device (DIV-2672), and starts again when [source] changes. */
+@Composable
+private fun <T : Any> rememberDraft(source: T): MutableState<T> {
+    val draft = rememberSaveable { mutableStateOf(source) }
+    var base by rememberSaveable { mutableStateOf(source) }
+    LaunchedEffect(source) {
+        if (base != source) {
+            base = source
+            draft.value = source
+        }
+    }
+    return draft
 }
