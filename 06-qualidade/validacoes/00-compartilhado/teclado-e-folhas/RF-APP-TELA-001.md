@@ -89,7 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-30 | `f8ff18c8c2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1033; Core 201 testes, com os do lugar da ação principal em `SheetAndKeyboardTests` |
 | E9 | 2026-12-31 | `98ddc0b6c1` | Local (swift test, macOS) | passou | [PR 1062](https://github.com/titsch-guilherme/my-family-pal/pull/1062); Core 206 testes, com os do lugar da ação principal em `SheetAndKeyboardTests` |
 | E10 | 2026-12-31 | `98ddc0b6c1` | Local macOS: Xcode, simuladores iPhone 18 Pro e 18 Pro Max | passou | [PR 1062](https://github.com/titsch-guilherme/my-family-pal/pull/1062); `KeyboardAndSheetUITests` inteira no 18 Pro, com os oito casos novos do C07 (DIV-2593) e o do cardápio depois da DIV-2446; os C07 também no 18 Pro Max, em `aca6b3becc`, e o do cardápio em `8548e4c818`; jornada 00/01 contra dev, de primeira |
-| E11 | 2026-12-31 | `a2cb4e4d1e` | Local macOS: swift test e Xcode, simuladores iPhone 18 Pro e 18 Pro Max | passou | PR_DESTA_BRANCH; `KeyboardAndSheetUITests` inteira no 18 Pro, 24 de 24, com o C03 (o descanso em uma linha, DIV-2449) e o C07 da série com o iPhone deitado, que passou também no 18 Pro Max; Core 207 testes |
+| E11 | 2026-12-31 | `a2cb4e4d1e` | Local macOS: swift test e Xcode, simuladores iPhone 18 Pro e 18 Pro Max | passou | [PR 1081](https://github.com/titsch-guilherme/my-family-pal/pull/1081); `KeyboardAndSheetUITests` inteira no 18 Pro, 24 de 24, com o C03 (o descanso em uma linha, DIV-2449) e o C07 da série com o iPhone deitado, que passou também no 18 Pro Max; Core 207 testes |
 
 ## 3. RNF verificados junto
 
