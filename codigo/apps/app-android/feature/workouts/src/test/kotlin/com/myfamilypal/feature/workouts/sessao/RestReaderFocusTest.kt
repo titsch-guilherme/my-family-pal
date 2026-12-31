@@ -284,6 +284,26 @@ class RestReaderFocusTest {
         compose.onNodeWithText("Pular descanso").assertIsFocused()
     }
 
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Folha aberta com o teclado aberto fica com o leitor de tela`() {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        val behind = { compose.onAllNodes(isFocused() and hasText("Registrar série")).fetchSemanticsNodes().size }
+        compose.onNodeWithContentDescription("Carga da série 1", substring = true).performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        // The sheet is another window, and the keyboard closes when it opens.
+        compose.onNodeWithContentDescription("Trocar").performClick()
+        keyboard(0)
+        settled()
+        assertEquals(0, behind(), "com a folha aberta")
+        compose.runOnIdle { harness.vm.close() }
+        settled()
+        assertEquals(0, behind(), "depois de fechar a folha")
+    }
+
     private fun settled() {
         compose.mainClock.advanceTimeBy(600)
         compose.waitForIdle()

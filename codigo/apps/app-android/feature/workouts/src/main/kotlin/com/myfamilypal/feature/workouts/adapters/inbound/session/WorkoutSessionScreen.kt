@@ -281,13 +281,17 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         val setsDone = s.exercises.sumOf { it.doneSets }
         var closed by remember { mutableStateOf<KeyboardClosed?>(null) }
         val setsNow by rememberUpdatedState(setsDone)
+        // A sheet or a warning over the screen has the screen reader, and nothing here may take it.
+        val covered by rememberUpdatedState(ui.overlay != null)
         val typedRow = rememberMfpReaderFocus()
         val footer = rememberMfpReaderFocus()
         val dock = rememberMfpReaderFocus()
         LaunchedEffect(closed) {
             val now = closed ?: return@LaunchedEffect
             delay(KEYBOARD_SETTLE_MILLIS)
-            if (footer.lost) {
+            if (covered) {
+                closed = null
+            } else if (footer.lost) {
                 now.lost = true
             } else {
                 delay(KEYBOARD_LOG_MILLIS - KEYBOARD_SETTLE_MILLIS)
@@ -296,7 +300,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         }
         val typed = {
             val stays = !footer.lost && !typedRow.here() && (dock.here() || !footer.here())
-            closed = KeyboardClosed(setsDone, stays)
+            closed = if (covered) null else KeyboardClosed(setsDone, stays)
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::previousExercise, vm::nextExercise), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
