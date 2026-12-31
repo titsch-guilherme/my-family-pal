@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: []
 rf: RF-SAU-EXECUCAO-015
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-SAU-EXECUCAO-015 Treino em andamento à vista nas telas principais
@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tela larga` | `ad0485f10249bb2e` | E1 |
 | Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | E1 |
 | Cenário | `Leitor de tela` | `e1afa37463292873` | E1 |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6d984d273edf072b` | E4 |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `5b6e9f6198de7523` | E12 |
 | Tela | `saude-e-exercicios/Objetivos` | `20b03e47f0d6a97d` | E11 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
@@ -55,8 +55,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | CI (Vitest) | E9 | passou |
-| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | CI (Vitest) | E9 | passou |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Cartão Continuar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E9 | passou |
 | C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E10 | passou |
@@ -66,32 +66,32 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Cartão Continuar | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
 | C01 Cartão Continuar | ios | mockado (app Mock inteiro) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
 | C01 Cartão Continuar | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | CI (Vitest) | E9 | passou |
-| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | CI (Vitest) | E9 | passou |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Onde não aparece | ios | unidade (roteador) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E11 | passou |
 | C02 Onde não aparece | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | CI (Vitest) | E9 | passou |
+| C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E12 | passou |
 | C03 Descanso correndo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E9 | passou |
 | C03 Descanso correndo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Descanso correndo | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Descanso correndo | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
 | C03 Descanso correndo | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | CI (Vitest) | E9 | passou |
+| C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E12 | passou |
 | C04 Pausado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C04 Pausado | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | CI (Vitest) | E9 | passou |
+| C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C05 Tela larga | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E9 | passou |
 | C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C05 Tela larga | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C05 Tela larga | ios | mockado (app Mock inteiro) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
 | C05 Tela larga | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | CI (Vitest) | E9 | passou |
+| C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E12 | passou |
 | C06 Sessão de outro membro | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C06 Sessão de outro membro | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | CI (Vitest) | E9 | passou |
+| C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E12 | passou |
 | C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C07 Leitor de tela | ios | mockado (modelo do cartão, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao015Tests.swift` | Local (swift test, macOS) | E11 | passou |
@@ -113,6 +113,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-30 | `610699a451` | Local (Vitest e capturas no Chromium) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: web-app: workouts 506, goals 180, ui-web 138, shell 223 (este em `dac0866f1f`, com o mesmo código do web), sem falha; capturas refeitas em `2cde7b2646` e, na tela `treinos-plano-visao-geral`, em `fc0be0b754`, em 97% ou mais; o código dessas telas não mudou até `610699a451` |
 | E10 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: app inteiro (variante `mock`), 4.226 testes, com `NavigationSectionsMockedTest`, e suíte do 03, 1.219, sem falha; capturas refeitas no PR 1008 |
 | E11 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha. No app Mock inteiro, o teste do cartão (C01 e C05) passou; a suíte teve 63 testes e 2 falhas, as duas do módulo 00 em "Adicionar membro" deitado com teclado (DIV-1981) |
+| E12 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051), que já tem o PR 1046 (DIV-2349): web-app shell 223; workouts 507 em `d3ecf846f2`, no PR 1046, sem mudança até aqui |
 
 ## 3. RNF verificados junto
 
@@ -135,6 +136,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-30 | só web: Tela `saude-e-exercicios/Objetivos` d41b5bf0→20b03e47 | C01, C02, C03, C04, C05, C06, C07 | — | E9 |
 | V9 | 2026-12-30 | só and: Tela `saude-e-exercicios/Objetivos` falta em and, ios | C01, C02, C03, C04, C05, C06, C07 | — | E10 |
 | V10 | 2026-12-30 | só ios: Tela `saude-e-exercicios/Objetivos` falta em ios | C01, C02, C03, C04, C05, C06, C07 | — | E11 |
+| V11 | 2026-12-31 | só and: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` 6d984d27→5b6e9f61 | — | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C02: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C03: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C04: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C05: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C06: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C07: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E10 |
+| V12 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em ios, web | — | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C02: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C03: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C04: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C05: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C06: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C07: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E11 |
+| V13 | 2026-12-31 | só web: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em web | C02, C04, C06, C07 | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o cartão não mostra (DIV-2349), e os testes passaram na E12; C03: o cenário não mudou, a resposta só ganhou um campo opcional, que o cartão não mostra (DIV-2349), e os testes passaram na E12; C05: o cenário não mudou, a resposta só ganhou um campo opcional, que o cartão não mostra (DIV-2349), e os testes passaram na E12 | E12 |
 
 ## 5. Critérios retirados
 
