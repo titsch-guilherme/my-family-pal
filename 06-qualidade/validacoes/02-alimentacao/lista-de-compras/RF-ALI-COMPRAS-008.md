@@ -117,7 +117,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-26 | `e33e6d462` | dev | passou | PR da branch `claude/project-thread-628hi2`; site de dev na entrega `504600570`: suíte web do 02, 26 de 26, com a jornada `14-lista-de-compras` |
 | E4 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051): servico-alimentacao command-side 499 e query-side 365; web-app foods 356, menu 205, recipes 82 e shell 223, sem falha |
 | E5 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | [PR 1047](https://github.com/titsch-guilherme/my-family-pal/pull/1047): suíte do módulo 02 no Android, 4.286 testes sem falha |
-| E6 | 2026-12-30 | `3793b7a779` | Local (swift test, macOS; simulador) | passou | app-ios, lista de compras nas quatro seções: Foods 325, Menu 201, Recipes 76 e capturas 163; comparação sem imagem nova abaixo de 95%; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E6 | 2026-12-30 | `3793b7a779` | Local (swift test, macOS; simulador) | passou | [PR 1063](https://github.com/titsch-guilherme/my-family-pal/pull/1063): app-ios, lista de compras nas quatro seções: Foods 325, Menu 201, Recipes 76 e capturas 163; comparação sem imagem nova abaixo de 95%; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
