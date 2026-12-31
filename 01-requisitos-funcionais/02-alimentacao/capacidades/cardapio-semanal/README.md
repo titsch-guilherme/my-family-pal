@@ -3,7 +3,7 @@ id: CAP-ALI-CARDAPIO
 status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 ---
 
 # cardapio-semanal
@@ -39,6 +39,7 @@ Administrador e membro adulto (geram, ajustam, aprovam (decidido em 2026-12-12, 
 | RF-ALI-CARDAPIO-018 | Acompanhar a geração do cardápio | revisão r33, 2026-12-27 | aprovado |
 | RF-ALI-CARDAPIO-019 | Limpar o planejamento de um dia | pedido do responsável em 2026-12-27 | aprovado |
 | RF-ALI-CARDAPIO-020 | Descartar o cardápio da semana | pedido do responsável em 2026-12-27 | aprovado |
+| RF-ALI-CARDAPIO-021 | Montar uma refeição com vários alimentos | pedido do responsável em 2026-12-31 | aprovado |
 
 ## Backlog
 
