@@ -331,6 +331,62 @@ class RestReaderFocusTest {
         }
     }
 
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Quem segue para outro controle depois de fechar o teclado nao e puxado de volta`() {
+        // Before the first look, and between it and the second.
+        listOf(400L, 1_300L).forEachIndexed { i, moment ->
+            if (i == 0) logWithTheKeyboard { readerTo(compose.onNodeWithContentDescription("Trocar")); closeAndMoveOn(moment) } else {
+                compose.mainClock.autoAdvance = true
+                compose.onNodeWithText("Pular descanso").performClick()
+                val load = compose.onNodeWithContentDescription("Carga da série 2", substring = true)
+                load.performClick()
+                keyboard(SimulatedKeyboard.HEIGHT)
+                load.performTextReplacement("17")
+                readerTo(compose.onNodeWithContentDescription("Trocar"))
+                closeAndMoveOn(moment)
+            }
+            assertEquals(i + 1, done())
+        }
+    }
+
+    private fun closeAndMoveOn(moment: Long) {
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { SimulatedKeyboard.show(0) }
+        compose.mainClock.advanceTimeBy(moment)
+        val chosen = compose.onNodeWithContentDescription("Mais ações do exercício").fetchSemanticsNode().id
+        readerTo(compose.onNodeWithContentDescription("Mais ações do exercício"))
+        repeat(25) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(isFocused()).assertCountEquals(0)
+        }
+        assertTrue(compose.runOnUiThread { view.accessibilityNodeProvider.createAccessibilityNodeInfo(chosen)!!.isAccessibilityFocused })
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Folha aberta logo depois de registrar pelo teclado nao tira a vez do botao principal`() {
+        lateinit var mode: androidx.compose.ui.input.InputModeManager
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            mode = androidx.compose.ui.platform.LocalInputModeManager.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        val load = compose.onNodeWithContentDescription("Carga da série 1", substring = true)
+        load.performClick()
+        compose.runOnIdle { assertTrue(mode.requestInputMode(androidx.compose.ui.input.InputMode.Keyboard)) }
+        keyboard(SimulatedKeyboard.HEIGHT)
+        load.performTextReplacement("16")
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { SimulatedKeyboard.show(0) }
+        compose.mainClock.advanceTimeBy(300)
+        assertEquals(1, done())
+        compose.runOnUiThread { harness.vm.openMenu() }
+        compose.mainClock.advanceTimeBy(2_800)
+        compose.runOnUiThread { harness.vm.close() }
+        compose.mainClock.advanceTimeBy(2_800)
+        compose.onNodeWithText("Pular descanso").assertIsFocused()
+    }
+
     private fun settled() {
         compose.mainClock.advanceTimeBy(2_100)
         compose.waitForIdle()

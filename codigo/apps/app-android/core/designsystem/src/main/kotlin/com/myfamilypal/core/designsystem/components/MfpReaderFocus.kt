@@ -22,8 +22,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.toSize
 import kotlinx.coroutines.delay
@@ -41,7 +43,7 @@ class MfpReaderFocus internal constructor(private val view: View) {
     var inside = false
         private set
 
-    internal val on: Boolean get() = manager?.isTouchExplorationEnabled == true
+    val on: Boolean get() = manager?.isTouchExplorationEnabled == true
 
     fun look() {
         inside = on && here()
@@ -50,8 +52,16 @@ class MfpReaderFocus internal constructor(private val view: View) {
     /** Whether the reader is on and its focus is nowhere on the screen, as after the keyboard that had it closes. */
     val lost: Boolean get() = on && node() == null
 
-    /** The control with the focus, to compare with the one of another moment; null without a reader or with it nowhere here. */
-    fun control(): Any? = if (on) node() else null
+    /** The control with the focus, to ask later whether it is still [shown]; null without a reader or with it nowhere here. */
+    fun control(): Int? {
+        val at = (if (on) focused() else null)?.let { Offset(it.exactCenterX(), it.exactCenterY()) } ?: return null
+        return (view as? RootForTest)?.semanticsOwner?.getAllSemanticsNodes(mergingEnabled = false)
+            ?.filter { androidx.compose.ui.geometry.Rect(it.positionOnScreen, it.size.toSize()).contains(at) }
+            ?.firstOrNull { view.accessibilityNodeProvider?.createAccessibilityNodeInfo(it.id)?.isAccessibilityFocused == true }?.id
+    }
+
+    /** Whether a [control] of another moment is still on the screen. */
+    fun shown(control: Int): Boolean = view.accessibilityNodeProvider?.createAccessibilityNodeInfo(control) != null
 
     /** Whether the focus is inside the part now. */
     internal fun here(): Boolean = focused()?.let { place.contains(Offset(it.exactCenterX(), it.exactCenterY())) } == true

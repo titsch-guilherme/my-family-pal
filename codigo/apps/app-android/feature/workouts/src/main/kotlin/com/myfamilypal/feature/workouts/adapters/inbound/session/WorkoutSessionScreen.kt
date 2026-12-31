@@ -282,7 +282,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         val setsDone = s.exercises.sumOf { it.doneSets }
         var closed by remember { mutableStateOf<KeyboardClosed?>(null) }
         val setsNow by rememberUpdatedState(setsDone)
-        // A sheet or a warning over the screen has the screen reader, and nothing here may take it.
+        // A sheet or a warning over the screen has the screen reader: a turn not given yet is dropped, one given stays for after it.
         val covered by rememberUpdatedState(ui.overlay != null)
         val footer = rememberMfpReaderFocus()
         LaunchedEffect(closed) {
@@ -290,11 +290,13 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
             val settle = if (now.control == null) KEYBOARD_SETTLE_MILLIS else KEYBOARD_SETTLE_MILLIS * 2
             listOf(settle, KEYBOARD_LOG_MILLIS - settle).forEach { wait ->
                 delay(wait)
-                if (covered) {
+                val logged = setsNow > now.sets
+                val given = footer.on && logged && now.control == null
+                if (covered && !given) {
                     closed = null
                     return@LaunchedEffect
                 }
-                if (footer.lost || setsNow > now.sets && footer.control() != now.control) {
+                if (given || footer.lost || logged && now.control?.let(footer::shown) == false) {
                     now.takes = true
                     return@LaunchedEffect
                 }
@@ -750,7 +752,7 @@ private const val KEYBOARD_LOG_MILLIS = 2_000L
 private const val KEYBOARD_SETTLE_MILLIS = 500L
 
 /** A keyboard that closed with [sets] done and the screen reader on [control]: null when it was on a key or nowhere. */
-private class KeyboardClosed(val sets: Int, val control: Any?) {
+private class KeyboardClosed(val sets: Int, val control: Int?) {
     /** The screen reader lost its place: the control went away, or it ended up nowhere. */
     var takes by mutableStateOf(false)
 }
