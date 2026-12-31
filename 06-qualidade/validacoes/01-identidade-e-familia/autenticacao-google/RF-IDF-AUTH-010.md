@@ -153,6 +153,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-26 | `eca13f8d4` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#916, com a correção da revisão: a recusa do Google, também o "Cancelar" da tela dele, mostra o aviso; sem rede fica o texto de conexão; fechar o navegador não avisa. Core 153, conta 50 e família 256, sem falha. Falta a captura `excluir-conta-recusada` no simulador |
 | E24 | 2026-12-28 | `178650638` | Local (swift test e simulador, macOS); jornadas em dev | passou | PR titsch-guilherme/my-family-pal#916; família 260 e capturas do 01 43 em `178650638`, conta 54 e Core 177 em `9b5d57a46`, sem falha. Captura nova `excluir-conta-recusada`, 98,6% e 98,7%; `excluir-conta` e `perfil-proprio` refeitas, todas acima de 96%. Jornadas `01/01-primeiro-acesso` (`286aa7f4c`) e `01/03-convites-com-aceite-pelo-web` (`636f673f4`) no iPhone |
 | E25 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; o conteúdo do diálogo é obrigatório, e "Excluir conta" sem família volta a listar o que se perde (DIV-2600); Core 207, conta 57 e família 267, sem falha |
+| E26 | 2026-12-31 | `ce9f731de6` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 01/03 passou inteira; a 01/01 passou em `339b12f8cc`, com o mesmo código do app |
 
 ## 3. RNF verificados junto
 
