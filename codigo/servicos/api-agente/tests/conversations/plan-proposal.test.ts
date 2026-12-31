@@ -68,6 +68,18 @@ describe('a workout plan put together on request, with the real services', () =>
     expect(await refused(world, { ...CYCLE, workouts: [PUSH, invented] })).toContain('Not in the library');
   });
 
+  it('says made up ids, wrong names and wrong targets in as few refusals as it can, with both ways out of a name', async () => {
+    const world = await setup();
+    const [bench, pushUp] = PUSH.exercises;
+    const misnamed = { ...PUSH, exercises: [bench, { ...pushUp, name: 'Flexão de braço' }] };
+    const madeUp = await refused(world, { ...CYCLE, workouts: [misnamed, { ...CORE, exercises: [{ exerciseId: 'flying-carpet', name: 'Tapete', sets: reps(3, 10) }] }] });
+    expect(madeUp).toContain('Not in the library: \\"flying-carpet\\"');
+    expect(madeUp).toMatch(/if they are the same, keep the id and send the name .*Flexão.*; if not, use the id/);
+    const offTarget = await refused(world, { ...CYCLE, workouts: [misnamed, { ...CORE, exercises: [{ exerciseId: 'plank', name: 'Prancha', sets: reps(3, 10) }] }] });
+    expect(offTarget).toContain('needs durationSeconds');
+    expect(offTarget).toContain('Flexão de braço');
+  });
+
   it('refuses an id that is of another exercise, in the language of the app, and does not save the name', async () => {
     const world = await setup();
     const [bench, ...others] = PUSH.exercises;

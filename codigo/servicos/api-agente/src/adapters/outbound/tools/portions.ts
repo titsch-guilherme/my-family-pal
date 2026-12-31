@@ -2,7 +2,7 @@ import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 import { foodAmountLabel, numberLabel, portionLabel, textOf } from './labels.ts';
-import { isNamed } from './named.ts';
+import { isNamed, mismatch } from './named.ts';
 import { ifFound, invalid, type Read, type Refusal } from './reads.ts';
 
 export interface Values {
@@ -90,7 +90,7 @@ export const measuredFood = async (read: Read, { foodId, name, measureId, quanti
   if (measureId && quantity === undefined) return invalid('With a measure, the quantity is needed. Without both, the default measure of the food is used.');
   const food = await ifFound(read<Food>('nutrition', 'GetFood', { foodId }));
   if (!food) return invalid(`No food has the id ${JSON.stringify(foodId)}: use only ids that search_foods returned.`);
-  if (name !== undefined && !isNamed(`${food.name} ${food.brand ?? ''}`, name)) return invalid(`The id ${JSON.stringify(foodId)} is of ${JSON.stringify(food.name)}, not of ${JSON.stringify(name)}: use the id that came with that name.`);
+  if (name !== undefined && !isNamed(`${food.name} ${food.brand ?? ''}`, name)) return invalid(mismatch(foodId, food.name, name));
   const plain = food.state === 'liquid' ? 'milliliter' : 'gram';
   const standard = food.defaultMeasureId;
   if (!measureId && !standard && quantity !== undefined) return invalid(`${JSON.stringify(food.name)} has no default measure: say in which one the quantity is.`);
