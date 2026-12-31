@@ -1,3 +1,6 @@
+import { DEFAULT_SECRET_VARIABLES, resolveSecretVariables, type SecretReader } from '@mfp/service-kit/secrets';
+import { SERVICE_NAME } from '../service-info.ts';
+
 export type StoreKind = 'memory' | 'dynamodb';
 
 export interface Config {
@@ -20,11 +23,29 @@ export interface Config {
   readonly google: { readonly clientId: string; readonly clientSecret: string; readonly returnUrl: string } | undefined;
 }
 
-/** Variables that the IaC passes as the name of a secret. */
-export const SECRET_VARIABLES = ['PSEUDONYM_SECRET', 'GOOGLE_CALENDAR_CLIENT_SECRET'] as const;
+type Vars = Readonly<Record<string, string | undefined>>;
+
+/** There is no such secret, it has no value or this function may not read it: trying again does not help. */
+const MISSING = new Set(['ResourceNotFoundException', 'AccessDeniedException', 'DecryptionFailure', 'Error']);
+
+/**
+ * The secrets the IaC passes by name. Without the one of the Google client, only the Google calendars are off: the tasks
+ * of every family do not depend on it (DEC-1260).
+ */
+export const readSecrets = async (vars: Vars, read?: SecretReader, report: (line: string) => void = (line) => void process.stderr.write(`${line}\n`)): Promise<Vars> => {
+  const known = await resolveSecretVariables(vars, DEFAULT_SECRET_VARIABLES, read);
+  try {
+    return await resolveSecretVariables(known, ['GOOGLE_CALENDAR_CLIENT_SECRET'], read);
+  } catch (error) {
+    const problem = error instanceof Error ? error.name : 'Error';
+    if (!MISSING.has(problem)) throw error;
+    report(JSON.stringify({ level: 'error', service: SERVICE_NAME, operation: 'google-calendar-secret', problem, msg: 'The secret of the Google client could not be read: the Google calendars are off.' }));
+    return { ...known, GOOGLE_CALENDAR_CLIENT_ID: undefined };
+  }
+};
 
 /** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
-export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): Config => {
+export const loadConfig = (vars: Vars): Config => {
   const env = vars.SERVICE_ENV ?? 'local';
   const local = env === 'local' || env === 'test';
   const store = (vars.STORE ?? (local ? 'memory' : 'dynamodb')) as StoreKind;

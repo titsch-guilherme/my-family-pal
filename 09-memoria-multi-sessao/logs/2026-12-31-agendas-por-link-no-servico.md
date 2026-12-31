@@ -11,3 +11,4 @@ pedido: 98-prompt/2026-12-31-finalizar-tarefas.md
 - O serviço abre o link só por HTTPS e só em endereço público, também nos redirecionamentos, com limite de tempo e de tamanho.
 - O link fica cifrado e não sai em resposta, evento nem log. Em "Só ocupado", título, local e notas não são guardados.
 - Os casos que dependem da conta do Google (`RF-TAR-AGENDA-005` C01 e C02, `RF-TAR-AGENDA-006` C01) vêm no PR seguinte do serviço.
+- Da revisão do 1108: a leitura marca a tentativa antes de começar, então a que morre no meio espera como qualquer falha; um arquivo tem no máximo 100 mil horários de repetição; o aviso de conexão com problema sai uma vez por conta, e a falha passageira não esconde o "Precisa reconectar".

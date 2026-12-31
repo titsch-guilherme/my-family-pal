@@ -90,6 +90,8 @@ describe('[RF-BKO-ACAO-007] copy of the data of a person', () => {
     };
     const collect = familyRecords({ recordTable: 'write', directoryTable: 'read', ignore: ['GUARD'] }, client);
     expect(await collect({ userId: 'g', familyId: 'f' })).toEqual({ goal: [{ id: '1', memberId: 'm1' }], entry: [{ memberId: 'm1', food: 'Pão' }] });
+    const only = { ENTRY: () => undefined, GOAL: (record: object, memberId: string) => ({ ...record, seenBy: memberId }) };
+    expect(await familyRecords({ recordTable: 'write', directoryTable: 'read', ignore: ['GUARD'], only }, client)({ userId: 'g', familyId: 'f' })).toEqual({ goal: [{ id: '1', memberId: 'm1', seenBy: 'm1' }] });
     expect(await collect({ userId: 'g', familyId: undefined })).toBeNull();
     await expect(collect({ userId: 'new', familyId: 'f' })).rejects.toThrow('does not know the account');
   });

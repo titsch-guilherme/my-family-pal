@@ -12,6 +12,8 @@ const LAST = Date.parse('9999-12-31T00:00:00Z');
 const MAX_EVENTS = 5000;
 /** Days looked at in the repetitions of a whole file. */
 const STEPS = 2_000_000;
+/** Times in the repetitions of a whole file: each one costs a change of time zone. */
+const MAX_TIMES = 100_000;
 
 interface Property {
   readonly name: string;
@@ -177,15 +179,16 @@ export const eventsOf = (text: string, from: string, to: string): SourceEvent[] 
   if (calendars.length === 0) throw new SourceError('not-a-calendar');
   if (calendars.reduce((sum, c) => sum + c.children.filter((e) => e.name === 'VEVENT').length, 0) > MAX_EVENTS) throw new SourceError('too-large');
   const budget = new Budget(STEPS);
+  const times = new Budget(MAX_TIMES);
   try {
-    return calendars.flatMap((calendar) => eventsIn(calendar, from, to, budget));
+    return calendars.flatMap((calendar) => eventsIn(calendar, from, to, budget, times));
   } catch (error) {
     if (error instanceof BudgetError) throw new SourceError('too-large');
     throw error;
   }
 };
 
-const eventsIn = (calendar: Component, from: string, to: string, budget: Budget): SourceEvent[] => {
+const eventsIn = (calendar: Component, from: string, to: string, budget: Budget, times: Budget): SourceEvent[] => {
   const zoneOf = zonesOf(calendar, budget);
   const written = (prop: Property | undefined, value = prop?.value ?? ''): Written | undefined => {
     const time = wallOf(value);
@@ -193,6 +196,14 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
   };
   const list = (event: Component, name: string): Written[] => all(event, name).flatMap((prop) => prop.value.split(',').flatMap((value) => written(prop, value.split('/')[0]) ?? []));
   const [low, high] = [Date.parse(`${from}T00:00:00Z`), Date.parse(`${to}T00:00:00Z`) + DAY - 1];
+
+  /** Once per event, not per day of it: a long text in an event that repeats would be read hundreds of times. */
+  const texts = new Map<Component, Pick<SourceEvent, 'title' | 'location' | 'notes'>>();
+  const textsOf = (event: Component) => {
+    const found = texts.get(event) ?? { title: textOf(event, 'SUMMARY'), location: textOf(event, 'LOCATION'), notes: textOf(event, 'DESCRIPTION') };
+    texts.set(event, found);
+    return found;
+  };
 
   /** The event moved to start at a time, if it touches the period. */
   const at = (event: Component, uid: string, start: Written, wall: number, recurrence: string | null): SourceEvent[] => {
@@ -213,7 +224,7 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
       if (instant + Math.max(0, length) < low - DAY || instant > high + DAY) return [];
       when = { allDay: false, start: iso(instant), end: length > 0 ? iso(Math.min(LAST, instant + length)) : null };
     }
-    return [{ key: `${uid}\n${recurrence ?? ''}`, title: textOf(event, 'SUMMARY'), when, location: textOf(event, 'LOCATION'), notes: textOf(event, 'DESCRIPTION'), recurring: recurrence !== null }];
+    return [{ key: `${uid}\n${recurrence ?? ''}`, ...textsOf(event), when, recurring: recurrence !== null }];
   };
 
   const byUid = new Map<string, Component[]>();
@@ -240,6 +251,8 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
 
     const rule = parseRule(one(master, 'RRULE')?.value ?? '');
     const extra = list(master, 'RDATE');
+    const skipped = list(master, 'EXDATE');
+    times.spend(extra.length + skipped.length);
     if (!rule && extra.length === 0) return [...at(master, uid, start, start.wall, null), ...ones];
 
     const first = Math.floor(start.wall / DAY);
@@ -254,11 +267,10 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
       ...(rule ? daysOfRule(rule, first, lowDay, highDay, budget) : [first]).map((day) => day * DAY + time).filter((wall) => wall <= lastWall || wall === start.wall),
       ...extra.map((t) => (start.dateOnly || t.dateOnly ? Math.floor(t.wall / DAY) * DAY + time : start.zone.toWall(t.zone.toInstant(t.wall)))),
     ]);
-    const skipped = list(master, 'EXDATE');
     const gone = new Set([...skipped.map(nameOf), ...single.map(({ name }) => name)]);
     // Some calendars skip a day by its date, although the event has a time.
     const goneDays = new Set(skipped.flatMap((t) => (t.dateOnly ? [dateText(t.wall)] : [])));
-    budget.spend(walls.size);
+    times.spend(walls.size);
     const planned = [...walls].flatMap((wall) => {
       const name = nameOf({ ...start, wall });
       return gone.has(name) || goneDays.has(dateText(wall)) ? [] : at(master, uid, start, wall, name);

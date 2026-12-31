@@ -283,6 +283,8 @@ export interface CalendarConnection extends Doc {
   /** E-mail of the account, only for who connected it; `null` in a link. */
   readonly accountLabel: string | null;
   readonly calendars: ReadonlyArray<ConnectedCalendar>;
+  /** The problem already announced, once for the whole account, and the credential that had it. */
+  readonly broken?: { readonly reason: 'reauthRequired' | 'notUpdating'; readonly credential: number } | null;
   readonly deleted: boolean;
   readonly createdAt: string;
   readonly updatedAt: string;

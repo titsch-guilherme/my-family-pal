@@ -169,7 +169,8 @@ export const updateCalendar = (work: Work, connections: Connections, { calendarI
 
 /** The calendars leave the app right away; the synchronization then erases the copy and gives the access back (RN-TAR-AGENDA-012). */
 const end = (work: Work, connection: CalendarConnection, reason: DisconnectReason): void => {
-  store(work, { ...connection, accountLabel: null, deleted: true });
+  // The account stays until the access is given back, which depends on who else uses it (DEC-1259).
+  store(work, { ...connection, deleted: true });
   if (connection.provider === 'google') work.emit('CalendarAccountDisconnected', { connectionId: connection.id, reason }, connection.id);
   else for (const { calendarId } of connection.calendars) work.emit('ExternalCalendarRemoved', { calendarId }, calendarId);
 };

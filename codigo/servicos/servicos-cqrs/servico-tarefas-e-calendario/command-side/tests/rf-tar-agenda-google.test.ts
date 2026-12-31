@@ -4,6 +4,7 @@ import { createLocalFieldCipher } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { calendarSyncOf } from '../src/adapters/inbound/sqs/calendar-sync-handler.ts';
 import { GoogleCalendars, SCOPES } from '../src/adapters/outbound/calendars/google-calendar.ts';
+import { connectionFor, IGNORED_KINDS } from '../src/application/data-export.ts';
 import { FAMILY, setup as commands, type Person } from './helpers.ts';
 
 const EMAIL = 'outra.conta@example.com';
@@ -213,6 +214,17 @@ describe('[RF-TAR-AGENDA-004] Manter as agendas atualizadas: Google', () => {
     expect((await t.copy.state({ familyId: FAMILY, calendarId: work }))?.cursor).toEqual({ syncToken: 's9' });
   });
 
+  it('a last page without a token still brings the events, and everything is read again the next time', async () => {
+    const t = await setup();
+    const { work } = await t.working();
+    t.google.events = () => ({ body: { items: [timed('a', 'Reunião')] } });
+    expect(await t.sync(work)).toBe('synced');
+    t.google.events = () => ({ body: { items: [timed('b', 'Almoço')] } });
+    expect(await t.sync(work)).toBe('synced');
+    expect((await t.shown(work)).map((e) => e.title)).toEqual(['Almoço']);
+    expect(t.google.at('/events').every(({ url }) => url.searchParams.has('timeMin'))).toBe(true);
+  });
+
   it('reads every page; leaves out what the person declined, the place of work and what is outside the period', async () => {
     const t = await setup();
     const { work } = await t.working();
@@ -265,6 +277,43 @@ describe('[RF-TAR-AGENDA-005] Avisar e reconectar quando a conexão cai: Google'
     expect(await t.shown(work)).toHaveLength(1);
   });
 
+  it('[RF-TAR-AGENDA-005] C01 Acesso retirado no Google: uma falha passageira não esconde o aviso nem o repete', async () => {
+    const t = await setup();
+    const { work, connectionId } = await t.working();
+    await t.sync(work);
+    t.google.revoked = true;
+    t.google.events = () => ({ status: 401, body: {} });
+    await t.sync(work);
+    t.google.down = true;
+    await t.sync(work);
+    expect(await t.copy.state({ familyId: FAMILY, calendarId: work })).toMatchObject({ reauthRequired: true, announced: true });
+    t.google.down = false;
+    await t.sync(work);
+    expect(t.events('CalendarConnectionBroken')).toHaveLength(1);
+    // With a new access, the same failure is only a failure, and losing it again is said again.
+    t.google.revoked = false;
+    await t.finish('guilherme', (await t.start('guilherme', { connectionId })).body.result.state);
+    t.google.down = true;
+    await t.sync(work);
+    expect(await t.copy.state({ familyId: FAMILY, calendarId: work })).toMatchObject({ reauthRequired: false, announced: false });
+    t.google.down = false;
+    t.google.revoked = true;
+    await t.sync(work);
+    expect(t.events('CalendarConnectionBroken')).toHaveLength(2);
+  });
+
+  it('[RF-TAR-AGENDA-005] C01 Acesso retirado no Google: um aviso por conta, mesmo com três agendas ao mesmo tempo', async () => {
+    const t = await setup();
+    t.google.calendars = [{ id: 'other', summary: 'Outra' }, ...t.google.calendars];
+    const { connectionId, calendars } = (await t.connect()).body.result;
+    for (const { calendarId, name } of calendars) await t.enable(calendarId, { name });
+    t.google.revoked = true;
+    await Promise.all(calendars.map(({ calendarId }) => t.sync(calendarId)));
+    expect(calendars).toHaveLength(3);
+    expect(t.events('CalendarConnectionBroken').map((e) => e.data)).toEqual([{ connectionId, reason: 'reauthRequired' }]);
+    for (const { calendarId } of calendars) expect(await t.copy.state({ familyId: FAMILY, calendarId })).toMatchObject({ reauthRequired: true });
+  });
+
   it('[RF-TAR-AGENDA-005] C02 Reconectar: as mesmas escolhas, a mesma conexão e a atualização volta', async () => {
     const t = await setup();
     const { work, connectionId } = await t.working();
@@ -313,6 +362,54 @@ describe('[RF-TAR-AGENDA-006] Desconectar uma agenda ou conta: Google', () => {
     expect(await t.shown(work)).toEqual([]);
     expect([...t.repo.docs.values()].find((d) => d.kind === 'CREDENTIAL')).toMatchObject({ cipher: null });
     expect([...t.repo.docs.values()].find((d) => d.kind === 'CONNECTION')).toMatchObject({ accountLabel: null, calendars: [], deleted: true });
+  });
+});
+
+it('the access is given back only when no other connection of the family uses the account', async () => {
+  const t = await setup();
+  const [his, hers] = [(await t.connect('guilherme')).body.result.connectionId, (await t.connect('jessica')).body.result.connectionId];
+  const disconnect = async (person: Person, connectionId: string) => {
+    await t.send(person, 'DisconnectCalendarAccount', { connectionId });
+    await t.handle(t.events('CalendarAccountDisconnected').at(-1) as never);
+  };
+  const stored = (id: string) => [...t.repo.docs.values()].filter((d) => d.id === id);
+  await disconnect('guilherme', his);
+  expect(t.google.at('/revoke')).toEqual([]);
+  expect(stored(his)).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'CREDENTIAL', cipher: null }), expect.objectContaining({ kind: 'CONNECTION', accountLabel: null, calendars: [] })]));
+  await disconnect('jessica', hers);
+  expect(t.google.at('/revoke')).toHaveLength(1);
+});
+
+it('the secret of the client missing turns off only Google; another failure of the secrets stops the start', async () => {
+  const { loadConfig, readSecrets } = await import('../src/main/config.ts');
+  const vars = { SERVICE_ENV: 'test', PSEUDONYM_SECRET_ID: 'p', GOOGLE_CALENDAR_CLIENT_ID: 'c', GOOGLE_CALENDAR_CLIENT_SECRET_ID: 'g', GOOGLE_CALENDAR_RETURN_URL: RETURN };
+  const reader = (problem?: string) => (id: string) => (id === 'g' && problem ? Promise.reject(Object.assign(new Error('secret'), { name: problem })) : Promise.resolve(`value-${id}`));
+  const lines: string[] = [];
+  const read = async (problem?: string) => loadConfig(await readSecrets(vars, reader(problem), (line) => void lines.push(line)));
+  expect(await read()).toMatchObject({ google: { clientSecret: 'value-g' } });
+  expect(lines).toEqual([]);
+  expect(await read('ResourceNotFoundException')).toMatchObject({ google: undefined, pseudonymSecret: 'value-p' });
+  expect(lines.map((line) => JSON.parse(line))).toMatchObject([{ level: 'error', operation: 'google-calendar-secret', problem: 'ResourceNotFoundException' }]);
+  await expect(read('ThrottlingException')).rejects.toThrow();
+});
+
+describe('[RF-BKO-ACAO-007] the connected calendars in the copy of the data of a person', () => {
+  it('who connected has the whole connection; the others, only the calendars that are on in their name', async () => {
+    const t = await setup();
+    const { connectionId, calendars } = (await t.connect('jessica')).body.result;
+    const work = calendars.find(({ name }) => name === 'Trabalho')?.calendarId as string;
+    const [connection] = await t.repo.connections(FAMILY);
+    const record = { ...connection } as Json;
+    expect(connectionFor(record, 'guilherme')).toBeUndefined();
+    await t.send('jessica', 'UpdateExternalCalendar', { calendarId: work, enabled: true, name: 'Trabalho', ownerMemberId: 'guilherme', detail: 'full' });
+    const after = { ...(await t.repo.connections(FAMILY))[0] } as Json;
+    expect(connectionFor(after, 'jessica')).toBe(after);
+    expect(connectionFor(after, 'guilherme')).toEqual({ id: connectionId, provider: 'google', calendars: [{ calendarId: work, name: 'Trabalho', enabled: true, detail: 'full', ownerMemberId: 'guilherme' }] });
+    expect(connectionFor(after, 'theo')).toBeUndefined();
+  });
+
+  it('what was started and the token are left out', () => {
+    expect(IGNORED_KINDS).toEqual(expect.arrayContaining(['PENDING', 'CREDENTIAL']));
   });
 });
 

@@ -102,4 +102,14 @@ describe('iCalendar file', () => {
     const heavy = Array.from({ length: 100 }, (_, i) => event('DTSTART:00010101T090000Z', 'RRULE:FREQ=DAILY;COUNT=9999999').replace('a@school', `${i}`));
     expect(() => read(file(...heavy))).toThrow(/too-large/);
   });
+
+  it('a file with too many times is refused early, before the function runs out of time', () => {
+    const daily = (count: number) => file(...Array.from({ length: count }, (_, i) => event('DTSTART;TZID=America/Sao_Paulo:20261201T090000', 'RRULE:FREQ=DAILY').replace('a@school', `${i}`)));
+    const started = performance.now();
+    expect(() => read(daily(2400))).toThrow(/too-large/);
+    const dates = Array.from({ length: 100_001 }, () => '20261228T130000').join(',');
+    expect(() => read(file(event('DTSTART;TZID=America/Sao_Paulo:20261201T090000', 'RRULE:FREQ=DAILY', `EXDATE;TZID=America/Sao_Paulo:${dates}`)))).toThrow(/too-large/);
+    // The first one took 20 seconds. The function has a third of a core and a minute.
+    expect(performance.now() - started).toBeLessThan(6000);
+  });
 });

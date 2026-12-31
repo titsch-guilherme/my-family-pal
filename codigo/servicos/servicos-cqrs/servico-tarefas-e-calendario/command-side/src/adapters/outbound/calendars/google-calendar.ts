@@ -4,7 +4,7 @@
 //   Changes since the last reading: https://developers.google.com/workspace/calendar/api/guides/sync
 import { createHash } from 'node:crypto';
 import { addDays, daysOf, type EventWhen, type Platform } from '@mfp/servico-tarefas-e-calendario-shared';
-import { SourceError, type AuthorizedAccount, type CalendarAccounts, type CalendarSource, type SourceAnswer, type SourceEvent, type SourceRequest } from '../../../ports/calendar-source.ts';
+import { SourceError, type AuthorizedAccount, type CalendarAccounts, type CalendarSource, type Cursor, type SourceAnswer, type SourceEvent, type SourceRequest } from '../../../ports/calendar-source.ts';
 
 export const SCOPES = ['https://www.googleapis.com/auth/calendar.calendarlist.readonly', 'https://www.googleapis.com/auth/calendar.events.readonly'] as const;
 
@@ -136,7 +136,7 @@ export class GoogleCalendars implements CalendarAccounts, CalendarSource {
     if (syncToken) {
       const changes = await this.#list(request, { syncToken }, signal);
       if (changes) {
-        const cursor = { syncToken: changes.syncToken };
+        const { cursor } = changes;
         const events = changes.items.map((item) => [item.id, eventOf(item, request.from, request.to)] as const);
         return { kind: 'changes', changed: events.flatMap(([, event]) => event ?? []), removed: events.flatMap(([id, event]) => (event ? [] : [id])), cursor };
       }
@@ -144,7 +144,7 @@ export class GoogleCalendars implements CalendarAccounts, CalendarSource {
     // The first time, once a day, and when Google no longer knows the token (410).
     const all = await this.#list(request, { timeMin: `${addDays(request.from, -1)}T00:00:00Z`, timeMax: `${addDays(request.to, 2)}T00:00:00Z` }, signal);
     if (!all) throw new SourceError('unreachable');
-    return { kind: 'all', events: all.items.flatMap((item) => eventOf(item, request.from, request.to) ?? []), cursor: { syncToken: all.syncToken } };
+    return { kind: 'all', events: all.items.flatMap((item) => eventOf(item, request.from, request.to) ?? []), cursor: all.cursor };
   }
 
   async revoke(secret: string): Promise<void> {
@@ -155,7 +155,7 @@ export class GoogleCalendars implements CalendarAccounts, CalendarSource {
   }
 
   /** Every page of a list; `undefined` when the token of the last reading is no longer accepted. */
-  async #list({ secret, providerId }: SourceRequest, since: Readonly<Record<string, string>>, signal: AbortSignal): Promise<{ readonly items: GoogleEvent[]; readonly syncToken: string } | undefined> {
+  async #list({ secret, providerId }: SourceRequest, since: Readonly<Record<string, string>>, signal: AbortSignal): Promise<{ readonly items: GoogleEvent[]; readonly cursor: Cursor } | undefined> {
     const items: GoogleEvent[] = [];
     let pageToken: string | undefined;
     let renewed = false;
@@ -172,8 +172,8 @@ export class GoogleCalendars implements CalendarAccounts, CalendarSource {
       if (status === 401 || (status === 403 && reason === 'insufficientPermissions')) throw new SourceError('access-removed');
       if (status !== 200) throw new SourceError('unreachable');
       items.push(...(body.items ?? []));
-      if (body.nextSyncToken) return { items, syncToken: body.nextSyncToken };
-      if (!body.nextPageToken) throw new SourceError('unreachable');
+      // Google may leave the token out of the last page: then the next reading is of everything again.
+      if (!body.nextPageToken) return { items, cursor: body.nextSyncToken ? { syncToken: body.nextSyncToken } : {} };
       pageToken = body.nextPageToken;
       page += 1;
     }

@@ -10,3 +10,4 @@ pedido: 98-prompt/2026-12-31-finalizar-tarefas.md
 - O código de 2026-12-24 foi trazido para cima do PR 1108. Dois conflitos na infra, resolvidos mantendo os dois lados.
 - A conexão é separada do login e pede só leitura. O serviço guarda o acesso cifrado e o devolve ao desconectar.
 - O Google só funciona no ambiente que tiver `googleCalendar` em `envs`. Nenhum tem ainda: falta conferir o segredo de dev.
+- Da revisão do 1109: aviso por conta, "Precisa reconectar" mantido, última página sem token aceita, cópia de dados sem segredos e sem a conta de outra pessoa, devolução do acesso (DEC-1259) e segredo ausente (DEC-1260).
