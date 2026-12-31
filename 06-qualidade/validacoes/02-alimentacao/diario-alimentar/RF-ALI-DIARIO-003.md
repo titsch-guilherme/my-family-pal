@@ -87,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Alimento que não combina com a dieta | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C07 Alimento que não combina com a dieta | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C07 Alimento que não combina com a dieta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E9 | passou |
+| C07 Alimento que não combina com a dieta | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E10 | passou |
 
 ## 2. Execuções
 
@@ -103,6 +104,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; "Quanto?" avisa também da dieta (DIV-2472); pacote `Foods` do app-ios 340 de 340 |
 | E8 | 2026-12-31 | `2d7034bc0f` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/03 passou inteira; em `02e226940e`, ela tinha falhado por um passo do roteiro, que rolou a lista antes de a busca responder, e a 02/11 e a 02/14 passaram |
 | E9 | 2026-12-31 | `8d71f5478f` | Local (Vitest e Chromium, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: foods 366, sem falha; a pergunta do aviso de dieta e o limite da quantidade (r37) |
+| E10 | 2026-12-31 | `9e3fa1a7b3` | dev | passou | [PR 1116](https://github.com/titsch-guilherme/my-family-pal/pull/1116); site e API de dev (entrega `be40f0c5ab`): jornada web `05-dieta-e-alergias` passou inteira; o aviso de dieta pergunta e deixa registrar |
 
 ## 3. RNF verificados junto
 

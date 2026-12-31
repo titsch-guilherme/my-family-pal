@@ -73,6 +73,10 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, min"
 - inputText: "36"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, min"
 - inputText: "28"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -102,6 +106,10 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, kg"
 - inputText: "86"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, kg"
 - inputText: "78"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -139,6 +147,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Informe um valor maior que 0\\."
     timeout: 5000
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Salvar registro"
 - waitForAnimationToEnd
 - assertVisible: "Salvar registro"
@@ -486,6 +498,10 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, kg"
 - inputText: "55"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, kg"
 - inputText: "52"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml

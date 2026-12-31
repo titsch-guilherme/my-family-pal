@@ -358,7 +358,9 @@ public struct MfpDialogAction {
 /// `shadow-overlay`, as wide as the window minus 24 pt per side up to 560 pt; optional 28 pt icon (`danger` draws the
 /// alert triangle in `danger-fg`), title in Fraunces 20 (h3), then the content (body 15/1.5 `text-secondary`,
 /// consequence list or a Field), and the actions aligned to the end, the confirming one last (they wrap when they do
-/// not fit). Tapping the scrim dismisses only non-destructive dialogs.
+/// not fit). What is taller than the screen scrolls, and the actions stay in sight (RNF-USAB-005, DIV-2476), except where
+/// the keyboard leaves no room for the field over them: there they scroll too, as in `MfpScreen`. Tapping the scrim
+/// dismisses only non-destructive dialogs.
 public struct MfpDialog<Content: View>: View {
     let title: String
     let danger: Bool
@@ -367,8 +369,9 @@ public struct MfpDialog<Content: View>: View {
     let content: Content
     @Environment(\.colorScheme) private var scheme
 
+    /// `content` has no default: with one, a block after the call would be `onDismiss`, and the dialog would show no content.
     public init(_ title: String, danger: Bool = false, actions: [MfpDialogAction], onDismiss: (() -> Void)? = nil,
-                @ViewBuilder content: () -> Content = { EmptyView() }) {
+                @ViewBuilder content: () -> Content) {
         self.title = title; self.danger = danger; self.actions = actions; self.onDismiss = onDismiss; self.content = content()
     }
 
@@ -377,22 +380,26 @@ public struct MfpDialog<Content: View>: View {
             MfpColor.scrim.ignoresSafeArea()
                 .onTapGesture { onDismiss?() }
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                if danger {
-                    StrokeGlyph(MfpGlyph.warning).frame(width: 28, height: 28).foregroundStyle(MfpColor.dangerFg)
-                        .accessibilityHidden(true)
+            MfpDialogParts(gap: MfpSpace.s4) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                        if danger {
+                            StrokeGlyph(MfpGlyph.warning).frame(width: 28, height: 28).foregroundStyle(MfpColor.dangerFg)
+                                .accessibilityHidden(true)
+                        }
+                        MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25)
+                            .accessibilityAddTraits(.isHeader)
+                        content
+                        MfpAction(.scrolls) { row }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    // Inside the scroll, so it does not cut the focus ring of a field.
+                    .padding(.horizontal, MfpSpace.s6)
                 }
-                MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25)
-                    .accessibilityAddTraits(.isHeader)
-                content
-                ViewThatFits(in: .horizontal) {
-                    // No Spacer here: it would add one more 8 pt gap to the width the row needs, and two actions that
-                    // fit side by side (as in the prototype) would stack.
-                    HStack(spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
-                    VStack(alignment: .trailing, spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
-                }
+                .scrollBounceBehavior(.basedOnSize)
+                MfpAction(.fixed) { row.padding(.horizontal, MfpSpace.s6) }
             }
-            .padding(MfpSpace.s6)
+            .padding(.vertical, MfpSpace.s6)
             .frame(maxWidth: 560, alignment: .leading)
             // A sombra vai só na superfície: no `VStack` inteiro ela desenharia sombra também nos cartões e botões de dentro.
             .background {
@@ -400,8 +407,18 @@ public struct MfpDialog<Content: View>: View {
                     .shadow(color: .black.opacity(scheme == .dark ? 0.6 : 0.16), radius: 12, y: 8)
             }
             .padding(.horizontal, MfpSpace.s6)
+            .padding(.vertical, MfpSpace.s4)
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
+        }
+    }
+
+    private var row: some View {
+        ViewThatFits(in: .horizontal) {
+            // No Spacer here: it would add one more 8 pt gap to the width the row needs, and two actions that
+            // fit side by side (as in the prototype) would stack.
+            HStack(spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
+            VStack(alignment: .trailing, spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
 
@@ -411,6 +428,33 @@ public struct MfpDialog<Content: View>: View {
             MfpButton(a.label, variant: a.variant, busy: a.busy, fullWidth: false, action: a.action)
                 .disabled(a.disabled)
                 .fixedSize()
+        }
+    }
+}
+
+/// The parts of a dialog, one over the other: what scrolls, as tall as its content while it fits, and the actions, whole (none
+/// when they scroll too).
+struct MfpDialogParts: Layout {
+    let gap: CGFloat
+
+    /// `actions` with the gap over them.
+    private func heights(_ width: CGFloat?, _ limit: CGFloat?, _ subviews: Subviews) -> (text: CGFloat, actions: CGFloat) {
+        let free = ProposedViewSize(width: width, height: nil)
+        let actions = subviews.dropFirst().reduce(0) { $0 + gap + $1.sizeThatFits(free).height }
+        return (min(subviews[0].sizeThatFits(free).height, max(0, (limit ?? .infinity) - actions)), actions)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let h = heights(proposal.width, proposal.height, subviews)
+        let width = proposal.width ?? subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+        return CGSize(width: width, height: h.text + h.actions)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let h = heights(bounds.width, bounds.height, subviews)
+        subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: h.text))
+        for actions in subviews.dropFirst() {
+            actions.place(at: CGPoint(x: bounds.minX, y: bounds.minY + h.text + gap), proposal: ProposedViewSize(width: bounds.width, height: h.actions - gap))
         }
     }
 }
