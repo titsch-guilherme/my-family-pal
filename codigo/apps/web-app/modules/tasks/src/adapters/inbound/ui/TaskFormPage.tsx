@@ -63,6 +63,7 @@ function FormScreen({ context, today, initial, task: opened, fromTemplate = fals
   const [keeping, setKeeping] = useState(false);
   /** Already in the box: trying the task again does not keep it twice. */
   const kept = useRef(false);
+  const full = useRef(false);
   const snackbar = useSnackbar();
   const [failure, setFailure] = useState<string | null>(null);
   const root = useFocusOnError(tried);
@@ -88,18 +89,17 @@ function FormScreen({ context, today, initial, task: opened, fromTemplate = fals
   // The template goes first, while the answer about an equal one can still come before the task exists. It is not
   // `saveAsTemplate` because the service does not know the local hour of a chore that does not repeat (DIV-1246).
   const create = (ifExists?: IfExists | 'dontKeep') => {
-    let full = false;
     command.mutate(
       async (gateway, familyId) => {
         if (keeping && !kept.current && ifExists !== 'dontKeep') {
-          full = !(await keepTemplate(gateway, familyId, templateOf(form), ifExists));
+          full.current = !(await keepTemplate(gateway, familyId, templateOf(form), ifExists));
           kept.current = true;
         }
         await (form.type === 'routine' ? gateway.createRoutine({ familyId, ...routineOf(form) }) : gateway.createChore({ familyId, ...choreOf(form, deviceZone()) }));
       },
       {
         onSuccess: () => {
-          if (full) snackbar({ text: t.taskForm.boxFull });
+          if (full.current) snackbar({ text: t.taskForm.boxFull });
           // One for a day to come shows on that day.
           leave(boardAt(form.date > today ? form.date : null, today));
         },

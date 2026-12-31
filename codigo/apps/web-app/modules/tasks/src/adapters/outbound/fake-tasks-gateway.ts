@@ -6,6 +6,7 @@ import type { BoardContext, BoardDay, DayPart, Member, Occurrence, OccurrenceSta
 import { findOccurrence, isCorrectable, marked, unmarked, withOccurrence } from '../../domain/board.ts';
 import type { FoundTask } from '../../domain/search.ts';
 import { emptyForm, firstDates, formOf } from '../../domain/task-form.ts';
+import { createFakeStars, createFakeStarsState, type FakeStarsState } from './fake-stars.ts';
 import { WEEKDAYS, type NewChore, type Recurrence, type TaskDetail } from '../../domain/task.ts';
 import { isSameTemplate, type TaskTemplate, type TemplateContent } from '../../domain/template.ts';
 import { TaskRefusedError, type TasksGateway } from '../../domain/tasks-gateway.ts';
@@ -15,12 +16,13 @@ const YESTERDAY = '2026-12-07';
 const TOMORROW = '2026-12-09';
 
 /**
- * Cases of the sample data: `today`, nothing yet, Guilherme one task away from a complete day, somebody who takes a task
- * first, a first load that goes on, the Friday of the same week (a new cycle of the rubbish), what Marina does while the form is open (deletes or changes the task), a routine of two people, a box that
- * already has the task or no room, and Theo's own account.
+ * Cases of the sample data: `today`, nothing yet, Guilherme one task away from a complete day, a reward Theo asked for,
+ * Marina below zero, somebody who takes a task first, a first load that goes on, the Friday of the same week (a new cycle
+ * of the rubbish), what Marina does while the form is open (deletes or changes the task), a routine of two people, a box that
+ * already has the task or no room, stars spent on another device, and Theo's own account: as it is, with a request that waits and with one that was declined.
  */
-export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'taken' | 'loading' | 'newCycle' | 'deleted' | 'changed' | 'shared' | 'inBox' | 'fullBox' | 'dependent';
-const isTheo = (which: FakeCase) => which === 'dependent';
+export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'request' | 'negative' | 'taken' | 'loading' | 'newCycle' | 'deleted' | 'changed' | 'shared' | 'inBox' | 'fullBox' | 'spent' | 'dependent' | 'waiting' | 'declined';
+const isTheo = (which: FakeCase) => which === 'dependent' || which === 'waiting' || which === 'declined';
 
 const MEMBERS: ReadonlyArray<Member> = [
   { memberId: 'guilherme', displayName: 'Guilherme' },
@@ -234,6 +236,7 @@ export interface FakeTasksState {
   /** Version of each task that was changed; the others are at 1. */
   readonly versions: Map<string, number>;
   readonly templates: Map<string, TaskTemplate>;
+  readonly stars: FakeStarsState;
   readonly which: FakeCase;
 }
 
@@ -250,6 +253,7 @@ export const createFakeTasksState = (which: FakeCase = 'today'): FakeTasksState 
   edits: [],
   versions: new Map(),
   templates: new Map(boxOf(which).map((template) => [template.templateId, template])),
+  stars: createFakeStarsState({ empty: which === 'empty', negative: which === 'negative', spent: which === 'spent', request: which === 'request' || which === 'waiting' ? 'waiting' : which === 'declined' ? 'declined' : null }),
   which,
 });
 
@@ -340,7 +344,9 @@ export function createFakeTasksGateway(state: FakeTasksState = createFakeTasksSt
     }
     return next;
   };
+  const stars = createFakeStars(state.stars, state.context, now);
   return {
+    ...stars.gateway(wait),
     async getContext() {
       await wait();
       return state.context;
@@ -475,6 +481,8 @@ export function createFakeTasksGateway(state: FakeTasksState = createFakeTasksSt
       change(occurrenceKey, date, (o) => {
         if (o.state === 'done' && !(o.memberId === null && completedBy)) return o;
         const next = marked(o, state.context.memberId, date, now(), completedBy);
+        if (o.completion) stars.move(o.completion.countsFor, 'reversed', -o.stars, o.title);
+        if (next.completion) stars.move(next.completion.countsFor, 'earned', o.stars, o.title);
         return next;
       });
     },
@@ -482,6 +490,7 @@ export function createFakeTasksGateway(state: FakeTasksState = createFakeTasksSt
       await wait();
       for (const [date, day] of state.days) if (findOccurrence(day, occurrenceKey)?.state === 'done') {
         change(occurrenceKey, date, (o) => {
+          if (o.completion) stars.move(o.completion.countsFor, 'reversed', -o.stars, o.title);
           return unmarked(o, date, today);
         });
       }

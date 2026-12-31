@@ -70,6 +70,21 @@ describe('RF-TAR-MODELO-001 Guardar uma tarefa na caixa de tarefas', () => {
     await waitFor(() => expect(location()).toBe('/tasks'));
   });
 
+  it('[RF-TAR-MODELO-001] with the box full, the app still says so when the task only goes in on the second try', async () => {
+    let fails = true;
+    const { calls } = await renderNew('chore', {
+      gateway: { saveTemplate: async () => Promise.reject(new TaskRefusedError('boxFull')), createChore: async () => (fails ? Promise.reject(new Error('network')) : undefined) },
+    });
+    type('Título|Nome', 'Trocar o filtro');
+    keepToo();
+    press('Salvar');
+    await screen.findByText(/Não foi possível concluir/);
+    fails = false;
+    press('Salvar');
+    expect(await screen.findByText('Tarefa criada. A caixa já tem 100 modelos, e este não coube.')).toBeTruthy();
+    expect(calls.saveTemplate).toHaveBeenCalledOnce();
+  });
+
   it('[RF-TAR-MODELO-001] C02 the one to replace was deleted in the meantime: it is kept as a new one', async () => {
     const saveTemplate = async (input: { replaceTemplateId?: string; allowDuplicate?: boolean }) => {
       if (input.replaceTemplateId) throw new TaskRefusedError('gone');

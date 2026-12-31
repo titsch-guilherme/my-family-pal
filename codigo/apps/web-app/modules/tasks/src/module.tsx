@@ -1,12 +1,15 @@
 // Exposed as `./Module` (Module Federation). Contract: FeatureModule from @mfp/web-navigation/react.
-// Family tasks (08-tarefas-e-calendario): the board, the search, the form of a task, and the task box. The
-// stars, the rewards, the history of a routine and the timer come next, and the module stays hidden until then.
+// Family tasks (08-tarefas-e-calendario): the board, the search, the form of a task, the task box, the stars and the
+// rewards. The history of a routine and the timer come next, and the module stays hidden until then.
 
 import { SnackbarProvider } from '@mfp/ui';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { BoardPage } from './adapters/inbound/ui/BoardPage.tsx';
+import { RewardPage } from './adapters/inbound/ui/RewardPage.tsx';
+import { RewardsPage } from './adapters/inbound/ui/RewardsPage.tsx';
 import { SearchPage } from './adapters/inbound/ui/SearchPage.tsx';
+import { StarsPage } from './adapters/inbound/ui/StarsPage.tsx';
 import { TaskBoxPage } from './adapters/inbound/ui/TaskBoxPage.tsx';
 import { TaskFormPage } from './adapters/inbound/ui/TaskFormPage.tsx';
 import { TemplatePage } from './adapters/inbound/ui/TemplatePage.tsx';
@@ -33,6 +36,10 @@ const tasksModule: FeatureModule<'tasks'> = {
         { path: 'search', element: <SearchPage /> },
         { path: 'box', element: <TaskBoxPage /> },
         { path: 'box/:templateId/edit', element: <TemplatePage /> },
+        { path: 'stars', element: <StarsPage /> },
+        { path: 'rewards', element: <RewardsPage /> },
+        { path: 'rewards/new', element: <RewardPage /> },
+        { path: 'rewards/:rewardId/edit', element: <RewardPage /> },
         { path: 'new', element: <TaskFormPage /> },
         { path: ':seriesId/edit', element: <TaskFormPage /> },
       ],
