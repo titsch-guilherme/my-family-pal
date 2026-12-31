@@ -179,8 +179,12 @@ describe('[RN-BKO-ACAO-003] blocked by an operator', () => {
     expect(await t.at(AT)).toEqual(['nobody', 'sent']);
     expect(t.got()).toEqual(['phone-0002']);
     await user(t, 'UserUnblocked', '2026-12-24T18:31:00.000Z');
+    // Blocking ended the sessions: nobody signed in on the phone again, so it stays quiet until then.
     await t.remind('r3', '2026-12-24T19:00:00.000Z', ['guilherme']);
-    await t.at('2026-12-24T19:00:00.000Z');
+    expect(await t.at('2026-12-24T19:00:00.000Z')).toEqual(['nobody']);
+    await t.device('guilherme', 'phone-0001');
+    await t.remind('r4', '2026-12-24T19:30:00.000Z', ['guilherme']);
+    await t.at('2026-12-24T19:30:00.000Z');
     expect(t.got()).toEqual(['phone-0001', 'phone-0002']);
   });
 
@@ -190,6 +194,7 @@ describe('[RN-BKO-ACAO-003] blocked by an operator', () => {
     expect((await t.device('jessica', 'phone-0002')).json()).toMatchObject({ code: 'account-blocked' });
     expect(await t.at(AT)).toEqual(['nobody']);
     await t.tell('family.FamilyUnblocked', { familyId: FAMILY });
+    expect((await t.accounts.account('U-guilherme')).devices).toEqual([]);
     expect((await t.device('jessica', 'phone-0002')).statusCode).toBe(200);
   });
 });

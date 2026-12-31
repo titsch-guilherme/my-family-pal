@@ -67,7 +67,8 @@ export const createIntake = ({ accounts, reminders, schedules, clock }: IntakeDe
   return async (event: CloudEvent): Promise<IntakeOutcome> => {
     const { type, familyid: familyId, id, time } = event;
     const data = (event.data ?? {}) as Readonly<Record<string, string>>;
-    const order = `${new Date(time).toISOString()}#${id}`;
+    const at = new Date(time).toISOString();
+    const order = `${at}#${id}`;
     const member = async (state: Pick<Member, 'userId' | 'active'>): Promise<IntakeOutcome> => {
       await reminders.saveMember(familyId, { memberId: data.memberId as string, ...state }, order);
       return 'member';
@@ -91,18 +92,21 @@ export const createIntake = ({ accounts, reminders, schedules, clock }: IntakeDe
       case 'family.FamilyDeleted':
         for (const { memberId } of await reminders.members(familyId)) await reminders.saveMember(familyId, { memberId, userId: null, active: false }, order);
         return 'member';
-      // Checked again when a reminder goes out (ADR-0089, item 5; RN-BKO-ACAO-003).
+      // Checked again when a reminder goes out (ADR-0089, item 5; RN-BKO-ACAO-003). Blocking also ends the sessions, and
+      // no other event says so: once unblocked, a device gets reminders again only after somebody signs in on it.
       case 'family.UserBlocked':
       case 'family.UserUnblocked':
         await accounts.setBlocked(data.userId as string, name === 'family.UserBlocked', order);
+        if (name === 'family.UserBlocked') await accounts.endSessions(data.userId as string, at);
         return 'access';
       case 'family.FamilyBlocked':
       case 'family.FamilyUnblocked':
         await reminders.setBlocked(familyId, name === 'family.FamilyBlocked', order);
+        if (name === 'family.FamilyBlocked') for (const { userId } of await reminders.members(familyId)) if (userId) await accounts.endSessions(userId, at);
         return 'access';
       // Somebody who lost the phone: it must stop showing the titles (RF-BKO-ACAO-003, RN-TAR-LEMBRETE-002).
       case 'family.UserSessionsEnded':
-        await accounts.endSessions(data.userId as string, new Date(time).toISOString());
+        await accounts.endSessions(data.userId as string, at);
         return 'signed-out';
       case 'family.UserAccountDeleted':
         await accounts.erase(data.userId as string);
