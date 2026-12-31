@@ -1,0 +1,62 @@
+appId: ${APP_ID}
+name: "escolher a data de nascimento no calendário do iPhone"
+---
+# A folha "Data de nascimento" traz o calendário do sistema no mês de hoje. Voltar 35 anos pelas setas seriam 420 toques:
+# o subflow abre a roda do ano, toca nas linhas de cima (cada toque volta 1 ou 2 anos) até o ano certo, fecha a roda e
+# acerta o mês pelas setas. O mês do calendário vem na língua do app; o rótulo
+# do dia, na do sistema ("Friday, 15 November").
+# env: NASCIMENTO (DDMMAAAA).
+- evalScript: ${output.nascAno = Number(NASCIMENTO.slice(4)); output.nascMeses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']; output.nascMes = Number(NASCIMENTO.slice(2, 4)) - 1; output.nascMonth = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][output.nascMes]; output.nascDia = '.*, (' + Number(NASCIMENTO.slice(0, 2)) + ' ' + output.nascMonth + '|' + output.nascMonth + ' ' + Number(NASCIMENTO.slice(0, 2)) + ')'}
+- tapOn:
+    id: "DatePicker.Show"
+- waitForAnimationToEnd
+- copyTextFrom:
+    text: "\\d{4}"
+- repeat:
+    times: 60
+    while:
+      true: ${Number(maestro.copiedText) > output.nascAno}
+    commands:
+      - runFlow:
+          when:
+            true: ${Number(maestro.copiedText) - output.nascAno >= 2}
+          commands:
+            - tapOn:
+                text: "\\d{4}"
+                point: "50%,30%"
+      - runFlow:
+          when:
+            true: ${Number(maestro.copiedText) - output.nascAno == 1}
+          commands:
+            - tapOn:
+                text: "\\d{4}"
+                point: "50%,39%"
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - copyTextFrom:
+          text: "\\d{4}"
+- tapOn:
+    id: "DatePicker.Hide"
+- copyTextFrom:
+    id: "DatePicker.Show"
+- evalScript: ${output.nascPassos = output.nascMes - output.nascMeses.indexOf(maestro.copiedText.trim().split(' ')[0].toLowerCase())}
+- repeat:
+    while:
+      true: ${output.nascPassos > 0}
+    commands:
+      - tapOn:
+          id: "DatePicker.NextMonth"
+      - evalScript: ${output.nascPassos = output.nascPassos - 1}
+- repeat:
+    while:
+      true: ${output.nascPassos < 0}
+    commands:
+      - tapOn:
+          id: "DatePicker.PreviousMonth"
+      - evalScript: ${output.nascPassos = output.nascPassos + 1}
+- waitForAnimationToEnd
+- tapOn: ${output.nascDia}
+- tapOn: "Escolher"
+- extendedWaitUntil:
+    notVisible: "Escolher"
+    timeout: 15000

@@ -71,6 +71,7 @@ import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.Workouts
+import java.text.DecimalFormatSymbols
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
@@ -103,6 +104,11 @@ internal fun loadLabel(): String = if (loadUnit() == UnitChoice.Mass.Lb) LB else
 /** A load kept in kg, as the screen shows it: 61,23 kg → 135 (lb), DEC-647. */
 internal fun shownLoad(kg: Double, unit: UnitChoice.Mass = UnitsInUse.current.trainingLoad): Double =
     if (unit == UnitChoice.Mass.Lb) UnitConversion.shown(kg, UnitConversion.Shown.Lb) else Math.round(kg * 100) / 100.0
+
+/** A load kept in kg as a field shows it: no thousands separator, and a comma where the language uses it, as the table; else a point, which is always read back (DIV-2637). */
+internal fun typedLoad(kg: Double, locale: Locale = Locale.getDefault()): String = shownLoad(kg).let { v ->
+    if (v % 1.0 == 0.0) v.toLong().toString() else v.toString().let { if (DecimalFormatSymbols.getInstance(locale).decimalSeparator == ',') it.replace('.', ',') else it }
+}
 
 /** A load typed on the screen, as kept in kg with two decimals: 135 (lb) → 61,23. */
 internal fun storedLoad(typed: Double, unit: UnitChoice.Mass = UnitsInUse.current.trainingLoad): Double =
@@ -395,6 +401,8 @@ internal fun HealthFrame(
     scrim: Boolean = false,
     /** TreinosPlano: the snackbar sits above the dock instead of over it (copiado, removido). */
     snackbarAboveDock: Boolean = false,
+    /** false: the content has its own "Voltar", when there is no height for the title ([ExerciseLibraryRoute]). */
+    titled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -403,7 +411,7 @@ internal fun HealthFrame(
         modifier = Modifier.fillMaxSize(),
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
-            Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
+            if (titled) Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
                 MfpTopBar(
                     title = title,
                     overline = overline,

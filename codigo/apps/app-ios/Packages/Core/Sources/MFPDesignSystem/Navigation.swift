@@ -62,6 +62,7 @@ private struct NavIcon: View {
                 if let badge = item.badge {
                     Text("\(badge)")
                         .font(MfpFont.sans(10, .caption2, .bold))
+                        .dynamicTypeSize(.large)  // as the label: a larger number would cover the icon
                         .foregroundStyle(MfpColor.bgSurface)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 16, minHeight: 16)
@@ -116,7 +117,7 @@ public struct MfpTabBar: View {
                 .accessibilityLabel(item.accessibilityText)
                 .accessibilityAddTraits(look.selectedTrait ? [.isSelected, .isButton] : .isButton)
                 // Fonte grande: segurar mostra o rótulo ampliado (RF-APP-NAV-004).
-                .accessibilityShowsLargeContentViewer { Text(item.label) }
+                .accessibilityShowsLargeContentViewer { Text(item.accessibilityText) }
             }
         }
         .padding(.horizontal, 4)
@@ -172,7 +173,7 @@ public struct MfpNavRail: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.accessibilityText)
                     .accessibilityAddTraits(active ? [.isSelected, .isButton] : .isButton)
-                    .accessibilityShowsLargeContentViewer { Text(item.label) }
+                    .accessibilityShowsLargeContentViewer { Text(item.accessibilityText) }
                 if expanded && active {
                     ForEach(sections) { section in
                         Button { onSelectSection(section) } label: {
@@ -335,7 +336,8 @@ extension View {
 
 /// SegmentedControl, variante navegação (`mfp-segmented`): seções de um destino no topo da tela raiz. Trilha
 /// `bg-subtle` em pílula com 4 pt de respiro; segmento de 40 pt (alvo de 48), 14 pt 500; selecionado em
-/// `action-secondary`, 700.
+/// `action-secondary`, 700. Labels that do not fit (large font, narrow window) scroll sideways, whole, from the selected
+/// one: the README asks not to cut nor shrink them (RNF-USAB-005, DIV-2394).
 public struct MfpSectionNav: View {
     let label: String
     let sections: [(label: String, selected: Bool)]
@@ -346,6 +348,25 @@ public struct MfpSectionNav: View {
     }
 
     public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            row
+            ScrollViewReader { scroll in
+                ScrollView(.horizontal, showsIndicators: false) { row }
+                    .onAppear { show(scroll) }
+                    .onChange(of: sections.firstIndex { $0.selected }) { show(scroll) }
+            }
+        }
+        .background(MfpColor.bgSubtle, in: .capsule)
+        .clipShape(.capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+
+    private func show(_ scroll: ScrollViewProxy) {
+        if let selected = sections.firstIndex(where: { $0.selected }) { scroll.scrollTo(selected, anchor: .center) }
+    }
+
+    private var row: some View {
         SegmentRow(spacing: 4) {
             ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
                 Button { onSelect(index) } label: {
@@ -360,12 +381,10 @@ public struct MfpSectionNav: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(section.selected ? [.isSelected, .isButton] : .isButton)
+                .id(index)
             }
         }
         .padding(4)
-        .background(MfpColor.bgSubtle, in: .capsule)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(label)
     }
 }
 
@@ -452,29 +471,76 @@ private struct ScrollsToTopOnReselect: ViewModifier {
 }
 
 extension View {
-    /// Swiping the content sideways moves to the next or the previous page of a sequence (the diary's day, the menu's
-    /// week; RF-ALI-DIARIO-002 C06, RF-ALI-CARDAPIO-008 C03, DEC-526): right to left is `onNext`, left to right
-    /// `onPrevious`. Only a clearly horizontal drag counts, so vertical scrolling and the rows' taps stay as they were;
-    /// the arrows remain for who does not swipe.
-    public func mfpSwipePages(onPrevious: (() -> Void)?, onNext: (() -> Void)?) -> some View {
-        simultaneousGesture(
-            DragGesture(minimumDistance: 24, coordinateSpace: .local).onEnded { v in
-                switch MfpSwipe.page(v.translation) {
-                case .next: onNext?()
-                case .previous: onPrevious?()
-                case nil: break
-                }
+    /// Swiping the content sideways moves to the next or the previous page of a sequence (the diary's day, the menu's week,
+    /// the exercise of a running workout; RF-ALI-DIARIO-002 C06, RF-ALI-CARDAPIO-008 C03, RF-SAU-EXECUCAO-005 C05, DEC-526):
+    /// right to left is `onNext`, left to right `onPrevious`. Only a clearly horizontal drag counts, so vertical scrolling
+    /// and the rows' taps stay as they were; the arrows remain for who does not swipe. The drag takes the touch from the
+    /// button under the finger: lifting it over a meal does not open the meal (DIV-2520), nor over "Salvar treino" save the
+    /// workout (DIV-2445).
+    public func mfpSwipePages(_ reach: MfpSwipe.Reach = .page, onPrevious: (() -> Void)?, onNext: (() -> Void)?) -> some View {
+        #if os(iOS)
+        gesture(MfpSidewaysPan { t in
+            switch MfpSwipe.page(t, reach) {
+            case .next: onNext?()
+            case .previous: onPrevious?()
+            case nil: break
             }
-        )
+        })
+        #else
+        self
+        #endif
     }
 }
 
-/// The page a sideways drag asks for (`mfpSwipePages`): at least 60 pt across and clearly more across than down.
+#if os(iOS)
+/// A pan that only begins sideways. As a recognizer of its own it cancels the touch of the button under the finger, which
+/// a simultaneous `DragGesture` does not, and leaves every other direction to the scroll view.
+private struct MfpSidewaysPan: UIGestureRecognizerRepresentable {
+    let onEnded: (CGSize) -> Void
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else { return true }
+            let v = pan.velocity(in: pan.view)
+            return MfpSwipe.begins(CGSize(width: v.x, height: v.y))
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        guard recognizer.state == .ended else { return }
+        let t = recognizer.translation(in: recognizer.view)
+        onEnded(CGSize(width: t.x, height: t.y))
+    }
+}
+#endif
+
+/// The page a sideways drag asks for (`mfpSwipePages`).
 public enum MfpSwipe: Equatable, Sendable {
     case previous, next
 
-    public static func page(_ t: CGSize) -> MfpSwipe? {
-        guard abs(t.width) >= 60, abs(t.width) > abs(t.height) * 1.5 else { return nil }
+    /// How far across a drag goes to turn the page, and how many times more across than down.
+    public struct Reach: Equatable, Sendable {
+        let distance: CGFloat, slope: CGFloat
+
+        /// The diary and the menu.
+        public static let page = Reach(distance: 60, slope: 1.5)
+        /// A running workout asks for a longer and straighter drag.
+        public static let workout = Reach(distance: 80, slope: 2)
+    }
+
+    /// Whether a drag that starts at this velocity is a swipe; otherwise it belongs to the scrolling.
+    static func begins(_ velocity: CGSize) -> Bool { abs(velocity.width) > abs(velocity.height) * 1.5 }
+
+    public static func page(_ t: CGSize, _ reach: Reach = .page) -> MfpSwipe? {
+        guard abs(t.width) >= reach.distance, abs(t.width) > abs(t.height) * reach.slope else { return nil }
         return t.width < 0 ? .next : .previous
     }
 }

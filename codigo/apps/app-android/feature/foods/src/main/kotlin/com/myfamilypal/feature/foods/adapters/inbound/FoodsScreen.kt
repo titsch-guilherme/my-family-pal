@@ -104,7 +104,7 @@ private fun SearchControls(text: String, category: String, categories: Boolean, 
     if (categories) {
         // RF-ALI-ALIMENTO-002: the reader from the list (prototype Alimentos; the web's `mfp-nutri-chips`).
         FlowRow(Modifier.fillMaxWidth().chipRows()) {
-            MfpFilterChip(stringResource(R.string.add_food_scan_title), selected = false, onClick = onBarcode, icon = FoodIcons.Barcode)
+            MfpFilterChip(stringResource(R.string.add_food_scan_title), selected = false, onClick = onBarcode, icon = FoodIcons.Barcode, action = true)
         }
         val label = stringResource(R.string.foods_category)
         FlowRow(

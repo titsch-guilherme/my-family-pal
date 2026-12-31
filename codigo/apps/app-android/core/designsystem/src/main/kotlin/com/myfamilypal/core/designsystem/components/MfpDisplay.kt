@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -51,6 +52,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -65,6 +67,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.cssLineBox
@@ -99,6 +102,10 @@ fun avatarToneFor(id: String): Int {
 }
 
 fun avatarInitial(name: String): String = name.trim().firstOrNull()?.uppercase() ?: "?"
+
+/** The [size] of an initial, in sp, growing with the font only while the letter fits the circle: the name is always beside it (DIV-2673). */
+@Composable
+internal fun mfpInitialSize(size: Float, diameter: Dp): TextUnit = with(LocalDensity.current) { minOf(size.sp.toDp(), diameter * 0.6f).toSp() }
 
 /**
  * Avatar com a inicial do nome sobre um dos quatro tons. Decorativo por padrão (o nome ao lado já é lido); passe
@@ -140,7 +147,9 @@ fun MfpAvatar(
         Text(
             if (placeholder) placeholderText else avatarInitial(name),
             color = if (placeholder) c.textSecondary else fg,
-            fontSize = (diameter.value * 0.4f).sp,
+            // The line may be taller than the circle in a larger font: the initial stays in the middle, and whole.
+            modifier = Modifier.wrapContentSize(unbounded = true),
+            fontSize = mfpInitialSize(diameter.value * 0.4f, diameter),
             fontWeight = FontWeight.Bold,
         )
     }
@@ -342,16 +351,21 @@ fun MfpListItem(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading?.invoke()
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        val larger = LocalDensity.current.fontScale > 1f
+        val text = @Composable { place: Modifier -> Column(place, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             seal?.invoke()
             if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) titleColor else c.textDisabled, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // One line at the usual size; in a larger font the name wraps, never cut (ListItem README, "Com fonte grande").
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) titleColor else c.textDisabled, maxLines = if (larger) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
             notice?.invoke()
-        }
-        if (trailing != null || chevron) {
+        } }
+        // In a larger font the badge goes below what it would squeeze (ListItem README); the chevron stays at the end.
+        val apart = larger && trailing != null
+        if (apart) MfpBesideOrBelow(Modifier.weight(1f), { text(Modifier) }, { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { trailing.invoke() } }, belowGap = 6.dp, atStart = true) else text(Modifier.weight(1f))
+        if ((trailing != null && !apart) || chevron) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                trailing?.invoke()
+                if (!apart) trailing?.invoke()
                 if (chevron) Icon(MfpIcons.ChevronRight, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp))
             }
         }
@@ -536,6 +550,17 @@ fun MfpTopBar(
  */
 @Composable
 fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
+
+/** A phone on its side: the window is wide and has less than 480 dp of height. */
+@Composable
+fun mfpLowWindow(): Boolean = !mfpCompactWindow() && LocalConfiguration.current.screenHeightDp < 480
+
+/**
+ * A phone on its side with an accessibility font (1.5 on; the ordinary sizes end at 1.3): its columns are too narrow for
+ * the words, so the screens of two columns take one (SAU-P-49).
+ */
+@Composable
+fun mfpOneColumn(): Boolean = mfpLowWindow() && LocalDensity.current.fontScale >= 1.5f
 
 // ---------------------------------------------------------------------------------------------- ActionDock
 

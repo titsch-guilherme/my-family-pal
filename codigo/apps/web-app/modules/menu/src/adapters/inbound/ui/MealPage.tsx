@@ -8,12 +8,12 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
 import { dayWith, isManual, portionOf, samePortion, valuesOf, type Portion } from '../../../domain/adjust.ts';
-import { isDate, isPastWeek, MEALS, mondayOf, servesMeal, weekDays, type DayTotal, type Dish, type Macros, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
+import { isDate, isPastWeek, MEALS, mondayOf, servesMeal, weekDays, type DayTotal, type Dish, type Macros, type Meal, type Member, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
 import { DishSheet } from './dish-sheet.tsx';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, dishNotice, foodPortion, kcalText, mealInText, mealName, memberName, restrictionName, weekdayInText } from './format.ts';
+import { allergenName, dayLong, dietName, dishNotice, foodPortion, kcalText, listText, mealInText, mealName, memberName, restrictionName, restrictionsOfAll, weekdayInText } from './format.ts';
 import { WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { useMemberUnits } from './menu-view.tsx';
@@ -33,9 +33,15 @@ export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions
       const what = sources?.length ? `${allergenName(allergen)} (${sources.join(', ')})` : allergenName(allergen);
       out.push(`${t.nutrition.restrictionWarning(what, restriction ? restrictionName(restriction.id) : allergenName(allergen), name)}.`);
     }
-    if (diets && r.diet && recipe.notForDiets.includes(r.diet)) out.push(t.diary.dietWarning(dietName(r.diet), name));
+    if (diets && r.diet && recipe.notForDiets.includes(r.diet)) out.push(`${t.diary.dietWarning(dietName(r.diet), name)}.`);
   }
   return out;
+}
+
+/** "Não foi possível ler as restrições de Lia.": who was left out of the warnings; empty when everyone was read (ALI-P-68). */
+export function unreadText(context: MenuContext, read: ReadonlyArray<MemberRestrictions>): string[] {
+  const names = context.members.filter((m) => !read.some((r) => r.memberId === m.memberId)).map((m) => m.displayName);
+  return names.length === 0 ? [] : [names.length === 1 ? t.menu.restrictionsUnread(names[0]!) : t.menu.restrictionsUnreadMany(listText(names))];
 }
 
 export function MealPage() {
@@ -77,7 +83,7 @@ function useRecipePick(context: MenuContext, meal: Meal, dishes: ReturnType<type
   const gateway = useMenuGateway();
   const [confirm, setConfirm] = useState<{ readonly dish: Dish; readonly reasons: string[] } | null>(null);
   const pick = async (picked: Dish) => {
-    const known = (list: ReadonlyArray<MemberRestrictions> | undefined) => context.members.every((m) => list?.some((x) => x.memberId === m.memberId));
+    const known = (list: ReadonlyArray<MemberRestrictions> | undefined) => restrictionsOfAll(context.members, list) !== null;
     // What was not read yet, or failed, is read again: a member whose restrictions are not known is not a member without any.
     const own = (restrictions.isFetching || !known(restrictions.data) ? (await restrictions.refetch({ cancelRefetch: false })).data : restrictions.data) ?? [];
     // The service already says in the list which restrictions the dish conflicts with, whoever they are of.
@@ -96,6 +102,8 @@ function useRecipePick(context: MenuContext, meal: Meal, dishes: ReturnType<type
       ...(r.meals.length > 0 && !servesMeal(r, meal) ? [t.menu.incompatibleMeal(r.meals.map(mealInText).join(', '), mealInText(meal))] : []),
       ...restrictionWarnings(info, own, context),
       ...(others ? [others] : []),
+      // Always asks when somebody's were not read, saying whose (RN-ALI-RESTRICAO-006, ALI-P-69).
+      ...unreadText(context, own),
     ];
     if (reasons.length > 0) setConfirm({ dish: r, reasons });
     else onPicked(r.recipeId);
@@ -195,7 +203,14 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   const [edits, setEdits] = useState<Readonly<Record<string, Portion>>>({});
   const [selected, setSelected] = useState(context.memberId);
   const [sheet, setSheet] = useState<'swap' | 'repeat' | null>(null);
-  const member = context.members.find((m) => m.memberId === selected) ?? context.members[0]!;
+  // Without the list (only its read failed), the last one read here stands; without any, the person adjusts their own
+  // amounts (DIV-2583). What is said of restrictions keeps to `context`: nobody was read there.
+  const [lastRead, setLastRead] = useState(context.members);
+  if (context.members.length > 0 && context.members !== lastRead) setLastRead(context.members);
+  const me: Member = { memberId: context.memberId, displayName: '', kind: 'adult' };
+  const people = [context.members, lastRead, [me]].find((list) => list.length > 0)!;
+  const table = { ...context, members: people };
+  const member = people.find((m) => m.memberId === selected) ?? people[0]!;
   const shown = recalculated?.meal ?? meal;
   const swapped = shown.recipeId !== meal.recipeId;
 
@@ -227,13 +242,13 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
 
   /** RF-ALI-CARDAPIO-015 C06: what is not saved yet is undone here; what is saved, the service calculates again. */
   const backToCalculated = () => {
-    const others = context.members.map((m) => m.memberId).filter((id) => id !== member.memberId);
+    const others = people.map((m) => m.memberId).filter((id) => id !== member.memberId);
     if (isManual(shown, member.memberId)) void ask({ recipeId: recalculated?.recipeId, recalculate: [...(recalculated?.recalculate ?? []), member.memberId] }, others);
     else setEdits((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== member.memberId)));
   };
 
   const save = async () => {
-    const edited = context.members.map((m) => m.memberId).filter(isEdited);
+    const edited = people.map((m) => m.memberId).filter(isEdited);
     const servings = edited.filter((id) => portionFor(id).servings !== calculated(id).servings).map((id) => ({ memberId: id, servings: portionFor(id).servings }));
     // With another serving, the flexible ingredients go as they are on screen: the service does not choose others for them.
     const ingredientAmounts = edited.flatMap((id) =>
@@ -316,11 +331,25 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
             {w}
           </Banner>
         ))}
-        <PeopleChips context={context} selected={member.memberId} onSelect={setSelected} />
+        {(restrictions.data ? unreadText(context, restrictions.data) : []).map((text) => (
+          <Banner
+            key="unread"
+            tone="warning"
+            icon={<BannerIcon path={WARNING_PATH} circle={false} />}
+            actions={
+              <Button variant="text" busy={restrictions.isFetching} onClick={() => void restrictions.refetch()}>
+                {t.common.retry}
+              </Button>
+            }
+          >
+            {text}
+          </Banner>
+        ))}
+        <PeopleChips context={table} selected={member.memberId} onSelect={setSelected} />
         <DayImpact key={member.memberId} date={meal.date} member={member} me={context.memberId} before={before} now={now} targets={targets.data ?? null} swapped={swapped} />
         <section className="mfp-nutri-panel mfp-menu-bars" aria-label={t.diary.quantity}>
           <h3>{t.diary.quantity}</h3>
-          <AmountBars context={context} meal={shown} portion={portion} portionFor={portionFor} servingNote={servingNote} onChange={(next) => setEdits((all) => ({ ...all, [member.memberId]: next }))} />
+          <AmountBars context={table} meal={shown} portion={portion} portionFor={portionFor} servingNote={servingNote} onChange={(next) => setEdits((all) => ({ ...all, [member.memberId]: next }))} />
           {isEdited(member.memberId) || isManual(shown, member.memberId) ? (
             <Button variant="text" size="sm" busy={preview.busy} onClick={backToCalculated}>
               {t.menu.backToCalculated}

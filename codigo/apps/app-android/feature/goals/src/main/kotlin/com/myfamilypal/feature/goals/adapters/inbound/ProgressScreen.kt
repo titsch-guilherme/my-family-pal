@@ -237,7 +237,7 @@ private fun GoalBody(vm: ProgressViewModel, s: HealthSnapshot, goal: Goal) {
         }
         val entries = vm.chartEntries(s)
         val periodLabel = when {
-            single || period == ChartPeriod.All -> stringResource(R.string.progress_since, shortDate((entries.firstOrNull() ?: history.last()).date, loc))
+            single || period == ChartPeriod.All -> stringResource(R.string.progress_since, shortDate((entries.firstOrNull() ?: history.lastOrNull())?.date ?: goal.initialDate, loc))
             else -> stringResource(R.string.progress_last_months, period.months.toString())
         }
         ChartOrTable(vm, goal.metric, entries.ifEmpty { history.take(1) }, if (single) null else goal.target, periodLabel, single, table)

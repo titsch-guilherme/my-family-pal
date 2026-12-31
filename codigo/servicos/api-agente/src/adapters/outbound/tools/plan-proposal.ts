@@ -1,15 +1,19 @@
 import type { Locale } from '../../../domain/message-request.ts';
 import type { PendingCommand } from '../../../domain/pending-action.ts';
 import { fitted, joined, textOf } from './labels.ts';
+import { isNamed, mismatch } from './named.ts';
 import type { DescribeProposal, Proposed } from './proposals.ts';
 import { isTimed, lineOf, problemOf, type AskedExercise, type LibraryExercise } from './exercise-targets.ts';
-import { findMember, invalid, isRefusal, type Read, type Refusal } from './reads.ts';
+import { findMember, ifFound, invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import { WEEKDAYS, countOf, summaryOf, weekdayLabel } from './workouts.ts';
+
+/** With its name, for the app to check the id: it is not saved. */
+type NamedExercise = AskedExercise & { readonly name: string };
 
 interface AskedWorkout {
   readonly name: string;
   readonly estimatedMinutes?: number;
-  readonly exercises: readonly AskedExercise[];
+  readonly exercises: readonly NamedExercise[];
 }
 
 /** One as the model says it: the days name the workouts of the proposal, which have no id yet. */
@@ -93,17 +97,28 @@ export const proposeWorkoutPlan: DescribeProposal = async (args, context, read):
   const whose = memberId === member.memberId ? undefined : await findMember(read, memberId);
   if (whose && isRefusal(whose)) return whose;
   const ids = [...new Set(workouts.flatMap(({ exercises }) => exercises.map(({ exerciseId }) => exerciseId)))];
-  const known = new Map(await Promise.all(ids.map(async (id) => [id, await readExercise(read, memberId, id)] as const)));
-  const problem = workouts.map((workout) => problemOf(workout, known)).find(Boolean);
-  if (problem) return invalid(problem);
+  const found = await Promise.all(ids.map(async (id) => [id, await ifFound(readExercise(read, memberId, id))] as const));
+  const known = new Map(found.flatMap(([id, exercise]) => (exercise ? [[id, exercise] as const] : [])));
+  const madeUp = ids.filter((id) => !known.has(id));
+  const all = workouts.flatMap(({ exercises }) => exercises);
+  const misnamed = all.flatMap(({ exerciseId, name: said }) => {
+    const own = known.get(exerciseId)?.name;
+    return own && !isNamed(own, said) ? [mismatch(exerciseId, own, said)] : [];
+  });
+  // All of them at once: the corrections of a request are few (ADR-0063).
+  const problems = [
+    ...(madeUp.length > 0 ? [`Not in the library: ${madeUp.map((id) => JSON.stringify(id)).join(', ')}. Use only ids that search_exercises returned, or leave these out.`] : workouts.flatMap((workout) => problemOf(workout, known) ?? [])),
+    ...new Set(misnamed),
+  ];
+  if (problems.length > 0) return invalid(problems.join(' '));
 
   const isForDependent = whose?.kind === 'dependent' || (!whose && member.role === 'dependent');
   const { plan, fills } = planCommandOf(asked);
-  const savedAs = (exercise: AskedExercise) => ({ ...exercise, sets: setsOf(exercise, known.get(exercise.exerciseId) as Exercise) });
-  const wholeLineOf = (exercise: AskedExercise) => lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, context);
+  const savedAs = ({ name: _said, ...exercise }: NamedExercise) => ({ ...exercise, sets: setsOf(exercise, known.get(exercise.exerciseId) as Exercise) });
+  const wholeLineOf = (exercise: NamedExercise) => lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, context);
   const linesOf = ({ exercises }: AskedWorkout) => exercises.map((exercise) => fitted(wholeLineOf(exercise), MAX_LINE));
   // The note is saved whole, so it has to be seen whole (RN-IA-PLANOS-007).
-  const hidden = workouts.flatMap(({ exercises }) => exercises).find((exercise) => exercise.note && wholeLineOf(exercise).length > MAX_LINE);
+  const hidden = all.find((exercise) => exercise.note && wholeLineOf(exercise).length > MAX_LINE);
   if (hidden) return invalid(`The note of ${JSON.stringify(known.get(hidden.exerciseId)?.name)} does not fit in the card: make it shorter, or leave it out.`);
   return {
     content: {

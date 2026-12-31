@@ -191,24 +191,28 @@ struct HealthPage<Content: View, Dock: View>: View {
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
             ScrollView {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                    sectionNav
-                    // With one person there is nothing to choose, as in Treinos (RN-SAU-OBJETIVO-008).
-                    if let data, data.members.count > 1 { MemberChips(data: data, select: select) }
-                    VStack(alignment: .leading, spacing: spacing) { content() }
-                        .frame(maxWidth: form && regular ? 560 : .infinity, alignment: .leading)
-                        .frame(maxWidth: .infinity)
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                        sectionNav
+                        // With one person there is nothing to choose, as in Treinos (RN-SAU-OBJETIVO-008).
+                        if let data, data.members.count > 1 { MemberChips(data: data, select: select) }
+                        VStack(alignment: .leading, spacing: spacing) { content() }
+                            .frame(maxWidth: form && regular ? 560 : .infinity, alignment: .leading)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .frame(maxWidth: 720, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, MfpSpace.s6)
+                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { dock() }
                 }
-                .frame(maxWidth: 720, alignment: .leading)
-                .padding(.horizontal, margin)
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, MfpSpace.s6)
-                .frame(maxWidth: .infinity)
             }
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                dock()
+                // A real (zero-height) view even while the action scrolls, so the snackbar has a place at the bottom.
+                VStack(spacing: 0) { MfpAction(.fixed) { dock() } }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
                         // `mfp-snackbar` é fixa na janela: centrada nela, não na tela ao lado da navegação (meio rail de

@@ -1,12 +1,13 @@
 appId: ${APP_ID}
-name: "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras"
+name: "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007][RF-ALI-COMPRAS-008] 20 lista de compras"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 20 — Lista de compras (módulo 02, Android; o iPhone ainda não tem a lista). Caixa preta contra dev (ADR-0066):
+# Jornada 20 — Lista de compras (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066):
 # duas contas de teste vazias num aparelho só, uma por vez. Marina cria a família com a dependente Lia, que vincula a
 # própria conta; as duas escrevem na mesma lista, e o cardápio aprovado põe nela os ingredientes. Nada é simulado. Porte
 # da jornada web 14-lista-de-compras.
@@ -24,6 +25,7 @@ onFlowComplete:
 #   RF-ALI-COMPRAS-005 · C01, C02 e C03
 #   RF-ALI-COMPRAS-006 · C01 e C02
 #   RF-ALI-COMPRAS-007 · C01
+#   RF-ALI-COMPRAS-008 · C01, C02 e C03
 # O COMPRAS-005 C04 (duas pessoas marcando ao mesmo tempo) pede um segundo aparelho.
 
 # Pré-voo: duas contas vazias. Marina cria a família e a dependente Lia, com o convite de vínculo, e duas receitas.
@@ -142,6 +144,46 @@ onFlowComplete:
 - assertVisible:
     text: "Mover Esponja"
     below: "Mover Papel toalha"
+
+# O ícone está nas quatro seções (no Cardápio, a jornada já o usou). Pelo Diário e pelas Receitas a lista abre com o
+# queijo, e "Voltar" leva à seção de origem, e não ao Cardápio (COMPRAS-008 C01, C02 e C03).
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- tapOn: "Diário"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-02-20-icone-no-diario
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- tapOn: "Alimentos"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Receitas"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Buscar receita"
+    timeout: 15000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Mover Esponja"
+    timeout: 20000
 
 # Lia entra, vincula a conta, vê a mesma lista e escreve Uvas (COMPRAS-001 C02 e C04).
 - runFlow: ../../subflows/voltar.yaml
@@ -473,10 +515,10 @@ onFlowComplete:
 - assertNotVisible: "Mover Bananas, cruas"
 
 # O frango desta semana está comprado: a próxima pede o dela, numa linha nova. A caixa responde pelo nome.
-- tapOn: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
-- extendedWaitUntil:
-    notVisible: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
-    timeout: 15000
+- runFlow:
+    file: ../../subflows/marcar-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
 - extendedWaitUntil:
     visible: "3 comprados"
     timeout: 10000
@@ -616,10 +658,10 @@ onFlowComplete:
     below: "Mover ${output.primeiro}"
 
 # Com o frango já comprado, o jantar que volta pede só a diferença, numa linha nova (COMPRAS-003 C02).
-- tapOn: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
-- extendedWaitUntil:
-    notVisible: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
-    timeout: 15000
+- runFlow:
+    file: ../../subflows/marcar-item-da-lista.yaml
+    env:
+      ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
 - extendedWaitUntil:
     visible: "4 comprados"
     timeout: 10000
@@ -680,17 +722,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Unidades"
     timeout: 15000
-- tapOn: "Unidades"
-- extendedWaitUntil:
-    visible: "Imperial \\(EUA\\)"
-    timeout: 10000
-- tapOn: "Imperial \\(EUA\\)"
-- runFlow: ../../subflows/voltar.yaml
-- runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow:
-    when:
-      visible: "Sair da conta"
-    file: ../../subflows/voltar-para-familia.yaml
+    file: ../../subflows/escolher-unidades.yaml
+    env:
+      OPCAO: "Imperial \\(EUA\\).*"
 - tapOn:
     text: "Alimentação"
     index: -1
@@ -773,17 +808,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Unidades"
     timeout: 15000
-- tapOn: "Unidades"
-- extendedWaitUntil:
-    visible: "Imperial \\(EUA\\)"
-    timeout: 10000
-- tapOn: "Internacional.*"
-- runFlow: ../../subflows/voltar.yaml
-- runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow:
-    when:
-      visible: "Sair da conta"
-    file: ../../subflows/voltar-para-familia.yaml
+    file: ../../subflows/escolher-unidades.yaml
+    env:
+      OPCAO: "Internacional.*"
 - tapOn:
     text: "Alimentação"
     index: -1

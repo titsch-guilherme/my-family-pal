@@ -94,7 +94,6 @@ mídias para uma pasta pronta para publicar ou anexar ao PR.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import copy
 import datetime as dt
 import functools
@@ -108,7 +107,6 @@ import re
 import shutil
 import subprocess
 import sys
-import threading
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -131,9 +129,13 @@ DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados
 TELAS_DIR = "05-design/telas"
 RF_ID = re.compile(r"RF-[A-Z]+-[A-Z]+-\d{3}")
 
+_spec = importlib.util.spec_from_file_location(
+    "codigo_do_pr", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../validacoes/_ferramentas/codigo_do_pr.py"))
+codigo_do_pr = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(codigo_do_pr)
 JORNADAS_MOBILE, JORNADAS_WEB = "codigo/e2e-mobile", "codigo/e2e-web"
 JORNADAS_CANAIS = "codigo/e2e-channels"   # MCP e assistente, sem app (ADR-0085)
-JORNADAS = (f"{JORNADAS_MOBILE}/", f"{JORNADAS_WEB}/", f"{JORNADAS_CANAIS}/")
+JORNADAS = codigo_do_pr.JORNADAS
 COBERTURA_E2E_PY = f"{PASTA}/_ferramentas/cobertura_e2e.py"
 
 R = ""
@@ -242,11 +244,33 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
 
 # ------------------------------------------------------------------ testes (JUnit)
 
+def importar_capturas_da_suite(mod: str, s: dict, pasta_saida: str) -> None:
+    """Registra no manifesto as capturas que a suíte deixou, se ela declara `capturas` (testes nativos e Maestro, ADR-0044)."""
+    if not (cap := s.get("capturas")):
+        return
+    pasta_caps = cap["pasta"].replace("{saida_dir}", pasta_saida)
+    if not os.path.isabs(pasta_caps):
+        pasta_caps = os.path.join(R, s["pasta"], pasta_caps)
+    n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]), cap.get("dados", "app com adaptadores simulados"))
+    print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+
+
 def cmd_testes(a) -> None:
+    """Termina com 1 se alguma suíte desta execução falhou, pelo critério do portão: teste falhando ou comando com erro.
+
+    Só no fim, com todos os resultados gravados. Suíte pulada por falta de ferramenta só é falha com `--jornadas`; o portão a cobra.
+    """
+    if falharam := rodar_testes(a):
+        sys.exit(f"\nFalhou: {', '.join(falharam)}")
+
+
+def rodar_testes(a) -> list[str]:
+    """Roda as suítes pedidas, guarda e mostra os resultados; devolve as que falharam nesta execução."""
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
-    destino = os.path.join(R, pasta_mod(mod), LOCAL, "testes")
+    destino = getattr(a, "destino", None) or os.path.join(R, pasta_mod(mod), LOCAL, "testes")
     os.makedirs(destino, exist_ok=True)
+    falharam = []
     pedidas = [j.strip() for j in (a.jornadas or "").split(",") if j.strip()]
     if pedidas and not a.executar:
         sys.exit("`--jornadas` pede `--executar`.")
@@ -265,6 +289,8 @@ def cmd_testes(a) -> None:
             req = [req] if isinstance(req, str) else req
             if req and not any(disponivel(x, os.path.join(R, s["pasta"])) for x in req):
                 print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
+                if pedidas:   # pediu estas jornadas e nenhuma rodou: não pode parecer que passaram
+                    falharam.append(f"{s['componente']}/{s['nome']}")
                 continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
             antes = None
@@ -286,13 +312,15 @@ def cmd_testes(a) -> None:
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             simulador = os.environ.get("MFP_IOS_DEVICE", "") if s["componente"] == "app-ios" and na_pasta(s["pasta"], JORNADAS_MOBILE) else ""
-            with teclado_na_tela(simulador):
-                r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
-                                   env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
+            if simulador and ajustar_teclado(simulador):
+                print("  AVISO: teclado do simulador não ajustado")
+            r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
+                               env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
+            faltam = []
             if titulos and na_pasta(s["pasta"], JORNADAS_MOBILE):   # antes da junção: só o que rodou agora
                 for x in marcar_avisos(saida, pasta_saida):
                     print(f"  AVISO: {x}")
@@ -304,7 +332,11 @@ def cmd_testes(a) -> None:
                 except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
                     print(f"  AVISO: tentativas não registradas ({e})")
                 if s["componente"] == "app-ios" and (faltam := jornadas_a_retomar(saida, r.stdout + r.stderr, {j: titulos[j] for j in pedidas or titulos})):
-                    retomar.append((f"{s['componente']}/{s['nome']}", faltam))
+                    terminadas = {c["nome"] for c in casos_junit(saida) if c["status"] != "falhou"}
+                    # Se sobra jornada que não passou nem volta a rodar, a suíte falhou, seja qual for a retomada.
+                    retomar.append((f"{s['componente']}/{s['nome']}", faltam, all(j in faltam or titulos[j] in terminadas for j in pedidas or titulos)))
+            if (r.returncode or resumo_junit([saida])["falhou"]) and not faltam:   # antes da junção: a falha de uma jornada não pedida não conta
+                falharam.append(f"{s['componente']}/{s['nome']}")
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)
@@ -314,22 +346,19 @@ def cmd_testes(a) -> None:
             print(f"  {tot['passou']} passou / {tot['falhou']} falhou / {tot['pulou']} pulou (saída {r.returncode})")
             if r.returncode and not tot["falhou"]:   # o motivo está na saída do comando, não nos testes
                 print("  " + (r.stderr or r.stdout)[-800:].replace("\n", "\n  "))
-            if s.get("capturas"):   # testes de captura nativos e Maestro (ADR-0044)
-                cap = s["capturas"]
-                pasta_caps = cap["pasta"].replace("{saida_dir}", pasta_saida)
-                if not os.path.isabs(pasta_caps):
-                    pasta_caps = os.path.join(R, s["pasta"], pasta_caps)
-                n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
-                                           cap.get("dados", "app com adaptadores simulados"))
-                print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
-        for suite, faltam in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
+            if not getattr(a, "destino", None):   # na fila, quem importa é ela, uma jornada por vez: o manifesto é um arquivo só
+                importar_capturas_da_suite(mod, s, pasta_saida)
+        for suite, faltam, resto_passou in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
+            recuperou = False
             if getattr(a, "retomada", False):
                 print(f"  AVISO: o Maestro perdeu o simulador de novo; faltam: {', '.join(faltam)}")
             elif reiniciar_simulador(os.environ.get("MFP_IOS_DEVICE", "")):
                 print(f"↻ {suite}: o Maestro perdeu o simulador; reiniciado, roda uma vez o que faltou: {', '.join(faltam)}")
-                cmd_testes(argparse.Namespace(**{**vars(a), "componentes": suite, "jornadas": ",".join(faltam), "retomada": True}))
+                recuperou = not rodar_testes(argparse.Namespace(**{**vars(a), "componentes": suite, "jornadas": ",".join(faltam), "retomada": True}))
             else:
                 print(f"  AVISO: o Maestro perdeu o simulador, que não foi reiniciado (MFP_IOS_DEVICE com o UDID?); faltam: {', '.join(faltam)}")
+            if not (recuperou and resto_passou):
+                falharam.append(suite)
         if pedidas and not rodou:
             sys.exit(f"Nenhuma suíte de jornadas de {mod}, nos componentes pedidos, tem todas estas: {', '.join(pedidas)}. "
                      "Jornada que só roda numa plataforma pede `--componentes`.")
@@ -338,6 +367,7 @@ def cmd_testes(a) -> None:
     for x in xs:
         t = resumo_junit([x])
         print(f"  {os.path.basename(x)}: {t['passou']} passou / {t['falhou']} falhou / {t['pulou']} pulou")
+    return falharam
 
 
 APARELHO_PERDIDO = re.compile(r"DeviceUnreachable|Device (?:became )?unreachable", re.I)   # o Maestro, e não a jornada
@@ -374,60 +404,29 @@ def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[st
 DOMINIOS_DO_TECLADO = ("com.apple.keyboard.preferences", "com.apple.Preferences")
 
 
-def ajustar_teclado(udid: str) -> tuple[list[str], list[str]]:
-    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; ([domínios em que estava ligada], [em que falhou])."""
-    voltou, falhou = [], []
+def ajustar_teclado(udid: str) -> list[str]:
+    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; devolve os domínios em que falhou.
+
+    Uma vez, antes da rodada e depois de reiniciar o simulador. O sistema a liga de novo no meio das jornadas, e isso não muda
+    nada: com ela em 0 ou em 1, o teclado some quando o Maestro digita e volta de 1,2 a 2,0 s depois (2026-12-28). O que
+    protege a jornada é o roteiro esperar (`subflows/esperar-teclado.yaml`).
+    """
+    falhou = []
     for dominio in DOMINIOS_DO_TECLADO:
-        def defaults(acao: str, *valor: str) -> subprocess.CompletedProcess:
-            return subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", acao, dominio, "AutomaticMinimizationEnabled", *valor],
-                                  capture_output=True, text=True, timeout=30)
         try:
-            if defaults("read").stdout.strip() == "0":
-                continue
-            (voltou if defaults("write", "-bool", "false").returncode == 0 else falhou).append(dominio)
+            r = subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", dominio, "AutomaticMinimizationEnabled", "-bool", "false"],
+                               capture_output=True, text=True, timeout=30)
+            if r.returncode != 0:
+                falhou.append(dominio)
         except (OSError, subprocess.TimeoutExpired):
             falhou.append(dominio)
-    return voltou, falhou
-
-
-@contextlib.contextmanager
-def teclado_na_tela(udid: str, intervalo: float = 30):
-    """Enquanto a rodada do iPhone corre, mantém desligada a preferência que esconde o teclado.
-
-    Não garante o teclado na tela: ele pode sumir depois de digitar mesmo assim (2026-12-28). O roteiro ainda precisa esperar.
-    O sistema a liga de novo sozinho no meio das jornadas (2026-12-28), e o Maestro roda todas num comando só: por isso a
-    conferência é por tempo. Fica aqui, e não no `rodar.sh`, porque mudar aquele arquivo vence todas as jornadas. Sem UDID, nada.
-    """
-    if not udid:
-        yield
-        return
-    fim, voltas, falhas = threading.Event(), [], []
-
-    def cuidar() -> None:
-        while not fim.wait(intervalo):
-            voltou, falhou = ajustar_teclado(udid)
-            voltas.extend(voltou[:1])   # os dois domínios voltam juntos: uma vez por conferência
-            falhas.extend(falhou[:1])
-
-    falhas += ajustar_teclado(udid)[1][:1]
-    vigia = threading.Thread(target=cuidar, daemon=True)
-    vigia.start()
-    try:
-        yield
-    finally:
-        fim.set()
-        vigia.join(timeout=60)
-        if voltas:
-            print(f"  teclado do simulador: a preferência voltou sozinha e foi desligada de novo {len(voltas)} vez(es)")
-        if falhas:
-            print(f"  AVISO: teclado do simulador não ajustado {len(falhas)} vez(es)")
+    return falhou
 
 
 def reiniciar_simulador(udid: str) -> bool:
     """Desliga e liga o simulador `udid`, e só ele; False se não há UDID ou se ele não voltou em 3 minutos.
 
-    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28), e sem o teclado as jornadas
-    que digitam falham: ela é desligada de novo aqui.
+    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28): ela é desligada de novo aqui.
     """
     if not udid:
         return False
@@ -435,7 +434,7 @@ def reiniciar_simulador(udid: str) -> bool:
         subprocess.run(["xcrun", "simctl", "shutdown", udid], capture_output=True, timeout=60)   # já desligado sai com erro, e serve
         if subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True, timeout=180).returncode != 0:
             return False
-        for dominio in ajustar_teclado(udid)[1]:
+        for dominio in ajustar_teclado(udid):
             print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
         return True
     except (OSError, subprocess.TimeoutExpired):
@@ -1999,29 +1998,14 @@ TETO_DO_PR = 1500   # linhas de código de produto escrito à mão (DEC-732)
 CODIGO = "codigo/"
 PRODUTO = ("codigo/apps/", "codigo/servicos/", "codigo/pacotes/", "codigo/contratos/")
 TESTE = re.compile(r"(^|/)(tests?|__tests__|[A-Za-z]*Tests|androidTest\w*|test[A-Z]\w*)/|\.(test|spec)\.\w+$")
-# O aviso do gerador abre o comentário ("// GENERATED by …"). "As listas são geradas pelo build", no meio de uma frase, é código à mão.
-GERADO = re.compile(r"^\W*(?:comment\W+|this file is )?(?:gerad[oa]s? (?:por|de|a partir)|generated (?:by|from)|code generated|@generated|do not edit|não edite)", re.I | re.M)
 COMPARTILHADO = "compartilhado"
 
 
 def arquivo_gerado(caminho: str, base: str) -> bool:
-    """O cabeçalho (5 primeiras linhas) diz que um gerador escreve o arquivo. Arquivo apagado é lido na base."""
-    p = os.path.join(R, caminho)
-    if os.path.isfile(p):
-        with open(p, encoding="utf-8", errors="replace") as f:
-            cab = "".join(l for _, l in zip(range(5), f))
-    else:
-        cab = "\n".join(git("show", f"{base}:{caminho}").splitlines()[:5])
-    return bool(GERADO.search(cab))
+    return codigo_do_pr.arquivo_gerado(R, caminho, base)
 
 
-def conta_no_portao(caminho: str, gerados: set[str]) -> bool:
-    """Arquivo cujas linhas dizem em que RF o PR trabalha (ADR-0081, item 3): código e testes escritos à mão.
-
-    Ficam de fora o que não está em `codigo/`, os READMEs, os arquivos gerados e as jornadas de ponta a ponta, que
-    citam muitos RFs e são cobradas por RF no portão de qualidade.
-    """
-    return caminho.startswith(CODIGO) and not caminho.startswith(JORNADAS) and not caminho.endswith(".md") and caminho not in gerados
+conta_no_portao = codigo_do_pr.conta_no_portao
 
 
 def rfs_do_codigo(diff: str, gerados: set[str]) -> set[str]:
@@ -2930,9 +2914,14 @@ def portao_de_codigo(a) -> None:
     avisos += avisos_das_jornadas([(COMP_DA_JORNADA[p][0], m) for p in ("and", "ios") for m in mods])
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
     # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
+    # DEC-2661: com código no PR, só bloqueia o que falta nos componentes que ele muda
+    do_pr = val.componentes_do_pr(base)
     for rid in sorted(val.rfs_mudados(base)):
-        if (o_que := val.a_revalidar(rid)):
-            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {o_que} (`validacao.py revalidar {rid}`, DEC-933)")
+        dele, outros = val.a_revalidar(rid, do_pr)
+        if dele:
+            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {dele} (`validacao.py revalidar {rid}`, DEC-933)")
+        if outros:
+            avisos.append(f"{rid}: validação a revalidar só em componentes que este PR não muda — {outros} (DEC-2661)")
 
     resumo_caps = []
     cat_base = None
@@ -3946,6 +3935,8 @@ def main() -> None:
     t.add_argument("--componentes", help="só estes componentes ou suítes (ex.: web-app,servico-identidade-familia ou app-ios/family)")
     t.add_argument("--jornadas", help="com --executar, só estas jornadas do Maestro (ex.: 02-receitas-da-familia,03-diario-alimentar), "
                                       "juntadas ao resultado que já existe; a lista do PR sai do jornadas_do_pr.py")
+    t.add_argument("--destino", type=os.path.abspath, help="grava os resultados nesta pasta, e não em _local/testes: a fila_de_jornadas.py "
+                                                           "dá uma a cada aparelho e junta tudo no fim")
     t.set_defaults(f=cmd_testes)
     c = sub.add_parser("capturas", help="confere o manifesto contra o roteiro e os arquivos")
     c.add_argument("modulo")

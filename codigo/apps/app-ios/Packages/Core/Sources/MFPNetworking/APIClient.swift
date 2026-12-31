@@ -27,6 +27,11 @@ public struct APIRequest: Sendable {
         APIRequest(method: .get, path: path, queryItems: queryItems, kind: .query)
     }
 
+    /// A read whose question does not fit the address: POST, without an `Idempotency-Key` (ADR-0092).
+    public static func queryByPost(_ path: String, body: Data) -> APIRequest {
+        APIRequest(method: .post, path: path, body: body, kind: .query)
+    }
+
     public static func command(_ path: String, body: Data?, idempotencyKey: String? = nil) -> APIRequest {
         APIRequest(method: .post, path: path, body: body, kind: .command, idempotencyKey: idempotencyKey)
     }

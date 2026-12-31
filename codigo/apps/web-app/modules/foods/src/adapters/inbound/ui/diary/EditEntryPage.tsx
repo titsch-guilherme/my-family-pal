@@ -1,6 +1,7 @@
 // "Alterar registro" (RF-ALI-DIARIO-008 C01, C02): quantity, measure and meal of an entry, with the calories
-// recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values. A page of
-// its own, as in the prototype Diario `editar`.
+// recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values. Quick
+// calories have their values and description instead (RF-ALI-DIARIO-020). A page of its own, as in the prototype Diario
+// `editar` and `editarRapidas`.
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { routes, withoutThousands } from '@mfp/web-navigation';
@@ -15,11 +16,12 @@ import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { amount, grams, fieldQuantity, num } from '../format.ts';
-import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
+import { MAX_QUANTITY, plainMeasureBase, plainMeasureName, quantityError, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
 import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
+import { QuickFields, quickChanges, quickTexts, quickValid, useQuickTexts } from './quick-values.tsx';
 import { useDiaryParams, useFoodDiary } from './use-diary.ts';
 
 /** Measures a food is recorded in: its own, then the universal ones of its unit (grams or milliliters first). */
@@ -39,7 +41,7 @@ export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
 
 export const parseQuantity = (text: string): number | null => {
   const n = Number(withoutThousands(text).replace(',', '.'));
-  return text.trim() !== '' && Number.isFinite(n) && n > 0 && n <= 9999 ? Math.round(n * 100) / 100 : null;
+  return text.trim() !== '' && Number.isFinite(n) && n > 0 && n <= MAX_QUANTITY ? Math.round(n * 100) / 100 : null;
 };
 
 const scale = (m: Macros, k: number): Macros => ({ kcal: m.kcal * k, proteinG: m.proteinG * k, carbsG: m.carbsG * k, fatG: m.fatG * k });
@@ -97,6 +99,10 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
   const untouched = quantity === initialText && (measureId || entry.measureId) === entry.measureId;
   const q = typed === null ? null : untouched ? (entry.quantity ?? 1) : storedQuantity(typed, measureId || entry.measureId);
   const hasQuantity = entry.kind !== 'quick';
+  // As the screen opened: the diary is read again while it is open, and a field nobody touched must not undo a change made
+  // meanwhile elsewhere (RN-ALI-DIARIO-023).
+  const [opened] = useState(entry);
+  const quick = useQuickTexts(quickTexts(opened));
   const measures = food.data ? recordableMeasures(food.data) : [];
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
   const measure = measures.find((m) => m.measureId === measureId);
@@ -121,12 +127,14 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
   const save = async () => {
     // RN-ALI-DIARIO-019: without connection the entry stays as it is.
     if (!online) return snackbar({ text: t.data.offlineAction });
+    if (!hasQuantity && !quickValid(quick.texts)) return;
     const ingredientAmounts = dish && start ? changedAmounts(dish, start) : [];
     const changes = {
-      ...(meal !== entry.meal ? { meal } : {}),
+      ...(meal !== opened.meal ? { meal } : {}),
       ...(hasQuantity && q !== null && q !== entry.quantity ? { quantity: q } : {}),
       ...(measureId && measureId !== entry.measureId ? { measureId } : {}),
       ...(ingredientAmounts.length > 0 ? { ingredientAmounts } : {}),
+      ...(hasQuantity ? {} : quickChanges(opened, quick.texts)),
     };
     if (Object.keys(changes).length === 0) return void navigate(back);
     const done = await action.run(async () => {
@@ -167,20 +175,24 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
         {/* Above the quantity in a dish, whose bars come next (prototype `editarFlexivel`). */}
         {dish ? total : null}
         {hasQuantity ? (
-          <div className="mfp-nutri-qty">
-            <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
+          <div className="mfp-nutri-qty mfp-nutri-qty--measure">
+            <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? quantityError(quantity) : undefined} />
             {measures.length > 0 ? (
               <SelectField label={t.nutrition.measure} value={measureId} onChange={(e) => setMeasureId(e.target.value)} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} />
             ) : dish ? (
               <SelectField label={t.nutrition.measure} value="one" onChange={() => undefined} options={[{ value: 'one', label: measureLabel(entry.measureName, 1) }]} />
             ) : null}
           </div>
-        ) : null}
+        ) : (
+          <QuickFields {...quick} showErrors />
+        )}
         <SelectField label={t.nutrition.meal} value={meal} onChange={(e) => setMeal(e.target.value as Meal)} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} />
-        {dish ? null : total}
-        <p className="mfp-nutri-note">
-          {t.foods.carbsShort(grams(values.carbsG))} · {t.foods.proteinShort(grams(values.proteinG))} · {t.foods.fatShort(grams(values.fatG))}
-        </p>
+        {dish || !hasQuantity ? null : total}
+        {hasQuantity ? (
+          <p className="mfp-nutri-note">
+            {t.foods.carbsShort(grams(values.carbsG))} · {t.foods.proteinShort(grams(values.proteinG))} · {t.foods.fatShort(grams(values.fatG))}
+          </p>
+        ) : null}
       </section>
       {dish ? <DishIngredients dish={dish} onChange={setChanged} {...(planned ? { planned } : {})} /> : null}
     </Screen>

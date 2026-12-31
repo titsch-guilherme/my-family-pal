@@ -218,7 +218,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
     public func recipe(familyId: String, recipeId: String) async throws -> RecipeHit {
         let d: RecipeDetailDTO = try await query(NutritionContracts.getRecipe, ["familyId": familyId, "recipeId": recipeId])
         return RecipeHit(recipeId: d.recipeId, name: d.name, perServing: Self.macros(d.perServing), servings: d.servings, allergens: d.allergens ?? [],
-                         ingredients: d.ingredients?.map(Self.ingredient))
+                         notForDiets: d.notForDiets ?? [], ingredients: d.ingredients?.map(Self.ingredient))
     }
 
     public func setFavorite(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Bool) async throws {

@@ -147,6 +147,12 @@ data class RecipeInfo(
 
 data class MemberRestrictions(val memberId: String, val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
 
+/**
+ * The restrictions that could be read, and the members whose could not: who is missing is not known to have none
+ * (RN-ALI-RESTRICAO-006). Without the list of members nobody was read, and there is no one to name.
+ */
+data class TableRestrictions(val read: List<MemberRestrictions>, val unread: List<Member>, val everyone: Boolean)
+
 data class Slot(val date: LocalDate, val meal: Meal)
 
 data class ServingChange(val memberId: String, val servings: Double)
@@ -258,19 +264,20 @@ object MenuRules {
         data class Unnamed(val code: String) : Conflict
     }
 
+    private val Conflict.asCode: String
+        get() = when (this) {
+            is Conflict.Allergen -> "allergen:$allergen"
+            is Conflict.Diet -> "diet:$diet"
+            is Conflict.Unnamed -> code
+        }
+
     /**
      * What to ask about before a dish goes into a meal (RF-ALI-RESTRICAO-004 C04). The service already says in the list that it
      * conflicts: what the details and the restrictions read do not explain, because one of them did not load, is asked with that alone.
      */
     fun conflicts(dish: Dish, recipe: RecipeInfo?, restrictions: List<MemberRestrictions>, restrictionOf: (allergen: String, restrictions: List<String>) -> String?): List<Conflict> {
         val explained = conflicts(recipe, restrictions, restrictionOf)
-        val codes = explained.map {
-            when (it) {
-                is Conflict.Allergen -> "allergen:${it.allergen}"
-                is Conflict.Diet -> "diet:${it.diet}"
-                is Conflict.Unnamed -> it.code
-            }
-        }
+        val codes = explained.map { it.asCode }
         return explained + (dish.warnings - codes.toSet()).flatMap { code ->
             val id = code.substringAfter(':')
             val named = if (code.startsWith("diet:")) {

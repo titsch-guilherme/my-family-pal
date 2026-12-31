@@ -75,12 +75,16 @@
     <string name="add_food_choose_one">Escolher</string>
     <string name="add_food_unchoose">Tirar %1$s dos escolhidos</string>
     <string name="add_food_chosen_summary">Escolhidos: %1$s itens · %2$s kcal. Quantidade e medida de cada um podem ser ajustadas antes de registrar.</string>
+    <string name="add_food_chosen_summary_one">Escolhido: 1 item · %1$s kcal. A quantidade e a medida podem ser ajustadas antes de registrar.</string>
     <string name="add_food_discard_title">Descartar %1$s itens escolhidos?</string>
+    <string name="add_food_discard_title_one">Descartar 1 item escolhido?</string>
     <string name="add_food_discard_body">%1$s ainda não foram registrados.</string>
+    <string name="add_food_discard_body_one">%1$s ainda não foi registrado.</string>
     <string name="add_food_keep_choosing">Continuar escolhendo</string>
     <string name="add_food_discard">Descartar</string>
     <string name="add_food_overline">Diário · %1$s</string>
     <string name="add_food_log_count">Registrar %1$s itens</string>
+    <string name="add_food_log_count_one">Registrar 1 item</string>
     <string name="add_food_logged_count">%1$s itens registrados no %2$s.</string>
     <string name="add_food_view_diary">Ver diário</string>
     <string name="add_food_create_what">Cadastrar o quê?</string>
@@ -93,7 +97,12 @@
     <string name="add_food_create_recipe">Criar receita</string>
     <string name="add_food_how_much">Quanto?</string>
     <string name="add_food_recipe_subtitle">Receita da família · rende %1$s porções · contém %2$s: atenção à %3$s de %4$s</string>
+    <string name="add_food_recipe_subtitle_one">Receita da família · rende 1 porção · contém %1$s: atenção à %2$s de %3$s</string>
     <string name="add_food_restriction_confirm">%1$s está marcado com %2$s. O aviso não impede: registrar mesmo assim?</string>
+    <string name="add_food_restriction_confirm_diet">O aviso não impede: registrar mesmo assim?</string>
+    <string name="add_food_restriction_list_title">Atenção a %1$s itens</string>
+    <string name="add_food_restriction_list_title_one">Atenção a 1 item</string>
+    <string name="add_food_restriction_list_confirm">O aviso não impede: registrar os %1$s itens mesmo assim?</string>
     <string name="add_food_scan_title">Ler código de barras</string>
     <string name="add_food_scan_hint">Aponte para o código de barras</string>
     <string name="add_food_flashlight">Lanterna</string>
@@ -218,6 +227,7 @@
     <string name="diary_copy_hint">Escolha o dia e a refeição de origem. Os itens são somados aos que já existem.</string>
     <string name="diary_pick_another_date">Escolher outra data</string>
     <string name="diary_copied_count">%1$s itens copiados para o %2$s.</string>
+    <string name="diary_copied_count_one">1 item copiado para o %1$s.</string>
     <string name="diary_estimated">Estimado</string>
     <string name="diary_planned_banner">Planejado no cardápio. Consumo estimado se seguir o planejado.</string>
     <string name="diary_no_menu_for_day">Ainda não há cardápio para este dia.</string>
@@ -392,6 +402,10 @@
     <string name="add_food_quick_limit">Informe de 1 a 5.000 kcal.</string>
     <string name="add_food_macro_limit">Até 500 g.</string>
     <string name="add_food_quantity_invalid">Informe uma quantidade maior que 0.</string>
+    <string name="add_food_quantity_too_large">Informe uma quantidade menor.</string>
+
+    <string name="diary_restrictions_unchecked_title">Não foi possível conferir as restrições de %1$s</string>
+    <string name="diary_dish_gone_confirm">%1$s não está mais no catálogo. O aviso não impede: registrar mesmo assim?</string>
 
     <string name="nutrition_unmark_favorite">Tirar dos favoritos</string>
 

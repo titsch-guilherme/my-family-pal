@@ -48,6 +48,7 @@ export interface RenderOptions {
   readonly waitlist?: WaitlistGateway;
   readonly analytics?: FakeAnalytics;
   readonly now?: Date;
+  readonly onPageView?: (path: string) => void;
 }
 
 export async function renderSite(path: string, options: RenderOptions = {}) {
@@ -55,7 +56,7 @@ export async function renderSite(path: string, options: RenderOptions = {}) {
   const consentStore = createMemoryConsentStore(options.consent ?? null, () => options.now ?? new Date());
   const waitlist = options.waitlist ?? createFakeWaitlistGateway();
   const runtime: LandingRuntime = {
-    telemetry: { event() {}, error() {}, pageView() {}, measure() {} },
+    telemetry: { event() {}, error() {}, pageView: (path) => options.onPageView?.(path), measure() {} },
     http: { request: () => new Promise(() => undefined) },
     settings: Promise.resolve({ ...DEFAULT_SETTINGS, ...options.settings }),
     consentStore,

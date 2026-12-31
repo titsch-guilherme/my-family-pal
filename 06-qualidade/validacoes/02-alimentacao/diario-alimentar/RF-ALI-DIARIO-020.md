@@ -1,0 +1,107 @@
+---
+id: VAL-RF-ALI-DIARIO-020
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario]
+afeta: [servico-alimentacao, web-app]
+rf: RF-ALI-DIARIO-020
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-31
+---
+
+# Validação — RF-ALI-DIARIO-020 Alterar os valores de um registro de calorias rápidas
+
+Requisito: [RF-ALI-DIARIO-020](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario/README.md#rf-ali-diario-020--alterar-os-valores-de-um-registro-de-calorias-rápidas) · capacidade `diario-alimentar` · matriz: [RF-ALI-DIARIO-020](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-DIARIO-020` | `6776edb3519d9602` | E1 |
+| Cenário | `Mudar só as calorias` | `cd24a8e265b1cbd6` | E1 |
+| Cenário | `Mudar só um macro` | `cb7737a63174cf93` | E1 |
+| Cenário | `Preencher ou apagar um macro` | `a50581d37fc9ab4f` | E1 |
+| Cenário | `Mudar a descrição` | `94bf3e18434a4095` | E1 |
+| Cenário | `Macros acima das calorias` | `8a5da580da61e87b` | E1 |
+| Cenário | `Valor fora do limite ao alterar` | `f916f22f58f9b5f1` | E1 |
+| RN | `RN-ALI-DIARIO-023` | `97a9a082f02790ac` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E1 |
+| Tela | `alimentacao/Diario` | `db6d6e6a5c0e8f76` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EnergySummary` | `78a26a322201cfa5` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `MealLog` | `79c4e265749b3e59` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Slider` | `6680928fe2752492` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-DIARIO-020` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Mudar só as calorias | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Mudar só um macro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Preencher ou apagar um macro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Mudar a descrição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Macros acima das calorias | ali | N/A | N/A — a linha do aviso é da tela; o serviço grava o que foi digitado, o que o C02 confere | — | — | — |
+| C06 Valor fora do limite ao alterar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Mudar só as calorias | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Mudar só um macro | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Preencher ou apagar um macro | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Mudar a descrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Macros acima das calorias | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Valor fora do limite ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-31 | `1149d14aa` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1117: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-31 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

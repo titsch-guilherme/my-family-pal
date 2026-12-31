@@ -6,6 +6,7 @@ import com.myfamilypal.feature.foods.domain.Meal
 import java.time.LocalDateTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class RfAliDiario003Test : FoodsScreenTest() {
@@ -96,6 +97,10 @@ class RfAliDiario003Test : FoodsScreenTest() {
         s.type("Quanto?", "")
         s.clickLast("Registrar")
         assertEquals(count, s.before)
+        s.type("Quanto?", "10001")
+        s.exists("Informe uma quantidade menor.")
+        s.absent("Informe uma quantidade maior que 0.")
+        assertFalse(s.enabled("Registrar"))
     }
 
     @Test

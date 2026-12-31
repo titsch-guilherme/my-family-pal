@@ -122,34 +122,34 @@ public struct TrainingView: View {
             }
             .healthPageTop(sizeClass)
             ScrollView {
-                if let w {
-                    // `.proto-form-col`: coluna de formulário de até 560 pt, centrada.
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                        MfpField(T.workoutsWorkoutName, text: $editName, kind: .name)
-                        VStack(spacing: 0) { ForEach(w.items) { exerciseRow($0, handle: true) } }
-                            .accessibilityElement(children: .contain)
-                            .accessibilityLabel(T.workoutsDayExercises)
-                        Text(T.workoutsEstimatedDuration(Fmt.duration(minutes: w.estimatedMinutes)))
-                            .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                        MfpButton(T.workoutsAddExercise, variant: .outline, glyph: HealthGlyph.plus) {
-                            if let day = model.selectedDay { onOpenLibrary(.addToDay(position: day.position)) }
+                VStack(spacing: 0) {
+                    if let w {
+                        // `.proto-form-col`: coluna de formulário de até 560 pt, centrada.
+                        VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                            MfpField(T.workoutsWorkoutName, text: $editName, kind: .name)
+                            VStack(spacing: 0) { ForEach(w.items) { exerciseRow($0, handle: true) } }
+                                .accessibilityElement(children: .contain)
+                                .accessibilityLabel(T.workoutsDayExercises)
+                            Text(T.workoutsEstimatedDuration(Fmt.duration(minutes: w.estimatedMinutes)))
+                                .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                            MfpButton(T.workoutsAddExercise, variant: .outline, glyph: HealthGlyph.plus) {
+                                if let day = model.selectedDay { onOpenLibrary(.addToDay(position: day.position)) }
+                            }
+                            Button(T.workoutsDeleteWorkout) { model.sheet = .deleteWorkout }
+                                .buttonStyle(.mfp(.text, fullWidth: false))
+                                .foregroundStyle(MfpColor.dangerFg)
                         }
-                        Button(T.workoutsDeleteWorkout) { model.sheet = .deleteWorkout }
-                            .buttonStyle(.mfp(.text, fullWidth: false))
-                            .foregroundStyle(MfpColor.dangerFg)
+                        .frame(maxWidth: 560, alignment: .leading)
+                        .padding(.horizontal, HealthPage.margin(sizeClass))
+                        .padding(.top, MfpSpace.s2)
+                        .padding(.bottom, 96)
+                        .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: 560, alignment: .leading)
-                    .padding(.horizontal, HealthPage.margin(sizeClass))
-                    .padding(.top, MfpSpace.s2)
-                    .padding(.bottom, 96)
-                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { saveName(id) }
                 }
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                MfpActionDock {
-                    MfpButton(T.commonSave, large: true) { Task { if await model.rename(workoutId: id, to: editName) { onBack() } } }
-                }
-            }
+            .mfpScrollsWithKeyboard()
+            .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { saveName(id) } }
         }
         .background(MfpColor.bgApp)
         .mfpSheet(item: openSheet) { sheet($0) }
@@ -157,6 +157,12 @@ public struct TrainingView: View {
         .overlay { Color.clear.mfpSnackbar(snackbar).padding(.bottom, snackbarBottom(wide: false)).allowsHitTesting(snackbar.current != nil) }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
         .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
+    }
+
+    private func saveName(_ id: String) -> some View {
+        MfpActionDock {
+            MfpButton(T.commonSave, large: true) { Task { if await model.rename(workoutId: id, to: editName) { onBack() } } }
+        }
     }
 
     private var deleteBinding: Binding<Bool> {
@@ -1023,7 +1029,7 @@ struct SetsSheet: View {
                           onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
-                    Text(T.healthColSet).frame(width: 40, alignment: .leading)
+                    Text(T.healthColSet).mfpSetColumn(40)
                     if draft.hasLoad { Text(T.healthColWeightUnit(Fmt.loadUnit)).frame(maxWidth: .infinity, alignment: .leading) }
                     Text(draft.timed ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
                     Color.clear.frame(width: 44, height: 1)
@@ -1033,7 +1039,7 @@ struct SetsSheet: View {
                 .padding(.horizontal, 16).padding(.top, 14.5).padding(.bottom, 10)
                 ForEach(draft.loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
-                        Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
+                        Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).mfpSetColumn(40)
                         if draft.hasLoad { SetTargetField(text: draft.cell(\.loads, i), label: T.healthWeightOfSet(i + 1)) }
                         SetTargetField(text: draft.cell(\.reps, i), label: draft.timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1), time: draft.timed)
                         Button { draft.removeSet(i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }

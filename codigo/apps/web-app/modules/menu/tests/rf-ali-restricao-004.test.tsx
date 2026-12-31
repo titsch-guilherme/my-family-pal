@@ -31,8 +31,8 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     await click('Trocar a receita');
     fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Frango ao curry com arroz/ }));
     const confirm = await screen.findByRole('alertdialog', { name: 'Usar “Frango ao curry com arroz” no jantar?' });
-    expect(confirm.textContent).toContain('Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme');
-    expect(confirm.textContent).toContain('Não combina com a dieta vegetariana de Marina');
+    // Each reason is a sentence, with its period (DIV-2587).
+    expect(confirm.textContent).toMatch(/Contém leite \(creme de leite\): atenção à intolerância à lactose de Guilherme\. (?:.*\. )?Não combina com a dieta vegetariana de Marina\./);
     expect(dishName()).toBe('Omelete de legumes');
     fireEvent.click(within(confirm).getByRole('button', { name: 'Usar mesmo assim' }));
     await waitFor(() => expect(dishName()).toBe('Frango ao curry com arroz'));
@@ -87,14 +87,62 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
   });
 
-  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem as restrições de uma pessoa só, o conflito dela continua na pergunta', async () => {
-    const { state, fake, idOf } = await members();
-    const marina = idOf('Marina');
-    await renderMenu(DINNER, { state, gateway: { getRestrictions: (familyId, memberId, call) => (memberId === marina ? Promise.reject(new Error('unavailable')) : fake.getRestrictions(familyId, memberId, call)) } });
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem as restrições de uma pessoa só, a pergunta avisa quem foi lido e diz quem não foi (DIV-2582)', async () => {
+    const { state } = await members();
+    const { getRestrictions } = await withoutMarina();
+    await renderMenu(DINNER, { state, gateway: { getRestrictions } });
     await pickCurry();
     const confirm = await question();
-    expect(confirm.textContent).toContain('atenção à intolerância à lactose de Guilherme');
-    expect(confirm.textContent).toMatch(/vegetariana/i);
+    expect(confirm.textContent).toMatch(/Contém leite \(creme de leite\): atenção à intolerância à lactose de Guilherme\. (?:.*\. )?Vegetariana\. Não foi possível ler as restrições de Marina\./);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C06 Trocar a receita sem ler as restrições de alguém: pergunta também sem conflito com quem foi lido', async () => {
+    const { fake, state } = await members();
+    // Nobody read has a restriction, and the list, from before Lia's, warns of nothing.
+    const previewDay = async (...args: Parameters<typeof fake.previewDay>) => {
+      const day = await fake.previewDay(...args);
+      return { ...day, ...(day.dishes ? { dishes: day.dishes.map((d) => ({ ...d, warnings: [] })) } : {}) };
+    };
+    const { idOf } = await members();
+    const h = await renderMenu(DINNER, { state, gateway: { previewDay, getRestrictions: (_f, memberId) => (memberId === idOf('Lia') ? Promise.reject(new Error('unavailable')) : Promise.resolve({ memberId, diet: null, restrictions: [], excludedAllergens: [] })) } });
+    await pickCurry();
+    expect((await question()).textContent).toContain('Não foi possível ler as restrições de Lia.');
+    expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C05 Restrições de alguém não lidas na página da refeição', async () => {
+    const { state, fake, idOf } = await members();
+    let down = true;
+    await renderMenu(DINNER, { state, gateway: { getRestrictions: (f, memberId, call) => (down && memberId !== idOf('Guilherme') ? Promise.reject(new Error('unavailable')) : fake.getRestrictions(f, memberId, call)) } });
+    // Every name, in one warning, and the meal can still be adjusted.
+    expect(await screen.findByText(/^Não foi possível ler as restrições de Marina.* e .*\.$/)).toBeTruthy();
+    down = false;
+    await click('Tentar de novo');
+    await waitFor(() => expect(screen.queryByText(/^Não foi possível ler as restrições/)).toBeNull());
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: o conflito que só as restrições lidas mostram também entra (DIV-2582)', async () => {
+    const { getRestrictions } = await withoutMarina();
+    const { state, fake } = await members();
+    // The list is from before the restriction, so it warns of nothing.
+    const previewDay = async (...args: Parameters<typeof fake.previewDay>) => {
+      const day = await fake.previewDay(...args);
+      return { ...day, ...(day.dishes ? { dishes: day.dishes.map((d) => ({ ...d, warnings: [] })) } : {}) };
+    };
+    await renderMenu(DINNER, { state, gateway: { getRestrictions, previewDay } });
+    await pickCurry();
+    const confirm = await question();
+    expect(confirm.textContent).toContain('intolerância à lactose de Guilherme');
+    expect(confirm.textContent).toContain('Não foi possível ler as restrições de Marina.');
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem a lista de membros, a pergunta diz o que o prato tem (DIV-2582)', async () => {
+    const { state, fake } = await members();
+    const menu = state.menus[NEXT_WEEK]!;
+    state.menus[NEXT_WEEK] = { ...menu, meals: menu.meals.filter((m) => !(m.date === '2026-12-16' && m.meal === 'dinner')) };
+    await renderMenu(DINNER, { state, gateway: { getContext: async () => ({ ...(await fake.getContext())!, members: [] }) } });
+    await pickCurry('Escolher a receita');
+    expect((await question()).textContent).toContain('Vegetariana. Leite.');
   });
 
   it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: a escolha feita antes de as restrições carregarem espera por elas', async () => {

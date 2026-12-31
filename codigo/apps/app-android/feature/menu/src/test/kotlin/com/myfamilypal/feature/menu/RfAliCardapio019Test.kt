@@ -1,7 +1,9 @@
 package com.myfamilypal.feature.menu
 
+import com.myfamilypal.core.common.map
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
@@ -86,6 +88,25 @@ class RfAliCardapio019Test : MenuScreenTest() {
         s.absent("Omelete de legumes")
         s.click("Escolher a receita")
         s.exists("Omelete de legumes")
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-019, RF-ALI-RESTRICAO-004) C03 sem a lista de membros, a refeição vazia recebe a receita, e a restrição é perguntada (DIV-2583)`() {
+        val s = screens(MenuWorld { real ->
+            object : MenuGateway by real {
+                // As the gateway answers when only the read of the list fails.
+                override suspend fun getContext() = real.getContext().map { it?.copy(members = emptyList()) }
+            }
+        })
+        s.world.clearSaturday()
+        s.meal(FAKE_MENU_TODAY, Meal.Dinner)
+        s.click("Frango ao curry com arroz")
+        // Nobody's restrictions were read: what the list of dishes says is asked first, without a name.
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Leite.", substring = true)
+        assertEquals(0, s.world.navigator.backs)
+        s.click("Usar mesmo assim")
+        assertEquals(1, s.world.navigator.backs)
     }
 
     @Test

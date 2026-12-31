@@ -25,7 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -302,8 +302,8 @@ private fun RepeatDaysSheet(s: MenuPlanViewModel.State, plan: MenuPlan, date: Lo
     val res = LocalContext.current.resources
     val recipeId = plan.dishOf(date, meal) ?: return
     val name = MenuFormat.mealInText(res, meal)
-    var marked by remember { mutableStateOf(listOf<LocalDate>()) }
-    var asking by remember { mutableStateOf(false) }
+    var marked by retain { mutableStateOf(listOf<LocalDate>()) }
+    var asking by retain { mutableStateOf(false) }
     val conflicts = plan.repeatConflicts(meal, recipeId, marked)
     if (asking) {
         MfpDialog(

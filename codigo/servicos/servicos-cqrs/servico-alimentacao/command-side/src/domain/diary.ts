@@ -162,14 +162,17 @@ const scale = (m: Macros, k: number): Macros => ({
 const scaleAll = (n: Readonly<Record<string, number>>, k: number): Record<string, number> =>
   Object.fromEntries(Object.entries(n).map(([id, v]) => [id, round2(v * k)]));
 
+/** The measures every food of the unit has, grams or milliliters first. */
+export const universalMeasures = (unit: 'g' | 'mL') =>
+  Object.entries(UNIVERSAL_MEASURES)
+    .filter(([, m]) => m.unit === unit)
+    .map(([measureId, m]) => ({ measureId, name: measureId, baseAmount: m.baseAmount }));
+
 /** Measures a food can be recorded in: its own, plus the universal ones of its unit (grams or milliliters first). */
 export const foodBasis = (food: Pick<FoodValues, 'state' | 'per100' | 'nutrientsPer100' | 'measures'>): Extract<EntryBasis, { kind: 'food' }> => {
   const unit = unitOf(food.state);
-  const universal = Object.entries(UNIVERSAL_MEASURES)
-    .filter(([, m]) => m.unit === unit)
-    .map(([measureId, m]) => ({ measureId, name: measureId, baseAmount: m.baseAmount }));
   const own = food.measures.map((m) => ({ measureId: m.measureId, name: m.name ?? m.kind, baseAmount: m.baseAmount }));
-  return { kind: 'food', unit, per100: food.per100, nutrientsPer100: food.nutrientsPer100, measures: [...own, ...universal] };
+  return { kind: 'food', unit, per100: food.per100, nutrientsPer100: food.nutrientsPer100, measures: [...own, ...universalMeasures(unit)] };
 };
 
 const unitOf = (state: FoodState): 'g' | 'mL' => (state === 'liquid' ? 'mL' : 'g');
@@ -309,28 +312,36 @@ export interface QuickInput {
   readonly quick?: Partial<Macros> | undefined;
 }
 
-/** Quick calories (RN-ALI-DIARIO-011): 1 to 5,000 whole kcal; macros optional, 0 to 500 g; name up to 60. */
-export function quickEntry(ctx: EntryContext, input: QuickInput): DiaryEntry {
-  const kcal = input.quick?.kcal;
-  if (kcal === undefined || !Number.isInteger(kcal) || kcal < 1 || kcal > 5000) fail('invalid-quick-kcal', 'Quick calories go from 1 to 5,000 whole kcal.');
-  const macro = (v: number | undefined) => {
-    if (v === undefined) return 0;
+/** Limits of quick calories (RN-ALI-DIARIO-011): 1 to 5,000 whole kcal; each macro, 0 to 500 g; name up to 60. */
+const checkQuickValues = ({ kcal, proteinG, carbsG, fatG }: Macros): Macros => {
+  if (!Number.isInteger(kcal) || kcal < 1 || kcal > 5000) fail('invalid-quick-kcal', 'Quick calories go from 1 to 5,000 whole kcal.');
+  const macro = (v: number) => {
     if (v < 0 || v > 500) fail('invalid-quick-macro', 'Each macro goes from 0 to 500 g.');
     return round1(v);
   };
-  const name = input.quickName?.trim().replace(/\s+/g, ' ');
-  if (name !== undefined && (name.length === 0 || name.length > 60)) fail('invalid-quick-name', 'The description has up to 60 characters.');
+  return { kcal, proteinG: macro(proteinG), carbsG: macro(carbsG), fatG: macro(fatG) };
+};
+
+const checkQuickName = (text: string): string => {
+  const name = text.trim().replace(/\s+/g, ' ');
+  if (name.length === 0 || name.length > 60) fail('invalid-quick-name', 'The description has up to 60 characters.');
+  return name;
+};
+
+/** Quick calories (RF-ALI-DIARIO-007): only the calories are required. */
+export function quickEntry(ctx: EntryContext, input: QuickInput): DiaryEntry {
+  const values = checkQuickValues({ kcal: 0, proteinG: 0, carbsG: 0, fatG: 0, ...input.quick });
   return {
     ...stamp(ctx),
     kind: 'quick',
     sourceId: null,
-    name: name ?? QUICK_DEFAULT_NAME,
+    name: input.quickName === undefined ? QUICK_DEFAULT_NAME : checkQuickName(input.quickName),
     quantity: null,
     measureId: null,
     measureName: null,
     baseAmount: null,
     baseUnit: null,
-    values: { kcal: kcal as number, proteinG: macro(input.quick?.proteinG), carbsG: macro(input.quick?.carbsG), fatG: macro(input.quick?.fatG) },
+    values,
     nutrients: {},
     allergens: [],
     notForDiets: [],
@@ -339,21 +350,37 @@ export function quickEntry(ctx: EntryContext, input: QuickInput): DiaryEntry {
   };
 }
 
-/** CMD-UpdateDiaryEntry (RF-ALI-DIARIO-008): quantity, measure or meal; values recomputed from the frozen basis. The caller brings the ingredients along (`rescaleIngredients`). */
+/**
+ * CMD-UpdateDiaryEntry (RF-ALI-DIARIO-008): quantity, measure or meal; values recomputed from the frozen basis. The caller
+ * brings the ingredients along (`rescaleIngredients`). Quick calories have no basis: each value changes on its own, and
+ * nothing is recomputed (RN-ALI-DIARIO-023).
+ */
 export function updateEntry(
   entry: DiaryEntry,
-  changes: { readonly meal?: string | undefined; readonly measureId?: string | undefined; readonly quantity?: number | undefined },
+  changes: {
+    readonly meal?: string | undefined;
+    readonly measureId?: string | undefined;
+    readonly quantity?: number | undefined;
+    readonly quick?: Partial<Macros> | undefined;
+    /** null: back to the default name. */
+    readonly quickName?: string | null | undefined;
+  },
   now: Date,
 ): DiaryEntry {
   const meal = changes.meal === undefined ? entry.meal : assertMeal(changes.meal);
   let recomputed = {};
   if (changes.quantity !== undefined || changes.measureId !== undefined) {
-    if (!entry.basis) fail('not-editable', 'Quick calories change only their meal.');
+    if (!entry.basis) fail('not-editable', 'Quick calories have no quantity or measure.');
     const quantity = changes.quantity === undefined ? (entry.quantity as number) : checkQuantity(changes.quantity);
     const measureId = changes.measureId ?? (entry.measureId as string);
     recomputed = { quantity, ...computeFromBasis(entry.basis as EntryBasis, measureId, quantity) };
   }
-  return { ...entry, meal, ...recomputed, updatedAt: now.toISOString(), version: entry.version + 1 };
+  if (entry.kind !== 'quick' && (changes.quick !== undefined || changes.quickName !== undefined)) fail('not-quick-calories', 'Only quick calories have their values and name changed.');
+  const quick = {
+    ...(changes.quick ? { values: checkQuickValues({ ...entry.values, ...changes.quick }) } : {}),
+    ...(changes.quickName === undefined ? {} : { name: changes.quickName === null ? QUICK_DEFAULT_NAME : checkQuickName(changes.quickName) }),
+  };
+  return { ...entry, meal, ...recomputed, ...quick, updatedAt: now.toISOString(), version: entry.version + 1 };
 }
 
 /** RN-ALI-DIARIO-010: a copy keeps the source values and becomes a new entry of the target day and meal. */

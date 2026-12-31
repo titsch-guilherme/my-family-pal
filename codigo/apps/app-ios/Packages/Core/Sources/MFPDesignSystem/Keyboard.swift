@@ -34,18 +34,28 @@ import UIKit
 }
 
 /// RN-APP-TELA-003: how a panel over the main action (the rest of the workout) shows with the keyboard open.
-public enum MfpFooterPanel: Sendable {
-    case full, oneLine, hidden
+public enum MfpFooterPanel: Sendable { case full, oneLine, hidden }
 
-    /// Full without the keyboard, one line with it, and hidden when what is left of the screen, at the current text size,
-    /// is not enough for the field being edited, the panel and the action.
-    public static func with(spaceAboveKeyboard space: CGFloat?, textScale: CGFloat = 1) -> MfpFooterPanel {
-        guard let space else { return .full }
-        return space / max(textScale, 1) >= minimumHeight ? .oneLine : .hidden
+/// What a screen with a panel over its main action shows while a field is edited. The panel becomes one line and, as the room
+/// ends, leaves first (RN-APP-TELA-003); then the action goes to the end of what scrolls (RN-APP-TELA-002); last, on an iPhone
+/// on its side, the top of the screen scrolls too, or there would be no room for the field (RN-APP-TELA-001).
+public struct MfpTypingRoom: Equatable, Sendable {
+    public let panel: MfpFooterPanel
+    public let actionScrolls: Bool
+    public let topScrolls: Bool
+
+    /// - Parameter space: from the end of the fixed top of the screen to the top of the keyboard; nil with no field in edition.
+    public init(space: CGFloat?, textScale: CGFloat = 1) {
+        let scale = max(textScale, 1), space = space ?? .infinity
+        // The field in its row with the header of the table (100), the one-line panel (60) and the action (84).
+        let field = 100 * scale, action: CGFloat = 84
+        panel = space == .infinity ? .full : space >= field + 60 * scale + action ? .oneLine : .hidden
+        actionScrolls = space < field + action
+        topScrolls = space < field
     }
 
-    /// Top bar (64), the set being edited with its header (130), the one-line panel (60) and the action (84).
-    static let minimumHeight: CGFloat = 338
+    /// Fixes the panel, for the capture tests, which have no keyboard.
+    public init(panel: MfpFooterPanel) { self.panel = panel; actionScrolls = false; topScrolls = false }
 }
 
 /// RF-APP-TELA-001 C05: where the main action of a screen stands with the keyboard open. Fixed over the keyboard
@@ -63,6 +73,20 @@ public enum MfpActionPlace: Sendable {
     static let minimumHeight: CGFloat = 278
 }
 
+/// The main action of a screen, in one of its two places (RF-APP-TELA-001 C05 and C07). A screen writes it twice, at the end of
+/// what scrolls (`.scrolls`) and in the bottom safe area inset (`.fixed`); only one of them shows.
+public struct MfpAction<Dock: View>: View {
+    let place: MfpActionPlace
+    let dock: Dock
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
+
+    public init(_ place: MfpActionPlace, @ViewBuilder dock: () -> Dock) { self.place = place; self.dock = dock() }
+
+    public var body: some View {
+        if MfpActionPlace.with(spaceAboveKeyboard: MfpKeyboard.shared.top, textScale: textScale) == place { dock }
+    }
+}
+
 public extension EnvironmentValues {
     /// Fixes the panel, for the capture tests, which have no keyboard.
     @Entry var mfpFooterPanel: MfpFooterPanel? = nil
@@ -73,7 +97,8 @@ extension EnvironmentValues {
 }
 
 struct MfpKeepInView {
-    let scroll: @MainActor (AnyHashable) -> Void
+    /// The block and, for one that shows from its top when it does not fit, its height.
+    let scroll: @MainActor (AnyHashable, CGFloat?) -> Void
 }
 
 /// The fields of a screen or sheet in the order they are read, to go from one to the next with the keyboard open
@@ -236,19 +261,25 @@ private struct ReturnKeyAdvances: ViewModifier {
 /// RN-APP-TELA-001: the screen's ScrollView brings the whole block of the focused field into view.
 private struct KeepsFieldInView: ViewModifier {
     @State private var chain = MfpFieldChain()
+    @State private var frame = CGRect.zero
     func body(content: Content) -> some View {
         ScrollViewReader { proxy in
-            content.environment(\.mfpFieldChain, chain).environment(\.mfpKeepInView, MfpKeepInView { id in
-                // No anchor: the least scroll that shows it all, and none when it is already in view.
-                withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id) }
+            content.environment(\.mfpFieldChain, chain).environment(\.mfpKeepInView, MfpKeepInView { id, height in
+                let room = min(frame.maxY, MfpKeyboard.shared.top ?? .infinity) - frame.minY
+                // No anchor: the least scroll that shows it all, and none when it is already in view. What does not fit shows
+                // from its top: the label and the field, and the help is what is cut.
+                withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id, anchor: (height ?? 0) > room ? .top : nil) }
             })
         }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
     }
 }
 
 private struct KeepInView: ViewModifier {
     let focused: Bool
+    let fromTop: Bool
     @State private var id = UUID()
+    @State private var blockHeight: CGFloat = 0
     @Environment(\.mfpKeepInView) private var keep
 
     @Environment(\.verticalSizeClass) private var height
@@ -258,11 +289,12 @@ private struct KeepInView: ViewModifier {
 
     func body(content: Content) -> some View {
         content.id(id)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { blockHeight = $0 }
             .task(id: Moment(focused: focused, keyboardTop: focused ? MfpKeyboard.shared.top : nil, height: height)) {
                 guard focused, let keep else { return }
                 // After the keyboard moved the safe area and the system scrolled to the line.
                 try? await Task.sleep(for: .milliseconds(300))
-                if !Task.isCancelled { keep.scroll(id) }
+                if !Task.isCancelled { keep.scroll(id, fromTop ? blockHeight : nil) }
             }
     }
 }
@@ -280,8 +312,9 @@ extension View {
         modifier(NextOverNumbers(on: on, label: label, advance: action))
     }
 
-    /// The block (label, field and message) that has to be in view while its field is focused.
-    public func mfpKeptInView(_ focused: Bool) -> some View { modifier(KeepInView(focused: focused)) }
+    /// The block (label, field and message) that has to be in view while its field is focused. `fromTop`: what is taller than
+    /// the room shows from its top; not for a text of many lines, where the line being typed is what matters.
+    public func mfpKeptInView(_ focused: Bool, fromTop: Bool = true) -> some View { modifier(KeepInView(focused: focused, fromTop: fromTop)) }
 
     /// A text field that goes to the next one with the keyboard open: by the bar over the number pad (`numeric`) or by the
     /// return key, unless the field uses that key for an action of its own (`submits`).

@@ -89,7 +89,7 @@ public struct MfpSlider: View {
             .font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
             .frame(minHeight: 17.5)   // 13/1.35 as the CSS
             if let note {
-                Text(note).font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary).frame(minHeight: 17.5).padding(.top, 2)
+                Text(note).font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary).frame(minHeight: 18.5)   // 13/1.4 rounded up to the pixel, straight under the hint
             }
         }
         .opacity(enabled ? 1 : 0.5)
@@ -198,7 +198,8 @@ public struct MfpAmountInput: View {
                 #endif
                 .autocorrectionDisabled()
                 .accessibilityLabel(label)
-            Text(unit).accessibilityHidden(true)
+            // One line, as in Field: in a narrow box the unit shrinks and never breaks inside the word (DIV-2614).
+            Text(unit).lineLimit(1).minimumScaleFactor(0.5).accessibilityHidden(true)
         }
         .font(MfpFont.sans(15, .body, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
         .padding(.horizontal, 9)   // 8 and the border

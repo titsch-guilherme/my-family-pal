@@ -45,6 +45,19 @@ class RfAliDiario017Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-017) com um item só, os textos ficam no singular (DIV-2475)`() {
+        s.add()
+        s.tap("Escolher Pão italiano")
+        s.exists("Registrar 1 item")
+        s.click("Escolhidos (1)")
+        s.exists("Escolhido: 1 item · ", substring = true)
+        s.exists("A quantidade e a medida podem ser ajustadas antes de registrar.", substring = true)
+        s.tap("Voltar")
+        s.exists("Descartar 1 item escolhido?")
+        s.exists("Pão italiano ainda não foi registrado.")
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-003) Ver diário abre o diário do dia também para quem veio da receita`() {
         s.add(recipe = "receita-omelete-de-legumes")
         s.click("Registrar", substring = true)
@@ -58,7 +71,7 @@ class RfAliDiario017Test : FoodsScreenTest() {
         s.click("Favoritos")
         s.tap("Escolher Pão italiano")
         s.click("Escolhidos (1)")
-        s.click("Registrar 1 ite", substring = true)
+        s.click("Registrar 1 item")
         s.click("Ver diário")
         assertEquals(MfpRoute.Diary("marina", "2026-12-11"), s.world.navigator.routes.last())
     }

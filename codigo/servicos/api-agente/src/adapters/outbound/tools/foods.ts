@@ -4,6 +4,7 @@ import { FOOD_KINDS, FOOD_TRAITS, NUTRIENTS } from './card-lines.generated.ts';
 import type { Args } from './confirmation-card.ts';
 import { measureNameOf } from './entries.ts';
 import { foodAmountLabel, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal, type Reader } from './labels.ts';
+import { measuredFood } from './portions.ts';
 import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import type { DescribeDirect, DirectCommand } from './results.ts';
 
@@ -90,7 +91,7 @@ const changed = (title: DirectCommand['title'], food: Pick<Food, 'foodId' | 'nam
   return { title, value: joined(food.name, meta), result: { title: food.name, meta, link: { destination: 'nutrition.food', entityId: food.foodId } } };
 };
 
-const arrow = (before: string | null | undefined, after: string): string => (before ? `${before} → ${after}` : after);
+export const arrow = (before: string | null | undefined, after: string): string => (before ? `${before} → ${after}` : after);
 
 export const updateFood: DescribeDirect = async (args, context, read) => {
   const { locale } = context;
@@ -140,7 +141,7 @@ export const setFoodAllergens: DescribeDirect = async (args, { locale }, read) =
   ]);
 };
 
-interface Ingredient {
+export interface Ingredient {
   readonly foodId: string;
   readonly measureId: string;
   readonly quantity: number;
@@ -148,17 +149,42 @@ interface Ingredient {
   readonly flexible?: boolean;
 }
 
+export type RecipeIngredient = Ingredient & { readonly name: string; readonly measureName: string; readonly values: Values };
+
 interface Recipe {
   readonly name: string;
   readonly servings: number;
   readonly meals: readonly Meal[];
-  readonly ingredients: ReadonlyArray<Ingredient & { readonly name: string; readonly measureName: string; readonly values: Values }>;
+  readonly ingredients: readonly RecipeIngredient[];
   readonly instructions?: string | null;
   readonly prepMinutes?: number | null;
 }
 
+/** Each ingredient is a read, and the contract takes 60: not all at once, for the limit of requests of the services. */
+export const AT_ONCE = 10;
+
+/** The measures may be asked by their names, as the searches say them. What the food or recipe already uses is not read again: it may be of a food since deleted. */
+export const withMeasureIds = async (read: Read, asked: readonly Ingredient[], before: readonly RecipeIngredient[], context: ToolContext): Promise<Ingredient[] | Refusal> => {
+  const saved: Ingredient[] = [];
+  for (let start = 0; start < asked.length; start += AT_ONCE) {
+    const found = await Promise.all(
+      asked.slice(start, start + AT_ONCE).map(async (ingredient) => {
+        const { foodId, measureId, quantity } = ingredient;
+        if (before.some((known) => known.foodId === foodId && known.measureId === measureId)) return ingredient;
+        const measured = await measuredFood(read, { foodId, measureId, quantity }, context);
+        return isRefusal(measured) ? measured : { ...ingredient, ...measured.chosen };
+      }),
+    );
+    for (const each of found) {
+      if (isRefusal(each)) return each;
+      saved.push(each);
+    }
+  }
+  return saved;
+};
+
 /** What comes in, what goes out, what has another amount and what turns flexible or fixed. Names and measures come from the catalogs. */
-const ingredientChanges = async (read: Read, before: Recipe['ingredients'], after: readonly Ingredient[], context: ToolContext): Promise<string[] | Refusal> => {
+export const ingredientChanges = async (read: Read, before: readonly RecipeIngredient[], after: readonly Ingredient[], context: ToolContext): Promise<string[] | Refusal> => {
   const lines: string[] = [];
   const flexible = textOf('recipes.flexible', context.locale);
   for (const ingredient of after) {
@@ -182,7 +208,9 @@ const ingredientChanges = async (read: Read, before: Recipe['ingredients'], afte
 export const updateRecipe: DescribeDirect = async (args: Args, context: ToolContext, read) => {
   const { locale } = context;
   const recipe = await read<Recipe>('nutrition', 'GetRecipe', { recipeId: String(args.recipeId) });
-  const { name, servings, meals, ingredients, instructions, prepMinutes } = args as Partial<Omit<Recipe, 'ingredients'>> & { readonly ingredients?: readonly Ingredient[] };
+  const { name, servings, meals, ingredients: asked, instructions, prepMinutes } = args as Partial<Omit<Recipe, 'ingredients'>> & { readonly ingredients?: readonly Ingredient[] };
+  const ingredients = asked && (await withMeasureIds(read, asked, recipe.ingredients, context));
+  if (ingredients && isRefusal(ingredients)) return ingredients;
   const ingredientLines = ingredients ? await ingredientChanges(read, recipe.ingredients, ingredients, context) : [];
   if (isRefusal(ingredientLines)) return ingredientLines;
   const mealsOf = (list: readonly Meal[]): string => list.map((meal) => mealLabel(meal, locale)).join(', ');
@@ -197,5 +225,5 @@ export const updateRecipe: DescribeDirect = async (args: Args, context: ToolCont
   if (changes.length === 0) return invalid('Nothing changes: it is already like this.');
   const meta = joined(...changes);
   const title = name ?? recipe.name;
-  return { title: 'recipes.editTitle', value: joined(title, meta), result: { title, meta, link: { destination: 'nutrition.recipe', entityId: String(args.recipeId) } } };
+  return { title: 'recipes.editTitle', value: joined(title, meta), result: { title, meta, link: { destination: 'nutrition.recipe', entityId: String(args.recipeId) } }, ...(ingredients && { added: { ingredients } }) };
 };

@@ -244,6 +244,8 @@ html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 /* ActionDock (design system rule 11): the primary action stays fixed at the page footer, always visible.
 /* ---- from LandingListaDeEspera */
 .lp-wl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-10); align-items: center; padding-block: var(--mfp-space-12) var(--mfp-space-16); }
+/* While the link is checked, and when that fails, the footer waits below the screen: no answer moves it (RNF-LANDING-DESEMP-001, DIV-543). */
+.lp-wl--short { align-content: start; align-items: start; min-height: 100vh; }
 .lp-wl__text { display: flex; flex-direction: column; gap: var(--mfp-space-5); align-items: flex-start; min-width: 0; }
 .lp-wl__where { margin: 0; font: 500 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .lp-wl .lp-cta { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); align-items: center; }
@@ -285,3 +287,39 @@ html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 .lp-invite .mfp-empty-state { padding: var(--mfp-space-8) 0; }
 .lp-invite .mfp-store-badge { display: flex; justify-content: center; min-height: 54px; }
 .lp-invite__legal { text-align: center; line-height: 1.5; margin: auto 0 0; }
+/* The rows drawn here are samples in narrow cards: the large-text rule of the app's rows (`@mfp/ui`, DIV-2586) would also
+   catch the normal text, so they have their own limit. The narrowest one with the normal text has 13em inside. */
+body .mfp-list-item { container-type: normal; }
+body .mfp-list-item:not(li > *) { flex-wrap: nowrap; }
+body li > .mfp-list-item { container: lp-sample / inline-size; }
+@container lp-sample (max-width: 12em) {
+  .mfp-list-item__title { white-space: normal; overflow-wrap: anywhere; }
+  .mfp-list-item__trailing { flex: 1 0 100%; }
+  .mfp-list-item__leading ~ .mfp-list-item__trailing { box-sizing: border-box; padding-inline-start: 56px; }
+}
+body .lp-minor .mfp-list-item { flex-wrap: wrap; }
+.lp-minor .mfp-list-item__content { min-width: min-content; }
+
+/* Large text and 200% zoom: nothing leaves the page (RNF-USAB-005, DIV-2589). The widths are in `em`, so with the normal
+   text only pages of up to 350 px change. */
+body { overflow-wrap: break-word; }
+/* Out of the page by its own height, whatever the text size: `top: -100px` left its edge behind the cookie notice. */
+.mfp-site-header__skip:not(:focus) { transform: translateY(-100%); }
+body .mfp-badge--lg, body .mfp-chip--suggestion { max-width: max(100%, 200px); box-sizing: border-box; white-space: normal; }
+.mfp-site-header { container: lp-header / inline-size; }
+@container lp-header (max-width: 21.9em) {
+  .mfp-site-header__brand { flex: 0 1 auto; min-width: 0; height: auto; }
+  .mfp-site-header__brand img { width: 100%; height: auto; max-height: 40px; }
+}
+/* The sections of the site go to a line of their own when they do not fit beside the brand and the actions. */
+@media (min-width: 840px) {
+  @container lp-header (max-width: 45em) {
+    .mfp-site-header__inner { flex-wrap: wrap; padding-block: var(--mfp-space-2); }
+    .mfp-site-header__nav { order: 1; flex: 1 0 100%; margin-left: 0; }
+    .mfp-site-header__list { flex-wrap: wrap; }
+  }
+}
+.mfp-site-footer__cols > *, .lp-facts > * { min-width: 0; }
+.mfp-site-footer__link { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.lp-facts > * > * { min-width: 0; }
+.lp-module__sample .mfp-composer__bar > :not(.mfp-icon-button) { min-width: 0; overflow-wrap: anywhere; }

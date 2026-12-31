@@ -24,7 +24,8 @@ interface MemberItem {
 export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
   const http = withTimeZone(client);
   /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
-  const versions = readYourWritesOf(client);
+  const versions = readYourWritesOf(client, 'nutrition');
+  const otherVersions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const plain = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
   /** A read of nutrition waits for the documents of the kinds it reads that this session wrote (ADR-0078, DEC-900). */
@@ -40,7 +41,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
   const send = async <T = Record<string, unknown>>(name: string, body: object, service: 'nutrition' | 'health' = 'nutrition'): Promise<T> => {
     try {
       const accepted = await command<T>(http, { service, name, body });
-      versions.record(accepted.versions);
+      (service === 'nutrition' ? versions : otherVersions).record(accepted.versions);
       return (accepted.result ?? {}) as T;
     } catch (error) {
       const problem = isHttpError(error) ? error.problem : undefined;
@@ -60,7 +61,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       const { familyId, memberId, kind, role } = me.family;
       let failed = false;
       try {
-        const page = await versions.read(
+        const page = await otherVersions.read(
           familyId,
           (minVersion) => get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
           call?.signal,

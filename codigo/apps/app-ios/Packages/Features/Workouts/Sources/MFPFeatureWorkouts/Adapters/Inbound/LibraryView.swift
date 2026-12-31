@@ -49,17 +49,20 @@ public struct LibraryView: View {
                       onBack: { if model.creating { model.creating = false } else { onBack() } })
                 .healthPageTop(sizeClass)
             ScrollView {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                    if model.creating { ExerciseForm(draft: $model.draft) } else { list }
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                        if model.creating { ExerciseForm(draft: $model.draft) } else { list }
+                    }
+                    .frame(maxWidth: HealthPage.content, alignment: .leading)
+                    .padding(.horizontal, HealthPage.margin(sizeClass))
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, 96)
+                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { dock }
                 }
-                .frame(maxWidth: HealthPage.content, alignment: .leading)
-                .padding(.horizontal, HealthPage.margin(sizeClass))
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, 96)
-                .frame(maxWidth: .infinity)
             }
             .mfpScrollsWithKeyboard()
-            .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+            .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { dock } }
         }
         .background(MfpColor.bgApp)
         .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88).allowsHitTesting(snackbar.current != nil) }

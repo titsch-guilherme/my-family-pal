@@ -1,3 +1,5 @@
+import { unpacked } from '../src/application/menu-records.ts';
+import type { WeeklyMenu } from '../src/domain/menu.ts';
 import { FAMILY, MEMBERS, PEOPLE, type Person, type makeHarness } from './helpers.ts';
 
 type Harness = Awaited<ReturnType<typeof makeHarness>>;
@@ -65,7 +67,10 @@ export const exampleTargets = async (h: Harness) => {
 export const generate = (h: Harness, weekStart = WEEK, extra: object = {}, who: Person = PEOPLE.guilherme) =>
   h.send<{ menuId: string; coverageOk: boolean; warnings: string[] }>(who, 'GenerateWeeklyMenu', { familyId: FAMILY, weekStart, ...extra });
 
-export const menuOf = (h: Harness, weekStart = WEEK) => h.store.records.get(`${FAMILY}#menu#${weekStart}`)?.data as Record<string, any> | undefined;
+export const menuOf = (h: Harness, weekStart = WEEK) => {
+  const stored = h.store.records.get(`${FAMILY}#menu#${weekStart}`)?.data as WeeklyMenu | undefined;
+  return stored && (unpacked(stored) as Record<string, any>);
+};
 
 export const mealOf = (h: Harness, date: string, meal: string, weekStart = WEEK) =>
   (menuOf(h, weekStart)?.meals as Array<Record<string, any>> | undefined)?.find((m) => m.date === date && m.meal === meal);

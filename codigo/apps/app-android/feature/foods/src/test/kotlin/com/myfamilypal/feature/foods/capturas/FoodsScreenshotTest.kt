@@ -10,12 +10,14 @@ import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
 import com.myfamilypal.feature.foods.createLatte
+import com.myfamilypal.feature.foods.domain.PlannedMeal
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.RecipeHit
+import com.myfamilypal.feature.foods.fake.FakeRecipe
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.foods.latte
@@ -104,6 +106,29 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             tap("Escolher Granola")
         }
 
+        /** The prototype `escolhidosTres`: the yogurt, the granola and the curry, behind the warning. */
+        private fun FoodsScreens.escolherTres() {
+            escolherDois()
+            type("Buscar alimento ou receita", "frango ao curry")
+            tap("Escolher Frango ao curry com arroz")
+            click("Escolhidos (3)")
+            top()
+        }
+
+        /** The dinner of the prototype `trocarRestricao`: the omelette swapped for the stroganoff, and the salad. */
+        private fun FoodsScreens.trocarPorStrogonoff() {
+            val day = world.state.diary
+            day.recipes = day.recipes + FakeRecipe("receita-strogonoff-leve-de-frango", "Strogonoff leve de frango", Macros(520.0, 40.0, 40.0, 20.0), listOf("milk"), 4)
+            val dinner = day.planned.getValue("guilherme").getValue(DIARY_TODAY).single()
+            day.planned["guilherme"] = mapOf(DIARY_TODAY to listOf(dinner, PlannedMeal(Meal.Dinner, "receita-salada-de-grao-de-bico", "Salada de grão-de-bico", 1.0, 350.0)))
+            diary()
+            click("Comi o planejado")
+            tap("Trocar Omelete de legumes")
+            type("Buscar alimento ou receita", "strogonoff")
+            click("Strogonoff leve de frango")
+            top()
+        }
+
         /** The curry of the `receita` prototype, whose ingredients are not flexible (RF-ALI-DIARIO-019 C05). */
         private fun plainRecipes(real: FoodsGateway) = object : FoodsGateway by real {
             override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeHit> = when (val r = real.getRecipe(familyId, recipeId)) {
@@ -184,6 +209,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Buscar alimento ou receita", "arroz")
                 click("Arroz branco cozido")
                 top()
+            },
+            diario("RF-ALI-DIARIO-006", "diario-aviso-planejado") {
+                trocarPorStrogonoff()
+                click("Registrar tudo")
             },
             diario("RF-ALI-DIARIO-019", "diario-registrar-flexivel") {
                 registrarAlmoco()
@@ -282,6 +311,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
                 escolherDois()
                 clickLast("Registrar 2 itens")
+                // The yogurt has milk, which Guilherme avoids: the warning asks first.
+                clickLast("Registrar")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-cadastrar") {
                 add(meal = "afternoon_snack")
@@ -323,6 +354,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 add(meal = "afternoon_snack")
                 openFood("iogurte", "Iogurte natural integral")
                 clickLast("Registrar")
+            },
+            adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-aviso-varios") {
+                escolherTres()
+                clickLast("Registrar 3 itens")
             },
             adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") {
                 // The prototype draws the flashlight, which is offered in low light (ADR-0048 item 5).

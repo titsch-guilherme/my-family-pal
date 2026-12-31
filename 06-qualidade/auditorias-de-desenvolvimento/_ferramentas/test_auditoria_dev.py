@@ -1542,8 +1542,48 @@ class TestesExecutarTest(unittest.TestCase):
             for comando, existe in ((f"echo '{xml}' > \"{{saida}}\"", True), ("exit 2", False)):
                 suite = {"componente": "app-ios", "nome": "maestro", "pasta": ".", "comando": comando}
                 with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
-                    ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None))
+                    ad.rodar_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None))
                 self.assertEqual(resultado.exists(), existe)
+
+    def test_a_failed_suite_ends_with_error_after_every_result_is_kept_and_the_gate_refuses_it(self):
+        ok, ruim = '<testcase name="ok"/>', '<testcase name="x"><failure/></testcase>'
+        escreve = "echo '<testsuite>{}</testsuite>' > \"{{saida}}\"; exit {}"
+        # The second suite always passes: the failure of the first neither stops it nor blames it.
+        for primeira, falhou in ((escreve.format(ruim, 65), True), (escreve.format(ruim, 0), True), (escreve.format(ok, 1), True),
+                                 ("exit 2", True), (escreve.format(ok, 0), False)):
+            with self.subTest(primeira), tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                    mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                    mock.patch.object(ad, "sha_atual", return_value="abc"), mock.patch.object(ad, "mudou_desde", return_value=False), \
+                    mock.patch("builtins.print"):
+                suites = [{"componente": "app-ios", "nome": n, "pasta": ".", "comando": c} for n, c in (("app", primeira), ("core", escreve.format(ok, 0)))]
+                pedido = SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None)
+                with mock.patch.object(ad, "config", return_value={"suites": suites}):
+                    if falhou:
+                        with self.assertRaises(SystemExit) as e:
+                            ad.cmd_testes(pedido)
+                        self.assertIn("app-ios/app", str(e.exception.code))   # a message as the code: the process ends with 1
+                        self.assertNotIn("app-ios/core", str(e.exception.code))
+                    else:
+                        ad.cmd_testes(pedido)
+                self.assertEqual(bool(ad.estado_da_suite("01-x", suites[0])[0]), falhou)
+                self.assertEqual(ad.estado_da_suite("01-x", suites[1]), ([], False))
+
+    def test_a_partial_run_that_passes_is_not_blamed_for_the_failure_of_a_journey_it_did_not_run(self):
+        self.lose_the_device(['<testcase name="b"/>'], jornadas="02-b", antes='<testcase name="a"><failure/></testcase>')
+        self.assertEqual(self.falharam, [])
+
+    def test_requested_journeys_that_did_not_run_end_with_error(self):
+        """The list has a journey of the other platform, or the machine has no Maestro: nothing runs, and it cannot look like a pass."""
+        suite = {"componente": "app-ios", "nome": "e2e", "pasta": ".", "comando": "exit 0", "requer": ["maestro"]}
+        for jornadas, tem_maestro, motivo in (("01-a,02-android", True, "Nenhuma suíte"), ("01-a", False, "app-ios/e2e")):
+            with self.subTest(jornadas), tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                    mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                    mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a"}), \
+                    mock.patch.object(ad, "disponivel", return_value=tem_maestro), \
+                    mock.patch.object(ad, "config", return_value={"suites": [suite]}), mock.patch("builtins.print"):
+                with self.assertRaises(SystemExit) as e:
+                    ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes="app-ios/e2e", jornadas=jornadas))
+                self.assertIn(motivo, str(e.exception.code))
 
     def test_a_partial_run_that_is_interrupted_leaves_the_previous_result(self):
         with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
@@ -1582,7 +1622,23 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
             self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
-    def lose_the_device(self, falhas: list[str], reinicia=True, jornadas="01-a,02-b,03-c"):
+    def test_the_simulator_keyboard_is_adjusted_once_before_the_journeys_and_only_with_a_device(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            rodou, ajustes = Path(pasta, "ran"), []
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": f"touch {rodou}"}
+            for udid, esperado in (("UDID", [("UDID", False)]), ("", [])):
+                rodou.unlink(missing_ok=True)
+                ajustes.clear()
+                with mock.patch.dict(os.environ, {"MFP_IOS_DEVICE": udid}), mock.patch.object(ad, "config", return_value={"suites": [suite]}), \
+                        mock.patch.object(ad, "ajustar_teclado", side_effect=lambda u: ajustes.append((u, rodou.exists())) or []):
+                    ad.rodar_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None))
+                self.assertTrue(rodou.exists())
+                self.assertEqual(ajustes, esperado)
+
+    def lose_the_device(self, falhas: list[str], reinicia=True, jornadas="01-a,02-b,03-c", antes=""):
         """Runs `testes` over a fake Maestro: each run writes the next XML of `falhas`. Returns (journeys of each run, result, log)."""
         with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
                 mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
@@ -1591,12 +1647,17 @@ class TestesExecutarTest(unittest.TestCase):
                 mock.patch.object(ad, "reiniciar_simulador", return_value=reinicia) as reinicio, \
                 mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
             Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            if antes:
+                velho = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
+                velho.parent.mkdir(parents=True)
+                velho.write_text(f"<testsuite>{antes}</testsuite>", encoding="utf-8")
+                Path(f"{velho}.meta.json").write_text('{"sha": "old", "codigo_saida": 1}', encoding="utf-8")
             for i, corpo in enumerate(falhas, 1):
                 Path(pasta, f"{i}.xml").write_text(f"<testsuite>{corpo}</testsuite>", encoding="utf-8")
             comando = f'echo "$MFP_JORNADAS" >> {pasta}/runs; cp {pasta}/$(wc -l < {pasta}/runs | tr -d " ").xml "{{saida}}"; ! grep -q failure "{{saida}}"'
             suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": comando}
             with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
-                ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=jornadas))
+                self.falharam = ad.rodar_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=jornadas))
             resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__e2e.xml")
             casos = {c["nome"]: c["status"] for c in ad.casos_junit(str(resultado))}
             saiu = json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["codigo_saida"]
@@ -1609,54 +1670,37 @@ class TestesExecutarTest(unittest.TestCase):
         for jornadas in ("01-a,02-b,03-c", None):
             rodadas, casos, saiu, log, _ = self.lose_the_device([self.LOST, '<testcase name="b"/><testcase name="c"/>'], jornadas=jornadas)
             self.assertEqual(rodadas, [jornadas or "", "02-b,03-c"])
-            self.assertEqual((casos, saiu), ({"a": "passou", "b": "passou", "c": "passou"}, 0))
+            self.assertEqual((casos, saiu, self.falharam), ({"a": "passou", "b": "passou", "c": "passou"}, 0, []))
             self.assertEqual(log, [("a", "passou"), ("b", "falhou"), ("c", "sem resultado"), ("b", "passou"), ("c", "passou")])
 
     def test_the_restart_touches_only_that_simulator_and_turns_its_keyboard_back_on(self):
         with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0, stdout="1")) as run:
             self.assertTrue(ad.reiniciar_simulador("UDID"))
         comandos = [c.args[0] for c in run.call_args_list]
-        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", *["spawn"] * 4])
+        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", *["spawn"] * 2])
         self.assertTrue(all(c[3] == "UDID" for c in comandos))
-        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[3::2]))
+        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[2:]))
 
         with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as run:
             self.assertFalse(ad.reiniciar_simulador("UDID"))   # não ligou: não mexe no teclado
             self.assertFalse(ad.reiniciar_simulador(""))
         self.assertEqual(run.call_count, 2)
 
-    def test_the_keyboard_stays_on_the_screen_while_the_round_runs(self):
-        import threading
-        ligada, consertada = dict.fromkeys(ad.DOMINIOS_DO_TECLADO, "0"), threading.Event()
-
-        def run(cmd, **_):
-            if "write" in cmd:
-                ligada[cmd[6]] = "0"
-                if set(ligada.values()) == {"0"}:
-                    consertada.set()
-            return SimpleNamespace(returncode=0, stdout=ligada[cmd[6]])
-        with mock.patch.object(ad.subprocess, "run", side_effect=run) as chamadas, mock.patch("builtins.print") as diz:
-            with ad.teclado_na_tela("UDID", intervalo=0.01):
-                self.assertFalse(consertada.is_set())   # já desligada: só lê
-                ligada.update(dict.fromkeys(reversed(ligada), "1"))   # o sistema a liga, nos dois domínios, no meio da jornada
-                self.assertTrue(consertada.wait(5))
-        self.assertIn("1 vez(es)", diz.call_args.args[0])
-        self.assertTrue(all(c.args[0][:4] == ["xcrun", "simctl", "spawn", "UDID"] for c in chamadas.call_args_list))
-
-        with mock.patch.object(ad.subprocess, "run") as chamadas, ad.teclado_na_tela(""):
-            pass
-        chamadas.assert_not_called()
-
-    def test_without_xcrun_the_round_goes_on_with_a_warning(self):
-        with mock.patch.object(ad.subprocess, "run", side_effect=OSError), mock.patch("builtins.print") as diz:
-            with ad.teclado_na_tela("UDID"):
-                pass
-        self.assertIn("não ajustado", diz.call_args.args[0])
+    def test_without_xcrun_the_keyboard_is_reported_as_not_adjusted(self):
+        with mock.patch.object(ad.subprocess, "run", side_effect=OSError):
+            self.assertEqual(ad.ajustar_teclado("UDID"), list(ad.DOMINIOS_DO_TECLADO))
 
     def test_a_simulator_lost_twice_or_not_restarted_stays_failed(self):
         rodadas, casos, saiu, _, reinicios = self.lose_the_device([self.LOST, self.LOST.replace('<testcase name="a"/>', "")])
-        self.assertEqual((len(rodadas), reinicios, casos["b"], saiu), (2, 1, "falhou", 1))
+        self.assertEqual((len(rodadas), reinicios, casos["b"], saiu, self.falharam), (2, 1, "falhou", 1, ["app-ios/e2e"]))
         self.assertEqual(len(self.lose_the_device([self.LOST], reinicia=False)[0]), 1)
+        self.assertEqual(self.falharam, ["app-ios/e2e"])
+
+    def test_a_journey_that_really_failed_still_fails_the_run_after_the_others_are_recovered(self):
+        real = self.LOST.replace('<testcase name="a"/>', '<testcase name="a"><failure>Element not found: Salvar</failure></testcase>')
+        rodadas, casos, _, _, _ = self.lose_the_device([real, '<testcase name="b"/><testcase name="c"/>'])
+        self.assertEqual((rodadas[1], casos), ("02-b,03-c", {"a": "falhou", "b": "passou", "c": "passou"}))
+        self.assertEqual(self.falharam, ["app-ios/e2e"])
 
     def test_an_unknown_error_counts_as_the_lost_simulator_only_after_the_loss(self):
         caso = '<testcase name="{}" timestamp="2026-12-27T17:0{}:00"><failure>{}</failure></testcase>'

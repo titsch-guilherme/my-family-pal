@@ -6,7 +6,7 @@ import { createJwtVerifier, JwtError } from '../src/jwt.ts';
 import { needsDocker, processesFor, selectProcesses } from '../src/processes.ts';
 import { succeededMessages } from '../src/projector-runner.ts';
 import { localRuntimeConfig, resolveRoute } from '../src/routes.ts';
-import { port, serviceEnv, type ServiceDefinition } from '../src/settings.ts';
+import { loadServices, port, serviceEnv, type ServiceDefinition } from '../src/settings.ts';
 
 const services: ServiceDefinition[] = [
   {
@@ -168,6 +168,33 @@ describe('profiles', () => {
     const memory = processesFor('memory', services, env);
     expect(memory.some((p) => p.name === 'gateway' || p.name.endsWith('-projector'))).toBe(false);
     expect(memory.find((p) => p.name === 'servico-identidade-familia-query')?.env).toEqual({ SERVICE_ENV: 'local', STORE: 'memory', PORT: '4111' });
+  });
+
+  it('the workers of a service have their queue, the key of the command side and only their events', () => {
+    const planner = loadServices().filter(({ slug }) => slug === 'planner');
+    const consumer = 'servico-tarefas-e-calendario-calendar-sync';
+    const specs = processesFor('full', planner, env);
+    const vars = (name: string) => specs.find((p) => p.name === `servico-tarefas-e-calendario-${name}`)?.env;
+    expect(vars('calendar-sync')).toEqual(vars('command'));
+    expect(vars('reminders')).toEqual(vars('command'));
+    expect(vars('calendar-sync')).toMatchObject({ CALENDAR_SYNC_QUEUE_URL: `http://localhost:9324/000000000000/mfp-local-${consumer}-projector`, CALENDAR_LOCAL_KEY: expect.stringMatching(/^.{44}$/) });
+    expect(vars('query')).not.toHaveProperty('CALENDAR_LOCAL_KEY');
+    expect(processesFor('memory', planner, env).some((p) => /-(calendar-sync|reminders)$/.test(p.name))).toBe(false);
+    expect(consumersFor('mfp.family.MemberLeft.v1', planner)).toContain(consumer);
+    expect(consumersFor('mfp.planner.TaskCreated.v1', planner)).toEqual(['servico-tarefas-e-calendario', 'servico-tarefas-e-calendario-reminders']);
+  });
+
+  it('the notifications service has one table, read by both sides, and a worker that only listens', () => {
+    const notifications = loadServices().filter(({ slug }) => slug === 'notifications');
+    const specs = processesFor('full', notifications, env).filter(({ component }) => component === 'servico-notificacoes');
+    expect(specs.map(({ name }) => name)).toEqual(['command', 'query', 'intake', 'delivery'].map((part) => `servico-notificacoes-${part}`));
+    expect(new Set(specs.map((p) => p.env.TABLE_NAME))).toEqual(new Set(['mfp-local-servico-notificacoes-write']));
+    expect(specs[3]?.env).toMatchObject({ DELIVERY_QUEUE_URL: expect.stringContaining('mfp-local-servico-notificacoes-delivery-projector') });
+    // The planner encrypts the titles with the key this service opens them with.
+    const planner = processesFor('full', loadServices().filter(({ slug }) => slug === 'planner'), env);
+    expect(specs[3]?.env.REMINDER_LOCAL_KEY).toBe(planner.find(({ name }) => name.endsWith('-reminders'))?.env.REMINDER_LOCAL_KEY);
+    expect(consumersFor('mfp.planner.ReminderScheduled.v1', notifications)).toEqual(['servico-notificacoes-intake']);
+    expect(consumersFor('mfp.planner.TaskCreated.v1', notifications)).toEqual([]);
   });
 
   it('--only keeps the edge and rejects unknown components', () => {

@@ -29,6 +29,7 @@ const COMMANDS = new Set([
   'CopyDiaryMeal',
   'CopyWorkout',
   'CreateAccountLinkInvite',
+  'CreateCompositeFood',
   'CreateCustomExercise',
   'CreateFood',
   'CreateGoal',
@@ -71,6 +72,7 @@ const COMMANDS = new Set([
   'SetWorkoutPlan',
   'StartWorkoutSession',
   'UnlinkAccountFromMember',
+  'UpdateCompositeFood',
   'UpdateCustomExercise',
   'UpdateDiaryEntry',
   'UpdateFood',
@@ -190,14 +192,21 @@ const NARROWED: Readonly<Record<string, object>> = {
     description: FOOD_VALUES,
   },
 };
-/** A category inside of an option: the contract only mentions the catalog. */
+/** A category inside of an option: the contract only mentions the catalog. And what is hidden of a command is hidden of its items. */
 const withinLists = (schema: object): object =>
-  JSON.parse(JSON.stringify(schema), (key, value) => (key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
+  JSON.parse(JSON.stringify(schema), (key, value) => {
+    if (key === 'categoryId') return { enum: idsOf(categories) };
+    return key === 'replacement' ? undefined : value;
+  }) as object;
 const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  CreateCompositeFood: { ingredients: { description: 'Foods of the family or of the base catalog, or other composite foods: search each one first, and use only ids that search_foods returned. Each food once. Amounts as the person says: ask for what is missing.' } },
   CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
   GenerateWeeklyMenu: { options: { description: 'constraints: what the person asked for this week, for this time only. They leave out a category or a food, fix a recipe in a meal, or limit the preparation time. Anything else (lighter, cheaper, seasonal) cannot be applied: say so, and offer these.' } },
+  LogPlannedMeal: { items: { description: 'Of a meal with several items, the ones the person ate, as get_food_diary shows them in plannedMeals. Leave out when they ate all of it, as planned.' } },
+  UpdateMenuMeal: { items: { description: 'The whole meal, in the place of recipeId: look up the menu and repeat the items that stay, with their measureId and quantity. Foods and recipes, found with search_foods and search_recipes. The quantities are of one serving of the plate: the app calculates how much each person eats.' } },
   CreateWorkout: { exercises: { description: 'Only exercises of the library, with the sets, amounts and loads the person says: ask for what is missing. When the person asks you to put a plan together, use propose_workout_plan.' } },
   SetShoppingItemsChecked: { itemIds: { description: 'As get_shopping_list returned them.' } },
+  UpdateCompositeFood: { ingredients: { description: 'The whole list is replaced: look up the food with get_food and repeat the ones that stay, with their measureId and quantity.' } },
   UpdateFood: { values: { description: `Calories and macros per 100 g or mL. ${FOOD_VALUES}` } },
   UpdateWorkout: { exercises: { description: 'The whole list is replaced, in order: look up the workout and repeat the ones that stay, with their sets, rest, superset and note. Only exercises of the library.' } },
   UpdateRecipe: { ingredients: { description: 'The whole list is replaced: look up the recipe and repeat the ones that stay. Only foods of the catalogs.' } },
@@ -281,7 +290,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
   SetWorkoutPlan: {
     tool: 'propose_workout_plan',
     description:
-      'Shows a card with a workout plan you put together, for the person to review and save. Only when the person asks for a plan. First ask what is missing of the goal, days, time and equipment, one short question at a time, never what the profile or the history say. Search the exercises: only the ones of the library. Never for someone who mentions pain or an injury: suggest a professional instead. Loads are not yours: the app fills in the ones of the last session. To adjust a proposal, call it again with the whole plan.',
+      'Shows a card with a workout plan you put together, for the person to review and save. Only when the person asks for a plan. First ask what is missing of the goal, days, time and equipment, one short question at a time, never what the profile or the history say. Search the exercises: only ids that search_exercises returned, never one made up; when one is missing, use another that came. Never for someone who mentions pain or an injury: suggest a professional instead. Loads are not yours: the app fills in the ones of the last session. To adjust a proposal, call it again with the whole plan.',
     params: ({ properties: { memberId = {}, plan = {} } }) => {
       const { name, model, days, cycle } = (plan as unknown as Schema).properties;
       const { weekday, time } = (days?.items as Schema).properties;
@@ -307,7 +316,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
                 exercises: {
                   ...exercises,
                   maxItems: 12,
-                  items: { ...exercise, properties: { ...exercise.properties, note: { type: 'string', maxLength: 60, description: 'A short tip. It goes whole in the line of the card.' }, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
+                  items: { ...exercise, required: [...(exercise.required ?? []), 'name'], properties: { ...exercise.properties, name: { type: 'string', minLength: 1, maxLength: 120, description: 'As search_exercises returned it with this exerciseId: the app checks it.' }, note: { type: 'string', maxLength: 60, description: 'A short tip. It goes whole in the line of the card.' }, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
                 },
               },
               required: ['name', 'exercises'],
@@ -329,7 +338,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
   LogFood: {
     tool: 'propose_meal_log',
     description:
-      'Shows a card with a meal the person says they ate, for them to review and log. The app calculates the calories and macros. Search each item first, family before base; use one that matches or ask which one. For "I ate what was planned", use log_planned_meal. To adjust a proposal, call it again with the whole meal.',
+      'Shows a card with a meal the person says they ate, for them to review and log. The app calculates the calories and macros. Search each item first, in the language of the reply and already as it is eaten ("arroz cozido", "frango grelhado"; in English "cooked rice", "grilled chicken"), family before base; use one that matches or ask which one. For "I ate what was planned", use log_planned_meal. To adjust a proposal, call it again with the whole meal.',
     params: ({ properties: { memberId = {}, date = {}, meal = {}, items = {} } }) => {
       const { kind: _kind, quickName, quick, foodId, recipeId, measureId, quantity } = (items.items as Schema).properties;
       const { required: _all, ...macros } = quick as Readonly<Record<string, unknown>>;
@@ -338,19 +347,19 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
         properties: {
           memberId,
           date: { ...date, description: 'Local day, today or before. Leave out for today.' },
-          meal: { ...meal, description: 'Leave out when the person does not say it and it was today.' },
+          meal: { ...meal, description: 'The meal the person says, also by the verb: "almocei" or "had lunch" is lunch, at any time of the day. Leave out only when nothing says it and it was today.' },
           items: {
             ...items,
             items: {
               type: 'object',
               additionalProperties: false,
               properties: {
-                kind: { enum: ['food', 'recipe', 'quick', 'not_found'], description: 'quick: only calories, when the person says how many. not_found: no match in the catalogs; tell the person they can give its calories or leave it out.' },
+                kind: { enum: ['food', 'recipe', 'quick', 'not_found'], description: 'quick: only calories, when the person says how many. not_found: the search brought nothing like it, never because there are many; tell the person they can give its calories or leave it out.' },
                 foodId,
                 recipeId,
-                measureId: { ...measureId, description: 'gram or milliliter, or a measure that get_food lists. Leave out for the default measure.' },
+                measureId: { ...measureId, description: 'gram or milliliter, only when the person said an amount in weight or volume, or a measure that get_food lists. Leave out for the default measure, also when it is the one the person said ("2 xícaras" of a food whose default is cup: only the quantity, 2). For another one, such as a ladle or a plate, use the one get_food lists; if it lists none, leave out the measure and the quantity, and say the card has the default portion: never guess a weight.' },
                 quantity: { ...quantity, maximum: 9999, description: 'How many of the measure, or servings of a recipe. Leave out when the person does not say an amount.' },
-                name: { ...quickName, description: 'Only of quick and not_found: what the person called it.' },
+                name: { ...quickName, maxLength: 120, description: 'Of food, required: the name as search_foods returned it with this foodId, which the app checks. Of quick and not_found, what the person called it.' },
                 quick: { ...macros, required: ['kcal'], properties: { kcal: { type: 'integer', minimum: 1, maximum: 5000 }, ...others }, description: FOOD_VALUES },
               },
               required: ['kind'],

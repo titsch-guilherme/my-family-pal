@@ -381,6 +381,8 @@ public final class TrainingModel {
         var w = SessionRules.updatedWorkout(before, from: taken.session, applyChanges: taken.options.updateWorkout, useLoads: taken.options.useTodayLoads)
         guard !w.items.isEmpty else { return }
         w.lastSessionAt = taken.session.endedAt ?? taken.session.lastActivityAt
+        // The service makes this content: its version comes with the next read (DIV-2349).
+        w.version = nil
         remember(w, over: before)
     }
 
@@ -403,7 +405,10 @@ public final class TrainingModel {
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
             guard let read = d.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
-            let caughtUp = Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
+            // By version when both are known: a change taken back looks the same as the workout of before it.
+            let caughtUp = if let now = read.version, let saved = entry.workout.version { now >= saved } else {
+                Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
+            }
             if caughtUp { written[id] = nil; taken[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
         if let w = writtenPlan {
@@ -638,7 +643,7 @@ public final class TrainingModel {
         return await act {
             guard var w = await latest(asked).workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
             change(&w)
-            try await useCases.updateWorkout(w, member: asked.member, viewer: asked.viewer)
+            w.version = try await useCases.updateWorkout(w, member: asked.member, viewer: asked.viewer)
             remember(w)
             // Shown even when the read after it fails: the next change starts from here and would undo this one.
             if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(w)) }
@@ -653,8 +658,8 @@ public final class TrainingModel {
         defer { endTurn() }
         let d = await latest(asked)
         guard let w = d.workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
-        guard let updated = try await block(w, d) else { return }
-        try await useCases.updateWorkout(updated, member: asked.member, viewer: asked.viewer)
+        guard var updated = try await block(w, d) else { return }
+        updated.version = try await useCases.updateWorkout(updated, member: asked.member, viewer: asked.viewer)
         // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
         remember(updated)
         if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(updated)) }
@@ -695,6 +700,8 @@ public final class TrainingModel {
         let items = WorkoutRules.moveBlock(w.items, from: from, to: to)
         guard items != w.items else { return }
         w.items = items
+        // Of the order before: the answer brings the one of this (DIV-2349).
+        w.version = nil
         // On the screen already: a read that answers before the service has the new order does not take it back (DIV-2292).
         show(w)
         state = .ready(d.replacing(w))
@@ -1806,7 +1813,12 @@ public final class SessionModel {
 
     /// What the signals and the screen reader get; the tests listen here.
     var signal: @MainActor (_ cue: SetTimerCue, _ soundOn: Bool) -> Void = { RestSoundPlayer.signal($0, soundOn: $1) }
-    var announce: @MainActor (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
+    var announce: @MainActor (String) -> Void = {
+        // High: the button of the footer changes at the same moment, and VoiceOver would leave the news for the new one.
+        var text = AttributedString($0)
+        text.accessibilitySpeechAnnouncementPriority = .high
+        AccessibilityNotification.Announcement(text).post()
+    }
     private var sounded: SetTimerCue?
     private var said: String?
 
@@ -2088,6 +2100,25 @@ public final class SessionModel {
     public func adjustRest(by seconds: Int) { let t = now; mutate(behindPreview: true) { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
     public func skipRest() { mutate(behindPreview: true) { SessionRules.skipRest(&$0) } }
 
+    /// The seconds left in the rest that the screen shows over the main action; nil when it shows none.
+    var restShown: Int? {
+        guard clock == nil, let r = session?.rest, session?.current?.currentSetIndex != nil else { return nil }
+        return r.remaining(at: now)
+    }
+
+    /// The rest got to its end on the screen: the screen reader says it, with the set to do (RN-SAU-EXECUCAO-005).
+    /// - Parameter announces: false when the reader goes to the panel, which says it: both at once would cut each other.
+    func restChanged(from old: Int?, to new: Int?, announces: Bool = true) -> Bool {
+        guard let old, let new, RestCues.finished(from: old, to: new), session?.current?.currentSetIndex != nil else { return false }
+        if announces { announceRestEnd() }
+        return true
+    }
+
+    func announceRestEnd() {
+        guard let e = session?.current, let i = e.currentSetIndex else { return }
+        announce(T.sessionRestDoneNotification(i + 1, e.exercise.name(flow.language)))
+    }
+
     // MARK: Pausa (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014)
 
     public var isPaused: Bool { session?.pausedAt != nil }
@@ -2290,7 +2321,7 @@ public final class SummaryModel {
         viewerId = try? await useCases.gateway.viewer().memberId
         guard let s = flow.session, let overview = try? await useCases.overview(memberId: s.memberId) else { return }
         if let next = overview.next { discardDay = next.position + 1 }
-        if let edited = overview.workouts.first(where: { $0.id == s.workoutId })?.updatedAt { workoutChanged = edited > s.startedAt }
+        if let workout = overview.workouts.first(where: { $0.id == s.workoutId }) { workoutChanged = SessionRules.edited(workout, since: s) }
     }
 
     public var summary: SessionSummary? {

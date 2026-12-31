@@ -26,6 +26,9 @@ export function protoMember(household: Household | undefined, proto: string | nu
   return undefined;
 }
 
+/** What the app says after each change of state (RN-SAU-OBJETIVO-011). */
+export const statusNotice = (status: GoalStatus): string => ({ active: t.goals.reactivatedNotice, completed: t.goals.completedNotice, archived: t.goals.archivedNotice })[status];
+
 type Overlay =
   | { readonly kind: 'actions'; readonly goal: Goal }
   | { readonly kind: 'reached'; readonly goal: Goal }
@@ -110,6 +113,7 @@ export function GoalsPage() {
       if (g) setOverlay({ kind: 'delete', goal: g });
     }
     if (proto === 'avisoDependente') setOverlay({ kind: 'dependent' });
+    if (proto === 'arquivado') snackbar({ text: t.goals.archivedNotice, duration: 0 });
     if (proto === 'criado') {
       const g = active.find((x) => x.measureId === 'circumference-waist') ?? active[active.length - 1];
       if (g) snackbar({ text: t.goals.created(g.title), duration: 0 });
@@ -139,6 +143,7 @@ export function GoalsPage() {
     } catch {
       return notSaved();
     }
+    snackbar({ text: statusNotice(next) });
     navigate(statusHref(next));
   };
 
@@ -216,7 +221,12 @@ export function GoalsPage() {
         onArchive={(goal) => void setStatus(goal, 'archived')}
         onDelete={async (goal) => {
           close();
-          await remove.mutateAsync([goal.goalId]).catch(notSaved);
+          try {
+            await remove.mutateAsync([goal.goalId]);
+          } catch {
+            return notSaved();
+          }
+          snackbar({ text: t.goals.deletedNotice });
         }}
       />
       <DependentNotice household={hh} member={member} open={overlay?.kind === 'dependent'} onCancel={close} onAccept={() => navigate(`${routes.goals.root()}/new${forMember}`)} />

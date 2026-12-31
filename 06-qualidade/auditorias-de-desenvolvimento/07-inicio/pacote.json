@@ -4,7 +4,7 @@
   "sha": "2ba3ac2a25",
   "itens": {
     "TELA:Inicio": "430bafc8f286538f",
-    "TELA:InicioPainel": "0e5026bf8b371331",
+    "TELA:InicioPainel": "0e7f551242d85281",
     "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
     "TEXTO:common.loading": "87cdea50552fc986",
@@ -181,7 +181,7 @@
     "ROTEIRO": "1964b1bb8b1a2b7f",
     "TEXTO:diary.consumedOf": "0450ad0150ad6134",
     "TEXTO:diary.daySummary": "8d78ad047e6b3765",
-    "TEXTO:diary.macroOf": "d7e85d46fcc67b0f",
+    "TEXTO:diary.macroOf": "e818bd300d4f0f68",
     "TEXTO:menu.guide.doneStep": "a399f87c747cf686",
     "TEXTO:nutrition.carbs": "be4223a98860cbfb",
     "TEXTO:nutrition.fat": "7596c97f54f98cb8",
@@ -259,6 +259,15 @@
       "para": "d7e85d46fcc67b0f"
     },
     {
+      "item": "TEXTO:diary.macroOf",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T06:50:21",
+      "sha": "ecc65e70a4",
+      "de": "d7e85d46fcc67b0f",
+      "para": "e818bd300d4f0f68"
+    },
+    {
       "item": "TEXTO:home.noticeMcpRequest",
       "classe": "decisao",
       "ref": "DEC-2459",
@@ -275,6 +284,24 @@
       "sha": "3066b8d9f",
       "de": "",
       "para": "64ea09b30f29ca0c"
+    },
+    {
+      "item": "TELA:InicioPainel",
+      "classe": "decisao",
+      "ref": "DEC-2388",
+      "em": "2026-12-31T08:26:29",
+      "sha": "68d2811a8f",
+      "de": "0e5026bf8b371331",
+      "para": "d06d2663adeeaf4f"
+    },
+    {
+      "item": "TELA:InicioPainel",
+      "classe": "decisao",
+      "ref": "DEC-2388",
+      "em": "2026-12-31T13:35:05",
+      "sha": "c50bc031ec",
+      "de": "d06d2663adeeaf4f",
+      "para": "0e7f551242d85281"
     }
   ]
 }

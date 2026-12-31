@@ -35,7 +35,7 @@ codigo/ambiente-local/
 │   ├── jwt.ts              verificação RS256 pelo JWKS do emissor (node:crypto, sem dependência)
 │   ├── bootstrap.ts        cria tabelas (com Streams na `-write`) e filas com DLQ; idempotente
 │   ├── event-router.ts     DynamoDB Streams → itens de outbox → envelope do EventBridge → filas assinantes
-│   └── projector-runner.ts long polling no ElasticMQ → o mesmo handler do projetor da Lambda (resposta parcial de lote)
+│   └── projector-runner.ts long polling no ElasticMQ → o mesmo handler do projetor da Lambda (resposta parcial de lote); com o nome de um worker, uma função do lado command com fila e agendamento próprios (agendas e lembretes do planner)
 ├── seed/                   passos do seed (commands reais, pela borda, com o token da persona); idempotentes
 └── tests/                  roteamento, JWT, transformação de eventos, perfis
 ```
@@ -101,6 +101,7 @@ pnpm local:up --profile hybrid-dev --api dev  # web-app local, login real e a AP
 | `servico-alimentacao` command / query | `4120` / `4121` |
 | `servico-saude` command / query | `4130` / `4131` |
 | `servico-tarefas-e-calendario` command / query | `4140` / `4141` |
+| `servico-notificacoes` command / query | `4150` / `4151` |
 | `_template-servico` command / query | `4190` / `4191` (o padrão do template, `3000`/`3001`, colide com o shell do `web-app`) |
 | DynamoDB Local | `8000` |
 | ElasticMQ (API SQS / interface) | `9324` / `9325` |

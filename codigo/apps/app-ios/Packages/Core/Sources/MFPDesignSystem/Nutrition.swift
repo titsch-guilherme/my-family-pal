@@ -359,7 +359,8 @@ private struct MacroTrack: View {
 /// Day summary of the diary (EnergySummary, 3-aprovado): the calorie ring (148 pt, 112 in a box up to 360 pt) between
 /// "Consumido" and "Meta", one bar per macro of the target, and the hint and action. Without a target there are no
 /// sides and no bars, and the center shows "Consumido". Past the target the ring is full, with no error color
-/// (RN-ALI-DIARIO-003).
+/// (RN-ALI-DIARIO-003). With a font over the usual size, the ring grows with its text, and what does not fit goes down: the
+/// sides below the ring and the macros one under the other (RNF-USAB-005, DIV-2394).
 public struct MfpEnergySummary<Action: View>: View {
     let label: String
     let progress: Double
@@ -371,6 +372,7 @@ public struct MfpEnergySummary<Action: View>: View {
     let hint: String?
     let action: Action
     @State private var width: CGFloat = 400
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     public init(label: String, progress: Double, centerLabel: String, centerValue: String, centerUnit: String, ringLabel: String? = nil,
                 sides: (left: (String, String), right: (String, String))? = nil, over: Bool = false, macros: [MfpEnergyMacro] = [], hint: String? = nil,
@@ -381,43 +383,33 @@ public struct MfpEnergySummary<Action: View>: View {
 
     public var body: some View {
         let narrow = width <= 360
-        let value = sides == nil ? 0 : over ? 1 : min(max(progress, 0), 1)
-        let ring: CGFloat = narrow ? 112 : 148
+        let large = typeSize > .large
         VStack(spacing: MfpSpace.s4) {
-            HStack(spacing: MfpSpace.s3) {
-                side(sides?.left, narrow)
-                ZStack {
-                    EnergyRing(value: value, stroke: 12)
-                    VStack(spacing: 0) {
-                        Text(centerLabel.uppercased()).font(sans(12, .semibold)).tracking(0.72).foregroundStyle(MfpColor.moduleAlimentacaoFg)
-                        Text(centerValue).font(MfpFont.serif(narrow ? 26 : 34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        Text(centerUnit).font(sans(12, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).padding(.top, 2)
+            if large {
+                ViewThatFits(in: .horizontal) {
+                    ringRow(narrow)
+                    VStack(spacing: MfpSpace.s3) {
+                        ring(narrow)
+                        if let sides {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(alignment: .top, spacing: MfpSpace.s3) { side(sides.left, narrow); side(sides.right, narrow) }
+                                VStack(spacing: MfpSpace.s2) { side(sides.left, narrow); side(sides.right, narrow) }
+                            }
+                        }
                     }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(centerLabel) \(centerValue) \(centerUnit)")
                 }
-                .frame(width: ring, height: ring)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel(ringLabel ?? "")
-                side(sides?.right, narrow)
+            } else {
+                ringRow(narrow)
             }
             if !macros.isEmpty {
-                HStack(alignment: .top, spacing: narrow ? 6 : 8) {
-                    ForEach(macros, id: \.self) { m in
-                        VStack(alignment: .leading, spacing: 0) {
-                            // One line, as the prototype ("Carboidrato" in the 300 pt column of the wide layout).
-                            Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary).lineLimit(1).fixedSize()
-                            Text(m.text).font(sans(narrow ? 13 : 14, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                                .padding(.top, 2).padding(.bottom, 8)
-                            Spacer(minLength: 0)
-                            MacroTrack(percent: m.percent, color: m.kind.tint, height: 6, description: m.description)
-                        }
-                        .padding(narrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                if large {
+                    ViewThatFits(in: .horizontal) {
+                        macroRow(narrow)
+                        VStack(spacing: narrow ? 6 : 8) { macroTiles(narrow) }.fixedSize(horizontal: false, vertical: true)
                     }
+                } else {
+                    macroRow(narrow)
                 }
-                .fixedSize(horizontal: false, vertical: true)
             }
             if let hint {
                 Text(hint).font(sans(14)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center).frame(maxWidth: .infinity)
@@ -432,15 +424,79 @@ public struct MfpEnergySummary<Action: View>: View {
         .accessibilityLabel(label)
     }
 
+    private func ringRow(_ narrow: Bool) -> some View {
+        HStack(spacing: MfpSpace.s3) {
+            side(sides?.left, narrow)
+            ring(narrow).layoutPriority(1)  // the width its text needs, before the sides share the rest
+            side(sides?.right, narrow)
+        }
+    }
+
+    private func ring(_ narrow: Bool) -> some View {
+        MfpRingLayout(side: narrow ? 112 : 148, stroke: 12, grows: typeSize > .large) {
+            EnergyRing(value: sides == nil ? 0 : over ? 1 : min(max(progress, 0), 1), stroke: 12)
+            VStack(spacing: 0) {
+                Text(centerLabel.uppercased()).font(sans(12, .semibold)).tracking(0.72).foregroundStyle(MfpColor.moduleAlimentacaoFg)
+                Text(centerValue).font(MfpFont.serif(narrow ? 26 : 34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                Text(centerUnit).font(sans(12, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).padding(.top, 2)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(centerLabel) \(centerValue) \(centerUnit)")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(ringLabel ?? "")
+    }
+
+    private func macroRow(_ narrow: Bool) -> some View {
+        HStack(alignment: .top, spacing: narrow ? 6 : 8) { macroTiles(narrow) }.fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func macroTiles(_ narrow: Bool) -> some View {
+        ForEach(macros, id: \.self) { m in
+            VStack(alignment: .leading, spacing: 0) {
+                // One line, as the prototype ("Carboidrato" in the 300 pt column of the wide layout).
+                Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary).lineLimit(1).fixedSize()
+                Text(m.text).font(sans(narrow ? 13 : 14, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    .padding(.top, 2).padding(.bottom, 8)
+                Spacer(minLength: 0)
+                MacroTrack(percent: m.percent, color: m.kind.tint, height: 6, description: m.description)
+            }
+            .padding(narrow ? 8 : 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+        }
+    }
+
     @ViewBuilder private func side(_ s: (String, String)?, _ narrow: Bool) -> some View {
         VStack(spacing: 0) {
             if let s {
                 Text(s.0).font(sans(13, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center).lineLimit(1).fixedSize()
                 Text(s.1).font(MfpFont.serif(narrow ? 18 : 22, .title2)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    .fixedSize(horizontal: typeSize > .large, vertical: false)
             }
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The ring and the text in its middle: a square of `side`, or, when it `grows`, as wide as the text needs inside the stroke,
+/// up to the width there is.
+struct MfpRingLayout: Layout {
+    let side: CGFloat, stroke: CGFloat
+    let grows: Bool
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard grows else { return CGSize(width: side, height: side) }
+        let text = subviews[1].sizeThatFits(.unspecified)
+        let needed = max(side, (hypot(text.width, text.height) + 2 * stroke + 8).rounded(.up))
+        let square = min(needed, max(side, proposal.width ?? .infinity))
+        return CGSize(width: square, height: square)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+        subviews[1].place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: grows ? .unspecified : ProposedViewSize(bounds.size))
     }
 }
 
@@ -474,6 +530,8 @@ public struct MfpEnergySummaryCompact: View {
 
     /// Width of the grid (the content box), for the macros' `minmax(88px, 34%)`.
     @State private var gridWidth: CGFloat = 324
+    /// Side of a macro's letter: 10 pt at the usual size, and it grows with the letter, so the rows never overlap (DIV-2392).
+    @ScaledMetric(relativeTo: .caption2) private var letterSide: CGFloat = 10
 
     /// Without its own card, inside another one (prototype Cardapio, `sx-impact`).
     public func inCard() -> Self { var c = self; c.plain = true; return c }
@@ -514,8 +572,8 @@ public struct MfpEnergySummaryCompact: View {
                 VStack(spacing: 5) {
                     ForEach(macros, id: \.self) { m in
                         HStack(spacing: 6) {
-                            // 10/1 as the CSS: each row is 10 pt high, 5 pt apart.
-                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: 10, height: 10).accessibilityHidden(true)
+                            // 10/1 as the CSS: each row is 10 pt high at the usual size, 5 pt apart.
+                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: letterSide, height: letterSide).accessibilityHidden(true)
                             MacroTrack(percent: m.percent, color: m.kind.tint, height: 5, description: m.description)
                         }
                     }
@@ -625,7 +683,7 @@ public struct MfpMealLog<PlannedAction: View, Actions: View>: View {
             HStack(alignment: range == nil ? .top : .center, spacing: MfpSpace.s3) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                    if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
+                    if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 .padding(.top, range == nil ? 3 : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -681,6 +739,7 @@ public struct MfpMealLogItems: View {
                 Text(item.name).font(sans(15, .medium)).foregroundStyle(MfpColor.textPrimary)
                 if let meta = item.meta { Text(meta).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
             }
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             Text(item.kcal).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
         }
@@ -849,11 +908,23 @@ public struct MfpSegmentedControl: View {
     public init(_ label: String, options: [String], selected: Int, inline: Bool = false, wraps: Bool = false, onSelect: @escaping (Int) -> Void) {
         self.label = label; self.options = options; self.selected = selected; self.inline = inline; self.wraps = wraps; self.onSelect = onSelect
     }
+    /// With large text, labels that do not fit side by side become tabs that scroll (README of SegmentedControl).
     public var body: some View {
+        if inline && !wraps && typeSize > .large {
+            ViewThatFits(in: .horizontal) {
+                segments
+                MfpTabs(label, options: options, selected: selected, onSelect: onSelect)
+            }
+        } else {
+            segments
+        }
+    }
+
+    private var segments: some View {
         // Three options side by side on a phone fit their longest word up to this size.
         let stacked = wraps && typeSize > .xLarge
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
-        layout {
+        return layout {
             ForEach(Array(options.enumerated()), id: \.offset) { i, text in
                 let on = i == selected
                 Button { onSelect(i) } label: {
@@ -890,6 +961,13 @@ public struct MfpTabs: View {
         self.label = label; self.options = options; self.selected = selected; self.onSelect = onSelect
     }
     public var body: some View {
+        // The tab just chosen comes whole into view when the row scrolls.
+        ScrollViewReader { proxy in
+            row.onChange(of: selected) { withAnimation { proxy.scrollTo(selected) } }
+        }
+    }
+
+    private var row: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 4) {
                 ForEach(Array(options.enumerated()), id: \.offset) { i, text in
@@ -1041,4 +1119,46 @@ private struct ScannerCorners: View {
         }
         .accessibilityHidden(true)
     }
+}
+
+/// "Quantidade" and "Medida" side by side (`.sx-qty`: 120 pt, the second field takes the rest, 12 apart). With accessibility
+/// text the label breaks inside a word at 120 pt, so the fields go one below the other.
+public struct MfpQuantityRow<Fields: View>: View {
+    private let fields: (_ firstWidth: CGFloat?) -> Fields
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// - Parameter fields: the two fields; the first takes the width it is given (nil: the whole row).
+    public init(@ViewBuilder fields: @escaping (_ firstWidth: CGFloat?) -> Fields) { self.fields = fields }
+
+    public var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s3)) : AnyLayout(HStackLayout(alignment: .top, spacing: MfpSpace.s3))
+        layout { fields(stacked ? nil : 120) }
+    }
+}
+
+/// Buttons side by side; with accessibility text, one below the other when their labels do not fit in one line each (at half
+/// the width of a phone, "Adicionar" breaks inside the word).
+public struct MfpActionRow<Actions: View>: View {
+    private let spacing: CGFloat
+    private let stackedAlignment: HorizontalAlignment
+    private let actions: Actions
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    public init(spacing: CGFloat, stackedAlignment: HorizontalAlignment = .center, @ViewBuilder actions: () -> Actions) {
+        self.spacing = spacing; self.stackedAlignment = stackedAlignment; self.actions = actions()
+    }
+
+    public var body: some View {
+        if typeSize.isAccessibilitySize {
+            ViewThatFits(in: .horizontal) {
+                row
+                VStack(alignment: stackedAlignment, spacing: spacing) { actions }
+            }
+        } else {
+            row
+        }
+    }
+
+    private var row: some View { HStack(spacing: spacing) { actions } }
 }

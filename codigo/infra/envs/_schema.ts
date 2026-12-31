@@ -65,6 +65,29 @@ export interface EnvConfig {
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
+  /**
+   * OAuth client that only reads Google calendars, apart from the one of the sign-in (ADR-0088). Left out, links work and
+   * nobody connects an account. Redirect URIs to register: `<origin>/app/calendar/callback`, and the same with
+   * `/android` and `/ios` at the end.
+   */
+  readonly googleCalendar?: {
+    /** Public id; the secret is in Secrets Manager under this name, encrypted with the environment key. */
+    readonly clientId: string;
+    readonly clientSecretName: string;
+  };
+  /**
+   * Firebase project of the apps, and the federation that lets the delivery of the reminders call FCM with its own AWS
+   * role (ADR-0089). Nothing here is a secret. Left out, the reminders are prepared and nothing is sent.
+   */
+  readonly push?: {
+    readonly projectId: string;
+    readonly projectNumber: string;
+    /** Workload identity pool and its AWS provider, which accepts only the role of the delivery function. */
+    readonly pool: string;
+    readonly provider: string;
+    /** E-mail of the service account, whose only permission is to send messages. */
+    readonly serviceAccount: string;
+  };
   readonly api: {
     readonly corsOrigins: readonly string[];
     /**

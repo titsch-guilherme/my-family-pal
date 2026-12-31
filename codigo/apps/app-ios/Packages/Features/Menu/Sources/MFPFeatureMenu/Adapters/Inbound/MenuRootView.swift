@@ -3,7 +3,7 @@ import MFPNetworking
 import SwiftUI
 
 /// Root of Food → Cardápio: the week with the section selector, and the meal adjust, today's menu and the shopping list
-/// stacked over it.
+/// stacked over it, with the step-by-step plan.
 /// `onDepthChange` tells the app when it leaves the root (the TabBar hides on stacked screens, RN-APP-NAV-006).
 public struct MenuRootView: View {
     let useCases: MenuUseCases
@@ -50,15 +50,39 @@ public struct MenuRootView: View {
         switch flow.screen {
         case nil:
             MenuWeekView(model: week, sectionNav: sectionNav, snackbar: snackbar, onAdjust: { flow.push(.meal($0.date, $0.meal)) }, onLink: onLink,
-                         onList: openList)
+                         onPlan: { flow.push(.plan($0, resume: $1)) }, onList: openList)
         case .meal:
             if let m = models.meal { MenuMealView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) } // DIV-1304
+        case .plan:
+            if let p = models.plan {
+                MenuPlanView(model: p) {
+                    let planned = p.weekStart
+                    flow.pop()
+                    Task { await week.goWeek(planned) }
+                }
+                .id(ObjectIdentifier(p))
+            }
         case .today:
             if let t = models.today { MenuTodayView(model: t, onBack: { flow.pop() }, onOpenWeek: { flow.stack = [] }, onAdjust: { flow.push(.meal($0.date, $0.meal)) }) }
         case .shopping:
-            if let s = models.shopping { ShoppingView(model: s, snackbar: snackbar, onBack: { flow.pop() }) }
+            if let s = models.shopping { ShoppingView(model: s, snackbar: snackbar, onBack: { flow.pop() }, onViewMenu: { flow.stack = [] }) }
         }
     }
+}
+
+/// The shopping list over another section of Alimentação (RF-ALI-COMPRAS-008): "Voltar" goes back to that section.
+struct ShoppingListRootView: View {
+    let onBack: () -> Void
+    let onViewMenu: () -> Void
+    @State private var model: ShoppingModel
+    @State private var snackbar = MfpSnackbarCenter()
+
+    init(useCases: ShoppingUseCases, connectivity: any ConnectivityMonitor, onBack: @escaping () -> Void, onViewMenu: @escaping () -> Void) {
+        self.onBack = onBack; self.onViewMenu = onViewMenu
+        _model = State(initialValue: ShoppingModel(useCases: useCases, connectivity: connectivity))
+    }
+
+    var body: some View { ShoppingView(model: model, snackbar: snackbar, onBack: onBack, onViewMenu: onViewMenu) }
 }
 
 /// Models of the stacked screens, created on entering and kept while their screen is on the stack.
@@ -66,6 +90,7 @@ public struct MenuRootView: View {
 final class MenuScreenModels {
     var meal: MenuMealModel?
     var today: MenuTodayModel?
+    var plan: MenuPlanModel?
     var shopping: ShoppingModel?
 
     func prepare(_ stack: [MenuScreen], useCases: MenuUseCases, changes: MenuChanges) {
@@ -73,6 +98,11 @@ final class MenuScreenModels {
             if meal?.date != d || meal?.mealSlot != m { meal = MenuMealModel(date: d, meal: m, useCases: useCases, changes: changes) }
         } else {
             meal = nil
+        }
+        if case .plan(let w, let resume) = stack.last {
+            if plan == nil { plan = MenuPlanModel(weekStart: w, resume: resume, useCases: useCases, changes: changes) }
+        } else {
+            plan = nil
         }
         if stack.contains(.today) { if today == nil { today = MenuTodayModel(useCases: useCases) } } else { today = nil }
     }

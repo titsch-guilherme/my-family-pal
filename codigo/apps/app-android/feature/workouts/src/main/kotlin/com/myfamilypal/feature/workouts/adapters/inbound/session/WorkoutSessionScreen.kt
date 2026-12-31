@@ -1,5 +1,12 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextOverflow
 import com.myfamilypal.core.designsystem.components.MfpFixedPart
 import com.myfamilypal.core.designsystem.components.mfpFixedPart
 import com.myfamilypal.core.designsystem.components.MfpFooterPanel
@@ -46,6 +53,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import kotlinx.coroutines.delay
+import com.myfamilypal.core.designsystem.components.MfpKeepsReaderPlace
+import com.myfamilypal.core.designsystem.components.MfpReaderFocus
+import com.myfamilypal.core.designsystem.components.mfpTakesReaderFocus
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -103,6 +123,9 @@ import com.myfamilypal.core.designsystem.components.MfpSetTimerState
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpLowWindow
+import com.myfamilypal.core.designsystem.components.mfpReaderFocus
+import com.myfamilypal.core.designsystem.components.rememberMfpReaderFocus
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -201,7 +224,7 @@ fun WorkoutSessionScreen(vm: WorkoutSessionViewModel) {
     }
     val ui = (state as? SessionLoad.Ready)?.ui
     SessionBox {
-        if (ui != null) SessionContent(ui, vm) else SessionLoadState(failed = state is SessionLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
+        if (ui != null) MfpKeepsReaderPlace { SessionContent(ui, vm) } else SessionLoadState(failed = state is SessionLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
         MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 88.dp))
         if (ui != null) Overlays(ui, vm)
     }
@@ -209,6 +232,7 @@ fun WorkoutSessionScreen(vm: WorkoutSessionViewModel) {
 
 private val bodySmall @Composable get() = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = mfpLineHeight(17.55f), fontWeight = FontWeight.Normal)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
     val c = MfpTheme.colors
@@ -217,6 +241,8 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
     val started = !ui.preview
     val e = s.currentExercise
     val compact = mfpCompactWindow()
+    // A phone on its side: one line for the top and one for the exercise, and the shortcuts after the sets (RN-SAU-EXECUCAO-019).
+    val low = mfpLowWindow()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Column(Modifier.mfpFixedPart(MfpFixedPart.TopBar)) {
             if (ui.context.guardian) {
@@ -235,43 +261,119 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                     )
                 }
             }
+            val name = if (s.free) stringResource(R.string.workouts_free_workout) else if (ui.context.guardian) stringResource(R.string.health_join_dot, s.workoutName, ui.context.member.name) else s.workoutName
+            val title: @Composable () -> Unit = {
+                Text(name, color = c.textPrimary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.semantics { heading() })
+                if (started) WorkoutClock(ui, vm::toggleWorkout)
+                else Text(stringResource(R.string.session_overview, s.exercises.size, s.exercises.sumOf { it.sets.size }), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold))
+            }
             // ex-top: back, the workout and the time, more actions.
-            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (low) 2.dp else 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_exit), navigator::back)
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val name = if (s.free) stringResource(R.string.workouts_free_workout) else if (ui.context.guardian) stringResource(R.string.health_join_dot, s.workoutName, ui.context.member.name) else s.workoutName
-                    Text(name, color = c.textPrimary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.semantics { heading() })
-                    if (started) WorkoutClock(ui, vm::toggleWorkout)
-                    else Text(stringResource(R.string.session_overview, s.exercises.size, s.exercises.sumOf { it.sets.size }), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold))
+                if (low) {
+                    FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) { title() }
+                    ExerciseMoves(ui, vm, Modifier.weight(0.7f))
+                } else {
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { title() }
                 }
                 MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.session_exercise_actions), vm::openMenu, enabled = e != null)
             }
-            // ex-progress: one segment per exercise and the summary; ex-nav: the same moves without the gesture.
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
-                val label = if (s.exercises.isEmpty()) {
-                    stringResource(R.string.health_join_dot, stringResource(R.string.workouts_free_workout), stringResource(R.string.session_no_exercises_yet))
-                } else {
-                    val step = stringResource(R.string.session_step, s.current + 1, s.exercises.size)
-                    val skipped = s.exercises.take(s.current).lastOrNull { it.skipped }
-                    if (skipped != null) stringResource(R.string.health_join_dot, step, stringResource(R.string.session_skipped, skipped.item.name)) else step
-                }
+            // ex-progress: one segment per exercise and the summary.
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (low) 0.dp else 4.dp)) {
                 if (s.exercises.isNotEmpty()) SessionSteps(s, s.current, label = null, started = started, onSelect = vm::goTo)
-                val last = s.current >= s.exercises.lastIndex
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_previous_exercise), vm::previousExercise, enabled = s.current > 0)
-                    Text(label, Modifier.weight(1f), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
-                    MfpIconButton(MfpIcons.ChevronRight, stringResource(if (last && started) R.string.session_summary_page else R.string.session_next_exercise), vm::nextExercise, enabled = s.exercises.isNotEmpty() && (started || !last))
-                }
+                if (!low) ExerciseMoves(ui, vm, Modifier.fillMaxWidth())
             }
         }
+        // The keyboard that closed: one more set soon after is the one it logged, whose field went away. The screen reader
+        // then goes to the main action, as it does from a key or from the field with nothing logged, but not when the control
+        // it was on stays: if TalkBack left that control by itself, the reader goes back to it. Once the person takes the
+        // reader somewhere, nothing here moves it.
+        val setsDone = s.exercises.sumOf { it.doneSets }
+        var closed by remember { mutableStateOf<KeyboardClosed?>(null) }
+        // A sheet or a warning over the screen has the screen reader: a turn not given yet is dropped, one given stays for after it.
+        val covered by rememberUpdatedState(ui.overlay != null)
+        val footer = rememberMfpReaderFocus()
+        val typing = WindowInsets.isImeVisible
+        val before = remember { BeforeClosing() }
+        LaunchedEffect(typing) {
+            if (!typing) return@LaunchedEffect
+            // Once the keyboard is closing it is too late to ask, as TalkBack may have left the control already: only where
+            // the reader is in two looks counts.
+            var seen: Int? = null
+            while (true) {
+                val now = footer.control()
+                if (now == seen) before.control = now
+                seen = now
+                before.field = footer.field() ?: before.field
+                delay(KEYBOARD_LOOK_MILLIS)
+            }
+        }
+        // Whether the person has not gone anywhere since: what TalkBack does by itself does not count.
+        fun waits(now: KeyboardClosed) = footer.control().let { it == null || footer.jumped(it, now.field) }
+        LaunchedEffect(setsDone) {
+            val now = closed ?: return@LaunchedEffect
+            if (setsDone > now.sets && now.control == null && !now.takes) if (footer.on && waits(now)) now.takes = true else closed = null
+        }
+        LaunchedEffect(closed) {
+            val now = closed ?: return@LaunchedEffect
+            var nowhere = false
+            var given = 0
+            repeat((KEYBOARD_LOG_MILLIS / KEYBOARD_LOOK_MILLIS).toInt()) { look ->
+                delay(KEYBOARD_LOOK_MILLIS)
+                if (now.takes) return@LaunchedEffect
+                val at = footer.control()
+                // From a key or the field TalkBack goes anywhere by itself. From a control that stays it cannot be told from
+                // the person at the first control of the screen, unless the reader was just nowhere: nothing then moves it.
+                val gone = now.control == null || !footer.shown(now.control)
+                val byItself = at == null || at == now.field || footer.jumped(at) && (gone || nowhere)
+                if (covered || !footer.on || at != now.control && !byItself) {
+                    closed = null
+                    return@LaunchedEffect
+                }
+                if (gone) {
+                    // The set that the keyboard logs may take a moment, and has its own turn above.
+                    if (now.control != null || (look + 1) * KEYBOARD_LOOK_MILLIS >= KEYBOARD_SETTLE_MILLIS) {
+                        now.takes = true
+                        return@LaunchedEffect
+                    }
+                } else if (at != now.control) {
+                    // TalkBack goes to the field once or twice as the keyboard closes. After that it is the person, who went back to it.
+                    if (at == now.field && ++given > GIVE_BACKS) {
+                        closed = null
+                        return@LaunchedEffect
+                    }
+                    footer.giveBack(now.control)
+                }
+                nowhere = at == null || at == now.field
+            }
+            closed = null
+        }
+        val typed = {
+            closed = if (covered) null else KeyboardClosed(setsDone, before.control.takeIf { it != before.field }, before.field)
+            before.control = null
+            before.field = null
+        }
+        // The strip of the rest or of the clock stays above the main action while the current set fits over it. With a font
+        // so large that it does not, the strip comes right after the set and scrolls with it (RN-SAU-EXECUCAO-019).
+        val running = ui.clock?.timer?.exercise == s.current || s.rest != null || s.restDone != null
+        val pending = e?.pendingSet
+        val fit = remember { StripFit() }
+        var setHeight by remember { mutableIntStateOf(0) }
+        val inline = low && running && !typing && pending != null && setHeight > 0 && fit.body > 0 && fit.body - fit.strip < setHeight
+        val strip: @Composable () -> Unit = { Strip(ui, vm, footer, Modifier.onSizeChanged { fit.strip = it.height }) }
+        val scroll = rememberScrollState()
+        val inView = remember { BringIntoViewRequester() }
+        LaunchedEffect(low && running && !typing, inline, s.current, pending, setHeight) { if (low && running && !typing && pending != null && setHeight > 0) inView.bringIntoView() }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::previousExercise, vm::nextExercise), contentAlignment = Alignment.TopCenter) {
-            val wide = maxWidth >= 840.dp
+            val room = constraints.maxHeight
+            SideEffect { fit.body = room + if (running && !inline) fit.strip else 0 }
+            val wide = maxWidth >= 840.dp && !low
             Row(
                 // ex-wrap: the side list takes the screen margin on the end (r12).
-                Modifier.fillMaxHeight().widthIn(max = if (wide) 1104.dp else 720.dp).fillMaxWidth().padding(end = if (wide) 24.dp else 0.dp),
+                Modifier.fillMaxHeight().widthIn(max = if (wide || low) 1104.dp else 720.dp).fillMaxWidth().padding(end = if (wide) 24.dp else 0.dp),
                 horizontalArrangement = Arrangement.spacedBy(24.dp),
             ) {
-                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(scroll).padding(bottom = 16.dp)) {
                     if (e == null) {
                         MfpEmptyState(
                             title = stringResource(R.string.workouts_free_workout),
@@ -281,14 +383,40 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                             modifier = Modifier.padding(top = 7.dp),
                         )
                     } else {
-                        ExerciseBlock(ui, e, vm)
+                        ExerciseBlock(ui, e, vm, typed = typed, low = low, currentSet = if (low) Modifier.bringIntoViewRequester(inView).onSizeChanged { setHeight = it.height } else Modifier, strip = strip.takeIf { inline })
                     }
                 }
                 // Not in a free workout nor in a dependent's session, as the prototype.
                 if (wide && !s.free && !ui.context.guardian) SidePanel(ui, Modifier.width(360.dp).padding(top = 25.dp))  // ex-side margin-top 16 below the section start (the header sits 9 lower)
             }
         }
-        Bottom(ui, vm, compact)
+        Bottom(ui, vm, compact, reader = footer, readerTurn = closed?.takeIf { it.takes }, strip = strip.takeIf { !inline })
+    }
+}
+
+/** The room between the top and the main action, with the place of the strip in it, and the height of the strip. */
+private class StripFit {
+    var body by mutableIntStateOf(0)
+    var strip by mutableIntStateOf(0)
+}
+
+/** ex-nav: the same moves of the swipe without the gesture, and which exercise this is. */
+@Composable
+private fun ExerciseMoves(ui: SessionScreenUi, vm: WorkoutSessionViewModel, modifier: Modifier) {
+    val s = ui.session
+    val started = !ui.preview
+    val label = if (s.exercises.isEmpty()) {
+        stringResource(R.string.health_join_dot, stringResource(R.string.workouts_free_workout), stringResource(R.string.session_no_exercises_yet))
+    } else {
+        val step = stringResource(R.string.session_step, s.current + 1, s.exercises.size)
+        val skipped = s.exercises.take(s.current).lastOrNull { it.skipped }
+        if (skipped != null) stringResource(R.string.health_join_dot, step, stringResource(R.string.session_skipped, skipped.item.name)) else step
+    }
+    val last = s.current >= s.exercises.lastIndex
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_previous_exercise), vm::previousExercise, enabled = s.current > 0)
+        Text(label, Modifier.weight(1f), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, lineBreak = LineBreak.Heading))
+        MfpIconButton(MfpIcons.ChevronRight, stringResource(if (last && started) R.string.session_summary_page else R.string.session_next_exercise), vm::nextExercise, enabled = s.exercises.isNotEmpty() && (started || !last))
     }
 }
 
@@ -319,7 +447,7 @@ private fun WorkoutClock(ui: SessionScreenUi, onToggle: () -> Unit) {
 }
 
 @Composable
-private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel) {
+private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, typed: () -> Unit, low: Boolean, currentSet: Modifier, strip: (@Composable () -> Unit)?) {
     val c = MfpTheme.colors
     val s = ui.session
     val block = SessionRules.blockOf(s, s.current)
@@ -344,8 +472,19 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
                 .padding(start = 15.dp, end = 12.dp, top = 7.5.dp, bottom = 7.5.dp),
         )
     }
-    // ex-head: the glyph on the module tile, the name and the meta.
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (superset) 10.dp else 17.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    // ex-head: the glyph on the module tile, the name and the meta; on a phone on its side, the name and the meta in a line.
+    if (low) {
+        val line = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp)
+        val meta = exerciseLine(e, ui.catalog?.vocabulary)
+        // One line at the default size; with a larger font the meta goes on to the next one and nothing is cut.
+        if (LocalDensity.current.fontScale > 1f) FlowRow(line, horizontalArrangement = Arrangement.spacedBy(12.dp), itemVerticalAlignment = Alignment.Bottom) {
+            ExerciseName(e.item.name, vm::openDetail, low = true)
+            Text(meta, color = c.textSecondary, style = bodySmall, modifier = Modifier.padding(bottom = 2.dp))
+        } else Row(line, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
+            ExerciseName(e.item.name, vm::openDetail, low = true)
+            Text(meta, color = c.textSecondary, style = bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(bottom = 2.dp))
+        }
+    } else Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (superset) 10.dp else 17.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(72.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
             Icon(exerciseGlyph(e.item.equipment, e.item.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
         }
@@ -356,31 +495,35 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
         }
     }
     val started = !ui.preview
-    FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 11.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock, enabled = started, onClick = vm::openRest)
-        MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, onClick = vm::openHistory)
-        MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, enabled = started, onClick = vm::openNote)
-        if (started && !SessionRules.replaced(s.exercises, s.current)) MfpChip(stringResource(R.string.session_skip_exercise), icon = SessionGlyphs.Skip, onClick = vm::skipExercise)
+    val chips: @Composable () -> Unit = {
+        FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 11.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock, enabled = started, onClick = vm::openRest)
+            MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, onClick = vm::openHistory)
+            MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, enabled = started, onClick = vm::openNote)
+            if (started && !SessionRules.replaced(s.exercises, s.current)) MfpChip(stringResource(R.string.session_skip_exercise), icon = SessionGlyphs.Skip, onClick = vm::skipExercise)
+        }
+        ui.suggestion?.let { LoadTip(it, usable = e.sets.any { set -> set.loadKg != it.loadKg }, onUse = vm::useSuggestion) }
+        if (e.lastNote != null && !ui.context.guardian) {
+            val full = stringResource(R.string.session_last_note, e.lastNote)
+            val label = full.substring(0, full.indexOf(e.lastNote).coerceAtLeast(0)).trimEnd()
+            NoteBox(bold(full, label))
+        }
+        e.note?.let { NoteBox(buildAnnotatedString { append(stringResource(R.string.health_note_ref, it)) }) }
     }
-    ui.suggestion?.let { LoadTip(it, usable = e.sets.any { set -> set.loadKg != it.loadKg }, onUse = vm::useSuggestion) }
-    if (e.lastNote != null && !ui.context.guardian) {
-        val full = stringResource(R.string.session_last_note, e.lastNote)
-        val label = full.substring(0, full.indexOf(e.lastNote).coerceAtLeast(0)).trimEnd()
-        NoteBox(bold(full, label))
-    }
-    e.note?.let { NoteBox(buildAnnotatedString { append(stringResource(R.string.health_note_ref, it)) }) }
-    SetTable(ui, e, vm, top = if (e.lastNote != null && !ui.context.guardian || e.note != null) 5.dp else 0.dp)
+    if (!low) chips()
+    SetTable(ui, e, vm, typed, top = if (!low && (e.lastNote != null && !ui.context.guardian || e.note != null)) 5.dp else 0.dp, low = low, currentSet = currentSet, strip = strip)
+    if (low) chips()
 }
 
 /** The name opens the detail of the exercise; the underline (1 dp, 4 dp below the text, `border-strong`) says it is a link. */
 @Composable
-private fun ExerciseName(name: String, onClick: () -> Unit) {
+private fun ExerciseName(name: String, onClick: () -> Unit, low: Boolean = false) {
     val c = MfpTheme.colors
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     Text(
         name,
         color = c.textPrimary,
-        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, lineHeight = mfpLineHeight(27.6f)),
+        style = MaterialTheme.typography.headlineMedium.copy(fontSize = if (low) 20.sp else 24.sp, lineHeight = mfpLineHeight(if (low) 23f else 27.6f)),
         onTextLayout = { layout = it },
         modifier = Modifier.clickable(role = Role.Button, onClick = onClick).semantics { heading() }.drawBehind {
             val l = layout ?: return@drawBehind
@@ -459,7 +602,7 @@ private fun exerciseLine(e: SessionExercise, v: ExerciseVocabulary?): String {
 }
 
 @Composable
-private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, top: androidx.compose.ui.unit.Dp = 8.dp) {
+private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, typed: () -> Unit, top: androidx.compose.ui.unit.Dp, low: Boolean, currentSet: Modifier, strip: (@Composable () -> Unit)?) {
     val s = ui.session
     val started = !ui.preview
     val single = !e.weighted
@@ -467,7 +610,7 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
     val cols = if (single) listOf(stringResource(R.string.health_col_set), countColumn, stringResource(R.string.session_col_done))
     else listOf(stringResource(R.string.health_col_set), loadLabel(), stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
     Column(Modifier.fillMaxWidth().padding(top = top).semantics { }) {
-        MfpSetTableHead(cols.mapIndexed { i, t -> if (i == cols.lastIndex) "" else t }, repsOnly = single)
+        MfpSetTableHead(cols.mapIndexed { i, t -> if (i == cols.lastIndex) "" else t }, repsOnly = single, dense = low)
         val pending = if (started) e.pendingSet else null
         val perDumbbell = e.item.equipment == Equipment.DUMBBELL_PAIR
         e.sets.forEachIndexed { i, set ->
@@ -481,14 +624,15 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
             val counting = ui.clock?.timer?.takeIf { it.exercise == s.current && it.set == i }
             if (counting != null) {
                 // The set whose clock runs shows its target and takes no typing: "Cancelar" gives the field back.
-                MfpSetRow(index = n.toString(), cells = listOf(MfpSetCell(counting.targetSeconds?.let { setTime(it) }.orEmpty())), state = state, checkLabel = stringResource(R.string.health_set_n, n), repsOnly = true)
+                MfpSetRow(index = n.toString(), cells = listOf(MfpSetCell(counting.targetSeconds?.let { setTime(it) }.orEmpty())), state = state, checkLabel = stringResource(R.string.health_set_n, n), modifier = currentSet, repsOnly = true)
+                strip?.invoke()
                 return@forEachIndexed
             }
             val loadText = if (current) ui.load else e.shownLoad(i)?.let { number(shownLoad(it, loadUnit())) } ?: "–"
             val repsText = if (current) ui.reps else WorkoutSessionViewModel.shownCount(e, set).ifEmpty { "–" }
             val hint = if (perDumbbell && current) stringResource(R.string.health_per_dumbbell) else null
-            val loadCell = MfpSetCell(loadText, hint = hint, input = current, onValueChange = if (current) vm::setLoad else null, decimal = true, label = stringResource(R.string.health_weight_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && ui.focusFields)
-            val repsCell = MfpSetCell(repsText, input = current, onValueChange = if (current) vm::setReps else null, time = e.timed, label = stringResource(if (e.timed) R.string.session_time_of_set else R.string.health_reps_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && single && ui.focusFields)
+            val loadCell = MfpSetCell(loadText, hint = hint, input = current, onValueChange = if (current) vm::setLoad else null, decimal = true, label = stringResource(R.string.health_weight_of_set, n), onSubmit = { typed(); vm.logCurrent() }, onDismiss = { typed(); vm.keyboardClosed() }, autoFocus = current && ui.focusFields)
+            val repsCell = MfpSetCell(repsText, input = current, onValueChange = if (current) vm::setReps else null, time = e.timed, label = stringResource(if (e.timed) R.string.session_time_of_set else R.string.health_reps_of_set, n), onSubmit = { typed(); vm.logCurrent() }, onDismiss = { typed(); vm.keyboardClosed() }, autoFocus = current && single && ui.focusFields)
             MfpSetRow(
                 index = n.toString(),
                 cells = if (single) listOf(repsCell) else listOf(loadCell, repsCell),
@@ -502,7 +646,10 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
                 record = if (set.done && set.record) stringResource(R.string.health_record_badge) else null,
                 onCheck = if (current) vm::logCurrent else null,
                 onClick = if (current || !started) null else ({ vm.openSet(s.current, i) }),
+                modifier = if (current) currentSet else Modifier,
+                dense = low,
             )
+            if (current) strip?.invoke()
         }
         if (started && !SessionRules.replaced(ui.session.exercises, ui.session.current)) MfpSetTableAdd(stringResource(R.string.health_add_set), vm::addSet, removeText = if (e.removableSet != null) stringResource(R.string.session_remove_set) else null, onRemove = vm::removeSet)
     }
@@ -535,19 +682,82 @@ private fun SidePanel(ui: SessionScreenUi, modifier: Modifier) {
 }
 
 @Composable
-private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Boolean) {
+private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Boolean, reader: MfpReaderFocus, readerTurn: Any?, strip: (@Composable () -> Unit)?) {
     val c = MfpTheme.colors
     val s = ui.session
     val rest = s.rest
-    // RN-APP-TELA-003: with the keyboard open the rest is one line with its own "Pular", and the set can be logged.
     val panel = mfpFooterPanel()
     val typing = panel != MfpFooterPanel.Full
+    val low = mfpLowWindow()
+    val keep = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) }
     // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
     val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
-    Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
+    // Each second of the rest, so that the end knows where the focus was.
+    if (rest != null) SideEffect { reader.look() }
+    Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).mfpReaderFocus(reader)) {
         ClockAnnouncer(ui)
-        if (panel == MfpFooterPanel.Hidden) Unit else if (counting != null) {
-            SetClock(counting, s.exercises[s.current], onTogglePause = vm::toggleClock, onCancel = vm::cancelClock)
+        if (panel != MfpFooterPanel.Hidden) strip?.invoke()
+        // ex-dock: swap + the main action.
+        Row(
+            Modifier.fillMaxWidth().background(c.bgApp).drawBehind { drawLine(c.borderDefault, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
+                .navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = if (low) 6.dp else 12.dp, bottom = if (low) 6.dp else 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // In the free start of the dock, where it moves nothing when it comes and goes.
+            if (low && !typing && counting == null && rest != null && keep != null) {
+                Box(Modifier.weight(1f)) { MfpButton(keep, vm::keepRest, style = MfpButtonStyle.Outline) }
+            }
+            MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview && !SessionRules.replaced(s.exercises, s.current))
+            val skips = !ui.preview && counting == null && rest != null && !typing
+            // One button for every action, so that the screen reader stays on it when the rest starts (DIV-2414).
+            val (text, action) = when {
+                ui.preview -> stringResource(R.string.session_start_workout) to vm::startWorkout
+                counting != null -> stringResource(clockAction(counting)) to vm::nextOfClock
+                skips -> stringResource(R.string.session_skip_rest) to vm::skipRest
+                s.currentExercise == null -> stringResource(R.string.workouts_add_exercise) to { vm.openPicker(swap = false) }
+                s.allDone || s.currentExercise?.pendingSet == null && s.current == s.exercises.lastIndex -> stringResource(R.string.session_finish) to vm::openSummary
+                s.currentExercise?.pendingSet == null -> stringResource(R.string.session_next_exercise) to vm::goToPending
+                s.currentExercise?.timed == true && !typing -> {
+                    val start = if (s.currentExercise?.item?.timer == TimerMode.Countdown) R.string.session_start_countdown else R.string.session_start_stopwatch
+                    stringResource(start) to vm::startClock
+                }
+                else -> stringResource(R.string.session_log_set) to vm::logCurrent
+            }
+            val main = (if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp)).mfpTakesReaderFocus(readerTurn)
+            // A press that began on "Pular descanso" does nothing if the rest ends before the finger is up.
+            val now by rememberUpdatedState(text)
+            var pressed by remember { mutableStateOf<String?>(null) }
+            val press = Modifier.pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    pressed = now
+                    do { val event = awaitPointerEvent(PointerEventPass.Final) } while (event.changes.any { it.pressed })
+                    pressed = null
+                }
+            }
+            MfpButton(text, { if (pressed == null || pressed == text) action() }, main.then(press), style = if (skips) MfpButtonStyle.Secondary else MfpButtonStyle.Primary, large = true)
+        }
+    }
+}
+
+/**
+ * The rest, or the clock of a set done by time (RF-SAU-EXECUCAO-016): a panel over the main action, or a low strip on a
+ * phone on its side, where the full panel would take the place of the sets (DIV-2493).
+ */
+@Composable
+private fun Strip(ui: SessionScreenUi, vm: WorkoutSessionViewModel, reader: MfpReaderFocus, modifier: Modifier) {
+    val s = ui.session
+    val rest = s.rest
+    // RN-APP-TELA-003: with the keyboard open the rest is one line with its own "Pular", and the set can be logged.
+    val typing = mfpFooterPanel() != MfpFooterPanel.Full
+    val low = mfpLowWindow()
+    val keep = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) }
+    // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
+    val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
+    Box(modifier) {
+        if (counting != null) {
+            SetClock(counting, s.exercises[s.current], onTogglePause = vm::toggleClock, onCancel = vm::cancelClock, low = low)
         } else if (rest != null) {
             val left = rest.remainingSeconds(ui.now)
             MfpRestTimer(
@@ -564,15 +774,20 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 paused = rest.paused != null,
                 pauseText = stringResource(if (rest.paused != null) R.string.session_resume else R.string.session_pause),
                 onTogglePause = vm::toggleRest,
-                keepText = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) },
+                keepText = keep.takeIf { !low },
                 onKeep = vm::keepRest,
                 oneLine = typing,
                 skipText = stringResource(R.string.session_skip_rest_short),
                 skipLabel = stringResource(R.string.session_skip_rest),
                 onSkip = vm::skipRest,
+                low = low,
             )
         } else if (s.restDone != null) {
             val r = s.restDone
+            // The keyboard that closes only changes the form of the panel: the end is not announced again (DIV-2414).
+            var form by remember(r) { mutableStateOf(typing) }
+            var told by remember(r) { mutableStateOf(false) }
+            if (form != typing) { form = typing; told = true }
             MfpRestTimer(
                 label = stringResource(R.string.session_rest_done),
                 time = restClock(0),
@@ -581,37 +796,17 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 next = nextSetText(ui, r.exerciseIndex, r.setIndex)?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_set_n, (r.setIndex ?: 0) + 1), it) },
                 done = true,
                 oneLine = typing,
+                low = low,
+                takesReaderFocus = reader.inside && !typing && !told,
+                announces = !told,
             )
-        }
-        // ex-dock: swap + the main action.
-        Row(
-            Modifier.fillMaxWidth().background(c.bgApp).drawBehind { drawLine(c.borderDefault, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
-                .navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview && !SessionRules.replaced(s.exercises, s.current))
-            val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
-            when {
-                ui.preview -> MfpButton(stringResource(R.string.session_start_workout), vm::startWorkout, main, large = true)
-                counting != null -> MfpButton(stringResource(clockAction(counting)), vm::nextOfClock, main, large = true)
-                rest != null && !typing -> MfpButton(stringResource(R.string.session_skip_rest), vm::skipRest, main, style = MfpButtonStyle.Secondary, large = true)
-                s.currentExercise == null -> MfpButton(stringResource(R.string.workouts_add_exercise), { vm.openPicker(swap = false) }, main, large = true)
-                s.allDone || s.currentExercise?.pendingSet == null && s.current == s.exercises.lastIndex -> MfpButton(stringResource(R.string.session_finish), vm::openSummary, main, large = true)
-                s.currentExercise?.pendingSet == null -> MfpButton(stringResource(R.string.session_next_exercise), vm::goToPending, main, large = true)
-                s.currentExercise?.timed == true && !typing -> {
-                    val start = if (s.currentExercise?.item?.timer == TimerMode.Countdown) R.string.session_start_countdown else R.string.session_start_stopwatch
-                    MfpButton(stringResource(start), vm::startClock, main, large = true)
-                }
-                else -> MfpButton(stringResource(R.string.session_log_set), vm::logCurrent, main, large = true)
-            }
         }
     }
 }
 
 /** The panel of a set done by time, in the place of the rest (RF-SAU-EXECUCAO-016). */
 @Composable
-private fun SetClock(x: TimerReading, e: SessionExercise, onTogglePause: () -> Unit, onCancel: () -> Unit) {
+private fun SetClock(x: TimerReading, e: SessionExercise, onTogglePause: () -> Unit, onCancel: () -> Unit, low: Boolean) {
     val timer = x.timer
     val counting = x.phase == TimerPhase.Run
     val paused = timer.paused != null
@@ -646,6 +841,7 @@ private fun SetClock(x: TimerReading, e: SessionExercise, onTogglePause: () -> U
         onTogglePause = onTogglePause,
         cancelText = stringResource(R.string.common_cancel),
         onCancel = onCancel,
+        low = low,
     )
 }
 
@@ -674,6 +870,24 @@ private fun clockNews(x: TimerReading): String {
 }
 
 private const val LAST_SECONDS = 10
+private const val KEYBOARD_LOG_MILLIS = 2_000L
+private const val KEYBOARD_SETTLE_MILLIS = 500L
+private const val KEYBOARD_LOOK_MILLIS = 100L
+
+/** How many times the reader is taken from the field back to the control that it was on when the keyboard closed. */
+private const val GIVE_BACKS = 2
+
+/** The control the screen reader was on and the field in use, while the keyboard was open. */
+private class BeforeClosing {
+    var control: Int? = null
+    var field: Int? = null
+}
+
+/** A keyboard that closed with [sets] done and the screen reader on [control]: null when it was on a key, on the [field] or nowhere. */
+private class KeyboardClosed(val sets: Int, val control: Int?, val field: Int?) {
+    /** The main action takes the screen reader: what it was on went away, or it was where the typing was. */
+    var takes by mutableStateOf(false)
+}
 
 /** "14 kg × 12" of the set after the rest ("6" for reps only, "30 s" of a time). */
 @Composable
@@ -810,7 +1024,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
             MfpButton(stringResource(R.string.common_done), vm::close, Modifier.fillMaxWidth())
         }
-        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(if (e != null) R.string.session_add_after else R.string.workouts_add_exercise), vm::close, scrolls = false) {
+        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(if (e != null) R.string.session_add_after else R.string.workouts_add_exercise), vm::close, scrolls = !o.searching) {
             val catalog = ui.catalog
             val v = catalog?.vocabulary
             val all = catalog?.exercises.orEmpty()
@@ -827,24 +1041,14 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                 if (current == null) emptyList() else ExerciseSearch.swapSuggestions(all, current, inWorkout).take(3)
             }
             if (list.isNotEmpty() && v != null) {
-                // Lazy: without a search the list is the whole library.
                 val shape = RoundedCornerShape(16.dp)
-                LazyColumn(Modifier.weight(1f, fill = false).fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
-                    itemsIndexed(list, key = { _, x -> x.id }) { i, x ->
-                        if (i > 0) HorizontalDivider(color = c.borderDefault)
-                        MfpListItem(
-                            title = x.name,
-                            meta = pickerMeta(x, v),
-                            divided = true,
-                            // ex-art at 44 dp: the glyph on the module tile, as the head of the screen.
-                            leading = {
-                                Box(Modifier.size(44.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-                                    Icon(exerciseGlyph(x.equipment, x.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
-                                }
-                            },
-                            onClick = { vm.pick(x) },
-                        )
-                    }
+                val box = Modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)
+                // Lazy in the search, whose list is the whole library. The suggestions, at most three, scroll with the sheet:
+                // on a phone on its side the text above them can take all of it (DIV-2632).
+                if (o.searching) {
+                    LazyColumn(Modifier.weight(1f, fill = false).then(box)) { itemsIndexed(list, key = { _, x -> x.id }) { i, x -> PickerRow(i, x, v) { vm.pick(x) } } }
+                } else {
+                    Column(box) { list.forEachIndexed { i, x -> PickerRow(i, x, v) { vm.pick(x) } } }
                 }
             }
             if (o.swap && !o.searching) MfpButton(stringResource(R.string.workouts_search_other), vm::searchOther, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, icon = MfpHealthGlyphs.Search)
@@ -869,6 +1073,25 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
         }
     }
+}
+
+/** One exercise of the in-session sheets, with the line that parts it from the one above. */
+@Composable
+private fun PickerRow(i: Int, x: Exercise, v: ExerciseVocabulary, onClick: () -> Unit) {
+    val c = MfpTheme.colors
+    if (i > 0) HorizontalDivider(color = c.borderDefault)
+    MfpListItem(
+        title = x.name,
+        meta = pickerMeta(x, v),
+        divided = true,
+        // ex-art at 44 dp: the glyph on the module tile, as the head of the screen.
+        leading = {
+            Box(Modifier.size(44.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+                Icon(exerciseGlyph(x.equipment, x.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
+            }
+        },
+        onClick = onClick,
+    )
 }
 
 /** "Costas · bíceps · cabo": primary muscles, up to two secondary muscles and the equipment (the lists of the in-session sheets). */

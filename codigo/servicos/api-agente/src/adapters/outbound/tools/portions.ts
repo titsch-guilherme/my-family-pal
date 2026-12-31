@@ -2,7 +2,8 @@ import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 import { foodAmountLabel, numberLabel, portionLabel, textOf } from './labels.ts';
-import { invalid, type Read, type Refusal } from './reads.ts';
+import { isNamed, mismatch } from './named.ts';
+import { ifFound, invalid, type Read, type Refusal } from './reads.ts';
 
 export interface Values {
   readonly kcal: number;
@@ -18,6 +19,7 @@ export interface Marked {
 }
 
 interface Food extends Marked {
+  readonly brand?: string | null;
   readonly state: 'solid' | 'liquid';
   readonly per100: Values;
   readonly measures: ReadonlyArray<{ readonly measureId?: string; readonly kind: string; readonly name?: string; readonly baseAmount: number }>;
@@ -48,15 +50,29 @@ export const macrosOf = ({ proteinG, carbsG, fatG }: Values, locale: Locale): st
   return textOf('recipes.macroLine', locale, { protein: grams(proteinG), carbs: grams(carbsG), fat: grams(fatG) });
 };
 
-const measureOf = ({ state, measures }: Food, measureId: string): { readonly name: string; readonly baseAmount: number } | undefined => {
-  const own = measures.find((each) => each.measureId === measureId);
-  if (own) return { name: own.name ?? own.kind, baseAmount: own.baseAmount };
-  const universal = UNIVERSAL_PORTIONS[measureId];
-  return universal?.unit === (state === 'liquid' ? 'mL' : 'g') ? { name: measureId, baseAmount: universal.baseAmount } : undefined;
+interface KnownMeasure {
+  readonly measureId: string;
+  readonly name: string;
+  readonly baseAmount: number;
+}
+
+type OwnMeasure = Food['measures'][number];
+
+/** As the searches say it: a slice or a unit has no name of its own. */
+const saidOf = ({ name, kind }: OwnMeasure): string => name ?? kind;
+
+/** The searches say the default measure only by its name, so the name is as good as the id. */
+const measureOf = ({ state, measures }: Food, asked: string): KnownMeasure | undefined => {
+  const own = measures.find((each) => each.measureId === asked) ?? measures.find((each) => each.measureId && saidOf(each) === asked);
+  if (own) return { measureId: own.measureId ?? asked, name: saidOf(own), baseAmount: own.baseAmount };
+  const universal = UNIVERSAL_PORTIONS[asked];
+  return universal?.unit === (state === 'liquid' ? 'mL' : 'g') ? { measureId: asked, name: asked, baseAmount: universal.baseAmount } : undefined;
 };
 
 interface AskedAmount {
   readonly foodId: string;
+  /** As the search returned it, when the model says it. */
+  readonly name?: string;
   readonly measureId?: string;
   readonly quantity?: number;
 }
@@ -65,14 +81,18 @@ interface MeasuredFood {
   readonly food: Food;
   /** "1 fatia (50 g)". */
   readonly portion: string;
+  /** In g or mL. */
+  readonly base: number;
   readonly values: Values;
   readonly chosen: { readonly measureId: string; readonly quantity: number };
 }
 
 /** An amount of a food of the catalogs, with the values the service will calculate. */
-export const measuredFood = async (read: Read, { foodId, measureId, quantity }: AskedAmount, context: ToolContext): Promise<MeasuredFood | Refusal> => {
+export const measuredFood = async (read: Read, { foodId, name, measureId, quantity }: AskedAmount, context: ToolContext): Promise<MeasuredFood | Refusal> => {
   if (measureId && quantity === undefined) return invalid('With a measure, the quantity is needed. Without both, the default measure of the food is used.');
-  const food = await read<Food>('nutrition', 'GetFood', { foodId });
+  const food = await ifFound(read<Food>('nutrition', 'GetFood', { foodId }));
+  if (!food) return invalid(`No food has the id ${JSON.stringify(foodId)}: use only ids that search_foods returned.`);
+  if (name !== undefined && !isNamed(`${food.name} ${food.brand ?? ''}`, name)) return invalid(mismatch(foodId, food.name, name));
   const plain = food.state === 'liquid' ? 'milliliter' : 'gram';
   const standard = food.defaultMeasureId;
   if (!measureId && !standard && quantity !== undefined) return invalid(`${JSON.stringify(food.name)} has no default measure: say in which one the quantity is.`);
@@ -80,7 +100,7 @@ export const measuredFood = async (read: Read, { foodId, measureId, quantity }: 
   const [chosen, amount] = [measureId ?? standard ?? plain, quantity ?? (standard ? 1 : 100)];
   const measure = measureOf(food, chosen);
   if (!measure) {
-    const known = [...food.measures.flatMap((each) => (each.measureId ? [each.measureId] : [])), plain];
+    const known = [...food.measures.flatMap((each) => (each.measureId ? [`${each.measureId} (${saidOf(each)})`] : [])), plain];
     return invalid(`${JSON.stringify(food.name)} does not have this measure. The ones it has: ${known.join(', ')}.`);
   }
   const base = amount * measure.baseAmount;
@@ -88,7 +108,8 @@ export const measuredFood = async (read: Read, { foodId, measureId, quantity }: 
   return {
     food,
     portion: chosen === plain ? portion : `${portion} (${foodAmountLabel(base, food.state === 'liquid' ? 'mL' : 'g', context)})`,
+    base,
     values: times(food.per100, base / 100),
-    chosen: { measureId: chosen, quantity: amount },
+    chosen: { measureId: measure.measureId, quantity: amount },
   };
 };

@@ -68,7 +68,6 @@ private let waist = MeasureKey.catalog("circumference-waist")
             await form.refresh()
             form.type = .bodyWeight
             form.next()
-            form.next()
             form.initialText = "190"
             form.targetText = "170"
             let target = try #require(form.targetValue)

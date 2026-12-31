@@ -6,6 +6,7 @@ import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
@@ -79,9 +80,16 @@ class HttpHomeGatewayTest {
     private fun <T> MfpResult<T>.ok(): T = (this as MfpResult.Success).value
 
     @Test fun `(RNF-CQRS-CONS-001) ADR-0078 the nutrition summary waits for the diary entry just written in Alimentação`() = runTest {
-        versions.record(listOf(AggregateVersion("entry/E-1", 1)))
+        versions.record(listOf(AggregateVersion(NutritionApi.OWN + "entry/E-1", 1)))
         gateway().nutritionSummary("F-1", period).ok()
         assertEquals(listOf("/api/nutrition/v1/queries/GetHomeNutritionSummary?date=2026-12-08&familyId=F-1&from=2026-09-08&versions=entry/E-1:1"), calls)
+    }
+
+    /** DIV-2112: an `entry` is a meal in one service and a measure in the other. */
+    @Test fun `(RNF-CQRS-CONS-001) ADR-0078 the health summary waits for the measure just written, not for the meal`() = runTest {
+        versions.record(listOf(AggregateVersion(NutritionApi.OWN + "entry/E-1", 1), AggregateVersion("entry/P-1", 3)))
+        gateway().healthSummary("F-1", period).ok()
+        assertEquals("entry/P-1:3", calls.single().substringAfter("versions="))
     }
 
     @Test fun `(RF-INI-PASSOS-001) C01 right after the family is created the Home waits for the account to have it`() = runTest {

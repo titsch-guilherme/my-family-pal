@@ -9,6 +9,8 @@ public struct DiaryRootView: View {
     let useCases: FoodsUseCases
     let changes: FoodsChanges
     let sectionNav: AnyView?
+    /// The shopping list over this section, with how to come back (RF-ALI-COMPRAS-008); nil hides its icon.
+    let shoppingList: ShoppingListScreen?
     let navigator: (any Navigator)?
     let onDepthChange: (Bool) -> Void
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
@@ -24,9 +26,9 @@ public struct DiaryRootView: View {
     @State private var restrictionsEdit: RestrictionsModel?
     @State private var snackbar = MfpSnackbarCenter()
 
-    public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil, shoppingList: ShoppingListScreen? = nil,
                 navigator: (any Navigator)? = nil, connectivity: (any ConnectivityMonitor)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
-        self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.navigator = navigator
+        self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.shoppingList = shoppingList; self.navigator = navigator
         self.onDepthChange = onDepthChange
         _flow = State(initialValue: flow)
         let model = DiaryModel(useCases: useCases, changes: changes)
@@ -80,7 +82,10 @@ public struct DiaryRootView: View {
     @ViewBuilder private var screen: some View {
         switch flow.screen {
         case nil:
-            DiaryDayView(model: model, sectionNav: sectionNav, snackbar: snackbar, navigator: navigator, onNavigate: { flow.push($0) })
+            DiaryDayView(model: model, sectionNav: sectionNav, snackbar: snackbar, navigator: navigator, onNavigate: { flow.push($0) },
+                         onList: shoppingList.map { _ in { flow.push(.shopping) } })
+        case .shopping:
+            shoppingList?({ flow.pop() })
         case .meal(let meal):
             MealDetailView(model: model, meal: meal, onBack: { flow.pop() }, onNavigate: { flow.push($0) })
         case .add, .logRecipe:

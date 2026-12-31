@@ -22,7 +22,7 @@ onFlowComplete:
 #   RF-ALI-DIARIO-003 · C04
 #   RF-ALI-DIARIO-004 · C03 e C04
 #   RF-ALI-DIARIO-012 · C02
-#   RF-ALI-DIARIO-017 · C01 e C02
+#   RF-ALI-DIARIO-017 · C01, C02, C03 e C04
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -382,6 +382,67 @@ onFlowComplete:
     env:
       LINHA: "Almoço"
       VALOR: "0"
+
+# Com intolerância à lactose, três itens com dois que têm leite: um aviso só, com os dois. "Cancelar" não grava e mantém as
+# escolhas; "Registrar" grava os três (DIARIO-017 C03 e C04).
+- runFlow: ../../subflows/marcar-intolerancia-a-lactose.yaml
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env:
+      BUSCA: "iogurte natural desnatado"
+      ALIMENTO: "Iogurte, natural, desnatado"
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env:
+      BUSCA: "iogurte grego natural desnatado"
+      ALIMENTO: "Iogurte, grego, natural, desnatado"
+- runFlow:
+    file: ../../subflows/escolher-na-busca.yaml
+    env:
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+- extendedWaitUntil:
+    visible: "Registrar 3 itens"
+    timeout: 15000
+- tapOn: "Registrar 3 itens"
+- extendedWaitUntil:
+    visible: "Atenção a 2 itens"
+    timeout: 20000
+- assertVisible:
+    text: "Contém leite: atenção à intolerância à lactose de Marina Teste"
+    below: "Iogurte, natural, desnatado"
+- assertVisible:
+    text: "Contém leite: atenção à intolerância à lactose de Marina Teste"
+    below: "Iogurte, grego, natural, desnatado"
+- assertVisible: "O aviso não impede: registrar os 3 itens mesmo assim\\?"
+- takeScreenshot: ${PLAT}-e2e-02-11-aviso-de-varios-itens
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    notVisible: "Atenção a 2 itens"
+    timeout: 10000
+- tapOn: "Registrar 3 itens"
+- extendedWaitUntil:
+    visible: "Atenção a 2 itens"
+    timeout: 20000
+- tapOn: "Registrar"
+# O que foi cancelado antes não entrou: são três, e não seis.
+- extendedWaitUntil:
+    visible: "3 itens registrados no lanche da noite\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- scrollUntilVisible:
+    element:
+      text: "Iogurte, grego, natural, desnatado"
+      below: "Lanche da noite"
+    direction: DOWN
 
 # Cadastrar a partir da busca: o app pergunta o quê e volta para a busca com o item novo na lista (DIARIO-003 C04).
 - runFlow:

@@ -390,6 +390,29 @@ onFlowComplete:
     element: "600 kg"
     direction: UP
 
+# Com todas as séries feitas, "Salvar treino" salvaria na hora. Deslizar para a direita por cima dele, com o dedo saindo da
+# tela ainda sobre o botão, só volta ao treino (EXECUCAO-007 C05, DIV-2445).
+- assertVisible: "Salvar treino"
+- waitForAnimationToEnd
+- swipe:
+    start: "35%,91%"
+    end: "75%,91%"
+    duration: 400
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 5000
+# O resumo também tem a barra de páginas: espera ele sair da tela antes de tocar nela.
+- extendedWaitUntil:
+    notVisible: "Treino concluído"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 10000
+- assertVisible: "600 kg"
+- waitForAnimationToEnd
+
 # Salvar com as cargas de hoje como alvo: o treino passa a ter 20 kg na rosca e a série a mais da Barra fixa
 # (EXECUCAO-008 C03); voltar depois de salvar não reabre a execução nem o resumo (EXECUCAO-008 C06).
 # No iPhone o rodapé com "Salvar treino" fica por cima do fim da lista: centraliza as opções antes de tocar nelas.
@@ -401,7 +424,8 @@ onFlowComplete:
     element: "Usar as cargas de hoje como alvo"
     direction: DOWN
     centerElement: true
-- tapOn: "Atualizar o treino com essas mudanças"
+# A linha de apoio diz o que vai ao treino, também só o descanso (DIV-2610); o iPhone lê o título e a linha num rótulo só.
+- tapOn: "Atualizar o treino com essas mudanças.*Rosca direta · Descanso 1:45"
 - tapOn: "Usar as cargas de hoje como alvo"
 - tapOn: "Salvar treino"
 - extendedWaitUntil:
@@ -453,6 +477,23 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "DESCANSO"
     timeout: 10000
+- tapOn: "Exercício 2 de 2: Barra fixa"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 5000
+# Deslizar para a direita por cima de "Pular exercício" volta ao exercício anterior e não pula nenhum (DIV-2445).
+- assertVisible: "Pular exercício"
+- waitForAnimationToEnd
+- swipe:
+    start: "33%,43%"
+    end: "62%,43%"
+    duration: 400
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2( · .*)?"
+    timeout: 5000
+- waitForAnimationToEnd
+- assertVisible: "Exercício 1 de 2( · .*)?"
+- assertNotVisible: ".*\\(pulado\\)"
 - tapOn: "Exercício 2 de 2: Barra fixa"
 - extendedWaitUntil:
     visible: "Exercício 2 de 2( · .*)?"

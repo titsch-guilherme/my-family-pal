@@ -346,7 +346,9 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     is FoodsNotice.Logged -> FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)).let { meal ->
         if (notice.name != null) context.getString(R.string.add_food_logged_one, notice.name, meal) else context.getString(R.string.add_food_logged_count, notice.count.toString(), meal)
     }
-    is FoodsNotice.Copied -> context.getString(R.string.diary_copied_count, notice.count.toString(), FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)))
+    is FoodsNotice.Copied -> FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)).let { meal ->
+        if (notice.count == 1) context.getString(R.string.diary_copied_count_one, meal) else context.getString(R.string.diary_copied_count, notice.count.toString(), meal)
+    }
     FoodsNotice.Offline -> context.getString(R.string.data_offline_action)
 }
 

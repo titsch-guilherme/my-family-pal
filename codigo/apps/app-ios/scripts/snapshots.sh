@@ -5,8 +5,8 @@
 #
 # Roda as suítes *SnapshotTests dos pacotes de features (padrão: Family, Account, Workouts, Goals; o módulo 02 passa Foods, Recipes e Menu) com `xcodebuild test`, grava as imagens
 # ios-<id do roteiro>-<tamanho>[-escuro].png em <pasta_saida> e um JUnit em <junit_saida> com os nomes dos testes
-# (que citam os RFs). Simulador: $MFP_IOS_DEVICE (nome ou UDID); senão, o primeiro iPhone ligado; senão, o primeiro
-# iPhone disponível. Use o simulador em português (Brasil). $MFP_SNAPSHOT_PACKAGES (ex.: "Workouts Goals") limita os
+# (que citam os RFs). Simulador: $MFP_IOS_DEVICE (nome ou UDID); senão, um iPhone em português, ligado ou disponível, que
+# não seja o iPhone Duo; senão, o script para com erro. Use o simulador em português (Brasil). $MFP_SNAPSHOT_PACKAGES (ex.: "Workouts Goals") limita os
 # pacotes; $MFP_SNAPSHOT_ONLY (ex.: "WorkoutsSnapshotTests/plano") limita os testes de um pacote.
 # O pacote "App" roda as capturas da moldura do app (MyFamilyPalMockTests, hospedado pelo app Mock; módulo 00) e os testes
 # de interface com toque, teclado e folhas do sistema (MyFamilyPalMockUITests). O pacote "Core" roda no simulador os testes do
@@ -20,18 +20,23 @@ RAIZ=$(cd "$(dirname "$0")/.." && pwd)
 
 DEVICE=${MFP_IOS_DEVICE:-}
 if [ -z "$DEVICE" ]; then
-  DEVICE=$(xcrun simctl list devices booted -j | python3 -I -c '
-import json, sys
-ds = [d for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"].startswith("iPhone") and "Duo" not in d["name"]]
-print(ds[0]["udid"] if ds else "")')
-fi
-if [ -z "$DEVICE" ]; then
+  # Only an iPhone in Portuguese, and never the iPhone Duo: in another language the captures mix the two languages.
   DEVICE=$(xcrun simctl list devices available -j | python3 -I -c '
-import json, sys
-ds = [d for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"].startswith("iPhone")]
-print(ds[-1]["udid"] if ds else "")')
+import json, os, plistlib, sys
+
+def portuguese(d):
+    path = os.path.join(d["dataPath"], "Library/Preferences/.GlobalPreferences.plist")
+    if not os.path.exists(path):
+        return False
+    with open(path, "rb") as f:
+        return (plistlib.load(f).get("AppleLanguages") or [""])[0].startswith("pt")
+
+ds = [d for r in json.load(sys.stdin)["devices"].values() for d in r
+      if d["name"].startswith("iPhone") and "Duo" not in d["name"] and portuguese(d)]
+booted = [d for d in ds if d["state"] == "Booted"]
+print(booted[0]["udid"] if booted else ds[-1]["udid"] if ds else "")')
 fi
-[ -n "$DEVICE" ] || { echo "nenhum simulador de iPhone encontrado" >&2; exit 1; }
+[ -n "$DEVICE" ] || { echo "nenhum iPhone em português encontrado: informe o simulador em MFP_IOS_DEVICE (nome ou UDID)" >&2; exit 1; }
 case "$DEVICE" in
   *-*-*-*-*) DEST="id=$DEVICE" ;;
   *) DEST="platform=iOS Simulator,name=$DEVICE" ;;

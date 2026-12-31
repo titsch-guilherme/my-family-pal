@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -188,7 +189,7 @@ private fun ListBody(s: RecipesListViewModel.State, onOpen: (String) -> Unit, on
 internal fun summaryNote(r: RecipeSummary): String {
     val res = LocalContext.current.resources
     return listOfNotNull(
-        r.servings?.let { stringResource(R.string.recipes_servings_count, it.toString()) },
+        r.servings?.let { RecipesFormat.servings(res, it) },
         r.prepMinutes?.let { RecipesFormat.prepText(res, it) },
         stringResource(R.string.nutrition_kcal_per_serving, RecipesFormat.kcal(r.perServing.kcal)),
     ).joinToString(" · ")
@@ -263,9 +264,9 @@ internal fun RecipeDetailScreen(
 ) {
     val navigator = LocalMfpNavigator.current
     val res = LocalContext.current.resources
-    var sheet by remember { mutableStateOf(false) }
-    var confirmDelete by remember { mutableStateOf(false) }
-    var ingredient by remember { mutableStateOf<RecipeIngredient?>(null) }
+    var sheet by retain { mutableStateOf(false) }
+    var confirmDelete by retain { mutableStateOf(false) }
+    var ingredient by retain { mutableStateOf<RecipeIngredient?>(null) }
     val c = (state as? Load.Ready)?.value
     val moreLabel = stringResource(R.string.nutrition_more_actions)
     val log = { c?.let { navigator.navigate(MfpRoute.DiaryAdd("", "", "", it.recipe.recipeId)) } }
@@ -386,7 +387,7 @@ private fun DetailBody(context: RecipesContext, r: RecipeDetail, restrictions: M
     }
     CaloriePanel(r.perServing, stringResource(R.string.recipes_yields_short, r.servings.toString()))
     val facts = listOfNotNull(
-        stringResource(R.string.recipes_servings_count, r.servings.toString()),
+        RecipesFormat.servings(res, r.servings),
         r.prepMinutes?.let { RecipesFormat.prepText(res, it) },
         r.meals.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.recipes_meals_line, RecipesFormat.mealsText(res, it)) },
     ).joinToString(" · ")

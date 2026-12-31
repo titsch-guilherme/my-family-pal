@@ -63,6 +63,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Semana sem cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio001Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Semana sem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio001Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Semana sem cardápio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-001.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Virada do dia | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Virada do dia | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C03 Virada do dia | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 

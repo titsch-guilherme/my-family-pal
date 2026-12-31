@@ -12,8 +12,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,6 +43,7 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFieldPlace
 import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
@@ -47,6 +51,8 @@ import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpFieldPlace
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -61,6 +67,7 @@ import com.myfamilypal.feature.foods.domain.PercentSplit
 import com.myfamilypal.feature.foods.domain.Targets
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import com.myfamilypal.feature.foods.domain.TargetsOrigin
+import kotlinx.coroutines.launch
 
 // Meta nutricional (RF-ALI-MACRO-001 to -005, -008, -009, -011; prototype MetaNutricional) and Dieta e alergias
 // (RF-ALI-RESTRICAO-001 to -003; prototype Restricoes). "Calcular uma meta sugerida" (RF-ALI-MACRO-010) has its own
@@ -147,7 +154,7 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
     val kept by viewModel.keptStale.collectAsStateWithLifecycle()
-    var removeOpen by remember { mutableStateOf(false) }
+    var removeOpen by retain { mutableStateOf(false) }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     // Who left the family with the dialog open gave place to the user: it would remove the wrong target (DIV-2148).
@@ -229,7 +236,7 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
                 if (s.dependent) RemoveRow { removeOpen = true }
             }
         }
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
     }
     if (removeOpen) {
         MfpDialog(
@@ -307,6 +314,9 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
     var pp by rememberSaveable { mutableStateOf(startSplit.protein.toString()) }
     var pf by rememberSaveable { mutableStateOf(startSplit.fat.toString()) }
     var tried by rememberSaveable { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    val kcalPlace = remember { MfpFieldPlace() }
+    val scope = rememberCoroutineScope()
 
     val c = parseWhole(gc)
     val p = parseWhole(gp)
@@ -337,11 +347,17 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
 
     fun save() {
         tried = true
+        attempt++
         val input = if (!percentMode) {
             if (!gramsOk || !anyMacro) return
             TargetsInput(false, null, p, c, f, origin = TargetsOrigin.Manual)
         } else {
-            if (!kcalOk || sum != 100 || fromPct == null) return
+            // The field that says so may be above what is on screen (DIV-2651).
+            if (!kcalOk) {
+                scope.launch { kcalPlace.show() }
+                return
+            }
+            if (sum != 100 || fromPct == null) return
             val origin = if (split == goalSplit) TargetsOrigin.DefaultSplit else TargetsOrigin.Manual
             TargetsInput(true, k, fromPct.second.toDouble(), fromPct.first.toDouble(), fromPct.third.toDouble(), split, origin)
         }
@@ -369,13 +385,14 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
                 MacroFields("g", gc, { gc = it }, gp, { gp = it }, gf, { gf = it })
                 // RN-ALI-MACRO-002: the derived calories show only when the three macros are set (DIV-325).
                 if (gramsOk && c != null && p != null && f != null) Note(stringResource(R.string.targets_total_kcal, DiaryFormat.kcal(gramsKcal)))
-                if (tried && !gramsOk) MfpBanner(stringResource(R.string.targets_grams_invalid), tone = MfpTone.Danger)
-                if (tried && gramsOk && !anyMacro) MfpBanner(stringResource(R.string.targets_macro_required), tone = MfpTone.Danger)
+                if (tried && !gramsOk) MfpBanner(stringResource(R.string.targets_grams_invalid), Modifier.mfpShowAtEach(attempt), tone = MfpTone.Danger)
+                if (tried && gramsOk && !anyMacro) MfpBanner(stringResource(R.string.targets_macro_required), Modifier.mfpShowAtEach(attempt), tone = MfpTone.Danger)
             } else {
                 MfpField(
                     label = stringResource(R.string.targets_kcal_per_day_field),
                     value = pk,
                     onValueChange = { pk = it },
+                    modifier = Modifier.mfpFieldPlace(kcalPlace),
                     kind = MfpFieldKind.Integer,
                     unit = "kcal",
                     error = if (tried && !kcalOk) stringResource(R.string.targets_kcal_invalid) else null,
@@ -399,7 +416,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
             if (s.dependent && !s.self) Note(stringResource(R.string.targets_dependent_no_suggestion))
             Note(stringResource(R.string.targets_health_notice))
         }
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
     }
 }
 
@@ -522,7 +539,7 @@ private fun RestrictionsEdit(
     ) { s ->
         RestrictionsBanner(s)
         content(s)
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
     }
 }
 

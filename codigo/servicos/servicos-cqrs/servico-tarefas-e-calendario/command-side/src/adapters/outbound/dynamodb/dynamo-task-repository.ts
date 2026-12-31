@@ -1,5 +1,5 @@
 import { TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
-import { copySks, familyPk, mainSk, type FamilyDirectory } from '@mfp/servico-tarefas-e-calendario-shared';
+import { copySks, DUE_REMINDERS_PK, dueReminderSk, familyPk, mainSk, type FamilyDirectory } from '@mfp/servico-tarefas-e-calendario-shared';
 import { DynamoTaskReader, itemOf, readDirectory, type DocumentClientLike } from '@mfp/servico-tarefas-e-calendario-shared/dynamodb';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import { ConcurrentUpdateError, type Commit, type MemberDirectory, type TaskRepository } from '../../../ports/task-repository.ts';
@@ -45,8 +45,16 @@ export class DynamoTaskRepository extends DynamoTaskReader implements TaskReposi
         ...(before ? copySks(before) : []).filter((sk) => !sks.includes(sk)).map((SK) => ({ Delete: { TableName, Key: { PK, SK } } })),
       ];
     });
+    const dues = change.puts.flatMap(({ doc, before }) => {
+      if (doc.kind !== 'REMINDERS') return [];
+      const [next, last] = [dueReminderSk(doc), before?.kind === 'REMINDERS' ? dueReminderSk(before) : undefined];
+      return [
+        ...(next ? [{ Put: { TableName, Item: { PK: DUE_REMINDERS_PK, SK: next, entity: 'ReminderDue', familyId, planId: doc.id } } }] : []),
+        ...(last && last !== next ? [{ Delete: { TableName, Key: { PK: DUE_REMINDERS_PK, SK: last } } }] : []),
+      ];
+    });
     const events = change.events.map((event) => ({ Put: { TableName, Item: toOutboxItem(toCloudEvent(event, meta), now) } }));
-    const request = {
+    const request = idempotency && {
       Put: {
         TableName,
         Item: idempotencyItem(idempotency),
@@ -55,11 +63,11 @@ export class DynamoTaskRepository extends DynamoTaskReader implements TaskReposi
       },
     };
     try {
-      await this.client.send(new TransactWriteCommand({ TransactItems: [request, ...mains, ...checks, ...copies, ...events] }));
+      await this.client.send(new TransactWriteCommand({ TransactItems: [...(request ? [request] : []), ...mains, ...checks, ...copies, ...dues, ...events] }));
     } catch (error) {
       if (isTransactionCanceled(error)) {
         const [first, ...rest] = error.CancellationReasons ?? [];
-        if (first?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
+        if (request && first?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
         // `TransactionConflict`: two transactions on the same item at the same moment, a concurrent change like any other.
         if ([first, ...rest].some((r) => r?.Code === 'ConditionalCheckFailed' || r?.Code === 'TransactionConflict')) throw new ConcurrentUpdateError();
       }

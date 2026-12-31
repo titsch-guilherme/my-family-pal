@@ -226,6 +226,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
         viewModelScope.launch {
+            showOpenSession()
             refresh(entering = true)
             val member = ui?.overview?.member?.id ?: return@launch
             when (val back = workouts.takeReturnToPlan(member)) {
@@ -235,6 +236,17 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             }
             workouts.takeChangedFromLibrary(member)?.let { showUpdated(it) }
         }
+    }
+
+    /**
+     * Back from the session, the plan on screen gets the "Treino em andamento" notice before the service is read again: the
+     * session is on the device, and a notice that came with the read pushed the list away from a tap (DIV-2412). One that
+     * ended goes with the read, so "Iniciar treino" does not offer again the workout just done.
+     */
+    private suspend fun showOpenSession() {
+        val shown = ui?.overview?.member?.id?.takeIf { memberId == null || it == memberId } ?: return
+        val open = workouts.openSession(shown) ?: return
+        edit { if (it.overview.member.id == shown) it.copy(overview = it.overview.copy(activeSession = open)) else it }
     }
 
     /** "Tentar de novo", for the same person. */
@@ -843,7 +855,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val SETTLE_WAITS = listOf(300L, 700L, 1000L, 2000L, 3000L, 3000L)
 
         /** "150" or "22,5" while editing (the field shows what the member types). */
-        fun plain(kg: Double): String = shownLoad(kg).let { v -> if (v % 1.0 == 0.0) v.toInt().toString() else v.toString().replace('.', ',') }
+        fun plain(kg: Double): String = typedLoad(kg)
 
         /** "18:00" or "7:30"; null when it is not a time of the day. */
         fun parseTime(text: String): LocalTime? {

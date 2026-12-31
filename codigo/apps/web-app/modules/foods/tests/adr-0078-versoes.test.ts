@@ -6,7 +6,7 @@ import { createHttpFoodsGateway } from '../src/adapters/outbound/http-foods-gate
 
 const versions = [{ aggregateId: 'food/a-1', version: 2 }];
 const answering = (body: object): HttpClient => ({ request: async <T>() => ({ status: 200, headers: new Headers(), data: body as T, correlationId: 'c' }) });
-const recorded = (http: HttpClient) => readYourWritesOf(http).readMany(() => true, async (pending) => pending);
+const recorded = (http: HttpClient) => readYourWritesOf(http, 'nutrition').readMany(() => true, async (pending) => pending);
 
 describe('[RF-APP-DADOS-006] ADR-0078 nos comandos do módulo foods no web', () => {
   it('[RF-APP-DADOS-006] guarda no cliente da API a versão que o comando devolveu', async () => {
@@ -47,7 +47,7 @@ describe('[RNF-CQRS-CONS-001] ADR-0078 nas leituras do módulo foods no web', ()
 
   it('[RNF-CQRS-CONS-001] o alimento lido depois de salvar leva a versão gravada e repete enquanto a projeção está atrás', async () => {
     const { http, queriesOf } = service(1);
-    readYourWritesOf(http).record([{ aggregateId: 'food/a-1', version: 3 }]);
+    readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'food/a-1', version: 3 }]);
     const gateway = createHttpFoodsGateway(http);
     const read = (async () => { await gateway.getFood('f-1', 'a-1'); })();
     await vi.runAllTimersAsync();
@@ -60,7 +60,7 @@ describe('[RNF-CQRS-CONS-001] ADR-0078 nas leituras do módulo foods no web', ()
 
   it('[RNF-CQRS-CONS-001] o diário lido depois de registrar leva a versão do registro', async () => {
     const { http, queriesOf } = service(1);
-    readYourWritesOf(http).record([{ aggregateId: 'entry/e-1', version: 1 }, { aggregateId: 'recipe/r-1', version: 2 }]);
+    readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'entry/e-1', version: 1 }, { aggregateId: 'recipe/r-1', version: 2 }]);
     const gateway = createHttpFoodsGateway(http);
     const read = (async () => { await gateway.getFoodDiary('f-1', 'm-1', '2026-12-24'); })();
     await vi.runAllTimersAsync();

@@ -252,7 +252,7 @@ private fun IngredientBar(s: MenuMealViewModel.State, i: FlexibleIngredient, us:
     val amount = portion.amounts[i.foodId] ?: 0.0
     val bar = Adjust.ingredientBar(i, portion.servings)
     val kcal = Adjust.ingredientValues(s.shown, i.foodId, amount)?.kcal
-    val members = s.context.members
+    val members = s.people
     fun amountOf(memberId: String) = s.portionFor(memberId).amounts[i.foodId] ?: 0.0
     // Who left the family is not named, and still counts in what the menu, and so the shopping list, asks for (DIV-2121).
     val away = i.members.filter { m -> members.none { it.memberId == m.memberId } }.sumOf { it.amount }

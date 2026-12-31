@@ -8,13 +8,13 @@ import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.FamilyMemberDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
-import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.CreationKeys
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
+import com.myfamilypal.core.networking.myContext
 import com.myfamilypal.feature.workouts.domain.CopyResult
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
@@ -133,7 +133,7 @@ class HttpHealthStore(
     }
 
     private suspend fun readContext(account: Kept): MfpResult<Context> {
-        val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
+        val me = when (val r = api.myContext(versions)) {
             is MfpResult.Failure -> return r
             is MfpResult.Success -> r.value.family ?: return MfpResult.Failure(MfpError.NotFound("no-family"))
         }
@@ -411,6 +411,7 @@ class HttpHealthStore(
             copiedFrom = copiedFrom,
             lastSessionOn = lastSessions[workoutId],
             updatedAt = updatedAt?.let(Instant::parse),
+            version = version,
         )
     }
 
@@ -461,7 +462,8 @@ class HttpHealthStore(
             if (exists) {
                 send("UpdateWorkout", buildJsonObject { put("familyId", familyId); put("workoutId", workout.id); workoutBody(workout) }).map {
                     lastSessions[workout.id] = workout.lastSessionOn
-                    workout.copy(exercises = workout.exercises.asRead(workout.id))
+                    // The version read before is not of this content; a session reads the workout again when it starts (DIV-2349).
+                    workout.copy(exercises = workout.exercises.asRead(workout.id), version = null)
                 }
             } else {
                 create(workout, null)
@@ -484,7 +486,7 @@ class HttpHealthStore(
                 val id = a.aggregateId ?: workout.id
                 knownWorkouts += id
                 lastSessions[id] = workout.lastSessionOn
-                workout.copy(id = id, exercises = workout.exercises.asRead(id))
+                workout.copy(id = id, exercises = workout.exercises.asRead(id), version = null)
             }
         }
 
@@ -798,6 +800,7 @@ internal data class WorkoutDto(
     val exercises: List<WorkoutExerciseDto> = emptyList(),
     val copiedFrom: String? = null,
     val updatedAt: String? = null,
+    val version: Int? = null,
 )
 
 @Serializable

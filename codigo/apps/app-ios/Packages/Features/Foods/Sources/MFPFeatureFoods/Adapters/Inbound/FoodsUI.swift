@@ -8,6 +8,8 @@ import SwiftUI
 /// Line icons of the Alimentos prototype (24x24, stroke 2).
 enum FoodGlyph {
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
+    /// Shopping cart, as the menu draws it (prototype Cardapio).
+    static let cart = "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01"
     static let edit = "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"
     static let measure = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"
     static let leaf = "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"
@@ -34,6 +36,8 @@ struct FoodsPage<Content: View, Dock: View>: View {
     var large = false
     var onBack: (() -> Void)?
     var onMore: (() -> Void)?
+    /// Opens the shopping list, which the four sections of Alimentação show (RF-ALI-COMPRAS-008).
+    var onList: (() -> Void)?
     var sectionNav: AnyView?
     var maxWidth: CGFloat = 720
     var spacing: CGFloat = MfpSpace.s4
@@ -49,11 +53,14 @@ struct FoodsPage<Content: View, Dock: View>: View {
         let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
         VStack(spacing: 0) {
             Group {
-                if let onMore {
+                if onMore != nil || onList != nil {
                     MfpTopBar(title, overline: overline ?? (large ? T.navNutrition : nil), large: large, backLabel: T.commonBack, onBack: onBack) {
-                        Button(action: onMore) { MfpStrokeIcon(FoodGlyph.more, size: 24, lineWidth: 2.5) }
-                            .buttonStyle(.mfpIcon())
-                            .accessibilityLabel(T.nutritionMoreActions)
+                        if let onList { MfpIconButton(T.shoppingTitle, glyph: FoodGlyph.cart, action: onList) }
+                        if let onMore {
+                            Button(action: onMore) { MfpStrokeIcon(FoodGlyph.more, size: 24, lineWidth: 2.5) }
+                                .buttonStyle(.mfpIcon())
+                                .accessibilityLabel(T.nutritionMoreActions)
+                        }
                     }
                 } else {
                     MfpTopBar(title, overline: overline ?? (large ? T.navNutrition : nil), large: large, backLabel: T.commonBack, onBack: onBack)
@@ -62,15 +69,18 @@ struct FoodsPage<Content: View, Dock: View>: View {
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
             ScrollView {
-                VStack(alignment: .leading, spacing: spacing) {
-                    if let sectionNav { sectionNav }
-                    content()
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: spacing) {
+                        if let sectionNav { sectionNav }
+                        content()
+                    }
+                    .frame(maxWidth: maxWidth, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, top)
+                    .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
+                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { dock() }
                 }
-                .frame(maxWidth: maxWidth, alignment: .leading)
-                .padding(.horizontal, margin)
-                .padding(.top, top)
-                .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
-                .frame(maxWidth: .infinity)
             }
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
@@ -82,7 +92,7 @@ struct FoodsPage<Content: View, Dock: View>: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock: with the bare EmptyView the ScrollView lost its height and
                 // the FAB and the snackbar, anchored to its bottom, went up to the top of the screen.
-                VStack(spacing: 0) { dock() }
+                VStack(spacing: 0) { MfpAction(.fixed) { dock() } }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
                         if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
@@ -96,10 +106,10 @@ struct FoodsPage<Content: View, Dock: View>: View {
 }
 
 extension FoodsPage where Dock == EmptyView {
-    init(title: String, overline: String? = nil, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+    init(title: String, overline: String? = nil, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, onList: (() -> Void)? = nil, sectionNav: AnyView? = nil,
          maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, fab: (label: String, action: () -> Void)? = nil,
          snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, overline: overline, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
+        self.init(title: title, overline: overline, large: large, onBack: onBack, onMore: onMore, onList: onList, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
                   fab: fab, snackbar: snackbar, content: content, dock: { EmptyView() })
     }
 }
@@ -336,7 +346,7 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .restrictionsSaved: T.restrictionsSaved
     case .logged(let count, let name, let meal):
         name.map { T.addFoodLoggedOne($0, Fmt.lower(DiaryFmt.mealName(meal))) } ?? T.addFoodLoggedCount(String(count), Fmt.lower(DiaryFmt.mealName(meal)))
-    case .copied(let count, let meal): T.diaryCopiedCount(String(count), Fmt.lower(DiaryFmt.mealName(meal)))
+    case .copied(let count, let meal): DiaryFmt.copied(count, to: meal)
     case .offline: T.dataOfflineAction
     }
 }

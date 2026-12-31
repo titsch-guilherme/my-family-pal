@@ -38,6 +38,7 @@ import kotlinx.serialization.json.JsonElement
 class HttpSavedSessionsTest {
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
     private var refusal: String? = null
+    private var changes = """"other":false"""
     private val sent = mutableListOf<JsonElement>()
 
     private fun engine() = MockEngine { request ->
@@ -52,7 +53,7 @@ class HttpSavedSessionsTest {
                   {"exerciseId":"fam-1","exerciseName":"Remada no banco","kind":"max_session_volume","value":380,"unit":"kg","sessionId":"s-9","achievedAt":"2026-12-08T12:50:00Z"}],
                 "exercises":[{"exerciseId":"fam-1","exerciseName":"Remada no banco","restSeconds":60,"supersetGroup":null,
                   "sets":[{"setIndex":1,"reps":10,"loadKg":20,"completedAt":"2026-12-08T12:20:00Z"},{"setIndex":0,"reps":10,"loadKg":18,"completedAt":"2026-12-08T12:10:00Z"},{"setIndex":2,"reps":10}]}],
-                "workoutChanges":{"swaps":[{"from":"Remada curvada com barra","to":"Remada no banco"}],"rests":[{"exerciseName":"Remada no banco","restSeconds":60}],"supersets":[],"other":false,"loadsDiffer":true}}""",
+                "workoutChanges":{"swaps":[{"from":"Remada curvada com barra","to":"Remada no banco"}],"rests":[{"exerciseName":"Remada no banco","restSeconds":60}],"supersets":[],$changes,"loadsDiffer":true}}""",
                 HttpStatusCode.OK, json,
             )
             "UpdateWorkoutFromSession" -> {
@@ -86,6 +87,18 @@ class HttpSavedSessionsTest {
         assertEquals(listOf(SessionChanges.Rest("Remada no banco", 60)), s.changes!!.rests)
         assertTrue(s.loadsDiffer)
         assertFalse(s.canSaveAsWorkout)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-017) C09 Linhas do que muda no treino salvo - lidas do servico`() = runTest {
+        // An answer from before the fields says only that there is more.
+        changes = """"other":true"""
+        assertEquals(SessionChanges(listOf(SessionChanges.Swap("Remada curvada com barra", "Remada no banco")), listOf(SessionChanges.Rest("Remada no banco", 60)), emptyList(), regrouped = false, other = true), open().changes)
+        changes = """"added":["Prancha"],"setCounts":[{"exerciseName":"Pullover com halter","setCount":5}],"supersetsUndone":[["Rosca direta","Rosca martelo"]],"reordered":true,"other":true"""
+        val c = open().changes!!
+        assertEquals(listOf("Prancha") to listOf(SessionChanges.Sets("Pullover com halter", 5)), c.added to c.sets)
+        assertEquals(listOf(listOf("Rosca direta", "Rosca martelo")) to true, c.undone to c.reordered)
+        assertTrue(c.any && c.other)
     }
 
     @Test

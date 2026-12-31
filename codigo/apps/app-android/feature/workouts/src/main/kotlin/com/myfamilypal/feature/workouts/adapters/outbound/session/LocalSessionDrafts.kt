@@ -72,19 +72,21 @@ private data class DraftDto(
     val member: MemberDto? = null,
     val pausedMs: Long = 0, val pausedAt: Long? = null, val regrouped: Boolean = false,
     val timer: TimerDto? = null,
+    val workoutVersion: Int? = null,
+    val supersetsBefore: List<List<String>>? = null,
 ) {
     constructor(s: WorkoutSession) : this(
         s.id, s.memberId, s.loggedBy, s.workoutId, s.workoutName, s.startedAt.toEpochMilli(), s.lastActivityAt.toEpochMilli(),
         s.exercises.map(::ExerciseDto), s.current, s.rest?.let(::RestDto), s.restDone?.let(::RestDto), s.note,
         s.member?.let { MemberDto(it.name, it.tone, it.dependent) },
-        s.pausedMillis, s.pausedAt?.toEpochMilli(), s.regrouped, s.timer?.let(::TimerDto),
+        s.pausedMillis, s.pausedAt?.toEpochMilli(), s.regrouped, s.timer?.let(::TimerDto), s.workoutVersion, s.supersetsBefore,
     )
 
     fun toDomain() = WorkoutSession(
         id, memberId, loggedBy, workoutId, workoutName, Instant.ofEpochMilli(startedAt), Instant.ofEpochMilli(lastActivityAt),
         exercises.map { it.toDomain() }, current, rest?.toDomain(), restDone?.toDomain(), timer?.toDomain(), note,
         member?.let { SessionMember(it.name, it.tone, it.dependent) },
-        pausedMs, pausedAt?.let(Instant::ofEpochMilli), regrouped,
+        pausedMs, pausedAt?.let(Instant::ofEpochMilli), regrouped, workoutVersion, supersetsBefore,
     )
 }
 
@@ -130,6 +132,7 @@ private data class ExerciseDto(
     val item: ItemDto, val sets: List<SetDto>, val origin: String, val swappedFrom: String?, val skipped: Boolean,
     val note: String?, val lastNote: String?, val last: LastDto?,
     val setsChanged: Boolean = false, val restChanged: Boolean = false, val placeId: String? = null, val swappedFromId: String? = null,
+    val workoutSets: Int? = null,
 ) {
     constructor(e: SessionExercise) : this(
         ItemDto(
@@ -139,7 +142,7 @@ private data class ExerciseDto(
         e.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds, it.done, it.record, it.completedAt?.toEpochMilli()) },
         e.origin.name, e.swappedFrom, e.skipped, e.note, e.lastNote,
         e.last?.let { l -> LastDto(l.sessionId, l.date.toString(), l.workoutName, l.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds) }, l.note) },
-        e.setsChanged, e.restChanged, e.placeId, e.swappedFromId,
+        e.setsChanged, e.restChanged, e.placeId, e.swappedFromId, e.workoutSets,
     )
 
     fun toDomain() = SessionExercise(
@@ -150,6 +153,6 @@ private data class ExerciseDto(
         sets = sets.map { SessionSet(it.reps, it.load, it.duration, it.done, it.record, it.at?.let(Instant::ofEpochMilli)) },
         origin = SessionOrigin.valueOf(origin), swappedFrom = swappedFrom, skipped = skipped, note = note, lastNote = lastNote,
         last = last?.let { l -> ExerciseSession(l.sessionId, LocalDate.parse(l.date), l.workoutName, l.sets.map { LoggedSet(it.reps, it.load, it.duration) }, l.note) },
-        setsChanged = setsChanged, restChanged = restChanged, placeId = placeId, swappedFromId = swappedFromId,
+        setsChanged = setsChanged, restChanged = restChanged, placeId = placeId, swappedFromId = swappedFromId, workoutSets = workoutSets,
     )
 }

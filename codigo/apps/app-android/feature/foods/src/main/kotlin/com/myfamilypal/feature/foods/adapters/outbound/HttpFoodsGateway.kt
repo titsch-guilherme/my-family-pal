@@ -35,7 +35,6 @@ import com.myfamilypal.core.contracts.LogPlannedMealBody
 import com.myfamilypal.core.contracts.MacrosDto
 import com.myfamilypal.core.contracts.MemberRefNutritionBody
 import com.myfamilypal.core.contracts.MemberTargetsDto
-import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.NewMeasureDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.PercentDto
@@ -63,6 +62,7 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
+import com.myfamilypal.core.networking.myContext
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.CompositeFoodInput
 import com.myfamilypal.feature.foods.domain.Composition
@@ -138,7 +138,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
 
 
     override suspend fun getContext(): MfpResult<FoodsContext?> {
-        val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
+        val me = when (val r = api.myContext(versions)) {
             is MfpResult.Success -> r.value
             is MfpResult.Failure -> return if (r.error is MfpError.NotFound) MfpResult.Success(null) else r
         }
@@ -500,7 +500,7 @@ private fun QuickItemDto.toDomain() = QuickItem(
     nutrients = nutrients.orEmpty(),
 )
 
-private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty(), ingredients.orEmpty().mapNotNull { it.toDomain() })
+private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty(), notForDiets.orEmpty(), ingredients.orEmpty().mapNotNull { it.toDomain() })
 
 /** An ingredient without its measure or amount in g or mL (from before they were kept) has nothing to adjust. */
 private fun RecipeIngredientDto.toDomain(): FoodIngredient? {

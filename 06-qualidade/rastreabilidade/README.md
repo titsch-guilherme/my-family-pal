@@ -3,7 +3,7 @@ id: QUAL-RASTREABILIDADE
 status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/08-tarefas-e-calendario, 01-requisitos-funcionais/09-onboarding, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Rastreabilidade
@@ -356,6 +356,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-CARDAPIO-018 | Acompanhar a geração do cardápio | and, ios, web | CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu | RNF-DESEMP-008 | ADR-0050, ADR-0080, ADR-0092 | R1 Cardapio |
 | RF-ALI-CARDAPIO-019 | Limpar o planejamento de um dia | and, ios, web, ali | limpar o dia (comando novo), CMD-UpdateMenuMeal, QRY-GetWeeklyMenu | RNF-DESEMP-001, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-020 | Descartar o cardápio da semana | and, ios, web, ali | descartar o cardápio (comando novo), QRY-GetWeeklyMenu | RNF-DESEMP-001, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
+| RF-ALI-CARDAPIO-021 | Montar uma refeição com vários alimentos | and, ios, web, ali | CMD-UpdateMenuMeal, CMD-GenerateWeeklyMenu, CMD-LogPlannedMeal, QRY-GetWeeklyMenu, QRY-PreviewMenuDay | RNF-DESEMP-001, RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0017, ADR-0050, ADR-0092, ADR-0096 | R1 Cardapio, AdicionarAlimento |
 
 #### Lista de compras (`lista-de-compras`)
 
@@ -393,6 +394,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | and, ios, web, ali | CMD-LogFood, QRY-ListRecentAndFavoriteItems | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 AdicionarAlimento |
 | RF-ALI-DIARIO-018 | Ver no diário os ingredientes de cada prato | and, ios, web, ali | CMD-LogFood, CMD-LogPlannedMeal, QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0092 | R1 Diario |
 | RF-ALI-DIARIO-019 | Ajustar os ingredientes ao registrar | and, ios, web, ali | CMD-LogFood, CMD-LogPlannedMeal, CMD-UpdateDiaryEntry | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0092 | R1 Diario, AdicionarAlimento |
+| RF-ALI-DIARIO-020 | Alterar os valores de um registro de calorias rápidas | and, ios, web, ali | CMD-UpdateDiaryEntry | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 Diario |
 
 #### Preferências e restrições (`preferencias-e-restricoes`)
 

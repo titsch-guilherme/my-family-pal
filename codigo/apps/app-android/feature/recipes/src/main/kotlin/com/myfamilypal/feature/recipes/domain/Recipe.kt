@@ -210,8 +210,9 @@ object RecipeRules {
         ingredients = r.ingredients,
     )
 
-    fun parseQuantity(text: String): Double? {
-        val n = typedNumber(text).toDoubleOrNull() ?: return null
-        return if (n > 0 && n <= 10000) round2(n) else null
-    }
+    /** A quantity typed with comma or point, above 0; the limit is of what is kept ([MAX_QUANTITY]). */
+    fun parseQuantity(text: String): Double? = typedNumber(text).toDoubleOrNull()?.takeIf { it > 0 }?.let(::round2)?.takeIf { it > 0 }
+
+    /** The most the service takes of an ingredient, as kept: grams and milliliters even when typed in ounces (CMD-CreateRecipe). */
+    const val MAX_QUANTITY = 10_000.0
 }

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-TAR-LEMBRETE-005
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes]
 afeta: [servico-notificacoes, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # RF-TAR-LEMBRETE-005 — Escolher quais lembretes receber
@@ -17,7 +17,7 @@ Requisito: [RF-TAR-LEMBRETE-005](../../../../01-requisitos-funcionais/08-tarefas
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-notificacoes` | [servico-notificacoes.md](servico-notificacoes.md) | a fazer | pronta |
+| `servico-notificacoes` | [servico-notificacoes.md](servico-notificacoes.md) | em implementação | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |

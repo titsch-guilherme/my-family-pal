@@ -1,5 +1,7 @@
 import type { ToolContext } from '../../../ports/tools.ts';
 import { isUniversalPortion, measureLabel, portionLabel, textOf, type Meal, type Measured } from './labels.ts';
+import type { PlanItem } from './menu-items.ts';
+import type { Values } from './portions.ts';
 import { NOT_FOUND, invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 
 type Args = Readonly<Record<string, unknown>>;
@@ -20,7 +22,7 @@ export interface DiaryEntry {
   readonly quantity?: number;
   readonly measureId?: string;
   readonly measureName?: string;
-  readonly values: { readonly kcal: number };
+  readonly values: Values;
 }
 
 export interface PlannedMeal {
@@ -28,6 +30,8 @@ export interface PlannedMeal {
   readonly recipeName: string;
   readonly portion: number;
   readonly kcal: number;
+  /** Of a meal with several: what the member would eat of each one (RN-ALI-CARDAPIO-026). */
+  readonly items?: ReadonlyArray<Pick<PlanItem, 'itemId' | 'name' | 'quantity' | 'serving'> & { readonly kcal: number }>;
 }
 
 export interface Diary {

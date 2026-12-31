@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
@@ -65,7 +66,7 @@ private fun SearchStep(search: FoodPicker.Search, title: String, picker: FoodPic
     FoodsFrame(title, snackbar, onBack = picker::back) {
         val placeholder = stringResource(R.string.foods_search_placeholder)
         MfpField(placeholder, search.text, picker::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
-        if (onBarcode != null) MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = onBarcode, Modifier.chipRows(), icon = FoodIcons.Barcode)
+        if (onBarcode != null) MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = onBarcode, Modifier.chipRows(), icon = FoodIcons.Barcode, action = true)
         when (val r = search.results) {
             null -> Unit
             Load.Loading -> FoodsLoading()
@@ -111,7 +112,7 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
     // A slice or a serving is the same in both units.
     OnUnitsChange(FoodUnits.us) { if (FoodUnits.plain(measure.measureId)) quantity = "" }
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-    val typed = DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, measure.measureId) }
+    val typed = DiaryFormat.parseQuantity(quantity, measure.measureId)
     val ingredient = typed?.let { CompositeRules.ingredient(food, measure, it) }
     val mainLabel = stringResource(R.string.common_main_action)
     FoodsFrame(
@@ -131,13 +132,15 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
         PickedFood(food.name, food.source, food.verified, FoodsFormat.basis(food.liquid), food.per100)
         if (error != null) MfpBanner(error, tone = MfpTone.Danger)
         if (duplicate) MfpBanner(stringResource(R.string.foods_duplicate_ingredient), tone = MfpTone.Danger)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val howMuch = stringResource(R.string.add_food_how_much)
+        val measureLabel = stringResource(R.string.nutrition_measure)
+        val options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, food.liquid) }
+        MfpShortFieldRow(howMuch to null, measureLabel to options.firstOrNull { it.first == measure.measureId }?.second, narrow = { short ->
             MfpField(
-                stringResource(R.string.add_food_how_much), quantity, { quantity = it }, Modifier.width(120.dp),
-                kind = MfpFieldKind.Decimal, error = if (tried && typed == null) stringResource(R.string.add_food_quantity_invalid) else null,
+                howMuch, quantity, { quantity = it }, short,
+                kind = MfpFieldKind.Decimal, error = if (tried && typed == null) stringResource(DiaryFormat.quantityError(quantity)) else null,
             )
-            PickerField(stringResource(R.string.nutrition_measure), measure.measureId, measures.map { it.measureId to DiaryFormat.measureOption(res, it, food.liquid) }, { measureId = it }, Modifier.weight(1f))
-        }
+        }, wide = { rest -> PickerField(measureLabel, measure.measureId, options, { measureId = it }, rest) })
         if (ingredient != null) {
             val v = ingredient.values
             Note(

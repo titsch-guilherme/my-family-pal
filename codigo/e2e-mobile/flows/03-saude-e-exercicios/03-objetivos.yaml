@@ -91,15 +91,6 @@ onFlowComplete:
           checked: true
           containsChild: "Peso corporal"
 - tapOn: "Continuar"
-# O iPhone mostra o passo 2 (a medida) também para o peso; o Android vai direto aos valores.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: "PASSO 2 DE 3.*"
-          timeout: 5000
-      - tapOn: "Continuar"
 - extendedWaitUntil:
     visible: "PASSO 3 DE 3.*"
     timeout: 5000
@@ -109,6 +100,7 @@ onFlowComplete:
     commands:
       - tapOn: "Valor de partida, kg"
       - inputText: "86"
+      - runFlow: ../../subflows/esperar-teclado.yaml
       - tapOn: "Alvo, kg"
       - inputText: "78"
 - runFlow:
@@ -189,8 +181,7 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
-      - tapOn:
-          point: "50%,63%"
+      - tapOn: "Peso, kg"
 - runFlow:
     when:
       platform: Android
@@ -260,8 +251,7 @@ onFlowComplete:
     commands:
       - tapOn: "Registrar peso"
       - waitForAnimationToEnd
-      - tapOn:
-          point: "50%,63%"
+      - tapOn: "Peso, kg"
       - eraseText: 10
       - inputText: "78,0"
       - waitForAnimationToEnd

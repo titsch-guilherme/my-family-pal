@@ -124,44 +124,20 @@ public struct MfpMiniAvatar: View {
 
 // MARK: - Sheet contained e busca
 
-/// Item de ação de uma folha: ícone de 24, título 16/500, meta 14 (56 pt; 64 com meta).
-public struct MfpSheetRow: View {
-    let glyph: String
-    let title: String
-    let meta: String?
-    let danger: Bool
-    let action: () -> Void
-    public init(glyph: String, title: String, meta: String? = nil, danger: Bool = false, action: @escaping () -> Void) {
-        self.glyph = glyph; self.title = title; self.meta = meta; self.danger = danger; self.action = action
-    }
-    public var body: some View {
-        Button(action: action) {
-            HStack(spacing: MfpSpace.s4) {
-                MfpStrokeIcon(glyph).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textSecondary)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
-                    if let meta { Text(meta).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary) }
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, MfpSpace.s6)
-            .frame(minHeight: meta == nil ? 56 : 64)
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 /// `mfp-field--leading` com o rótulo só para leitores de tela (busca).
 public struct MfpSearchField: View {
     let label: String
     @Binding var text: String
     let placeholder: String
+    let showsIcon: Bool
     @FocusState private var focused: Bool
-    public init(_ label: String, text: Binding<String>, placeholder: String) { self.label = label; _text = text; self.placeholder = placeholder }
+    /// `showsIcon: false`: a plain field under its own visible label.
+    public init(_ label: String, text: Binding<String>, placeholder: String, showsIcon: Bool = true) {
+        self.label = label; _text = text; self.placeholder = placeholder; self.showsIcon = showsIcon
+    }
     public var body: some View {
         HStack(spacing: MfpSpace.s2) {
-            MfpStrokeIcon(MfpGlyph.search, size: 20).foregroundStyle(MfpColor.textSecondary)
+            if showsIcon { MfpStrokeIcon(MfpGlyph.search, size: 20).foregroundStyle(MfpColor.textSecondary) }
             // mfp-field__input::placeholder: text-secondary, as MfpField.
             TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(MfpColor.textSecondary))
                 .font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
@@ -291,9 +267,11 @@ public struct MfpSetRow: View {
         /// The value is a time ("1:30"): the keyboard has the colon and a return key.
         let time: Bool
         let submitLabel: String
+        let reader: MfpReaderSpot.Focus?
         let onSubmit: () -> Void
         public init(load: Binding<String>?, reps: Binding<String>, focus: FocusState<MfpSetField?>.Binding, decimalReps: Bool = false, time: Bool = false,
-                    submitLabel: String, onSubmit: @escaping () -> Void) {
+                    submitLabel: String, reader: MfpReaderSpot.Focus? = nil, onSubmit: @escaping () -> Void) {
+            self.reader = reader
             self.load = load; self.reps = reps; self.focus = focus; self.decimalReps = decimalReps; self.time = time
             self.submitLabel = submitLabel; self.onSubmit = onSubmit
         }
@@ -324,7 +302,7 @@ public struct MfpSetRow: View {
 
     public var body: some View {
         HStack(spacing: 8) {
-            Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
+            Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).mfpSetColumn()
             HStack(spacing: 8) {
                 if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
                 cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
@@ -371,6 +349,7 @@ public struct MfpSetRow: View {
             if state == .current, let editor, let text = field == .load ? editor.load : editor.reps {
                 SetInput(text: text, field: field, focus: editor.focus, decimal: field == .load || editor.decimalReps, time: field == .reps && editor.time, label: label,
                          submitLabel: editor.submitLabel, onSubmit: editor.onSubmit)
+                    .mfpReader(editor.reader, at: .field)
             } else if state == .current, onCheck != nil {
                 Text(value).font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
@@ -391,6 +370,19 @@ public struct MfpSetRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+}
+
+/// The column of the number of the set, headed "Série": it grows with the text, or the word breaks at 200% (DIV-2416).
+private struct SetColumn: ViewModifier {
+    let width: CGFloat
+    /// The 12 pt of the header; the word takes 2.55 times it.
+    @ScaledMetric(relativeTo: .caption) private var header: CGFloat = 12
+    func body(content: Content) -> some View { content.frame(width: max(width, header * 2.6), alignment: .leading) }
+}
+
+extension View {
+    /// For the header and for the number of every row, so that they stay in line.
+    public func mfpSetColumn(_ width: CGFloat = 44) -> some View { modifier(SetColumn(width: width)) }
 }
 
 /// The fields of the current set row.
@@ -426,6 +418,22 @@ private struct SetInput: View {
     }
 }
 
+/// The parts of the workout that come and go by themselves, for the screen to know whether the focus of the screen reader is
+/// on one of them and to say where it goes next (DIV-2414).
+public enum MfpReaderSpot: Hashable, Sendable {
+    /// The main action, a field of the current set, and anything of the rest.
+    case action, field, rest
+    /// Another control, that the screen makes again in another place as the room changes.
+    case moved(String)
+    public typealias Focus = AccessibilityFocusState<MfpReaderSpot?>.Binding
+}
+
+public extension View {
+    @ViewBuilder func mfpReader(_ focus: MfpReaderSpot.Focus?, at spot: MfpReaderSpot) -> some View {
+        if let focus { accessibilityFocused(focus, equals: spot) } else { self }
+    }
+}
+
 // MARK: - RestTimer
 
 /// `mfp-rest-timer`: painel de descanso acima da ActionDock (marca), com −/+ e a trilha; `done` em `success`.
@@ -455,8 +463,10 @@ public struct MfpRestTimer: View {
     let paused: Bool
     /// `__actions`: "Pausar" ou "Retomar" e "Usar {tempo} sempre", embaixo da barra.
     let actions: [Adjust]
+    let reader: MfpReaderSpot.Focus?
     public init(title: String, time: String, next: String, progress: Double, done: Bool, minus: Adjust?, plus: Adjust?, accessibilityText: String,
-                oneLine: Bool = false, skip: Adjust? = nil, paused: Bool = false, actions: [Adjust] = []) {
+                oneLine: Bool = false, skip: Adjust? = nil, paused: Bool = false, actions: [Adjust] = [], reader: MfpReaderSpot.Focus? = nil) {
+        self.reader = reader
         self.oneLine = oneLine; self.skip = skip; self.paused = paused; self.actions = actions
         self.title = title; self.time = time; self.next = next; self.progress = progress; self.done = done
         self.minus = minus; self.plus = plus; self.accessibilityText = accessibilityText
@@ -467,8 +477,8 @@ public struct MfpRestTimer: View {
     private var line: some View {
         HStack(spacing: MfpSpace.s3) {
             HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) {
-                Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85)
-                Text(time).font(MfpFont.serif(24, .title2)).monospacedDigit()
+                Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85).mfpReader(reader, at: .rest)
+                Text(time).font(MfpFont.serif(24, .title2)).monospacedDigit().mfpReader(reader, at: .rest)
             }
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -489,10 +499,10 @@ public struct MfpRestTimer: View {
                 // __label 600 12/1.3, __time 600 48/1.05, __next 13/1.3 com 2 em cima.
                 VStack(spacing: 0) {
                     Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85)
-                        .mfpLineHeight(1.3, size: 12)
+                        .mfpLineHeight(1.3, size: 12).mfpReader(reader, at: .rest)
                     Text(time).font(MfpFont.serif(48, .largeTitle)).monospacedDigit().mfpLineHeight(1.05, size: 48, serif: true)
-                        .opacity(paused ? 0.7 : 1)
-                    Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpLineHeight(1.3, size: 13).padding(.top, 2)
+                        .opacity(paused ? 0.7 : 1).mfpReader(reader, at: .rest)
+                    Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpLineHeight(1.3, size: 13).padding(.top, 2).mfpReader(reader, at: .rest)
                 }
                 .frame(maxWidth: .infinity)
                 if !done, let plus { adjust(plus) } else { Color.clear.frame(width: 64, height: 1) }
@@ -514,8 +524,11 @@ public struct MfpRestTimer: View {
         .padding(MfpSpace.s4)
         .background(done ? MfpColor.successBg : MfpColor.bgBrand, in: UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20))  // radius-xl
         .shadow(color: .black.opacity(done ? 0 : 0.12), radius: 8, y: -2)
-        .accessibilityElement(children: .contain)
+        // With nothing left to tap, one stop that says it all: the screen reader goes to it at the end of the rest.
+        .accessibilityElement(children: done ? .ignore : .contain)
         .accessibilityLabel(accessibilityText)
+        .accessibilityValue(done ? next : "")
+        .mfpReader(done ? reader : nil, at: .rest)
     }
     /// `__action`: pílula de 48 com fundo branco a 16 %, 700 14 e ícone de 18.
     private func action(_ a: Adjust) -> some View {
@@ -530,6 +543,7 @@ public struct MfpRestTimer: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(a.label)
+        .mfpReader(reader, at: .rest)
     }
 
     private func adjust(_ a: Adjust, height: CGFloat = 48) -> some View {
@@ -541,6 +555,7 @@ public struct MfpRestTimer: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(a.label)
+        .mfpReader(reader, at: .rest)
     }
 }
 

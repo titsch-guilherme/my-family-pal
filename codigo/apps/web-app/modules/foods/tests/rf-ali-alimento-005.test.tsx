@@ -33,6 +33,27 @@ describe('RF-ALI-ALIMENTO-005 Cadastrar alimento próprio', () => {
     expect(h.calls.createFood).not.toHaveBeenCalled();
   });
 
+  it('[RF-ALI-ALIMENTO-005] a recusa do serviço vem para a vista em cada tentativa: o botão fica no fim do formulário (DIV-1163)', async () => {
+    const seen: string[] = [];
+    const before = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) {
+      seen.push(this.textContent ?? '');
+    };
+    try {
+      await renderFoods('/foods/new', { gateway: { createFood: () => Promise.reject(new Error('offline')) } });
+      await formReady();
+      type('Nome', 'Pão');
+      for (const label of ['Proteína', 'Carboidrato', 'Gordura']) type(label, '3');
+      for (const times of [1, 2]) {
+        await click('Salvar');
+        const text = (await screen.findByRole('alert')).textContent;
+        await waitFor(() => expect(seen.filter((s) => s === text)).toHaveLength(times));
+      }
+    } finally {
+      Element.prototype.scrollIntoView = before;
+    }
+  });
+
   it('[RF-ALI-ALIMENTO-005] C03 Valores impossíveis', async () => {
     const h = await renderFoods('/foods/new');
     await formReady();

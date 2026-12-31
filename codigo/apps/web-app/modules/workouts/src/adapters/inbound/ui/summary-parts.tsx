@@ -8,7 +8,7 @@ import { muscleName } from '../../../domain/exercises.ts';
 import { doneSets, isDone, perDumbbell, recordSets, roundHalf, setOneRm, setValues, weighted, type SessionChanges, type SessionExercise, type SessionSet, type SessionSummary } from '../../../domain/session.ts';
 import { timerModeOf, type Muscle } from '../../../domain/workouts.ts';
 import { Icon } from './session-icons.tsx';
-import { storedLoad, useLoadUnitChange } from './load-unit.ts';
+import { loadUnitLabel, storedLoad, useLoadUnitChange } from './load-unit.ts';
 import { formatKg, formatLoad, formatNumber, formatRest, listAnd, loadAccepted, parseNumber, repsAccepted } from './session-format.ts';
 import { parseSetTime, setTime } from './set-time.ts';
 import { t } from './texts.ts';
@@ -22,12 +22,18 @@ const muscleList = (muscles: ReadonlyArray<Muscle>) => listAnd(muscles.map((m) =
 export const praise = (name: string, { recordCount }: Pick<SessionSummary, 'recordCount'>): string =>
   recordCount > 0 ? t.summary.subtitle(name, recordCount === 1 ? t.summary.countRecordsOne(1) : t.summary.countRecords(recordCount)) : t.summary.subtitleNoRecords(name);
 
-/** What "Atualizar o treino" would take: each swap, each new rest and the supersets, one per line. */
-export const changeLinesOf = (changes: Pick<SessionChanges, 'swaps' | 'rests' | 'supersets'>, workoutName: string | null): string[] => [
+/** What "Atualizar o treino" would take, one line for each change (SAU-P-43). */
+export const changeLinesOf = (changes: SessionChanges, workoutName: string | null): string[] => [
   ...changes.swaps.map((x) => t.summary.updateWorkoutHelp(x.from, x.to, workoutName ?? '')),
+  ...changes.added.map((name) => t.summary.changeAdded(name, workoutName ?? '')),
+  ...changes.setCounts.map((x) => t.health.joinDot(x.name, setCountText(x.count))),
   ...changes.rests.map((x) => t.health.joinDot(x.name, t.session.restChip(formatRest(x.seconds)))),
   ...changes.supersets.map((names) => t.health.joinDot(t.workouts.superset, listAnd(names))),
+  ...changes.supersetsUndone.map((names) => t.summary.changeSupersetUndone(listAnd(names))),
+  ...(changes.reordered ? [t.summary.changeOrder] : []),
 ];
+
+const setCountText = (count: number): string => (count === 1 ? t.health.countSetsOne(1) : t.health.countSets(count));
 
 export function SummaryStats({ summary }: { readonly summary: SessionSummary }) {
   return (
@@ -70,7 +76,7 @@ export function ExerciseSets({ exercise, onCorrect, typed }: { readonly exercise
   const [editing, setEditing] = useState<number | null>(typed?.set ?? null);
   const records = recordSets(exercise);
   const count = doneSets(exercise);
-  const head = count === 1 ? t.health.countSetsOne(1) : t.health.countSets(count);
+  const head = setCountText(count);
   return (
     <section className="mfp-rs-ex">
       <h3>
@@ -175,7 +181,7 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
   };
   return (
     <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>
-      {weighted(exercise) ? <Field label={t.summary.setWeight(index + 1)} inputMode="decimal" enterKeyHint="done" value={load} onChange={(e) => setLoad(e.target.value)} /> : null}
+      {weighted(exercise) ? <Field label={t.health.joinDot(t.health.setN(index + 1), loadUnitLabel())} inputMode="decimal" enterKeyHint="done" value={load} onChange={(e) => setLoad(e.target.value)} /> : null}
       <Field label={timed ? t.session.timeColumn : t.health.colReps} inputMode={timed ? 'text' : 'numeric'} enterKeyHint="done" value={reps} onChange={(e) => setReps(e.target.value)} />
       <Button type="submit" disabled={!filled}>
         {t.summary.editDone}

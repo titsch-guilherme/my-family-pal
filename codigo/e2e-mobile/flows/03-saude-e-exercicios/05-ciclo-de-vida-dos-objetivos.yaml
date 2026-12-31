@@ -101,6 +101,10 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, cm"
 - inputText: "96"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, cm"
 - inputText: "86"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -172,20 +176,15 @@ onFlowComplete:
           text: "Peso corporal.*"
           checked: true
 - tapOn: "Continuar"
-# O iPhone mostra o passo 2 (a medida) também para o peso; o Android vai direto aos valores.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: "PASSO 2 DE 3.*"
-          timeout: 5000
-      - tapOn: "Continuar"
 - extendedWaitUntil:
     visible: "PASSO 3 DE 3.*"
     timeout: 5000
 - tapOn: "Valor de partida, kg"
 - inputText: "86"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, kg"
 - inputText: "78"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -206,6 +205,13 @@ onFlowComplete:
       - tapOn:
           text: "Prazo"
           index: 1
+      # O calendário abre abaixo do campo: numa tela menor, as últimas semanas ficam atrás de "Criar objetivo".
+      - waitForAnimationToEnd
+      - swipe:
+          start: "50%,45%"
+          end: "50%,15%"
+          duration: 600
+      - waitForAnimationToEnd
       - runFlow:
           file: ../../subflows/escolher-data-ios.yaml
           env:

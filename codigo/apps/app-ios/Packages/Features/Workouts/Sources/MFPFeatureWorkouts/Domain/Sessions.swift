@@ -121,11 +121,14 @@ public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
     public var regrouped: Bool?
     /// The clock of the set done by time that is running (RF-SAU-EXECUCAO-016); one at a time.
     public var timer: SetTimer?
+    /// Version of the workout the session copied (DIV-2349); `nil` in a free workout and in a session started by an older build.
+    public var workoutVersion: Int?
     public init(id: String, memberId: String, recordedBy: String, workoutId: String?, workoutName: String, startedAt: Date,
-                exercises: [SessionExercise], currentIndex: Int = 0) {
+                exercises: [SessionExercise], currentIndex: Int = 0, workoutVersion: Int? = nil) {
         self.id = id; self.memberId = memberId; self.recordedBy = recordedBy; self.workoutId = workoutId; self.workoutName = workoutName
         self.startedAt = startedAt; self.lastActivityAt = startedAt; self.endedAt = nil; self.currentIndex = currentIndex
         self.exercises = exercises; self.note = ""; self.rest = nil; self.state = .inProgress; self.synced = true
+        self.workoutVersion = workoutVersion
     }
 
     public var isFree: Bool { workoutId == nil }
@@ -165,7 +168,14 @@ public enum SessionRules {
             return ex
         }
         return WorkoutSession(id: id, memberId: memberId, recordedBy: recordedBy, workoutId: workout?.id,
-                              workoutName: workout?.name ?? freeName, startedAt: now, exercises: exercises)
+                              workoutName: workout?.name ?? freeName, startedAt: now, exercises: exercises, workoutVersion: workout?.version)
+    }
+
+    /// Someone edited the workout after the session copied it (RN-SAU-EXECUCAO-006). By version: the start is of the clock of
+    /// this device and the edit of the clock of the service (DIV-2349). The hours are left for when one of the two is missing.
+    public static func edited(_ workout: Workout, since s: WorkoutSession) -> Bool {
+        if let now = workout.version, let copied = s.workoutVersion { return now > copied }
+        return workout.updatedAt.map { $0 > s.startedAt } ?? false
     }
 
     /// Superset do exercício `index` (índices consecutivos), sem os trocados hoje que ficaram na sessão: esses estão fora
@@ -584,6 +594,24 @@ public enum SessionRules {
             let e = s.exercises[i]
             return !(i > 0 && s.exercises[i - 1].isReplaced) && !(e.skipped && e.swappedFrom != nil) && e.sets.count != item.sets.count
         }
+    }
+
+    /// What "Atualizar o treino" would take, as the summary lists it (RN-SAU-EXECUCAO-006): every swap, every new rest and the
+    /// supersets made today. What was swapped or added and then skipped does not go (DEC-566).
+    public static func changes(_ s: WorkoutSession, language: AppLanguage) -> SavedChanges {
+        let enters = s.exercises.filter { !$0.isReplaced && !($0.skipped && ($0.addedToday || $0.swappedFrom != nil)) }
+        func name(_ e: SessionExercise) -> String? {
+            e.isReplaced || e.skipped && e.addedToday ? nil : (e.skipped ? e.swappedFrom ?? e.exercise : e.exercise).name(language)
+        }
+        let swaps = enters.compactMap { e in e.swappedFrom.map { SavedChanges.Swap(from: $0.name(language), to: e.exercise.name(language)) } }
+        let rests = enters.filter { $0.restChanged == true }.map { SavedChanges.Rest(exercise: $0.exercise.name(language), seconds: $0.restSeconds) }
+        let supersets = s.regrouped != true ? [] : s.exercises.indices.compactMap { i -> [String]? in
+            let block = group(of: i, in: s)
+            guard block.first == i else { return nil }
+            let names = block.compactMap { name(s.exercises[$0]) }
+            return names.count > 1 ? names : nil
+        }
+        return SavedChanges(swaps: swaps, rests: rests, supersets: supersets)
     }
 
     /// A troca que "Atualizar o treino" leva: não a que foi pulada depois, que devolve o lugar ao do treino.

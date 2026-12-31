@@ -1,4 +1,5 @@
 // Single source of ports, names and registries of the local environment (ADR-0035).
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -49,8 +50,22 @@ export const OIDC_ISSUER_ID = 'mfp-local';
 export interface Subscription {
   /** Events whose `type` starts with this prefix are delivered to the consumer queue. */
   readonly eventTypePrefix: string;
-  /** Service whose projector consumes the queue. */
+  /** Service whose projector consumes the queue, or the consumer of one of its workers. */
   readonly consumer: string;
+}
+
+/** Function of the command side with a queue of its own. */
+export interface WorkerDefinition {
+  readonly consumer: string;
+  /** File of the command side that exports `handler`. */
+  readonly entry: string;
+  /** The handler is also called with an empty event at this interval, as the schedule does in AWS. */
+  readonly everySeconds?: number;
+  /** Variable of the command side with the queue, when something there writes to it. */
+  readonly queueVariable?: string;
+  readonly keyVariable?: string;
+  /** What the key is named after when two services share it; by default, the consumer. */
+  readonly keyOf?: string;
 }
 
 export interface ServiceDefinition {
@@ -59,6 +74,9 @@ export interface ServiceDefinition {
   readonly commandPort: number;
   readonly queryPort: number;
   readonly subscriptions: readonly Subscription[];
+  readonly workers?: readonly WorkerDefinition[];
+  /** The queries read the write table: the service has no projector. */
+  readonly singleTable?: boolean;
 }
 
 export const loadServices = (file = path.join(LOCAL_ROOT, 'config/services.json')): ServiceDefinition[] =>
@@ -108,6 +126,15 @@ export const deadLetterQueueName = (consumer: string): string => `${queueName(co
 export const servicePath = (service: string, side: 'command' | 'query'): string =>
   path.join(CODE_ROOT, 'servicos/servicos-cqrs', service, `${side}-side`);
 
+const workerVariables = ({ workers = [] }: ServiceDefinition, sqs: string): Record<string, string> =>
+  Object.fromEntries(
+    workers.flatMap(({ consumer, queueVariable, keyVariable, keyOf = consumer }) => [
+      ...(queueVariable ? [[queueVariable, `${sqs}/000000000000/${queueName(consumer)}`]] : []),
+      // In place of KMS: the same in every process and every run, and it protects nothing.
+      ...(keyVariable ? [[keyVariable, createHash('sha256').update(keyOf).digest('base64')]] : []),
+    ]),
+  );
+
 /** Environment of a service process in the full profile (ADR-0035 §1). */
 export const serviceEnv = (
   service: ServiceDefinition,
@@ -119,9 +146,10 @@ export const serviceEnv = (
     ...FAKE_AWS_ENV,
     SERVICE_ENV: 'local',
     STORE: 'dynamodb',
-    TABLE_NAME: tableName(service.name, side === 'command' ? 'write' : 'read'),
+    TABLE_NAME: tableName(service.name, side === 'command' || service.singleTable ? 'write' : 'read'),
     PORT: String((side === 'command' ? service.commandPort : service.queryPort) + portOffset(env)),
     AWS_ENDPOINT_URL_DYNAMODB: endpoints.dynamodb,
     AWS_ENDPOINT_URL_SQS: endpoints.sqs,
+    ...(side === 'command' ? workerVariables(service, endpoints.sqs) : {}),
   };
 };

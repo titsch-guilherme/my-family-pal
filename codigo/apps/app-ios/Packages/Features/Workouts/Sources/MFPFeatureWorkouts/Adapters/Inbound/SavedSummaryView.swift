@@ -33,14 +33,18 @@ public struct SavedSummaryView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .ready(let c):
                     ScrollView {
-                        VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840) }
-                            .frame(maxWidth: HealthPage.content, alignment: .leading)
-                            .padding(.horizontal, HealthPage.margin(sizeClass))
-                            .padding(.top, MfpSpace.s2)
-                            .padding(.bottom, model.offered ? 96 : MfpSpace.s6)
-                            .frame(maxWidth: .infinity)
+                        VStack(spacing: 0) {
+                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840) }
+                                .frame(maxWidth: HealthPage.content, alignment: .leading)
+                                .padding(.horizontal, HealthPage.margin(sizeClass))
+                                .padding(.top, MfpSpace.s2)
+                                .padding(.bottom, model.offered ? 96 : MfpSpace.s6)
+                                .frame(maxWidth: .infinity)
+                            MfpAction(.scrolls) { if model.offered { dock } }
+                        }
                     }
-                    .safeAreaInset(edge: .bottom, spacing: 0) { if model.offered { dock } }
+                    .mfpScrollsWithKeyboard()
+                    .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { if model.offered { dock } } }
                 }
             }
             .background(MfpColor.bgApp)
@@ -88,7 +92,7 @@ public struct SavedSummaryView: View {
                     MfpCheckbox(T.summarySaveAsNew, isOn: $model.saveAsNew, description: T.summarySaveAsNewHelp)
                     if model.saveAsNew { MfpField(T.workoutsWorkoutName, text: $model.newWorkoutName, maxLength: 60) }
                 } else {
-                    if model.offersUpdate { MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: Self.lines(s)) }
+                    if model.offersUpdate { MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: s.changes.flatMap { Self.lines($0, workoutName: s.workoutName) }) }
                     if model.offersLoads { MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads) }
                 }
             }
@@ -98,9 +102,8 @@ public struct SavedSummaryView: View {
     }
 
     /// Uma linha por mudança com nome: trocas, descansos e supersets.
-    static func lines(_ s: SavedSession) -> String? {
-        guard let c = s.changes else { return nil }
-        let all = c.swaps.map { T.summaryUpdateWorkoutHelp($0.from, $0.to, s.workoutName ?? "") }
+    static func lines(_ c: SavedChanges, workoutName: String?) -> String? {
+        let all = c.swaps.map { T.summaryUpdateWorkoutHelp($0.from, $0.to, workoutName ?? "") }
             + c.rests.map { T.healthJoinDot($0.exercise, T.sessionRestChip(Fmt.clock($0.seconds))) }
             + c.supersets.map { T.healthJoinDot(T.workoutsSuperset, Fmt.list($0)) }
         return all.isEmpty ? nil : all.joined(separator: "\n")
