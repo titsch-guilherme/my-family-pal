@@ -56,7 +56,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Páginas nos dois idiomas | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-idioma.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Páginas nos dois idiomas | land | unitário | `codigo/apps/landing-page/tests/rf-lnd-idioma.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Páginas nos dois idiomas | land | mockado (React em jsdom) | `codigo/apps/landing-page/tests/rf-lnd-idioma.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Páginas nos dois idiomas | land | screenshot | `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/roteiro-de-captura.json` | Local (Playwright, Chromium) | E2 | passou |
 | C02 Atributo de idioma | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-idioma.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Nome e logotipo | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-idioma.test.tsx` | Local (Vitest) | E2 | passou |
 
@@ -67,7 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
-| E2 | 2026-12-31 | `7408d21679` | Local (Vitest e Chromium) | passou | branch `claude/divergencias-abertas-web-17987219596979`; landing-page 184, web-consent 13, web-navigation 86; 6 capturas comparadas, todas em 99,9%; anexos em `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/_local/` |
+| E2 | 2026-12-31 | `7408d21679` | Local (Vitest e Chromium) | passou | [PR 1088](https://github.com/titsch-guilherme/my-family-pal/pull/1088); landing-page 184, web-consent 13, web-navigation 86; 6 capturas comparadas, todas em 99,9%; anexos em `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/_local/` |
 
 ## 3. RNF verificados junto
 
