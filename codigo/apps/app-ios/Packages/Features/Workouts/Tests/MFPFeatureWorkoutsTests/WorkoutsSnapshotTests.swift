@@ -106,11 +106,11 @@ import UIKit
         return f
     }
 
-    private func gravarSessao(_ id: String, _ w: World, _ f: WorkoutsFlow, prepare: (SessionModel) async -> Void = { _ in }) async throws {
+    private func gravarSessao(_ id: String, _ w: World, _ f: WorkoutsFlow, deitado: Bool = false, prepare: (SessionModel) async -> Void = { _ in }) async throws {
         let m = SessionModel(useCases: w.uc, flow: f)
         await m.loadMembers()
         await prepare(m)
-        try await Captura.gravar(id) { SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {}) }
+        try await Captura.gravar(id, deitado: deitado) { SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {}) }
     }
 
     // MARK: TreinosPlano
@@ -346,8 +346,8 @@ import UIKit
         return (m, training)
     }
 
-    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil) async throws {
-        try await Captura.gravar(id) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
+    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil, deitado: Bool = false) async throws {
+        try await Captura.gravar(id, deitado: deitado) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-TREINO-003] biblioteca-exercicios-lista")
@@ -357,6 +357,21 @@ import UIKit
             m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
         }
         try await gravarBiblioteca("biblioteca-exercicios-lista", m, t)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C08 biblioteca-exercicios-busca-deitada")
+    func bibliotecaBuscaDeitada() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "remada") { m in
+            m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
+        }
+        // The picture has no keyboard: the app is told that one took the 200 points of the prototype.
+        #expect(!MfpKeyboard.shared.isOpen)
+        NotificationCenter.default.post(name: UIResponder.keyboardWillChangeFrameNotification, object: nil,
+                                        userInfo: [UIResponder.keyboardFrameEndUserInfoKey: CGRect(x: 0, y: 160, width: 800, height: 200)])
+        defer { NotificationCenter.default.post(name: UIResponder.keyboardWillHideNotification, object: nil) }
+        #expect(MfpKeyboard.shared.isOpen)
+        try await gravarBiblioteca("biblioteca-exercicios-busca-deitada", m, t, deitado: true)
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
@@ -513,6 +528,12 @@ import UIKit
     func execucaoDescanso() async throws {
         let w = await World()
         try await gravarSessao("execucao-treino-descanso", w, try await sessaoPullover(w, logFirst: true))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C13 execucao-treino-deitado")
+    func execucaoDeitado() async throws {
+        let w = await World()
+        try await gravarSessao("execucao-treino-deitado", w, try await sessaoPullover(w, logFirst: true), deitado: true)
     }
 
     @Test("[RF-SAU-EXERCICIO-006] C03 execucao-treino-primeira-vez")
@@ -806,7 +827,7 @@ import UIKit
 
     /// Puxar 1 inteiro (58 min, 21 séries, 6.748 kg), com a remada curvada trocada só hoje pela remada baixa no cabo (50 kg)
     /// e recordes no Pullover (14 × 14) e na barra fixa (7 repetições).
-    private func resumo(_ w: World, done: Int = 7, empty: Bool = false) async throws -> SummaryModel {
+    private func resumo(_ w: World, done: Int = 7, empty: Bool = false, varias: Bool = false) async throws -> SummaryModel {
         w.clock.advance(-58 * 60)
         var s = try await w.start("w-pull1")
         w.clock.advance(58 * 60)
@@ -827,6 +848,16 @@ import UIKit
                 }
             }
         }
+        if varias {
+            // As the web: two more sets of the pullover, and "Prancha" added at the end.
+            for i in 3..<5 {
+                SessionRules.addSet(&s, exercise: 3)
+                _ = SessionRules.logSet(&s, exercise: 3, set: i, value: LoggedSet(loadKg: 14, reps: 12), at: w.clock.now)
+            }
+            SessionRules.go(&s, to: s.exercises.count - 1)
+            SessionRules.addExercise(&s, ex("plank"), id: "added", history: [])
+            for i in s.exercises[7].sets.indices { _ = SessionRules.logSet(&s, exercise: 7, set: i, at: w.clock.now) }
+        }
         s.rest = nil
         s.endedAt = w.clock.now
         let f = flow(w)
@@ -846,6 +877,12 @@ import UIKit
     func resumoResumo() async throws {
         let w = await World()
         try await gravarResumo("resumo-treino-resumo", try await resumo(w))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C08 resumo-treino-varias-mudancas")
+    func resumoVariasMudancas() async throws {
+        let w = await World()
+        try await gravarResumo("resumo-treino-varias-mudancas", try await resumo(w, varias: true))
     }
 
     @Test("[RF-SAU-EXECUCAO-007] resumo-treino-por-fazer")
@@ -1083,15 +1120,17 @@ enum Captura {
     ]
 
     /// `largo`: a tela em `expanded` quando ali ela é outra, já com o rail ao lado (não usado em Treinos).
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil,
-                                tamanhos: [Tamanho] = Tamanho.allCases, @ViewBuilder _ tela: () -> V) async throws {
+    /// `deitado`: o celular deitado do protótipo, 800 x 360, gravado como `compact`.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil, deitado: Bool = false,
+                                tamanhos todos: [Tamanho] = Tamanho.allCases, @ViewBuilder _ tela: () -> V) async throws {
+        let tamanhos = deitado ? [Tamanho.compact] : todos
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in tamanhos {
             for escuro in [false, true] {
                 let traits = UITraitCollection { t in
                     t.horizontalSizeClass = tamanho == .compact ? .compact : .regular
-                    t.verticalSizeClass = .regular
+                    t.verticalSizeClass = deitado ? .compact : .regular
                     t.userInterfaceIdiom = tamanho == .compact ? .phone : .pad
                     t.userInterfaceStyle = escuro ? .dark : .light
                     t.displayScale = 2
@@ -1123,7 +1162,7 @@ enum Captura {
                     .environment(\.locale, Locale(identifier: "pt_BR"))
                     .environment(\.mfpDialogHost, host)
                 let vc = UIHostingController(rootView: raiz)
-                let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
+                let config = ViewImageConfig(safeArea: tamanho.safeArea, size: deitado ? CGSize(width: 800, height: 360) : tamanho.tela, traits: traits)
                 // A primeira renderização de cada teste pega a tela no meio da entrada (snackbar, folha): renderiza uma
                 // vez para aquecer e grava a segunda.
                 var imagem = UIImage()
