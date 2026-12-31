@@ -40,6 +40,9 @@ on:
       - 05-design/design-system/componentes/mfp-components.css
       - 05-design/marca/logotipo/**
       - 01-requisitos-funcionais/_artefatos/**
+      # Not the text catalog: what ships reads the files generated from it, which are in the folders above (DEC-2680). Keep
+      # this after the line it narrows: the last pattern that matches a file wins.
+      - '!01-requisitos-funcionais/_artefatos/catalogo-de-textos/**'
       - codigo/apps/app-android/core/designsystem/**/MfpColorTokens.kt
       - codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Tokens.swift
       # Terms version of the native apps, compared by rf-lnd-legal-003.test.ts of the identity service.
