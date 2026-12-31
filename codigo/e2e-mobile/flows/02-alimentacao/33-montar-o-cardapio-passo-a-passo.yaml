@@ -127,9 +127,21 @@ onFlowComplete:
     visible: "Gerar"
     timeout: 15000
 - tapOn: "Gerar"
-- extendedWaitUntil:
-    visible: "Gerando o cardápio|Cardápio pronto|\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
-    timeout: 10000
+# No Android a espera pode acabar antes de o Maestro ler a tela: o rascunho pronto também vale.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto|\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+          timeout: 10000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto"
+          timeout: 10000
 - extendedWaitUntil:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
     timeout: 60000
@@ -494,9 +506,20 @@ onFlowComplete:
     element: "Completar com o app"
     direction: UP
 - tapOn: "Completar com o app"
-- extendedWaitUntil:
-    visible: "Gerando o cardápio|Cardápio pronto|Ver agora|Sua semana"
-    timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto|Ver agora|Sua semana"
+          timeout: 10000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto|Ver agora"
+          timeout: 10000
 - extendedWaitUntil:
     visible: "Ver agora|Sua semana"
     timeout: 60000
