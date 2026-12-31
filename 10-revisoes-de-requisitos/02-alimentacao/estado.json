@@ -2480,14 +2480,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "74b6c3596a8db819"
+        },
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c48280f379e6c414"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r37",
+      "rodada": "2026-12-31-r39",
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "74b6c3596a8db819"
+      "hash": "c48280f379e6c414"
     },
     "RF:RF-ALI-DIARIO-001": {
       "tipo": "RF",
@@ -4749,19 +4757,27 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "aebc955c4f175a2c"
+        },
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db6d6e6a5c0e8f76"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r36",
-      "data": "2026-12-28",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "aebc955c4f175a2c",
+      "hash": "db6d6e6a5c0e8f76",
       "rfs_hash": {
         "RF-ALI-COMPRAS-008": "cd6f9cf96b09d227",
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "7a9c0055559205b7",
-        "RF-ALI-DIARIO-006": "13863d4de74887ee",
+        "RF-ALI-DIARIO-006": "2f2fe303afb8cb7f",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
         "RF-ALI-DIARIO-010": "3aca8777c2475d20",
         "RF-ALI-DIARIO-011": "ba6a39ea256501c8",
@@ -4772,6 +4788,7 @@
         "RF-ALI-DIARIO-016": "126bb8ad8a43f6f1",
         "RF-ALI-DIARIO-018": "4fac8f9ea30dd113",
         "RF-ALI-DIARIO-019": "f0ad398aadaaed71",
+        "RF-ALI-DIARIO-020": "2d6a586a732a260c",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
       }
     },
@@ -10625,6 +10642,83 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "d2b8b11e58ce9fd4"
+    },
+    "PQ:ALI-P-85": {
+      "tipo": "PQ",
+      "id": "ALI-P-85",
+      "titulo": "Em calorias rápidas, o que o app faz quando os **macros digitados dariam mais calorias** do que as informadas?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "66048540507f77b9"
+        },
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r39",
+          "divergencias": [
+            "DIV-2720"
+          ],
+          "hash": "ea57c42be9cc7bf1",
+          "hash_anterior": "66048540507f77b9",
+          "feedback": "correção mecânica (DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r39); DIV-2720"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ea57c42be9cc7bf1"
+    },
+    "RF:RF-ALI-DIARIO-020": {
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-020",
+      "titulo": "Alterar os valores de um registro de calorias rápidas",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2d6a586a732a260c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2d6a586a732a260c"
+    },
+    "CT:RF-ALI-DIARIO-020": {
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-020 · casos de teste",
+      "titulo": "Alterar os valores de um registro de calorias rápidas",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "03b63f6dbc289716"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "03b63f6dbc289716"
     }
   },
   "rodadas": [
@@ -11081,6 +11175,20 @@
       "aprovados": 21,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-31-r39",
+      "gerada_em": "2026-12-31T15:46:14",
+      "itens": 353,
+      "registrada_em": "2026-12-31T15:46:32",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-31T15:46:32",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-31 15:45 UTC (\"Aprovado\")"
+      }
     }
   ],
   "auditorias": [
@@ -11249,6 +11357,27 @@
         "FLUXO": 3,
         "COMP": 32,
         "ADR": 15
+      }
+    },
+    {
+      "data": "2026-12-31",
+      "gerado_em": "2026-12-31T15:46:36",
+      "total_rf": 100,
+      "prontos": 100,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-31-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 71,
+        "RF": 100,
+        "CAP": 7,
+        "ART": 7,
+        "CT": 100,
+        "TELA": 8,
+        "FLUXO": 3,
+        "COMP": 35,
+        "ADR": 18
       }
     }
   ]
