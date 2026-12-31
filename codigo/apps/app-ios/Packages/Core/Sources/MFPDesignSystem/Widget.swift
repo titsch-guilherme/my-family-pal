@@ -224,12 +224,25 @@ public struct MfpWidgetHead<Face: View, End: View>: View {
     public var body: some View {
         if look.circle {
             VStack(spacing: 2) { badge; text }
-        } else {
-            HStack(spacing: MfpSpace.s2) {
-                badge
-                text.frame(maxWidth: .infinity, alignment: .leading)
-                end
+        } else if typeSize > .large && End.self != EmptyView.self {
+            // With large text, an end that would squeeze the title goes below it, as in the list item (DIV-2640).
+            ViewThatFits(in: .horizontal) {
+                row
+                HStack(spacing: MfpSpace.s2) {
+                    badge
+                    VStack(alignment: .leading, spacing: MfpSpace.s1) { text; end }.frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
+        } else {
+            row
+        }
+    }
+
+    private var row: some View {
+        HStack(spacing: MfpSpace.s2) {
+            badge
+            text.frame(maxWidth: .infinity, alignment: .leading)
+            end
         }
     }
 
@@ -433,6 +446,7 @@ public struct MfpWidgetList: View {
                 HStack(spacing: MfpSpace.s1) {
                     let (bg, fg) = MfpAvatar.colors(item.tone)
                     Text(MfpAvatar.initial(item.name)).font(sans(10, .bold)).foregroundStyle(fg)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)  // as in MfpAvatar
                         .frame(width: 22, height: 22).background(bg, in: .circle).accessibilityHidden(true)
                     Text(item.name).font(sans(12)).foregroundStyle(MfpColor.textPrimary)
                     Text(item.state).font(sans(12, item.done ? .medium : .regular)).foregroundStyle(item.done ? MfpColor.successFg : MfpColor.textSecondary)

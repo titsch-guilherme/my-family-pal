@@ -904,6 +904,13 @@ public struct MfpTabs: View {
         self.label = label; self.options = options; self.selected = selected; self.onSelect = onSelect
     }
     public var body: some View {
+        // The tab just chosen comes whole into view when the row scrolls.
+        ScrollViewReader { proxy in
+            row.onChange(of: selected) { withAnimation { proxy.scrollTo(selected) } }
+        }
+    }
+
+    private var row: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 4) {
                 ForEach(Array(options.enumerated()), id: \.offset) { i, text in

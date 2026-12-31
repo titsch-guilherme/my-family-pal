@@ -34,10 +34,11 @@ struct LargeTextLayoutTests {
     @Test func labelsThatDoNotFitBecomeTabs() {
         func control(_ options: [String]) -> some View { MfpSegmentedControl("Passos", options: options, selected: 0, inline: true) { _ in } }
         func tabs(_ options: [String]) -> some View { MfpTabs("Passos", options: options, selected: 0) { _ in } }
-        let guide = ["Família", "Alimentação", "Saúde"], size = DynamicTypeSize.accessibility3
+        // At this size the segments are taller than the tabs; at smaller ones both can be 48 pt.
+        let guide = ["Família", "Alimentação", "Saúde"], size = DynamicTypeSize.accessibility5
         #expect(height(control(guide), size) == height(tabs(guide), size))
-        // Short labels still fit, and the segments keep 4 pt around them.
-        #expect(height(control(["A", "B"]), size) != height(tabs(["A", "B"]), size))
+        // Short labels still fit, so they stay segments.
+        #expect(height(control(["A", "B"]), size) > height(tabs(["A", "B"]), size))
         #expect(height(control(guide), .large) == 48)
     }
 
@@ -47,6 +48,15 @@ struct LargeTextLayoutTests {
         // Two lines and three.
         #expect(height(head(long), width: 170, .accessibility3) > height(head(short), width: 170, .accessibility3) + 10)
         #expect(height(head(long), width: 110, .large) == height(head(short), width: 110, .large))
+    }
+
+    @Test func anEndThatSqueezesTheTitleOfAWidgetGoesBelowIt() {
+        func head(_ size: DynamicTypeSize, end: Bool) -> CGFloat {
+            end ? height(MfpWidgetHead("Cardápio da semana", icon: .stroke("M0 0")) { MfpBadge("Rascunho", tone: .warning) }, width: 254, size)
+                : height(MfpWidgetHead("Cardápio da semana", icon: .stroke("M0 0")), width: 254, size)
+        }
+        #expect(head(.accessibility3, end: true) > head(.accessibility3, end: false) + 20)
+        #expect(head(.large, end: true) < head(.large, end: false) + 20)
     }
 
     // MARK: "Dispensar" in the header of the guide

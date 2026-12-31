@@ -7,15 +7,24 @@ atualizado: 2026-12-31
 ---
 # 2026-12-31: conferência do iPhone com letra grande
 
-Continua `2026-12-31-letra-grande-no-inicio-do-iphone.md` (PR 1080). Nada desta lista foi conferido ainda.
+Continua `2026-12-31-letra-grande-no-inicio-do-iphone.md` (PR 1080).
 
 ## No simulador
 
-- iPad mini e iPad de 13 polegadas em 200%, em pé e deitado: Início, Família, Preferências e "Personalizar navegação".
-- iPhone deitado em 200%, nas mesmas telas.
-- Letra máxima (AX5): Início e Família.
-- Árvore de acessibilidade, a que o VoiceOver lê: o texto de cada linha uma vez só (as palavras escondidas que medem o item de lista não podem aparecer), e a ordem título, "Dispensar" e passos no guia.
-- `DIV-2393`: imagens do app em 200% para a rodada do 07 e as abas do guia já com o conserto.
+Conferido no iPhone 18 Pro Max simulado, com o app Mock:
+
+- Início em pé e deitado, em 200%: abas do guia e "Semana de treinos" inteiras; o que falta está na `DIV-2393`.
+- Letra máxima (AX5): Início em pé e deitado e Família em pé e deitada (só o topo da lista). As iniciais saíam do círculo.
+- Árvore de acessibilidade em 200%: cada texto aparece uma vez, na ordem título, "Dispensar", abas e passos; em Família, cada membro é lido de uma vez. As palavras escondidas que medem o item de lista não aparecem.
+- Diário do módulo 02 cortado em 200%: `DIV-2394`.
+
+Falta conferir:
+
+- iPad mini e iPad de 13 polegadas em 200%: a ferramenta espera a permissão de uso desses simuladores no Mac.
+- Preferências e "Personalizar navegação" em 200%, deitado.
+- Se o leitor de tela alcança cada aba do guia: a ferramenta mostra a área de rolagem "Primeiros passos" sem os botões, e faz o mesmo com "De quem são os dados" no Diário. Um teste de interface resolve a dúvida.
+- A aba escolhida inteira na tela e a inicial dentro do círculo, depois do próximo build.
+- O número do selo cobre parte do ícone de Família na barra em 200%.
 
 ## Só num iPhone de verdade
 
@@ -26,5 +35,5 @@ Continua `2026-12-31-letra-grande-no-inicio-do-iphone.md` (PR 1080). Nada desta 
 
 ## DIV-2393
 
-- O desenho aprovado já resolve as abas do guia (README do SegmentedControl) e o título do widget quadrado (README do Widget): conserto escrito em `MfpSegmentedControl` e `MfpWidgetHead`, com testes, sem compilar.
+- O desenho aprovado já resolve as abas do guia (README do SegmentedControl) e o título do widget quadrado (README do Widget): conserto escrito em `MfpSegmentedControl` e `MfpWidgetHead`, com testes (suíte do simulador: 66 passaram, 0 falharam).
 - Para o Guilherme decidir na rodada do 07: refeições de "Cardápio de hoje", a arte do canto e os círculos.
