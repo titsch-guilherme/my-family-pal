@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { FakeDynamo } from '../../shared/tests/fake-dynamo.ts';
 import { DynamoIdempotencyStore } from '../src/adapters/outbound/dynamodb/dynamo-idempotency-store.ts';
 import { DynamoMemberDirectory, DynamoTaskRepository } from '../src/adapters/outbound/dynamodb/dynamo-task-repository.ts';
+import { DynamoReminderPlans } from '../src/adapters/outbound/dynamodb/dynamo-reminder-plans.ts';
+import { SYSTEM, systemMeta } from '../src/application/system.ts';
+import { Work } from '../src/domain/work.ts';
 import { buildApp } from '../src/main/app.ts';
 import { createLocalContainer } from '../src/main/local.ts';
 import { ConcurrentUpdateError } from '../src/ports/task-repository.ts';
@@ -141,5 +144,27 @@ describe('DynamoDB adapters of the command side', () => {
     await expect(commit()).rejects.toThrow('canceled');
     await commit();
     await expect(commit()).rejects.toBeInstanceOf(DuplicateRequestError);
+  });
+
+  it('finds the reminders that went off in any family, and moves the entry of a plan with it', async () => {
+    const t = await setup();
+    const plans = new DynamoReminderPlans(t.db, WRITE);
+    const commit = async (nextAt: string | null) => {
+      const before = await t.repo.get(FAMILY, 'REMINDERS', 'task~T1');
+      const work = new Work({ now: new Date(), newId: () => 'E' }, DIRECTORY, SYSTEM, before ? [before] : []);
+      work.put({ kind: 'REMINDERS', id: 'task~T1', waiting: [], nextAt });
+      await t.repo.commit({ familyId: FAMILY, change: work.change(), meta: systemMeta('R') });
+    };
+    const due = (at: string) => plans.due(new Date(at));
+    await commit(`${WED}T18:00:00Z`);
+    expect(await due(`${WED}T17:59:59Z`)).toEqual([]);
+    expect(await due(`${WED}T18:00:01Z`)).toEqual([{ familyId: FAMILY, planId: 'task~T1' }]);
+    expect(await plans.waiting(FAMILY)).toEqual(['task~T1']);
+    await commit(`${WED}T20:00:00Z`);
+    expect(await due(`${WED}T18:00:01Z`)).toEqual([]);
+    expect(await due(`${WED}T20:00:01Z`)).toHaveLength(1);
+    await commit(null);
+    expect(await due('2027-12-23T00:00:00Z')).toEqual([]);
+    expect(await plans.waiting(FAMILY)).toEqual([]);
   });
 });

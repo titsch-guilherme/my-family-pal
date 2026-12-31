@@ -2,9 +2,9 @@ import type { CalendarConnection } from '@mfp/servico-tarefas-e-calendario-share
 
 /**
  * Kinds that never go in the copy of the data of a person: `OPEN` and `SHOWN` are copies of a task or a mark that is
- * already there, `PENDING` and `CREDENTIAL` are secrets (RNF-SEG-021).
+ * already there, and so is `REMINDERS`; `PENDING` and `CREDENTIAL` are secrets (RNF-SEG-021).
  */
-export const IGNORED_KINDS = ['OPEN', 'SHOWN', 'PENDING', 'CREDENTIAL'] as const;
+export const IGNORED_KINDS = ['OPEN', 'SHOWN', 'REMINDERS', 'PENDING', 'CREDENTIAL'] as const;
 
 /**
  * What a person may have of a connection of the family. Who connected has it whole. The others have only the calendars

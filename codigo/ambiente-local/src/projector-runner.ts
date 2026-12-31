@@ -2,9 +2,9 @@
 // the SAME handler as the Lambda with an SQS-shaped batch, and deleting only the successful messages
 // (partial batch response). Run with the query-side environment of the service:
 //   node src/projector-runner.ts <service-name>
-// With `worker`, runs the worker of the service (config/services.json) with the command-side environment, also on its
-// schedule:
-//   node src/projector-runner.ts <service-name> worker
+// With the consumer of a worker of the service (config/services.json), runs it with the command-side environment, also on
+// its schedule:
+//   node src/projector-runner.ts <service-name> <consumer>
 import { DeleteMessageBatchCommand, GetQueueUrlCommand, ReceiveMessageCommand } from '@aws-sdk/client-sqs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -54,9 +54,10 @@ if (import.meta.main) {
   const service = process.argv[2];
   if (!service) throw new Error('usage: node src/projector-runner.ts <service-name>');
   const load = async (entry: string) => ((await import(pathToFileURL(entry).href)) as { handler: SqsBatchHandler }).handler;
-  if (process.argv[3] === 'worker') {
-    const worker = loadServices().find(({ name }) => name === service)?.worker;
-    if (!worker) throw new Error(`${service} has no worker`);
+  const consumer = process.argv[3];
+  if (consumer) {
+    const worker = loadServices().find(({ name }) => name === service)?.workers?.find((w) => w.consumer === consumer);
+    if (!worker) throw new Error(`${service} has no worker ${consumer}`);
     const handler = await load(path.join(servicePath(service, 'command'), worker.entry));
     const onSchedule = handler as unknown as (event: object) => Promise<unknown>;
     setInterval(() => void onSchedule({}).catch((error: unknown) => console.error(error)), worker.everySeconds * 1000);

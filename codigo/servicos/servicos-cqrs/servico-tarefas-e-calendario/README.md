@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # servico-tarefas-e-calendario
 
-Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão, a busca, a caixa de tarefas (modelos), as estrelas, as recompensas, os hábitos o calendário da família e as agendas conectadas por link. Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
+Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão, a busca, a caixa de tarefas (modelos), as estrelas, as recompensas, os hábitos, o calendário da família, as agendas conectadas e os lembretes. Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
 
 | Pasta | Pacote | O que é |
 |---|---|---|
@@ -24,6 +24,8 @@ Os dois lados calculam as mesmas ocorrências: o command para saber se a marca �
 
 **Conta do Google:** a conexão tem cliente OAuth próprio, só com leitura. `StartCalendarConnection` guarda por 15 minutos um `PENDING` com o `state` e o verificador do PKCE; `FinishCalendarConnection` troca o código e cifra o token. Cada agenda ligada é lida a cada 4 minutos com o `syncToken`, dentro da meta de 5 minutos (RNF-DISP-011). Os avisos do Google (item 4 do ADR-0088) ainda não são usados. A lista de agendas da conta só é relida ao conectar de novo. Sem cliente configurado no ambiente (`googleCalendar` em `codigo/infra/envs`), conectar responde 503 `google-unavailable`; no ambiente local, uma conta de exemplo responde no lugar do Google.
 
-**Ainda não tem:** os lembretes. Com a caixa cheia (100 modelos), `saveAsTemplate` cria a tarefa e a resposta vem sem `templateId`. "Excluir tudo" apaga o conteúdo da série na hora; as marcas dela, que só têm ids e datas, deixam de aparecer e ainda precisam de uma limpeza em segundo plano.
+**Lembretes (ADR-0089):** a função `reminders` olha cada tarefa doméstica e cada evento quando eles mudam, e uma vez por minuto os que venceram, e pede ao [`servico-notificacoes`](../servico-notificacoes/README.md) só o próximo lembrete de cada um. O título sai cifrado com uma chave que este serviço não abre.
+
+**Ainda não tem:** com a caixa cheia (100 modelos), `saveAsTemplate` cria a tarefa e a resposta vem sem `templateId`. "Excluir tudo" apaga o conteúdo da série na hora; as marcas dela, que só têm ids e datas, deixam de aparecer e ainda precisam de uma limpeza em segundo plano.
 
 Testes por cenário: `pnpm --filter "@mfp/servico-tarefas-e-calendario-*" run "/^(typecheck|test)$/"` (a partir de `codigo/`). No ambiente local, portas `4140` e `4141`. Estrutura e regras gerais: [`_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-tarefas-e-calendario`](../../../../04-componentes/servicos-cqrs/servico-tarefas-e-calendario/README.md).

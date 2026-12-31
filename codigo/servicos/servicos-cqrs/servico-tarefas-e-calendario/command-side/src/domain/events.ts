@@ -4,6 +4,11 @@ import type { CalendarDetail, CalendarProblem, StarKind, TaskType } from '@mfp/s
 
 export type DisconnectReason = 'requested' | 'memberLeft' | 'memberRemoved' | 'accountDeleted' | 'familyDeleted';
 
+/** What the notification opens. */
+export type ReminderTarget =
+  | { readonly kind: 'task'; readonly seriesId: string; readonly occurrenceKey: string }
+  | { readonly kind: 'event'; readonly eventId: string; readonly occurrenceDate: string | null };
+
 export interface EventDataMap {
   readonly TaskCreated: { readonly seriesId: string; readonly type: TaskType; readonly memberIds: ReadonlyArray<string>; readonly open: boolean };
   readonly TaskUpdated: { readonly seriesId: string; readonly scope: 'this' | 'thisAndFollowing'; readonly newSeriesId?: string };
@@ -34,6 +39,17 @@ export interface EventDataMap {
   readonly ExternalCalendarRemoved: { readonly calendarId: string };
   /** Only how many events changed (RNF-PRIV-018). */
   readonly ExternalCalendarSynced: { readonly calendarId: string; readonly added: number; readonly updated: number; readonly removed: number };
+  /** The title goes encrypted (RNF-PRIV-019). The same id replaces the one before. */
+  readonly ReminderScheduled: {
+    readonly reminderId: string;
+    readonly fireAt: string;
+    readonly itemAt: string | null;
+    readonly recipientMemberIds: ReadonlyArray<string>;
+    readonly category: 'chore' | 'event';
+    readonly target: ReminderTarget;
+    readonly encryptedTitle: string;
+  };
+  readonly ReminderCancelled: { readonly reminderId: string };
   readonly TaskDayCompleted: { readonly memberId: string; readonly date: string };
 }
 

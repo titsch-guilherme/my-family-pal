@@ -56,6 +56,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   let { repo, directory, idempotencyStore, copy, sync } = overrides;
   if (!repo || !directory || !idempotencyStore || !copy || !sync) {
     if (config.store !== 'dynamodb') throw new Error(`STORE=${config.store}: ${AWS}`);
+    if ((!config.calendarKeyId && !overrides.cipher) || (!config.syncQueueUrl && !sync)) throw new Error('CALENDAR_KMS_KEY_ID and CALENDAR_SYNC_QUEUE_URL are required (ADR-0088).');
     const { createDocumentClient, DynamoExternalCopy } = await import('@mfp/servico-tarefas-e-calendario-shared/dynamodb');
     const { DynamoTaskRepository, DynamoMemberDirectory } = await import('../adapters/outbound/dynamodb/dynamo-task-repository.ts');
     const { DynamoIdempotencyStore } = await import('../adapters/outbound/dynamodb/dynamo-idempotency-store.ts');
