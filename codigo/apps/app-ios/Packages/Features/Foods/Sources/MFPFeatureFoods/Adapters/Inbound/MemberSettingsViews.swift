@@ -301,7 +301,7 @@ struct TargetsEditView: View {
     }
 
     @ViewBuilder private func fields(_ f: TargetsForm) -> some View {
-        MfpSegmentedControl(T.targetsHowToSet, options: [T.targetsModeGrams, T.targetsModePercent], selected: f.percentMode ? 1 : 0) { i in
+        MfpSegmentedControl(T.targetsHowToSet, options: [T.targetsModeGrams, T.targetsModePercent], selected: f.percentMode ? 1 : 0, wraps: true) { i in
             form?.switchMode(toPercent: i == 1)
         }
         if !f.percentMode {

@@ -1,4 +1,4 @@
-import type { FamilyDirectory, TaskMark, TaskSeries } from '../src/index.ts';
+import type { CalendarEvent, FamilyDirectory, TaskMark, TaskSeries } from '../src/index.ts';
 
 export const FAMILY = 'FAM1';
 const at = '2026-01-01T00:00:00.000Z';
@@ -54,3 +54,25 @@ export const mark = (id: string, patch: Partial<TaskMark>): TaskMark => ({
 });
 
 export const doneOn = (date: string, countsFor = 'ana') => ({ completion: { countsFor, markedBy: countsFor, completedAt: `${date}T12:00:00Z`, date } });
+
+export const calendarEvent = (patch: Partial<CalendarEvent>): CalendarEvent => ({
+  kind: 'CALEVENT',
+  id: 'E1',
+  familyId: FAMILY,
+  version: 1,
+  title: 'Evento',
+  when: { allDay: true, startDate: '2026-12-01', endDate: '2026-12-01' },
+  memberIds: [],
+  location: null,
+  notes: null,
+  recurrence: null,
+  reminders: [],
+  timeZone: null,
+  exceptions: {},
+  deleted: false,
+  createdBy: 'ana',
+  createdAt: at,
+  updatedBy: 'ana',
+  updatedAt: at,
+  ...patch,
+});

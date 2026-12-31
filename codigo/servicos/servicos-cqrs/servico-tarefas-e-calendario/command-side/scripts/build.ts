@@ -1,9 +1,16 @@
 // Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
-// Uso: `pnpm build` -> dist/lambda e dist/data-export (index.mjs + sourcemap). Zip e publicação ficam no IaC/CI.
+// Uso: `pnpm build` -> dist/lambda, dist/data-export, dist/calendar-sync e dist/reminders (index.mjs + sourcemap). Zip e publicação ficam no IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
-const functions = { lambda: 'src/main/lambda.ts', 'data-export': 'src/main/data-export-lambda.ts' } as const;
+const functions = {
+  lambda: 'src/main/lambda.ts',
+  'data-export': 'src/main/data-export-lambda.ts',
+  // Agendas conectadas: lê a agenda de fora e atualiza a cópia (ADR-0088).
+  'calendar-sync': 'src/main/calendar-sync-lambda.ts',
+  // Lembretes: pede ao serviço de notificações o próximo de cada tarefa e evento (ADR-0089).
+  reminders: 'src/main/reminders-lambda.ts',
+} as const;
 
 for (const [name, entry] of Object.entries(functions)) {
   assertNoLocalCode(await build({

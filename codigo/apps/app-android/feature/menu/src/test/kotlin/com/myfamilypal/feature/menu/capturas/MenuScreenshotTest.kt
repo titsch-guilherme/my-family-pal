@@ -24,7 +24,11 @@ import com.myfamilypal.feature.menu.SOUP
 import com.myfamilypal.feature.menu.TOFU
 import com.myfamilypal.feature.menu.dayOf
 import com.myfamilypal.feature.menu.planOf
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuChoice
+import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MenuStatus
@@ -56,7 +60,12 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
 
     @Test
     fun captura() {
-        val s = MenuScreens(compose, if (v.caso.id.startsWith("cardapio-montar-")) MenuWorld(FakeMenuPersona.Planning, ::PrototypeDays) else MenuWorld(), Moldura.de(v))
+        val world = when {
+            v.caso.id.startsWith("cardapio-montar-") -> MenuWorld(FakeMenuPersona.Planning, ::PrototypeDays)
+            v.caso.id.endsWith("-nao-lida") -> MenuWorld { LiaUnread(it) }
+            else -> MenuWorld()
+        }
+        val s = MenuScreens(compose, world, Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
     }
@@ -149,6 +158,15 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
                 clickLast("Aprovar")
             },
             interna("RF-ALI-CARDAPIO-004", "cardapio-refeicao") { meal(dia8, Meal.Lunch) },
+            interna("RF-ALI-RESTRICAO-004", "cardapio-refeicao-nao-lida") { meal(dia8, Meal.Lunch) },
+            interna("RF-ALI-RESTRICAO-004", "cardapio-trocar-nao-lida") {
+                // The dish of the prototype, whose question brings the milk alone.
+                val curry = FAKE_MENU_RECIPES.first { "milk" in it.allergens && Meal.Lunch in it.meals }
+                world.state.recipes = world.state.recipes + curry.copy(recipeId = "receita-strogonoff", name = "Strogonoff leve de frango", notForDiets = emptyList())
+                meal(dia8, Meal.Lunch)
+                clickInPlace("Trocar a receita")
+                clickInPlace("Strogonoff leve de frango")
+            },
             interna("RF-ALI-CARDAPIO-010", "cardapio-duplicar-refeicao") {
                 meal(dia8, Meal.Lunch)
                 clickInPlace("Repetir em outros dias")
@@ -302,4 +320,10 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun variantes(): List<Array<Any>> = Moldura.variantes(casos)
     }
+}
+
+/** The prototype's `refeicaoNaoLida` and `trocarNaoLida`: Lia's restrictions cannot be read. */
+private class LiaUnread(private val real: MenuGateway) : MenuGateway by real {
+    override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
+        if (memberId == "lia") MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
 }

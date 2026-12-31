@@ -42,6 +42,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -140,7 +141,7 @@ internal fun EditEntryScreen(
     val hasQuantity = entry.kind != EntryKind.Quick
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
     val untouched = quantity == initialText && measureId == entry.measureId.orEmpty()
-    val q = if (untouched) entry.quantity ?: 1.0 else DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, measureId.ifEmpty { entry.measureName }) }
+    val q = if (untouched) entry.quantity ?: 1.0 else DiaryFormat.parseQuantity(quantity, measureId.ifEmpty { entry.measureName })
     val foodOfEntry = food?.takeIf { entry.kind == EntryKind.Food && it.foodId == entry.sourceId }
     val measures = foodOfEntry?.let(DiaryFormat::recordableMeasures).orEmpty()
     val measure = measures.firstOrNull { it.measureId == measureId }
@@ -180,7 +181,7 @@ internal fun EditEntryScreen(
             }
         },
     ) {
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
         if (dish != null) DaySummaryCompact(diary.with(values, before = entry.values))
         Panel {
             PanelHeading(entry.name)
@@ -197,7 +198,7 @@ internal fun EditEntryScreen(
                         value = quantity,
                         onValueChange = { quantity = it },
                         kind = MfpFieldKind.Decimal,
-                        error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
+                        error = if (q == null) stringResource(DiaryFormat.quantityError(quantity)) else null,
                         modifier = m,
                     )
                 }

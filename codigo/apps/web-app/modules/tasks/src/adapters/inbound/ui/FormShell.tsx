@@ -1,4 +1,4 @@
-// Frame of the screens where a task is filled in: back, the form and the dock with "Salvar".
+// Frame of the screens where a task or a template is filled in: back, the form and the dock with "Salvar".
 
 import { Screen, TopBar, iconButtonClass } from '@mfp/ui';
 import type { FormEvent, ReactNode } from 'react';

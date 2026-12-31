@@ -29,6 +29,150 @@ struct LargeTextLayoutTests {
         #expect(height(summary(macros: true), .accessibility3) > height(summary(macros: false), .accessibility3) + 20)
     }
 
+    // MARK: The day summary of the Diário (DIV-2394)
+
+    private func day(_ size: DynamicTypeSize, width: CGFloat = 370) -> CGSize {
+        let macros = [(MfpMacroBar.Kind.carbs, "Carboidrato"), (.protein, "Proteína"), (.fat, "Gordura")].map { MfpEnergyMacro($0.0, label: $0.1, text: "163 / 220 g", percent: 50, description: "") }
+        let view = MfpEnergySummary(label: "", progress: 0.5, centerLabel: "Restam", centerValue: "1.100", centerUnit: "kcal",
+                                    sides: (("Consumido", "1.100"), ("Meta", "2.200")), macros: macros)
+        return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
+    }
+
+    @Test(arguments: [DynamicTypeSize.xLarge, .xxxLarge, .accessibility1, .accessibility3, .accessibility5])
+    func theDaySummaryNeverPassesTheEdge(size: DynamicTypeSize) {
+        #expect(day(size).width <= 370)
+    }
+
+    @Test func theSidesAndTheMacrosGoDownWithAnAccessibilityFont() {
+        // The ring, the sides and the three macros one under the other: more than twice the usual height.
+        #expect(day(.accessibility3).height > 2 * day(.large).height)
+    }
+
+    @Test func withoutATargetTheRingStillGrowsWithItsText() {
+        func height(_ size: DynamicTypeSize) -> CGFloat {
+            self.height(MfpEnergySummary(label: "", progress: 0, centerLabel: "Consumido", centerValue: "1.247", centerUnit: "kcal"), size)
+        }
+        #expect(height(.accessibility3) > height(.large) + 40)
+    }
+
+    @Test func theRingGrowsOnlyOverTheUsualSize() {
+        func ring(_ grows: Bool) -> CGFloat {
+            height(MfpRingLayout(side: 112, stroke: 12, grows: grows) { Color.clear; Color.clear.frame(width: 120, height: 90) }, .large)
+        }
+        #expect(ring(false) == 112)
+        #expect(ring(true) == 182)
+    }
+
+    // MARK: "Quantidade" and "Medida"
+
+    @Test func theQuantityAndTheMeasureGoOneBelowTheOtherWithAnAccessibilityFont() {
+        func row(_ size: DynamicTypeSize) -> CGFloat {
+            height(MfpQuantityRow { width in Color.red.frame(width: width, height: 40); Color.blue.frame(height: 40) }, size)
+        }
+        #expect(row(.xxxLarge) == 40)
+        #expect(row(.accessibility1) == 92)
+    }
+
+    // MARK: Buttons side by side
+
+    @Test func theButtonsGoOneBelowTheOtherOnlyWhenTheirLabelsDoNotFit() {
+        func row(_ size: DynamicTypeSize, _ width: CGFloat) -> CGFloat {
+            height(MfpActionRow(spacing: 4) { Text("Adicionar").font(.body).frame(minHeight: 40); Text("Copiar de outro dia").font(.body).frame(minHeight: 40) }, width: width, size)
+        }
+        #expect(row(.large, 370) == 40)
+        #expect(row(.accessibility2, 900) < 60)
+        #expect(row(.accessibility2, 370) > 80)
+    }
+
+    // MARK: The sections of a destination (DIV-2394)
+
+    @Test func theSectionsTakeTheirRowAndStayOnOneLine() {
+        func nav(_ size: DynamicTypeSize) -> CGSize {
+            let view = MfpSectionNav(label: "", sections: [("Diário", true), ("Cardápio", false), ("Receitas", false), ("Alimentos", false)]) { _ in }
+            return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: 370, height: CGFloat.greatestFiniteMagnitude))
+        }
+        #expect(nav(.large).height == 48)
+        #expect(nav(.accessibility3).width <= 370)
+    }
+
+    // MARK: The tabs of the guide and the title of a square widget (DIV-2393)
+
+    @Test func labelsThatDoNotFitBecomeTabs() {
+        func control(_ options: [String]) -> some View { MfpSegmentedControl("Passos", options: options, selected: 0, inline: true) { _ in } }
+        func tabs(_ options: [String]) -> some View { MfpTabs("Passos", options: options, selected: 0) { _ in } }
+        // At this size the segments are taller than the tabs; at smaller ones both can be 48 pt.
+        let guide = ["Família", "Alimentação", "Saúde"], size = DynamicTypeSize.accessibility5
+        #expect(height(control(guide), size) == height(tabs(guide), size))
+        // Short labels still fit, so they stay segments.
+        #expect(height(control(["A", "B"]), size) > height(tabs(["A", "B"]), size))
+        #expect(height(control(guide), .large) == 48)
+    }
+
+    @Test func theTitleOfASquareWidgetIsNotCut() {
+        func head(_ title: String) -> some View { MfpWidgetHead(title, icon: .stroke("M0 0")) }
+        let short = "Semana de treinos", long = "Semana de treinos da casa"
+        // Two lines and three.
+        #expect(height(head(long), width: 170, .accessibility3) > height(head(short), width: 170, .accessibility3) + 10)
+        #expect(height(head(long), width: 110, .large) == height(head(short), width: 110, .large))
+    }
+
+    @Test func anEndThatSqueezesTheTitleOfAWidgetGoesBelowIt() {
+        func head(_ size: DynamicTypeSize, end: Bool) -> CGFloat {
+            end ? height(MfpWidgetHead("Cardápio da semana", icon: .stroke("M0 0")) { MfpBadge("Rascunho", tone: .warning) }, width: 254, size)
+                : height(MfpWidgetHead("Cardápio da semana", icon: .stroke("M0 0")), width: 254, size)
+        }
+        #expect(head(.accessibility3, end: true) > head(.accessibility3, end: false) + 20)
+        #expect(head(.large, end: true) < head(.large, end: false) + 20)
+    }
+
+    // MARK: The widgets with accessibility text (DEC-2388)
+
+    private func circle(_ text: String = "Falta o jantar e o treino") -> some View {
+        MfpWidget(.circle, progress: 0.6) { MfpWidgetHead("Dia completo", icon: .stroke("M0 0")); MfpWidgetValue("3 de 5"); MfpWidgetMeta(text) }
+    }
+
+    @Test func twoCirclesShareARowOnlyAtUsualSizes() {
+        let grid = MfpWidgetGrid { circle(); circle() }
+        #expect(height(grid, .xxxLarge) == 179)
+        let size = DynamicTypeSize.accessibility1
+        #expect(abs(height(grid, size) - (2 * height(MfpWidgetGrid { circle() }, size) + 12)) <= 1)
+        // On a wide panel too: each one keeps its row.
+        #expect(abs(height(grid, width: 1040, size) - (2 * height(MfpWidgetGrid { circle() }, width: 1040, size) + 16)) <= 1)
+    }
+
+    @Test func aCircleBecomesACardThatGrowsWithItsText() {
+        let size = DynamicTypeSize.accessibility3
+        #expect(height(MfpWidgetGrid { circle("Falta o jantar, o lanche, o almoço e terminar o treino de hoje") }, size) > height(MfpWidgetGrid { circle("Completo") }, size) + 40)
+    }
+
+    @Test func theRingStaysWholeBesideAShortText() {
+        func card(_ size: DynamicTypeSize, _ ring: Bool) -> CGFloat {
+            height(RingCard { Color.red; if ring { EmptyView() } else { Color.blue.frame(width: 10, height: 200) } }, size)
+        }
+        #expect(card(.accessibility1, true) == RingCard.ring)
+        #expect(card(.accessibility1, false) == 200)
+    }
+
+    @Test func theTitleOfADoneWidgetStopsBeforeTheTick() {
+        func card(_ width: CGFloat, _ size: DynamicTypeSize, done: Bool) -> CGFloat {
+            height(MfpWidget(.rect, done: done) { MfpWidgetHead("Treino de hoje", icon: .stroke("M0 0")) }, width: width, size)
+        }
+        let size = DynamicTypeSize.accessibility5, widths = Array(stride(from: CGFloat(200), through: 440, by: 8))
+        #expect(widths.allSatisfy { card($0, size, done: true) == card($0 - 24, size, done: false) })
+        // At some of them the tick is what breaks the title.
+        #expect(widths.contains { card($0, size, done: true) > card($0, size, done: false) + 10 })
+        #expect(widths.allSatisfy { card($0, .large, done: true) == card($0, .large, done: false) })
+    }
+
+    @Test func theMealsGoOneBelowTheOtherWithTheirWholeName() {
+        func meals(_ dish: String, _ count: Int) -> some View { MfpWidgetMeals(Array(repeating: MfpWidgetMeal(meal: "Almoço", dish: dish, state: .later), count: count)) }
+        let size = DynamicTypeSize.accessibility3, long = "Escondidinho de abóbora com carne seca"
+        #expect(height(meals("Sopa", 4), .xxxLarge) == height(meals("Sopa", 1), .xxxLarge))
+        #expect(height(meals("Sopa", 4), size) > 3 * height(meals("Sopa", 1), size))
+        #expect(height(meals(long, 1), size) > height(meals("Sopa", 1), size) + 20)
+        #expect(height(meals(long, 1), width: 90, .large) == height(meals("Sopa", 1), width: 90, .large))
+    }
+
     // MARK: "Dispensar" in the header of the guide
 
     private func guide(dismiss: Bool, action: String? = nil) -> some View {

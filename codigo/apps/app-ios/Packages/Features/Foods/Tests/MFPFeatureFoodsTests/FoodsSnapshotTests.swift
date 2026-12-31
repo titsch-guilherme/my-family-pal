@@ -189,6 +189,23 @@ import UIKit
         try await dia("diario-trocar-item", m, sheet: .planned(log))
     }
 
+    @Test("[RF-ALI-DIARIO-006] C07 diario-aviso-planejado")
+    func diarioAvisoPlanejado() async throws {
+        // The dinner with two items; the omelette swapped for the stroganoff, which has milk (prototype `avisoPlanejado`).
+        let w = FoodsWorld {
+            $0.recipes.append(FakeRecipe(recipeId: "receita-strogonoff-leve-de-frango", name: "Strogonoff leve de frango", perServing: Macros(520, 38, 48, 19), allergens: ["milk"], servings: 4))
+        }
+        let m = await w.diary()
+        let salad = PlannedMeal(meal: .dinner, recipeId: "receita-salada-de-grao-de-bico", recipeName: "Salada de grão-de-bico", portion: 1, kcal: 350)
+        let log = PlannedLog(diary: m, meal: .dinner, plans: m.d.plannedMeals.filter { $0.meal == .dinner } + [salad])
+        await w.gateway.update { $0.recipes.append(FakeRecipe(recipeId: salad.recipeId, name: salad.recipeName, perServing: Macros(350, 14, 45, 12), allergens: [], servings: 4)) }
+        let context = try #require(m.day).context
+        let found = try await m.useCases.searchRecipes(context, text: "strogonoff")
+        await log.pickRecipe(0, try #require(found.first))
+        #expect(await log.askToLogAll() == false && log.warning?.conflicts.count == 1 && log.warning?.total == 2)
+        try await dia("diario-aviso-planejado", m, sheet: .planned(log))
+    }
+
     @Test("[RF-ALI-DIARIO-010] diario-copiar-refeicao")
     func diarioCopiarRefeicao() async throws {
         let m = await FoodsWorld().diary()
@@ -287,6 +304,16 @@ import UIKit
         for n in ["Iogurte natural integral", "Granola"] { m.toggle(try quick(m, n)) }
         m.setTab(.chosen)
         try await adicionar("adicionar-alimento-escolhidos", m)
+    }
+
+    @Test("[RF-ALI-DIARIO-017] C03 C04 adicionar-alimento-aviso-varios")
+    func adicionarAvisoVarios() async throws {
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
+        for n in ["Iogurte natural integral", "Granola"] { m.toggle(try quick(m, n)) }
+        m.toggle(.of(try #require(await search(m, "curry")?.recipes.first { $0.name == "Frango ao curry com arroz" })))
+        m.setTab(.chosen)
+        await m.logChosen()
+        try await adicionar("adicionar-alimento-aviso-varios", m)
     }
 
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-descartar")

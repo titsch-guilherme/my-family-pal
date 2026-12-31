@@ -29,6 +29,7 @@ const COMMANDS = new Set([
   'CopyDiaryMeal',
   'CopyWorkout',
   'CreateAccountLinkInvite',
+  'CreateCompositeFood',
   'CreateCustomExercise',
   'CreateFood',
   'CreateGoal',
@@ -71,6 +72,7 @@ const COMMANDS = new Set([
   'SetWorkoutPlan',
   'StartWorkoutSession',
   'UnlinkAccountFromMember',
+  'UpdateCompositeFood',
   'UpdateCustomExercise',
   'UpdateDiaryEntry',
   'UpdateFood',
@@ -194,10 +196,12 @@ const NARROWED: Readonly<Record<string, object>> = {
 const withinLists = (schema: object): object =>
   JSON.parse(JSON.stringify(schema), (key, value) => (key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
 const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  CreateCompositeFood: { ingredients: { description: 'Foods of the family or of the base catalog, or other composite foods: search each one first, and use only ids that search_foods returned. Each food once. Amounts as the person says: ask for what is missing.' } },
   CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
   GenerateWeeklyMenu: { options: { description: 'constraints: what the person asked for this week, for this time only. They leave out a category or a food, fix a recipe in a meal, or limit the preparation time. Anything else (lighter, cheaper, seasonal) cannot be applied: say so, and offer these.' } },
   CreateWorkout: { exercises: { description: 'Only exercises of the library, with the sets, amounts and loads the person says: ask for what is missing. When the person asks you to put a plan together, use propose_workout_plan.' } },
   SetShoppingItemsChecked: { itemIds: { description: 'As get_shopping_list returned them.' } },
+  UpdateCompositeFood: { ingredients: { description: 'The whole list is replaced: look up the food with get_food and repeat the ones that stay, with their measureId and quantity.' } },
   UpdateFood: { values: { description: `Calories and macros per 100 g or mL. ${FOOD_VALUES}` } },
   UpdateWorkout: { exercises: { description: 'The whole list is replaced, in order: look up the workout and repeat the ones that stay, with their sets, rest, superset and note. Only exercises of the library.' } },
   UpdateRecipe: { ingredients: { description: 'The whole list is replaced: look up the recipe and repeat the ones that stay. Only foods of the catalogs.' } },

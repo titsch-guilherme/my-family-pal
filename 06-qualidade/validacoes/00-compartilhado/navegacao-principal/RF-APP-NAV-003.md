@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-prin
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-NAV-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-APP-NAV-003 Trocar de destino sem perder o lugar
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01)` | `e70ac8598e0898ce` | E2 |
 | RN | `RN-APP-NAV-004` | `23e5b44991a8f628` | E2 |
 | RN | `RN-APP-NAV-005` | `f3aa8ea172b2c940` | E2 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `80f0209a67f93ed1` | E9 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `c80090f4133ecc44` | E12 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E5 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -49,16 +49,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Voltar a um destino retoma onde parou | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C01 Voltar a um destino retoma onde parou | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E7 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E7 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E7 | passou |
-| C01 Voltar a um destino retoma onde parou | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E9 | passou |
-| C02 Rascunho não se perde ao trocar de destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E9 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E9 | passou |
+| C01 Voltar a um destino retoma onde parou | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Voltar a um destino retoma onde parou | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E10 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E10 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E10 | passou |
+| C01 Voltar a um destino retoma onde parou | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Rascunho não se perde ao trocar de destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Rascunho não se perde ao trocar de destino | ios | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E3 | passou |
 | C02 Rascunho não se perde ao trocar de destino | web | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E3 | passou |
 
@@ -77,6 +77,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-26 | `fa9f48b1ea` | Local (Vitest e Chromium) | passou | [PR 808](https://github.com/titsch-guilherme/my-family-pal/pull/808); web-app: workouts 418, goals 132, ui-web 135, shell 157; servico-saude: command-side 304, query-side 181; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; `check-keyboard.mjs` com 16 conferências |
 | E8 | 2026-12-26 | `d42ec084b` | CI ci-app-android (JVM, na `main`) | passou | [run 51869303169](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51869303169); todos os módulos, antes do PR 808, que não muda o Android |
 | E9 | 2026-12-24 | `b81f7090e` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#544; Core 114 testes. O MFPNavigation e os testes dele só mudaram num comentário depois, e o PR 808 não muda o iPhone; não foi rodado de novo |
+| E10 | 2026-12-31 | `7408d21679` | Local (Vitest e Chromium) | passou | [PR 1088](https://github.com/titsch-guilherme/my-family-pal/pull/1088); web-app: shell 223, family 240, foods 362, workouts 511, ui-web 139; `check-keyboard.mjs` com 85 conferências; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E11 | 2026-12-31 | `97b662cc22` | CI ci-app-android (JVM, na `main`) | passou | [run 52965562270](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52965562270); todos os módulos, na `main` de onde saiu o [PR 1088](https://github.com/titsch-guilherme/my-family-pal/pull/1088), que não muda o Android |
+| E12 | 2026-12-31 | `98ddc0b6c1` | Local (swift test, macOS) | passou | [PR 1062](https://github.com/titsch-guilherme/my-family-pal/pull/1062); Core 206 testes. O MFPNavigation e os testes dele não mudaram depois, e o [PR 1088](https://github.com/titsch-guilherme/my-family-pal/pull/1088) não muda o iPhone; não foi rodado de novo |
 
 ## 3. RNF verificados junto
 
@@ -97,6 +100,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-26 | só web: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04 | — | E7 |
 | V7 | 2026-12-26 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios; Componente `Snackbar` falta em and, ios | C01, C02, C03, C04 | — | E8 |
 | V8 | 2026-12-26 | só ios: Tela `compartilhado/NavegacaoPrincipal` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `ProgressBar` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03, C04 | — | E9 |
+| V9 | 2026-12-31 | só web: Tela `compartilhado/NavegacaoPrincipal` 80f0209a→c80090f4 | C01, C02, C03, C04 | — | E10 |
+| V10 | 2026-12-31 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and, ios | C01, C02, C03, C04 | — | E11 |
+| V11 | 2026-12-31 | só ios: Tela `compartilhado/NavegacaoPrincipal` falta em ios | C01, C02, C03, C04 | — | E12 |
 
 ## 5. Critérios retirados
 
@@ -109,3 +115,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - 2026-12-17: a RN-APP-NAV-004 também vale para os formulários. No web, "Adicionar membro" guarda o nome e a opção ao trocar de destino (`codigo/apps/web-app/modules/family/tests/rf-app-nav-003.test.tsx`, Vitest, passou). O caso C02 continua `N/A` no web, porque o cenário é da mensagem do Assistente (DEC-578). Os outros formulários estão na DIV-160.
 - 2026-12-26: no web, os formulários da Saúde também guardam o rascunho ao trocar de destino (`codigo/apps/web-app/modules/workouts/tests/rf-app-nav-003.test.tsx` e `codigo/apps/web-app/modules/goals/tests/rf-app-nav-003.test.tsx`, Vitest, passaram na E7).
+- 2026-12-31: os formulários de alimento (novo e editar, também pelos ingredientes) guardam o rascunho ao trocar de destino (`codigo/apps/web-app/modules/foods/tests/rf-app-nav-003.test.tsx`, Vitest, passou na E10). Com isso a DIV-160 fecha.

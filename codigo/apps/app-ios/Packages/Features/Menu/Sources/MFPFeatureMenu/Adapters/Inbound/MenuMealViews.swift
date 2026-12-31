@@ -11,7 +11,7 @@ func mealNote(_ date: MenuDay, _ meal: Meal) -> String { "\(MFmt.dayLong(date)) 
 /// Title and body of "Usar “Mamão com aveia” no jantar?" (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
 func confirmTexts(_ c: MenuMealModel.Confirm, _ meal: Meal, _ context: MenuContext) -> (title: String, body: String) {
     let slot = MFmt.mealInText(meal)
-    let reasons = (c.otherMeals.map { [T.menuIncompatibleMeal($0.map(MFmt.mealInText).joined(separator: ", "), slot)] } ?? []) + conflictTexts(c.conflicts, context)
+    let reasons = (c.otherMeals.map { [T.menuIncompatibleMeal($0.map(MFmt.mealInText).joined(separator: ", "), slot)] } ?? []) + conflictTexts(c.conflicts, context).map { "\($0)." }   // a sentence each, as the others (DIV-2587)
         + (c.notice.map { [$0] } ?? [])
     return (T.menuIncompatibleTitle(c.dish.name, slot), reasons.joined(separator: " "))
 }
@@ -82,13 +82,13 @@ struct MenuMealView: View {
         ForEach(conflictTexts(allergens, s.context), id: \.self) {
             MfpBanner("\($0).", tone: .warning, glyph: MenuGlyph.warning)
         }
-        PeopleChips(context: s.context, selected: s.memberId) { model.select($0) }
+        PeopleChips(context: s.table, selected: s.memberId) { model.select($0) }
         DayImpact(impact: DayImpactTexts(s, a, date: model.date))
             .id(s.memberId)
             .modifier(SticksToTop())
         Panel(label: T.diaryQuantity, spacing: MfpSpace.s4) {
             PanelHeading(T.diaryQuantity)
-            AmountBars(context: s.context, meal: a.shown, portion: a.portion(s.memberId), portionFor: a.portion, servingNote: servingNote(s)) { model.set($0) }
+            AmountBars(context: s.table, meal: a.shown, portion: a.portion(s.memberId), portionFor: a.portion, servingNote: servingNote(s)) { model.set($0) }
             if s.canGoBack {
                 MfpButton(T.menuBackToCalculated, variant: .text, busy: model.previewing, size: .small, fullWidth: false) { Task { await model.backToCalculated() } }
             }

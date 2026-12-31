@@ -11,7 +11,7 @@ export default defineConfig({
   timeout: 240_000,
   expect: { timeout: 20_000 },
   outputDir: process.env.MFP_E2E_OUTPUT_DIR ?? 'test-results',
-  reporter: [['list'], ['junit', { outputFile: process.env.MFP_E2E_JUNIT ?? 'test-results/junit.xml' }]],
+  reporter: [['./support/hide-passwords-reporter.mjs'], ['list'], ['junit', { outputFile: process.env.MFP_E2E_JUNIT ?? 'test-results/junit.xml' }]],
   use: {
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',

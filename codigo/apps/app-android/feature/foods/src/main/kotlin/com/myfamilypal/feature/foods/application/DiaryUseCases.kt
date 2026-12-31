@@ -64,7 +64,8 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
 
     /**
      * RN-ALI-DIARIO-012: which of the [items] have something the member avoids, read from each food and recipe, since the lists
-     * do not always bring it. Any read that fails fails it all, and then nothing is logged: not knowing is not having nothing. [items] is asked again after
+     * do not always bring it. Any read that fails fails it all, and then nothing is logged: not knowing is not having nothing. A planned dish that left the
+     * catalog does not fail, since trying again would not help: it comes as [RestrictionConflict.gone]. [items] is asked again after
      * the reads, because the person may change them meanwhile: the answer is about the items it returns.
      */
     suspend fun <T> conflicts(context: FoodsContext, avoids: DietaryRestrictions, items: () -> List<T>, source: (T) -> ItemSource): MfpResult<Pair<List<T>, List<RestrictionConflict>>> {
@@ -91,18 +92,21 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
             ItemKind.Recipe -> gateway.getRecipe(context.familyId, item.id).map { avoids.conflictOf(item.name, it.allergens, it.notForDiets) }
         }
         val gone = (read as? MfpResult.Failure)?.error is MfpError.NotFound
-        return if (gone && !item.menuParts.isNullOrEmpty()) partsConflict(context, avoids, item, item.menuParts) else read
+        return if (gone && item.menuParts != null) partsConflict(context, avoids, item, item.menuParts) else read
     }
 
-    /** The recipe is gone, the menu's copy is not: what its foods have. */
+    /** The dish is gone, the menu's copy is not: what its foods have, and whether one of them is gone too. */
     private suspend fun partsConflict(context: FoodsContext, avoids: DietaryRestrictions, item: ItemSource, parts: List<String>): MfpResult<RestrictionConflict?> {
         val foods = coroutineScope { parts.distinct().map { async { gateway.getFood(context.familyId, it) } }.awaitAll() }.map {
             when (it) {
-                is MfpResult.Failure -> return it
+                is MfpResult.Failure -> if (it.error is MfpError.NotFound) null else return it
                 is MfpResult.Success -> it.value
             }
         }
-        return MfpResult.Success(avoids.conflictOf(item.name, foods.flatMap { it.allergens }.distinct(), foods.flatMap { it.notForDiets }))
+        val known = foods.filterNotNull()
+        val conflict = avoids.conflictOf(item.name, known.flatMap { it.allergens }.distinct(), known.flatMap { it.notForDiets })
+        val unchecked = foods.isEmpty() || known.size < foods.size
+        return MfpResult.Success(if (unchecked) (conflict ?: RestrictionConflict(item.name, emptyList())).copy(gone = true) else conflict)
     }
 
     suspend fun logPlanned(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount> = emptyList()) =

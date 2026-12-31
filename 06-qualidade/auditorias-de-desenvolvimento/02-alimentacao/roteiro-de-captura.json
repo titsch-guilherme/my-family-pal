@@ -3459,6 +3459,83 @@
    "como_chegar": "Cardapio, estado `trocarReceita` do protótipo: Trocar a receita: porções que mantêm as calorias"
   },
   {
+   "id": "cardapio-refeicao-nao-lida",
+   "tela": "Cardapio",
+   "estado": "refeicaoNaoLida",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C05"
+   ],
+   "descricao": "Ajustar uma refeição: não foi possível ler as restrições de alguém",
+   "plataformas": [
+    "web",
+    "and"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-08&meal=lunch&persona=sem-leitura",
+    "passos": [
+     {
+      "pausa": 6000
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoNaoLida` do protótipo: a leitura das restrições de Lia falha (persona `sem-leitura` no web local)"
+  },
+  {
+   "id": "cardapio-trocar-nao-lida",
+   "tela": "Cardapio",
+   "estado": "trocarNaoLida",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C06"
+   ],
+   "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
+   "plataformas": [
+    "web",
+    "and"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-08&meal=lunch&persona=sem-leitura",
+    "passos": [
+     {
+      "pausa": 6000
+     },
+     {
+      "clicar": "Trocar a receita"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Strogonoff leve de frango"
+     },
+     {
+      "pausa": 1200
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `trocarNaoLida` do protótipo: escolher o strogonoff com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local)"
+  },
+  {
    "id": "cardapio-montar-continuar",
    "tela": "Cardapio",
    "estado": "montarContinuar",

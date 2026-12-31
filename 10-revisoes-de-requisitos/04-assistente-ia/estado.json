@@ -251,6 +251,37 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone",
+          "divergencias": [
+            "DIV-2472",
+            "DIV-2475"
+          ],
+          "hash": "e169564aa306aaf3",
+          "hash_anterior": "6d2d737e92d963e9",
+          "feedback": "correção mecânica (DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone); DIV-2472, DIV-2475"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone",
+          "divergencias": [
+            "DIV-2472",
+            "DIV-2475",
+            "DIV-2449"
+          ],
+          "hash": "e632310079360f68",
+          "hash_anterior": "e169564aa306aaf3",
+          "feedback": "correção mecânica (DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone); DIV-2472, DIV-2475, DIV-2449"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: só destinos em textos já aprovados",
           "divergencias": [
             "DIV-1910"
@@ -258,6 +289,70 @@
           "hash": "2f6873f291ace6d2",
           "hash_anterior": "6d2d737e92d963e9",
           "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "fd21715d813ca483",
+          "hash_anterior": "e632310079360f68",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos novos dentro de RF aprovado",
+          "divergencias": [
+            "DIV-2582",
+            "DIV-2472",
+            "DIV-2473",
+            "DIV-2661",
+            "DIV-2610",
+            "DIV-2187",
+            "DIV-2363"
+          ],
+          "hash": "68232780cbc5cceb",
+          "hash_anterior": "fd21715d813ca483",
+          "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2582, DIV-2472, DIV-2473, DIV-2661, DIV-2610, DIV-2187, DIV-2363"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)",
+          "divergencias": [
+            "DIV-2473",
+            "DIV-2582"
+          ],
+          "hash": "8dd0c647279103c2",
+          "hash_anterior": "fd21715d813ca483",
+          "feedback": "correção mecânica (DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)); DIV-2473, DIV-2582"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)",
+          "divergencias": [
+            "DIV-2473",
+            "DIV-2582"
+          ],
+          "hash": "61587aaa0a2c99c8",
+          "hash_anterior": "68232780cbc5cceb",
+          "feedback": "correção mecânica (DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)); DIV-2473, DIV-2582"
         }
       ],
       "decisao": "aprovado",
@@ -265,7 +360,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2f6873f291ace6d2"
+      "hash": "61587aaa0a2c99c8"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -1765,14 +1860,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1ae3a4df24663d8f"
+        },
+        {
+          "rodada": "2026-12-31-r28",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4f001ea5b0e65382"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r25",
-      "data": "2026-12-28",
+      "rodada": "2026-12-31-r28",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1ae3a4df24663d8f"
+      "hash": "4f001ea5b0e65382"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -5460,6 +5563,20 @@
         "em": "2026-12-28T18:16:53",
         "confirmado_por": "Guilherme, thread 'Implementar o MCP para membros', 2026-12-28 18:15 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-31-r28",
+      "gerada_em": "2026-12-31T15:46:07",
+      "itens": 228,
+      "registrada_em": "2026-12-31T15:47:12",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-31T15:47:12",
+        "confirmado_por": "Guilherme, thread Criar alimentos compostos pelo MCP, 2026-12-31 15:46 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -5540,6 +5657,26 @@
         "TELA": 4,
         "COMP": 25,
         "ADR": 27
+      }
+    },
+    {
+      "data": "2026-12-31",
+      "gerado_em": "2026-12-31T15:47:16",
+      "total_rf": 61,
+      "prontos": 61,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-31-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 35,
+        "RF": 61,
+        "CAP": 9,
+        "ART": 3,
+        "CT": 61,
+        "TELA": 4,
+        "COMP": 25,
+        "ADR": 29
       }
     }
   ]

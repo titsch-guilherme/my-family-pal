@@ -6,7 +6,7 @@ import { createHttpRecipesGateway } from '../src/adapters/outbound/http-recipes-
 
 const versions = [{ aggregateId: 'recipe/r-1', version: 2 }];
 const answering = (body: object): HttpClient => ({ request: async <T>() => ({ status: 200, headers: new Headers(), data: body as T, correlationId: 'c' }) });
-const recorded = (http: HttpClient) => readYourWritesOf(http).readMany(() => true, async (pending) => pending);
+const recorded = (http: HttpClient) => readYourWritesOf(http, 'nutrition').readMany(() => true, async (pending) => pending);
 
 describe('[RF-APP-DADOS-006] ADR-0078 nos comandos do módulo recipes no web', () => {
   it('[RF-APP-DADOS-006] guarda no cliente da API a versão que o comando devolveu', async () => {
@@ -47,7 +47,7 @@ describe('[RNF-CQRS-CONS-001] ADR-0078 nas leituras do módulo recipes no web', 
 
   it('[RNF-CQRS-CONS-001] a receita lida depois de salvar leva a versão gravada e repete enquanto a projeção está atrás', async () => {
     const { http, queriesOf } = service(1);
-    readYourWritesOf(http).record([{ aggregateId: 'recipe/r-1', version: 4 }, { aggregateId: 'entry/e-1', version: 1 }]);
+    readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'recipe/r-1', version: 4 }, { aggregateId: 'entry/e-1', version: 1 }]);
     const gateway = createHttpRecipesGateway(http);
     const read = (async () => { await gateway.getRecipe('f-1', 'r-1'); })();
     await vi.runAllTimersAsync();

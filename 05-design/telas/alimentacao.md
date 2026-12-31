@@ -90,6 +90,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-017 Vários itens | AdicionarAlimento `escolhidos`, `avisoVarios`, `descartar` |
 | RF-ALI-DIARIO-018 Ingredientes no diário | Diario `hoje`, `ingredientes`, `ingredientesAbertos` |
 | RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar | Diario `registrarFlexivel`, `registrarOutros`, `registrarSemIngrediente`, `ingredientesSemUm`, `editarFlexivel`; AdicionarAlimento `receita`, `receitaFlexivel` |
+| RF-ALI-DIARIO-020 Alterar calorias rápidas | Diario `editarRapidas`, `editarRapidasAviso` |
 | RF-ALI-ALIMENTO-001 a -016 | Alimentos (todos os estados); AdicionarAlimento `resultados`, `detalhe`, `liquido`, `naoEncontrado` |
 | RF-ALI-RECEITA-001 a -009 | Receitas (todos os estados) |
 | RF-ALI-RECEITA-012 Ingrediente flexível | Receitas `ingrediente`, `ingredienteFlexivel`, `detalheFlexivel` |
@@ -106,7 +107,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-COMPRAS-008 | Diario, Cardapio, Receitas e Alimentos (estados com o seletor de seção); ListaDeCompras `lista` |
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |
 | RF-ALI-RESTRICAO-001 a -003 | Restricoes |
-| RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao` |
+| RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao`, `refeicaoNaoLida`, `trocarNaoLida` |
 | RF-ALI-RESTRICAO-005 | AdicionarAlimento `aviso`, `avisoVarios`; Diario `avisoPlanejado`; Diario `lia`; Receitas `lista`, `detalhe` |
 | RF-ALI-RESTRICAO-006 | Alimentos `alergenos`, `detalheFamilia` |
 

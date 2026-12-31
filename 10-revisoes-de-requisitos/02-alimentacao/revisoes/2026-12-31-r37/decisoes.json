@@ -1,0 +1,179 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-31-r37",
+  "gerado_em": "2026-12-31T04:37:21",
+  "exportado_em": "2026-12-31T13:29:48Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem no chat do projeto em 2026-12-31 13:29 UTC (\"Pode aprovar os 3\"), em resposta à pergunta do coordenador \"Posso registrar as três como aprovadas, ou você quer mudar alguma?\", que resumia as 20 decisões das rodadas r42 do 03, r37 do 02 e r55 do 05 com o link das três páginas e recomendava aprovar todas. O preenchimento deste arquivo é da thread \"Fechar o web e o serviço da Saúde\".",
+  "itens": {
+    "PQ:ALI-P-67": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "589cb7982a7b63a0",
+      "tipo": "PQ",
+      "id": "ALI-P-67",
+      "titulo": "\"Gerar cardápio\" diz **\"sem restrições à mesa\"** quando ninguém da família tem restrição?"
+    },
+    "PQ:ALI-P-68": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "93f747b317dbc68b",
+      "tipo": "PQ",
+      "id": "ALI-P-68",
+      "titulo": "Quando o app **não consegue ler as restrições de alguém**, o que a página da refeição mostra?"
+    },
+    "PQ:ALI-P-69": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "abe2789ab32b2d2a",
+      "tipo": "PQ",
+      "id": "ALI-P-69",
+      "titulo": "E ao **trocar a receita** nesse mesmo caso, o app pergunta antes?"
+    },
+    "PQ:ALI-P-70": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3f802617c1f3b4a8",
+      "tipo": "PQ",
+      "id": "ALI-P-70",
+      "titulo": "Quem tem restrição pode registrar em \"Comi o planejado\" um **prato que foi apagado do catálogo**, e que o app não consegue conferir?"
+    },
+    "PQ:ALI-P-71": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ec0bd598ddf8e6cb",
+      "tipo": "PQ",
+      "id": "ALI-P-71",
+      "titulo": "Quando um item só **não combina com a dieta**, sem alergia, o aviso termina com qual pergunta?"
+    },
+    "PQ:ALI-P-72": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ed571196adf9f10",
+      "tipo": "PQ",
+      "id": "ALI-P-72",
+      "titulo": "O que o app diz quando a **quantidade passa do limite** (10 kg ou 10 L)?"
+    },
+    "PQ:ALI-P-73": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1bc45a3fbb1143ba",
+      "tipo": "PQ",
+      "id": "ALI-P-73",
+      "titulo": "No cadastro aberto pelo **código de barras a partir de uma receita**, aparece a opção \"Pelos ingredientes\"?"
+    },
+    "PQ:ALI-P-74": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a86954daac714b2f",
+      "tipo": "PQ",
+      "id": "ALI-P-74",
+      "titulo": "Na busca do diário, a receita que **rende uma porção só** diz \"rende 1 porção\"?"
+    },
+    "PQ:ALI-P-75": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "297680e69c61bc31",
+      "tipo": "PQ",
+      "id": "ALI-P-75",
+      "titulo": "Se o app fica aberto na **virada do dia**, o cardápio passa sozinho para o novo dia?"
+    },
+    "PQ:ALI-P-76": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "10b50067b2640e2e",
+      "tipo": "PQ",
+      "id": "ALI-P-76",
+      "titulo": "Os exemplos de \"Comi o planejado\" falam em **dois pratos** no jantar, e o cardápio de hoje tem um prato por refeição. Mudar os exemplos?"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a2d5262d9e09917b",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "RF:RF-ALI-DIARIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01926f2b6e47434e",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-003",
+      "titulo": "Registrar um alimento numa refeição"
+    },
+    "RF:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2f2fe303afb8cb7f",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-006",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "74b6c3596a8db819",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "CAP:macros-por-membro": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b84675cb9e27a3a4",
+      "tipo": "CAP",
+      "id": "CAP-ALI-MACRO",
+      "titulo": "macros-por-membro"
+    },
+    "RF:RF-ALI-RESTRICAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a70db6408656f0fb",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-004",
+      "titulo": "Cardápio respeita as restrições de quem come"
+    },
+    "CAP:preferencias-e-restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2989499943946846",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RESTRICAO",
+      "titulo": "preferencias-e-restricoes"
+    },
+    "CT:RF-ALI-DIARIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d5ab7fcd4d81bf0b",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-003 · casos de teste",
+      "titulo": "Registrar um alimento numa refeição"
+    },
+    "CT:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1dd3d9bd7a29a1b9",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-006 · casos de teste",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "CT:RF-ALI-RESTRICAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "836ac4813ab3dfce",
+      "tipo": "CT",
+      "id": "RF-ALI-RESTRICAO-004 · casos de teste",
+      "titulo": "Cardápio respeita as restrições de quem come"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a6cec3e6e760cd5e",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    }
+  }
+}

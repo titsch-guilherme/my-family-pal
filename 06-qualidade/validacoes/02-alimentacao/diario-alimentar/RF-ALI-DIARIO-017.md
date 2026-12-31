@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar
 afeta: []
 rf: RF-ALI-DIARIO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-ALI-DIARIO-017 Adicionar vários alimentos de uma vez
@@ -53,19 +53,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Juntar e registrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-017.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Juntar e registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario017Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C01 Juntar e registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Juntar e registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Juntar e registrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Desistir | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-017.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Desistir | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario017Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C02 Desistir | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Desistir | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Desistir | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | and | mockado (Compose na JVM + gateway em memória) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios |  |  |  |  |  |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario017Tests.swift` | Local (swift test, macOS) | E8 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | mockado (Testing Library + gateway em memória) | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs` | dev | E4 | passou |
@@ -81,6 +81,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; aviso único de restrição (DIV-2472) e textos no singular (DIV-2475); suíte `foods` do web-app 356 de 356 |
 | E4 | 2026-12-30 | `d782723da1` | dev | passou | PR titsch-guilherme/my-family-pal#1034; site e API de dev (entrega `3ed54d8f`): jornada web `05-dieta-e-alergias` passou inteira, com o C03 e o C04 (DEC-2592) |
 | E5 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; aviso único de restrição (DIV-2472) e textos no singular (DIV-2475); suíte do módulo 02 no Android, 4.286 testes sem falha |
+| E6 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; aviso único de restrição (DIV-2472) e textos no singular (DIV-2475); pacote `Foods` do app-ios 340 de 340 |
+| E7 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/11 passou inteira |
+| E8 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; pacote `Foods` do app-ios 341 de 341 |
+| E9 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/11 passou inteira, com o aviso de restrição dos escolhidos |
 
 ## 3. RNF verificados junto
 

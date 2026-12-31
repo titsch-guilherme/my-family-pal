@@ -121,8 +121,10 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `search_foods` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 | `QRY-SearchFoods` |
 | `add_food_measure` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-010 | `CMD-AddFoodMeasure` |
 | `add_food_to_family_catalog` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-009 | `CMD-AddFoodToFamilyCatalog` |
+| `create_composite_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019, RF-ALI-ALIMENTO-021 | `CMD-CreateCompositeFood` |
 | `create_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-005, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-016, RF-ALI-RESTRICAO-006 | `CMD-CreateFood` |
 | `delete_food` | C | catalogo-de-alimentos | adulto da família | — | simples | — | RF-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-009 | `CMD-DeleteFood` |
+| `update_composite_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-021 | `CMD-UpdateCompositeFood` |
 | `update_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-009, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013 | `CMD-UpdateFood` |
 | `get_recipe` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009, RF-ALI-RECEITA-012 | `QRY-GetRecipe` |
 | `search_recipes` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-001 | `QRY-SearchRecipes` |
@@ -135,7 +137,7 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `log_food` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-015, RF-ALI-DIARIO-017, RF-ALI-DIARIO-018, RF-ALI-DIARIO-019 | `CMD-LogFood` |
 | `log_planned_meal` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-006, RF-ALI-DIARIO-018, RF-ALI-DIARIO-019 | `CMD-LogPlannedMeal` |
 | `set_favorite_item` | C | diario-alimentar | self; guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-009 | `CMD-SetFavoriteItem` |
-| `update_diary_entry` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-ALI-DIARIO-008, RF-ALI-DIARIO-019 | `CMD-UpdateDiaryEntry` |
+| `update_diary_entry` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-ALI-DIARIO-008, RF-ALI-DIARIO-019, RF-ALI-DIARIO-020 | `CMD-UpdateDiaryEntry` |
 | `calculate_suggested_macro_targets` | Q | macros-por-membro | self; outro adulto da família; nunca para dependente | sim | nenhuma | — | RF-ALI-MACRO-010, RF-ALI-MACRO-012 | `QRY-CalculateSuggestedMacroTargets` |
 | `get_member_macro_targets` | Q | macros-por-membro | self; outro adulto da família; guardian (dependente); dependent com conta (a própria) | sim | nenhuma | — | RF-ALI-MACRO-003, RF-ALI-MACRO-007, RF-ALI-MACRO-008, RF-ALI-MACRO-012, RF-ALI-MACRO-013 | `QRY-GetMemberMacroTargets` |
 | `delete_member_macro_targets` | C | macros-por-membro | self; outro adulto da família (sem delegação); guardian (dependente) | sim | simples | — | RF-ALI-MACRO-005 | `CMD-DeleteMemberMacroTargets` |

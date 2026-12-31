@@ -3,7 +3,7 @@ id: HU-ALI-DIARIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 ---
 
 # historias-de-usuario — diario-alimentar
@@ -134,11 +134,19 @@ Cenário: Cadastrar a partir da busca
 Cenário: Quantidade inválida
   Quando informa 0 ou deixa a quantidade em branco
   Então "Registrar" fica desativado
+  Quando informa mais que o limite de 10 kg ou 10 L (decidido em 2026-12-31, ALI-P-72)
+  Então o campo diz "Informe uma quantidade menor." e "Registrar" fica desativado
 
 Cenário: Alimento com restrição do membro
   Dado que "Lia" tem alergia a amendoim
   Quando o responsável registra para ela um alimento marcado com amendoim
-  Então o app mostra o aviso "Contém amendoim, que está nas alergias de Lia"
+  Então o app mostra o aviso "Contém amendoim: atenção à alergia a amendoim de Lia"
+  E deixa registrar mesmo assim (RN-ALI-DIARIO-012)
+
+Cenário: Alimento que não combina com a dieta
+  Dado que "Marina" é vegetariana e não tem alergia
+  Quando toca em "Registrar" num alimento que não serve para a dieta vegetariana
+  Então o app mostra "Não combina com a dieta vegetariana de Marina" e pergunta "O aviso não impede: registrar mesmo assim?"
   E deixa registrar mesmo assim (RN-ALI-DIARIO-012)
 ```
 
@@ -152,6 +160,7 @@ Cenário: Alimento com restrição do membro
 | C04 Cadastrar a partir da busca | ali | — | and, ios, web | and, ios, web |
 | C05 Quantidade inválida | ali | — | — | and, ios, web |
 | C06 Alimento com restrição do membro | ali | — | and, ios, web | and, ios, web |
+| C07 Alimento que não combina com a dieta | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-004 — Registrar pelo leitor de código de barras
 
@@ -281,6 +290,14 @@ Cenário: Item com restrição (decidido em 2026-12-28, DEC-2544)
   Quando toca em "Registrar"
   Então o jantar ganha os dois itens
   E o mesmo aviso aparece quando o item em conflito já veio do cardápio, sem troca
+
+Cenário: Prato que saiu do catálogo
+  Dado que "Guilherme" é intolerante à lactose
+  E que "Omelete de legumes", planejada para o jantar, foi apagada do catálogo com os ingredientes
+  Quando ele toca em "Registrar tudo" na folha "Registrar jantar"
+  Então vê "Não foi possível conferir as restrições de Guilherme", e nada foi registrado ainda
+  Quando toca em "Registrar"
+  Então o jantar ganha a omelete, com os valores guardados no cardápio
 ```
 
 **Casos de teste**
@@ -294,6 +311,7 @@ Cenário: Item com restrição (decidido em 2026-12-28, DEC-2544)
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | — | and, ios, web | and, ios, web |
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | and, ios, web | — | — | and, ios, web |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | and, ios, web | — | and, ios, web | and, ios, web |
+| C08 Prato que saiu do catálogo | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 
@@ -800,3 +818,57 @@ Cenário: Tirar todos os ingredientes
 | C11 Tirar um ingrediente do alimento composto | ali | — | — | and, ios, web |
 | C12 Pôr de volta ao alterar | ali | — | — | and, ios, web |
 | C13 Tirar todos os ingredientes | ali, and, ios, web | — | — | — |
+
+### RF-ALI-DIARIO-020 — Alterar os valores de um registro de calorias rápidas
+
+**Como** membro, **quero** mudar as calorias, cada macro ou a descrição de um registro de calorias rápidas que já fiz, um de cada vez, **para** corrigir só o que estava errado, sem apagar e registrar de novo.
+
+- Origem: pedido do responsável em 2026-12-31: "quero editar os valores individualmente do quick log de calorias". Antes, "Alterar registro" só deixava mudar a refeição. Regras: `RN-ALI-DIARIO-023`; `RN-ALI-DIARIO-008`, `-011`, `-019`. Tela: `Diario` (estados `editarRapidas`, `editarRapidasAviso`).
+
+```gherkin
+Cenário: Mudar só as calorias
+  Dado o registro "Café na padaria", com 250 kcal, 8 g de proteína e 30 g de carboidrato, no lanche da tarde
+  Quando "Marina" abre "Alterar registro", troca 250 por 300 e salva
+  Então o registro fica com 300 kcal, 8 g de proteína e 30 g de carboidrato
+  E o consumido do dia sobe 50 kcal
+
+Cenário: Mudar só um macro
+  Dado o mesmo registro, com 250 kcal
+  Quando "Marina" troca a proteína de 8 g por 12 g e salva
+  Então o registro continua com 250 kcal e 30 g de carboidrato
+  E a proteína do dia sobe 4 g
+
+Cenário: Preencher ou apagar um macro
+  Dado o registro "Festa na escola", só com 200 kcal
+  Quando "Guilherme" informa 10 g de gordura e salva
+  Então o registro passa a ter 10 g de gordura, e as calorias continuam 200
+  Quando ele abre de novo, apaga a gordura e salva
+  Então o registro volta a ter só as calorias
+
+Cenário: Mudar a descrição
+  Quando "Marina" troca "Café na padaria" por "Lanche na padaria" e salva
+  Então o diário mostra "Lanche na padaria · 250 kcal"
+  Quando ela apaga a descrição e salva
+  Então o diário mostra "Calorias rápidas · 250 kcal"
+
+Cenário: Macros acima das calorias
+  Dado o mesmo registro, com 250 kcal
+  Quando "Marina" informa 30 g de carboidrato, 12 g de proteína e 20 g de gordura
+  Então o app diz "Pelos macros, seriam cerca de 350 kcal. Vale o que você informou."
+  E "Salvar" continua ativo, e o registro fica com 250 kcal
+
+Cenário: Valor fora do limite ao alterar
+  Quando "Marina" apaga as calorias, informa 0 ou mais de 5.000 kcal, ou mais de 500 g de um macro
+  Então o app não salva e o campo diz o limite
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Mudar só as calorias | ali | — | and, ios, web | and, ios, web |
+| C02 Mudar só um macro | ali, and, ios, web | — | — | and, ios, web |
+| C03 Preencher ou apagar um macro | ali, and, ios, web | — | — | and, ios, web |
+| C04 Mudar a descrição | ali | — | — | and, ios, web |
+| C05 Macros acima das calorias | and, ios, web | — | and, ios, web | — |
+| C06 Valor fora do limite ao alterar | ali, and, ios, web | — | — | and, ios, web |

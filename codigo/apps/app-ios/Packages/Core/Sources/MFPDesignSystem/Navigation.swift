@@ -62,6 +62,7 @@ private struct NavIcon: View {
                 if let badge = item.badge {
                     Text("\(badge)")
                         .font(MfpFont.sans(10, .caption2, .bold))
+                        .dynamicTypeSize(.large)  // as the label: a larger number would cover the icon
                         .foregroundStyle(MfpColor.bgSurface)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 16, minHeight: 16)
@@ -116,7 +117,7 @@ public struct MfpTabBar: View {
                 .accessibilityLabel(item.accessibilityText)
                 .accessibilityAddTraits(look.selectedTrait ? [.isSelected, .isButton] : .isButton)
                 // Fonte grande: segurar mostra o rótulo ampliado (RF-APP-NAV-004).
-                .accessibilityShowsLargeContentViewer { Text(item.label) }
+                .accessibilityShowsLargeContentViewer { Text(item.accessibilityText) }
             }
         }
         .padding(.horizontal, 4)
@@ -172,7 +173,7 @@ public struct MfpNavRail: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.accessibilityText)
                     .accessibilityAddTraits(active ? [.isSelected, .isButton] : .isButton)
-                    .accessibilityShowsLargeContentViewer { Text(item.label) }
+                    .accessibilityShowsLargeContentViewer { Text(item.accessibilityText) }
                 if expanded && active {
                     ForEach(sections) { section in
                         Button { onSelectSection(section) } label: {
@@ -335,7 +336,8 @@ extension View {
 
 /// SegmentedControl, variante navegação (`mfp-segmented`): seções de um destino no topo da tela raiz. Trilha
 /// `bg-subtle` em pílula com 4 pt de respiro; segmento de 40 pt (alvo de 48), 14 pt 500; selecionado em
-/// `action-secondary`, 700.
+/// `action-secondary`, 700. Labels that do not fit (large font, narrow window) scroll sideways, whole, from the selected
+/// one: the README asks not to cut nor shrink them (RNF-USAB-005, DIV-2394).
 public struct MfpSectionNav: View {
     let label: String
     let sections: [(label: String, selected: Bool)]
@@ -346,6 +348,25 @@ public struct MfpSectionNav: View {
     }
 
     public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            row
+            ScrollViewReader { scroll in
+                ScrollView(.horizontal, showsIndicators: false) { row }
+                    .onAppear { show(scroll) }
+                    .onChange(of: sections.firstIndex { $0.selected }) { show(scroll) }
+            }
+        }
+        .background(MfpColor.bgSubtle, in: .capsule)
+        .clipShape(.capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+
+    private func show(_ scroll: ScrollViewProxy) {
+        if let selected = sections.firstIndex(where: { $0.selected }) { scroll.scrollTo(selected, anchor: .center) }
+    }
+
+    private var row: some View {
         SegmentRow(spacing: 4) {
             ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
                 Button { onSelect(index) } label: {
@@ -360,12 +381,10 @@ public struct MfpSectionNav: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(section.selected ? [.isSelected, .isButton] : .isButton)
+                .id(index)
             }
         }
         .padding(4)
-        .background(MfpColor.bgSubtle, in: .capsule)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(label)
     }
 }
 

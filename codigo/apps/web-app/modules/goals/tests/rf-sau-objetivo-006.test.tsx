@@ -18,6 +18,7 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     expect(within(dialog).queryByRole('checkbox')).toBeNull();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Excluir' }));
     await waitFor(() => expect(state.goals.some((g) => g.goalId === 'g-waist')).toBe(false));
+    expect(await screen.findByText('Objetivo excluído.', undefined, { timeout: 5000 })).toBeTruthy();
     expect(state.entries.some((e) => e.entryId === start.entryId)).toBe(false);
   });
 
@@ -43,6 +44,13 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Excluir' }));
     expect(await screen.findByText('Nenhum objetivo ainda', undefined, { timeout: 5000 })).toBeTruthy();
     expect(screen.queryByRole('link', { name: /Correr 5 km/ })).toBeNull();
+  });
+
+  it('[RF-SAU-OBJETIVO-006] C01 excluir na lista: avisa que foi excluído', async () => {
+    const { state } = await renderGoals('/goals?state=excluirSimples', { variant: 'waistStartOnly' });
+    fireEvent.click(within(await screen.findByRole('dialog', { name: /^Excluir/ })).getByRole('button', { name: 'Excluir' }));
+    expect(await screen.findByText('Objetivo excluído.', undefined, { timeout: 5000 })).toBeTruthy();
+    expect(state.goals.some((g) => g.goalId === 'g-waist')).toBe(false);
   });
 
   for (const [where, path] of [['na tela do objetivo', '/goals/g-waist'], ['na lista', '/goals?state=excluirSimples']] as const) {

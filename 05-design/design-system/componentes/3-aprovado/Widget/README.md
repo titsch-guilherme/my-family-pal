@@ -3,7 +3,7 @@ id: DS-COMP-WIDGET
 status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia, 05-design/marca]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-31
 aprovado_em: 2026-12-20
 ---
 
@@ -39,6 +39,21 @@ retangular (2x1)                          quadrado (1x1)        circular (1x1)
 | Circular | `mfp-widget--circle` | 1 coluna, proporção 1:1, conteúdo no anel | Dia completo, Sequência, Objetivos |
 
 Grade (`mfp-widget-area` > `mfp-widget-grid`, por container query na largura da área): 2 colunas abaixo de 600 px, 4 de 600 a 899 px e 6 de 900 px em diante; o circular tem no máximo 220 px (`RN-INI-PAINEL-001`). `grid-auto-flow: dense` deixa dois quadrados ou dois circulares lado a lado no celular.
+
+### Letra de acessibilidade (Android e iOS, `DEC-2388`)
+
+Quando a letra do sistema chega à faixa de acessibilidade (iPhone: `accessibility1` em diante; Android: escala de fonte a partir de 1,5), e só nela:
+
+- Todo widget ocupa a linha inteira da grade, em qualquer largura, com a altura do conteúdo.
+- O **circular** vira cartão retangular: cabeçalho em cima e, embaixo, o anel de 72 px (traço de 9 px, centrado na altura do texto) à esquerda do valor e das informações secundárias, alinhados ao início. O visto de feito fica no canto, como no retangular.
+- As refeições de `mfp-widget-meals` ficam uma embaixo da outra, com o nome inteiro.
+- O widget vazio não mostra a arte do canto, e o texto usa a largura toda.
+- Título, valor e textos não têm limite de linhas.
+- Com erro, o circular não tem cabeçalho: o anel fica ao lado da mensagem e de "Tentar de novo".
+
+O responsável aceitou o arranjo, "só com letra de acessibilidade". Os limites de cada plataforma, a regra valer em qualquer largura e as medidas do anel são escolhas da implementação, a revisar por ele.
+
+Na letra comum nada muda, e o web não tem este arranjo. O nome acessível e a ordem de leitura são os mesmos. Desenho: `InicioPainel.dc.html?font=200`.
 
 ## Estados
 

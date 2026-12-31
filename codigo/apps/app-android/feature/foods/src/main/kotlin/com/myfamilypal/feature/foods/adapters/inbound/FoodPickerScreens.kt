@@ -112,7 +112,7 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
     // A slice or a serving is the same in both units.
     OnUnitsChange(FoodUnits.us) { if (FoodUnits.plain(measure.measureId)) quantity = "" }
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-    val typed = DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, measure.measureId) }
+    val typed = DiaryFormat.parseQuantity(quantity, measure.measureId)
     val ingredient = typed?.let { CompositeRules.ingredient(food, measure, it) }
     val mainLabel = stringResource(R.string.common_main_action)
     FoodsFrame(
@@ -138,7 +138,7 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
         MfpShortFieldRow(howMuch to null, measureLabel to options.firstOrNull { it.first == measure.measureId }?.second, narrow = { short ->
             MfpField(
                 howMuch, quantity, { quantity = it }, short,
-                kind = MfpFieldKind.Decimal, error = if (tried && typed == null) stringResource(R.string.add_food_quantity_invalid) else null,
+                kind = MfpFieldKind.Decimal, error = if (tried && typed == null) stringResource(DiaryFormat.quantityError(quantity)) else null,
             )
         }, wide = { rest -> PickerField(measureLabel, measure.measureId, options, { measureId = it }, rest) })
         if (ingredient != null) {

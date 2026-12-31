@@ -1725,14 +1725,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "50dbd0e959379a46"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a2d5262d9e09917b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r31",
-      "data": "2026-12-26",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "50dbd0e959379a46"
+      "hash": "a2d5262d9e09917b"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -2464,14 +2472,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "58ee66cbe91bd4d1"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "74b6c3596a8db819"
+        },
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c48280f379e6c414"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r36",
-      "data": "2026-12-28",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "58ee66cbe91bd4d1"
+      "hash": "c48280f379e6c414"
     },
     "RF:RF-ALI-DIARIO-001": {
       "tipo": "RF",
@@ -2559,14 +2583,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "81ebf5e07a2b9aa5"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "01926f2b6e47434e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
-      "data": "2026-12-13",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "81ebf5e07a2b9aa5"
+      "hash": "01926f2b6e47434e"
     },
     "RF:RF-ALI-DIARIO-004": {
       "tipo": "RF",
@@ -2662,14 +2694,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "13863d4de74887ee"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2f2fe303afb8cb7f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r36",
-      "data": "2026-12-28",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "13863d4de74887ee"
+      "hash": "2f2fe303afb8cb7f"
     },
     "RF:RF-ALI-DIARIO-007": {
       "tipo": "RF",
@@ -2995,14 +3035,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "51df6e2999a1fe79"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b84675cb9e27a3a4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
-      "data": "2026-12-25",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "51df6e2999a1fe79"
+      "hash": "b84675cb9e27a3a4"
     },
     "RF:RF-ALI-MACRO-001": {
       "tipo": "RF",
@@ -3332,14 +3380,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9eb5fc82e31d8bfc"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2989499943946846"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
-      "data": "2026-12-13",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9eb5fc82e31d8bfc"
+      "hash": "2989499943946846"
     },
     "RF:RF-ALI-RESTRICAO-001": {
       "tipo": "RF",
@@ -3432,14 +3488,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c4eb3203814ba8ae"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a70db6408656f0fb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
-      "data": "2026-12-13",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c4eb3203814ba8ae"
+      "hash": "a70db6408656f0fb"
     },
     "RF:RF-ALI-RESTRICAO-005": {
       "tipo": "RF",
@@ -4488,14 +4552,36 @@
           "hash": "75abd7f9d9b44667",
           "hash_anterior": "ba6f6f1012a76ffd",
           "feedback": "correção mecânica (DEC-054: valem a RN-ALI-CARDAPIO-021, as outras folhas da tela e o componente aprovado EnergySummaryCompact); DIV-2364, DIV-2365"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a6cec3e6e760cd5e"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o README da tela passou a dizer que as restrições não lidas estão decididas, como o responsável aprovou em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2582"
+          ],
+          "hash": "24b5682664194da4",
+          "hash_anterior": "a6cec3e6e760cd5e",
+          "feedback": "correção mecânica (DEC-054: o README da tela passou a dizer que as restrições não lidas estão decididas, como o responsável aprovou em 2026-12-31 (r37)); DIV-2582"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r35",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "75abd7f9d9b44667",
+      "hash": "24b5682664194da4",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "71cb1c0d8f6a01b3",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -4521,7 +4607,7 @@
         "RF-ALI-COMPRAS-002": "67694065cea14b78",
         "RF-ALI-COMPRAS-008": "cd6f9cf96b09d227",
         "RF-ALI-MACRO-007": "0942f47a01dad69e",
-        "RF-ALI-RESTRICAO-004": "c4eb3203814ba8ae"
+        "RF-ALI-RESTRICAO-004": "a70db6408656f0fb"
       }
     },
     "TELA:alimentacao/Diario": {
@@ -4671,19 +4757,27 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "aebc955c4f175a2c"
+        },
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db6d6e6a5c0e8f76"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r36",
-      "data": "2026-12-28",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "aebc955c4f175a2c",
+      "hash": "db6d6e6a5c0e8f76",
       "rfs_hash": {
         "RF-ALI-COMPRAS-008": "cd6f9cf96b09d227",
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "7a9c0055559205b7",
-        "RF-ALI-DIARIO-006": "13863d4de74887ee",
+        "RF-ALI-DIARIO-006": "2f2fe303afb8cb7f",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
         "RF-ALI-DIARIO-010": "3aca8777c2475d20",
         "RF-ALI-DIARIO-011": "ba6a39ea256501c8",
@@ -4694,6 +4788,7 @@
         "RF-ALI-DIARIO-016": "126bb8ad8a43f6f1",
         "RF-ALI-DIARIO-018": "4fac8f9ea30dd113",
         "RF-ALI-DIARIO-019": "f0ad398aadaaed71",
+        "RF-ALI-DIARIO-020": "2d6a586a732a260c",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
       }
     },
@@ -6787,14 +6882,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c7750c87c6526814"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5ab7fcd4d81bf0b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "data": "2026-12-14",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c7750c87c6526814"
+      "hash": "d5ab7fcd4d81bf0b"
     },
     "CT:RF-ALI-DIARIO-004": {
       "tipo": "CT",
@@ -6914,14 +7017,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4628f69e64e02d25"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1dd3d9bd7a29a1b9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-28-r36",
-      "data": "2026-12-28",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4628f69e64e02d25"
+      "hash": "1dd3d9bd7a29a1b9"
     },
     "CT:RF-ALI-DIARIO-007": {
       "tipo": "CT",
@@ -7745,14 +7856,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "705ede2e127cf0bf"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "836ac4813ab3dfce"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "data": "2026-12-14",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "705ede2e127cf0bf"
+      "hash": "836ac4813ab3dfce"
     },
     "CT:RF-ALI-RESTRICAO-005": {
       "tipo": "CT",
@@ -10153,6 +10272,453 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "99a1c814509d2b7d"
+    },
+    "PQ:ALI-P-67": {
+      "tipo": "PQ",
+      "id": "ALI-P-67",
+      "titulo": "\"Gerar cardápio\" diz **\"sem restrições à mesa\"** quando ninguém da família tem restrição?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "589cb7982a7b63a0"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "3a8fb7c18fb9828c",
+          "hash_anterior": "589cb7982a7b63a0",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3a8fb7c18fb9828c"
+    },
+    "PQ:ALI-P-68": {
+      "tipo": "PQ",
+      "id": "ALI-P-68",
+      "titulo": "Quando o app **não consegue ler as restrições de alguém**, o que a página da refeição mostra?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "93f747b317dbc68b"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "fd6826ee24344f41",
+          "hash_anterior": "93f747b317dbc68b",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fd6826ee24344f41"
+    },
+    "PQ:ALI-P-69": {
+      "tipo": "PQ",
+      "id": "ALI-P-69",
+      "titulo": "E ao **trocar a receita** nesse mesmo caso, o app pergunta antes?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "abe2789ab32b2d2a"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "21564aec5c142b61",
+          "hash_anterior": "abe2789ab32b2d2a",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "21564aec5c142b61"
+    },
+    "PQ:ALI-P-70": {
+      "tipo": "PQ",
+      "id": "ALI-P-70",
+      "titulo": "Quem tem restrição pode registrar em \"Comi o planejado\" um **prato que foi apagado do catálogo**, e que o app não consegue conferir?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3f802617c1f3b4a8"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "b0f819f58e0d1669",
+          "hash_anterior": "3f802617c1f3b4a8",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b0f819f58e0d1669"
+    },
+    "PQ:ALI-P-71": {
+      "tipo": "PQ",
+      "id": "ALI-P-71",
+      "titulo": "Quando um item só **não combina com a dieta**, sem alergia, o aviso termina com qual pergunta?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ec0bd598ddf8e6cb"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "5f6ed4fd00aab71e",
+          "hash_anterior": "ec0bd598ddf8e6cb",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5f6ed4fd00aab71e"
+    },
+    "PQ:ALI-P-72": {
+      "tipo": "PQ",
+      "id": "ALI-P-72",
+      "titulo": "O que o app diz quando a **quantidade passa do limite** (10 kg ou 10 L)?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6ed571196adf9f10"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "03e26c394d9f0521",
+          "hash_anterior": "6ed571196adf9f10",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "03e26c394d9f0521"
+    },
+    "PQ:ALI-P-73": {
+      "tipo": "PQ",
+      "id": "ALI-P-73",
+      "titulo": "No cadastro aberto pelo **código de barras a partir de uma receita**, aparece a opção \"Pelos ingredientes\"?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1bc45a3fbb1143ba"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "341e7af4647a68ab",
+          "hash_anterior": "1bc45a3fbb1143ba",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "341e7af4647a68ab"
+    },
+    "PQ:ALI-P-74": {
+      "tipo": "PQ",
+      "id": "ALI-P-74",
+      "titulo": "Na busca do diário, a receita que **rende uma porção só** diz \"rende 1 porção\"?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a86954daac714b2f"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "eac676ccf0d8a0c3",
+          "hash_anterior": "a86954daac714b2f",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "eac676ccf0d8a0c3"
+    },
+    "PQ:ALI-P-75": {
+      "tipo": "PQ",
+      "id": "ALI-P-75",
+      "titulo": "Se o app fica aberto na **virada do dia**, o cardápio passa sozinho para o novo dia?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "297680e69c61bc31"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "ca2dc8f09a3b8553",
+          "hash_anterior": "297680e69c61bc31",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ca2dc8f09a3b8553"
+    },
+    "PQ:ALI-P-76": {
+      "tipo": "PQ",
+      "id": "ALI-P-76",
+      "titulo": "Os exemplos de \"Comi o planejado\" falam em **dois pratos** no jantar, e o cardápio de hoje tem um prato por refeição. Mudar os exemplos?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "10b50067b2640e2e"
+        },
+        {
+          "rodada": "2026-12-31-r37",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)",
+          "divergencias": [
+            "DIV-2580",
+            "DIV-2582",
+            "DIV-2473"
+          ],
+          "hash": "d2b8b11e58ce9fd4",
+          "hash_anterior": "10b50067b2640e2e",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r37)); DIV-2580, DIV-2582, DIV-2473"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r37",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d2b8b11e58ce9fd4"
+    },
+    "PQ:ALI-P-85": {
+      "tipo": "PQ",
+      "id": "ALI-P-85",
+      "titulo": "Em calorias rápidas, o que o app faz quando os **macros digitados dariam mais calorias** do que as informadas?",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "66048540507f77b9"
+        },
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r39",
+          "divergencias": [
+            "DIV-2720"
+          ],
+          "hash": "ea57c42be9cc7bf1",
+          "hash_anterior": "66048540507f77b9",
+          "feedback": "correção mecânica (DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r39); DIV-2720"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ea57c42be9cc7bf1"
+    },
+    "RF:RF-ALI-DIARIO-020": {
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-020",
+      "titulo": "Alterar os valores de um registro de calorias rápidas",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2d6a586a732a260c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2d6a586a732a260c"
+    },
+    "CT:RF-ALI-DIARIO-020": {
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-020 · casos de teste",
+      "titulo": "Alterar os valores de um registro de calorias rápidas",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r39",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "03b63f6dbc289716"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r39",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "03b63f6dbc289716"
     }
   },
   "rodadas": [
@@ -10599,6 +11165,30 @@
         "em": "2026-12-28T12:30:40",
         "confirmado_por": "Guilherme, mensagem \"aprovado\" na thread, 2026-12-28 12:30 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-31-r37",
+      "gerada_em": "2026-12-31T04:37:21",
+      "itens": 350,
+      "registrada_em": "2026-12-31T13:30:52",
+      "revisor": "Guilherme",
+      "aprovados": 21,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-31-r39",
+      "gerada_em": "2026-12-31T15:46:14",
+      "itens": 353,
+      "registrada_em": "2026-12-31T15:46:32",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-31T15:46:32",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-31 15:45 UTC (\"Aprovado\")"
+      }
     }
   ],
   "auditorias": [
@@ -10767,6 +11357,27 @@
         "FLUXO": 3,
         "COMP": 32,
         "ADR": 15
+      }
+    },
+    {
+      "data": "2026-12-31",
+      "gerado_em": "2026-12-31T15:46:36",
+      "total_rf": 100,
+      "prontos": 100,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-31-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 71,
+        "RF": 100,
+        "CAP": 7,
+        "ART": 7,
+        "CT": 100,
+        "TELA": 8,
+        "FLUXO": 3,
+        "COMP": 35,
+        "ADR": 18
       }
     }
   ]

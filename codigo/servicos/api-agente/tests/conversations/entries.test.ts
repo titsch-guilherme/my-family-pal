@@ -242,6 +242,22 @@ describe('entries of the diary, with the real services', () => {
     expect(summaries.toSorted()).toEqual(['Alterar registro: Pastel · Lanche da tarde · 8 de dezembro', 'Excluir “Pastel”: Lanche da tarde · 8 de dezembro']);
   });
 
+  it('[RF-ALI-DIARIO-020] changes only the values that were asked in quick calories, and shows the entry as it is now', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const quick = { kcal: 250, proteinG: 8, carbsG: 30, fatG: 0 };
+    const { entryIds } = await world.onScreen<{ entryIds: string[] }>(PEOPLE.guilherme, 'nutrition', 'LogFood', { memberId: world.family.guilhermeId, date: TODAY, meal: 'lunch', items: [{ kind: 'quick', quickName: 'Café na padaria', quick }] });
+    const where = { entryId: entryIds[0], entryDate: TODAY };
+    world.model.add(call('update_diary_entry', { ...where, quick: { kcal: 300 } }), say('Mudei.'));
+    const card = cardOf((await world.send('muda o café na padaria para 300 calorias', guilherme)).events);
+    expect(card).toMatchObject({ title: 'Café na padaria' });
+    expect(card.meta).toMatch(/^300 kcal · .*8 g.* · Almoço · Hoje$/);
+    expect(await diaryOf(world)).toEqual([expect.objectContaining({ data: expect.objectContaining({ name: 'Café na padaria', values: { ...quick, kcal: 300 } }) })]);
+    world.wait(1000);
+    world.model.add(call('update_diary_entry', { ...where, quickName: 'Lanche' }), say('Mudei.'));
+    expect(cardOf((await world.send('chama de lanche', guilherme)).events)).toMatchObject({ title: 'Lanche', meta: 'Almoço · Hoje' });
+    expect((await world.actionsOf(guilherme)).items.map(({ summary }) => summary).join()).not.toContain('300');
+  });
+
   it('a new amount or measure is on the card, alone and in a list', async () => {
     const world = await makeWorld(new ScriptedModel());
     const { guilhermeId } = world.family;
