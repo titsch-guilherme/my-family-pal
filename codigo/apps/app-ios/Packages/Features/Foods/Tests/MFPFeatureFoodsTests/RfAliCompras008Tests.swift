@@ -54,9 +54,11 @@ import ViewInspector
         #expect(foods.stack.isEmpty)
     }
 
-    @Test("[RF-ALI-COMPRAS-008] C04 Tela interna não mostra o ícone - o detalhe da refeição")
+    @Test("[RF-ALI-COMPRAS-008] C04 Tela interna não mostra o ícone - o detalhe da refeição mostra Voltar, sem o ícone")
     func c04() {
         let w = FoodsWorld()
-        #expect(!hasList(DiaryRootView(useCases: w.useCases, changes: w.changes, flow: FoodsFlow(stack: [.meal(.lunch)]), shoppingList: list)))
+        let meal = DiaryRootView(useCases: w.useCases, changes: w.changes, flow: FoodsFlow(stack: [.meal(.lunch)]), shoppingList: list)
+        #expect((try? meal.inspect().find(viewWithAccessibilityLabel: "Voltar")) != nil)
+        #expect(!hasList(meal))
     }
 }
