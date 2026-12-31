@@ -35,7 +35,7 @@ struct LargeTextLayoutTests {
         let macros = [(MfpMacroBar.Kind.carbs, "Carboidrato"), (.protein, "Proteína"), (.fat, "Gordura")].map { MfpEnergyMacro($0.0, label: $0.1, text: "163 / 220 g", percent: 50, description: "") }
         let view = MfpEnergySummary(label: "", progress: 0.5, centerLabel: "Restam", centerValue: "1.100", centerUnit: "kcal",
                                     sides: (("Consumido", "1.100"), ("Meta", "2.200")), macros: macros)
-        return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
+        return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
     }
 
     @Test(arguments: [DynamicTypeSize.xLarge, .xxxLarge, .accessibility1, .accessibility3, .accessibility5])
@@ -61,7 +61,7 @@ struct LargeTextLayoutTests {
     @Test func theSectionsTakeTheirRowAndStayOnOneLine() {
         func nav(_ size: DynamicTypeSize) -> CGSize {
             let view = MfpSectionNav(label: "", sections: [("Diário", true), ("Cardápio", false), ("Receitas", false), ("Alimentos", false)]) { _ in }
-            return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: 370, height: .greatestFiniteMagnitude))
+            return UIHostingController(rootView: view.dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: 370, height: CGFloat.greatestFiniteMagnitude))
         }
         #expect(nav(.large).height == 48)
         #expect(nav(.accessibility3).width <= 370)
