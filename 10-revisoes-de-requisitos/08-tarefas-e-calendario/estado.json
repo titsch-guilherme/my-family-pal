@@ -3922,6 +3922,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1c7ddd89e67c224d"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1256"
+          ],
+          "hash": "2e939d1649dd0da8",
+          "hash_anterior": "1c7ddd89e67c224d",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1256"
         }
       ],
       "decisao": "aprovado",
@@ -3929,7 +3943,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1c7ddd89e67c224d"
+      "hash": "2e939d1649dd0da8"
     },
     "PQ:TAR-P-26": {
       "tipo": "PQ",
@@ -3943,6 +3957,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7a011f1260bde4d7"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1256"
+          ],
+          "hash": "d319bd82433ee5c1",
+          "hash_anterior": "7a011f1260bde4d7",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1256"
         }
       ],
       "decisao": "aprovado",
@@ -3950,7 +3978,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7a011f1260bde4d7"
+      "hash": "d319bd82433ee5c1"
     },
     "PQ:TAR-P-27": {
       "tipo": "PQ",
@@ -3985,6 +4013,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e98605c499944b35"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1256"
+          ],
+          "hash": "3679c1d250ab0e72",
+          "hash_anterior": "e98605c499944b35",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1256"
         }
       ],
       "decisao": "aprovado",
@@ -3992,7 +4034,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e98605c499944b35"
+      "hash": "3679c1d250ab0e72"
     },
     "PQ:TAR-P-29": {
       "tipo": "PQ",
@@ -4006,6 +4048,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4daa31bb37b92abf"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1256"
+          ],
+          "hash": "6fde83aca66b4bfc",
+          "hash_anterior": "4daa31bb37b92abf",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1256"
         }
       ],
       "decisao": "aprovado",
@@ -4013,7 +4069,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4daa31bb37b92abf"
+      "hash": "6fde83aca66b4bfc"
     },
     "PQ:TAR-P-30": {
       "tipo": "PQ",
@@ -4027,6 +4083,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "25a36195e6617776"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1256"
+          ],
+          "hash": "e4125c52cb3dabb8",
+          "hash_anterior": "25a36195e6617776",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1256"
         }
       ],
       "decisao": "aprovado",
@@ -4034,7 +4104,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "25a36195e6617776"
+      "hash": "e4125c52cb3dabb8"
     },
     "PQ:TAR-P-31": {
       "tipo": "PQ",
@@ -4048,6 +4118,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e257051021f78aa6"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1256"
+          ],
+          "hash": "210cd60abc34fb97",
+          "hash_anterior": "e257051021f78aa6",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1256"
         }
       ],
       "decisao": "aprovado",
@@ -4055,7 +4139,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e257051021f78aa6"
+      "hash": "210cd60abc34fb97"
     }
   },
   "rodadas": [
