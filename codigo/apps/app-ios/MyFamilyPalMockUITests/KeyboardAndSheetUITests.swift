@@ -311,6 +311,28 @@ import XCTest
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Registrar'")).firstMatch.waitForExistence(timeout: 2))
     }
 
+    /// The question of a goal with entries has no button to give up: a drag down closes it, also one that starts on its text,
+    /// and the goal stays (DIV-2615).
+    func test_RF_SAU_OBJETIVO_006_C02_dragDownClosesTheQuestion() {
+        launch()
+        tab("Saúde")
+        tap("Objetivos")
+        tap("Agora não")
+        let goal = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Chegar a 78 kg'")).firstMatch
+        XCTAssertTrue(goal.waitForExistence(timeout: 5))
+        goal.tap()
+        tap("Mais ações")
+        tap("Excluir")
+        let title = app.staticTexts["Excluir “Chegar a 78 kg”?"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        settle()
+        drag(title, by: -150)
+        XCTAssertTrue(title.exists)
+        drag(title, by: 200)
+        XCTAssertTrue(title.waitForNonExistence(timeout: 4))
+        XCTAssertTrue(goal.waitForExistence(timeout: 4))
+    }
+
     /// The first set logged, with its rest going on.
     private func restInTheWorkout(_ arguments: [String] = []) {
         launch(arguments)
