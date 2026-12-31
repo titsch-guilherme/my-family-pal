@@ -27,6 +27,10 @@ import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
+import com.myfamilypal.feature.assistant.domain.SaidSet
+import com.myfamilypal.feature.assistant.domain.SessionContext
+import com.myfamilypal.feature.assistant.domain.ViewTarget
+import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -132,6 +136,8 @@ class HttpAssistantGatewayTest {
                 is MessagePart.Proposal -> part.copy(
                     pendingActionId = "", expiresAt = null, hasNoticeEmphasis = part.hasNoticeEmphasis || part.noticeKey == "assistant.proposal.restrictionNotice",
                 )
+                // The recorded data counts two changes for each set.
+                is MessagePart.SessionAction -> part.copy(sessionRevision = 0)
                 is MessagePart.Choice -> part.copy(choiceId = "", options = part.options.map { it.copy(optionId = "") })
                 else -> part
             }
@@ -140,11 +146,12 @@ class HttpAssistantGatewayTest {
 
     @Test
     fun `reads the cards as the screens draw them`() = runTest {
-        // A photo that the device refuses never leaves it, and an old photo is not in the recorded data.
-        val withCards = (PrototypeConversations.byState - "foto-recusada" - "foto-historico").filterValues { talk ->
-            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen || it is MessagePart.View || it == MessagePart.OpenScanner || it is MessagePart.Attachment || it == MessagePart.PickPhoto } }
+        // A photo that the device refuses never leaves it, and an old photo is not in the recorded data. That the workout changed is found
+        // by the device, not said by the service.
+        val withCards = (PrototypeConversations.byState - "foto-recusada" - "foto-historico" - "treino-desatualizado").filterValues { talk ->
+            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen || it is MessagePart.View || it == MessagePart.OpenScanner || it is MessagePart.Attachment || it == MessagePart.PickPhoto || it is MessagePart.SessionAction || it == MessagePart.OpenWorkout } }
         }
-        assertEquals(38, withCards.size)
+        assertEquals(47, withCards.size)
         for ((state, talk) in withCards) {
             val read = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", state)).conversation("c1"), state).value
             assertEquals(shownIn(talk), shownIn(read), state)
@@ -182,6 +189,39 @@ class HttpAssistantGatewayTest {
         }
         assertEquals(listOf("confirm", "confirm", "reject", "reject", "confirm", "confirm"), bodies.dropLast(1).map { it.jsonObject.getValue("decision").jsonPrimitive.content })
         assertEquals("""{"choiceId":"ch-1","optionId":"opt-1"}""", bodies.last().jsonObject.getValue("choice").toString())
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) the workout of the device goes with the request, and what was understood comes back for it`() = runTest {
+        val api = gateway("", type = "text/event-stream")
+        val context = SessionContext(
+            sessionId = "ses-1", revision = 7, workoutName = "Puxar 1", target = ViewTarget("lia", "Lia Castro"), exerciseIndex = 4, exerciseCount = 7, exerciseId = "lat-pulldown",
+            exerciseName = "Puxada na polia", setIndex = 1, setCount = 4, suggestedWeightKg = 30.0, suggestedReps = 10, remainingSets = 3, remainingExercises = 2, startedAt = PrototypeWorkouts.now,
+        )
+        for (sent in listOf(context, context.copy(target = null, suggestedWeightKg = null, suggestedReps = null))) {
+            requests.clear()
+            api.send(AssistantRequest("fiz 10", "r1", "pt-BR", sessionContext = sent), "c1") {}
+            val body = requests.single().json
+            assertEquals(emptyList(), ContractSchemas.commandErrors("agent", "SendMessage", body))
+            assertEquals(sent.suggestedWeightKg != null, "suggestedWeightKg" in body.getValue("sessionContext").jsonObject)
+        }
+
+        val set = """{"exerciseIndex":4,"setIndex":1,"reps":10,"weightKg":30}"""
+        fun action(name: String, more: String = "") = """{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"session_action","sessionId":"ses-1","sessionRevision":7,"action":"$name","titleKey":"assistant.workout.setLogged"$more}}"""
+        val (_, heard) = hear(
+            action("start", ""","workoutId":"wk-1","target":{"memberId":"lia","displayName":"Lia Castro"}"""), action("log_set", ""","titleParams":{"n":2},"meta":"Puxada","set":$set"""),
+            action("finish"), action("discard"), action("dance"),
+            """{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"device_action","action":"open_screen","labelKey":"assistant.workout.openFull","payloadRef":"health.session","state":"available"}}""",
+        )
+        fun read(action: MessagePart.SessionAction.Action) = MessagePart.SessionAction("ses-1", 7, action, titleKey = "assistant.workout.setLogged")
+        assertEquals(
+            listOf(
+                read(MessagePart.SessionAction.Action.Start).copy(workoutId = "wk-1", target = ViewTarget("lia", "Lia Castro")),
+                read(MessagePart.SessionAction.Action.LogSet).copy(titleParams = mapOf("n" to "2"), meta = "Puxada", set = SaidSet(4, 1, 10, 30.0, null)),
+                read(MessagePart.SessionAction.Action.Finish), read(MessagePart.SessionAction.Action.Discard), MessagePart.Unknown, MessagePart.OpenWorkout,
+            ),
+            heard.map { assertIs<AnswerEvent.PartAdded>(it).part },
+        )
     }
 
     @Test

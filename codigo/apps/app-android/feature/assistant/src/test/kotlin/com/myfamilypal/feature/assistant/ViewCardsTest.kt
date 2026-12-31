@@ -27,7 +27,7 @@ import kotlin.test.assertEquals
 class ViewCardsTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun shown(card: MessagePart.View) = AssistantHarness(
+    private fun shown(card: MessagePart.View, workout: ScriptedWorkout = ScriptedWorkout()) = AssistantHarness(
         compose,
         initial = Conversation(
             "c1",
@@ -36,6 +36,7 @@ class ViewCardsTest {
                 Message("a", Role.Assistant, MessageState.Complete, listOf(MessagePart.Text("Aqui está."), card)),
             ),
         ),
+        workout = workout,
     )
 
     @Test
@@ -68,10 +69,12 @@ class ViewCardsTest {
 
     @Test
     fun `starts the workout of today, for the member of the card`() {
-        val app = shown(PrototypeViews.workoutOfToday.copy(target = ViewTarget("lia", "Lia")))
+        val workout = ScriptedWorkout()
+        val app = shown(PrototypeViews.workoutOfToday.copy(target = ViewTarget("lia", "Lia")), workout)
         app.tap("Começar treino")
         app.tap("Abrir treino")
-        assertEquals(listOf(MfpRoute.WorkoutSession("puxar-1", "lia"), MfpRoute.WorkoutEdit("puxar-1")), app.wentTo)
+        assertEquals(listOf<MfpRoute>(MfpRoute.WorkoutEdit("puxar-1")), app.wentTo)
+        assertEquals(listOf("start puxar-1 lia null"), workout.done)
     }
 
     @Test
@@ -101,6 +104,6 @@ class ViewCardsTest {
         app.sees("Não sincronizado", "Recordes", "Maior carga: 32 kg × 8", "6.240 kg")
         app.seesTimes("Recorde", 2)
         app.tap("Abrir resumo")
-        assertEquals<List<Any>>(listOf(MfpRoute.WorkoutSummary("ses-puxar-1")), app.wentTo)
+        assertEquals<List<Any>>(listOf(MfpRoute.SavedWorkoutSummary("ses-puxar-1")), app.wentTo)
     }
 }

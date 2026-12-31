@@ -67,7 +67,7 @@ sealed interface CoachNotice {
  * The workout in progress beside the conversation (ADR-0065). What is touched here never calls the model; what the
  * assistant asks of the workout is applied here, once, when it arrives. [scope] runs on one thread (the main one).
  */
-class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineScope, private val notify: (CoachNotice) -> Unit, private val onDone: (WorkoutDone) -> Unit) {
+class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineScope, private val notify: (CoachNotice) -> Unit, private val onDone: (WorkoutDone) -> Unit, private val onSent: (sessionId: String) -> Unit = {}) {
     private val state = MutableStateFlow(CoachState())
     val current: StateFlow<CoachState> = state.asStateFlow()
 
@@ -86,6 +86,12 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
     fun begin(initial: Conversation = Conversation()) {
         state.update { it.copy(outcomes = actionsOf(initial).associate { (key) -> key to ActionOutcome.Past }) }
         scope.launch { device.changes.collect { read() } }
+        scope.launch {
+            device.sent.collect { sessionId ->
+                state.update { now -> now.copy(outcomes = now.outcomes.mapValues { (_, outcome) -> if (outcome is ActionOutcome.Finished && outcome.summary.sessionId == sessionId) ActionOutcome.Finished(outcome.summary.copy(isSynced = true)) else outcome }) }
+                onSent(sessionId)
+            }
+        }
         scope.launch {
             combine(state, isVisible) { now, visible -> now.workout?.sessionId?.takeIf { visible && now.isOpen && !now.workout.isIdle } }
                 .distinctUntilChanged().collectLatest { sessionId -> if (sessionId != null) device.accompany(sessionId) }

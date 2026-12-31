@@ -137,6 +137,10 @@ class Talk(
         state.value = state.value.workoutSaved(summary)
     }
 
+    fun workoutSent(sessionId: String) {
+        state.value = state.value.workoutSent(sessionId)
+    }
+
     /** Empty again. An answer still being written ends on the service, out of sight. */
     fun restart() {
         hangUp()

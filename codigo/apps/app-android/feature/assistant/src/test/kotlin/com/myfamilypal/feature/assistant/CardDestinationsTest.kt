@@ -24,7 +24,7 @@ class CardDestinationsTest {
             CardLink("nutrition.food", "f1") to MfpRoute.FoodDetail("f1"),
             CardLink("nutrition.recipe", "r1") to MfpRoute.RecipeDetail("r1"),
             CardLink("health.workout", "w1") to MfpRoute.WorkoutEdit("w1"),
-            CardLink("health.workoutSummary", "s1") to MfpRoute.WorkoutSummary("s1"),
+            CardLink("health.workoutSummary", "s1") to MfpRoute.SavedWorkoutSummary("s1"),
             CardLink("health.plan") to MfpRoute.Workouts,
             CardLink("health.plan", "lia") to MfpRoute.WorkoutPlans("lia"),
             CardLink("health.exercise", "e1") to MfpRoute.ExerciseDetail("e1"),

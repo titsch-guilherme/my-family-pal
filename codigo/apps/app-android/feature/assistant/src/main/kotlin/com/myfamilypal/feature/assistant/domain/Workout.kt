@@ -127,6 +127,9 @@ interface WorkoutOnDevice {
     /** Something about a workout of this device changed. It emits at once for who starts listening. */
     val changes: Flow<Unit>
 
+    /** A finished workout that waited for the connection and just went to the service, by its session. */
+    val sent: Flow<String>
+
     fun now(): Instant
 
     /** The workout [sessionId] or, without it, the one in progress: the person's own first. `null` when there is none. */

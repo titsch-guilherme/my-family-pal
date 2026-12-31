@@ -351,6 +351,14 @@ data class Conversation(
         if (at < 0) all + message else all.take(at + 1) + message + all.drop(at + 1)
     }
 
+    /** [sessionId] went to the service: its card loses "Não sincronizado" (RN-IA-TREINO-013). */
+    fun workoutSent(sessionId: String): Conversation = copy(
+        messages = messages.map { message ->
+            if (!message.isWorkoutSaved) message
+            else message.copy(parts = message.parts.map { if (it is MessagePart.WorkoutSaved && it.summary.sessionId == sessionId) MessagePart.WorkoutSaved(it.summary.copy(isSynced = true)) else it })
+        },
+    )
+
     /** The workout was saved on the panel (RF-IA-TREINO-007). */
     fun workoutSaved(summary: WorkoutDone): Conversation =
         copy(messages = messages + Message("workout:${summary.sessionId}", Role.Assistant, MessageState.Complete, listOf(MessagePart.WorkoutSaved(summary))))

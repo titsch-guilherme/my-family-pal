@@ -10,6 +10,7 @@ import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
 import java.time.Instant
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
@@ -34,6 +35,7 @@ class ScriptedWorkout(open: Workout? = null) : WorkoutOnDevice {
     val accompanied = mutableListOf<String>()
 
     override val changes: Flow<Unit> = state.map { }
+    override val sent = MutableSharedFlow<String>(extraBufferCapacity = 1)
     override fun now() = clock
     override suspend fun open(sessionId: String?) = workout?.takeIf { sessionId == null || it.sessionId == sessionId }
 

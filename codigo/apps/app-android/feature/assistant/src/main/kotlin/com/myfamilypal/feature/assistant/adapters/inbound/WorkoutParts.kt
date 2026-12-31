@@ -76,8 +76,7 @@ internal fun WorkoutSummaryCard(done: WorkoutDone, onOpen: (MfpRoute) -> Unit) {
             ),
             rows = done.records.map { ViewRow(it.exerciseName, recordText(it), state = ViewRowState.Record) },
             isNotSynced = !done.isSynced,
-            // Kept only here until it goes to the service, which is what opens it.
-            link = CardLink("health.workoutSummary", done.sessionId).takeIf { done.isSynced },
+            link = CardLink("health.workoutSummary", done.sessionId),
         ),
         announce = true, onOpen, onStartWorkout = null,
     )

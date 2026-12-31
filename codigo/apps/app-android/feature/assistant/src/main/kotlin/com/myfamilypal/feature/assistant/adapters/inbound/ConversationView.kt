@@ -320,11 +320,11 @@ private fun AssistantMessage(
             block.parts.forEachIndexed { index, part ->
                 val isEnd = block.isLast && index == block.parts.lastIndex
                 when (part) {
-                    is MessagePart.Text -> MfpChatText(part.text, Modifier.padding(top = if (index > 0) 8.dp else 0.dp), caret = isEnd && message.state == MessageState.Streaming)
+                    is MessagePart.Text -> MfpChatText(part.text, Modifier.padding(top = if (index == 0 || block.parts[index - 1] is MessagePart.SessionAction) 0.dp else 8.dp), caret = isEnd && message.state == MessageState.Streaming)
                     is MessagePart.ResultCard -> ResultCard(part, Modifier.padding(top = 12.dp), onOpen)
                     is MessagePart.SessionAction -> {
                         val key = MessagePart.SessionAction.key(message.messageId, message.parts.indexOfFirst { it === part })
-                        SessionResult(part, outcomes[key], Modifier.padding(top = if (index > 0) 12.dp else 0.dp)) { onUndo(key) }
+                        SessionResult(part, outcomes[key], Modifier.padding(top = 12.dp)) { onUndo(key) }
                     }
                     else -> Unit
                 }

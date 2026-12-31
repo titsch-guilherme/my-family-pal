@@ -43,6 +43,7 @@ class SessionOnDevice(private val sessions: SessionUseCases) : WorkoutOnDevice {
     private val changing = Mutex()
 
     override val changes: Flow<Unit> = sessions.changes.map { }
+    override val sent: Flow<String> = sessions.sent
 
     override fun now(): Instant = sessions.clock.instant()
 

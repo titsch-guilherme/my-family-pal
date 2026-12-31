@@ -135,7 +135,8 @@ fun MfpWorkoutCoach(
                 MfpIconButton(LEAVE, leaveLabel, onLeave)
             }
             steps?.invoke()
-            if (exercise != null || status != null) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            // Close to the name when it says which set; apart from it when it is all there is to say.
+            if (exercise != null || status != null) Column(verticalArrangement = Arrangement.spacedBy(if (values.isEmpty()) 8.dp else 2.dp)) {
                 if (exercise != null) Text(exercise, Modifier.semantics { heading() }, color = c.textPrimary, style = displayStyle(22f, 1.2f))
                 if (status != null) Text(status, color = c.moduleSaudeFg, style = cardStyle(15f, 1.3f, FontWeight.Bold))
             }
