@@ -110,10 +110,6 @@
     <string name="goals_create">Criar objetivo</string>
     <string name="goals_created">Objetivo criado: %1$s.</string>
     <string name="goals_updated">Objetivo atualizado.</string>
-    <string name="goals_completed_notice">Objetivo concluído.</string>
-    <string name="goals_archived_notice">Objetivo arquivado.</string>
-    <string name="goals_reactivated_notice">Objetivo reativado.</string>
-    <string name="goals_deleted_notice">Objetivo excluído.</string>
     <string name="goals_edit_title">Editar objetivo</string>
     <string name="goals_action_edit">Editar nome, alvo ou prazo</string>
     <string name="goals_complete">Concluir</string>
