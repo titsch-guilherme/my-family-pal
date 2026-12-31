@@ -12,7 +12,7 @@ func mealNote(_ date: MenuDay, _ meal: Meal) -> String { "\(MFmt.dayLong(date)) 
 func confirmTexts(_ c: MenuMealModel.Confirm, _ meal: Meal, _ context: MenuContext) -> (title: String, body: String) {
     let slot = MFmt.mealInText(meal)
     let reasons = (c.otherMeals.map { [T.menuIncompatibleMeal($0.map(MFmt.mealInText).joined(separator: ", "), slot)] } ?? []) + conflictTexts(c.conflicts, context).map { "\($0)." }   // a sentence each, as the others (DIV-2587)
-        + (c.notice.map { [$0] } ?? []) + (unreadText(c.unread).map { [$0] } ?? [])
+        + (c.notice.map { [$0] } ?? []) + ((c.nobodyRead ? T.menuRestrictionsUnreadAll : unreadText(c.unread)).map { [$0] } ?? [])
     return (T.menuIncompatibleTitle(c.dish.name, slot), reasons.joined(separator: " "))
 }
 

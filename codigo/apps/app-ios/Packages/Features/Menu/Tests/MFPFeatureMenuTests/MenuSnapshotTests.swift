@@ -189,6 +189,16 @@ import UIKit
         try await refeicao("cardapio-trocar-nao-lida", m)
     }
 
+    @Test("[RF-ALI-RESTRICAO-004] C07 cardapio-trocar-sem-lista")
+    func cardapioTrocarSemLista() async throws {
+        let w = MenuWorld(.unreadMember)
+        await w.edit { $0.failMembers = true }
+        let m = await w.adjust(MenuDay(2026, 12, 8), .lunch)
+        await m.choose("Sopa de lentilha")
+        #expect(m.confirm != nil)
+        try await refeicao("cardapio-trocar-sem-lista", m)
+    }
+
     /// Lunch of 8 December with the restrictions of Lia not read, as the `sem-leitura` persona of the web.
     private func semLeitura() async -> MenuMealModel {
         await MenuWorld(.unreadMember).adjust(MenuDay(2026, 12, 8), .lunch)

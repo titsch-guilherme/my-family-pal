@@ -157,6 +157,40 @@ import Testing
         #expect(again.content?.shown?.recipeName == plain.name)
     }
 
+    @Test("[RF-ALI-RESTRICAO-004] C07 Trocar sem ler a lista de membros - pergunta sem nome, e Usar mesmo assim troca (ALI-P-78)")
+    func rfAliRestricao004C07() async throws {
+        T.portuguese = true
+        let w = MenuWorld(.unreadMember)
+        await w.edit { $0.failMembers = true }
+        let m = await w.adjust(MenuDay(2026, 12, 8), .lunch)
+        let before = m.content?.shown?.recipeName
+        #expect(before != "Sopa de lentilha")
+        #expect(await !m.choose("Sopa de lentilha"))
+        let c = try #require(m.confirm)
+        // The dish conflicts with nothing: it asks only because nobody was read.
+        #expect(c.conflicts.isEmpty && c.notice == nil && c.otherMeals == nil && c.unread.isEmpty)
+        #expect(confirmTexts(c, m.mealSlot, try #require(m.content).context).body == "Não foi possível ler as restrições de todos.")
+        #expect(m.content?.shown?.recipeName == before)
+        #expect(await !m.confirmPick())
+        #expect(m.content?.shown?.recipeName == "Sopa de lentilha")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C07 Trocar sem ler a lista de membros - a lista de pratos é lida de novo, e diz o que o prato tem")
+    func rfAliRestricao004C07ReadsAgain() async throws {
+        T.portuguese = true
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failMembers = true; $0.staleDishes = true }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.openSwap()
+        let stale = try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })
+        #expect(stale.warnings.isEmpty)
+        await w.edit { $0.staleDishes = false }
+        #expect(await !m.pick(stale))
+        let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains(MFmt.restrictionCodeName("diet:vegetarian")))
+        #expect(body.hasSuffix("Não foi possível ler as restrições de todos."))
+    }
+
     @Test("[RF-ALI-RESTRICAO-004] C05 Restrições de alguém não lidas na página da refeição - diz de quem, mantém os outros e tenta de novo")
     func rfAliRestricao004C05() async throws {
         T.portuguese = true

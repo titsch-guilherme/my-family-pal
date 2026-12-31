@@ -192,7 +192,7 @@ public struct FakeMenuState: Sendable {
         case .emptyFamily: []
         case .planning: fakePlanRecipes
         case .firstMenu: fakeMenuRecipes.filter { firstMenuRecipes.contains($0.recipeId) }
-        case .unreadMember: fakeMenuRecipes + [strogonoff]
+        case .unreadMember: fakeMenuRecipes + [strogonoff] + fakePlanRecipes.filter { $0.recipeId == "receita-sopa-de-lentilha" }
         default: fakeMenuRecipes
         }
         shopping = persona == .emptyFamily || persona == .firstMenu ? ShoppingList() : fakeShoppingList
