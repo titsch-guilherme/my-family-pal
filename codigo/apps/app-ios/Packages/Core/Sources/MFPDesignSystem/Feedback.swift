@@ -303,10 +303,10 @@ public struct MfpField: View {
                     .accessibilityLabel(spokenLabel ?? unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
                 // mfp-field--unit: 500 16, 14 pt from the border of 1; the number ends 56 pt from it, or before a unit that large
-                // text made wider.
+                // text made wider. In a narrow field the unit shrinks: the HStack offers it half, and the number has the rest.
                 if let unit {
                     Text(unit).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textSecondary)
-                        .lineLimit(1).fixedSize()
+                        .lineLimit(1).minimumScaleFactor(0.5)
                         .padding(.trailing, 1)
                         .frame(minWidth: 35, alignment: .trailing)
                         .accessibilityHidden(true)
