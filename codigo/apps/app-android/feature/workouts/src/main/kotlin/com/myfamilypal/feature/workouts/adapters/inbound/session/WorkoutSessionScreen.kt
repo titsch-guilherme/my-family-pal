@@ -587,6 +587,10 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
             )
         } else if (s.restDone != null) {
             val r = s.restDone
+            // The keyboard that closes only changes the form of the panel: the end is not announced again (DIV-2414).
+            var form by remember(r) { mutableStateOf(typing) }
+            var told by remember(r) { mutableStateOf(false) }
+            if (form != typing) { form = typing; told = true }
             MfpRestTimer(
                 label = stringResource(R.string.session_rest_done),
                 time = restClock(0),
@@ -596,7 +600,8 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 done = true,
                 oneLine = typing,
                 low = low,
-                takesReaderFocus = reader.inside && !typing,
+                takesReaderFocus = reader.inside && !typing && !told,
+                announces = !told,
             )
         }
         // ex-dock: swap + the main action.
@@ -611,20 +616,22 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 Box(Modifier.weight(1f)) { MfpButton(keep, vm::keepRest, style = MfpButtonStyle.Outline) }
             }
             MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview && !SessionRules.replaced(s.exercises, s.current))
-            val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
-            when {
-                ui.preview -> MfpButton(stringResource(R.string.session_start_workout), vm::startWorkout, main, large = true)
-                counting != null -> MfpButton(stringResource(clockAction(counting)), vm::nextOfClock, main, large = true)
-                rest != null && !typing -> MfpButton(stringResource(R.string.session_skip_rest), vm::skipRest, main, style = MfpButtonStyle.Secondary, large = true)
-                s.currentExercise == null -> MfpButton(stringResource(R.string.workouts_add_exercise), { vm.openPicker(swap = false) }, main, large = true)
-                s.allDone || s.currentExercise?.pendingSet == null && s.current == s.exercises.lastIndex -> MfpButton(stringResource(R.string.session_finish), vm::openSummary, main, large = true)
-                s.currentExercise?.pendingSet == null -> MfpButton(stringResource(R.string.session_next_exercise), vm::goToPending, main, large = true)
+            val skips = !ui.preview && counting == null && rest != null && !typing
+            // One button for every action, so that the screen reader stays on it when the rest starts (DIV-2414).
+            val (text, action) = when {
+                ui.preview -> stringResource(R.string.session_start_workout) to vm::startWorkout
+                counting != null -> stringResource(clockAction(counting)) to vm::nextOfClock
+                skips -> stringResource(R.string.session_skip_rest) to vm::skipRest
+                s.currentExercise == null -> stringResource(R.string.workouts_add_exercise) to { vm.openPicker(swap = false) }
+                s.allDone || s.currentExercise?.pendingSet == null && s.current == s.exercises.lastIndex -> stringResource(R.string.session_finish) to vm::openSummary
+                s.currentExercise?.pendingSet == null -> stringResource(R.string.session_next_exercise) to vm::goToPending
                 s.currentExercise?.timed == true && !typing -> {
                     val start = if (s.currentExercise?.item?.timer == TimerMode.Countdown) R.string.session_start_countdown else R.string.session_start_stopwatch
-                    MfpButton(stringResource(start), vm::startClock, main, large = true)
+                    stringResource(start) to vm::startClock
                 }
-                else -> MfpButton(stringResource(R.string.session_log_set), vm::logCurrent, main, large = true)
+                else -> stringResource(R.string.session_log_set) to vm::logCurrent
             }
+            MfpButton(text, action, if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp), style = if (skips) MfpButtonStyle.Secondary else MfpButtonStyle.Primary, large = true)
         }
     }
 }

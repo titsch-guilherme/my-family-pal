@@ -46,7 +46,7 @@ class RfSauExecucao013ScreenTest {
     @Test
     fun `(RF-SAU-EXECUCAO-013) C01 Carga sugerida em libras`() {
         openedPullover()
-        x.label("Carga da série 1").assertTextEquals("30.9")
+        x.label("Carga da série 1").assertTextEquals("30,9")
         x.sees("lb")
     }
 
