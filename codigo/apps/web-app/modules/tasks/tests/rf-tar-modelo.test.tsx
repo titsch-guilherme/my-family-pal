@@ -70,6 +70,21 @@ describe('RF-TAR-MODELO-001 Guardar uma tarefa na caixa de tarefas', () => {
     await waitFor(() => expect(location()).toBe('/tasks'));
   });
 
+  it('[RF-TAR-MODELO-001] C02 the one to replace was deleted in the meantime: it is kept as a new one', async () => {
+    const saveTemplate = async (input: { replaceTemplateId?: string; allowDuplicate?: boolean }) => {
+      if (input.replaceTemplateId) throw new TaskRefusedError('gone');
+      if (!input.allowDuplicate) throw new TaskRefusedError('templateExists');
+    };
+    const { calls, location } = await renderNew('chore', { gateway: { saveTemplate } });
+    type('Título|Nome', mala);
+    keepToo();
+    press('Salvar');
+    fireEvent.click(within(await dialog(`Já existe um modelo “${mala}”`)).getByRole('button', { name: 'Substituir' }));
+    await waitFor(() => expect(location()).toBe('/tasks'));
+    expect(calls.saveTemplate).toHaveBeenLastCalledWith(expect.objectContaining({ allowDuplicate: true }));
+    expect(calls.createChore).toHaveBeenCalledOnce();
+  });
+
   it('trying again after the task failed does not keep it twice', async () => {
     let fails = true;
     const { calls, location } = await renderNew('chore', { gateway: { createChore: async () => (fails ? Promise.reject(new Error('network')) : undefined) } });
@@ -159,6 +174,23 @@ describe('RF-TAR-MODELO-002 Criar uma tarefa a partir da caixa', () => {
     expect(await screen.findByRole('dialog', { name: 'Adicionar tarefa' })).toBeTruthy();
   });
 
+  it('[RF-TAR-MODELO-002] what was filled in stays when somebody deletes the template in the meantime', async () => {
+    const state = createFakeTasksState();
+    const { calls, location, queryClient } = await renderTasks('/tasks/new?template=m-1', { state });
+    await screen.findByLabelText(/^Título|^Nome/);
+    type('Título|Nome', 'Mala da natação');
+    press('Theo');
+    state.templates.delete('m-1');
+    const reads = calls.listTemplates.mock.calls.length;
+    // Back to the tab: the box is read again.
+    await act(async () => queryClient.invalidateQueries());
+    await waitFor(() => expect(calls.listTemplates.mock.calls.length).toBeGreaterThan(reads));
+    expect(value(/^Título|^Nome/)).toBe('Mala da natação');
+    press('Salvar');
+    await waitFor(() => expect(calls.createChore).toHaveBeenCalledOnce());
+    await waitFor(() => expect(location()).toBe('/tasks'));
+  });
+
   it('a template that is gone leads to the box', async () => {
     const gone = await renderTasks('/tasks/new?template=m-99');
     await waitFor(() => expect(gone.location()).toBe('/tasks/box'));
@@ -201,6 +233,16 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     press('Salvar');
     await waitFor(() => expect(location()).toBe('/tasks/box'));
     expect(state.templates.get('m-1')).toMatchObject({ title: 'Mala da escola', localTime: '19:00', version: 3 });
+  });
+
+  it('[RF-TAR-MODELO-003] C01 an end of the repetition, which the screen does not show, does not hold the change', async () => {
+    const state = createFakeTasksState();
+    state.templates.set('m-1', { ...state.templates.get('m-1')!, recurrence: { mode: 'scheduled', frequency: 'daily', interval: 1, until: '2026-12-01' } });
+    const { calls, location } = await edit('/tasks/box/m-1/edit', { state });
+    type('Título|Nome', 'Mala da escola');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/box'));
+    expect(calls.updateTemplate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ changes: { title: 'Mala da escola' } }));
   });
 
   it('asks before leaving, points out what is missing and keeps the form without a connection', async () => {

@@ -40,7 +40,8 @@ export const formOfTemplate = ({ type, title, icon, description, recurrence, day
   ...ruleFields(recurrence),
 });
 
-const NOT_IN_TEMPLATE: ReadonlyArray<FormField> = ['members'];
+/** The screen of a template shows neither the members nor the end, which one kept by the assistant may have. */
+const NOT_IN_TEMPLATE: ReadonlyArray<FormField> = ['members', 'until'];
 export const validateTemplate = (form: TaskForm): ReadonlyArray<FormField> => validate(form).filter((field) => !NOT_IN_TEMPLATE.includes(field));
 
 /** Only what the person changed, so that it goes over what somebody else changed in the meantime. */

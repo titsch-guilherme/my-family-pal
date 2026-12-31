@@ -28,6 +28,8 @@ export const keepTemplate = async (gateway: TasksGateway, familyId: string, temp
     return true;
   } catch (error) {
     if (error instanceof TaskRefusedError && error.reason === 'boxFull') return false;
+    // Somebody deleted the one to replace: there is nothing equal any more, and what is missing is not the task.
+    if (same && error instanceof TaskRefusedError && error.reason === 'gone') return keepTemplate(gateway, familyId, template, 'another');
     throw error;
   }
 };

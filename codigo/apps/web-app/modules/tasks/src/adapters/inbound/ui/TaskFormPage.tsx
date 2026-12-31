@@ -7,7 +7,7 @@ import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { inReach, isDate, type BoardContext } from '../../../domain/board.ts';
 import { changesOf, changesRepetition, choreOf, emptyForm, formOf, routineOf, TITLE_MAX, validate, type TaskForm } from '../../../domain/task-form.ts';
 import type { TaskDetail, TaskUpdate } from '../../../domain/task.ts';
-import { formOfTemplate, templateOf } from '../../../domain/template.ts';
+import { formOfTemplate, templateOf, type TaskTemplate } from '../../../domain/template.ts';
 import { TaskRefusedError } from '../../../domain/tasks-gateway.ts';
 import { BOX_PATH } from './AddTask.tsx';
 import { clockTime, listText, recurrenceText } from './format.ts';
@@ -326,7 +326,10 @@ export function TaskFormPage() {
   const { task, read } = useTaskToEdit(context.data, seriesId, occurrenceKey, today);
   const templateId = seriesId ? null : params.get('template');
   const templates = useTemplates(templateId && context.data?.isAdult ? context.data : null);
-  const template = templates.data?.find((x) => x.templateId === templateId);
+  // The one the form opened with: the box is read again meanwhile, and somebody may delete it (RN-TAR-MODELO-003).
+  const [opened, setOpened] = useState<TaskTemplate | undefined>(undefined);
+  const template = opened && opened.templateId === templateId ? opened : templates.data?.find((x) => x.templateId === templateId);
+  if (template !== opened) setOpened(template);
   const back = templateId ? BOX_PATH : boardAt(params.get('date'), today);
   const goBack = () => void navigate(back, { replace: true });
   const type = (template?.type ?? params.get('type')) === 'routine' ? 'routine' : 'chore';
