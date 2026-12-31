@@ -12,4 +12,7 @@ atualizado: 2026-12-30
 - **Rolagem até o campo:** editar treino, resumo e resumo salvo não tinham `mfpScrollsWithKeyboard()`; ganharam.
 - **Fora:** o painel do plano (`TrainingView`), que não tem campo de texto.
 - **Testes:** oito casos novos do C07 em `KeyboardAndSheetUITests`. O resumo salvo não tem teste de interface: a camada simulada não oferece o campo.
-- **Falta:** compilar, rodar os testes, conferir as capturas e atualizar `DIV-2593` e o registro do RF-APP-TELA-001.
+- **Resultado em 2026-12-31 (app Mock, iPhone 18 Pro e 18 Pro Max):** o app compila e os testes dos pacotes tocados passam. Seis dos oito casos novos passaram nos dois aparelhos. Os outros dois tinham defeito no teste:
+  - **objetivo:** faltava fechar o diálogo do objetivo atingido. Corrigido, passou no 18 Pro. No Pro Max, o app abriu uma vez na tela de entrada, sem causa achada; falta repetir.
+  - **porções do cardápio:** a imagem mostra o campo e o nome inteiros na tela, mas o `isHittable` do nome dá falso quando ele começa rente ao topo da rolagem. O teste agora compara as posições; falta rodar.
+- **Falta:** repetir esses dois casos e a suíte do teclado, conferir as capturas, compilar Dev e Prod e atualizar `DIV-2593` e o registro do RF-APP-TELA-001.

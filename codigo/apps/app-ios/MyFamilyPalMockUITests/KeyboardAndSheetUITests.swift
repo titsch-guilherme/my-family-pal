@@ -111,6 +111,8 @@ import XCTest
         launch()
         tab("Saúde")
         tap("Objetivos")
+        // A goal of the example has reached its target: the dialog that offers to close it comes first.
+        tap("Agora não")
         tap("Novo objetivo")
         let performance = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Desempenho'")).firstMatch
         XCTAssertTrue(performance.waitForExistence(timeout: 5))
@@ -473,8 +475,12 @@ import XCTest
         let top = keyboardTop()
         XCTAssertLessThanOrEqual(field.frame.maxY, top, "\(label) atrás do teclado", line: line)
         XCTAssertTrue(field.isHittable, line: line)
-        let title = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", label)).allElementsBoundByIndex.last { $0.frame.maxY <= field.frame.minY + 2 }
-        if let title { XCTAssertTrue(title.isHittable, "rótulo de \(label) fora da tela", line: line) }
+        // Only the text right above the field: the same name ("Você") can be elsewhere on the screen.
+        let title = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", label)).allElementsBoundByIndex.last { (field.frame.minY - 24...field.frame.minY + 2).contains($0.frame.maxY) }
+        guard let title else { return }
+        // By its frame, not `isHittable`, which is false for a name that starts right at the top of what scrolls.
+        let page = app.scrollViews.allElementsBoundByIndex.map(\.frame).filter { $0.contains(CGPoint(x: field.frame.midX, y: field.frame.midY)) }
+        XCTAssertGreaterThanOrEqual(title.frame.minY, (page.map(\.minY).max() ?? 0) - 1, "rótulo de \(label) fora da tela", line: line)
     }
 
     private func waitForFocus(_ field: XCUIElement, line: UInt = #line) {
