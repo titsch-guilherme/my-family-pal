@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { effectiveUnits, getMemberPreferences, routes, shownFromSi, subscribeMemberPreferences, toSi, uiLocale } from '@mfp/web-navigation';
 import type { Coach, CoachState } from '../../../application/coach.ts';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
@@ -34,6 +35,17 @@ export function useCoach(conversation: Conversation, online: boolean): { readonl
     wrote.current = false;
     refresh(true);
   }, [working, refresh]);
+
+  // The workout screens keep what they read for a while: after a change here they read again when opened, or they would
+  // offer to start a workout that is already in progress.
+  const cache = useQueryClient();
+  const session = state.workout ? `${state.workout.sessionId}/${state.workout.revision}` : '';
+  const told = useRef(session);
+  useEffect(() => {
+    if (told.current === session) return;
+    told.current = session;
+    void cache.invalidateQueries({ predicate: ({ queryKey }) => queryKey[0] !== 'assistant' });
+  }, [session, cache]);
 
   return { coach, state };
 }
