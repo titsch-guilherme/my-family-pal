@@ -14,8 +14,8 @@ export interface Commit {
   readonly familyId: string;
   readonly change: Change;
   readonly meta: EventMetadata;
-  /** Written in the SAME transaction as the documents and the outbox (ADR-0019, ADR-0020). */
-  readonly idempotency: IdempotencyRecord;
+  /** Written in the SAME transaction as the documents and the outbox (ADR-0019, ADR-0020); absent when nobody asked for it. */
+  readonly idempotency?: IdempotencyRecord;
 }
 
 /** Output port of the command side over the `-write` table (consistent reads). */
