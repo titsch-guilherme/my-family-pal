@@ -140,13 +140,13 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     fireEvent.click(await within(search).findByRole('button', { name: /^Café coado/ }));
     const sheet = await screen.findByRole('dialog', { name: 'Registrar jantar' });
     fireEvent.change(within(sheet).getByRole('combobox', { name: 'Medida' }), { target: { value: 'milliliter' } });
-    // The omelet's calories in black coffee are more than 10,000 mL.
+    // The omelet's calories in black coffee are more than 9,999 mL.
     const quantity = within(sheet).getByLabelText('Quantidade') as HTMLInputElement;
     // Without the thousands separator: with "25.900", deleting a digit would log 2.59 mL.
     expect(quantity.value).toMatch(/^\d{5,}$/);
-    expect(Number(quantity.value)).toBeGreaterThan(10_000);
+    expect(Number(quantity.value)).toBeGreaterThan(9_999);
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
-    expect(await within(sheet).findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
+    expect(await within(sheet).findByText('Informe uma quantidade menor.')).toBeTruthy();
     expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
     fireEvent.change(quantity, { target: { value: quantity.value.slice(0, -1) } });
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
@@ -234,11 +234,34 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
         expect(screen.queryByRole('alertdialog')).toBeNull();
       });
 
-      it.each(Object.keys(plans))('[RF-ALI-DIARIO-006] C07 %s: quem tem restrição não registra, e a tela avisa', async (name) => {
+      it.each(Object.keys(plans))('[RF-ALI-DIARIO-006] C08 Prato que saiu do catálogo: %s, e quem tem restrição registra depois do aviso', async (name) => {
         const h = await renderFoods('/diary', { state: withPlan(plans[name]!), gateway: { ...gone, ...allergicToEgg } });
+        logAll(await openSheet());
+        const warning = await screen.findByRole('alertdialog', { name: 'Não foi possível conferir as restrições de Guilherme' });
+        expect(warning.textContent).toContain('Omelete de legumes não está mais no catálogo. O aviso não impede: registrar mesmo assim?');
+        expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+        fireEvent.click(within(warning).getByRole('button', { name: 'Registrar' }));
+        await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1));
+      });
+
+      it('[RF-ALI-DIARIO-006] C08 só um ingrediente saiu do catálogo: o aviso diz o que os outros contêm e que não conferiu tudo', async () => {
+        const getFood: FoodsGateway['getFood'] = async (_familyId, foodId) => {
+          if (foodId !== 'alimento-ovo') throw new FoodsError('food-not-found');
+          return { foodId, source: 'base', name: foodId, state: 'solid', per100: { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 }, measures: [], split: { carbs: 0, protein: 0, fat: 0 }, verified: false, allergens: ['egg'] } as Awaited<ReturnType<FoodsGateway['getFood']>>;
+        };
+        const h = await renderFoods('/diary', { gateway: { ...gone, ...allergicToEgg, getFood } });
+        logAll(await openSheet());
+        const warning = await screen.findByRole('alertdialog', { name: /^Contém ovo: .*\. Não foi possível conferir as restrições de Guilherme$/ });
+        expect(warning.textContent).toContain('Omelete de legumes está marcado com ovo.');
+        expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+      });
+
+      it('[RF-ALI-DIARIO-006] C08 falha ao ler um ingrediente não é prato que saiu do catálogo: nada é registrado', async () => {
+        const h = await renderFoods('/diary', { gateway: { ...gone, ...allergicToEgg, getFood: async () => { throw new Error('unavailable'); } } });
         const sheet = await openSheet();
         logAll(sheet);
         expect((await within(sheet).findByRole('alert')).textContent).toContain('Não foi possível carregar');
+        expect(screen.queryByRole('alertdialog')).toBeNull();
         expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
       });
     });

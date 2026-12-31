@@ -86,14 +86,18 @@ export const overlineFor = (household: Household, member: Member, fallback: stri
   member.kind === 'dependent' ? t.health.overlineMember(member.displayName) : fallback;
 
 /** `large: false`: the compact top bar the prototypes use on a dependent's goal (Progresso dependente). */
-export function HealthTopBar(props: { readonly overline: ReactNode; readonly title: ReactNode; readonly back?: string; readonly more?: (() => void) | undefined; readonly large?: boolean }) {
+export function HealthTopBar(props: { readonly overline: ReactNode; readonly title: ReactNode; /** Where it goes, or what it does when it stays on the screen. */ readonly back?: string | (() => void); readonly more?: (() => void) | undefined; readonly large?: boolean }) {
   return (
     <TopBar
       large={props.large ?? true}
       overline={props.overline}
       title={props.title}
       navigation={
-        props.back ? (
+        typeof props.back === 'function' ? (
+          <button type="button" className={iconButtonClass('outline')} aria-label={t.common.back} onClick={props.back}>
+            <BackIcon />
+          </button>
+        ) : props.back ? (
           <Link to={props.back} className={iconButtonClass('outline')} aria-label={t.common.back}>
             <BackIcon />
           </Link>
