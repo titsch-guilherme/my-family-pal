@@ -20,7 +20,7 @@ export interface FoundTasks {
 export const PAGE_SIZE = 50;
 
 /** Without case or accents (RN-TAR-QUADRO-008). */
-const plain = (text: string): string =>
+export const plain = (text: string): string =>
   text
     .normalize('NFD')
     .replace(/\p{M}/gu, '')

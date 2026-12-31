@@ -3,6 +3,7 @@ import { boardOf, loadWindow, type FamilyDirectory, type OccurrenceView } from '
 import { MemoryMemberDirectory, MemoryTaskRepository } from '../src/adapters/outbound/memory/memory-task-repository.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
+import type { Overrides } from '../src/main/container.ts';
 import { createLocalContainer } from '../src/main/local.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
 import { expectAnswerFollowsContract } from './answer-contract.ts';
@@ -20,6 +21,9 @@ export const testConfig: Config = {
   logLevel: 'silent',
   pseudonymSecret: 'test-secret',
   readTableName: undefined,
+  calendarKeyId: undefined,
+  syncQueueUrl: undefined,
+  google: undefined,
 };
 
 export type Person = 'guilherme' | 'jessica' | 'theo' | 'maya' | 'outsider';
@@ -46,7 +50,7 @@ export type Marked = { occurrence: OccurrenceView; alreadyDone: boolean; starsEa
 export const commandUrl = (name: string) => `/api/${SERVICE_SLUG}/v${API_MAJOR}/commands/${name}`;
 
 /** The command side with a clock the test moves. Every accepted answer is checked against its contract. */
-export const setup = async () => {
+export const setup = async (overrides: Overrides = {}) => {
   let now = new Date(`${WED}T15:00:00.000Z`);
   let keys = 0;
   const repo = new MemoryTaskRepository();
@@ -54,7 +58,8 @@ export const setup = async () => {
   // The board breaks ties by the series id, and two ULIDs of the same millisecond have no order: here the ids follow creation.
   let created = 0;
   const ids = { next: () => String((created += 1)).padStart(26, '0') };
-  const app = buildApp(await createLocalContainer(testConfig, { repo, directory: members, clock: { now: () => now }, ids }));
+  const container = await createLocalContainer(testConfig, { repo, directory: members, clock: { now: () => now }, ids, ...overrides });
+  const app = buildApp(container);
 
   const send = async <R = Marked>(person: Person, name: string, body: object, key = `key-${(keys += 1)}-000000`): Promise<Reply<R>> => {
     const response = await app.inject({
@@ -90,11 +95,14 @@ export const setup = async () => {
   return {
     app,
     repo,
+    calendars: container.calendars,
     members,
     send,
     day,
     /** Moves the clock to a date (15:00 UTC). */
     goTo: (date: string) => void (now = new Date(`${date}T15:00:00.000Z`)),
+    after: ({ minutes }: { readonly minutes: number }) => void (now = new Date(now.getTime() + minutes * 60_000)),
+    now: () => now,
     today,
     events: (name: string): CloudEvent[] => repo.outbox.filter((e) => e.type === `mfp.planner.${name}.v1`),
     routine: async (person: Person, body: object) =>
