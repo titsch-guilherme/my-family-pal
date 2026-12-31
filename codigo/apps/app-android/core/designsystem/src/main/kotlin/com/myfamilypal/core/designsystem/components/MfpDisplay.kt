@@ -354,7 +354,7 @@ fun MfpListItem(
         } }
         // In a larger font the badge goes below what it would squeeze (ListItem README); the chevron stays at the end.
         val apart = larger && trailing != null
-        if (apart) MfpBesideOrBelow(Modifier.weight(1f), { text(Modifier) }, trailing, belowGap = 6.dp, atStart = true) else text(Modifier.weight(1f))
+        if (apart) MfpBesideOrBelow(Modifier.weight(1f), { text(Modifier) }, { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { trailing.invoke() } }, belowGap = 6.dp, atStart = true) else text(Modifier.weight(1f))
         if ((trailing != null && !apart) || chevron) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (!apart) trailing?.invoke()
