@@ -56,6 +56,23 @@ describe('HTTP gateway of the tasks', () => {
     expect(JSON.stringify(sent.at(-1))).toContain('template/t1:1');
   });
 
+  it('stars and rewards go as the contract has them, and wait for what this session wrote', async () => {
+    const { http, sent } = client({
+      RedeemReward: { data: { commandId: 'c1', aggregateId: 'r1', versions: [{ aggregateId: 'balance/lia', version: 4 }, { aggregateId: 'request/p1', version: 1 }], result: { outcome: 'redeemed', requestId: null, balance: 2 } } },
+      SaveReward: { data: { commandId: 'c2', aggregateId: 'r1', versions: [{ aggregateId: 'reward/r1', version: 2 }], result: { rewardId: 'r1' } } },
+      GetStars: { data: { members: [], history: null, nextToken: null } },
+      ListRewards: { data: { rewards: [], requests: [] } },
+    });
+    const gateway = createHttpTasksGateway(http);
+    expect(await gateway.redeemReward({ familyId: 'f1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 })).toMatchObject({ balance: 2 });
+    await gateway.saveReward({ familyId: 'f1', reward: { title: 'Filme', icon: null, description: null, cost: 10, memberIds: null }, existing: { rewardId: 'r1', expectedVersion: 1 } });
+    expect(sent.at(-1)?.body).toEqual({ familyId: 'f1', rewardId: 'r1', expectedVersion: 1, title: 'Filme', cost: 10 });
+    await gateway.getStars({ familyId: 'f1' });
+    expect(JSON.stringify(sent.at(-1))).toContain('balance/lia:4');
+    await gateway.listRewards({ familyId: 'f1' });
+    expect(JSON.stringify(sent.at(-1))).toMatch(/request\/p1:1.*reward\/r1:2/);
+  });
+
   it('the search reads every page', async () => {
     const pages = [{ data: { items: [{ seriesId: 's-1' }], nextToken: 'p2' } }, { data: { items: [{ seriesId: 's-2' }], nextToken: null } }];
     const sent: HttpRequest[] = [];

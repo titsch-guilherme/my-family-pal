@@ -50,17 +50,21 @@ import {
   type SectionId,
 } from '../../../domain/board.ts';
 import { filtered, type BoardFilter } from '../../../domain/filter.ts';
+import { waitingOf } from '../../../domain/stars.ts';
 import { AddTask, BOX_PATH, newTaskPath } from './AddTask.tsx';
 import { FilterChip, FilterSheet } from './BoardFilter.tsx';
 import { BoardMenu } from './BoardMenu.tsx';
 import { DeleteTask } from './DeleteTask.tsx';
 import { clockTime, shortDate, weekRange } from './format.ts';
 import { Glyph, ICON, taskIcon } from './icons.tsx';
+import { RequestNotice } from './RequestNotice.tsx';
+import { STARS_PATH } from './star-parts.tsx';
 import { useKeepTask } from './task-box.tsx';
 import './tasks.css';
 import { t } from './texts.ts';
 import { TaskOptions, WhoDid } from './TaskSheets.tsx';
 import { useBoard, useBoardActions, useBoardContext, useBoardFilter, useToday } from './use-board.ts';
+import { useRewards } from './use-stars.ts';
 import { ChangeDate, PassOn } from './MoveTask.tsx';
 import { nameOf, nameWithYou, starsWord, toneOf } from './view.ts';
 import { WeekBoard } from './WeekBoard.tsx';
@@ -365,6 +369,9 @@ export function BoardPage() {
   // The service answers from 12 months back: the week cut by the limit gives way to the next one.
   const from = span === 'day' ? date : inReach(sunday, today) ? sunday : addDays(sunday, WEEK_DAYS);
   const board = useBoard(context.data, from, span === 'week' ? WEEK_DAYS : 1, today);
+  // Only an adult answers a request; without the rewards the board is still whole.
+  const rewards = useRewards(context.data?.isAdult ? context.data : null);
+  const requests = rewards.data ? waitingOf(rewards.data) : [];
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
   const wide = useWindowSizeClass() !== 'compact';
@@ -409,7 +416,7 @@ export function BoardPage() {
   return (
     <Screen
       gap={4}
-      overlays={choosing && filtering ? <FilterSheet {...filtering} onClose={() => setChoosing(false)} /> : adding ? <AddTask onClose={() => setAdding(false)} /> : menu ? <BoardMenu onClose={() => setMenu(false)} /> : undefined}
+      overlays={choosing && filtering ? <FilterSheet {...filtering} onClose={() => setChoosing(false)} /> : adding ? <AddTask onClose={() => setAdding(false)} /> : menu ? <BoardMenu requests={requests.length} onClose={() => setMenu(false)} /> : undefined}
       dock={
         context.data?.isAdult ? (
           <ActionDock>
@@ -437,6 +444,10 @@ export function BoardPage() {
                 <IconButton label={t.planner.moreOptions} onClick={() => setMenu(true)}>
                   <Glyph d={ICON.more} />
                 </IconButton>
+              ) : context.data ? (
+                <Link to={STARS_PATH} className={iconButtonClass()} aria-label={t.stars.mine}>
+                  <Glyph d={ICON.star} />
+                </Link>
               ) : null}
             </>
           }
@@ -451,6 +462,7 @@ export function BoardPage() {
             refreshingLabel={t.data.refreshing}
             announcement={announcement}
           />
+          {context.data ? <RequestNotice context={context.data} requests={requests} /> : null}
           {starting ? null : (
             <div className="tk-bar">
               <SegmentedControl<Span>

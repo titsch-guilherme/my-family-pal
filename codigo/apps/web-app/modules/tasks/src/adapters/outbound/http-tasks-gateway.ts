@@ -4,6 +4,7 @@
 import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { BoardDay, Member, Occurrence } from '../../domain/board.ts';
 import type { FoundTask } from '../../domain/search.ts';
+import type { Rewards, Stars } from '../../domain/stars.ts';
 import type { TaskDetail } from '../../domain/task.ts';
 import type { TaskTemplate } from '../../domain/template.ts';
 import { TaskRefusedError, type Call, type TaskRefusal, type TasksGateway } from '../../domain/tasks-gateway.ts';
@@ -29,6 +30,12 @@ const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'template-not-found': 'gone',
   'template-exists': 'templateExists',
   'too-many-templates': 'boxFull',
+  'reward-not-found': 'gone',
+  'too-many-rewards': 'tooManyRewards',
+  'reward-changed': 'costChanged',
+  'insufficient-stars': 'notEnoughStars',
+  'already-requested': 'alreadyAsked',
+  'request-decided': 'alreadyAnswered',
 };
 const refusalOf = (error: unknown): unknown => {
   const reason = isHttpError(error) && REFUSALS[String(error.problem?.code)];
@@ -110,6 +117,14 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
     saveTemplate: (input) => change('SaveTaskTemplate', input),
     updateTemplate: (input) => change('UpdateTaskTemplate', input),
     deleteTemplate: (input) => change('DeleteTaskTemplate', input),
+    getStars: (input, call) => read<Stars>('GetStars', input, ['balance/'], call),
+    adjustStars: async (input) => void (await change('AdjustStars', input)),
+    listRewards: (input, call) => read<Rewards>('ListRewards', input, ['reward/', 'request/'], call),
+    saveReward: async ({ familyId, reward: { icon, description, memberIds, ...reward }, existing }) =>
+      void (await change('SaveReward', { familyId, ...existing, ...reward, ...(icon ? { icon } : {}), ...(description ? { description } : {}), ...(memberIds ? { memberIds } : {}) })),
+    deleteReward: (input) => change('DeleteReward', input),
+    redeemReward: (input) => change('RedeemReward', input),
+    decideRequest: (input) => change('DecideRewardRequest', input),
     complete: (input) => send('CompleteTaskOccurrence', input),
     reopen: (input) => send('ReopenTaskOccurrence', input),
     skip: (input) => send('SkipTaskOccurrence', input),

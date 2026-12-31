@@ -20,7 +20,8 @@ export const FAKE_NOW = () => new Date(2026, 11, 8, 9, 40);
 const CASES: Readonly<Record<string, FakeCase>> = { vazio: 'empty', comemoracao: 'almostDone', semMovimento: 'almostDone', dependente: 'dependent',
   jaPega: 'taken', carregando: 'loading', novoCiclo: 'newCycle',
   excluidaPorOutro: 'deleted', mudadaPorOutro: 'changed', alcanceMembros: 'shared', modeloRepetido: 'inBox', caixaCheia: 'fullBox',
-  vazia: 'empty',
+  vazia: 'empty', negativo: 'negative', aguardando: 'waiting', naoAceito: 'declined', saldoMudou: 'spent',
+  ...Object.fromEntries(['pedido', 'reservadas', 'ajustar', 'ajustarErro', 'lista', 'pedidos', 'acoes', 'excluir', 'resgatar'].map((id) => [id, 'request' as const])),
 };
 
 const devCase = (): FakeCase => CASES[new URLSearchParams(globalThis.location?.search ?? '').get('state') ?? ''] ?? 'today';
