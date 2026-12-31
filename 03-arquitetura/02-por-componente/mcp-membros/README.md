@@ -57,13 +57,14 @@ Provado em `dev` em 2026-12-22 (`PQ-424`), com um pool separado e já apagado. P
 
 | Item | Definição |
 |---|---|
-| Páginas de login | Gerenciadas (*managed login*, `auth.loginPages: 'managed'`). Nas clássicas, o Cognito recusa CIMD e descarta o destino pedido |
+| Páginas de login | Gerenciadas (*managed login*, `auth.loginPages: 'managed'`). Nas clássicas, o Cognito não aceita o cadastro automático e descarta o destino pedido |
 | Recurso | *Resource server* do pool cujo identificador é o endereço do MCP, com o escopo `<endereço do MCP>/use`. Escopo de outro recurso é recusado |
-| Clientes aceitos | Política CIMD só com os documentos `https://claude.ai/oauth/mcp-oauth-client-metadata` (claude.ai, Desktop e celular) e `https://claude.ai/oauth/claude-code-client-metadata` (Claude Code) |
-| Claims do token | `aud` = endereço do MCP, `scope` = `<endereço do MCP>/use`, `client_id` = endereço do documento do cliente. A renovação mantém o `aud` |
-| Sem dados pessoais | O gatilho `preTokenGeneration` reconhece o cliente de IA pelo endereço do documento (`client_id` começa com `https://`) ou pelo escopo do MCP, e não põe nada no token: nem dados do Google, nem famílias, nem `mfp:uid`, nem o escopo do assistente. Tira também `cognito:groups`. O Cognito não deixa tirar o `username` (`DEC-2450`) |
-| Onde está | `codigo/infra/lib/member-mcp-login.ts`, ligado por `auth.memberMcp` em `codigo/infra/envs` (só `dev`; exige as páginas gerenciadas) |
-| Ainda não provado | Conta Google e páginas gerenciadas no mesmo pool, e o que o evento do gatilho traz para um cliente CIMD, na conexão e na renovação: é a primeira conferência em `dev`, antes de liberar alguém |
+| Clientes aceitos | Qualquer um, por cadastro automático (DCR, `ADR-0093`), sempre com PKCE. Não há política CIMD: com ela, os clientes a prefeririam, e os de fora da lista seriam recusados. A pessoa permite cada cliente no app (`RN-IA-MCP-013`) |
+| Claims do token | `aud` = endereço do MCP, `scope` = `<endereço do MCP>/use`, `client_id` = o id que o Cognito deu ao cliente. A renovação mantém o `aud` |
+| Sem dados pessoais | O gatilho `preTokenGeneration` trata como cliente de IA todo app client que não é o do web, do Android ou do iPhone (ids em `/mfp/<ambiente>/auth/app-client-ids`; sem eles, o login falha), e não põe nada no token: nem dados do Google, nem famílias, nem `mfp:uid`, nem o escopo do assistente. Tira também `cognito:groups` e os escopos pessoais. Conta que só tem senha é recusada. O Cognito não deixa tirar o `username` (`DEC-2450`) |
+| Onde está | `codigo/infra/lib/member-mcp-login.ts`, ligado por `auth.memberMcp` em `codigo/infra/envs` (exige as páginas gerenciadas) |
+| Nome e site do cliente | O servidor lê o cadastro no Cognito (`DescribeUserPoolClient`, guardado por 10 minutos). O site são os domínios de retorno |
+| Ainda não provado | O cadastro automático com conta Google, na conexão e na renovação, e o Muse por ele: é a primeira conferência em `dev` |
 
 ## Camadas (hexagonal, como os serviços)
 

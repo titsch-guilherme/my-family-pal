@@ -18,7 +18,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import type { FlagsAccess } from './flags-stack.ts';
 import { serviceDist } from './paths.ts';
-import { MemberMcpLogin, memberMcpScope, memberMcpTestClientParameter } from './member-mcp-login.ts';
+import { appClientsParameter, MemberMcpLogin, memberMcpTestClientParameter } from './member-mcp-login.ts';
 import { retainInProd } from './removal.ts';
 
 export interface IdentityStackProps extends StackProps {
@@ -133,9 +133,19 @@ export class IdentityStack extends Stack {
     props.key.grantEncrypt(preToken);
     const { memberMcp } = config.auth;
     if (memberMcp) {
-      preToken.addEnvironment('MCP_SCOPE', memberMcpScope(config));
+      // By name, as the one below: both hold app clients of the pool this function is a trigger of.
+      const appClients = appClientsParameter(config);
+      preToken.addEnvironment('APP_CLIENTS_PARAMETER', appClients);
+      ssm.StringParameter.fromStringParameterName(this, 'PreTokenAppClients', appClients).grantRead(preToken);
+      // Who the client is, until the deploy that creates the parameter gets to it. As in the pre sign-up: only the families' pool.
+      preToken.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ['cognito-idp:DescribeUserPoolClient'],
+          resources: [this.formatArn({ service: 'cognito-idp', resource: 'userpool', resourceName: '*' })],
+          conditions: { StringEquals: { [`aws:ResourceTag/${USER_POOL_TAG}`]: USER_POOL_TAG_VALUE } },
+        }),
+      );
       if (memberMcp.testClientCallbacks) {
-        // By name: the parameter holds an app client of the pool this function is a trigger of.
         const parameterName = memberMcpTestClientParameter(config);
         preToken.addEnvironment('MCP_TEST_CLIENT_PARAMETER', parameterName);
         ssm.StringParameter.fromStringParameterName(this, 'PreTokenMcpTestClient', parameterName).grantRead(preToken);
@@ -235,7 +245,7 @@ export class IdentityStack extends Stack {
       ios: client('ios', config.auth.callbacks.ios, config.auth.logouts.ios),
     };
 
-    if (memberMcp) new MemberMcpLogin(this, 'MemberMcp', { config, memberMcp, userPool: this.userPool, google });
+    if (memberMcp) new MemberMcpLogin(this, 'MemberMcp', { config, memberMcp, userPool: this.userPool, apps: Object.values(this.clients) });
 
     new CfnOutput(this, 'UserPoolId', { value: this.userPool.userPoolId });
     new CfnOutput(this, 'Issuer', { value: this.userPool.userPoolProviderUrl });

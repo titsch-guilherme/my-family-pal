@@ -1,28 +1,22 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.activity.compose.BackHandler
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.runtime.LaunchedEffect
-import com.myfamilypal.core.navigation.FoodUnits
-import com.myfamilypal.core.navigation.LocalMfpNavigator
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates
-import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.ui.Alignment
-import com.myfamilypal.core.designsystem.components.MfpActionDock
+import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,9 +27,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
@@ -46,11 +41,15 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.rememberMfpChoice
-import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.FoodUnits
+import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryEntry
+import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodDiary
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
 import java.time.Instant
@@ -59,6 +58,9 @@ import java.time.ZoneOffset
 
 // The diary's "Alterar registro" screen (RF-ALI-DIARIO-008), "Copiar de outro dia" (RF-ALI-DIARIO-010) and the
 // calendar of RF-ALI-DIARIO-002 C02 (the platform date picker, DEC-107).
+
+/** The only measure of a dish without measures of its own. */
+private const val ONE = "one"
 
 private fun scale(m: Macros, k: Double) = Macros(m.kcal * k, m.proteinG * k, m.carbsG * k, m.fatG * k)
 
@@ -92,15 +94,18 @@ fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: D
     }
     val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.authorName(entry.recordedBy)
     val meal = DiaryFormat.mealName(LocalContext.current.resources, entry.meal)
+    val where = if (entry.fromMenu) "$meal · ${stringResource(R.string.diary_from_menu)}" else meal
     val time = DiaryFormat.timeOf(entry.recordedAt)
     EditEntryScreen(
         entry,
-        if (who != null) stringResource(R.string.diary_entry_logged_by, meal, who, time) else "$meal · $time",
+        (day.diary as Load.Ready).value,
+        if (who != null) stringResource(R.string.diary_entry_logged_by, where, who, time) else "$where · $time",
         editFood,
+        day.memberName.takeUnless { day.self },
         busy,
         error,
         snackbar,
-        onSave = { e, meal, measure, quantity, _ -> viewModel.saveEdit(e, meal, measure, quantity) { navigator.back() } },
+        onSave = { newMeal, measure, quantity, ingredients -> viewModel.saveEdit(entry, newMeal, measure, quantity, ingredients) { navigator.back() } },
         onClose = close,
     )
 }
@@ -112,12 +117,15 @@ fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: D
 @Composable
 internal fun EditEntryScreen(
     entry: DiaryEntry,
+    diary: FoodDiary,
     meta: String,
     food: FoodDetail?,
+    /** Null in the person's own diary. */
+    memberName: String?,
     busy: Boolean,
     error: ActionError?,
     snackbar: SnackbarHostState,
-    onSave: (DiaryEntry, Meal, String?, Double?, () -> Unit) -> Unit,
+    onSave: (Meal, String?, Double?, List<IngredientAmount>) -> Unit,
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
@@ -134,7 +142,19 @@ internal fun EditEntryScreen(
     val foodOfEntry = food?.takeIf { entry.kind == EntryKind.Food && it.foodId == entry.sourceId }
     val measures = foodOfEntry?.let(DiaryFormat::recordableMeasures).orEmpty()
     val measure = measures.firstOrNull { it.measureId == measureId }
+    // The ingredients of a dish follow the quantity, and each one can be changed (RN-ALI-DIARIO-022).
+    val start = remember(entry) { entry.ingredients?.let { Dish(entry.baseAmount ?: entry.quantity ?: 1.0, it) } }
+    var changed by remember(entry.entryId) { mutableStateOf<Dish?>(null) }
+    val dish = (changed ?: start)?.let { kept ->
+        when {
+            q == null || start == null -> kept
+            untouched -> kept.at(start.portion)
+            foodOfEntry != null && measure != null -> kept.at(measure.baseAmount * q)
+            else -> kept.at(start.portion * q / (entry.quantity ?: 1.0))
+        }
+    }
     val values = when {
+        dish != null && q != null -> dish.values
         !hasQuantity || q == null -> entry.values
         foodOfEntry != null && measure != null -> scale(foodOfEntry.per100, measure.baseAmount * q / 100)
         else -> scale(entry.values, q / (entry.quantity ?: 1.0))
@@ -143,12 +163,13 @@ internal fun EditEntryScreen(
         title = stringResource(R.string.diary_edit_entry),
         overline = stringResource(R.string.nav_nutrition),
         snackbar = snackbar,
+        gap = 12.dp,
         onBack = onClose,
         dock = {
             MfpActionDock(nutri = true) {
                 MfpButton(
                     stringResource(R.string.common_save),
-                    { onSave(entry, meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, onClose) },
+                    { onSave(meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, start?.let { dish?.settled?.changesFrom(it) }.orEmpty()) },
                     modifier = Modifier.fillMaxWidth(),
                     large = true,
                     enabled = !hasQuantity || q != null,
@@ -158,9 +179,12 @@ internal fun EditEntryScreen(
         },
     ) {
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (dish != null) DaySummaryCompact(diary.with(values, before = entry.values))
         Panel {
             PanelHeading(entry.name)
             Note(meta)
+            // Above the quantity in a dish, whose bars come next (prototype `editarFlexivel`).
+            if (dish != null) Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) { BigCalories(values.kcal) }
             if (hasQuantity) {
                 // .mfp-nutri-qty: the quantity 120 dp wide, the measure takes the rest.
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -170,7 +194,7 @@ internal fun EditEntryScreen(
                         onValueChange = { quantity = it },
                         kind = MfpFieldKind.Decimal,
                         error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
-                        modifier = if (measures.isNotEmpty()) Modifier.width(120.dp) else Modifier.weight(1f),
+                        modifier = if (measures.isNotEmpty() || dish != null) Modifier.width(120.dp) else Modifier.weight(1f),
                     )
                     if (measures.isNotEmpty()) {
                         PickerField(
@@ -178,6 +202,14 @@ internal fun EditEntryScreen(
                             value = measureId,
                             options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, foodOfEntry!!.liquid) },
                             onPick = { measureId = it },
+                            modifier = Modifier.weight(1f),
+                        )
+                    } else if (dish != null) {
+                        PickerField(
+                            label = stringResource(R.string.nutrition_measure),
+                            value = ONE,
+                            options = listOf(ONE to DiaryFormat.measureLabel(res, entry.measureName, 1.0)),
+                            onPick = {},
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -190,7 +222,7 @@ internal fun EditEntryScreen(
                 onPick = { Meal.of(it)?.let { m -> meal = m } },
             )
             Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                BigCalories(values.kcal)
+                if (dish == null) BigCalories(values.kcal)
                 Note(
                     listOf(
                         res.getString(R.string.foods_carbs_short, FoodsFormat.grams(values.carbsG)),
@@ -200,6 +232,7 @@ internal fun EditEntryScreen(
                 )
             }
         }
+        if (dish != null) DishIngredients(dish, { changed = it }, planned = diary.menuOf(entry)?.let { PlannedDish(it, memberName) })
     }
 }
 

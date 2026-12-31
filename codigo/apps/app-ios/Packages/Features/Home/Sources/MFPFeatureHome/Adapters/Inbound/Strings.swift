@@ -55,6 +55,8 @@ enum T {
     static var homeNoticeDraftMenuAction: String { pick("Revisar cardápio", "Review menu") }
     static var homeNoticeNoMenu: String { pick("Ainda não há cardápio para esta semana", "There's no menu for this week yet") }
     static var homeNoticeNoMenuAction: String { pick("Gerar cardápio", "Generate menu") }
+    static func homeNoticeMcpRequest(_ client: String) -> String { pick("\(client) está usando a sua conta", "\(client) is using your account") }
+    static var homeNoticeMcpRequestAction: String { pick("Ver pedido", "See request") }
     static func homeNoticeFailedInvite(_ name: String) -> String { pick("O convite para \(name) não foi entregue", "The invite for \(name) wasn't delivered") }
     static var homeNoticeFailedInviteAction: String { pick("Ver convite", "View invite") }
     static var homeMealLoadError: String { pick("Não foi possível carregar a refeição", "Couldn't load the meal") }

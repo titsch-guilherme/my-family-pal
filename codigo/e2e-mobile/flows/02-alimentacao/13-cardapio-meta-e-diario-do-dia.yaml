@@ -63,15 +63,33 @@ onFlowComplete:
       CAMPO: "Carboidrato, g"
       VALOR: "225"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com o teclado ainda aberto, o toque no próximo campo cairia em "Salvar".
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, g"
       VALOR: "90"
 - runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com o teclado ainda aberto, o toque no próximo campo cairia em "Salvar".
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
+- runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Gordura, g"
       VALOR: "60"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com o teclado ainda aberto, o toque no próximo campo cairia em "Salvar".
+      - runFlow: ../../subflows/conferir-teclado-fechado.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Meta diária"
@@ -177,6 +195,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - scrollUntilVisible:
     element: "Rascunho\\. Ajuste o que quiser e aprove para a família ver como cardápio da semana\\."
     direction: DOWN
@@ -186,18 +209,9 @@ onFlowComplete:
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
 - assertVisible: "(.*, )?Frango grelhado(, .*)?"
 - runFlow:
-    when:
-      platform: Android
-    commands:
-      - runFlow:
-          file: ../../subflows/ler-quantidade-da-refeicao.yaml
-          env:
-            CAMPO: "Porção, em porções"
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - assertVisible: "Marina Teste, .* porç(ão|ões)"
+    file: ../../subflows/ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Porção, em porções"
 - takeScreenshot: ${PLAT}-e2e-02-13-jantar-de-hoje
 - runFlow: ../../subflows/voltar.yaml
 

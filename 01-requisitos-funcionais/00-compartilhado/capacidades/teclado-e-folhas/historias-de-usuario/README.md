@@ -3,7 +3,7 @@ id: US-APP-TELA
 status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-28
 ---
 
 # historias-de-usuario
@@ -44,13 +44,24 @@ Cenário: Passar para o próximo campo
 Cenário: Fonte grande e tela baixa
   Dado que o Guilherme usa a fonte do sistema em 200% num celular pequeno
   Quando ele edita um campo com o teclado aberto
-  Então o campo e a ação principal continuam alcançáveis, rolando se for preciso
+  Então o campo inteiro aparece acima do teclado
+  E a ação principal, se não couber junto, se alcança rolando (RN-APP-TELA-002)
 
 Cenário: Avançar no teclado numérico do iPhone
   Dado que o Guilherme está no iPhone, com a carga da série em edição e o teclado numérico aberto
   Quando ele toca em "Próximo" na barra sobre o teclado
   Então o foco vai para as repetições, sem o teclado fechar
   E nas repetições, que são o último campo, a barra não aparece
+
+Cenário: Celular deitado (decidido em 2026-12-28, DEC-2542)
+  Dado que o Guilherme está em "Adicionar membro" com o celular deitado e a letra no tamanho normal
+  E o campo "Nome" e a ação principal não cabem juntos acima do teclado
+  Quando ele toca em "Nome" e o teclado abre
+  Então o campo "Nome" inteiro aparece acima do teclado
+  E, ao rolar até o fim, "Compartilhar convite" aparece e funciona no primeiro toque
+  E o nome digitado continua no campo, com o teclado aberto ou fechado
+  Quando o teclado fecha
+  Então a ação principal volta ao rodapé
 ```
 
 **Casos de teste**
@@ -63,6 +74,7 @@ Cenário: Avançar no teclado numérico do iPhone
 | C04 Passar para o próximo campo | — | and, ios, web | — | — |
 | C05 Fonte grande e tela baixa | — | and, ios, web | — | — |
 | C06 Avançar no teclado numérico do iPhone | — | ios | ios | — |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | — | and, ios, web | — | — |
 
 ### RF-APP-TELA-002 — Folha que fecha ao arrastar e acompanha o teclado
 

@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-28-r21",
+  "gerado_em": "2026-12-28T10:46:24",
+  "exportado_em": "2026-12-28T12:16:41Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada no chat do projeto em 2026-12-28 12:16 UTC (\"Aprovado todas as decisões\", cmsg_01BhvHafZXCXoX3zaoHyXggy8Tioa1VJ9QcpyqsRYfpNQ5), em resposta à página de decisões de 28/12, que levava este desenho. Vale para a tela NavegacaoPrincipal (DIV-2510). O catálogo de textos não fazia parte do pedido e fica pendente. Registrada pela thread \"Fechar o web e o serviço da Saúde\".",
+  "itens": {
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c80090f4133ecc44",
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal"
+    }
+  }
+}

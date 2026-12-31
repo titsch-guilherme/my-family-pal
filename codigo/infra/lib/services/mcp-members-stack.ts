@@ -7,7 +7,8 @@ import { HttpLambdaAuthorizer, HttpLambdaResponseType } from 'aws-cdk-lib/aws-ap
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
-import type * as events from 'aws-cdk-lib/aws-events';
+import * as events from 'aws-cdk-lib/aws-events';
+import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
@@ -72,7 +73,6 @@ export class McpMembersStack extends Stack {
         RESOURCE_URL: memberMcpUrl(config),
         API_BASE_URL: servicesApi.apiEndpoint,
         USER_POOL_ID: props.userPool.userPoolId,
-        MCP_CLIENTS: JSON.stringify(props.memberMcp.clients),
         ...(props.memberMcp.testClientCallbacks ? { TEST_CLIENT_ID: ssm.StringParameter.valueForStringParameter(this, memberMcpTestClientParameter(config)) } : {}),
         TABLE_NAME: table.tableName,
         EVENT_BUS_NAME: props.bus.eventBusName,
@@ -84,6 +84,8 @@ export class McpMembersStack extends Stack {
       1024,
     );
     pseudonym.grantRead(server);
+    // The name and the return addresses a client registered with, for the person to see who asks (RN-IA-MCP-013).
+    props.userPool.grant(server, 'cognito-idp:DescribeUserPoolClient');
     table.grant(server, 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem');
     props.key.grantEncryptDecrypt(server);
     server.addToRolePolicy(
@@ -92,6 +94,17 @@ export class McpMembersStack extends Stack {
     server.addToRolePolicy(
       new iam.PolicyStatement({ actions: ['events:PutEvents'], resources: [props.bus.eventBusArn], conditions: { StringEquals: { 'events:source': MEMBER_MCP_SOURCE } } }),
     );
+
+    // Anyone can register a client, and the pool takes 10,000 (ADR-0093): the ones that nobody uses leave.
+    const cleanup = fn('ClientCleanup', mcpMembersDist(), 'cleanup.handler', { USER_POOL_ID: props.userPool.userPoolId, TABLE_NAME: table.tableName }, 900);
+    table.grant(cleanup, 'dynamodb:GetItem');
+    props.key.grantDecrypt(cleanup);
+    props.userPool.grant(cleanup, 'cognito-idp:ListUserPoolClients', 'cognito-idp:DescribeUserPoolClient', 'cognito-idp:DeleteUserPoolClient');
+    new events.Rule(this, 'ClientCleanupSchedule', {
+      ruleName: `mfp-${config.name}-mcp-membros-client-cleanup`,
+      schedule: events.Schedule.rate(Duration.hours(1)),
+      targets: [new targets.LambdaFunction(cleanup, { retryAttempts: 0 })],
+    });
 
     const integration = new HttpLambdaIntegration('ServerIntegration', server);
     // Created here and not by `api.addRoutes`, which would put them in the stack of the API and close a cycle.

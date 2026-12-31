@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-007
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-EXECUCAO-007 Resumo do treino concluído
@@ -28,11 +28,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` | E17 |
 | RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 |
 | RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E17 |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `3ad63a836ce2a14d` | E29 |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4bb5e4704b427a84` | E19 |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `829870653fa273c2` | E35 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `db14dfc5b1c405f5` | E35 |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `bf699a3a9f545954` | E29 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E35 |
 | Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E19 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E14 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -62,45 +62,46 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Resumo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E27 | passou |
-| C01 Resumo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C02 Recordes em destaque | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E27 | passou |
-| C02 Recordes em destaque | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E28 | passou |
-| C03 Séries não feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E27 | passou |
-| C03 Séries não feitas | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E28 | passou |
-| C04 Volume com halteres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E27 | passou |
-| C04 Volume com halteres | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E28 | passou |
-| C01 Resumo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local | E33 | passou |
-| C01 Resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C02 Recordes em destaque | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C02 Recordes em destaque | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C03 Séries não feitas | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C03 Séries não feitas | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C04 Volume com halteres | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C04 Volume com halteres | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
+| C01 Resumo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E36 | passou |
+| C01 Resumo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C02 Recordes em destaque | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E36 | passou |
+| C02 Recordes em destaque | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E35 | passou |
+| C03 Séries não feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E36 | passou |
+| C03 Séries não feitas | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E35 | passou |
+| C04 Volume com halteres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E36 | passou |
+| C04 Volume com halteres | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E35 | passou |
+| C01 Resumo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local | E34 | passou |
+| C01 Resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C02 Recordes em destaque | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C02 Recordes em destaque | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C03 Séries não feitas | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C03 Séries não feitas | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C04 Volume com halteres | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C04 Volume com halteres | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
 | C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E26 | passou |
-| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E26 | passou |
-| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E26 | passou |
-| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E26 | passou |
-| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E26 | passou |
-| C05 Ir ao resumo e voltar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E26 | passou |
-| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E26 | passou |
-| C06 Corrigir uma série no resumo | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C06 Corrigir uma série no resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E33 | passou |
-| C06 Corrigir uma série no resumo | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E33 | passou |
+| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E36 | passou |
+| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E36 | passou |
+| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E36 | passou |
+| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E36 | passou |
+| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E36 | passou |
+| C05 Ir ao resumo e voltar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C05 Ir ao resumo e voltar | ios | mockado (app simulado, toque real) | `codigo/apps/app-ios/MyFamilyPalMockUITests/WorkoutSwipeUITests.swift` | Local (Xcode, simulador de iPhone) | E34 | passou |
+| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E36 | passou |
+| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E36 | passou |
+| C06 Corrigir uma série no resumo | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C06 Corrigir uma série no resumo | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E34 | passou |
+| C06 Corrigir uma série no resumo | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E34 | passou |
 | C01 Resumo | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C01 Resumo | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E28 | passou |
-| C01 Resumo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C02 Recordes em destaque | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C03 Séries não feitas | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C04 Volume com halteres | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C05 Ir ao resumo e voltar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C06 Corrigir uma série no resumo | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C06 Corrigir uma série no resumo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C04 Volume com halteres | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E30 | passou |
+| C01 Resumo | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao007Test.kt` | Local (JVM, Gradle) | E35 | passou |
+| C01 Resumo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C02 Recordes em destaque | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C03 Séries não feitas | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C04 Volume com halteres | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C05 Ir ao resumo e voltar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C06 Corrigir uma série no resumo | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C06 Corrigir uma série no resumo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E35 | passou |
+| C04 Volume com halteres | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E37 | passou |
 
 ## 2. Execuções
 
@@ -141,6 +142,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E31 | 2026-12-26 | `a4da8f76c` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840); app-ios: Core 131, Workouts 278, Goals 105, capturas do 03 95 |
 | E32 | 2026-12-26 | `46c5a4a78` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840); app-ios: Core 131, depois das correções da revisão: Workouts 280, Goals 105, capturas do 03 95 |
 | E33 | 2026-12-26 | `865d20b63` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 840](https://github.com/titsch-guilherme/my-family-pal/pull/840) com a main de 2026-12-26: Core 131, Workouts 280, Goals 105, capturas do 03 95 |
+| E34 | 2026-12-28 | `af6a6e084b` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1016](https://github.com/titsch-guilherme/my-family-pal/pull/1016); app-ios: Core 197, Workouts 623, Goals 204, capturas do 03 138, `WorkoutSwipeUITests` 2, fluxos simulados 3; jornadas contra dev 03/07, 48 e 53 (DIV-2445) |
+| E35 | 2026-12-28 | `2f59323bc8` | CI (JVM, Gradle) | passou | [ci-app-android na main](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52291534647), testes JVM de todos os módulos, com o contrato e a tela da r41 |
+| E36 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | [PR 957](https://github.com/titsch-guilherme/my-family-pal/pull/957), que trouxe o contrato da r41: workouts 505, goals 176, ui-web 135, command-side 329, query-side 184 (a mesma rodada da E40 do RF-SAU-EXECUCAO-005) |
+| E37 | 2026-12-28 | `5850f88a3a` | Local (Vitest) | passou | [PR 933](https://github.com/titsch-guilherme/my-family-pal/pull/933): api-agente `workout.test.ts`, 57 testes, com o contrato da r41 (a mesma rodada da E41 do RF-SAU-EXECUCAO-005) |
 
 ## 3. RNF verificados junto
 
@@ -174,6 +179,11 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V19 | 2026-12-26 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios | C02, C03, C04, C05, C06 | C01: os testes unitários e mockados passaram na E28, e a captura do resumo segue válida, porque só mudaram a tela ExecucaoTreino (troca) e campos opcionais do contrato | E28 |
 | V20 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios | C01, C02, C03, C04, C05 | C06: ainda sem código na main (PR 840), e a mudança da troca não o afeta | E29 |
 | V21 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` 79375315→34c7936a; Tela `saude-e-exercicios/ExecucaoTreino` ba7ab227→bf699a3a | C01, C02, C03, C04, C05, C06 | — | E31 |
+| V22 | 2026-12-28 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` 3ad63a83→82987065; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` 4bb5e470→db14dfc5; Tela `saude-e-exercicios/ExecucaoTreino` bf699a3a→25a27224 | C01, C02, C03, C04, C05, C06 | — | E34 |
+| V23 | 2026-12-28 | só web: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em agente, and, sau, web; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em agente, and, sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, web | C01, C02, C03, C04, C05, C06 | — | E36 |
+| V24 | 2026-12-28 | só sau: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em agente, and, sau; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em agente, and, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and | C01, C02, C03, C04, C05, C06 | — | E36 |
+| V25 | 2026-12-28 | só agente: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em agente, and; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em agente, and; Tela `saude-e-exercicios/ExecucaoTreino` falta em and | C04 | — | E37 |
+| V26 | 2026-12-28 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and; Tela `saude-e-exercicios/ExecucaoTreino` falta em and | C02, C03, C04, C05, C06 | C01: os testes de regra e de tela rodaram de novo na E35. A captura (E24) compara com a tela ResumoTreino, que não mudou, e o contrato só ganhou um campo opcional | E35 |
 
 ## 5. Critérios retirados
 

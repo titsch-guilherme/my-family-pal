@@ -405,6 +405,21 @@
 
     <string name="diary_macro_of">%1$s: %2$s de %3$s g</string>
     <string name="diary_kcal_of">%1$s de %2$s kcal</string>
+    <string name="diary_planned_for_you">No cardápio para você: %1$s</string>
+    <string name="diary_planned_for_member">No cardápio para %1$s: %2$s</string>
+    <string name="diary_other_ingredients">Outros ingredientes</string>
+    <string name="diary_ingredient_missing">Faltou algum? Tire ou mude a quantidade.</string>
+    <string name="diary_without_ingredients">Sem %1$s</string>
+    <string name="diary_ingredient_changed">%1$s em outra quantidade</string>
+    <string name="diary_ingredients_changed">%1$s com outra quantidade</string>
+    <string name="diary_not_used">Não usei</string>
+    <string name="diary_amount_of_ingredient">Quantidade de %1$s</string>
+    <string name="diary_only_this_entry">Muda só este registro. O cardápio e a receita ficam como estão.</string>
+    <string name="diary_back_to_recipe">Voltar à receita</string>
+    <string name="diary_keep_one_ingredient">Fica pelo menos um ingrediente no prato.</string>
+    <string name="diary_uncheck_dish_instead">Fica pelo menos um ingrediente. Para não registrar o prato, desmarque o prato.</string>
+    <string name="diary_more_ingredient">Mais 1 ingrediente</string>
+    <string name="diary_more_ingredients">Mais %1$s ingredientes</string>
 
     <string name="nutrition_favorite">Favorito</string>
 
@@ -420,6 +435,14 @@
     <string name="recipes_choose_ingredient">Escolha o ingrediente</string>
 
     <string name="foods_error_in_recipes">Este alimento está nas receitas %1$s. Tire-o delas antes de excluir.</string>
+
+    <string name="menu_fewer_warnings">Mostrar menos</string>
+    <string name="menu_flexible_ingredients">Ingredientes flexíveis</string>
+    <string name="menu_in_recipe">Na receita: %1$s</string>
+    <string name="menu_bar_value">%1$s, na receita: %2$s</string>
+    <string name="menu_food_in_unit">%1$s, em %2$s</string>
+    <string name="menu_not_included">Não entra</string>
+    <string name="menu_kcal_amount">%1$s kcal</string>
 
     <string name="shopping_title">Lista de compras</string>
 

@@ -79,7 +79,13 @@ struct MemberView: View {
     @ViewBuilder private var content: some View {
         switch model.state {
         case .loading: ProgressView(T.commonLoading).frame(maxWidth: .infinity)
-        case .failed: MfpEmptyState(T.memberNotFound, systemImage: "person.crop.circle.badge.questionmark", tone: .danger)
+        case .failed(let error) where error.memberIsGone:
+            MfpEmptyState(T.memberNotFound, systemImage: "person.crop.circle.badge.questionmark", tone: .danger)
+        case .failed:
+            // Nothing on screen yet and the read failed: as in the member list.
+            MfpEmptyState(T.familyLoadError, systemImage: "exclamationmark.triangle", tone: .danger) {
+                MfpButton(T.commonRetry, variant: .outline) { Task { await model.refresh() } }
+            }
         case .ready(let c):
             if model.actionError != .reauthenticationRefused, let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
             if c.member.status == .pending { pending(c) }

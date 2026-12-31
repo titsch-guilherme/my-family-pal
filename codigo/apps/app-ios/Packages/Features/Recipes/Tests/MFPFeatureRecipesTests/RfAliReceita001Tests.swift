@@ -10,6 +10,7 @@ import Testing
         let m = await RecipesWorld().list()
         let curry = try #require(m.state.value?.items.first { $0.recipeId == RecipesWorld.curry })
         #expect(summaryNote(curry) == "4 porções · 40 min · 620 kcal por porção")
+        #expect([1, 2].map(RFmt.servingsText) == ["1 porção", "2 porções"])
         #expect(mealsAndMacros(curry) == "Para Almoço e jantar · P 43 g · C 65 g · G 19 g")
         m.setFilter(.group(.breakfast))
         #expect(m.names == ["Omelete de legumes"])

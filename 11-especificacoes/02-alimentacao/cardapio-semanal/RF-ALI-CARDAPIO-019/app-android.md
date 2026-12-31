@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-019-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-CARDAPIO-019

@@ -135,7 +135,7 @@ Para um ambiente (cada linha é uma ou mais pilhas `mfp-<env>-<camada>`):
 | 11 | `observability` (tópico de alarmes, regra de amostragem X-Ray, política de proteção de dados dos logs, monitores RUM) | us-east-1 | - (implantada logo depois de `messaging`; as pilhas de serviço recebem o tópico) |
 | 12 | `monitoring` (alarmes da API e dos gatilhos do Cognito, dashboards) | us-east-1 | 5, 6 |
 
-A pilha de observabilidade não depende de nenhuma outra para evitar ciclo (a `api` depende dos serviços, que dependem do tópico de alarmes); a `monitoring` lê o id da API em `/mfp/<env>/api/id`. O e-mail que assina o tópico vem de `MFP_ALARM_EMAIL_<ENV>` no `.env` (e no segredo `MFP_DOTENV` do CI); vazio, o tópico fica sem assinatura. O aspecto `ObservabilityGuard` falha o `synth` se uma Lambda nascer sem tracing ativo ou sem log group próprio, ou se um log group nascer sem retenção.
+A pilha de observabilidade não depende de nenhuma outra para evitar ciclo (a `api` depende dos serviços, que dependem do tópico de alarmes); a `monitoring` lê o id da API em `/mfp/<env>/api/id`. Em `prod`, o e-mail que assina o tópico vem de `MFP_ALARM_EMAIL_PROD` no `.env` (e no segredo `MFP_DOTENV` do CI), e o `synth` recusa o valor vazio. Em `dev` o tópico não tem assinatura: os alarmes se leem no console (`DIV-2453`). O aspecto `ObservabilityGuard` falha o `synth` se uma Lambda nascer sem tracing ativo ou sem log group próprio, ou se um log group nascer sem retenção.
 
 Com a região única (`us-east-1`), certificado, web ACL, distribuição e origens ficam na mesma região; a separação entre `edge-global` e `edge` continua por ciclo de vida. Referências entre pilhas usam parâmetros SSM exportados por pilha, não `Fn::ImportValue` direto, para não travar atualizações.
 
@@ -174,7 +174,7 @@ Demais nomes físicos: deixar o CDK gerar (permite substituição sem conflito).
 - **cdk-nag** (pacote AwsSolutions + regras próprias) quebra o build em violações não justificadas; supressões exigem motivo no código.
 - **`cdk diff`** em todo PR contra `dev` e `prod` (role `mfp-ci-plan`), publicado como comentário pelo `ci-infra.yml` ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)).
 - **Ambiente local**: as definições de tabela e de assinatura de eventos usadas pelas pilhas de serviço são as mesmas lidas pelo bootstrap do [ambiente local](../../codigo/ambiente-local/README.md) ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) §5), para os dois não divergirem.
-- **Drift**: detecção agendada semanal nas pilhas de `prod`; drift abre issue.
+- **Drift**: conferência semanal, hoje só nas pilhas de `dev`. Falha com diferença real e passa pelo que a AWS só escreve de outro jeito (`DEC-2463`; `codigo/infra/scripts/drift.ts`).
 - Versões do CDK fixadas; atualização mensal em PR próprio.
 
 ## 8. Promoção dev → prod

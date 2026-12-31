@@ -64,10 +64,12 @@ class TurnEnd extends Error {
   }
 }
 
-const estimatedInput = (request: ModelRequest): number => {
-  const text = JSON.stringify(request, (key, value: unknown) => (key === 'photo' ? undefined : value));
-  const photos = request.messages.filter((message) => message.role === 'user' && message.photo).length;
-  return Math.ceil(text.length / CHARS_PER_TOKEN) + photos * PHOTO_TOKENS;
+const tokensOf = (value: unknown): number => Math.ceil(JSON.stringify(value, (key, inner: unknown) => (key === 'photo' ? undefined : inner)).length / CHARS_PER_TOKEN);
+
+/** Of an answer that never said what it cost. What goes to the cache is told apart, as the provider does (DEC-2532). */
+const estimatedInput = ({ instructions, tools, context, messages }: ModelRequest): { readonly input: number; readonly cacheWrite: number } => {
+  const photos = messages.filter((message) => message.role === 'user' && message.photo).length;
+  return { input: tokensOf([context, messages]) + photos * PHOTO_TOKENS, cacheWrite: tokensOf([instructions, tools]) };
 };
 
 const failed = (notice: NoticePart): TurnEnd => new TurnEnd({ state: 'failed', notice });
@@ -305,6 +307,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const signal = AbortSignal.any([stopped, deadline]);
   const gate = new ToolGate(input.tools, input.toolContext, log, deps.records, limits.corrections);
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
+  /** The ones that change something without asking: the others only prepare what the person confirms. */
+  const saving = new Set(input.tools.filter(({ change }) => change === 'direct').map(({ name }) => name));
   const text = new AnswerText();
   const messages: ModelMessage[] = [...input.history];
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
@@ -354,9 +358,12 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       } catch (error) {
         if (error instanceof TurnEnd) throw error;
         // Stopping or failing halfway still costs, so it still counts.
-        if (signal.aborted || received > 0) {
-          usage.input += estimatedInput(request);
-          usage.output += Math.ceil(received / CHARS_PER_TOKEN);
+        const written = received + (error instanceof ModelError ? error.withheld : 0);
+        if (signal.aborted || written > 0) {
+          const { input, cacheWrite } = estimatedInput(request);
+          usage.input += input;
+          usage.cacheWrite += cacheWrite;
+          usage.output += Math.ceil(written / CHARS_PER_TOKEN);
         }
         checkSignals();
         if (!(error instanceof ModelError)) throw error;
@@ -374,9 +381,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     const counted = isBatch ? 1 : calls.length;
     if (toolCalls + counted > limits.toolCalls) throw cut('toolCalls');
     if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
-    if (usage.input + usage.cacheWrite >= limits.inputTokens) throw cut('inputTokens');
+    // Tools and instructions are the same for everyone and go to the cache: only what this request brought counts (DEC-2532).
+    if (usage.input >= limits.inputTokens) throw cut('inputTokens');
     toolCalls += counted;
-    emit({ type: 'tool.started', messageId, statusKey: 'assistant.status.reading' });
+    emit({ type: 'tool.started', messageId, statusKey: calls.some(({ name }) => saving.has(name)) ? 'assistant.status.saving' : 'assistant.status.reading' });
     const round = await gate.run(calls);
     const drafts = 'cut' in round ? [] : round.drafts;
     const [proposal, another] = 'cut' in round ? [] : round.proposals;
@@ -414,7 +422,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         throw cut('outputTokensPerCall');
       } else {
         const isFiltered = answer.stop === 'filtered';
-        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer' });
+        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer', ...(answer.problem ? { problem: answer.problem } : {}) });
         throw isFiltered ? new TurnEnd({ state: 'failed', notice: NOTICES.failed, filtered: true }) : failed(NOTICES.failed);
       }
     }

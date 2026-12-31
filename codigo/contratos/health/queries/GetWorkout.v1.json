@@ -215,6 +215,11 @@
         "updatedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Versão do treino, que cresce a cada edição. O app a guarda ao começar a sessão, compara no resumo e a envia em `workoutVersion` de CMD-FinishWorkoutSession."
         }
       },
       "required": [

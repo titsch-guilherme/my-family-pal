@@ -182,20 +182,21 @@ const ASSISTANT_SCOPE = 'mfp-agent/chat';
 export interface PreTokenEvent {
   readonly triggerSource: string;
   readonly userName?: string;
+  readonly userPoolId?: string;
   readonly callerContext?: { readonly clientId?: string };
   readonly request: { readonly userAttributes: UserAttributes; readonly scopes?: ReadonlyArray<string> };
   response: {
     claimsAndScopeOverrideDetails?: {
-      accessTokenGeneration?: { claimsToAddOrOverride?: Record<string, string>; claimsToSuppress?: string[]; scopesToAdd?: string[] };
-      idTokenGeneration?: { claimsToAddOrOverride?: Record<string, string> };
+      accessTokenGeneration?: { claimsToAddOrOverride?: Record<string, string>; claimsToSuppress?: string[]; scopesToAdd?: string[]; scopesToSuppress?: string[] };
+      idTokenGeneration?: { claimsToAddOrOverride?: Record<string, string>; claimsToSuppress?: string[] };
     };
   };
 }
 
 /** Login of the member MCP server (ADR-0084). Absent where the environment does not have it. */
 export interface MemberMcpLogin {
-  /** The only scope of its clients, `<address of the server>/use` (DEC-947). */
-  readonly scope: string;
+  /** Whether it is the client of one of the apps. Whoever else has a client in the pool registered it by itself (ADR-0093). */
+  readonly isApp: (userPoolId: string, clientId: string) => Promise<boolean>;
   /** App client of the E2E (RF-IA-MCP-009); `undefined`: the environment has none. */
   readonly testClientId: () => Promise<string | undefined>;
 }
@@ -208,13 +209,23 @@ export class TestClientOnlyError extends Error {
   }
 }
 
+/** An AI client signs in with Google only: who has a password comes in with the Google of the same e-mail (DEC-948). */
+export class GoogleOnlyClientError extends Error {
+  constructor() {
+    super('This client only signs in with Google.');
+    this.name = 'GoogleOnlyClientError';
+  }
+}
+
+/** An AI client may ask for these whatever the pool allows: with them, the token would read the profile or change the account. */
+const PERSONAL_SCOPES = ['openid', 'email', 'profile', 'phone', 'aws.cognito.signin.user.admin'];
+const PERSONAL_CLAIMS = ['email', 'email_verified', 'name', 'picture', 'phone_number', 'phone_number_verified', 'locale', 'identities', 'cognito:groups'];
+
 /**
- * Whether the token goes to an AI client of the member MCP server (ADR-0084). An accepted client is known by the address of
- * its metadata document (CIMD), and an app is never granted the scope of the server: either one is enough, so what Cognito
- * leaves out of an event does not matter.
+ * Whether the token goes to an AI client: to any client that is not one of the apps (ADR-0093). Where the pool has no member
+ * MCP, no other client exists. An event that does not say the client is of none of the apps.
  */
-const isMcpToken = (event: PreTokenEvent, login: MemberMcpLogin | undefined): boolean =>
-  /^https:\/\//.test(event.callerContext?.clientId ?? '') || (login !== undefined && (event.request.scopes ?? []).includes(login.scope));
+const isOfAiClient = async (event: PreTokenEvent, login: MemberMcpLogin | undefined): Promise<boolean> => login !== undefined && !(await login.isApp(event.userPoolId ?? '', event.callerContext?.clientId ?? ''));
 
 const allowed = async (allowlist: AllowlistSource, email: string | undefined): Promise<boolean> => {
   const list = await allowlist();
@@ -329,13 +340,15 @@ export const createPreTokenHandler =
   const testClientId = await mcp?.testClientId();
   const byTestClient = testClientId !== undefined && event.callerContext?.clientId === testClientId;
   if (byTestClient && !isTestAccount(attributes)) throw new TestClientOnlyError();
+  const ofAiClient = byTestClient || (await isOfAiClient(event, mcp));
+  if (ofAiClient && isPasswordOnly(attributes)) throw new GoogleOnlyClientError();
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;
   if (user?.block || family?.block) throw new AccountBlockedError();
-  if (byTestClient || isMcpToken(event, mcp)) {
+  if (ofAiClient) {
     // This token stays with an AI client: it only says who the person is, on every renewal too (RN-IA-MCP-003). Without
     // `mfp:uid` the services and the assistant do not take it either.
-    event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToSuppress: ['cognito:groups'] } } };
+    event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToSuppress: ['cognito:groups'], scopesToSuppress: PERSONAL_SCOPES }, idTokenGeneration: { claimsToSuppress: PERSONAL_CLAIMS } } };
     return event;
   }
   const { memberships, guardianOf } = familyClaims(user, family);

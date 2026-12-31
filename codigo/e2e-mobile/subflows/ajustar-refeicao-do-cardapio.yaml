@@ -32,18 +32,6 @@ name: "abrir o ajuste de uma refeição do dia no cardápio"
       - tapOn:
           text: "Ajustar .*"
           below: ${REFEICAO}
-# No Android o título traz também as calorias da porção.
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - extendedWaitUntil:
-          visible: ".* · ${REFEICAO} · .* kcal por porção"
-          timeout: 15000
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: ".* · ${REFEICAO}"
-          timeout: 15000
+- extendedWaitUntil:
+    visible: ".* · ${REFEICAO} · .* kcal por porção"
+    timeout: 15000

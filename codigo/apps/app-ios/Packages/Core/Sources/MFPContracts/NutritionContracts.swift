@@ -61,6 +61,10 @@ public enum NutritionContracts {
     public static let getMenuSetupGuide = q("GetMenuSetupGuide")
     public static let dismissMenuSetupGuide = c("DismissMenuSetupGuide")
     public static let dismissMenuWarnings = c("DismissMenuWarnings")
+    public static let clearMenuDay = c("ClearMenuDay")
+    public static let discardWeeklyMenu = c("DiscardWeeklyMenu")
+    /// The only read by POST (ADR-0092): the choices of a week do not fit in the query string.
+    public static let previewMenuDay = q("PreviewMenuDay")
 
     public static let getShoppingList = q("GetShoppingList")
     public static let prepareShoppingList = c("PrepareShoppingList")
@@ -77,6 +81,11 @@ public enum NutritionContracts {
 public struct MacrosDTO: Codable, Equatable, Sendable {
     public let kcal: Double, proteinG: Double, carbsG: Double, fatG: Double
     public init(kcal: Double, proteinG: Double, carbsG: Double, fatG: Double) { self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG }
+}
+
+/// A food's own measure used in the recipe ("fatia"): the amount moves in quarters of it (RN-ALI-CARDAPIO-017).
+public struct IngredientMeasureDTO: Codable, Equatable, Sendable {
+    public let measureId: String, measureName: String, baseAmount: Double
 }
 
 public struct MeasureDTO: Codable, Equatable, Sendable {
@@ -212,6 +221,19 @@ public struct SetFoodAllergensBody: Codable, Equatable, Sendable {
 
 // MARK: - Diary, targets and restrictions
 
+/// An ingredient of a dish in the diary (RN-ALI-DIARIO-021, -022): what the recipe gives in the portion and what was eaten,
+/// each with its values. `amount` 0 is an ingredient taken out of the entry.
+public struct DishIngredientDTO: Codable, Equatable, Sendable {
+    public let foodId: String, name: String, unit: String, measure: IngredientMeasureDTO?, flexible: Bool
+    public let recipeAmount: Double, amount: Double, recipeValues: MacrosDTO, values: MacrosDTO
+}
+
+/// In g or mL, for the whole portion of the entry; 0 takes the ingredient out. Only what changed goes.
+public struct EatenAmountDTO: Codable, Equatable, Sendable {
+    public let foodId: String, amount: Double
+    public init(foodId: String, amount: Double) { self.foodId = foodId; self.amount = amount }
+}
+
 public struct DiaryEntryDTO: Codable, Equatable, Sendable {
     public let entryId: String, meal: String
     /// `food` | `recipe` | `quick` | `planned`
@@ -220,6 +242,8 @@ public struct DiaryEntryDTO: Codable, Equatable, Sendable {
     public let measureName: String?, measureId: String?, nutrients: [String: Double]?, warnings: [String]?, baseAmount: Double?, baseUnit: String?
     /// Logged by "Comi o planejado", also a swapped item of kind food or recipe (RN-ALI-DIARIO-007, -020).
     public let fromMenu: Bool?
+    /// Absent in a simple food, in quick calories and in the entries made before the list existed.
+    public let ingredients: [DishIngredientDTO]?
 }
 
 public struct PercentDTO: Codable, Equatable, Sendable {
@@ -258,6 +282,7 @@ public struct FoodServingDTO: Codable, Equatable, Sendable {
 /// `itemKind` `food`: `recipeId` is the food's id and `serving` what one serving is (RF-ALI-ALIMENTO-019).
 public struct PlannedMealDTO: Codable, Equatable, Sendable {
     public let meal: String, recipeId: String, recipeName: String, portion: Double, kcal: Double, itemKind: String?, serving: FoodServingDTO?
+    public let ingredients: [DishIngredientDTO]?
 }
 
 public struct FoodDiaryDTO: Codable, Equatable, Sendable {
@@ -274,7 +299,10 @@ public struct RecentAndFavoritesDTO: Codable, Equatable, Sendable { public let r
 
 public struct LogItemDTO: Codable, Equatable, Sendable {
     public let kind: String, foodId: String?, recipeId: String?, measureId: String?, quantity: Double?, quickName: String?, quick: MacrosDTO?
-    public init(kind: String, foodId: String? = nil, recipeId: String? = nil, measureId: String? = nil, quantity: Double? = nil, quickName: String? = nil, quick: MacrosDTO? = nil) {
+    public let ingredientAmounts: [EatenAmountDTO]?
+    public init(kind: String, foodId: String? = nil, recipeId: String? = nil, measureId: String? = nil, quantity: Double? = nil, quickName: String? = nil, quick: MacrosDTO? = nil,
+                ingredientAmounts: [EatenAmountDTO]? = nil) {
+        self.ingredientAmounts = ingredientAmounts
         self.kind = kind; self.foodId = foodId; self.recipeId = recipeId; self.measureId = measureId; self.quantity = quantity; self.quickName = quickName; self.quick = quick
     }
 }
@@ -292,7 +320,9 @@ public struct EntryIdsResult: Codable, Equatable, Sendable { public let entryIds
 
 public struct UpdateDiaryEntryBody: Codable, Equatable, Sendable {
     public let familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?
-    public init(familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?) {
+    public let ingredientAmounts: [EatenAmountDTO]?
+    public init(familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?, ingredientAmounts: [EatenAmountDTO]? = nil) {
+        self.ingredientAmounts = ingredientAmounts
         self.familyId = familyId; self.entryId = entryId; self.meal = meal; self.measureId = measureId; self.quantity = quantity
     }
 }
@@ -308,8 +338,15 @@ public struct LogPlannedMealBody: Codable, Equatable, Sendable {
     public let servings: Double?
     /// "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in place of the planned one.
     public let replacement: PlannedReplacementDTO?
-    public init(familyId: String, memberId: String, date: String, meal: String, servings: Double? = nil, replacement: PlannedReplacementDTO? = nil) {
+    /// Of the planned dish, or of what came in its place.
+    public let ingredientAmounts: [EatenAmountDTO]?
+    /// The app's language: the diary keeps the name of a base-catalog food in it (DEC-347). Absent, it is in English.
+    public let locale: String?
+    public init(familyId: String, memberId: String, date: String, meal: String, servings: Double? = nil, replacement: PlannedReplacementDTO? = nil,
+                ingredientAmounts: [EatenAmountDTO]? = nil, locale: String? = nil) {
+        self.ingredientAmounts = ingredientAmounts
         self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal; self.servings = servings; self.replacement = replacement
+        self.locale = locale
     }
 }
 
@@ -510,7 +547,11 @@ public struct MenuServingDTO: Codable, Equatable, Sendable { public let memberId
 /// What each member eats of a flexible ingredient of the meal (RN-ALI-CARDAPIO-017, -018); `unit` is `g` | `mL`.
 public struct FlexibleMemberDTO: Codable, Equatable, Sendable { public let memberId: String, amount: Double, adjusted: Bool, manual: Bool }
 public struct FlexibleIngredientDTO: Codable, Equatable, Sendable {
-    public let foodId: String, name: String, unit: String, amountPerServing: Double, members: [FlexibleMemberDTO], totalAmount: Double
+    public let foodId: String, name: String, unit: String, measure: IngredientMeasureDTO?, amountPerServing: Double, members: [FlexibleMemberDTO], totalAmount: Double
+}
+/// Every ingredient of one serving of the dish, with what it is worth (RN-ALI-CARDAPIO-020).
+public struct MenuIngredientDTO: Codable, Equatable, Sendable {
+    public let foodId: String, name: String, unit: String, measure: IngredientMeasureDTO?, flexible: Bool, amountPerServing: Double, values: MacrosDTO
 }
 public struct MenuMealDTO: Codable, Equatable, Sendable {
     public let date: String, meal: String, recipeId: String, recipeName: String, servings: [MenuServingDTO]?, perServing: MacrosDTO
@@ -518,15 +559,21 @@ public struct MenuMealDTO: Codable, Equatable, Sendable {
     public let flexibleIngredients: [FlexibleIngredientDTO]?
     /// As in `PlannedMealDTO`.
     public let itemKind: String?, serving: FoodServingDTO?
+    /// Absent in a simple food and in the menus made before the list existed.
+    public let ingredients: [MenuIngredientDTO]?
 }
 public struct CoveragePercentDTO: Codable, Equatable, Sendable { public let kcal: Double?; public let protein: Double?; public let carbs: Double?; public let fat: Double? }
 public struct CoverageDTO: Codable, Equatable, Sendable { public let memberId: String; public let date: String; public let percent: CoveragePercentDTO }
+
+/// What a member eats in a day, the daily foods included (RN-ALI-CARDAPIO-016).
+public struct DayTotalDTO: Codable, Equatable, Sendable { public let memberId: String, date: String, values: MacrosDTO }
 
 public struct WeeklyMenuDTO: Codable, Equatable, Sendable {
     public let menuId: String, weekStart: String
     /// `draft` | `approved`
     public let status: String
     public let includeLateSnack: Bool?, approvedAt: String?, meals: [MenuMealDTO]?, coverage: [CoverageDTO]?, warnings: [String]?
+    public let dayTotals: [DayTotalDTO]?
 }
 public struct WeeklyMenuResponse: Codable, Equatable, Sendable { public let menu: WeeklyMenuDTO? }
 
@@ -534,10 +581,26 @@ public struct GenerateMenuOptionsDTO: Codable, Equatable, Sendable {
     public let includeLateSnack: Bool
     public init(includeLateSnack: Bool) { self.includeLateSnack = includeLateSnack }
 }
+/// What was decided for a meal: a dish or, with `recipeId` null (which the contract requires), "Não planejar".
+public struct MealChoiceDTO: Codable, Equatable, Sendable {
+    public let date: String, meal: String, recipeId: String?
+    public init(date: String, meal: String, recipeId: String?) { self.date = date; self.meal = meal; self.recipeId = recipeId }
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(date, forKey: .date); try c.encode(meal, forKey: .meal); try c.encode(recipeId, forKey: .recipeId)
+    }
+}
+/// The step by step (RN-ALI-CARDAPIO-022). `missing`: `complete` | `empty`.
+public struct MenuPlanDTO: Codable, Equatable, Sendable {
+    public let choices: [MealChoiceDTO], missing: String
+    public init(choices: [MealChoiceDTO], missing: String = "empty") { self.choices = choices; self.missing = missing }
+}
 public struct GenerateWeeklyMenuBody: Codable, Equatable, Sendable {
     public let familyId: String, weekStart: String, replaceExisting: Bool, options: GenerateMenuOptionsDTO
     public let locale: String?
-    public init(familyId: String, weekStart: String, replaceExisting: Bool, options: GenerateMenuOptionsDTO, locale: String? = nil) {
+    public let plan: MenuPlanDTO?
+    public init(familyId: String, weekStart: String, replaceExisting: Bool, options: GenerateMenuOptionsDTO, locale: String? = nil, plan: MenuPlanDTO? = nil) {
+        self.plan = plan
         self.familyId = familyId; self.weekStart = weekStart; self.replaceExisting = replaceExisting; self.options = options
         self.locale = locale
     }
@@ -560,8 +623,13 @@ public struct IngredientAmountDTO: Codable, Equatable, Sendable {
 public struct UpdateMenuMealBody: Codable, Equatable, Sendable {
     public let familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?
     public let ingredientAmounts: [IngredientAmountDTO]?
+    /// Members back to the calculated amounts (RN-ALI-CARDAPIO-020).
+    public let recalculate: [String]?
+    /// The app's language: a base-catalog food enters the menu with its name in it (DEC-1565). Absent, it is in English.
+    public let locale: String?
     public init(familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?,
-                ingredientAmounts: [IngredientAmountDTO]? = nil) {
+                ingredientAmounts: [IngredientAmountDTO]? = nil, recalculate: [String]? = nil, locale: String? = nil) {
+        self.recalculate = recalculate; self.locale = locale
         self.ingredientAmounts = ingredientAmounts
         self.familyId = familyId; self.menuId = menuId; self.date = date; self.meal = meal; self.recipeId = recipeId; self.servings = servings
     }
@@ -598,4 +666,51 @@ public struct DuplicateWeeklyMenuBody: Codable, Equatable, Sendable {
     public init(familyId: String, sourceWeekStart: String, targetWeekStart: String, replaceExisting: Bool) {
         self.familyId = familyId; self.sourceWeekStart = sourceWeekStart; self.targetWeekStart = targetWeekStart; self.replaceExisting = replaceExisting
     }
+}
+
+/// CMD-ClearMenuDay (RF-ALI-CARDAPIO-019).
+public struct ClearMenuDayBody: Codable, Equatable, Sendable {
+    public let familyId: String, menuId: String, date: String
+    public init(familyId: String, menuId: String, date: String) { self.familyId = familyId; self.menuId = menuId; self.date = date }
+}
+/// CMD-DiscardWeeklyMenu (RF-ALI-CARDAPIO-020).
+public struct DiscardWeeklyMenuBody: Codable, Equatable, Sendable {
+    public let familyId: String, menuId: String
+    public init(familyId: String, menuId: String) { self.familyId = familyId; self.menuId = menuId }
+}
+
+/// QRY-PreviewMenuDay: a day of the menu being made step by step or adjusted; nothing is saved.
+public struct PreviewMenuDayBody: Codable, Equatable, Sendable {
+    /// A change to a meal of the menu that exists.
+    public struct Adjust: Codable, Equatable, Sendable {
+        public let meal: String, recipeId: String?, recalculate: [String]?
+        public init(meal: String, recipeId: String? = nil, recalculate: [String]? = nil) { self.meal = meal; self.recipeId = recipeId; self.recalculate = recalculate }
+    }
+    public let familyId: String, date: String, choices: [MealChoiceDTO], includeLateSnack: Bool?, suggestFor: String?
+    public let listDishes: Bool?, complete: Bool?, adjust: Adjust?, locale: String?
+    public init(familyId: String, date: String, choices: [MealChoiceDTO], includeLateSnack: Bool? = nil, suggestFor: String? = nil, listDishes: Bool? = nil,
+                complete: Bool? = nil, adjust: Adjust? = nil, locale: String? = nil) {
+        self.familyId = familyId; self.date = date; self.choices = choices; self.includeLateSnack = includeLateSnack; self.suggestFor = suggestFor
+        self.listDishes = listDishes; self.complete = complete; self.adjust = adjust; self.locale = locale
+    }
+}
+public struct MenuPreviewDTO: Codable, Equatable, Sendable {
+    public struct Serving: Codable, Equatable, Sendable { public let memberId: String, servings: Double }
+    public struct Amount: Codable, Equatable, Sendable { public let memberId: String, amount: Double }
+    public struct Flexible: Codable, Equatable, Sendable {
+        public let foodId: String, name: String, unit: String, measure: IngredientMeasureDTO?, amountPerServing: Double, members: [Amount]
+    }
+    public struct PlannedDish: Codable, Equatable, Sendable {
+        public let meal: String, recipeId: String, recipeName: String, perServing: MacrosDTO, warnings: [String], servings: [Serving], flexibleIngredients: [Flexible]?
+    }
+    public struct Suggestion: Codable, Equatable, Sendable { public let recipeId: String, name: String, perServing: MacrosDTO, flexibleNames: [String] }
+    public struct Dish: Codable, Equatable, Sendable {
+        /// `recipe` | `food`
+        public let recipeId: String, itemKind: String, name: String, meals: [String], perServing: MacrosDTO, warnings: [String]
+    }
+    public struct Adjusted: Codable, Equatable, Sendable { public let meal: MenuMealDTO, dayTotals: [DayTotalDTO] }
+    public let date: String, partial: Bool, meals: [PlannedDish], coverage: [CoverageDTO], suggestions: [Suggestion]
+    public let dishes: [Dish]?, completed: [MealChoiceDTO]?, adjusted: Adjusted?
+    /// Choices whose dish left the family's catalog.
+    public let unavailable: [MenuSlotDTO]
 }

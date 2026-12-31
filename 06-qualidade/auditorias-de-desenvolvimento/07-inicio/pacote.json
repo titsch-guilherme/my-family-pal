@@ -181,7 +181,7 @@
     "ROTEIRO": "1964b1bb8b1a2b7f",
     "TEXTO:diary.consumedOf": "0450ad0150ad6134",
     "TEXTO:diary.daySummary": "8d78ad047e6b3765",
-    "TEXTO:diary.macroOf": "d7e85d46fcc67b0f",
+    "TEXTO:diary.macroOf": "e818bd300d4f0f68",
     "TEXTO:menu.guide.doneStep": "a399f87c747cf686",
     "TEXTO:nutrition.carbs": "be4223a98860cbfb",
     "TEXTO:nutrition.fat": "7596c97f54f98cb8",
@@ -199,7 +199,9 @@
     "TEXTO:targets.emptyTitle": "602d53d407d81edc",
     "TEXTO:targets.lastChange": "8405dd2e87facde4",
     "TEXTO:calendar.title": "ecd09b2703f8d09f",
-    "TEXTO:tasks.title": "39117743065a10c0"
+    "TEXTO:tasks.title": "39117743065a10c0",
+    "TEXTO:home.noticeMcpRequest": "f7463066482cd2be",
+    "TEXTO:home.noticeMcpRequestAction": "64ea09b30f29ca0c"
   },
   "mudancas": [
     {
@@ -255,6 +257,33 @@
       "sha": "fa7a2b995e",
       "de": "4d467ce7a8cdcc4f",
       "para": "d7e85d46fcc67b0f"
+    },
+    {
+      "item": "TEXTO:diary.macroOf",
+      "classe": "mecanica",
+      "ref": "DIV-2137",
+      "em": "2026-12-28T06:50:21",
+      "sha": "ecc65e70a4",
+      "de": "d7e85d46fcc67b0f",
+      "para": "e818bd300d4f0f68"
+    },
+    {
+      "item": "TEXTO:home.noticeMcpRequest",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:46:07",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "f7463066482cd2be"
+    },
+    {
+      "item": "TEXTO:home.noticeMcpRequestAction",
+      "classe": "decisao",
+      "ref": "DEC-2459",
+      "em": "2026-12-28T16:46:09",
+      "sha": "3066b8d9f",
+      "de": "",
+      "para": "64ea09b30f29ca0c"
     }
   ]
 }

@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-TREINO-007
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-TREINO-007 Registrar sessão de treino realizada
@@ -34,7 +34,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDeleted.v1.json` | `37fb3402e792b0b3` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionUpdated.v1.json` | `c4d23a7fcf1f6865` | E2 |
 | Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E3 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E3 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E18 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E3 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E3 |
@@ -65,43 +65,45 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Registrar sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
-| C01 Registrar sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C01 Registrar sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Registrar sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E17 | passou |
+| C01 Registrar sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E16 | passou |
 | C02 Sessão com ajustes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
-| C02 Sessão com ajustes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C02 Sessão com ajustes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 Sessão com ajustes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E17 | passou |
+| C02 Sessão com ajustes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E16 | passou |
 | C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
-| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
-| C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C01 Registrar sessão | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C02 Sessão com ajustes | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C03 Dependente com conta vinculada | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C01 Registrar sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C02 Sessão com ajustes | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C03 Dependente com conta vinculada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E17 | passou |
+| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E16 | passou |
+| C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C01 Registrar sessão | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Sessão com ajustes | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C03 Dependente com conta vinculada | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C01 Registrar sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C01 Registrar sessão | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E15 | passou |
+| C02 Sessão com ajustes | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C03 Dependente com conta vinculada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
 | C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E12 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E14 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E16 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E16 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E18 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E15 | passou |
 | C05 Registro rápido de um dia anterior | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
-| C05 Registro rápido de um dia anterior | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C05 Registro rápido de um dia anterior | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C05 Registro rápido de um dia anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
-| C05 Registro rápido de um dia anterior | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C05 Registro rápido de um dia anterior | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C05 Registro rápido de um dia anterior | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C05 Registro rápido de um dia anterior | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C05 Registro rápido de um dia anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E16 | passou |
+| C05 Registro rápido de um dia anterior | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C05 Registro rápido de um dia anterior | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E18 | passou |
 | C06 Treino em andamento | sau | N/A | N/A — sem camada do serviço na tabela de casos: a tela esconde a ação | — | — | — |
-| C06 Treino em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C06 Treino em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C06 Treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
-| C06 Treino em andamento | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C06 Treino em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino007RegistroRapidoTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C06 Treino em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E17 | passou |
+| C06 Treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E16 | passou |
+| C06 Treino em andamento | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007QuickLogTests.swift` | Local (swift test, macOS) | E18 | passou |
 
 ## 2. Execuções
 
@@ -123,6 +125,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-23 | `7b18ad13` | Local Linux (Vitest; capturas no Chromium) | passou | PR titsch-guilherme/my-family-pal#424; web-app: workouts 281 testes e as capturas da tela de planos |
 | E13 | 2026-12-24 | `650171fd2` | Local macOS: JVM (Gradle), Roborazzi, Maestro simulado e jornadas do Android contra dev (emulador de referência) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561); Android: 798 testes do módulo 03, 2 fluxos simulados e as jornadas do 03 |
 | E14 | 2026-12-26 | `f5b6b904e` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 911](https://github.com/titsch-guilherme/my-family-pal/pull/911), branch `claude/registrar-feito-ios`; app-ios workouts 332 testes e 256 capturas da tela de treinos, 3 de "registrado" aceitas na DEC-2112 |
+| E15 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
+| E16 | 2026-12-30 | `610699a451` | Local (Vitest e capturas no Chromium) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: web-app: workouts 506, goals 180, ui-web 138, sem falha; capturas refeitas em `2cde7b2646` e, na tela `treinos-plano-visao-geral`, em `fc0be0b754`, em 97% ou mais; o código dessas telas não mudou até `610699a451` |
+| E17 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: 1.219 testes, sem falha; capturas refeitas no PR 1008 |
+| E18 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha; capturas refeitas neste PR |
 
 ## 3. RNF verificados junto
 
@@ -159,6 +165,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V22 | 2026-12-25 | só and: Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em and, ios, web | — | C01: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C02: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C03: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C04: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C05: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C06: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa | E13 |
 | V23 | 2026-12-25 | só web: Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` falta em ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em ios, web | — | C01: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C02: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C03: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C04: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C05: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C06: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa | E12 |
 | V24 | 2026-12-25 | só ios: Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` falta em ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em ios | — | C01: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C02: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C03: os contratos só aumentaram o limite da duração de uma série (7.200 para 21.600 s), que este cenário não usa; C04: cenário ainda sem código no iPhone, entra com o PR da plataforma; C05: cenário ainda sem código no iPhone, entra com o PR da plataforma; C06: cenário ainda sem código no iPhone, entra com o PR da plataforma | E3 |
+| V25 | 2026-12-30 | só web: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03, C04, C05, C06 | — | E16 |
+| V26 | 2026-12-30 | só and: Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E17 |
+| V27 | 2026-12-30 | só ios: Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01, C02, C03, C04, C05, C06 | — | E18 |
 
 ## 5. Critérios retirados
 

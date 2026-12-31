@@ -2111,10 +2111,12 @@
       ],
       "descricao": "Exercício sem grupo muscular fora do mapa do resumo",
       "plataformas": [
+        "and",
         "ios"
       ],
       "como_chegar": "Treino livre só com um exercício da família sem grupo muscular (\"Corrida na areia\"), uma série feita, concluir: ele aparece na lista de exercícios e o mapa fica sem cor",
       "so_evidencia": [
+        "and",
         "ios"
       ]
     },

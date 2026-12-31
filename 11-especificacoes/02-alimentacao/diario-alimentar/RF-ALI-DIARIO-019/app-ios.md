@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-019
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: cee30756068c46eb
-atualizado: 2026-12-27
+base: 01ea779164f56792
+atualizado: 2026-12-28
 ---
 
 # RF-ALI-DIARIO-019 · app-ios — Ajustar os ingredientes ao registrar
@@ -235,6 +235,18 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Diario: `.sx-oth__list`: margin 0 · padding 0
 - Diario: `.sx-oth__list li`: gap 12px · min-height 52px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-receita-flexivel` | AdicionarAlimento `receitaFlexivel` | compact | — |
+| `diario-registrar-planejado` | Diario `registrarPlanejado` | compact | — |
+| `diario-registrar-flexivel` | Diario `registrarFlexivel` | compact | — |
+| `diario-registrar-outros` | Diario `registrarOutros` | compact | — |
+| `diario-registrar-sem-ingrediente` | Diario `registrarSemIngrediente` | compact | — |
+| `diario-ingredientes-sem-um` | Diario `ingredientesSemUm` | compact | — |
+| `diario-editar-flexivel` | Diario `editarFlexivel` | compact | — |
+
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -297,7 +309,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-019.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-DIARIO-019 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-DIARIO-019.md](../../../../06-qualidade/validacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-019.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-DIARIO-019 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -321,11 +333,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Tirar um ingrediente do alimento composto` | `885b77f1984bb9dc` |
 | Cenário | `Tirar um ingrediente que não usei` | `764c51a83ef2ce10` |
 | RN | `RN-ALI-DIARIO-022` | `84bcf6d523db66aa` |
-| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `3cbc3a0d4493ae13` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `c17dafe5f69ea487` |
-| Tela | `alimentacao/AdicionarAlimento` | `01ad1d85fefadbb8` |
-| Tela | `alimentacao/Diario` | `ee4b1fd8e06a7207` |
+| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `6464318303d48be8` |
+| Tela | `alimentacao/AdicionarAlimento` | `216634d5e7230575` |
+| Tela | `alimentacao/Diario` | `9decb56a4fdb4ef8` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -367,3 +379,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-27 | criada | gerada a partir do RF aprovado |
+| 2026-12-28 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (3cbc3a0d→ddd1516d); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (48ccb430→415ce96b); Contrato `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` (c17dafe5→64643183); Tela `alimentacao/AdicionarAlimento` (01ad1d85→216634d5); Tela `alimentacao/Diario` (ee4b1fd8→9decb56a) |

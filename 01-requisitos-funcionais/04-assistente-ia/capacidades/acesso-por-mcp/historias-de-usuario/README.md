@@ -89,9 +89,11 @@ Cenário: Sem login
   Quando um cliente chama o servidor sem token
   Então recebe 401 com o endereço dos metadados de autorização
 
-Cenário: Cliente fora da lista
-  Quando um cliente de IA que não está na lista aceita tenta se autorizar
-  Então a autorização é recusada e nenhum acesso é criado
+Cenário: Qualquer cliente de IA
+  Dado um cliente de IA que nunca se conectou ao My Family Pal
+  Quando "Guilherme" adiciona o endereço a ele
+  Então o cliente se cadastra sozinho e abre o mesmo login
+  E depois do login ele funciona como "Guilherme", com o pedido de permissão no app (RF-IA-MCP-010)
 
 Cenário: Token de outro lugar
   Quando um cliente apresenta um token do backoffice ou do próprio app
@@ -121,7 +123,7 @@ Cenário: Conta de e-mail e senha
 | C02 Endereço à mão no app | — | and, ios, web | and, ios, web | — | — |
 | C03 Quem não foi liberado não vê a opção | — | and, ios, web | — | and, ios, web | — |
 | C04 Sem login | — | mcp-mem | — | mcp-mem | — |
-| C05 Cliente fora da lista | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C05 Qualquer cliente de IA | mcp-mem | mcp-mem | — | mcp-mem | — |
 | C06 Token de outro lugar | mcp-mem | mcp-mem | — | mcp-mem | — |
 | C07 O token do cliente não abre o resto | — | id-fam | — | mcp-mem | teste negativo de autorização, também em dev |
 | C08 O token não leva dados pessoais | id-fam | — | — | mcp-mem | token do cliente de teste, na conexão e depois de renovado |
@@ -416,3 +418,61 @@ Cenário: Prod não tem a entrada de teste
 | C02 Só conta de teste | id-fam | id-fam | — | mcp-mem | — |
 | C03 Pessoa de verdade não entra pelo cliente de teste | id-fam, mcp-mem | mcp-mem | — | — | fora do E2E: precisaria de uma conta real |
 | C04 Prod não tem a entrada de teste | infra | id-fam | — | — | conferido no `synth` e na fumaça de prod |
+
+### RF-IA-MCP-010 — Permitir cada cliente de IA na primeira conexão
+
+**Como** membro liberado, **quero** confirmar no app cada cliente de IA novo, sem que a primeira conexão trave, **para** que um cliente que eu não reconheço não continue com o meu acesso.
+
+- Origem: pedido (2026-12-28): "não vamos limitar qual client de IA ele pode usar"; confirmação por cliente, aviso no Início e período de acesso liberado pedidos no mesmo dia (DEC-2459). Regras: `RN-IA-MCP-013`, `RN-INI-RESUMO-002`, `RN-INI-RESUMO-010`. Telas: `ConexaoMcp` e `InicioPainel` (pilha de avisos).
+
+```gherkin
+Cenário: Primeira conexão sem atrito
+  Dado que "Guilherme" entrou com a conta dele num cliente de IA que ainda não permitiu
+  Quando esse cliente chama uma ferramenta pela primeira vez
+  Então a chamada funciona
+  E a tela do MCP mostra o pedido, com o nome, o site, a hora e até quando ele funciona sem permissão
+
+Cenário: Aviso no Início
+  Dado um pedido em espera
+  Quando "Guilherme" abre o Início
+  Então o primeiro aviso da pilha diz que o cliente está usando a conta dele
+  E "Ver pedido" abre a tela do MCP
+
+Cenário: Período terminado
+  Dado que passaram 24 horas do login e "Guilherme" não respondeu
+  Quando o cliente chama qualquer ferramenta
+  Então recebe "client_approval_required" com o caminho da tela no app, e nada é lido nem alterado
+  E entrar de novo por esse cliente não abre outro período
+
+Cenário: Permitir
+  Dado um pedido em espera
+  Quando "Guilherme" toca em "Permitir"
+  Então o cliente segue funcionando, sem novo login
+  E aparece em "Apps conectados"
+
+Cenário: Recusar
+  Dado um pedido em espera
+  Quando "Guilherme" toca em "Recusar"
+  Então o pedido some, a conexão é encerrada e a chamada seguinte é recusada, mesmo dentro do período
+
+Cenário: Só na primeira vez
+  Dado que "Guilherme" já permitiu um cliente
+  Quando ele entra de novo por esse mesmo cliente
+  Então o cliente funciona sem outro pedido
+
+Cenário: Pedido vencido
+  Dado um pedido parado há mais de 7 dias, sem resposta
+  Então ele não aparece mais na tela nem no Início, e a conexão está encerrada
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Primeira conexão sem atrito | id-fam | mcp-mem, and, ios, web | and, ios, web | mcp-mem |
+| C02 Aviso no Início | — | and, ios, web | and, ios, web | web |
+| C03 Período terminado | id-fam | mcp-mem, and, ios, web | and, ios, web | — |
+| C04 Permitir | id-fam | and, ios, web | — | mcp-mem, web |
+| C05 Recusar | id-fam | and, ios, web | — | mcp-mem, web |
+| C06 Só na primeira vez | id-fam | — | — | mcp-mem |
+| C07 Pedido vencido | id-fam | — | — | — |

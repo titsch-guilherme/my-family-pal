@@ -28,7 +28,9 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.MemberRole
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
@@ -122,6 +124,48 @@ class FamilyScreenContentTest {
         assertTrue(send.getStringExtra(Intent.EXTRA_TEXT)!!.contains("https://dev.my-family-pal.com/invite/"))
         // Nada além da folha foi aberto (nenhum e-mail ou SMS enviado pelo app).
         assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+    }
+
+    // ---------------------------------------------------------------- Profile: a failure that passes (DIV-2490)
+
+    /** The seed family whose profile reads answer [error] while there is one. */
+    private class FailingProfile(private val inner: FamilyGateway) : FamilyGateway by inner {
+        var error: MfpError? = null
+        override suspend fun getMemberProfile(familyId: String, memberId: String) =
+            error?.let { MfpResult.Failure(it) } ?: inner.getMemberProfile(familyId, memberId)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C03 a falha passageira ao abrir o perfil oferece nova tentativa, sem dizer que o membro nao existe`() {
+        val w = World()
+        val gateway = FailingProfile(w.gateway).apply { error = MfpError.Server(429) }
+        show { MemberRoute("m-lia1", MemberViewModel(FamilyUseCases(gateway), w.session, w.data)) }
+        exists("Não foi possível carregar os membros")
+        absent("Membro não encontrado")
+        gateway.error = null
+        compose.onNodeWithText("Tentar de novo").performClick()
+        compose.waitForIdle()
+        exists("Lia", substring = true)
+        absent("Não foi possível carregar os membros")
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C03 a falha passageira na releitura deixa o perfil na tela, e so a recusa diz nao encontrado`() {
+        val w = World()
+        val gateway = FailingProfile(w.gateway)
+        val vm = MemberViewModel(FamilyUseCases(gateway), w.session, w.data)
+        show { MemberRoute("m-lia1", vm) }
+        gateway.error = MfpError.Server(500)
+        compose.runOnIdle { vm.refresh() }
+        compose.waitForIdle()
+        exists("Lia", substring = true)
+        exists("Não foi possível atualizar, mostrando dados de", substring = true)
+        absent("Membro não encontrado")
+        gateway.error = MfpError.NotFound("member-not-found")
+        compose.runOnIdle { vm.refresh() }
+        compose.waitForIdle()
+        exists("Membro não encontrado")
+        absent("Tentar de novo")
     }
 
     // ---------------------------------------------------------------- Família: o que o papel Membro não vê

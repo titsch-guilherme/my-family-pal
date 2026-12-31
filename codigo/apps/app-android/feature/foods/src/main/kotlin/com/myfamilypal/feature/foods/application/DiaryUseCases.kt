@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.application
 
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -7,6 +8,7 @@ import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
@@ -44,9 +46,17 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
     suspend fun day(context: FoodsContext, memberId: String, date: LocalDate): MfpResult<FoodDiary> = gateway.getFoodDiary(context.familyId, memberId, date)
     suspend fun favorites(context: FoodsContext, memberId: String) = gateway.listRecentAndFavoriteItems(context.familyId, memberId)
     suspend fun log(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>) = gateway.logFood(context.familyId, memberId, date, meal, items)
-    suspend fun logPlanned(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?) =
-        gateway.logPlannedMeal(context.familyId, memberId, date, meal, servings, replacement)
-    suspend fun update(context: FoodsContext, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) = gateway.updateDiaryEntry(context.familyId, entryId, meal, measureId, quantity)
+    /** "Desfazer" of a removal: when the recipe no longer has an ingredient that was changed, the dish comes back as the recipe is now. */
+    suspend fun relog(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, item: LogItem): MfpResult<LogResult> {
+        val done = log(context, memberId, date, meal, listOf(item))
+        val gone = ((done as? MfpResult.Failure)?.error as? MfpError.Validation)?.code == "ingredient-not-in-dish"
+        return asRecipe(item)?.takeIf { gone }?.let { log(context, memberId, date, meal, listOf(it)) } ?: done
+    }
+
+    suspend fun logPlanned(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?, ingredientAmounts: List<IngredientAmount> = emptyList()) =
+        gateway.logPlannedMeal(context.familyId, memberId, date, meal, servings, replacement, ingredientAmounts)
+    suspend fun update(context: FoodsContext, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount> = emptyList()) =
+        gateway.updateDiaryEntry(context.familyId, entryId, meal, measureId, quantity, ingredientAmounts)
     suspend fun remove(context: FoodsContext, entryId: String) = gateway.deleteDiaryEntry(context.familyId, entryId)
     suspend fun copy(context: FoodsContext, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult> =
         gateway.copyDiaryMeal(context.familyId, memberId, fromDate, fromMeal, toDate, toMeal)
@@ -55,12 +65,25 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
         gateway.setFavoriteItem(context.familyId, memberId, if (entry.kind == EntryKind.Food) ItemKind.Food else ItemKind.Recipe, entry.sourceId.orEmpty(), favorite)
 
     companion object {
-        /** The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-102). */
-        fun relogItem(e: DiaryEntry): LogItem? = when {
-            e.kind == EntryKind.Quick -> LogItem.Quick(e.values, e.name)
-            e.sourceId == null -> null
-            e.kind == EntryKind.Food -> LogItem.Food(e.sourceId, e.measureId, e.quantity)
-            else -> LogItem.Recipe(e.sourceId, e.quantity ?: 1.0)
+        /**
+         * The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-102), with what
+         * was changed in the ingredients (RF-ALI-DIARIO-018 C07).
+         */
+        fun relogItem(e: DiaryEntry): LogItem? {
+            val changed = e.ingredients.orEmpty().filter { it.changed }.map { IngredientAmount(it.foodId, it.amount) }
+            return when {
+                e.kind == EntryKind.Quick -> LogItem.Quick(e.values, e.name)
+                e.sourceId == null -> null
+                e.kind == EntryKind.Food -> LogItem.Food(e.sourceId, e.measureId, e.quantity, changed)
+                else -> LogItem.Recipe(e.sourceId, e.quantity ?: 1.0, changed)
+            }
+        }
+
+        /** The same item with the ingredients as the recipe has them. */
+        private fun asRecipe(item: LogItem): LogItem? = when (item) {
+            is LogItem.Food -> item.copy(ingredientAmounts = emptyList()).takeIf { item.ingredientAmounts.isNotEmpty() }
+            is LogItem.Recipe -> item.copy(ingredientAmounts = emptyList()).takeIf { item.ingredientAmounts.isNotEmpty() }
+            is LogItem.Quick -> null
         }
     }
 }

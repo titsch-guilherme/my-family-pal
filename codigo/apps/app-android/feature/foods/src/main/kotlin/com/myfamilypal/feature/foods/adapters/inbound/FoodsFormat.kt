@@ -74,6 +74,9 @@ internal object FoodsFormat {
 
     fun lower(text: String) = text.lowercase(locale())
 
+    /** A food in the middle of a sentence: "creme de leite". Only the first letter, the only one that may not be of a name. */
+    fun lowerFirst(name: String) = name.replaceFirstChar { it.lowercase(locale()) }
+
     /** "unidade", "copo": the measure's own name, else the kind's name in lower case. */
     fun measureName(res: Resources, m: Measure) = m.name ?: measureKindName(res, m.kind)
 

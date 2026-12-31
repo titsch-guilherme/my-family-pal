@@ -3,7 +3,7 @@ id: HU-ALI-DIARIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # historias-de-usuario — diario-alimentar
@@ -233,7 +233,7 @@ Cenário: A receita muda depois
 
 **Como** membro, **quero** registrar o que estava no cardápio conferindo item por item, **para** registrar a refeição da família sem procurar cada receita e sem levar o que não comi.
 
-- Origem: derivado do cardápio único da família (`RF-ALI-CARDAPIO-011`); não existe no Lifesum, que não planeja para a família. Folha com os itens e "Registrar tudo", troca de um item (decidido em 2026-12-16, DEC-526, feedbacks ALI-07 e ALI-08). Regras: `RN-ALI-DIARIO-007`, `RN-ALI-DIARIO-020`; `RN-ALI-CARDAPIO-004`.
+- Origem: derivado do cardápio único da família (`RF-ALI-CARDAPIO-011`); não existe no Lifesum, que não planeja para a família. Folha com os itens e "Registrar tudo", troca de um item (decidido em 2026-12-16, DEC-526, feedbacks ALI-07 e ALI-08). Regras: `RN-ALI-DIARIO-007`, `RN-ALI-DIARIO-012`, `RN-ALI-DIARIO-020`; `RN-ALI-CARDAPIO-004`.
 
 ```gherkin
 Cenário: Comi o planejado
@@ -272,6 +272,15 @@ Cenário: Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)
   E as outras refeições planejadas, ainda sem registro, continuam mostrando
   Quando ele remove a sopa, o único registro do jantar
   Então "Comi o planejado" volta a aparecer no jantar
+
+Cenário: Item com restrição (decidido em 2026-12-28, DEC-2544)
+  Dado que "Guilherme" é intolerante à lactose e abriu a folha "Registrar jantar" com dois itens
+  E trocou a "Omelete de legumes" por "Strogonoff leve de frango", marcado com leite
+  Quando toca em "Registrar tudo"
+  Então vê o aviso "Atenção a 1 item", com o strogonoff e o motivo, e nada foi registrado ainda
+  Quando toca em "Registrar"
+  Então o jantar ganha os dois itens
+  E o mesmo aviso aparece quando o item em conflito já veio do cardápio, sem troca
 ```
 
 **Casos de teste**
@@ -284,6 +293,7 @@ Cenário: Refeição que já tem registro (decidido em 2026-12-27, DEC-2363)
 | C04 Membro sem meta | ali | — | — | and, ios, web |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | — | and, ios, web | and, ios, web |
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | and, ios, web | — | — | and, ios, web |
+| C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | and, ios, web | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 
@@ -599,7 +609,7 @@ Cenário: Sem meta de calorias
 
 **Como** membro, **quero** escolher vários alimentos e registrar todos juntos, **para** montar uma refeição com menos toques.
 
-- Origem: referência Lifesum (contador de itens escolhidos na busca, ao lado de recentes e favoritos). Regras: `RN-ALI-DIARIO-018`.
+- Origem: referência Lifesum (contador de itens escolhidos na busca, ao lado de recentes e favoritos). Regras: `RN-ALI-DIARIO-012`, `RN-ALI-DIARIO-018`.
 
 ```gherkin
 Cenário: Juntar e registrar
@@ -613,6 +623,21 @@ Cenário: Desistir
   Dado que há 2 itens escolhidos
   Quando "Marina" volta ao diário sem registrar
   Então o app pergunta "Descartar 2 itens escolhidos?"
+
+Cenário: Itens com restrição (decidido em 2026-12-28, DEC-2544)
+  Dado que "Guilherme" é intolerante à lactose
+  E escolheu "Iogurte natural integral" e a receita "Frango ao curry com arroz", marcados com leite, e "Granola", sem conflito
+  Quando toca em "Registrar 3 itens"
+  Então vê um aviso só, "Atenção a 2 itens", com o iogurte e o frango e o motivo de cada um
+  E nada foi registrado ainda
+  Quando toca em "Registrar"
+  Então os 3 itens entram na refeição
+
+Cenário: Cancelar o aviso (decidido em 2026-12-28, DEC-2544)
+  Dado o aviso "Atenção a 2 itens" aberto
+  Quando "Guilherme" toca em "Cancelar"
+  Então nada é registrado
+  E os 3 itens continuam escolhidos, com as mesmas quantidades
 ```
 
 **Casos de teste**
@@ -621,6 +646,8 @@ Cenário: Desistir
 |---|---|---|---|---|
 | C01 Juntar e registrar | ali | — | and, ios, web | and, ios, web |
 | C02 Desistir | ali | — | — | and, ios, web |
+| C03 Itens com restrição (decidido em 2026-12-28, DEC-2544) | and, ios, web | — | and, ios, web | and, ios, web |
+| C04 Cancelar o aviso (decidido em 2026-12-28, DEC-2544) | — | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-DIARIO-018 — Ver no diário os ingredientes de cada prato
 

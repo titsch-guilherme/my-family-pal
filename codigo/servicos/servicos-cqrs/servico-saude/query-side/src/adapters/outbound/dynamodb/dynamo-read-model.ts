@@ -1,7 +1,8 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { deleteFamilyDirectory, putFamilyDirectory } from '@mfp/service-kit/family-directory';
 import { SESSION_HEADER, type AnyDoc, type DocKind, type DocMap, type FamilyDirectory, type SessionHeader } from '../../../domain/model.ts';
 import type { Reveal } from '../../../domain/reveal.ts';
-import { DirectoryConflictError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 const pk = (familyId: string) => `FAMILY#${familyId}`;
@@ -103,24 +104,13 @@ export class DynamoReadModel implements ReadModelRepository {
   }
 
   async putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined): Promise<void> {
-    try {
-      await this.#client.send(
-        new PutCommand({
-          TableName: this.#table,
-          Item: { PK: pk(directory.familyId), SK: 'DIRECTORY', entity: 'Directory', ...directory, directoryVersion: (expectedVersion ?? 0) + 1 },
-          ...(expectedVersion === undefined
-            ? { ConditionExpression: 'attribute_not_exists(PK)' }
-            : { ConditionExpression: 'directoryVersion = :v', ExpressionAttributeValues: { ':v': expectedVersion } }),
-        }),
-      );
-    } catch (error) {
-      if (conditionFailed(error)) throw new DirectoryConflictError();
-      throw error;
-    }
+    const outcome = await putFamilyDirectory(this.#client, this.#table, pk(directory.familyId), { ...directory }, expectedVersion);
+    if (outcome === 'conflict') throw new DirectoryConflictError();
+    if (outcome === 'deleted') throw new FamilyDeletedError();
   }
 
   async deleteDirectory(familyId: string): Promise<void> {
-    await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: { PK: pk(familyId), SK: 'DIRECTORY' } }));
+    await deleteFamilyDirectory(this.#client, this.#table, pk(familyId));
   }
 
   async putReveal(reveal: Reveal) {

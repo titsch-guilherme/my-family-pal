@@ -126,6 +126,16 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Lia"
     direction: UP
+# No iPhone a rolagem pode parar com o nome ainda atrás do cabeçalho: leva o nome para longe dele antes do toque.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Lia"
+          direction: UP
+          centerElement: true
+      - waitForAnimationToEnd
 - tapOn: "Lia"
 - extendedWaitUntil:
     visible: "Diário d[ao] Lia.*"

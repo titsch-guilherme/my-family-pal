@@ -17,7 +17,7 @@ import com.myfamilypal.feature.menu.domain.PreviewDay
 import com.myfamilypal.feature.menu.domain.Slot
 import java.time.LocalDate
 
-/** Use cases of the menu screens (RF-ALI-CARDAPIO-001 to -018, RF-ALI-RESTRICAO-004) over the [MenuGateway] port. */
+/** Use cases of the menu screens (RF-ALI-CARDAPIO-001 to -020, RF-ALI-RESTRICAO-004) over the [MenuGateway] port. */
 class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlans, private val clock: MenuClock) {
     fun today(): LocalDate = clock.today()
 
@@ -44,6 +44,8 @@ class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlan
 
     suspend fun approve(ctx: MenuContext, menuId: String) = gateway.approveMenu(ctx.familyId, menuId)
     suspend fun dismissWarnings(ctx: MenuContext, menuId: String, warnings: List<String>) = gateway.dismissWarnings(ctx.familyId, menuId, warnings)
+    suspend fun clearDay(ctx: MenuContext, menuId: String, date: LocalDate) = gateway.clearDay(ctx.familyId, menuId, date)
+    suspend fun discardMenu(ctx: MenuContext, menuId: String) = gateway.discardMenu(ctx.familyId, menuId)
     suspend fun duplicateWeek(ctx: MenuContext, source: LocalDate, target: LocalDate, replaceExisting: Boolean) =
         gateway.duplicateWeek(ctx.familyId, source, target, replaceExisting)
     suspend fun recipes(ctx: MenuContext) = gateway.listRecipes(ctx.familyId)
@@ -68,6 +70,9 @@ class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlan
     suspend fun saveMeal(ctx: MenuContext, menuId: String, change: MealChange) = gateway.updateMeal(ctx.familyId, menuId, change)
 
     suspend fun clearMeal(ctx: MenuContext, menuId: String, meal: MenuMeal) = gateway.updateMeal(ctx.familyId, menuId, MealChange(Slot(meal.date, meal.meal)))
+
+    /** A meal without a dish gets one (RF-ALI-CARDAPIO-019 C03). */
+    suspend fun chooseMeal(ctx: MenuContext, menuId: String, slot: Slot, recipeId: String) = gateway.updateMeal(ctx.familyId, menuId, MealChange(slot, recipeId))
 
     suspend fun repeatMeal(ctx: MenuContext, menuId: String, meal: MenuMeal, dates: List<LocalDate>, target: Meal) =
         gateway.duplicateMeal(ctx.familyId, menuId, Slot(meal.date, meal.meal), dates.map { Slot(it, target) })

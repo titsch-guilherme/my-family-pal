@@ -25,12 +25,17 @@ import UIKit
 
     // MARK: Montagem
 
-    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false) async throws {
+    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false, rolarAte altura: [Captura.Tamanho: CGFloat]? = nil) async throws {
         let mostrar = aviso(notice, undo: undo)
-        try await Captura.gravar(id, moldura: .destino, secao: 0) {
+        try await Captura.gravar(id, moldura: .destino, secao: 0, rolarAteAltura: altura) {
             let _ = mostrar()
             DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
         }
+    }
+
+    /// The middle of the n-th ingredient of the lunch, in the day still at the top: each line has 23.5 pt.
+    private func ingredienteDoAlmoco(_ n: CGFloat) -> [Captura.Tamanho: CGFloat] {
+        ([.compact: 1196, .medium: 1237.5, .expanded: 887, .large: 887] as [Captura.Tamanho: CGFloat]).mapValues { $0 + 23.5 * n }
     }
 
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {
@@ -117,6 +122,60 @@ import UIKit
         let m = await FoodsWorld().diary()
         let plan = try #require(m.d.plannedMeals.first)
         try await dia("diario-registrar-planejado", m, sheet: .planned(PlannedLog(diary: m, meal: plan.meal, plans: m.d.plannedMeals.filter { $0.meal == plan.meal })))
+    }
+
+    /// The sheet of the planned lunch, with `edit` done to it (prototype Diario `registrarFlexivel` and the ones after it).
+    private func almoco(_ id: String, _ edit: (PlannedLog) throws -> Void = { _ in }) async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        try edit(log)
+        try await dia(id, m, sheet: .planned(log))
+    }
+
+    @Test("[RF-ALI-DIARIO-019] diario-registrar-flexivel")
+    func diarioRegistrarFlexivel() async throws { try await almoco("diario-registrar-flexivel") }
+
+    @Test("[RF-ALI-DIARIO-019] diario-registrar-outros")
+    func diarioRegistrarOutros() async throws { try await almoco("diario-registrar-outros") { $0.othersOpen = true } }
+
+    @Test("[RF-ALI-DIARIO-019] diario-registrar-sem-ingrediente")
+    func diarioRegistrarSemIngrediente() async throws {
+        try await almoco("diario-registrar-sem-ingrediente") { $0.othersOpen = true; try $0.change(Curry.cream, 0) }
+    }
+
+    @Test("[RF-ALI-DIARIO-018] diario-ingredientes")
+    func diarioIngredientes() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        #expect(await log.logAll())
+        try await dia("diario-ingredientes", m, rolarAte: ingredienteDoAlmoco(1))   // "Peito de frango"
+    }
+
+    @Test("[RF-ALI-DIARIO-018] C02 diario-ingredientes-abertos")
+    func diarioIngredientesAbertos() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        #expect(await log.logAll())
+        try await Captura.gravar("diario-ingredientes-abertos", moldura: .destino, secao: 0, rolarAteAltura: ingredienteDoAlmoco(5)) {   // "Cebola"
+            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in })
+                .environment(\.mfpIngredientsOpen, true)
+        }
+    }
+
+    @Test("[RF-ALI-DIARIO-019] diario-ingredientes-sem-um")
+    func diarioIngredientesSemUm() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        try log.change(Curry.cream, 0)
+        #expect(await log.logAll())
+        try await dia("diario-ingredientes-sem-um", m, rolarAte: ingredienteDoAlmoco(2))   // "Leite de coco"
+    }
+
+    @Test("[RF-ALI-DIARIO-019] diario-editar-flexivel")
+    func diarioEditarFlexivel() async throws {
+        let (_, m, log) = try await FoodsWorld.beforeLunch()
+        // Less rice than the menu has, so the bar says what the menu had, as in the prototype.
+        try log.change(Curry.rice, 60)
+        #expect(await log.logAll())
+        let e = try #require(m.d.entries(of: .lunch).first), day = try #require(m.day)
+        await m.startEdit(e)
+        try await gravar("diario-editar-flexivel") { EditEntryPage(model: m, entry: e, who: DiaryFmt.who(day, e), close: {}) }
     }
 
     @Test("[RF-ALI-DIARIO-006] diario-trocar-item")
@@ -289,10 +348,19 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-005] adicionar-alimento-receita")
     func adicionarReceita() async throws {
-        let m = await FoodsWorld().add(meal: .afternoonSnack, recipe: "receita-frango-ao-curry-com-arroz")
+        let m = await FoodsWorld(edit: { $0.nothingFlexible = true }).add(meal: .afternoonSnack, recipe: "receita-frango-ao-curry-com-arroz")
         let c = try #require(m.opening)
         m.opening = nil
         try await adicionar("adicionar-alimento-receita", m, sheet: .detail(c, confirm: false))
+    }
+
+    /// The ingredients follow the recipe as it comes, with a bar for each flexible one.
+    @Test("[RF-ALI-DIARIO-019] C02 adicionar-alimento-receita-flexivel")
+    func adicionarReceitaFlexivel() async throws {
+        let m = await FoodsWorld().add(meal: .afternoonSnack, recipe: "receita-frango-ao-curry-com-arroz")
+        let c = try #require(m.opening)
+        m.opening = nil
+        try await adicionar("adicionar-alimento-receita-flexivel", m, sheet: .detail(c, confirm: false))
     }
 
     @Test("[RF-ALI-RESTRICAO-005] adicionar-alimento-aviso")

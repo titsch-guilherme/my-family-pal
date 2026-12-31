@@ -158,7 +158,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
         try await mapped { try await client.queryHealth(path, params) }
     }
 
-    /// A query of the family, or of the account, waits for the version this run wrote of it.
+    /// A query of the family waits for the version this run wrote of it.
     private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String) async throws -> T {
         try await mapped {
             try await client.written.read(aggregateId) { [client] minVersion in
@@ -245,10 +245,8 @@ public actor HTTPGoalsGateway: GoalsGateway {
     // MARK: Contexto da família
 
     public func viewer() async throws -> HealthViewer {
-        let first: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
-        // Whose account it is comes in the first read. If this run wrote that account (an invite just accepted), the read
-        // that counts waits for it (ADR-0078): the first one may still bring the previous family (DIV-2108).
-        let d = await client.written.minVersion(first.userId) == nil ? first : try await query(FamilyContracts.getMyContextPath, [:], of: first.userId)
+        // Right after "Criar família" or an accepted invite, a plain read could come without the family (DIV-2108, DIV-2346).
+        let d = try await mapped { try await client.myContext() }
         guard let f = d.family else { throw GoalsError.notFound }
         return HealthViewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "adult" ? .adult : .dependent, guardianOf: d.guardianOf ?? [])
     }

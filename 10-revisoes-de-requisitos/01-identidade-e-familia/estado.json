@@ -6150,6 +6150,62 @@
           "hash": "5534c35714317ecd",
           "hash_anterior": "047bb3ea92b4552a",
           "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2380"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos já aprovados, só com o destino do iPhone",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "4367935d8fae5c9e",
+          "hash_anterior": "5534c35714317ecd",
+          "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do iPhone); DIV-2137"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino é mecânico",
+          "divergencias": [
+            "DIV-1978"
+          ],
+          "hash": "61c3ccb2824ca6d7",
+          "hash_anterior": "4367935d8fae5c9e",
+          "feedback": "correção mecânica (DEC-054: destino é mecânico); DIV-1978"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino é mecânico",
+          "divergencias": [
+            "DIV-2474"
+          ],
+          "hash": "75524cf75daa8dd9",
+          "hash_anterior": "61c3ccb2824ca6d7",
+          "feedback": "correção mecânica (DEC-054: destino é mecânico); DIV-2474"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos já aprovados, só com o destino do iPhone",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "1550ba6bd5c135ff",
+          "hash_anterior": "61c3ccb2824ca6d7",
+          "feedback": "correção mecânica (DEC-054: textos já aprovados, só com o destino do iPhone); DIV-2137"
         }
       ],
       "decisao": "aprovado",
@@ -6157,7 +6213,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5534c35714317ecd"
+      "hash": "75524cf75daa8dd9"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

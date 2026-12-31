@@ -1,10 +1,11 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
 import type { AccessState, AnyDoc, DirectoryMember, DocKind, FamilyDirectory } from '../domain/model.ts';
 import { revealOf } from '../domain/reveal.ts';
-import { DirectoryConflictError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
-export type ProjectionOutcome = 'applied' | 'ignored';
+export type ProjectionOutcome = 'applied' | 'skipped' | 'ignored';
 
 const HEALTH = `mfp.${SERVICE_SLUG}.`;
 const FAMILY = 'mfp.family.';
@@ -101,7 +102,7 @@ const applyFamilyEvent = (directory: FamilyDirectory, name: string, data: Data, 
   const upsert = (patch: Partial<DirectoryMember>): FamilyDirectory => {
     const base: DirectoryMember = current ?? { memberId: memberId as string, kind: 'adult', role: null, userId: null, status: 'active', updatedAt: at };
     const next: DirectoryMember = { ...base, ...patch, updatedAt: at };
-    return { ...directory, members: [...directory.members.filter((m) => m.memberId !== memberId), next] };
+    return { ...directory, members: current ? directory.members.map((m) => (m === current ? next : m)) : [...directory.members, next] };
   };
   switch (name) {
     case 'MemberJoined': {
@@ -112,10 +113,10 @@ const applyFamilyEvent = (directory: FamilyDirectory, name: string, data: Data, 
     case 'AccountLinkedToMember': {
       const userId = str(data, 'userId') ?? null;
       // Another account starts clean; the same one, delivered again, keeps the block that came after it.
-      return current ? upsert({ userId, ...(current.userId === userId ? {} : { access: undefined }) }) : 'unchanged';
+      return current ? upsert({ userId, ...(current.userId === userId || !current.access ? {} : { access: undefined }) }) : 'unchanged';
     }
     case 'AccountUnlinkedFromMember':
-      return current ? upsert({ userId: null, access: undefined }) : 'unchanged';
+      return current ? upsert({ userId: null, ...(current.access ? { access: undefined } : {}) }) : 'unchanged';
     case 'DependentConvertedToAdult':
       return current ? upsert({ kind: 'adult', role: 'member', userId: str(data, 'userId') ?? current.userId }) : 'unchanged';
     case 'MemberRoleChanged':
@@ -146,7 +147,9 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
   };
 
   const resyncMemberKind = async (familyId: string, kind: DocKind, memberId: string) => {
-    const [current, stored] = await Promise.all([source.list(familyId, kind, memberId), read.list(familyId, kind, memberId)]);
+    // The copies first: one made by another delivery between the two reads would look like a document that is gone.
+    const stored = await read.list(familyId, kind, memberId);
+    const current = await source.list(familyId, kind, memberId);
     for (const doc of current) await read.putIfNewer(clean(doc));
     for (const doc of stored) if (!current.some((d) => d.id === doc.id)) await read.remove(familyId, kind, doc.id);
   };
@@ -166,17 +169,26 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
       await read.deleteDirectory(familyId);
       return 'applied';
     }
+    // The health profile leaves with the member (RN-SAU-PROGRESSO-011): its copy is removed from the read model, also when
+    // the family went with them (one transaction) and that event came first.
+    const memberId = str(data, 'memberId');
+    const forgetProfile = async () => {
+      if ((name === 'MemberRemoved' || name === 'MemberLeft') && memberId) await read.remove(familyId, 'PROFILE', memberId);
+    };
     for (let attempt = 1; ; attempt += 1) {
       const stored = await read.getDirectory(familyId);
       const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
+      const isKnown = isDeepStrictEqual(next, stored?.directory);
       try {
-        await read.putDirectory(next, stored?.version);
-        // The health profile leaves with the member (RN-SAU-PROGRESSO-011): its copy is removed from the read model.
-        const memberId = str(data, 'memberId');
-        if ((name === 'MemberRemoved' || name === 'MemberLeft') && memberId) await read.remove(familyId, 'PROFILE', memberId);
-        return 'applied';
+        if (!isKnown) await read.putDirectory(next, stored?.version);
+        await forgetProfile();
+        return isKnown ? 'skipped' : 'applied';
       } catch (error) {
+        if (error instanceof FamilyDeletedError) {
+          await forgetProfile();
+          return 'skipped';
+        }
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
       }
     }
