@@ -47,7 +47,7 @@ Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-
 | Template de PR | `.github/PULL_REQUEST_TEMPLATE/api-agente.md` (Definition of Done do componente; todo PR segue o template) |
 | Testado só localmente, com evidência no PR | execução local do agente e, quando mudar ferramentas ou prompts, a evidência da [avaliação do assistente](../../06-qualidade/avaliacao-do-assistente/README.md), anexada ao PR |
 | Ambiente local | ambiente local completo ([`codigo/ambiente-local`](../../codigo/ambiente-local/README.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)); sem `MODEL_ID`, o assistente local responde que está indisponível |
-| Inferência | Bedrock só dentro dos Estados Unidos: `us-east-1`, `us-east-2` e `us-west-2` (`DEC-1001`) |
+| Inferência | Bedrock só dentro dos Estados Unidos: `us-east-1`, `us-east-2` e `us-west-2` (`DEC-1001`). Na API da Anthropic (ADR-0095), `inference_geo: "us"` em toda chamada |
 
 ## URLs por ambiente
 

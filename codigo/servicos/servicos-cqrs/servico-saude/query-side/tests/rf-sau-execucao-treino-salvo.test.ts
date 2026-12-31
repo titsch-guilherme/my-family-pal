@@ -94,6 +94,23 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(await changesOf(swapped, { workout: edited, session: { startedAt: '2026-12-08T13:10:00.000+03:00' } })).toBeUndefined();
   });
 
+  it('[RF-SAU-EXECUCAO-017] C06 O treino mudou depois: vale a versão do treino, não o relógio do aparelho (DIV-2349)', async () => {
+    const h = await makeHarness();
+    const swapped = [SAME[0]!, sessionExercise(ONE_ARM, done(20))];
+    const ofVersion = (id: string, workoutVersion: number) => session(id, 'guilherme', WHEN, swapped, { workoutId: 'W1', workoutVersion });
+    const changes = async (sessionId: string) => (await h.ok<{ workoutChanges?: WorkoutChanges }>(PEOPLE.guilherme, 'GetWorkoutSessionSummary', { sessionId })).workoutChanges;
+    // The device behind: the workout saved before the start has a later hour than it, in the version the session copied.
+    await h.save(workout('W1', 'guilherme', 'Puxar 1', PLANNED, { updatedAt: LATER }), ofVersion('S1', 1));
+    expect(await changes('S1')).toBeDefined();
+    // The device ahead: the edit has an earlier hour than the start, and is a newer version.
+    await h.save(workout('W1', 'guilherme', 'Puxar 1', PLANNED, { updatedAt: '2026-12-08T09:00:00.000Z' }));
+    expect(await changes('S1')).toBeUndefined();
+    // What the apps compare: the version of the workout and the one the session in progress copied.
+    await h.save({ ...ofVersion('S2', 1), status: 'in_progress', finishedAt: null });
+    expect(await h.ok(PEOPLE.guilherme, 'GetWorkout', { workoutId: 'W1' })).toMatchObject({ version: 2 });
+    expect(await h.ok(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'guilherme' })).toMatchObject({ session: { workoutVersion: 1 } });
+  });
+
   it('[RF-SAU-EXECUCAO-017] C07 Treino livre', async () => {
     const free = { workoutId: null, workoutName: null };
     expect(await summaryOf(SAME, { session: free })).toMatchObject({ canSaveAsWorkout: true });

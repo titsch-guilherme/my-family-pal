@@ -360,6 +360,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".*registrad.*"
     timeout: 20000
+# No iPhone, o aviso do jantar, com "Desfazer", fica 10 s sobre o pé da tela, onde o "Adicionar" do almoço vai parar: espera
+# o aviso sair.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          notVisible: "Desfazer"
+          timeout: 15000
 - runFlow:
     file: ../../subflows/registrar-calorias-no-almoco.yaml
     env:

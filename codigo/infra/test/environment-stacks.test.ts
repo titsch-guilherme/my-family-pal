@@ -226,9 +226,27 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(JSON.stringify(reach[0]?.Resource)).toContain('/photos/*');
     // Off in prod (RN-IA-CONVERSA-024).
     expect(JSON.stringify(ofType(stack, 'AWS::Lambda::Function')).includes('"DEPENDENT_PHOTOS":"true"')).toBe(env === 'dev');
-    // The other wildcards of the function are the ones of the tracing and of the environment key.
+    // The other wildcards of the function are the ones of the tracing and of its identity for Anthropic, which has no resource.
     const wild = statements(stack).filter((s) => s.id.startsWith('ChatServiceRole') && JSON.stringify(s.Resource).includes('*'));
-    expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords']));
+    expect(new Set(wild.flatMap(actions))).toEqual(new Set(['s3:PutObject', 's3:GetObject', 's3:DeleteObject', 'xray:PutTraceSegments', 'xray:PutTelemetryRecords', ...(env === 'dev' ? ['sts:GetWebIdentityToken'] : [])]));
+  });
+
+  it.each(['alimentacao', 'saude', 'tarefas-e-calendario'])('svc-%s-data: the mark of a deleted family leaves the read table on its own (DIV-2347)', (service) => {
+    const tables = ofType(stacks.find((s) => s.name === `mfp-${env}-svc-${service}-data`)!, 'AWS::DynamoDB::GlobalTable').map(([, r]) => r.Properties as Record<string, unknown>);
+    expect(tables.find((t) => t['TableName'] === `mfp-${env}-${service}-read`)?.['TimeToLiveSpecification']).toEqual({ AttributeName: 'expiresAt', Enabled: true });
+  });
+
+  it('svc-alimentacao: only the command of the people publishes the early copy, and only the projector takes it (ADR-0094)', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!;
+    const publishers = statements(stack).filter((s) => actions(s).includes('events:PutEvents')).map(({ id }) => id.replace(/ServiceRole.*|Role.*/, ''));
+    expect(publishers.sort()).toEqual(['Command', 'OutboxPipe']);
+    const onBus = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).filter((p) => p['Environment']?.Variables?.EVENT_BUS_NAME);
+    expect(onBus.map((p) => p['FunctionName'])).toEqual([`mfp-${env}-alimentacao-command`]);
+    const early = ofType(stack, 'AWS::Events::Rule').filter(([, r]) => JSON.stringify(r.Properties).includes('direct.')) as [string, Resource][];
+    expect(early.map(([id]) => id.replace(/[0-9A-F]{8}$/, ''))).toEqual(['NutritionEvents']);
+    expect((early[0]?.[1].Properties?.['EventPattern'] as { 'detail-type': unknown[] })['detail-type']).toEqual(
+      ['mfp.nutrition.', 'mfp.family.', 'mfp.health.', 'direct.mfp.nutrition.', 'direct.mfp.family.MemberJoined.'].map((prefix) => ({ prefix })),
+    );
   });
 
   it('svc-alimentacao: the branded products are on a table apart from the families and read from the load bucket', () => {
@@ -267,17 +285,19 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(limit).toEqual([{ ThrottlingBurstLimit: 5, ThrottlingRateLimit: 0.1 }]);
   });
 
-  it('svc-agente: calls one model, through its US profile, always with the content filter', () => {
+  it('svc-agente: calls one model, only in the United States, always with the content filter', () => {
     const stack = services.find((s) => s.name === `mfp-${env}-svc-agente`)!;
     const calls = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('bedrock:')));
     const text = JSON.stringify(calls);
     expect(text).not.toContain('*');
     expect(new Set(text.match(/bedrock:us-[a-z]+-\d/g))).toEqual(new Set(['bedrock:us-east-1', 'bedrock:us-east-2', 'bedrock:us-west-2']));
     const direct = calls.filter((s) => JSON.stringify(s.Resource).includes('foundation-model'));
-    expect(direct).toMatchObject([{ Condition: { StringEquals: { 'bedrock:InferenceProfileArn': expect.stringContaining('inference-profile/us.anthropic.') } } }]);
+    // In dev the model is on the API of Anthropic (ADR-0095), which only takes the United States from the service.
+    const throughProfile = { Condition: { StringEquals: { 'bedrock:InferenceProfileArn': expect.stringContaining('inference-profile/us.anthropic.') } } };
+    expect(direct).toMatchObject(env === 'dev' ? [] : [throughProfile]);
 
     const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === `mfp-${env}-agente-chat`)!;
-    expect(chat['Environment'].Variables).toMatchObject({ MODEL_ID: expect.stringMatching(/^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
+    expect(chat['Environment'].Variables).toMatchObject({ MODEL_PROVIDER: env === 'dev' ? 'anthropic' : 'bedrock', MODEL_ID: expect.stringMatching(env === 'dev' ? /^claude-/ : /^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
     const [[, guardrail]] = ofType(stack, 'AWS::Bedrock::Guardrail') as [[string, Resource]];
     const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string; InputModalities?: string[] }[]; ContentFiltersTierConfig: unknown };
     expect(policy.FiltersConfig.map(({ Type }) => Type)).toContain('PROMPT_ATTACK');

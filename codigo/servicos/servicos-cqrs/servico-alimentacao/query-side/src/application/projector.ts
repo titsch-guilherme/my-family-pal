@@ -1,5 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
-import { DirectoryConflictError, REMOVED_FOR_GOOD, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
+import { DirectoryConflictError, FamilyDeletedError, REMOVED_FOR_GOOD, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 import { applyFamilyEvent } from './directory-projection.ts';
 import { revealOf } from '../domain/reveal.ts';
@@ -113,7 +114,10 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
   };
 
   const resync = async (familyId: string, kind: MirroredKind, idPrefix: string): Promise<boolean> => {
-    const [current, stored] = await Promise.all([source.listRecords(familyId, kind, idPrefix), views.listStored(familyId, kind, idPrefix)]);
+    // The copies first: one made by another delivery between the two reads would look like a record that is gone, and the
+    // tombstone would refuse it for good.
+    const stored = await views.listStored(familyId, kind, idPrefix);
+    const current = await source.listRecords(familyId, kind, idPrefix);
     let changed = false;
     for (const record of current) changed = (await views.putRecordIfNewer(record)) === 'applied' || changed;
     for (const copy of stored) {
@@ -139,6 +143,7 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
         await views.putHealth(next, stored?.version);
         return 'applied';
       } catch (error) {
+        if (error instanceof FamilyDeletedError) return 'skipped';
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
       }
     }
@@ -154,8 +159,13 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     }
     if (name === 'FamilyDeleted') {
       const stored = await views.getDirectory(event.familyid);
-      for (const m of stored?.directory.members ?? []) await views.deleteHealth(event.familyid, m.memberId);
+      const forget = async () => {
+        for (const m of stored?.directory.members ?? []) await views.deleteHealth(event.familyid, m.memberId);
+      };
+      await forget();
       await views.deleteDirectory(event.familyid);
+      // Again: a health event may have written a copy just before the family was marked as deleted.
+      await forget();
       return 'applied';
     }
     const data = (event.data ?? {}) as Data;
@@ -167,10 +177,12 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
       const stored = await views.getDirectory(familyId);
       const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
+      const isKnown = isDeepStrictEqual(next, stored?.directory);
       try {
-        await views.putDirectory(next, stored?.version);
-        return 'applied';
+        if (!isKnown) await views.putDirectory(next, stored?.version);
+        return isKnown ? 'skipped' : 'applied';
       } catch (error) {
+        if (error instanceof FamilyDeletedError) return 'skipped';
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
       }
     }

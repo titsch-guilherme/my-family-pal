@@ -658,6 +658,9 @@ export const PLANNED_TODAY: PlannedMeal[] = [
   { meal: "dinner", recipeId: "receita-omelete-de-legumes", recipeName: "Omelete de legumes", portion: 1.25, kcal: 512.5, ingredients: plannedIngredients("receita-omelete-de-legumes", 1.25) },
 ];
 
+/** Another item in the same dinner (prototype Diario, state `avisoPlanejado`). */
+export const PLANNED_SALAD: PlannedMeal = { meal: "dinner", recipeId: "receita-salada-de-grao-de-bico", recipeName: "Salada de grão-de-bico", portion: 1, kcal: 350 };
+
 /** The lunch still ahead, with 80 g of rice for Guilherme instead of the 46 g of the recipe (prototype Diario, state `registrarFlexivel`). */
 export const PLANNED_LUNCH: PlannedMeal = {
   meal: "lunch",

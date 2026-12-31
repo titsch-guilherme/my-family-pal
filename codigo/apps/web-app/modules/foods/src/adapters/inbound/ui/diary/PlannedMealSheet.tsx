@@ -5,7 +5,7 @@
 // and `trocarItem`).
 
 import { Banner, Checkbox, Field, ListItem, SelectField, Sheet, useSnackbar } from '@mfp/ui';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { quantityStep, swapQuantity, type FoodDiary, type Meal, type PlannedMeal, type PlannedReplacement, type RecipeHit } from '../../../../domain/diary.ts';
 import { changedAmounts, dishAt, dishOfFood, dishOfRecipe, dishValues, type Dish } from '../../../../domain/dish.ts';
@@ -20,6 +20,7 @@ import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, plannedPortion, plannedUnit, servingsText } from './diary-format.ts';
 import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
+import { useRestrictionCheck, type ItemToLog } from './restriction-check.tsx';
 
 const SERVING = 'serving';
 
@@ -61,6 +62,12 @@ const lineValues = (line: Line): Macros => {
   return dish && line.kept !== null ? dishValues(dish) : { kcal: kcalPerUnit(line) * (line.kept ?? 0), proteinG: 0, carbsG: 0, fatG: 0 };
 };
 
+/** The item the restrictions are checked for. The menu keeps its own copy of a recipe deleted since (RN-ALI-RECEITA-006). */
+const itemOf = ({ plan, swap }: Line): ItemToLog =>
+  swap
+    ? { kind: swap.kind, id: swap.id, name: swap.name }
+    : { kind: plan.itemKind === 'food' ? 'food' : 'recipe', id: plan.recipeId, name: plan.recipeName, menuCopy: { foodIds: (plan.ingredients ?? []).map((i) => i.foodId) } };
+
 const kcalPerUnit = (line: Line) => (line.swap ? (line.swap.kcalPer[line.measureId] ?? 0) : line.plan.portion > 0 ? line.plan.kcal / line.plan.portion : 0);
 const lineKcal = (line: Line) => lineValues(line).kcal;
 /** What the field shows for a kept quantity, and what is kept for what was typed in it. */
@@ -95,6 +102,10 @@ export function PlannedMealSheet(props: {
   useUnitsChange(() => setLines((all) => all.map((l) => (l.kept !== null && plainMeasureBase(l.measureId) ? { ...l, ...shownIn(l.kept, l.measureId) } : l))));
   const [swapping, setSwapping] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const check = useRestrictionCheck(context, memberId, context.members?.find((m) => m.memberId === memberId)?.displayName ?? context.memberNames[memberId] ?? '');
+  const { cancel: cancelCheck } = check;
+  // An item changed while the reads were on their way: "Registrar tudo" is asked again for what is on screen now.
+  useEffect(() => cancelCheck(), [cancelCheck, lines, swapping]);
   const change = (i: number, next: Partial<Line>) => setLines((all) => all.map((l, k) => (k === i ? { ...l, ...next } : l)));
 
   /** The suggestion of an item with almost no calories may pass the limit: the member types another quantity. */
@@ -129,9 +140,12 @@ export function PlannedMealSheet(props: {
     pick(i, { kind: 'food', id: food.foodId, name: food.name, unit, measures, kcalPer }, measureId, dishOfFood(food));
   };
 
-  const logAll = async () => {
+  const askToLog = () => {
     setSubmitted(true);
     if (chosen.length === 0 || chosen.some(invalid)) return;
+    void check.ask(chosen.map(itemOf), () => void logAll());
+  };
+  const logAll = async () => {
     const ids = await action.run(async () => {
       const out: string[] = [];
       for (const line of chosen) {
@@ -175,65 +189,73 @@ export function PlannedMealSheet(props: {
     );
   }
   return (
-    <Sheet
-      open
-      title={title}
-      onClose={onClose}
-      closeLabel={t.common.close}
-      dismissible={!action.busy}
-    >
-      {/* The prototype's 16 px under the button, as its sheet content (Diario, `registrarPlanejado`). */}
-      <div className="mfp-nutri-stack mfp-nutri-log-sheet">
-        {chosen.some((l) => l.dish?.ingredients.some((x) => x.flexible)) ? <DaySummaryCompact diary={chosen.map(lineValues).reduce((day, values) => dayWith(day, values), props.diary)} /> : null}
-        {action.error ? (
-          <Banner tone="danger" role="alert">
-            {commandErrorText(action.error)}
-          </Banner>
-        ) : null}
-        {lines.map((line, i) => {
-          const name = line.swap?.name ?? line.plan.recipeName;
-          const dish = dishOf(line);
-          const total = kcal(lineKcal(line));
-          const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [{ value: SERVING, label: line.swap ? t.nutrition.serving : plannedUnit(line.plan) }];
-          const error = submitted && line.checked && invalid(line) ? (line.swap ? t.addFood.quantityInvalid : t.diary.servingsInvalid) : undefined;
-          return (
-            <div key={`${line.plan.recipeId}-${i}`} className="mfp-nutri-stack">
-              <Checkbox
-                label={name}
-                description={line.swap ? t.diary.insteadOf(line.plan.recipeName, total) : t.diary.fromMenuItem(total)}
-                checked={line.checked}
-                onChange={(e) => change(i, { checked: e.target.checked })}
-              />
-              {line.checked ? (
-                <>
-                  <div className="mfp-nutri-qty">
-                    <Field label={t.diary.quantity} inputMode="decimal" value={line.quantity} error={error} onChange={(e) => change(i, typedIn(e.target.value, line.measureId))} />
-                    <SelectField
-                      label={t.nutrition.measure}
-                      value={line.measureId}
-                      options={options}
-                      onChange={(e) => (line.swap ? measureIn(i, line.swap, e.target.value) : undefined)}
-                    />
-                  </div>
-                  {line.swap ? <p className="mfp-nutri-note">{t.diary.swapSuggested}</p> : null}
-                  {dish ? <DishIngredients inSheet dish={dish} onChange={(next) => change(i, { dish: next })} {...(line.swap || !line.start ? {} : { planned: { dish: line.start, memberName: props.memberName } })} /> : null}
-                  <button type="button" className="mfp-button mfp-button--text mfp-button--sm" aria-label={t.diary.swapFor(name)} onClick={() => setSwapping(i)}>
-                    <svg className="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M4 7h13l-3-3M20 17H7l3 3" />
-                    </svg>
-                    {t.diary.swap}
-                  </button>
+    <>
+      <Sheet
+        open
+        title={title}
+        onClose={onClose}
+        closeLabel={t.common.close}
+        dismissible={!action.busy}
+      >
+        {/* The prototype's 16 px under the button, as its sheet content (Diario, `registrarPlanejado`). */}
+        <div className="mfp-nutri-stack mfp-nutri-log-sheet">
+          {chosen.some((l) => l.dish?.ingredients.some((x) => x.flexible)) ? <DaySummaryCompact diary={chosen.map(lineValues).reduce((day, values) => dayWith(day, values), props.diary)} /> : null}
+          {check.unread ? (
+            <Banner tone="danger" role="alert">
+              {t.common.loadError}
+            </Banner>
+          ) : null}
+          {action.error ? (
+            <Banner tone="danger" role="alert">
+              {commandErrorText(action.error)}
+            </Banner>
+          ) : null}
+          {lines.map((line, i) => {
+            const name = line.swap?.name ?? line.plan.recipeName;
+            const dish = dishOf(line);
+            const total = kcal(lineKcal(line));
+            const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [{ value: SERVING, label: line.swap ? t.nutrition.serving : plannedUnit(line.plan) }];
+            const error = submitted && line.checked && invalid(line) ? (line.swap ? t.addFood.quantityInvalid : t.diary.servingsInvalid) : undefined;
+            return (
+              <div key={`${line.plan.recipeId}-${i}`} className="mfp-nutri-stack">
+                <Checkbox
+                  label={name}
+                  description={line.swap ? t.diary.insteadOf(line.plan.recipeName, total) : t.diary.fromMenuItem(total)}
+                  checked={line.checked}
+                  onChange={(e) => change(i, { checked: e.target.checked })}
+                />
+                {line.checked ? (
+                  <>
+                    <div className="mfp-nutri-qty">
+                      <Field label={t.diary.quantity} inputMode="decimal" value={line.quantity} error={error} onChange={(e) => change(i, typedIn(e.target.value, line.measureId))} />
+                      <SelectField
+                        label={t.nutrition.measure}
+                        value={line.measureId}
+                        options={options}
+                        onChange={(e) => (line.swap ? measureIn(i, line.swap, e.target.value) : undefined)}
+                      />
+                    </div>
+                    {line.swap ? <p className="mfp-nutri-note">{t.diary.swapSuggested}</p> : null}
+                    {dish ? <DishIngredients inSheet dish={dish} onChange={(next) => change(i, { dish: next })} {...(line.swap || !line.start ? {} : { planned: { dish: line.start, memberName: props.memberName } })} /> : null}
+                    <button type="button" className="mfp-button mfp-button--text mfp-button--sm" aria-label={t.diary.swapFor(name)} onClick={() => setSwapping(i)}>
+                      <svg className="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4 7h13l-3-3M20 17H7l3 3" />
+                      </svg>
+                      {t.diary.swap}
+                    </button>
                 </>
               ) : null}
             </div>
           );
         })}
         {/* Inside the sheet's content, under the items, as the prototype (not in a dock). */}
-        <button type="button" className="mfp-button mfp-button--primary" disabled={chosen.length === 0} aria-busy={action.busy || undefined} onClick={() => void logAll()}>
+        <button type="button" className="mfp-button mfp-button--primary" disabled={chosen.length === 0} aria-busy={action.busy || check.reading || undefined} onClick={askToLog}>
           {t.diary.logAll}
         </button>
       </div>
     </Sheet>
+    {check.dialog}
+    </>
   );
 }
 

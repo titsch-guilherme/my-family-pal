@@ -3,7 +3,7 @@ id: ARQ-OBS-ALERTAS
 status: aprovado
 deriva_de: [ARQ-OBS, 02-requisitos-nao-funcionais/01-sistema/observabilidade, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-24
+atualizado: 2026-12-30
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -54,7 +54,7 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 | Informativo | Mobile | Crashlytics: alerta de regressão/novos crashes (e-mail do Firebase); crash-free < 99% |
 | Informativo | Flags | Flag `release` vencida (CI/backlog) |
 
-Antes de criar um alarme, conte as métricas que ele soma (ADR-0073 §6). Ação padrão: cada alarme tem runbook em `04-componentes/<componente>/docs/runbook` e liga ao dashboard do ambiente. Alarmes de dev: apenas e-mail, severidade máxima "alto".
+Antes de criar um alarme, conte as métricas que ele soma (ADR-0073 §6). Ação padrão: cada alarme tem runbook em `04-componentes/<componente>/docs/runbook` e liga ao dashboard do ambiente. Alarmes de dev: sem e-mail, só no console, por escolha do responsável em 2026-12-26 (`DIV-2453`); severidade máxima "alto".
 
 ## 3. Dashboards iniciais (3 gratuitos por conta)
 

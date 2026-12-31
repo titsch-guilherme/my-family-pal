@@ -154,6 +154,8 @@ export interface Workout {
   readonly exercises: ReadonlyArray<WorkoutExercise>;
   readonly copiedFrom?: string | null;
   readonly updatedAt: string;
+  /** Grows with each edit; absent in answers of an older service. */
+  readonly version?: number;
 }
 
 export interface WorkoutSummary {
