@@ -1,0 +1,20 @@
+---
+status: ativo
+data: 2026-12-31
+resumo: "Calendário da família no web (RF-TAR-CALENDARIO-001 a 007, RF-TAR-AGENDA-001 a 006 e RF-TAR-LEMBRETE-005), em três PRs empilhados que entram juntos, com as capturas das quatro telas"
+pedido: 98-prompt/2026-12-31-finalizar-tarefas.md
+---
+
+# 2026-12-31: calendário no web
+
+- Parte 1: mês, semana e agenda, detalhe, formulário, busca, filtro e camadas dos outros módulos. Traz o pacote e a suíte `web-app/calendar`, e com isso termina a `DEC-1258`.
+- Parte 2: agendas conectadas, por link e do Google.
+- Parte 3: a escolha dos lembretes, com "Lembretes" também no menu de Tarefas. Termina a exceção da `DEC-1264`.
+- As três entram juntas: só com a parte 2 as telas da parte 1 ficam iguais aos protótipos (menu, "Conectar uma agenda" e o detalhe do evento de fora).
+- "Lembretes" aberto a partir de Tarefas mantém "Tarefas" marcado na navegação, e "Calendário" continua abrindo onde estava (`?from=tasks`).
+- `comparar-design.cjs`: a captura com `movimento_reduzido` passa a comparar com o protótipo também parado; antes o brilho do esqueleto parava em pontos diferentes.
+
+## O que falta
+
+- Repetição mensal pelo dia da semana (TAR-P-27) no formulário do evento, depois da rodada r09.
+- Registros de validação de `RF-TAR-LEMBRETE-*` no web, depois do serviço de lembretes na main.

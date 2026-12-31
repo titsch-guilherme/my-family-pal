@@ -64,6 +64,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Ligar tarefas domésticas | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-calendario.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Só o que a pessoa já pode ver | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-calendario.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Um módulo falhou | tar | — | N/A — cada módulo responde por si; quem junta as camadas é o app | — | — | — |
+| C01 Camadas desligadas no começo | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-004-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Ligar tarefas domésticas | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-004-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Só o que a pessoa já pode ver | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-004-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Um módulo falhou | web | mockado | `codigo/apps/web-app/modules/calendar/tests/rf-tar-calendario-004-006.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `6665c64e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1107; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `2c014b2ac3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
