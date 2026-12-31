@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-DIARIO-020
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario]
-afeta: [servico-alimentacao, web-app]
+afeta: [servico-alimentacao, web-app, app-android]
 rf: RF-ALI-DIARIO-020
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-31
@@ -72,6 +72,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar a descrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Macros acima das calorias | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Valor fora do limite ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-020.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Mudar só as calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
+| C02 Mudar só um macro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
+| C03 Preencher ou apagar um macro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
+| C04 Mudar a descrição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
+| C05 Macros acima das calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
+| C06 Valor fora do limite ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario020Test.kt` | Local (Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -81,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-31 | `1149d14aa` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1117: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
+| E3 | 2026-12-31 | `c5a377a90` | Local (Gradle, nuvem) | passou | Branch do Android (PR a abrir depois do titsch-guilherme/my-family-pal#1114): suíte completa do app, com `RfAliDiario020Test`, Lint e `verifyArchitecture`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
 
 ## 3. RNF verificados junto
 

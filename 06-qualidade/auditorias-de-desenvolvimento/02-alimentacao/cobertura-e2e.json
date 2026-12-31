@@ -5803,7 +5803,8 @@
       "cenario": "C01",
       "titulo": "Mudar só as calorias",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-alterar-calorias-rapidas"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -5824,7 +5825,8 @@
       "cenario": "C02",
       "titulo": "Mudar só um macro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-alterar-calorias-rapidas"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -5845,7 +5847,8 @@
       "cenario": "C03",
       "titulo": "Preencher ou apagar um macro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-alterar-calorias-rapidas"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -5866,7 +5869,8 @@
       "cenario": "C04",
       "titulo": "Mudar a descrição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-alterar-calorias-rapidas"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -5887,7 +5891,8 @@
       "cenario": "C06",
       "titulo": "Valor fora do limite ao alterar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "37-alterar-calorias-rapidas"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
