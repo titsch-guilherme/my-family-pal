@@ -12,3 +12,4 @@ pedido: 98-prompt/2026-12-31-alimentacao-web-letra-grande.md
 - As larguras das regras estão em `em` do próprio componente (consulta de contêiner): quem decide é a letra, não o aparelho.
 - O Chromium guarda a resposta de uma consulta em `em` até o contêiner mudar de tamanho. Só aparece em teste, quando a letra muda com a página aberta: mudar a largura em 1 px resolve.
 - O README do ListItem pede título em até 2 linhas. No web ele quebra em quantas precisar, para não cortar o nome.
+- Jornada web do 03 `15-treino-salvo-e-libras`, que não tinha resultado contra dev: passou em 2026-12-31, às 09:15 UTC, 1 de 1 em 57 s, da nuvem, com a entrega `850f62a65e` em dev. Ela registra 135 lb, mas não corrige a série no resumo: a DIV-520 segue coberta só pelo teste de tela.
