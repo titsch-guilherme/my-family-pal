@@ -536,9 +536,15 @@ public struct WorkoutSessionSummaryResponse: Codable, Equatable, Sendable {
     public struct Changes: Codable, Equatable, Sendable {
         public struct Swap: Codable, Equatable, Sendable { public let from: String; public let to: String }
         public struct Rest: Codable, Equatable, Sendable { public let exerciseName: String; public let restSeconds: Int }
+        public struct SetCount: Codable, Equatable, Sendable { public let exerciseName: String; public let setCount: Int }
         public let swaps: [Swap]
         public let rests: [Rest]
         public let supersets: [[String]]
+        /// The four below are absent from an answer older than them (SAU-P-44).
+        public let added: [String]?
+        public let setCounts: [SetCount]?
+        public let supersetsUndone: [[String]]?
+        public let reordered: Bool?
         public let other: Bool
         public let loadsDiffer: Bool
     }

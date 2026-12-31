@@ -25,7 +25,8 @@ public struct SavedChanges: Sendable, Equatable {
     /// Names of the exercises of each superset of the workout undone today.
     public let undone: [[String]]
     public let reordered: Bool
-    /// Mudança sem linha própria: a do treino já salvo, de que o serviço ainda só diz que existe (SAU-P-44).
+    /// The service says there is a change besides swaps, rests and supersets. It stays true with the lines above, and it is
+    /// the only sign of an exercise the session no longer has, which has no line (SAU-P-44).
     public let other: Bool
     public let loadsDiffer: Bool
     public init(swaps: [Swap] = [], added: [String] = [], sets: [Sets] = [], rests: [Rest] = [], supersets: [[String]] = [], undone: [[String]] = [],
