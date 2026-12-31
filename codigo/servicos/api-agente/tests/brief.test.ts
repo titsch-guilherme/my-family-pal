@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { briefOf } from '../src/adapters/outbound/tools/brief.ts';
+import { makeChat } from './chat.ts';
+import { ScriptedModel, call, say } from './scripted-model.ts';
 
 describe('search results for the model', () => {
   it('leaves out of each food what only get_food needs to say, and what is empty', () => {
@@ -17,5 +19,14 @@ describe('search results for the model', () => {
     const recipes = { items: [{ recipeId: 'r1', photo: null }] };
     expect(briefOf('SearchRecipes', recipes)).toBe(recipes);
     expect(briefOf('SearchExercises', null)).toBeNull();
+  });
+
+  it('reaches the model already short, in the conversation', async () => {
+    const service = () => Response.json({ items: [{ foodId: 'food-1', name: 'Arroz cozido', brand: null, nutrients: { sodium: 1.9 } }] });
+    const chat = await makeChat(new ScriptedModel(call('search_foods', { text: 'arroz cozido' }), say('Achei.')), { service });
+    await chat.send({ text: 'procura arroz' });
+    const sent = JSON.stringify(chat.model.requests[1]?.messages);
+    expect(sent).toContain('food-1');
+    expect(sent).not.toMatch(/nutrients|sodium|brand/);
   });
 });
