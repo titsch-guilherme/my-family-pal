@@ -70,6 +70,9 @@ const RESTRICTIONS: Record<string, MemberRestrictions> = {
   lia: { memberId: 'lia', diet: null, restrictions: ['allergy-peanut'], excludedAllergens: ['peanut'] },
 };
 
+/** The swap of the prototype with somebody's restrictions unread (Cardapio, `trocarNaoLida`). */
+const STROGONOFF = recipe('receita-strogonoff-leve-de-frango', 'Strogonoff leve de frango', ['lunch', 'dinner'], 520, [38, 48, 19], { allergens: ['milk'], allergenSources: { milk: ['creme de leite'] } });
+
 /** The dishes of the prototype's step by step (Cardapio, `montarDia` to `montarResumo`). */
 export const FAKE_PLAN_RECIPES: ReadonlyArray<FakeRecipe> = [
   recipe('receita-pao-com-ovos-mexidos', 'Pão com ovos mexidos', ['breakfast'], 380, [28.5, 42.8, 10.6]),
@@ -380,7 +383,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
   const firstRecipes = ['receita-pao-com-ovos-mexidos', 'receita-frango-ao-curry-com-arroz', 'receita-arroz-com-frango-grelhado', 'receita-salada-de-grao-de-bico'];
   return {
     persona,
-    recipes: persona === 'planning' ? FAKE_PLAN_RECIPES : empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
+    recipes: persona === 'planning' ? FAKE_PLAN_RECIPES : persona === 'unreadMember' ? [...FAKE_MENU_RECIPES, STROGONOFF] : empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
     foods: [],
     dismissedWarnings: {},
     withTargets: first ? ['guilherme'] : ['guilherme', 'marina'],
