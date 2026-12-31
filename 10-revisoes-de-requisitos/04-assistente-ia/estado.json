@@ -395,6 +395,20 @@
           "hash": "01ab0c52877d6c8c",
           "hash_anterior": "00a4755be4799870",
           "feedback": "correção mecânica (DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele",
+          "divergencias": [
+            "DIV-1258"
+          ],
+          "hash": "d63eba21e24cafe3",
+          "hash_anterior": "01ab0c52877d6c8c",
+          "feedback": "correção mecânica (DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele); DIV-1258"
         }
       ],
       "decisao": "aprovado",
@@ -402,7 +416,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "01ab0c52877d6c8c"
+      "hash": "d63eba21e24cafe3"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
