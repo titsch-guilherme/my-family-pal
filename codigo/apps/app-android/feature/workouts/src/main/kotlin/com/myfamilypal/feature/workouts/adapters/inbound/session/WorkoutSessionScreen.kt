@@ -307,7 +307,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                 if (wide && !s.free && !ui.context.guardian) SidePanel(ui, Modifier.width(360.dp).padding(top = 25.dp))  // ex-side margin-top 16 below the section start (the header sits 9 lower)
             }
         }
-        Bottom(ui, vm, compact, loggedByKeyboard = typedAt?.let { setsDone > it } == true)
+        Bottom(ui, vm, compact, loggedByKeyboard = typedAt?.takeIf { setsDone > it })
     }
 }
 
@@ -554,7 +554,7 @@ private fun SidePanel(ui: SessionScreenUi, modifier: Modifier) {
 }
 
 @Composable
-private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Boolean, loggedByKeyboard: Boolean) {
+private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Boolean, loggedByKeyboard: Int?) {
     val c = MfpTheme.colors
     val s = ui.session
     val rest = s.rest

@@ -225,6 +225,20 @@ class RestReaderFocusTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-004) Cada serie registrada ao fechar o teclado leva o leitor de tela ao botao principal`() {
+        logWithTheKeyboard { keyboard(0) }
+        compose.onNodeWithText("Pular descanso").performClick()
+        val load = compose.onNodeWithContentDescription("Carga da série 2", substring = true)
+        load.performClick()
+        load.assertIsFocused()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        load.performTextReplacement("17")
+        keyboard(0)
+        assertEquals(2, done())
+        compose.onNodeWithText("Pular descanso").assertIsFocused()
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-004) Sem leitor de tela o foco nao vai ao botao principal`() {
         shadowOf(ApplicationProvider.getApplicationContext<Context>().getSystemService(AccessibilityManager::class.java)).setTouchExplorationEnabled(false)
         logWithTheKeyboard { keyboard(0) }

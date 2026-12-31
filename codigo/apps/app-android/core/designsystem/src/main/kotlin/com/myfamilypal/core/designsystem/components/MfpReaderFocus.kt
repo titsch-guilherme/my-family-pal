@@ -68,12 +68,12 @@ fun Modifier.mfpReaderFocus(focus: MfpReaderFocus): Modifier = onGloballyPositio
  * elsewhere (the first is the jump, the second is the person), and once the focus of the keyboard went to another control.
  */
 @Composable
-internal fun Modifier.takesReaderFocus(): Modifier {
+internal fun Modifier.takesReaderFocus(turn: Any = Unit): Modifier {
     val requester = remember { FocusRequester() }
     val manager = LocalFocusManager.current
     val reader = rememberMfpReaderFocus()
     val held = remember { booleanArrayOf(false) }
-    LaunchedEffect(requester) {
+    LaunchedEffect(requester, turn) {
         requester.requestFocus()
         var jump: Rect? = null
         repeat(READER_RETRIES) {
@@ -95,14 +95,14 @@ internal fun Modifier.takesReaderFocus(): Modifier {
 }
 
 /**
- * Takes the focus of the screen reader when [taken] becomes true, for a control that stays while the one in use goes away,
+ * Takes the focus of the screen reader when [turn] stops being null, and again at each new value, for a control that stays while the one in use goes away,
  * as the field of a set that was logged by closing the keyboard: the focus was on a key, and TalkBack has nowhere to go
  * back to (DIV-2414). Without a screen reader it does nothing.
  */
 @Composable
-fun Modifier.mfpTakesReaderFocus(taken: Boolean): Modifier {
+fun Modifier.mfpTakesReaderFocus(turn: Any?): Modifier {
     val reader = rememberMfpReaderFocus()
-    return if (taken && reader.on) takesReaderFocus() else this
+    return if (turn != null && reader.on) takesReaderFocus(turn) else this
 }
 
 private const val READER_RETRIES = 2
