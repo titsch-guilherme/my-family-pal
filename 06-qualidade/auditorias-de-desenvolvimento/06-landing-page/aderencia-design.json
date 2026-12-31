@@ -293,14 +293,14 @@
       "ssim": 0.9987,
       "layout": 1,
       "cor": 0.9997,
-      "conteudo": 0.683,
+      "conteudo": 0.6831,
       "aderencia": 0.9993,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:45:02"
+      "sha": "e2040593d6",
+      "comparado_em": "2026-12-31T13:25:51"
     },
     {
       "arquivo": "web-inicio-en-us-large.png",
@@ -322,8 +322,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:45:05"
+      "sha": "e2040593d6",
+      "comparado_em": "2026-12-31T13:25:54"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-compact.png",
@@ -345,8 +345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:45:08"
+      "sha": "e2040593d6",
+      "comparado_em": "2026-12-31T13:25:57"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-expanded.png",
@@ -362,14 +362,14 @@
       "ssim": 0.9989,
       "layout": 1,
       "cor": 0.9998,
-      "conteudo": 0.4961,
+      "conteudo": 0.4962,
       "aderencia": 0.9994,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:45:11"
+      "sha": "e2040593d6",
+      "comparado_em": "2026-12-31T13:25:59"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-large.png",
@@ -391,8 +391,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:45:14"
+      "sha": "e2040593d6",
+      "comparado_em": "2026-12-31T13:26:02"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-medium.png",
@@ -414,8 +414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:45:17"
+      "sha": "e2040593d6",
+      "comparado_em": "2026-12-31T13:26:05"
     },
     {
       "arquivo": "web-inicio-preferencias-compact.png",

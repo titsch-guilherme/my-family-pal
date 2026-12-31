@@ -34,6 +34,16 @@ describe('RF-LND-IDIOMA-001 páginas nos dois idiomas', () => {
     expect(document.documentElement.lang).toBe('en-US');
   });
 
+  it('[RF-LND-IDIOMA-001] Páginas nos dois idiomas: no convite, o aviso de cookies e o título da aba seguem o idioma da página (DIV-184)', async () => {
+    stubNavigator({ languages: ['pt-BR', 'pt'] });
+    await renderSite('/invite/abc');
+    expect(screen.getByRole('heading', { name: 'Este convite não está mais disponível' })).toBeTruthy();
+    expect(screen.getByText('Cookies e análise de uso')).toBeTruthy();
+    expect(screen.queryByText('Cookies and usage analytics')).toBeNull();
+    expect(document.title).toBe('Convite para o My Family Pal');
+    expect(document.documentElement.lang).toBe('pt-BR');
+  });
+
   it('[RF-LND-IDIOMA-001] Nome e logotipo', async () => {
     await renderSite('/pt-br/');
     const logo = document.querySelector('header .mfp-brand-logo') as HTMLElement;

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'reac
 import { Route, Routes } from 'react-router';
 import { EntryScreen } from '@mfp/ui';
 import { ConsentUi, useConsent } from '../modules/consent/index.ts';
+import { INVITE_TEXTS, useInviteLocale } from '../modules/invite-fallback/index.ts';
 import { PAGE_PATHS, SiteLayout, SiteProvider, type CtaPlacement, type SiteContextValue } from '../modules/marketing/index.ts';
 import { WaitlistSignup } from '../modules/waitlist/index.ts';
 import { BRAND_LOGOS } from './brand.ts';
@@ -41,10 +42,12 @@ function Page({ page }: { readonly page: PageDefinition }) {
   const consent = useConsent();
   const telemetry = useTelemetry();
   const { showHint, dismiss } = useLanguagePreference(page);
-  const locale: SiteLocale = page.locale;
+  // The invite address has no language version: the whole page, cookie notice included, follows the visitor (DIV-184).
+  const inviteLocale = useInviteLocale();
+  const locale: SiteLocale = page.id === 'invite' ? inviteLocale : page.locale;
 
   useEffect(() => {
-    document.title = page.title;
+    document.title = locale === page.locale ? page.title : INVITE_TEXTS[locale].pageTitle;
     document.documentElement.lang = locale;
     telemetry.pageView(page.analyticsPath);
   }, [page, locale, telemetry]);

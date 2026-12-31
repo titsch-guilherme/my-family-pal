@@ -63,6 +63,8 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     await click('Salvar receita');
     // The design system hides `mfp-field__error` outside a field in error.
     expect((await screen.findByText('Marque ao menos uma refeição')).style.display).toBe('flex');
+    // The button is at the bottom of a long form: the person is taken to what is missing (DIV-1163).
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('checkbox', { name: 'Café da manhã' })));
     expect(h.calls.createRecipe).not.toHaveBeenCalled();
   });
 
