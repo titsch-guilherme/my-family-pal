@@ -90,6 +90,12 @@ describe('iCalendar file', () => {
     expect(read(text)).toMatchObject([{ title: null, when: { start: '2026-12-28T13:00:00Z', end: null } }]);
   });
 
+  it('an interval or an end after every date does not stop the reading', () => {
+    expect(starts(rule('20261228T130000Z', 'FREQ=YEARLY;INTERVAL=1000000'))).toEqual(['2026-12-28T13:00:00Z']);
+    expect(read(file(event('DTSTART:20261228T130000Z', 'DURATION:P99999999999W')))).toMatchObject([{ when: { start: '2026-12-28T13:00:00Z', end: '9999-12-31T00:00:00Z' } }]);
+    expect(starts(file(event('DTSTART;VALUE=DATE:20261228', 'DURATION:P99999999999W')))).toEqual(['2026-12-28/9999-12-31']);
+  });
+
   it('a page is not a calendar, and a file has a limit of events and of work', () => {
     expect(() => read('<html><body>Escola</body></html>')).toThrow(/not-a-calendar/);
     expect(() => read(file(...Array.from({ length: 5001 }, () => event('DTSTART:20261228T130000Z'))))).toThrow(/too-large/);

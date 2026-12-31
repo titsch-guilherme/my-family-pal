@@ -22,6 +22,18 @@ describe('occurrences of an event', () => {
     expect(eventOn(event, '2026-11-04')).toBeUndefined();
   });
 
+  it('never ends before it starts, on the night that skips an hour', () => {
+    const event = calendarEvent({ when: timed('2027-03-07T06:50:00Z', '2027-03-07T07:10:00Z'), recurrence: { ...daily, timeZone: NY } });
+    expect(eventOn(event, '2027-03-14')?.when).toEqual(timed('2027-03-14T06:50:00Z', '2027-03-14T07:10:00Z'));
+    expect(eventOn(event, '2027-03-15')?.when).toEqual(timed('2027-03-15T05:50:00Z', '2027-03-15T06:10:00Z'));
+  });
+
+  it('a repetition at the end of the calendar does not lock the period of today', () => {
+    const event = calendarEvent({ when: allDay('9999-12-30'), recurrence: { ...daily, interval: 30 } });
+    expect(eventsIn(event, '2026-12-01', '2026-12-31')).toEqual([]);
+    expect(eventOn(event, '9999-12-30')).toBeDefined();
+  });
+
   it('one that started before the period is still there, also when it repeats', () => {
     const trip = calendarEvent({ when: allDay('2026-12-01', '2026-12-05'), recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 1 } });
     expect(eventsIn(trip, '2027-01-04', '2027-01-10').map((o) => o.date)).toEqual(['2027-01-01']);

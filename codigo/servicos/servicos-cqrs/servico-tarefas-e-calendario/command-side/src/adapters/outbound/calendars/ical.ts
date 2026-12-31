@@ -6,6 +6,8 @@ import { SourceError, type SourceEvent } from '../../../ports/calendar-source.ts
 import { Budget, BudgetError, daysOfRule, parseRule } from './rrule.ts';
 
 const DAY = 86_400_000;
+/** The last day a date of the calendar may have: a file may ask for an end far after it. */
+const LAST = Date.parse('9999-12-31T00:00:00Z');
 /** RNF-SEG-022. */
 const MAX_EVENTS = 5000;
 /** Days looked at in the repetitions of a whole file. */
@@ -201,7 +203,7 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
     if (start.dateOnly) {
       // The end of an all-day event is the day after the last one.
       const days = end ? Math.round((end.wall - own.wall) / DAY) : Math.floor((duration ?? DAY) / DAY);
-      const last = wall + Math.max(0, days - 1) * DAY;
+      const last = Math.min(LAST, wall + Math.max(0, days - 1) * DAY);
       if (last < low || wall > high) return [];
       when = { allDay: true, startDate: dateText(wall), endDate: dateText(last) };
     } else {
@@ -209,7 +211,7 @@ const eventsIn = (calendar: Component, from: string, to: string, budget: Budget)
       const length = end ? end.zone.toInstant(end.wall) - own.zone.toInstant(own.wall) : (duration ?? 0);
       // A day to spare, as the day belongs to the device.
       if (instant + Math.max(0, length) < low - DAY || instant > high + DAY) return [];
-      when = { allDay: false, start: iso(instant), end: length > 0 ? iso(instant + length) : null };
+      when = { allDay: false, start: iso(instant), end: length > 0 ? iso(Math.min(LAST, instant + length)) : null };
     }
     return [{ key: `${uid}\n${recurrence ?? ''}`, title: textOf(event, 'SUMMARY'), when, location: textOf(event, 'LOCATION'), notes: textOf(event, 'DESCRIPTION'), recurring: recurrence !== null }];
   };

@@ -7,7 +7,9 @@ export const WEEKDAYS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
 export type Weekday = (typeof WEEKDAYS)[number];
 
 const startOf = (date: string): number => Date.parse(`${date}T00:00:00.000Z`);
-const dateOf = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
+/** The last date with four digits in the year: a later one would sort before every other and never end a search. */
+const LAST_MS = Date.UTC(9999, 11, 31);
+const dateOf = (ms: number): string => new Date(Math.min(ms, LAST_MS)).toISOString().slice(0, 10);
 
 export const addDays = (date: string, days: number): string => dateOf(startOf(date) + days * DAY_MS);
 
@@ -26,6 +28,9 @@ export const addMonths = (date: string, months: number, monthDay: number = Numbe
   const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
   return dateOf(Date.UTC(year, month, Math.min(monthDay, last)));
 };
+
+/** Months from the month of one date to the month of another. */
+export const monthsBetween = (from: string, to: string): number => (Number(to.slice(0, 4)) - Number(from.slice(0, 4))) * 12 + Number(to.slice(5, 7)) - Number(from.slice(5, 7));
 
 /** Refuses a date the pattern lets through but the calendar does not have (`2026-02-30`). */
 export const assertDate = (date: string, pointer: string): void => {
