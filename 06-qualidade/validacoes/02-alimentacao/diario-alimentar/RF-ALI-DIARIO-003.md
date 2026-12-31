@@ -106,6 +106,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-31 | `8d71f5478f` | Local (Vitest e Chromium, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: foods 366, sem falha; a pergunta do aviso de dieta e o limite da quantidade (r37) |
 | E10 | 2026-12-31 | `9e3fa1a7b3` | dev | passou | [PR 1116](https://github.com/titsch-guilherme/my-family-pal/pull/1116); site e API de dev (entrega `be40f0c5ab`): jornada web `05-dieta-e-alergias` passou inteira; o aviso de dieta pergunta e deixa registrar |
 | E11 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
+| E12 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornadas 02/03 (MMB), 02/11 e 02/14 (Air) passaram inteiras |
 
 ## 3. RNF verificados junto
 

@@ -93,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; com as restrições de alguém não lidas, a troca lê de novo a pessoa e a lista antes de perguntar, e o passo a passo não nomeia ninguém (DIV-2582); pacote `Menu` do app-ios 210 de 210 |
 | E5 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/06 passou inteira |
 | E6 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
+| E7 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornada 02/06 (MMB) passou inteira |
 
 ## 3. RNF verificados junto
 

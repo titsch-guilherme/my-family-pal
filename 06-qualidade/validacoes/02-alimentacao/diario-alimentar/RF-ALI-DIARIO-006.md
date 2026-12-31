@@ -124,6 +124,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E24 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; com letra de acessibilidade, quantidade e medida uma abaixo da outra (o mesmo caso da DIV-2477, do Android); pacote `Foods` do app-ios 341 de 341 |
 | E25 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornadas 02/07 e 02/34 passaram inteiras; a 02/28 perdeu um toque na primeira vez, com o Mac sobrecarregado, e passou inteira na repetição |
 | E26 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
+| E27 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornadas 02/07 (MMB), 02/28 e 02/34 (Air) passaram inteiras |
 
 ## 3. RNF verificados junto
 
