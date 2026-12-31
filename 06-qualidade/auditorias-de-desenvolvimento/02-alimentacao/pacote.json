@@ -351,7 +351,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "eaf87b43ae14715e",
+    "ROTEIRO": "5cbda420731d0cee",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -790,7 +790,8 @@
     "TEXTO:diary.dishGoneConfirm": "d7d18cf7aaaf82b1",
     "TEXTO:diary.restrictionsUncheckedTitle": "5911680e72823fbd",
     "TEXTO:menu.restrictionsUnread": "a8e85e963f639e4b",
-    "TEXTO:menu.restrictionsUnreadMany": "5ff96ccdcda2db8f"
+    "TEXTO:menu.restrictionsUnreadMany": "5ff96ccdcda2db8f",
+    "TEXTO:addFood.macrosAbove": "d73e9373de4da8c5"
   },
   "mudancas": [
     {
@@ -17012,6 +17013,24 @@
       "para": "5ff96ccdcda2db8f"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2720",
+      "em": "2026-12-31T18:33:38",
+      "sha": "3628a27ad",
+      "de": "8f67e95f99af64f6",
+      "para": "804731313c3dfb42"
+    },
+    {
+      "item": "TEXTO:addFood.macrosAbove",
+      "classe": "decisao",
+      "ref": "DEC-2720",
+      "em": "2026-12-31T18:33:40",
+      "sha": "3628a27ad",
+      "de": "",
+      "para": "d73e9373de4da8c5"
+    },
+    {
       "item": "TELA:AdicionarAlimento",
       "classe": "decisao",
       "ref": "DEC-2700",
@@ -17028,6 +17047,15 @@
       "sha": "3693eb4dc",
       "de": "cc4bf204d8ec3c39",
       "para": "d66813cb51b577d9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2721",
+      "em": "2026-12-31T20:56:38",
+      "sha": "bf11aadc9",
+      "de": "804731313c3dfb42",
+      "para": "5cbda420731d0cee"
     }
   ]
 }

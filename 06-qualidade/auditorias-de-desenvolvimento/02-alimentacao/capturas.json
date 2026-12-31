@@ -57134,9 +57134,9 @@
       "tema": "claro",
       "descricao": "Calorias rápidas",
       "roteiro": "adicionar-alimento-calorias-rapidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:37:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:57:05",
       "origem": "playwright"
     },
     {
@@ -57178,9 +57178,9 @@
       "tema": "claro",
       "descricao": "Calorias rápidas",
       "roteiro": "adicionar-alimento-calorias-rapidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:37:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:57:14",
       "origem": "playwright"
     },
     {
@@ -57222,9 +57222,9 @@
       "tema": "claro",
       "descricao": "Calorias rápidas",
       "roteiro": "adicionar-alimento-calorias-rapidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:37:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:57:18",
       "origem": "playwright"
     },
     {
@@ -57266,9 +57266,9 @@
       "tema": "claro",
       "descricao": "Calorias rápidas",
       "roteiro": "adicionar-alimento-calorias-rapidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:37:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:57:09",
       "origem": "playwright"
     },
     {
@@ -68235,6 +68235,174 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
       "sha": "072eb83c2e",
       "capturado_em": "2026-12-31T18:43:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-aviso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas, com os macros acima das calorias",
+      "roteiro": "diario-editar-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:58:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-aviso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas, com os macros acima das calorias",
+      "roteiro": "diario-editar-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:58:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-aviso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas, com os macros acima das calorias",
+      "roteiro": "diario-editar-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:59:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-aviso-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas, com os macros acima das calorias",
+      "roteiro": "diario-editar-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:58:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidas",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas",
+      "roteiro": "diario-editar-rapidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:57:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidas",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas",
+      "roteiro": "diario-editar-rapidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:58:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidas",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas",
+      "roteiro": "diario-editar-rapidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:58:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-rapidas-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editarRapidas",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alterar calorias rápidas",
+      "roteiro": "diario-editar-rapidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26984)",
+      "sha": "39565481a",
+      "capturado_em": "2026-12-31T20:57:46",
       "origem": "playwright"
     },
     {
