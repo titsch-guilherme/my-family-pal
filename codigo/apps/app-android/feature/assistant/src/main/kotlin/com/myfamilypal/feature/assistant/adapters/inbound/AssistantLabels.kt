@@ -96,6 +96,7 @@ internal fun routeOf(link: CardLink): MfpRoute? {
         "family.preferences" -> if (id != null) MfpRoute.FamilyMember(id) else MfpRoute.FamilyPreferences
         "family.navigation" -> MfpRoute.NavigationSettings
         "nutrition.menu" -> MfpRoute.Menu
+        "nutrition.shopping" -> MfpRoute.ShoppingList
         "nutrition.diary" -> MfpRoute.Diary(memberId = id)
         "nutrition.targets" -> id?.let { MfpRoute.MacroTargets(it) }
         "nutrition.food" -> if (id != null) MfpRoute.FoodDetail(id) else MfpRoute.Foods
@@ -104,8 +105,8 @@ internal fun routeOf(link: CardLink): MfpRoute? {
         "health.workoutSummary" -> id?.let { MfpRoute.WorkoutSummary(it) }
         "health.exercise" -> if (id != null) MfpRoute.ExerciseDetail(id) else MfpRoute.ExerciseLibrary()
         "health.goal" -> if (id != null) MfpRoute.GoalDetail(id) else MfpRoute.Goals
+        "health.plan" -> if (id != null) MfpRoute.WorkoutPlans(id) else MfpRoute.Workouts
         // Whose they are is chosen on the screen itself: of another person, there is no way straight to them yet.
-        "health.plan" -> MfpRoute.Workouts.takeIf { id == null }
         "health.progress" -> MfpRoute.Measurements.takeIf { id == null }
         else -> null
     }

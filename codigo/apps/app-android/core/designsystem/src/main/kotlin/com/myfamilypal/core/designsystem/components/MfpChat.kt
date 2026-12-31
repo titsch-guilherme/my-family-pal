@@ -223,7 +223,7 @@ private fun Caret() {
         infiniteRepeatable(keyframes { durationMillis = 1_000; 1f at 0 using LinearEasing; 1f at 499; 0f at 500; 0f at 999 }, RepeatMode.Restart),
         label = "caret",
     ).value
-    Box(Modifier.padding(start = 2.dp).size(width = 2.dp, height = 15.dp).graphicsLayer { this.alpha = alpha }.background(LocalContentColor.current))
+    Box(Modifier.padding(start = 2.dp).size(width = 2.dp, height = with(LocalDensity.current) { 15.sp.toDp() }).graphicsLayer { this.alpha = alpha }.background(LocalContentColor.current))
 }
 
 // ---------------------------------------------------------------------------------------------- Status

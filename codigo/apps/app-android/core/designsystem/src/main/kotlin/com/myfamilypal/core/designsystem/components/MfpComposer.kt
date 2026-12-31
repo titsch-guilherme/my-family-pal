@@ -121,7 +121,8 @@ fun MfpComposer(
                 keyboardActions = KeyboardActions(onSend = { send() }),
                 decorationBox = { field ->
                     Box(Modifier.padding(vertical = 10.dp)) {
-                        if (value.isEmpty()) Text(labels.placeholder, Modifier.clearAndSetSemantics {}, style = fieldStyle, color = c.textSecondary, maxLines = 1)
+                        // With a larger font it takes a second line instead of being cut.
+                        if (value.isEmpty()) Text(labels.placeholder, Modifier.clearAndSetSemantics {}, style = fieldStyle, color = c.textSecondary)
                         field()
                     }
                 },

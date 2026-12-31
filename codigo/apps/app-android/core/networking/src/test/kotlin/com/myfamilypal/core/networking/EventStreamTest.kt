@@ -66,6 +66,24 @@ class EventStreamTest {
     }
 
     @Test
+    fun `DIV-2125 a message the gateway refused for too many requests goes again with the same key`() = runTest {
+        val api = ApiClient(
+            MfpHttpClient.create(
+                AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "1.0", debug = true),
+                FakeSessionProvider(),
+                MockEngine { request ->
+                    requests += request
+                    if (requests.size == 1) respond("""{"message":"Too Many Requests"}""", HttpStatusCode.TooManyRequests, headersOf(HttpHeaders.ContentType, "application/json"))
+                    else respond(ByteReadChannel("data: 1\n\n"), HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "text/event-stream"))
+                },
+                pause = {},
+            ),
+        )
+        assertEquals(MfpResult.Success(Unit) to listOf("1"), read(api))
+        assertEquals(listOf<String?>("key-1", "key-1"), requests.map { it.headers[MfpHeaders.IDEMPOTENCY_KEY] })
+    }
+
+    @Test
     fun `an answer that is not a stream is a failure of the connection`() = runTest {
         val (result) = read(client("<html>Sign in to the Wi-Fi</html>", type = "text/html"))
         assertIs<MfpError.Network>(assertIs<MfpResult.Failure>(result).error)
