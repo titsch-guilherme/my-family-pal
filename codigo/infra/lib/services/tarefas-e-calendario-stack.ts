@@ -43,7 +43,7 @@ export const SLUG = 'planner';
 const SOURCE = eventSource(SERVICE);
 /** Events that start, change or end the copy of a connected calendar. */
 const CALENDAR_EVENTS = ['ExternalCalendarAdded', 'ExternalCalendarUpdated', 'ExternalCalendarRemoved', 'CalendarAccountDisconnected'];
-/** Whoever leaves takes along the calendars they connected (RN-TAR-AGENDA-010). */
+/** Whoever leaves takes along the calendars they connected (RN-TAR-AGENDA-012). */
 const LEAVING_EVENTS = ['MemberLeft', 'MemberRemoved', 'FamilyDeleted'];
 /** Seconds to read one calendar, which has 10 s to answer, and to write its copy. */
 const SYNC_TIMEOUT = 60;
