@@ -78,6 +78,9 @@ class RestrictionDialogLargeFontTest(private val screen: String, private val fon
     @Test
     fun `(RF-ALI-DIARIO-017, RNF-USAB-005) aviso de um item - tudo se lê e os dois botões ficam à vista`() {
         open(RestrictionConflict("Frango ao curry com arroz", listOf("milk", "peanut"), "vegan"), total = 1)
+        // A full stop between the reasons, none after the last, as on the web and the iPhone (DIV-2587, DIV-2622).
+        compose.onNodeWithText("de Guilherme. Contém amendoim: ", substring = true).assertExists()
+        compose.onNodeWithText("de Guilherme. Não combina com a dieta vegana de Guilherme", substring = true).assertExists()
         compose.onNodeWithText("O aviso não impede", substring = true).performScrollTo().assertIsDisplayed()
         assertAnswerable()
     }

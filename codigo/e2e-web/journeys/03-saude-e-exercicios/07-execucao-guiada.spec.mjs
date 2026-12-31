@@ -130,7 +130,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await button(page, 'Retomar').click();
     await expect(timer(page)).toHaveAccessibleName(/^Descanso: faltam \d+ segundos$/);
     for (let i = 0; i < 5; i += 1) await button(page, 'Menos 15 segundos').click();
-    await expect(page.getByText('Descanso acabou')).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByText('Descanso acabou', { exact: true })).toBeVisible({ timeout: 45_000 });
   });
 
   await test.step('pausar o treino para o relógio; registrar uma série retoma', async () => {

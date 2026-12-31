@@ -12,6 +12,7 @@ import { amount, categoryName, measureKindName, nutrientName, nutrientUnit, num 
 import { barcodeLink } from './BarcodePage.tsx';
 import { BarcodeIcon, CartIcon, LeafIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
+import { useFoodFormsOver } from './food-draft.ts';
 import { useQuickItems } from './diary/use-diary.ts';
 import { searchText, useFoodSearch, useFoodsContext } from './use-foods.ts';
 import { useFoodUnits } from './food-units.ts';
@@ -69,6 +70,7 @@ function FoodRow({ item, favorite = false }: { readonly item: FoodSummary; reado
 }
 
 export function FoodsListPage() {
+  useFoodFormsOver();
   useFoodUnits();
   const navigate = useNavigate();
   const context = useFoodsContext();

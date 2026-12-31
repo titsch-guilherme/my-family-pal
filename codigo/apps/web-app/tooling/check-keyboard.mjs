@@ -471,6 +471,54 @@ else
     await page.context().close();
   }
 
+// Nothing of the landing leaves the page: 320 px is the 200% zoom, and the text alone may be twice its size (RNF-USAB-005).
+if (await fetch(landing).then((r) => r.ok, () => false))
+  for (const [route, width, font] of [['pt-br/', 320, 1], ['pt-br/', 360, 2], ['pt-br/', 840, 2], ['pt-br/', 1024, 2], ['pt-br/privacy/', 320, 1], ['pt-br/privacy/', 390, 2]]) {
+    const page = await open(new URL(route, landing).href, { width, height: 800 });
+    await page.locator('.mfp-site-footer').waitFor();
+    if (font === 2) {
+      await doubleFont(page, 'body, body *');
+      await page.setViewportSize({ width: width + 1, height: 800 });
+      await page.setViewportSize({ width, height: 800 });
+    }
+    // The emulated phone widens its page to what overflows, so the width asked for is the one to compare with.
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    check(`Landing ${route} on ${width}, text at ${font * 100}%: nothing leaves the page`, wide <= width, wide);
+    await page.context().close();
+  }
+
+// The answer of the link of the waiting list does not push the page, nor does a check that fails, as leaving without a
+// token does (RNF-LANDING-DESEMP-001, DIV-543); and the skip link stays out of the page until it has the focus, also in
+// large text.
+if (await fetch(landing).then((r) => r.ok, () => false)) {
+  for (const [route, answer, viewport] of [
+    ['pt-br/waitlist/confirm/', 'h1', { width: 390, height: 664 }],
+    ['waitlist/leave/', '.lp-wl [role="alert"]', { width: 390, height: 664 }],
+    ['waitlist/leave/', '.lp-wl [role="alert"]', { width: 1280, height: 720 }],
+  ]) {
+    const page = await open(new URL('pt-br/', landing).href, viewport);
+    await page.addInitScript(() => {
+      globalThis.shifted = 0;
+      new PerformanceObserver((list) => list.getEntries().forEach((e) => (globalThis.shifted += e.hadRecentInput ? 0 : e.value))).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(new URL(route, landing).href);
+    await page.locator(answer).waitFor();
+    await page.waitForTimeout(500);
+    const shifted = await page.evaluate(() => globalThis.shifted);
+    check(`Landing ${route} on ${viewport.width}: the answer moves the page by 0.1 at most`, shifted <= 0.1, shifted);
+    await page.context().close();
+  }
+  const page = await open(new URL('pt-br/', landing).href, { width: 390, height: 664 });
+  await doubleFont(page, 'body, body *');
+  const skip = page.locator('.mfp-site-header__skip');
+  const bottom = () => skip.evaluate((el) => el.getBoundingClientRect().bottom);
+  const hidden = await bottom();
+  await skip.focus();
+  const focused = await bottom();
+  check('Landing, text at 200%: the skip link shows only with the focus', hidden <= 0 && focused > 0, { hidden, focused });
+  await page.context().close();
+}
+
 // A track that scrolls and is not navigation: the option chosen comes into view (RNF-USAB-005).
 {
   const page = await open('goals', { width: 360, height: 800 });

@@ -6,6 +6,7 @@
 //   RF-IDF-AUTH-010 · Conta com senha
 // On the way it also sees "Senha atual errada na exclusão", which the matrix does not ask of the journeys.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+import { typeSecret } from '../../support/secret.mjs';
 
 const NAME = 'Lia Teste';
 /** The server refuses a deletion when the last sign-in is more than five minutes old; the rest is slack for the clocks. */
@@ -37,13 +38,13 @@ test('[RF-IDF-AUTH-010] 06 excluir a conta com a senha atual, mais de 5 minutos 
   });
 
   await test.step('senha errada: o aviso aparece e a conta continua', async () => {
-    await dialog(page).getByLabel('Senha atual', { exact: true }).fill(`${account.password}x`);
+    await typeSecret(dialog(page).getByLabel('Senha atual', { exact: true }), `${account.password}x`);
     await dialog(page).getByRole('button', { name: 'Excluir minha conta' }).click();
     await expect(dialog(page).getByText('Senha atual incorreta.')).toBeVisible();
   });
 
   await test.step('senha certa: a conta é excluída na hora, sem repetir os passos, e a pessoa volta à entrada', async () => {
-    await dialog(page).getByLabel('Senha atual', { exact: true }).fill(account.password);
+    await typeSecret(dialog(page).getByLabel('Senha atual', { exact: true }), account.password);
     await dialog(page).getByRole('button', { name: 'Excluir minha conta' }).click();
     await expect(intro(page)).toBeVisible();
   });

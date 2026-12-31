@@ -400,7 +400,13 @@ public final class MenuMealModel: MenuCommandModel {
         public var restrictions: [MemberRestrictions] = []
 
         public var shown: MenuMeal? { adjustment?.shown }
-        public var member: Member { context.members.first { $0.memberId == memberId } ?? context.members[0] }
+        /// Who can be adjusted. When only the reading of the members failed, the person adjusts their own amounts (DIV-2583).
+        /// What is said of restrictions keeps to `context`: nobody was read there.
+        public var table: MenuContext {
+            guard context.members.isEmpty else { return context }
+            return MenuContext(familyId: context.familyId, memberId: context.memberId, canEdit: context.canEdit, members: [Member(context.memberId, "", dependent: false)])
+        }
+        public var member: Member { table.members.first { $0.memberId == memberId } ?? table.members[0] }
         /// "Voltar ao calculado" has something to undo.
         public var canGoBack: Bool { adjustment.map { $0.isEdited(memberId) || $0.shown.isManual(memberId) } ?? false }
     }
@@ -464,7 +470,7 @@ public final class MenuMealModel: MenuCommandModel {
             await readRestrictions(ctx).value
             if meal == nil { await loadDishes() }
             await loadInfo()
-            let targets = await useCases.targets(ctx)
+            let targets = await useCases.targets(current?.table ?? ctx)
             update { $0.targets = targets }
         } catch {
             state = .failed(asMenuError(error))
@@ -487,7 +493,7 @@ public final class MenuMealModel: MenuCommandModel {
     public func backToCalculated() async {
         guard let s = current, let adjustment = s.adjustment else { return }
         if let input = adjustment.recalculateInput(s.memberId) {
-            await ask(input, keep: s.context.members.map(\.memberId).filter { $0 != s.memberId })
+            await ask(input, keep: s.table.members.map(\.memberId).filter { $0 != s.memberId })
         } else {
             update { $0.adjustment?.undo($0.memberId) }
         }
@@ -569,7 +575,7 @@ public final class MenuMealModel: MenuCommandModel {
     /// Saves and goes back; `changes` carries "Refeição salva." to the week. Unchanged, it only goes back (as the web).
     public func save() async -> Bool {
         guard let s = current, let adjustment = s.adjustment, !previewing else { return false }
-        guard let change = adjustment.change(s.context.members) else { return true }
+        guard let change = adjustment.change(s.table.members) else { return true }
         return await update(change, .mealSaved)
     }
 

@@ -2327,6 +2327,34 @@
           "hash": "c0412509c65c3138",
           "hash_anterior": "8e4e20738f0c5071",
           "feedback": "correção mecânica (DEC-003: vale o componente aprovado (SessionBar, RF-SAU-EXECUCAO-015 C01)); DIV-1343"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2388: aceito pelo responsável em 2026-12-31",
+          "divergencias": [
+            "DIV-2635"
+          ],
+          "hash": "8eff81d9cfa37e5b",
+          "hash_anterior": "c0412509c65c3138",
+          "feedback": "correção mecânica (DEC-2388: aceito pelo responsável em 2026-12-31); DIV-2635"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2388: aceito pelo responsável em 2026-12-31",
+          "divergencias": [
+            "DIV-2635"
+          ],
+          "hash": "7c669f00c31d623b",
+          "hash_anterior": "8eff81d9cfa37e5b",
+          "feedback": "correção mecânica (DEC-2388: aceito pelo responsável em 2026-12-31); DIV-2635"
         }
       ],
       "decisao": "aprovado",
@@ -2334,7 +2362,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c0412509c65c3138",
+      "hash": "7c669f00c31d623b",
       "rfs_hash": {
         "RF-INI-PAINEL-001": "ce03594b196fe58e",
         "RF-INI-PAINEL-002": "8d1493da0b77ac60",
@@ -2396,6 +2424,34 @@
           "hash": "0a61678c72b64566",
           "hash_anterior": "37e87a4e34bfb7b9",
           "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01)); DIV-1342"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2388: aceito pelo responsável em 2026-12-31",
+          "divergencias": [
+            "DIV-2635"
+          ],
+          "hash": "05c7f4e0e51d5f6a",
+          "hash_anterior": "0a61678c72b64566",
+          "feedback": "correção mecânica (DEC-2388: aceito pelo responsável em 2026-12-31); DIV-2635"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2388: aceito pelo responsável em 2026-12-31",
+          "divergencias": [
+            "DIV-2635"
+          ],
+          "hash": "dd295e73e86eeee8",
+          "hash_anterior": "05c7f4e0e51d5f6a",
+          "feedback": "correção mecânica (DEC-2388: aceito pelo responsável em 2026-12-31); DIV-2635"
         }
       ],
       "decisao": "aprovado",
@@ -2403,7 +2459,7 @@
       "data": "2026-12-20",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0a61678c72b64566"
+      "hash": "dd295e73e86eeee8"
     },
     "PQ:INI-P-18": {
       "tipo": "PQ",
