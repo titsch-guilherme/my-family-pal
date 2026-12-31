@@ -9,6 +9,9 @@ const isPortuguese = () => lang().startsWith('pt');
 /** "ter., 8 de dez." / "Tue, Dec 8". */
 export const shortDate = (day: string): string => new Intl.DateTimeFormat(lang(), { weekday: 'short', day: 'numeric', month: 'short' }).format(dateOf(day));
 
+/** "20h" of a local `HH:MM`. */
+export const localClock = (time: string): string => clockTime(`2026-12-07T${time}:00`);
+
 /** "18h30", "8h" in Portuguese, as the approved prototype writes it; "6:30 PM" in English. */
 export const clockTime = (iso: string): string => {
   const at = new Date(iso);
@@ -65,6 +68,21 @@ const weekdaysText = (days: ReadonlyArray<Weekday>): string => {
   return listText(names.map((n, i) => (i < last ? n.replace('-feira', '') : n)));
 };
 
+const SUNDAY_FIRST: ReadonlyArray<Weekday> = ['SU', ...WEEK.filter((d) => d !== 'SU')];
+/** "domingo a quinta-feira": three or more days in a row are said by the first and the last. */
+const weekdaysShort = (days: ReadonlyArray<Weekday>): string => {
+  for (const week of [WEEK, SUNDAY_FIRST]) {
+    const run = week.filter((d) => days.includes(d));
+    const [first] = run;
+    const last = run.at(-1);
+    if (first && last && run.length > 2 && week.indexOf(last) - week.indexOf(first) === run.length - 1) {
+      const from = weekdaysText([first]);
+      return t.taskBox.weekdayRange(from.endsWith('-feira') && last !== 'SA' && last !== 'SU' ? from.replace('-feira', '') : from, weekdaysText([last]));
+    }
+  }
+  return weekdaysText(days);
+};
+
 const isWeekend = (days: ReadonlyArray<Weekday>) => days.every((d) => d === 'SA' || d === 'SU');
 
 /** "todo dia", "toda terça e sexta-feira", "a cada 3 dias". */
@@ -99,4 +117,13 @@ export const partText = (part: DayPart) => ({ morning: t.tasks.inMorning, aftern
 export const ruleText = (task: TaskDetail, part: DayPart | null): string | null => {
   const rule = task.recurrence && recurrenceText(task.recurrence, task.date);
   return [rule, part && partText(part)].filter(Boolean).join(', ') || null;
+};
+
+/** "todo dia, manhã e noite", "terça e quinta-feira, à noite": the rule under the name of a habit and of a template. */
+export const habitRule = ({ recurrence, date, dayParts }: Pick<TaskDetail, 'recurrence' | 'date' | 'dayParts'>): string => {
+  const names = { morning: t.planner.morning, afternoon: t.planner.afternoon, evening: t.planner.evening };
+  const [only] = dayParts;
+  const parts = dayParts.length === 1 && only ? partText(only) : listText(dayParts.map((part) => names[part].toLowerCase()));
+  const weekly = recurrence?.mode === 'scheduled' && recurrence.frequency === 'weekly' && recurrence.interval === 1 && recurrence.weekdays.length < 7;
+  return [recurrence && (weekly ? weekdaysShort(recurrence.weekdays) : recurrenceText(recurrence, date)), parts].filter(Boolean).join(', ');
 };

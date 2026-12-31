@@ -496,6 +496,14 @@ export const TEXTS = {
       "Alérgenos e dietas"
     ]
   },
+  "foods.compositeServing": {
+    "en-US": [
+      "{serving} ({amount})"
+    ],
+    "pt-BR": [
+      "{serving} ({amount})"
+    ]
+  },
   "foods.createFood": {
     "en-US": [
       "Create food"

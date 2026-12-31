@@ -31,7 +31,7 @@ describe('regras de dependência (hexagonal)', () => {
             FORBIDDEN_IN_CORE.some((r) => r.test(bare)),
             `${file} importa ${spec}`,
           ).toBe(false);
-          // O índice do kit puxa Fastify: só tipos nele; valores vêm dos subpaths puros (errors/authz).
+          // O índice do kit puxa Fastify: só tipos nele; valores vêm dos subpaths puros (errors/authz/crypto).
           if (bare === '@mfp/service-kit') expect(spec.startsWith('type:'), `${file}: import de valor do kit`).toBe(true);
         }
       }
@@ -47,10 +47,10 @@ describe('regras de dependência (hexagonal)', () => {
     }
   });
 
-  it('só adapters/outbound/dynamodb importa o AWS SDK', () => {
+  it('só adapters/outbound/dynamodb e sqs importam o AWS SDK', () => {
     for (const file of files(SRC)) {
       const usesSdk = imports(file).some((s) => s.includes('@aws-sdk/'));
-      expect(usesSdk, file).toBe(file.includes('adapters/outbound/dynamodb/'));
+      if (usesSdk) expect(file).toMatch(/adapters\/outbound\/(dynamodb|sqs)\//);
     }
   });
 });
