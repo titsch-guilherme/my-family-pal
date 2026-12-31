@@ -27,10 +27,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Pessoa sem meta` | `431df984bd98a91c` | E1 | — |
 | Cenário | `Voltar ao calculado` | `edcb5e03c1e0dcb6` | E1 | — |
 | Cenário | `Barra com leitor de tela e teclado` | `3632caa899ee19c7` | E1 | — |
-| RN | `RN-ALI-CARDAPIO-020` | `9e68c45d23e819c1` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `92f8b102e5df506f` | E2 | — |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` | E1 | — |
-| Tela | `alimentacao/Cardapio` | `24b5682664194da4` | E9 | and, web |
+| RN | `RN-ALI-CARDAPIO-020` | `6ef5ab6979abbdfb` | E11 | and, ios, web |
+| RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` | E11 | and, ios, web |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E11 | and, ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E11 | and, ios, web |
+| Tela | `alimentacao/Cardapio` | `6a365010745a86a8` | E9 | and, ios, web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -57,7 +58,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E1 | — |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `alimentacao/02-planejar-a-semana` | `aada71a3dae7c33f` | E1 | — |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `fee2a7d9a80f6abf` | E1 | and, ios, web |
 
 ## 1. Critérios de aceite → testes
 
@@ -65,12 +66,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ver o impacto enquanto arrasta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Trocar de pessoa sem perder o ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Ver o impacto enquanto arrasta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
 | C03 Ajustar a porção pela barra | ali | N/A | N/A — mover a barra é da tela; a quantidade que ela envia está no C02 | — | — | — |
 | C04 Digitar o valor | ali | N/A | N/A — digitar o valor é da tela | — | — | — |
-| C05 Pessoa sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Pessoa sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
+| C06 Voltar ao calculado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-015.test.ts` | Local (Vitest) | E11 | passou |
 | C07 Barra com leitor de tela e teclado | ali | N/A | N/A — teclado e leitor de tela são do cliente | — | — | — |
 | C01 Ver o impacto enquanto arrasta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Trocar de pessoa sem perder o ajuste | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E2 | passou |
@@ -116,6 +117,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/19 passou inteira |
 | E9 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; com o teclado aberto e pouca altura, o cartão do dia rola com a página e o campo fica à vista (DIV-2613), conferido também no iPad mini deitado; pacote `Menu` do app-ios 210 de 210 |
 | E10 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/19 passou inteira |
+| E11 | 2026-12-31 | `dbb7f19b2` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 
@@ -132,6 +134,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-28 | só web: Tela `alimentacao/Cardapio` ba6f6f10→75abd7f9 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
 | V3 | 2026-12-28 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` e57a82df→92f8b102 | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
 | V4 | 2026-12-31 | só ios: Tela `alimentacao/Cardapio` 75abd7f9→24b56826 | C01, C02, C03, C04, C05, C06, C07 | — | E9 |
+| V5 | 2026-12-31 | só ali: RN `RN-ALI-CARDAPIO-020` 9e68c45d→6ef5ab69; RN `RN-ALI-CARDAPIO-026` novo; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 92f8b102→a891ebeb; Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` 3e17a70a→1b02b9ed; Tela `alimentacao/Cardapio` 24b56826→6a365010; Fluxo `alimentacao/02-planejar-a-semana` aada71a3→fee2a7d9 | C01, C02, C03, C04, C05, C06, C07 | — | E11 |
 
 ## 5. Critérios retirados
 
