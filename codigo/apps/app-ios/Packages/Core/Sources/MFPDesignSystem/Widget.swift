@@ -187,8 +187,10 @@ struct RingCard: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        for (view, frame) in zip(subviews, frames(bounds.width, subviews)) {
-            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
+        // The texts get the width they were measured with and no height, so rounding never cuts their last line.
+        for (i, (view, frame)) in zip(subviews, frames(bounds.width, subviews)).enumerated() {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                       proposal: i == 0 ? ProposedViewSize(frame.size) : ProposedViewSize(width: max(bounds.width - frame.minX, 0), height: nil))
         }
     }
 }
