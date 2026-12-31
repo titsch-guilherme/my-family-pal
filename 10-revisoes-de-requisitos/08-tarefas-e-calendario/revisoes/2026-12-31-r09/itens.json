@@ -1,7 +1,7 @@
 {
   "modulo": "08-tarefas-e-calendario",
   "rodada": "2026-12-31-r09",
-  "gerado_em": "2026-12-31T19:09:30",
+  "gerado_em": "2026-12-31T19:41:47",
   "itens": {
     "MOD:08-tarefas-e-calendario": {
       "tipo": "MOD",
@@ -263,7 +263,7 @@
       "tipo": "PQ",
       "id": "TAR-P-32",
       "titulo": "Os textos novos da repetição mensal, em português e em inglês, podem ser estes?",
-      "hash": "7002c45bd6540673",
+      "hash": "e863c27a3cbe54f8",
       "status_doc": "a confirmar",
       "resolvido": ""
     },
