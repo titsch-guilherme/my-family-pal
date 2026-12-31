@@ -105,6 +105,7 @@ import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpLowWindow
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -567,11 +568,11 @@ private fun DetailBody(o: ExerciseOverview, videoBusy: Boolean, vm: ExerciseDeta
     TwoPanes(left, right)
 }
 
-/** bl-split: one column, two from 840 dp. */
+/** bl-split: one column, two from 840 dp ([mfpOneColumn] keeps one). */
 @Composable
 internal fun TwoPanes(left: @Composable () -> Unit, right: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        if (maxWidth >= 600.dp && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 840) {
+        if (maxWidth >= 600.dp && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 840 && !mfpOneColumn()) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Box(Modifier.weight(1f)) { left() }
                 Box(Modifier.weight(1f)) { right() }

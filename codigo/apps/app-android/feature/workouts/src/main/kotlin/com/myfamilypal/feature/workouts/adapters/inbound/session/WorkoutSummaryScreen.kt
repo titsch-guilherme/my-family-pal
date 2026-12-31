@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.feature.workouts.adapters.inbound.setTime
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -158,7 +159,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
         SummaryTopBar(s.workoutName, ui.date, stringResource(R.string.summary_back_to_workout), vm::backToWorkout, margin, Modifier.align(Alignment.CenterHorizontally))
         val offline = ui.saved?.synced == false
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::backToWorkout, {}), contentAlignment = Alignment.TopCenter) {
-            val wide = maxWidth >= 840.dp
+            val wide = maxWidth >= 840.dp && !mfpOneColumn()
             Column(
                 Modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -347,8 +348,10 @@ internal fun ExerciseCard(e: SessionExercise, editing: SummaryEdit? = null, onEd
         }
         val heads = listOf(stringResource(R.string.health_col_set), stringResource(R.string.summary_col_weight_reps), stringResource(R.string.summary_col1rm))
         BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (swapped) 12.dp else 8.dp)) {
-            // rs-sets: table-layout fixed, Série 44 and 1RM 112, the rest for load × reps.
-            val widths = listOf(44.dp, maxWidth - 44.dp - 112.dp, 112.dp)
+            // rs-sets: table-layout fixed, Série 44 and 1RM 112, the rest for load × reps. "Série" takes 2.5 times its 12 sp:
+            // with a large font its column grows, as in the SetTable.
+            val first = maxOf(44.dp, with(LocalDensity.current) { 12.sp.toDp() } * 2.55f)
+            val widths = listOf(first, maxWidth - first - 112.dp, 112.dp)
             Column {
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text(heads[0], Modifier.width(widths[0]), color = c.textSecondary, style = small)

@@ -53,6 +53,7 @@ import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.goals.R
@@ -271,7 +272,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
 /** Cards in one column on the phone and two from 600 dp (sx-grid). */
 @Composable
 private fun GoalGrid(goals: List<GoalProgress>, card: @Composable (GoalProgress) -> Unit) {
-    val columns = if (windowWidth() >= 600) 2 else 1
+    val columns = if (windowWidth() >= 600 && !mfpOneColumn()) 2 else 1
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         goals.chunked(columns).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
