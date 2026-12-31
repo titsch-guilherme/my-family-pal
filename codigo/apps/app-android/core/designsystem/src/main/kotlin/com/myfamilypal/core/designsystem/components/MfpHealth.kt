@@ -471,6 +471,19 @@ private fun SetGrid(modifier: Modifier, repsOnly: Boolean, slot: @Composable (In
     }
 }
 
+/** A row on the columns of [MfpSetTableHead], for a table that draws its own cells: [load] null has no such column. */
+@Composable
+fun MfpSetTableRow(modifier: Modifier = Modifier, index: @Composable () -> Unit, load: (@Composable () -> Unit)?, reps: @Composable () -> Unit, action: @Composable () -> Unit) {
+    SetGrid(modifier, repsOnly = load == null) { slot ->
+        when {
+            slot == 0 -> index()
+            slot == SLOT_CHECK -> action()
+            slot == 1 && load != null -> load()
+            else -> reps()
+        }
+    }
+}
+
 @Composable
 private fun SetInput(cell: MfpSetCell) {
     val c = MfpTheme.colors

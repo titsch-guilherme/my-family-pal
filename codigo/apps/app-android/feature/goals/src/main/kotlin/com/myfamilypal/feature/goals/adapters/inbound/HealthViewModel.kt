@@ -65,7 +65,7 @@ data class GoalForm(
     val allMeasures: Boolean = false,
     val initial: String = "",
     val target: String = "",
-    /** The measure [initial] and [target] were typed for. */
+    /** The measure [initial] and [target] were filled in for. */
     val valuesOf: com.myfamilypal.feature.goals.domain.Metric? = null,
     val deadline: LocalDate? = null,
     val title: String = "",

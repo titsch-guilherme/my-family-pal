@@ -106,13 +106,37 @@ class RfSauObjetivo002Test {
 
         vm.updateCreate { it.copy(initial = "3", target = "5") }
         vm.back()
-        vm.updateCreate { it.copy(performanceName = "Correr na rua") }
+        vm.updateCreate { it.copy(performanceName = " correr ") }
         vm.next()
-        assertEquals("3" to "5", vm.create.value!!.run { initial to target }, "corrigir o nome guarda os valores")
+        assertEquals("3" to "5", vm.create.value!!.run { initial to target }, "o mesmo nome, escrito de outro jeito, guarda os valores")
         vm.back()
         vm.updateCreate { it.copy(performanceUnit = "min") }
         vm.next()
         assertEquals("" to "", vm.create.value!!.run { initial to target }, "a unidade nova pede valores novos")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C03 A sugestao de um desempenho nao passa para outro da mesma unidade`() = runTest(main.dispatcher) {
+        val w = World()
+        w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.Performance, PerformanceMetric("Supino", "kg"), "Supino 80", 60.0, 80.0, null)).ok()
+        val vm = GoalsViewModel(w.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.startCreate()
+        vm.updateCreate { it.copy(type = GoalType.Performance) }
+        vm.next()
+        vm.updateCreate { it.copy(performanceName = "Supino", performanceUnit = "kg") }
+        vm.next()
+        assertEquals("60", vm.create.value!!.initial)
+        vm.back()
+        vm.updateCreate { it.copy(performanceName = "Agachamento") }
+        vm.next()
+        assertEquals("", vm.create.value!!.initial)
+        vm.updateCreate { it.copy(initial = "90", target = "100") }
+        vm.back()
+        vm.updateCreate { it.copy(performanceName = "Supino") }
+        vm.next()
+        assertEquals("60" to "", vm.create.value!!.run { initial to target })
     }
 
     @Test
