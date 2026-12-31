@@ -108,10 +108,14 @@ describe('ClaudeLanguageModel', () => {
     expect((await run([start, end(reason)])).received).toMatchObject([{ type: 'end', stop }]);
   });
 
+  it('says which reason to stop it does not know', async () => {
+    expect((await run([start, end('something_new')])).received).toMatchObject([{ stop: 'invalid', problem: 'stop_something_new' }]);
+  });
+
   it('does not send a blank text back, nor go on with a call whose arguments were cut', async () => {
     const tool = open(1, { type: 'tool_use', id: 'c', name: 'get_family', input: {} });
     expect((await run([start, open(0, { type: 'text', text: '' }), piece(0, { type: 'text_delta', text: '\n\n' }), tool, end('tool_use')])).received.at(-1)).toMatchObject({ blocks: [{ type: 'tool_call', id: 'c', input: {} }] });
-    expect((await run([start, tool, piece(1, { type: 'input_json_delta', partial_json: '{"a"' }), end('tool_use')])).received).toMatchObject([{ stop: 'invalid', blocks: [] }]);
+    expect((await run([start, tool, piece(1, { type: 'input_json_delta', partial_json: '{"a"' }), end('tool_use')])).received).toMatchObject([{ stop: 'invalid', blocks: [], problem: 'arguments' }]);
   });
 
   const failure = (status: number | undefined, type: string) => APIError.generate(status, { type: 'error', error: { type, message: 'text' } }, 'text', new Headers());
