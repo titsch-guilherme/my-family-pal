@@ -14,6 +14,7 @@ import { useRestrictions } from './diary/use-diary.ts';
 import { amount, categoryName, measureName, menuGroupName, num, scaleKcal, shortDate, unitOf } from './format.ts';
 import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
+import { useFoodFormsOver } from './food-draft.ts';
 import { commandErrorText } from './error-text.ts';
 import { errorCode, foodsKeys, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 import { useFoodUnits } from './food-units.ts';
@@ -29,6 +30,7 @@ export const foodPaths = {
 const GRAMS_100 = 'per-100';
 
 export function FoodDetailPage() {
+  useFoodFormsOver();
   useFoodUnits();
   const { foodId = '' } = useParams();
   const navigate = useNavigate();

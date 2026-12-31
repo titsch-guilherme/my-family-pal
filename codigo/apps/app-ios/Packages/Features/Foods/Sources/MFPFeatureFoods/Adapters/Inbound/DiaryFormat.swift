@@ -260,6 +260,20 @@ extension DiaryFmt {
             shown: shown, more: more == 1 ? T.diaryMoreIngredient : T.diaryMoreIngredients(String(more)), less: T.menuFewerWarnings)
     }
 
+    // With one item the text is in the singular (DIV-2475).
+    static func logChosen(_ count: Int) -> String { count == 1 ? T.addFoodLogCountOne : T.addFoodLogCount(String(count)) }
+    static func chosenSummary(_ count: Int, kcal total: Double) -> String {
+        count == 1 ? T.addFoodChosenSummaryOne(kcal(total)) : T.addFoodChosenSummary(String(count), kcal(total))
+    }
+    static func discardTitle(_ count: Int) -> String { count == 1 ? T.addFoodDiscardTitleOne : T.addFoodDiscardTitle(String(count)) }
+    static func discardBody(_ names: [String]) -> String {
+        names.count == 1 ? T.addFoodDiscardBodyOne(names[0]) : T.addFoodDiscardBody(Fmt.joinNames(names))
+    }
+    static func copied(_ count: Int, to meal: Meal) -> String {
+        let meal = Fmt.lower(mealName(meal))
+        return count == 1 ? T.diaryCopiedCountOne(meal) : T.diaryCopiedCount(String(count), meal)
+    }
+
     /// What changed among the ingredients that are not flexible: "Sem creme de leite. Azeite em outra quantidade".
     static func ingredientChanges(_ ingredients: [DishIngredient]) -> String? {
         let gone = ingredients.filter { !$0.isEaten }.map { lowerFirst($0.name) }

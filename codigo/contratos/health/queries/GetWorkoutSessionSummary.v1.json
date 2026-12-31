@@ -373,11 +373,64 @@
                   "maxLength": 80
                 }
               },
-              "description": "Nomes dos exercícios de cada supersérie, quando os grupos do dia não são os do treino."
+              "description": "Nomes dos exercícios de cada superset feito hoje. O que o treino já tem não entra."
+            },
+            "added": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "description": "Exercícios acrescentados hoje, na ordem da sessão (SAU-P-44). Ausente em resposta anterior a estes campos."
+            },
+            "setCounts": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "exerciseName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "setCount": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "exerciseName",
+                  "setCount"
+                ]
+              },
+              "description": "Número de séries com que o exercício vai para o treino, quando muda (SAU-P-44)."
+            },
+            "supersetsUndone": {
+              "type": "array",
+              "maxItems": 25,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 50,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "description": "Nomes dos exercícios de cada superset do treino desfeito hoje (SAU-P-44)."
+            },
+            "reordered": {
+              "type": "boolean",
+              "description": "Os exercícios do treino estão em outra ordem (SAU-P-44)."
             },
             "other": {
               "type": "boolean",
-              "description": "Mudanças sem linha própria: exercício acrescentado, retirado ou movido, séries a mais ou a menos, supersérie desfeita."
+              "description": "Há mudança além de `swaps`, `rests` e `supersets`: as de `added`, `setCounts`, `supersetsUndone` e `reordered`, ou exercício que a sessão não tem mais."
             },
             "loadsDiffer": {
               "type": "boolean",
