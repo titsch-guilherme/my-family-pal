@@ -1,10 +1,12 @@
 // Reading the stars and the rewards, and running what changes them.
 
 import { useOnlineStatus, useSnackbar } from '@mfp/ui';
+import { newIdempotencyKey } from '@mfp/web-networking';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useRef } from 'react';
 import { useTasksDependencies } from '../../../di/tasks-dependencies.tsx';
 import type { BoardContext } from '../../../domain/board.ts';
-import { TaskRefusedError, type TaskRefusal, type TasksGateway } from '../../../domain/tasks-gateway.ts';
+import { TaskRefusedError, type TasksGateway } from '../../../domain/tasks-gateway.ts';
 import { t } from './texts.ts';
 import { keys, REFRESH_EVERY_MS } from './use-board.ts';
 import { useTaskCommand } from './use-task-form.ts';
@@ -20,6 +22,8 @@ export function useStars(context: BoardContext | null | undefined, memberId: str
     getNextPageParam: (last) => last.nextToken,
     enabled: familyId !== '',
     staleTime: 0,
+    // With the requests, which are read as often: one answered elsewhere leaves the list and the held stars together.
+    refetchInterval: REFRESH_EVERY_MS,
   });
 }
 
@@ -42,7 +46,7 @@ interface Running<T> {
   readonly command: (gateway: TasksGateway, familyId: string) => Promise<T>;
   readonly onDone: (answer: T) => void;
   /** Returns whether it has said what happened; otherwise the message of a failure shows. */
-  readonly onRefused?: (reason: TaskRefusal) => boolean;
+  readonly onRefused?: (refusal: TaskRefusedError) => boolean;
 }
 
 /** One command at a time, only with a connection; a refusal reads everything again, because the screen was behind. */
@@ -63,10 +67,17 @@ export function useStarsCommand(context: BoardContext) {
         onSuccess: () => done(),
         onError: (error) => {
           if (error instanceof TaskRefusedError) command.readAgain();
-          if (!(error instanceof TaskRefusedError && onRefused?.(error.reason))) snackbar({ text: t.common.network });
+          if (!(error instanceof TaskRefusedError && onRefused?.(error))) snackbar({ text: t.common.network });
         },
       },
     );
   };
-  return { run, isPending: command.isPending } as const;
+  // The same wish has the same key for as long as its dialog is open; another amount or cost is another wish.
+  const last = useRef({ wish: '', key: '' });
+  const attemptOf = (...wish: ReadonlyArray<string | number>): string => {
+    const asked = JSON.stringify(wish);
+    if (last.current.wish !== asked) last.current = { wish: asked, key: newIdempotencyKey() };
+    return last.current.key;
+  };
+  return { run, attemptOf, isPending: command.isPending } as const;
 }

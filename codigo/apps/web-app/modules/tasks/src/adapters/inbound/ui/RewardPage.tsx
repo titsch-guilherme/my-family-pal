@@ -53,7 +53,7 @@ function RewardForm({ context, reward }: { readonly context: BoardContext; reado
           // What somebody else changed in the other fields stays.
           const now = (await gateway.listRewards({ familyId })).rewards.find((r) => r.rewardId === rewardId);
           if (!now) throw new TaskRefusedError('gone', error);
-          return gateway.saveReward({ familyId, reward: mergeReward(old, mine, now), existing: { rewardId, expectedVersion: now.version } });
+          return gateway.saveReward({ familyId, reward: mergeReward(old, mine, rewardOf(rewardForm(family, now), family)), existing: { rewardId, expectedVersion: now.version } });
         }
       },
       {
@@ -134,7 +134,11 @@ export function RewardPage() {
   const { rewardId } = useParams();
   const context = useBoardContext();
   const rewards = useRewards(context.data);
-  const reward = rewards.data?.rewards.find((r) => r.rewardId === rewardId);
+  // The one the form opened with: the list is read again meanwhile, and its new version would let this form undo what
+  // somebody else changed.
+  const [opened, setOpened] = useState<Reward | undefined>(undefined);
+  const reward = opened && opened.rewardId === rewardId ? opened : rewards.data?.rewards.find((r) => r.rewardId === rewardId);
+  if (reward !== opened) setOpened(reward);
 
   // Only adults create and change rewards (RN-TAR-ESTRELA-008).
   if (context.data && !context.data.isAdult) return <Navigate to={REWARDS_PATH} replace />;

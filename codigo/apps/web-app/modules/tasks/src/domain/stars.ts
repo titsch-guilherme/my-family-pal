@@ -87,7 +87,8 @@ export const rewardForm = (family: ReadonlyArray<string>, reward?: Reward): Rewa
   icon: reward?.icon ?? null,
   description: reward?.description ?? '',
   cost: reward ? String(reward.cost) : '',
-  memberIds: reward?.memberIds ?? family,
+  // Whoever left the family is not there to be chosen.
+  memberIds: reward?.memberIds?.filter((id) => family.includes(id)) ?? family,
 });
 
 export const validateReward = ({ title, cost, memberIds }: RewardForm): ReadonlyArray<RewardField> => [
