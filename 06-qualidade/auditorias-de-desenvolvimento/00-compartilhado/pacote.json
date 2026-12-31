@@ -123,7 +123,7 @@
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
-    "ROTEIRO": "2bdbbba3b3f2748b",
+    "ROTEIRO": "dd9051c57e341068",
     "TEXTO:keyboard.next": "e65281752feb677d",
     "TEXTO:calendar.title": "ecd09b2703f8d09f",
     "TEXTO:tasks.title": "39117743065a10c0",
@@ -785,6 +785,15 @@
       "sha": "751ccd7685",
       "de": "0c1053d92ff36da2",
       "para": "28b3a3d7ff69d0fa"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2449",
+      "em": "2026-12-31T02:27:35",
+      "sha": "fce5df0762",
+      "de": "2bdbbba3b3f2748b",
+      "para": "dd9051c57e341068"
     }
   ]
 }
