@@ -855,7 +855,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val SETTLE_WAITS = listOf(300L, 700L, 1000L, 2000L, 3000L, 3000L)
 
         /** "150" or "22,5" while editing (the field shows what the member types). */
-        fun plain(kg: Double): String = shownLoad(kg).let { v -> if (v % 1.0 == 0.0) v.toInt().toString() else v.toString().replace('.', ',') }
+        fun plain(kg: Double): String = typedLoad(kg)
 
         /** "18:00" or "7:30"; null when it is not a time of the day. */
         fun parseTime(text: String): LocalTime? {

@@ -3,7 +3,10 @@ package com.myfamilypal.feature.workouts
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
@@ -48,4 +51,17 @@ class SetsSheetColumnsTest {
     @Test
     @Config(sdk = [36], qualifiers = "pt-rBR-w411dp-h914dp-420dpi", fontScale = 2f)
     fun `(RF-SAU-TREINO-011) Colunas da folha de series alinhadas com a letra em dobro`() = aligned()
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w411dp-h914dp-420dpi", fontScale = 2f)
+    fun `(RF-SAU-TREINO-011) Unidade da carga e do descanso inteiras com a letra em dobro`() {
+        aligned()
+        listOf("Carga (kg)", "min").forEach { text ->
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(text, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            val laid = layouts.single()
+            val widest = (0 until laid.lineCount).maxOf { laid.getLineRight(it) - laid.getLineLeft(it) }
+            assertTrue(laid.getLineEnd(laid.lineCount - 1) == text.length && widest <= laid.layoutInput.constraints.maxWidth, "$text cortado")
+        }
+    }
 }
