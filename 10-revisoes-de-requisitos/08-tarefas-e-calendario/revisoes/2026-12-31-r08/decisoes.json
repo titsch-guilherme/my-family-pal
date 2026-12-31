@@ -1,0 +1,139 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-31-r08",
+  "gerado_em": "2026-12-31T16:50:41",
+  "exportado_em": "2026-12-31T19:01:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Resposta do Guilherme na thread, 2026-12-31 19:01 UTC: \"Exceto a P27 (repetir sempre no mesmo dia do mes (penultima terça do mes, ultima terça do mes, primeira terça do mes, segunda terça do mes, terceira terça do mes)) Os demais estão ok\". Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "PQ:TAR-P-25": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1c7ddd89e67c224d",
+      "tipo": "PQ",
+      "id": "TAR-P-25",
+      "titulo": "Uma tarefa editada em \"esta e as próximas\" fica dividida em partes. O que \"Excluir tudo\" e \"Esta e as próximas\" apagam nela?"
+    },
+    "PQ:TAR-P-26": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7a011f1260bde4d7",
+      "tipo": "PQ",
+      "id": "TAR-P-26",
+      "titulo": "O modelo da caixa guarda a data em que a repetição termina?"
+    },
+    "PQ:TAR-P-27": {
+      "decisao": "rejeitado",
+      "feedback": "repetir sempre no mesmo dia do mes (penultima terça do mes, ultima terça do mes, primeira terça do mes, segunda terça do mes, terceira terça do mes)",
+      "hash": "4592e49bcdfe439a",
+      "tipo": "PQ",
+      "id": "TAR-P-27",
+      "titulo": "Num modelo que se repete todo mês, em que dia cai a tarefa? Hoje o app guarda o dia de hoje sem mostrar"
+    },
+    "PQ:TAR-P-28": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e98605c499944b35",
+      "tipo": "PQ",
+      "id": "TAR-P-28",
+      "titulo": "O que o app diz quando alguém marca a tarefa enquanto outra pessoa edita \"só esta\"? Hoje aparece como falha de conexão"
+    },
+    "PQ:TAR-P-29": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4daa31bb37b92abf",
+      "tipo": "PQ",
+      "id": "TAR-P-29",
+      "titulo": "No calendário que abre no campo de data opcional, como a pessoa volta a ficar sem data?"
+    },
+    "PQ:TAR-P-30": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "25a36195e6617776",
+      "tipo": "PQ",
+      "id": "TAR-P-30",
+      "titulo": "Por quanto tempo a produção guarda o arquivo de eventos da família, usado para refazer dados de um serviço novo? O documento de dados diz 30 dias e a produção guarda 365"
+    },
+    "PQ:TAR-P-31": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e257051021f78aa6",
+      "tipo": "PQ",
+      "id": "TAR-P-31",
+      "titulo": "Os 24 textos curtos que o app ganhou em 2026-12-24 (PR 588) podem ficar como estão?"
+    },
+    "CAP:estrelas-e-recompensas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2e82dd434dd74d10",
+      "tipo": "CAP",
+      "id": "CAP-TAR-ESTRELA",
+      "titulo": "estrelas-e-recompensas"
+    },
+    "CAP:lembretes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a21a4f7701f19635",
+      "tipo": "CAP",
+      "id": "CAP-TAR-LEMBRETE",
+      "titulo": "lembretes"
+    },
+    "CAP:quadro-de-tarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8b0771d04c5463aa",
+      "tipo": "CAP",
+      "id": "CAP-TAR-QUADRO",
+      "titulo": "quadro-de-tarefas"
+    },
+    "CAP:tarefas-domesticas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b359fcd80d1dd7bd",
+      "tipo": "CAP",
+      "id": "CAP-TAR-CHORE",
+      "titulo": "tarefas-domesticas"
+    },
+    "TELA:tarefas-e-calendario/CaixaTarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "681cb944ac5e7bb3",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/CaixaTarefas",
+      "titulo": "Caixa de tarefas"
+    },
+    "TELA:tarefas-e-calendario/FormularioTarefa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ad765589c635da8",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/FormularioTarefa",
+      "titulo": "Formulário de tarefa"
+    },
+    "TELA:tarefas-e-calendario/QuadroTarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7cd8757849a439e4",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/QuadroTarefas",
+      "titulo": "Quadro de tarefas"
+    },
+    "FLUXO:tarefas-e-calendario/02-criar-e-mudar-uma-tarefa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7c15c0d2784ad46f",
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/02-criar-e-mudar-uma-tarefa",
+      "titulo": "Fluxo 02. Criar e mudar uma tarefa"
+    },
+    "ADR:ADR-0090": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c32d192e1a8df087",
+      "tipo": "ADR",
+      "id": "ADR-0090",
+      "titulo": "Estrelas como extrato e hábitos calculados na leitura"
+    }
+  }
+}

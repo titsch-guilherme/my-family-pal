@@ -16,7 +16,7 @@ onFlowComplete:
 #   RF-ALI-ALIMENTO-004 · C02 Já adicionado
 #   RF-ALI-ALIMENTO-019 · C01 Marcar as refeições de um alimento da família; C02 Marcar um alimento do catálogo base;
 #                         C03 O cardápio usa o alimento nas refeições marcadas
-#   RF-ALI-DIARIO-006 · C05 Trocar um item; C07 Item com restrição, só no Android
+#   RF-ALI-DIARIO-006 · C05 Trocar um item; C07 Item com restrição
 
 - runScript:
     file: ../../scripts/pre-voo.js
@@ -340,57 +340,53 @@ onFlowComplete:
 
 # Com intolerância à lactose, trocar o planejado por um alimento com leite pergunta antes: "Cancelar" não grava e mantém a
 # troca; "Registrar" grava (DIARIO-006 C07). O cardápio tem um prato por refeição (DEC-2362), então vale o aviso de um
-# item; o de vários é conferido nos testes de tela. No iPhone, entra com a DIV-2472 dele.
+# item; o de vários é conferido nos testes de tela.
+- runFlow: ../../subflows/marcar-intolerancia-a-lactose.yaml
 - runFlow:
-    when:
-      platform: Android
-    commands:
-      - runFlow: ../../subflows/marcar-intolerancia-a-lactose.yaml
-      - runFlow:
-          file: ../../subflows/ir-para-refeicao-do-diario.yaml
-          env:
-            REFEICAO: "Lanche da tarde"
-      - tapOn:
-          text: "Comi o planejado"
-          below: "Lanche da tarde"
-      - extendedWaitUntil:
-          visible: "Registrar lanche da tarde"
-          timeout: 15000
-      - tapOn: "Trocar Café com leite"
-      - extendedWaitUntil:
-          visible: "Buscar alimento ou receita"
-          timeout: 15000
-      - tapOn: "Buscar alimento ou receita"
-      - inputText: "iogurte natural desnatado"
-      - extendedWaitUntil:
-          visible: "Iogurte, natural, desnatado(, .*)?"
-          timeout: 20000
-      - runFlow: ../../subflows/fechar-teclado.yaml
-      - tapOn:
-          text: "Iogurte, natural, desnatado(, .*)?"
-          index: 0
-      - extendedWaitUntil:
-          visible: "(.*, )?No lugar de Café com leite · .* kcal"
-          timeout: 20000
-      - tapOn: "Registrar tudo"
-      - extendedWaitUntil:
-          visible: "Contém leite: atenção à intolerância à lactose de Marina Teste"
-          timeout: 20000
-      - assertVisible: "Iogurte, natural, desnatado está marcado com leite\\. O aviso não impede: registrar mesmo assim\\?"
-      - takeScreenshot: ${PLAT}-e2e-02-28-aviso-do-planejado
-      - tapOn: "Cancelar"
-      - extendedWaitUntil:
-          notVisible: "Contém leite: .*"
-          timeout: 10000
-      - assertVisible: "(.*, )?No lugar de Café com leite · .* kcal"
-      - tapOn: "Registrar tudo"
-      - extendedWaitUntil:
-          visible: "Contém leite: .*"
-          timeout: 20000
-      - tapOn: "Registrar"
-      - extendedWaitUntil:
-          visible: "Lanche da tarde registrado: Iogurte, natural, desnatado, .*"
-          timeout: 20000
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da tarde"
+- tapOn:
+    text: "Comi o planejado"
+    below: "Lanche da tarde"
+- extendedWaitUntil:
+    visible: "Registrar lanche da tarde"
+    timeout: 15000
+- tapOn: "Trocar Café com leite"
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 15000
+- tapOn: "Buscar alimento ou receita"
+- inputText: "iogurte natural desnatado"
+- extendedWaitUntil:
+    visible: "Iogurte, natural, desnatado(, .*)?"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn:
+    text: "Iogurte, natural, desnatado(, .*)?"
+    index: 0
+- extendedWaitUntil:
+    visible: "(.*, )?No lugar de Café com leite · .* kcal"
+    timeout: 20000
+- tapOn: "Registrar tudo"
+- extendedWaitUntil:
+    visible: "Contém leite: atenção à intolerância à lactose de Marina Teste"
+    timeout: 20000
+- assertVisible: "Iogurte, natural, desnatado está marcado com leite\\. O aviso não impede: registrar mesmo assim\\?"
+- takeScreenshot: ${PLAT}-e2e-02-28-aviso-do-planejado
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    notVisible: "Contém leite: .*"
+    timeout: 10000
+- assertVisible: "(.*, )?No lugar de Café com leite · .* kcal"
+- tapOn: "Registrar tudo"
+- extendedWaitUntil:
+    visible: "Contém leite: .*"
+    timeout: 20000
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Lanche da tarde registrado: Iogurte, natural, desnatado, .*"
+    timeout: 20000
 
 # Um alimento do catálogo base é marcado sem ser copiado para a família, e a semana seguinte o usa no lanche
 # (ALIMENTO-019 C02).

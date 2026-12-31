@@ -4750,7 +4750,7 @@
     },
     {
       "id": "formulario-tarefa-caixa-cheia",
-      "tela": "FormularioTarefa",
+      "tela": "QuadroTarefas",
       "estado": "caixaCheia",
       "rfs": [
         "RF-TAR-MODELO-001"

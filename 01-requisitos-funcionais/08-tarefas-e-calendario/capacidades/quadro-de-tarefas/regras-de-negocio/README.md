@@ -3,7 +3,7 @@ id: RN-TAR-QUADRO
 status: proposto
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas]
 afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, api-agente]
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # regras-de-negocio
@@ -30,3 +30,4 @@ atualizado: 2026-12-24
 | RN-TAR-QUADRO-016 | Excluir uma tarefa que se repete oferece **só esta**, **esta e as próximas** (mantém o histórico) e **excluir tudo** (apaga também o histórico). Sempre pede confirmação e diz o que será perdido. | pedido de 2026-12-24 | RF-TAR-QUADRO-008 |
 | RN-TAR-QUADRO-017 | Os limites do formulário valem na criação e na edição: título de 1 a 60 caracteres e descrição de até 500. Quem salva uma tarefa que outra pessoa mudou ou excluiu é avisado e não sobrescreve sem saber. | derivado de `RF-TAR-QUADRO-007` | RF-TAR-QUADRO-007 |
 | RN-TAR-QUADRO-018 | Quando um membro conclui **todas** as tarefas de hoje (progresso completo, com pelo menos uma feita), o app comemora com uma animação curta, uma vez por dia em cada aparelho, e o serviço publica um evento. Tarefas livres não contam. A animação não bloqueia a tela e respeita o movimento reduzido do sistema. | DEC-1245; revisão r01 (TAR-P-16) | RF-TAR-QUADRO-010 |
+| RN-TAR-QUADRO-019 | Uma família tem até **500 tarefas ativas** ao mesmo tempo. Cada rotina ou tarefa que se repete conta uma vez. Ao criar a 501ª, o app não cria e pede para excluir alguma. | `DEC-1256` (decidido em 2026-12-24) | RF-TAR-ROTINA-001, RF-TAR-CHORE-001 |

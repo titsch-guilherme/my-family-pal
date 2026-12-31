@@ -94,7 +94,6 @@ mídias para uma pasta pronta para publicar ou anexar ao PR.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import copy
 import datetime as dt
 import functools
@@ -108,7 +107,6 @@ import re
 import shutil
 import subprocess
 import sys
-import threading
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -246,6 +244,17 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
 
 # ------------------------------------------------------------------ testes (JUnit)
 
+def importar_capturas_da_suite(mod: str, s: dict, pasta_saida: str) -> None:
+    """Registra no manifesto as capturas que a suíte deixou, se ela declara `capturas` (testes nativos e Maestro, ADR-0044)."""
+    if not (cap := s.get("capturas")):
+        return
+    pasta_caps = cap["pasta"].replace("{saida_dir}", pasta_saida)
+    if not os.path.isabs(pasta_caps):
+        pasta_caps = os.path.join(R, s["pasta"], pasta_caps)
+    n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]), cap.get("dados", "app com adaptadores simulados"))
+    print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+
+
 def cmd_testes(a) -> None:
     """Termina com 1 se alguma suíte desta execução falhou, pelo critério do portão: teste falhando ou comando com erro.
 
@@ -259,7 +268,7 @@ def rodar_testes(a) -> list[str]:
     """Roda as suítes pedidas, guarda e mostra os resultados; devolve as que falharam nesta execução."""
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
-    destino = os.path.join(R, pasta_mod(mod), LOCAL, "testes")
+    destino = getattr(a, "destino", None) or os.path.join(R, pasta_mod(mod), LOCAL, "testes")
     os.makedirs(destino, exist_ok=True)
     falharam = []
     pedidas = [j.strip() for j in (a.jornadas or "").split(",") if j.strip()]
@@ -303,9 +312,10 @@ def rodar_testes(a) -> list[str]:
             publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             simulador = os.environ.get("MFP_IOS_DEVICE", "") if s["componente"] == "app-ios" and na_pasta(s["pasta"], JORNADAS_MOBILE) else ""
-            with teclado_na_tela(simulador):
-                r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
-                                   env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
+            if simulador and ajustar_teclado(simulador):
+                print("  AVISO: teclado do simulador não ajustado")
+            r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True,
+                               env={**os.environ, "MFP_JORNADAS": ",".join(pedidas)})
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
@@ -336,14 +346,8 @@ def rodar_testes(a) -> list[str]:
             print(f"  {tot['passou']} passou / {tot['falhou']} falhou / {tot['pulou']} pulou (saída {r.returncode})")
             if r.returncode and not tot["falhou"]:   # o motivo está na saída do comando, não nos testes
                 print("  " + (r.stderr or r.stdout)[-800:].replace("\n", "\n  "))
-            if s.get("capturas"):   # testes de captura nativos e Maestro (ADR-0044)
-                cap = s["capturas"]
-                pasta_caps = cap["pasta"].replace("{saida_dir}", pasta_saida)
-                if not os.path.isabs(pasta_caps):
-                    pasta_caps = os.path.join(R, s["pasta"], pasta_caps)
-                n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
-                                           cap.get("dados", "app com adaptadores simulados"))
-                print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+            if not getattr(a, "destino", None):   # na fila, quem importa é ela, uma jornada por vez: o manifesto é um arquivo só
+                importar_capturas_da_suite(mod, s, pasta_saida)
         for suite, faltam, resto_passou in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
             recuperou = False
             if getattr(a, "retomada", False):
@@ -400,60 +404,29 @@ def jornadas_a_retomar(xml: str, saida: str, titulos: dict[str, str]) -> list[st
 DOMINIOS_DO_TECLADO = ("com.apple.keyboard.preferences", "com.apple.Preferences")
 
 
-def ajustar_teclado(udid: str) -> tuple[list[str], list[str]]:
-    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; ([domínios em que estava ligada], [em que falhou])."""
-    voltou, falhou = [], []
+def ajustar_teclado(udid: str) -> list[str]:
+    """Desliga, com o simulador ligado, a preferência que esconde o teclado de software; devolve os domínios em que falhou.
+
+    Uma vez, antes da rodada e depois de reiniciar o simulador. O sistema a liga de novo no meio das jornadas, e isso não muda
+    nada: com ela em 0 ou em 1, o teclado some quando o Maestro digita e volta de 1,2 a 2,0 s depois (2026-12-28). O que
+    protege a jornada é o roteiro esperar (`subflows/esperar-teclado.yaml`).
+    """
+    falhou = []
     for dominio in DOMINIOS_DO_TECLADO:
-        def defaults(acao: str, *valor: str) -> subprocess.CompletedProcess:
-            return subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", acao, dominio, "AutomaticMinimizationEnabled", *valor],
-                                  capture_output=True, text=True, timeout=30)
         try:
-            if defaults("read").stdout.strip() == "0":
-                continue
-            (voltou if defaults("write", "-bool", "false").returncode == 0 else falhou).append(dominio)
+            r = subprocess.run(["xcrun", "simctl", "spawn", udid, "defaults", "write", dominio, "AutomaticMinimizationEnabled", "-bool", "false"],
+                               capture_output=True, text=True, timeout=30)
+            if r.returncode != 0:
+                falhou.append(dominio)
         except (OSError, subprocess.TimeoutExpired):
             falhou.append(dominio)
-    return voltou, falhou
-
-
-@contextlib.contextmanager
-def teclado_na_tela(udid: str, intervalo: float = 30):
-    """Enquanto a rodada do iPhone corre, mantém desligada a preferência que esconde o teclado.
-
-    Não garante o teclado na tela: ele pode sumir depois de digitar mesmo assim (2026-12-28). O roteiro ainda precisa esperar.
-    O sistema a liga de novo sozinho no meio das jornadas (2026-12-28), e o Maestro roda todas num comando só: por isso a
-    conferência é por tempo. Fica aqui, e não no `rodar.sh`, porque mudar aquele arquivo vence todas as jornadas. Sem UDID, nada.
-    """
-    if not udid:
-        yield
-        return
-    fim, voltas, falhas = threading.Event(), [], []
-
-    def cuidar() -> None:
-        while not fim.wait(intervalo):
-            voltou, falhou = ajustar_teclado(udid)
-            voltas.extend(voltou[:1])   # os dois domínios voltam juntos: uma vez por conferência
-            falhas.extend(falhou[:1])
-
-    falhas += ajustar_teclado(udid)[1][:1]
-    vigia = threading.Thread(target=cuidar, daemon=True)
-    vigia.start()
-    try:
-        yield
-    finally:
-        fim.set()
-        vigia.join(timeout=60)
-        if voltas:
-            print(f"  teclado do simulador: a preferência voltou sozinha e foi desligada de novo {len(voltas)} vez(es)")
-        if falhas:
-            print(f"  AVISO: teclado do simulador não ajustado {len(falhas)} vez(es)")
+    return falhou
 
 
 def reiniciar_simulador(udid: str) -> bool:
     """Desliga e liga o simulador `udid`, e só ele; False se não há UDID ou se ele não voltou em 3 minutos.
 
-    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28), e sem o teclado as jornadas
-    que digitam falham: ela é desligada de novo aqui.
+    O reinício volta a preferência que esconde o teclado de software (medido em 2026-12-28): ela é desligada de novo aqui.
     """
     if not udid:
         return False
@@ -461,7 +434,7 @@ def reiniciar_simulador(udid: str) -> bool:
         subprocess.run(["xcrun", "simctl", "shutdown", udid], capture_output=True, timeout=60)   # já desligado sai com erro, e serve
         if subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], capture_output=True, timeout=180).returncode != 0:
             return False
-        for dominio in ajustar_teclado(udid)[1]:
+        for dominio in ajustar_teclado(udid):
             print(f"  AVISO: teclado do simulador não ajustado em {dominio}")
         return True
     except (OSError, subprocess.TimeoutExpired):
@@ -3962,6 +3935,8 @@ def main() -> None:
     t.add_argument("--componentes", help="só estes componentes ou suítes (ex.: web-app,servico-identidade-familia ou app-ios/family)")
     t.add_argument("--jornadas", help="com --executar, só estas jornadas do Maestro (ex.: 02-receitas-da-familia,03-diario-alimentar), "
                                       "juntadas ao resultado que já existe; a lista do PR sai do jornadas_do_pr.py")
+    t.add_argument("--destino", type=os.path.abspath, help="grava os resultados nesta pasta, e não em _local/testes: a fila_de_jornadas.py "
+                                                           "dá uma a cada aparelho e junta tudo no fim")
     t.set_defaults(f=cmd_testes)
     c = sub.add_parser("capturas", help="confere o manifesto contra o roteiro e os arquivos")
     c.add_argument("modulo")

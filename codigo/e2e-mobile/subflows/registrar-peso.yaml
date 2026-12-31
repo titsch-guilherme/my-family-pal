@@ -3,7 +3,7 @@ name: "registrar o próprio peso em Saúde > Medidas"
 ---
 # De uma tela com a barra de abas: registra o peso e termina na lista de Medidas, com ele na tela.
 # No Android a medida entra pela Nova avaliação, escolhendo só o peso; no iPhone "Registrar medida" abre o peso (como na
-# jornada 03/02, de onde vêm os toques pela posição).
+# jornada 03/02).
 # env: KG (inteiro).
 - tapOn:
     text: "Saúde"
@@ -54,8 +54,8 @@ name: "registrar o próprio peso em Saúde > Medidas"
           timeout: 15000
       - tapOn: "Registrar peso"
       - waitForAnimationToEnd
-      - tapOn:
-          point: "50%,66%"
+      # Pelo nome do campo: a posição fixa na tela pode cair no vão entre ele e a data, e o teclado não abre.
+      - tapOn: "Peso, kg"
       - waitForAnimationToEnd
       - inputText: ${KG}
       # O teclado do simulador pode repetir ou perder o que se digita (README): confere e digita de novo uma vez.
@@ -64,11 +64,12 @@ name: "registrar o próprio peso em Saúde > Medidas"
             notVisible: "^${KG}$"
           commands:
             - tapOn:
-                point: "50%,66%"
+                text: "Peso, kg"
+                point: "99%,50%"
             - eraseText: 6
             - inputText: ${KG}
       - assertVisible: "^${KG}$"
-      - waitForAnimationToEnd
+      - runFlow: esperar-teclado.yaml
       # O teclado sobe a folha: o primeiro toque em "Salvar registro" pode cair na posição de antes. O segundo só vem se a
       # folha continua aberta depois de alguns segundos: com ela já fechando, ele cairia no que está embaixo.
       - tapOn: "Salvar registro"

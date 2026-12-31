@@ -567,6 +567,7 @@ def quadro():
     f("adicionar", "Adicionar: rotina, tarefa doméstica ou da caixa")
     f("menu", "Mais opções: estrelas, recompensas, caixa e lembretes")
     f("pedido", "Aviso discreto de um pedido de recompensa (RN-TAR-ESTRELA-012)")
+    f("caixaCheia", "A caixa está cheia: a tarefa é criada, e o app volta ao quadro (FL-TAR-MODELO-01, E1)", aviso="Tarefa criada. A caixa já tem 100 modelos, e este não coube.")
     f("naoExiste", "O lembrete era de uma tarefa que não existe mais (RF-TAR-LEMBRETE-004)", aviso="Esta tarefa não existe mais.")
     f("semConexao", "Sem conexão: último quadro carregado (RF-APP-DADOS-004)")
     f("marcarSemConexao", "Marcar sem conexão: nada muda (RF-TAR-QUADRO-005 C05)", aviso="Para marcar tarefas, é preciso estar online.")
@@ -575,11 +576,11 @@ def quadro():
     f("dependenteAcoes", "Opções do Theo: sem criar, editar, pular nem excluir (RF-TAR-QUADRO-009 C03)", sobre="", acoes=ib("search", "Buscar", "@.") + ib("star", "Minhas estrelas", "@Estrelas.dependente"), dock=None)
 
     sobre_hoje = ["hoje", "marcada", "livreFeita", "quemFez", "pega", "jaPega", "comemoracao", "semMovimento", "filtro", "acoes", "acoesRotina", "acoesUnica", "acoesLivre", "acoesPega", "acoesPulada", "acoesDia", "pulada",
-                  "excluir", "excluirTudo", "excluida", "adicionar", "menu", "pedido", "naoExiste", "semConexao", "marcarSemConexao"]
+                  "excluir", "excluirTudo", "excluida", "adicionar", "menu", "pedido", "caixaCheia", "naoExiste", "semConexao", "marcarSemConexao"]
     hoje = sobre_hoje + ["membro", "parteEscondida", "filtrado"]
     dep = ["dependente", "dependenteAcoes"]
 
-    T.bloco("corpo", "semConexao", faixa("info", "Você está sem conexão. Este é o quadro das 9h40.", icone="offline"))
+    T.bloco("corpo", "semConexao marcarSemConexao", faixa("info", "Você está sem conexão. Este é o quadro das 9h40.", icone="offline"))
     T.bloco("corpo", "pedido", faixa("info", "Theo pediu “Escolher o filme de sexta”.", acoes=botao("Ver pedido", "@Recompensas.pedidos", "secondary", cls="mfp-button--sm"), icone="gift"))
 
     def barra(rot, sub, ant, prox, volta=False, sem=False):
@@ -724,9 +725,9 @@ def quadro():
             item("Passar para outra pessoa", "Só desta vez", "@.", "swap"), item("Abrir cronômetro", "", "@Cronometro.semDuracao", "timer"), ed, cx, ex), "@hoje", idt="ac"))
     T.bloco("sobre", "acoesRotina", folha("Treinar", '<p class="tk-note">Rotina · Guilherme · todo dia, de manhã · 45 min</p>' + lista(item("Marcar como feita", "", "@marcada", "check"), item("Iniciar cronômetro", "45 min", "@Cronometro.pronto", "timer"), item("Histórico", "5 seguidas", "@Habito.hojePorFazer", "calendar"),
             item("Pular desta vez", "Volta amanhã", "@.", "skip"), ed, cx, ex), "@hoje", idt="ar"))
-    T.bloco("sobre", "acoesUnica", folha("Levar o carro à revisão", '<p class="tk-note">Tarefa doméstica · Guilherme · pendente desde seg., 7 de dez.</p>' + lista(item("Marcar como feita", "Conta no dia de hoje", "@.", "check"), item("Mudar a data", "", "@.", "calendar"), item("Passar para outra pessoa", "", "@.", "swap"), ed, cx, ex), "@hoje", idt="au"))
-    T.bloco("sobre", "acoesLivre", folha("Regar as plantas", '<p class="tk-note">Tarefa doméstica livre · a cada 3 dias · 3 estrelas</p>' + lista(item("Marcar como feita", "Conta para você", "@livreFeita", "check"), item("Pegar para mim", "Só desta vez", "@pega", "hand"), item("Pular desta vez", "Volta na sexta-feira, 11 de dez.", "@.", "skip"), ed, cx, ex), "@hoje", idt="al"))
-    T.bloco("sobre", "acoesPega", folha("Regar as plantas", '<p class="tk-note">Tarefa doméstica livre · é sua desta vez · 3 estrelas</p>' + lista(item("Marcar como feita", "", "@.", "check"), item("Devolver", "Volta para “Livres”, para quem puder fazer", "@hoje", "undo"), item("Pular desta vez", "Volta na sexta-feira, 11 de dez.", "@.", "skip"), ed, cx, ex), "@pega", idt="ap"))
+    T.bloco("sobre", "acoesUnica", folha("Levar o carro à revisão", '<p class="tk-note">Tarefa doméstica · Guilherme · pendente desde seg., 7 de dez.</p>' + lista(item("Marcar como feita", "Conta no dia de hoje", "@.", "check"), item("Mudar a data", "", "@.", "calendar"), item("Passar para outra pessoa", "", "@.", "swap"), item("Abrir cronômetro", "", "@Cronometro.semDuracao", "timer"), ed, cx, ex), "@hoje", idt="au"))
+    T.bloco("sobre", "acoesLivre", folha("Regar as plantas", '<p class="tk-note">Tarefa doméstica livre · a cada 3 dias · 3 estrelas</p>' + lista(item("Marcar como feita", "Conta para você", "@livreFeita", "check"), item("Pegar para mim", "Só desta vez", "@pega", "hand"), item("Pular desta vez", "Volta na sexta-feira, 11 de dez.", "@.", "skip"), item("Abrir cronômetro", "", "@Cronometro.semDuracao", "timer"), ed, cx, ex), "@hoje", idt="al"))
+    T.bloco("sobre", "acoesPega", folha("Regar as plantas", '<p class="tk-note">Tarefa doméstica livre · é sua desta vez · 3 estrelas</p>' + lista(item("Marcar como feita", "", "@.", "check"), item("Devolver", "Volta para “Livres”, para quem puder fazer", "@hoje", "undo"), item("Pular desta vez", "Volta na sexta-feira, 11 de dez.", "@.", "skip"), item("Abrir cronômetro", "", "@Cronometro.semDuracao", "timer"), ed, cx, ex), "@pega", idt="ap"))
     T.bloco("sobre", "acoesPulada", folha("Levar o lixo", '<p class="tk-note">Tarefa doméstica · Guilherme · pulada desta vez</p>' + lista(item("Desfazer pulo", "Volta a ficar por fazer hoje", "@hoje", "undo"), ed, cx, ex), "@pulada", idt="aq"))
     T.bloco("sobre", "acoesDia", folha("Café", '<p class="tk-note">Rotina · Guilherme · todo dia, de manhã</p>' + f'<p class="tk-fact">{svg("check")}<span>Feita por Guilherme<small>Marcada por Marina, hoje às 7h12</small></span></p>' + lista(item("Desmarcar", "", "@hoje", "undo"), item("Histórico", "7 seguidas", "@Habito.mes", "calendar"), ed, ex), "@hoje", idt="ad"))
     T.bloco("sobre", "dependenteAcoes", folha("Regar as plantas", '<p class="tk-note">Tarefa livre · 3 estrelas</p>' + lista(item("Marcar como feita", "Você ganha 3 estrelas", "@dependente", "check"), item("Pegar para mim", "Só desta vez", "@dependente", "hand"), item("Abrir cronômetro", "", "@Cronometro.semDuracao", "timer")), "@dependente", idt="dp"))
@@ -735,7 +736,7 @@ def quadro():
             item("Tarefa doméstica", "Algo que precisa ser feito. Fica pendente até alguém fazer.", "@FormularioTarefa.domestica", "clean", chevron=True), item("Da caixa de tarefas", "Um modelo que vocês guardaram", "@CaixaTarefas.lista", "box", chevron=True)), "@hoje", idt="nv"))
     T.bloco("sobre", "menu", folha("Mais opções", lista(item("Estrelas", "Saldo e histórico de cada um", "@Estrelas.saldo", "star", chevron=True), item("Recompensas", "1 pedido esperando você", "@Recompensas.lista", "gift", chevron=True), item("Caixa de tarefas", "Modelos para criar de novo", "@CaixaTarefas.lista", "box", chevron=True), item("Lembretes", "Ligados neste aparelho", "@Lembretes.preferencias", "bell", chevron=True)), "@hoje", idt="mn"))
     T.bloco("sobre", "excluir", dialogo("Excluir “Levar o lixo”?", "Ela se repete toda terça e sexta-feira. O que você quer excluir?", botao("Só esta, de hoje", "@hoje", "secondary") + botao("Esta e as próximas", "@excluida", "secondary") + botao("Excluir tudo", "@excluirTudo", "danger") + botao("Cancelar", "@hoje", "text"), idt="ex", empilhar=True))
-    T.bloco("sobre", "excluirTudo", dialogo("Excluir tudo de “Levar o lixo”?", "A tarefa e o histórico dela somem, com as 14 vezes em que foi feita. Isso não pode ser desfeito.", botao("Cancelar", "@hoje", "text") + botao("Excluir tudo", "@excluida", "danger"), idt="et"))
+    T.bloco("sobre", "excluirTudo", dialogo("Excluir tudo de “Levar o lixo”?", "A tarefa e o histórico dela somem. Isso não pode ser desfeito.", botao("Cancelar", "@hoje", "text") + botao("Excluir tudo", "@excluida", "danger"), idt="et"))
 
 
 # ================================================================ 2. Formulário de tarefa
@@ -760,7 +761,6 @@ def formulario_tarefa():
     f("domesticaErros", "Título vazio e fim antes do início (RF-TAR-CHORE-001 C05)", D1)
     f("doModelo", "Aberto da caixa: preenchido, sem membro (RF-TAR-MODELO-002)", D1)
     f("modeloRepetido", "Já existe um modelo com esse nome (RF-TAR-MODELO-001 C02)", D1)
-    f("caixaCheia", "A caixa está cheia: a tarefa é criada (FL-TAR-MODELO-01, E1)", D1, aviso="Tarefa criada. A caixa já tem 100 modelos, e este não coube.")
     f("editar", "Editar (RF-TAR-QUADRO-007)", E1)
     f("alcance", "Editar: só esta ou esta e as próximas (RF-TAR-QUADRO-007 C01, C02)", E1)
     f("alcanceRepeticao", "Mudou a repetição: só vale daqui para a frente (RN-TAR-QUADRO-015)", E1)
@@ -798,7 +798,7 @@ def formulario_tarefa():
     T.bloco("corpo", "rotina icone", rot_base + mais + guardar)
     T.bloco("corpo", "rotinaPreenchida", rotina("Escovar os dentes", "tooth", ["guilherme", "theo", "lia"], cada(1, "dias"), ["Manhã", "Noite"], ate="30 de jun. de 2027") + '<p class="tk-note">Cada um marca a sua, uma vez de manhã e outra à noite.</p>' + mais + guardar)
     T.bloco("corpo", "rotinaErros", rotina("", "repeat", [], cada(1, "semanas") + semana_(1, 3), [], "Escreva um título.", "Escolha pelo menos um membro.", "Escolha pelo menos uma parte do dia.") + mais + guardar)
-    T.bloco("corpo", "mais", titulo("Arrumar a cama", "bed") + grupo("Mais opções", campo("Descrição", "Esticar o lençol e guardar o pijama.", ajuda="37 de 500", opcional=True, area=True), passo("Estrelas", "2", "Menos uma estrela", "Mais uma estrela", "De 0 a 10. Com 0, nada aparece no quadro."),
+    T.bloco("corpo", "mais", rotina("Arrumar a cama", "bed", ["theo"], cada(1, "dias"), ["Manhã"]) + grupo("Mais opções", campo("Descrição", "Esticar o lençol e guardar o pijama.", ajuda="37 de 500", opcional=True, area=True), passo("Estrelas", "2", "Menos uma estrela", "Mais uma estrela", "De 0 a 10. Com 0, nada aparece no quadro."),
             campo("Duração", "5", ajuda="De 1 a 180 minutos. Mostra o cronômetro na tarefa.", opcional=True, unidade="min")) + guardar)
     grade = "".join(f'<a class="tk-iconpick" href="@rotina" aria-pressed="{"true" if k == "repeat" else "false"}" aria-label="{r}">{svg(k)}</a>' for k, r in [("repeat", "Padrão"), ("coffee", "Café"), ("tooth", "Dentes"), ("bed", "Cama"), ("book", "Livro"), ("gym", "Treino"), ("paw", "Bicho de estimação"), ("plant", "Planta"), ("bin", "Lixo"), ("clean", "Limpeza"), ("car", "Carro"), ("wrench", "Conserto"), ("bag", "Compras"), ("package", "Encomenda"), ("toy", "Brinquedos"), ("speech", "Idioma"), ("moon", "Noite"), ("food", "Comida"), ("gift", "Presente"), ("health", "Saúde")])
     T.bloco("sobre", "icone", folha("Escolher o ícone", f'<div class="tk-icons" role="group" aria-label="Ícones">{grade}</div>', "@rotina", idt="ic"))
@@ -807,21 +807,22 @@ def formulario_tarefa():
     def repetir(on, corpo=""):
         return caixa("Repetir", on, cartao=False) + corpo
     lem = caixa("Lembrar na hora marcada", True, "Só para quem é responsável")
+    lem_livre = caixa("Lembrar na hora marcada", True, "Para todos os adultos")
     def dh(d="8 de dez. de 2026", rel="Hoje", h="18h30"):
         return f'<div class="mfp-field-row">{data("Data", d, rel, opcional=True)}{data("Hora", h, opcional=True, icone="clock")}</div>'
     como = lambda pela: seg("Quando a próxima começa", [("Pela data", "@repetirData", pela), ("Depois de feita", "@repetirConclusao", not pela)])
     un = ("dias", "semanas", "meses", "anos")
     lixo = titulo("Levar o lixo", "bin")
     eu = grupo("A quem cabe", quem_seg(False), membros("guilherme"))
-    T.bloco("corpo", "domestica descartar salvarErro caixaCheia modeloRepetido", lixo + eu + grupo("Quando", dh(), lem, repetir(False)) + mais)
+    T.bloco("corpo", "domestica descartar salvarErro modeloRepetido", lixo + eu + grupo("Quando", dh(), lem, repetir(False)) + mais)
     T.bloco("corpo", "domestica descartar salvarErro", guardar)
-    T.bloco("corpo", "caixaCheia modeloRepetido", guardar_on)
+    T.bloco("corpo", "modeloRepetido", guardar_on)
     T.bloco("corpo", "semData", titulo("Consertar a porta", "wrench") + eu + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "Sem data", opcional=True, vazio=True)}</div>', '<p class="tk-note">Aparece todos os dias em “Sem data”, até alguém fazer.</p>', repetir(False)) + mais + guardar)
     T.bloco("corpo", "repetirData", titulo("Lavar o banheiro", "clean") + grupo("A quem cabe", quem_seg(False), membros("marina")) + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "8 de dez. de 2026", "Hoje", opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(True), cada(1, "semanas", un), semana_(2), fim("31 de mar. de 2027"),
             '<p class="tk-note">Se não for feita, fica pendente até a terça-feira seguinte, quando a nova começa.</p>') + mais + guardar)
     T.bloco("corpo", "repetirConclusao", titulo("Trocar o filtro do ar", "wrench") + eu + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "8 de dez. de 2026", "Hoje", opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(False),
             seg("Intervalo", [("Logo em seguida", "@.", False), ("Após um tempo", "@.", True)]), cada(3, "meses", un), '<p class="tk-note">Se for feita hoje, a próxima fica para 8 de mar. de 2027.</p>') + mais + guardar)
-    T.bloco("corpo", "livre", titulo("Regar as plantas", "plant") + grupo("A quem cabe", quem_seg(True), '<p class="tk-note">Aparece em “Livres”, para quem puder fazer. O lembrete vai para todos os adultos.</p>') + grupo("Quando", dh(h="9h"), lem, repetir(True), como(True), cada(3, "dias", un), fim()) + mais + guardar)
+    T.bloco("corpo", "livre", titulo("Regar as plantas", "plant") + grupo("A quem cabe", quem_seg(True), '<p class="tk-note">Aparece em “Livres”, para quem puder fazer. O lembrete vai para todos os adultos.</p>') + grupo("Quando", dh(h="9h"), lem_livre, repetir(True), como(True), cada(3, "dias", un), fim()) + mais + guardar)
     dois = lambda rev: seg("Como dividir", [("Uma para cada", "@cadaUm", not rev), ("Revezar", "@revezar", rev)])
     T.bloco("corpo", "cadaUm", titulo("Arrumar o quarto", "bed") + grupo("A quem cabe", quem_seg(False), membros("theo", "lia"), dois(False), '<p class="tk-note">Theo e Lia têm cada um a sua. Marcar uma não marca a outra.</p>') + grupo("Quando", dh(h="17h"), lem, repetir(False)) + mais + guardar)
     setas = lambda m, a, b: (ib("up", f"Mover {P[m][0]} para cima", "@.") if a else "") + (ib("down", f"Mover {P[m][0]} para baixo", "@.") if b else "")
@@ -865,7 +866,10 @@ def caixa_tarefas():
     T.bloco("corpo", "guardada", txt + lista(linha("Levar o lixo", "Tarefa doméstica · terça e sexta-feira, 18h30", "bin"), *[linha(*x) for x in md]))
     T.bloco("corpo", "excluido", txt + lista(*[linha(*x) for x in md[1:]]))
     T.bloco("corpo", "vazia", vazio("box", "Guarde o que se repete de vez em quando", "Ao criar uma tarefa, ligue “Guardar na caixa de tarefas”. Ela fica aqui como modelo, para criar de novo em poucos toques."))
-    T.bloco("corpo", "editar", f'<div class="tk-iconrow"><a class="tk-iconpick" href="@." aria-label="Escolher o ícone">{svg("bag")}</a>{campo("Título", "Preparar a mala da escola", idc="titulo")}</div>' + grupo("Tipo e repetição", '<p class="tk-note">Tarefa doméstica. O tipo de um modelo não muda.</p>', caixa("Repetir", True), f'<div class="mfp-field-row">{data("Hora", "20h", opcional=True, icone="clock")}</div>') +
+    regra = (seg("Quando a próxima começa", [("Pela data", "@.", True), ("Depois de feita", "@.", False)])
+             + passo("A cada", "1", "Diminuir o intervalo", "Aumentar o intervalo").replace("</div></div>", "</div>" + seg("Unidade", [(x, "@.", x == "semanas") for x in ("dias", "semanas", "meses", "anos")]) + "</div>", 1)
+             + '<div class="tk-weekdays" role="group" aria-label="Dias da semana">' + "".join(f'<a href="@." aria-pressed="{"true" if i < 5 else "false"}" aria-label="{SEMANA_LONGA[i]}">{SEMANA[i]}</a>' for i in range(7)) + "</div>")
+    T.bloco("corpo", "editar", f'<div class="tk-iconrow"><a class="tk-iconpick" href="@." aria-label="Escolher o ícone">{svg("bag")}</a>{campo("Título", "Preparar a mala da escola", idc="titulo")}</div>' + grupo("Tipo e repetição", '<p class="tk-note">Tarefa doméstica. O tipo de um modelo não muda.</p>', caixa("Repetir", True), regra, f'<div class="mfp-field-row">{data("Hora", "20h", opcional=True, icone="clock")}</div>') +
             grupo("Detalhes", campo("Descrição", "Conferir a agenda e a garrafa de água.", opcional=True, area=True)) + '<p class="tk-note">As tarefas que já existem não mudam.</p>')
     T.bloco("sobre", "acoes", folha("Preparar a mala da escola", lista(item("Criar tarefa", "", "@FormularioTarefa.doModelo", "plus"), item("Mudar modelo", "", "@editar", "edit"), item("Excluir modelo", "", "@excluir", "trash", perigo=True)), "@lista", idt="cm"))
     T.bloco("sobre", "excluir", dialogo("Excluir o modelo “Preparar a mala da escola”?", "Ele sai da caixa da família. As tarefas criadas com ele continuam no quadro.", botao("Cancelar", "@lista", "text") + botao("Excluir modelo", "@excluido", "danger"), idt="cx"))
