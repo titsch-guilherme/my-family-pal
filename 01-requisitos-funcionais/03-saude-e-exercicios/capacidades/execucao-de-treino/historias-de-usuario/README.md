@@ -164,7 +164,7 @@ Cenário: O treino não muda sozinho
 
 **Como** membro, **quero** que o descanso comece sozinho depois de cada série e me avise quando acabar, **para** manter o ritmo do treino.
 
-- Origem: pedido (2026-12-09; referência descanso com "−15s", "+15s" e "Pular descanso"); (decidido em 2026-12-09, SAU-P-20). Regras: `RN-SAU-EXECUCAO-005`, `-013`; `RN-SAU-TREINO-013`, `-015`.
+- Origem: pedido (2026-12-09; referência descanso com "−15s", "+15s" e "Pular descanso"); (decidido em 2026-12-09, SAU-P-20). Regras: `RN-SAU-EXECUCAO-005`, `-013`, `-019`; `RN-SAU-TREINO-013`, `-015`.
 
 ```gherkin
 Cenário: Descanso automático
@@ -231,6 +231,12 @@ Cenário: Som desligado
   Dado que o usuário desligou "Som do fim do descanso"
   Quando o descanso termina
   Então o aparelho só vibra
+
+Cenário: Celular deitado [sugestão SAU-P-47]
+  Dado o celular deitado, com o teclado fechado e a letra padrão
+  Quando o descanso está correndo
+  Então a série atual aparece inteira, sem rolar, acima da faixa do descanso
+  E os atalhos do exercício vêm depois das séries
 ```
 
 **Casos de teste**
@@ -249,6 +255,7 @@ Cenário: Som desligado
 | C10 Guardar o novo descanso | and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
 | C11 Som com o aparelho no silencioso | — | and, ios | — | — | som fora do E2E; conferir em aparelho real |
 | C12 Som desligado | — | and, ios | — | — | som fora do E2E |
+| C13 Celular deitado | — | and, ios | and, ios | — | — |
 
 ### RF-SAU-EXECUCAO-005 — Navegar, trocar, adicionar e pular exercícios durante a sessão
 
@@ -444,6 +451,11 @@ Cenário: O treino mudou durante a sessão
   Quando o usuário chega ao resumo
   Então o resumo não mostra as opções de atualizar o treino, e "Salvar treino" guarda só a sessão
   E, se a edição chegar com uma opção já marcada, a sessão é salva, o treino não muda e o app avisa que ele não foi atualizado
+
+Cenário: Uma linha para cada mudança [sugestão SAU-P-43]
+  Dado que na sessão do "Puxar 1" o usuário acrescentou a "Prancha" e fez 5 séries de "Pullover com halter", que tinha 4
+  Quando chega ao resumo
+  Então "Atualizar o treino com essas mudanças" mostra "Prancha entra em “Puxar 1”" e "Pullover com halter · 5 séries"
 ```
 
 **Casos de teste**
@@ -457,6 +469,7 @@ Cenário: O treino mudou durante a sessão
 | C05 Sem séries | sau | and, ios, web | — | — |
 | C06 Voltar depois de salvar | — | and, ios, web | — | and, ios, web |
 | C07 O treino mudou durante a sessão | sau | and, ios, web | — | — |
+| C08 Uma linha para cada mudança | — | and, ios, web | and, ios, web | — |
 
 ### RF-SAU-EXECUCAO-009 — Retomar sessão interrompida
 
@@ -867,6 +880,11 @@ Cenário: Resumo de um dependente
   Dado que o responsável concluiu o treino da Lia pelo assistente
   Quando toca em "Abrir resumo"
   Então vê o resumo da Lia, e as opções mudam o treino da Lia
+
+Cenário: Linhas do que muda no treino salvo [sugestão SAU-P-44]
+  Dado que na sessão salva do "Puxar 1" o usuário acrescentou a "Prancha"
+  Quando abre o resumo
+  Então "Atualizar o treino com essas mudanças" mostra "Prancha entra em “Puxar 1”"
 ```
 
 **Casos de teste**
@@ -881,3 +899,4 @@ Cenário: Resumo de um dependente
 | C06 O treino mudou depois | sau | and, ios, web | — | — |
 | C07 Treino livre | sau | and, ios, web | and, ios, web | — |
 | C08 Resumo de um dependente | sau | and, ios, web | — | and, ios, web |
+| C09 Linhas do que muda no treino salvo | sau | and, ios, web | — | — |

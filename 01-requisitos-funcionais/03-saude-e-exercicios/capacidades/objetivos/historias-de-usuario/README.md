@@ -42,7 +42,7 @@ Cenário: Outro adulto
 
 **Como** membro adulto, **quero** criar um objetivo com valor atual, alvo e prazo, **para** acompanhar meu avanço.
 
-- Origem: pedido (iteração 1), protótipo `Objetivo.dc.html`; (decidido em 2026-12-09, SAU-P-06). Regras: `RN-SAU-OBJETIVO-001` a `-004`, `RN-SAU-PROGRESSO-008`. Fluxo: `FL-SAU-OBJETIVO-02`.
+- Origem: pedido (iteração 1), protótipo `Objetivo.dc.html`; (decidido em 2026-12-09, SAU-P-06). Regras: `RN-SAU-OBJETIVO-001` a `-004`, `-010`, `RN-SAU-PROGRESSO-008`. Fluxo: `FL-SAU-OBJETIVO-02`.
 
 ```gherkin
 Cenário: Objetivo de peso
@@ -71,6 +71,18 @@ Cenário: Outro objetivo da mesma medida
   Quando o usuário cria outro objetivo de peso com valor atual 81 kg
   Então os dois objetivos mostram 81 kg como valor atual
   E, se o valor informado fosse 82,4 kg, o histórico do primeiro objetivo não ganharia um registro repetido
+
+Cenário: Voltar um passo [sugestão SAU-P-45]
+  Dado que o usuário está nos valores de um objetivo de "Cintura", com a partida e o alvo digitados
+  Quando toca em "Voltar"
+  Então vê a escolha da medida, com "Cintura" marcada
+  E, ao continuar com a mesma medida, a partida e o alvo ainda estão lá
+  E "Voltar" só sai do formulário no primeiro passo
+
+Cenário: Trocar a medida [sugestão SAU-P-46]
+  Dado que o usuário digitou a partida e o alvo do desempenho "Correr", em min
+  Quando volta e muda o nome para "Correr na rua"
+  Então a partida e o alvo ficam vazios
 ```
 
 **Casos de teste**
@@ -83,6 +95,8 @@ Cenário: Outro objetivo da mesma medida
 | C04 Alvo igual ao valor atual | sau | and, ios, web | — | and, ios, web |
 | C05 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
 | C06 Outro objetivo da mesma medida | sau | and, ios, web | — | and, ios, web |
+| C07 Voltar um passo | — | and, ios, web | — | — |
+| C08 Trocar a medida | — | and, ios, web | — | — |
 
 ### RF-SAU-OBJETIVO-003 — Ver andamento do objetivo
 
@@ -142,21 +156,24 @@ Cenário: Tipo e unidade
 
 **Como** dono do objetivo, **quero** marcá-lo como concluído ou arquivá-lo, **para** mantê-lo no histórico sem poluir a lista.
 
-- Origem: derivado; (decidido em 2026-12-09, SAU-P-10). Regras: `RN-SAU-OBJETIVO-005`.
+- Origem: derivado; (decidido em 2026-12-09, SAU-P-10). Regras: `RN-SAU-OBJETIVO-005`, `-011`.
 
 ```gherkin
 Cenário: Alvo atingido
   Dado que o último registro atingiu o alvo
   Então o app avisa "Você chegou a {alvo}!", com o valor do alvo, e oferece "Concluir objetivo"
   E o objetivo só muda de estado se o usuário aceitar
+  E, ao aceitar, o app mostra "Objetivo concluído." [sugestão SAU-P-51]
 
 Cenário: Arquivar
   Quando o dono arquiva um objetivo ativo
   Então ele sai da lista principal e fica em "Arquivados", com o histórico preservado
+  E o app mostra "Objetivo arquivado." [sugestão SAU-P-51]
 
 Cenário: Reativar
   Quando o dono reativa um objetivo Arquivado ou Concluído
   Então ele volta a Ativo
+  E o app mostra "Objetivo reativado." [sugestão SAU-P-51]
 ```
 
 **Casos de teste**
@@ -171,12 +188,13 @@ Cenário: Reativar
 
 **Como** dono do objetivo, **quero** excluir um objetivo criado por engano, **para** removê-lo por completo.
 
-- Origem: derivado; (decidido em 2026-12-09, SAU-P-12). Regras: `RN-SAU-OBJETIVO-007`.
+- Origem: derivado; (decidido em 2026-12-09, SAU-P-12). Regras: `RN-SAU-OBJETIVO-007`, `-011`.
 
 ```gherkin
 Cenário: Objetivo sem registros além do inicial
   Quando o dono confirma a exclusão (confirmação simples)
   Então o objetivo e seu registro inicial são removidos
+  E o app mostra "Objetivo excluído." [sugestão SAU-P-51]
 
 Cenário: Objetivo com histórico
   Dado que o objetivo tem 12 registros

@@ -7870,6 +7870,12 @@
         "em": "2026-12-27T12:34:20",
         "confirmado_por": "Guilherme, cartão da thread 'Fechar a Saúde no Android', 2026-12-27 12:33 UTC (Aprovar tudo)"
       }
+    },
+    {
+      "rodada": "2026-12-31-r42",
+      "gerada_em": "2026-12-31T07:43:56",
+      "itens": 228,
+      "registrada_em": null
     }
   ],
   "auditorias": [

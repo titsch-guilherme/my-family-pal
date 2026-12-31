@@ -52,10 +52,24 @@
 .bl-video__row { display: flex; flex-wrap: wrap; gap: 8px; }
 .bl-rec small { display: block; font: 400 12px/1.3 var(--mfp-font-sans); }
 
+/* Celular deitado com o teclado aberto (estado `buscaDeitada`, SAU-P-48): 800 x 360. Ficam o "Voltar", o campo e os resultados;
+   o bloco do teclado só marca o lugar dele. O zoom só encolhe a moldura para caber na página da revisão. */
+.bl-kbd { display: none; }
+.proto--adaptive[data-tilt="true"] { --proto-w: 800px; --proto-h: 360px; }
+[data-tilt="true"] .mfp-nav-rail { justify-content: flex-start; gap: 0; }
+[data-tilt="true"] .proto-shell__main { position: relative; }
+[data-tilt="true"] .mfp-top-bar { position: absolute; top: 8px; left: 0; padding: 0 0 0 var(--mfp-space-4); width: auto; min-height: 0; }
+[data-tilt="true"] :is(.mfp-top-bar__titles, .bl-tools, .bl-tools__hint, .proto-shell__body .mfp-text-overline) { display: none; }
+[data-tilt="true"] .proto-shell__body { padding-top: 8px; gap: 4px !important; }
+[data-tilt="true"] .proto-shell__body .mfp-field { margin-left: 56px; }
+[data-tilt="true"] .proto-dock-area, [data-tilt="true"] .mfp-action-dock { display: none; }
+[data-tilt="true"] .bl-kbd { position: absolute; inset: auto 0 0; z-index: 20; display: grid; place-items: center; height: 200px; background: #d9d9de; color: #55555c; font: 500 14px/1 var(--mfp-font-sans); }
+
 </style>
 </helmet>
-<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}" data-tilt="{{tilt}}" style="{{tiltStyle}}">
   <div class="mfp-app proto-screen">
+    <div class="bl-kbd" aria-hidden="true">Teclado do celular</div>
    <div class="proto-shell">
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
       <sc-for list="{{tabs}}" as="t">
@@ -280,6 +294,7 @@ class Component extends DCLogic {
     const state = st.state || q.get('state') || 'lista';
     const defs = [
       ['lista', 'Escolher exercícios para o treino (RF-SAU-EXERCICIO-001)'],
+      ['buscaDeitada', 'Celular deitado, buscando com o teclado aberto (SAU-P-48)'],
       ['ingles', 'Busca com o aparelho em inglês (RF-SAU-EXERCICIO-001 C03)'],
       ['filtro', 'Filtros: costas + halteres'],
       ['trocar', 'Trocar: mesmos músculos primeiro, escolha única (RF-SAU-TREINO-014)'],
@@ -310,7 +325,8 @@ class Component extends DCLogic {
       onState: (e) => this.setState({ state: e.target.value })
     };
     const plan = '../TreinosPlano/TreinosPlano.dc.html';
-    const list = ['lista', 'ingles', 'filtro', 'trocar', 'vazio', 'filtros'].indexOf(state) >= 0;
+    const tilt = state === 'buscaDeitada';
+    const list = ['buscaDeitada', 'lista', 'ingles', 'filtro', 'trocar', 'vazio', 'filtros'].indexOf(state) >= 0;
     const video = ['adicionarVideo', 'videoInvalido'].indexOf(state) >= 0;
     const en = state === 'ingles';
     const picking = state === 'lista' || en;
@@ -332,15 +348,15 @@ class Component extends DCLogic {
     const P = 'mm-part mm-part--primary', S = 'mm-part mm-part--secondary', N = 'mm-part';
     const mm = { shoulders: N, chest: P, biceps: N, forearms: N, abs: N, quads: N, calves: N };
     const mb = { shoulders: N, back: P, triceps: S, forearms: N, lowerBack: N, glutes: N, hamstrings: N, calves: N };
-    const titles = { lista: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', criarTempo: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter', historicoMembro: 'Agachamento livre', filtros: 'Exercícios', detalheVideo: 'Pullover com halter', adicionarVideo: 'Pullover com halter', videoInvalido: 'Pullover com halter' };
-    const docks = { lista: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], ingles: ['Add 2 to Day 3', go(plan, 'dia')], filtro: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], trocar: ['Trocar', go(plan, 'dia')], criar: ['Salvar e adicionar', self('lista')], criarTempo: ['Salvar e adicionar', self('lista')], detalhe: ['Adicionar ao treino', go(plan, 'dia')], detalheVideo: ['Adicionar ao treino', go(plan, 'dia')] };
+    const titles = { lista: 'Exercícios', buscaDeitada: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', criarTempo: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter', historicoMembro: 'Agachamento livre', filtros: 'Exercícios', detalheVideo: 'Pullover com halter', adicionarVideo: 'Pullover com halter', videoInvalido: 'Pullover com halter' };
+    const docks = { lista: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], buscaDeitada: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], ingles: ['Add 2 to Day 3', go(plan, 'dia')], filtro: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], trocar: ['Trocar', go(plan, 'dia')], criar: ['Salvar e adicionar', self('lista')], criarTempo: ['Salvar e adicionar', self('lista')], detalhe: ['Adicionar ao treino', go(plan, 'dia')], detalheVideo: ['Adicionar ao treino', go(plan, 'dia')] };
     const d = docks[state] || ['', ''];
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = [['Treinos', '../TreinosPlano/TreinosPlano.dc.html', 'visaoGeral'], ['Objetivos', '../Objetivos/Objetivos.dc.html', 'lista'], ['Medidas', '../Progresso/Progresso.dc.html', 'medidas']]
       .map(([label, path, s]) => ({ label, href: keep(path + '?state=' + s), current: label === 'Treinos' ? 'page' : 'false' }));
     const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     return {
-      ...common, tx, railTabs, groups, equip, mm, mb,
+      ...common, tilt: String(tilt), tiltStyle: tilt ? { zoom: String(Math.min(1, window.innerWidth / 800)) } : {}, tx, railTabs, groups, equip, mm, mb,
       tbc: 'SAU-P-17 (biblioteca), SAU-P-18 (1RM), PQ-242 (curadoria), DEC-025 (r07), r09; EXR-01, EXR-02 e TRE-14 (decisões de 2026-12-15)',
       active, activeCount, filtersAria, showCreate: list && state !== 'trocar' && state !== 'vazio',
       filtersHref: self('filtros'), closeFiltersHref: self('filtro'), clearFiltersHref: self('lista'), isFilters: state === 'filtros',
@@ -349,8 +365,8 @@ class Component extends DCLogic {
       videoFieldClass: state === 'videoInvalido' ? 'mfp-field mfp-field--error' : 'mfp-field',
       overline: state === 'historico' ? 'Histórico · você' : state === 'historicoMembro' ? 'Histórico · Marina' : (state === 'trocar' ? 'Remada curvada com barra · Puxar 1' : (en ? 'Health · Workouts' : 'Saúde · Treinos')),
       title: titles[state],
-      query: state === 'vazio' ? 'subida no caixote com mochila' : (state === 'lista' ? 'remada' : (en ? 'row' : '')),
-      rowsSearch: state === 'lista', rowsEnglish: en, rowsFilter: state === 'filtro' || state === 'filtros', rowsSwap: state === 'trocar',
+      query: state === 'vazio' ? 'subida no caixote com mochila' : (state === 'lista' || tilt ? 'remada' : (en ? 'row' : '')),
+      rowsSearch: state === 'lista' || tilt, rowsEnglish: en, rowsFilter: state === 'filtro' || state === 'filtros', rowsSwap: state === 'trocar',
       isList: list, isSwap: state === 'trocar', isRecent: picking, hasResults: list && state !== 'vazio', isEmpty: state === 'vazio',
       isDetail: state === 'detalhe' || state === 'detalheVideo' || video, isHistory: state === 'historico', isMemberHistory: state === 'historicoMembro', isCreate: state === 'criar' || state === 'criarTempo', createTimed: state === 'criarTempo', createReps: state !== 'criarTempo', createName: state === 'criarTempo' ? 'Cadeirinha na parede' : 'Subida no caixote com mochila',
       dockLabel: d[0], dockHref: d[1],

@@ -54,16 +54,16 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | RF-SAU-TREINO-015 Descanso e duração estimada | TreinosPlano `series`, `visaoGeral` |
 | RF-SAU-TREINO-016 Copiar para outro membro | TreinosPlano `copiar`, `copiado` |
 | RF-SAU-TREINO-008 Treinos do dependente | TreinosPlano `dependente` |
-| RF-SAU-EXERCICIO-001 a -004 | BibliotecaExercicios `lista`, `filtro`, `vazio`, `criar`, `detalhe` |
+| RF-SAU-EXERCICIO-001 a -004 | BibliotecaExercicios `lista`, `buscaDeitada` [sugestão SAU-P-48], `filtro`, `vazio`, `criar`, `detalhe` |
 | RF-SAU-EXERCICIO-003 C05 Exercício por tempo | BibliotecaExercicios `criarTempo` |
 | RF-SAU-EXERCICIO-005 Histórico | BibliotecaExercicios `historico`; ExecucaoTreino `historico` |
 | RF-SAU-EXERCICIO-006 Recordes | ExecucaoTreino `descanso`; ResumoTreino `resumo`; BibliotecaExercicios `historico` |
 | RF-SAU-EXECUCAO-001 Iniciar | TreinosPlano (ActionDock); ExecucaoTreino `serie` |
 | RF-SAU-EXECUCAO-002, -003 Registrar e ajustar séries | ExecucaoTreino `serie`, `descanso`, `pesoCorporal` |
-| RF-SAU-EXECUCAO-004 Descanso | ExecucaoTreino `permissao`, `descanso`, `descansoFim` |
+| RF-SAU-EXECUCAO-004 Descanso | ExecucaoTreino `permissao`, `descanso`, `descansoFim`, `deitado` [sugestão SAU-P-47] |
 | RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar, pular | ExecucaoTreino `menu` |
 | RF-SAU-EXECUCAO-006 Notas | ExecucaoTreino `serie` (nota da última vez); ResumoTreino `resumo` |
-| RF-SAU-EXECUCAO-007, -008 Resumo, salvar, descartar | ResumoTreino `resumo`, `incompleto`, `descartar`, `salvo`, `semRecorde` |
+| RF-SAU-EXECUCAO-007, -008 Resumo, salvar, descartar | ResumoTreino `resumo`, `variasMudancas` [sugestão SAU-P-43], `incompleto`, `descartar`, `salvo`, `semRecorde` |
 | RF-SAU-EXECUCAO-009 Retomar | ExecucaoTreino `retomar`; TreinosPlano `emAndamento`; ResumoTreino `semRede` |
 | RF-SAU-EXECUCAO-010 Dependente | ExecucaoTreino `dependente` |
 | RF-SAU-EXECUCAO-016 Série por tempo (r35) | ExecucaoTreino `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano`; componente [SetTimer](../design-system/componentes/3-aprovado/SetTimer/README.md) |
@@ -71,7 +71,7 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | RF-SAU-OBJETIVO-002 Criar | Objetivos `criarTipo`, `criarMedida`, `criarValores`, `criado` |
 | RF-SAU-OBJETIVO-003 Andamento | Progresso `objetivo`, `foco`, `tabela` |
 | RF-SAU-OBJETIVO-004 Editar | Objetivos `acoes`, `editar` |
-| RF-SAU-OBJETIVO-005 Concluir e arquivar | Objetivos `alvoAtingido`, `concluidos`, `arquivados` |
+| RF-SAU-OBJETIVO-005 Concluir e arquivar | Objetivos `alvoAtingido`, `concluidos`, `arquivado` [sugestão SAU-P-51], `arquivados` |
 | RF-SAU-OBJETIVO-006 Excluir | Objetivos `excluir`, `excluirSimples` |
 | RF-SAU-OBJETIVO-007 Dependente | Objetivos `dependente`, `avisoDependente` |
 | RF-SAU-PROGRESSO-001 Registrar | Progresso `registrar`, `registrado`, `erro` |
