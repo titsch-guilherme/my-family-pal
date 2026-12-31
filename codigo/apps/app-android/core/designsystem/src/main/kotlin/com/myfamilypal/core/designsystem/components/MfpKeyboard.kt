@@ -21,6 +21,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -50,6 +52,37 @@ fun Modifier.mfpKeepInView(focused: Boolean): Modifier {
     }
     return bringIntoViewRequester(requester).onSizeChanged { height = it.height }
 }
+
+/**
+ * Scrolls to the block when it appears and at each [attempt] that keeps it: a refusal at the top of a form scrolled down
+ * would go unseen (DIV-1163). A notice that leaves while the command runs and comes back with its answer needs no
+ * [attempt] (DIV-2651).
+ */
+@Composable
+fun Modifier.mfpShowAtEach(attempt: Int = 0): Modifier {
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(requester, attempt) {
+        // Once it has a place in the page.
+        withFrameNanos { }
+        requester.bringIntoView()
+    }
+    return bringIntoViewRequester(requester)
+}
+
+/** The place of a field that may have to be corrected: put it with [mfpFieldPlace] and go there with [show]. */
+class MfpFieldPlace {
+    internal val focus = FocusRequester()
+    internal val view = BringIntoViewRequester()
+
+    /** The focus alone does not scroll back to a field that already has it (DIV-1163). A field not on the page is left alone. */
+    suspend fun show() {
+        runCatching { focus.requestFocus() }
+        withFrameNanos { }
+        view.bringIntoView()
+    }
+}
+
+fun Modifier.mfpFieldPlace(place: MfpFieldPlace): Modifier = bringIntoViewRequester(place.view).focusRequester(place.focus)
 
 /** RN-APP-TELA-003: how a panel over the main action (the rest of the workout) shows with the keyboard open. */
 enum class MfpFooterPanel { Full, OneLine, Hidden }

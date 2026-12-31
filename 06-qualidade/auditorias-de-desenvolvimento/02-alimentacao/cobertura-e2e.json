@@ -4485,7 +4485,8 @@
       "cenario": "C07",
       "titulo": "Alimento que não combina com a dieta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
@@ -4780,7 +4781,8 @@
       "cenario": "C07",
       "titulo": "Item com restrição (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -4809,7 +4811,8 @@
       "cenario": "C08",
       "titulo": "Prato que saiu do catálogo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "21-receita-em-uso"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -5615,7 +5618,8 @@
       "cenario": "C03",
       "titulo": "Itens com restrição (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
@@ -5638,7 +5642,8 @@
       "cenario": "C04",
       "titulo": "Cancelar o aviso (decidido em 2026-12-28, DEC-2544)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-codigo-de-barras-e-escolhidos"
     },
     {
       "rf": "RF-ALI-DIARIO-017",

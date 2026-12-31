@@ -25,6 +25,7 @@ import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.foods.R
@@ -91,7 +92,7 @@ fun DailyFoodsRoute(memberId: String, viewModel: DailyFoodsViewModel = hiltViewM
                     }
                 }
             }
-            errorText?.let { MfpBanner(it, tone = MfpTone.Danger) }
+            errorText?.let { MfpBanner(it, Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
             MfpButton(stringResource(R.string.add_food_title), viewModel::add, Modifier.fillMaxWidth(), style = MfpButtonStyle.Secondary, icon = FoodIcons.Plus)
         }
     }
