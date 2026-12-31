@@ -235,7 +235,7 @@ export class ClaudeLanguageModel implements LanguageModel {
     // The reason to stop and the count come last: without them, the answer was cut.
     if (!stop) throw new ModelError(true);
     const blocks = answer.blocks();
-    const problem = blocks ? (stop === 'invalid' ? `stop_${reason}` : undefined) : 'arguments';
+    const problem = blocks ? (stop === 'invalid' ? `stop_${reason}` : undefined) : `arguments_${reason}`;
     yield { type: 'end', stop: blocks ? stop : 'invalid', blocks: blocks ?? [], usage, ...(problem ? { problem } : {}) };
   }
 }
