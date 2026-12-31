@@ -1135,9 +1135,8 @@
       "cenario": "C01",
       "titulo": "Abrir o assistente pelo Início",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O assistente ainda não existe no app Android. Quem trouxer o módulo 04 ao Android escreve a jornada; volta a a-cobrir quando ele for lançado no app de dev."
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-005",

@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.AssistantField
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MemberPreferencesStore
@@ -56,6 +57,7 @@ class AssistantHarness(
     reducePhoto: ReducePhoto = ReducePhoto { ReducedPhoto.Ready(Photo(it.toByteArray())) },
     val dictation: ScriptedDictation = ScriptedDictation(),
     val workout: ScriptedWorkout = ScriptedWorkout(),
+    asked: AssistantField = AssistantField(),
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -70,6 +72,7 @@ class AssistantHarness(
         workout,
         SequentialIdGenerator("r"),
         initial,
+        asked,
     )
     private val navigator = object : MfpNavigator {
         override fun navigate(route: MfpRoute) {

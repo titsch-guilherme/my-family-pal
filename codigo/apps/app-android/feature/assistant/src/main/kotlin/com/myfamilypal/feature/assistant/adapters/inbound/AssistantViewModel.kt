@@ -9,6 +9,7 @@ import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.common.IdGenerator
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.navigation.AssistantField
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.networking.ConnectivityMonitor
@@ -86,6 +87,8 @@ data class AssistantUiState(
     val hasNoFamily: Boolean = false,
     /** The workout in progress, beside the conversation. */
     val coach: CoachState = CoachState(),
+    /** The person came to write: the focus goes to the field as soon as it can. */
+    val wantsField: Boolean = false,
 ) {
     val actorName: String? get() = start?.actingAs?.displayName ?: sessionName?.trim()?.substringBefore(' ')?.ifEmpty { null }
     val isFieldEnabled: Boolean get() = start?.isBlocked != true && !isLockedOffline
@@ -127,11 +130,12 @@ class AssistantViewModel(
     private val workouts: WorkoutOnDevice,
     private val ids: IdGenerator,
     initial: Conversation = Conversation(),
+    private val field: AssistantField = AssistantField(),
 ) : ViewModel() {
-    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto, dictation: Dictation, workouts: WorkoutOnDevice) :
-        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, dictation, workouts, RandomUuidGenerator)
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto, dictation: Dictation, workouts: WorkoutOnDevice, field: AssistantField) :
+        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, dictation, workouts, RandomUuidGenerator, field = field)
 
-    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft(), val dictation: DictationState = DictationState.None)
+    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft(), val dictation: DictationState = DictationState.None, val wantsField: Boolean = false)
 
     private val talk = Talk(gateway, viewModelScope, initial)
     private val toTell = Channel<CoachNotice>(Channel.BUFFERED)
@@ -206,7 +210,7 @@ class AssistantViewModel(
     }
 
     private fun stateOf(conversation: Conversation, own: Own, online: Boolean, coach: CoachState) =
-        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.dictation, own.hasNoFamily, coach)
+        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.dictation, own.hasNoFamily, coach, own.wantsField)
 
     private fun isWaitingToSend() = talk.conversation.value.messages.lastOrNull()?.state == MessageState.NotSent
 
@@ -214,6 +218,7 @@ class AssistantViewModel(
     fun onShown() {
         isVisible.value = true
         coach.onVisible(true)
+        if (field.take()) own.value = own.value.copy(wantsField = true)
         readStart()
         // The person may have been to the settings, to bring a language to the device. A refusal stays until the next touch:
         // the answer to the question of the system comes right before the screen shows again.
@@ -225,7 +230,12 @@ class AssistantViewModel(
         }
     }
 
+    fun fieldFocused() {
+        own.value = own.value.copy(wantsField = false)
+    }
+
     fun onHidden() {
+        fieldFocused()
         isVisible.value = false
         coach.onVisible(false)
         endDictation()

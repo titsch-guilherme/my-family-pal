@@ -20,6 +20,7 @@ import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.AssistantField
 import com.myfamilypal.core.navigation.HomeShortcuts
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpDestination
@@ -73,6 +74,8 @@ class HomeScreenTest {
         preferences = MemberPreferencesStore { Instant.parse("2026-12-08T22:30:00Z") }
     }
 
+    private val assistantField = AssistantField()
+
     private fun show(
         state: String? = null,
         launched: HomeLaunched = HomeLaunched(),
@@ -81,7 +84,7 @@ class HomeScreenTest {
         clock: HomeClock = HomeClock { FakeHomeGateway.timeOf(state) },
         store: HomeStore = InMemoryHomeStore(),
     ): HomeViewModel {
-        val vm = HomeViewModel(gateway, preferences, store, online, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")), { null })
+        val vm = HomeViewModel(gateway, preferences, store, online, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")), { null }, assistantField)
         compose.setContent {
             MfpTheme {
                 val ui by vm.uiState.collectAsStateWithLifecycle()
@@ -89,7 +92,7 @@ class HomeScreenTest {
                 HomeScreen(
                     ui,
                     shortcuts,
-                    HomeActions(navigate = { navigated += it }, refresh = vm::refresh, retry = vm::retry, dismissNotice = vm::dismissNotice, dismissGuide = vm::dismissGuide, offlineAction = { offline++ }),
+                    HomeActions(navigate = { navigated += it }, refresh = vm::refresh, retry = vm::retry, dismissNotice = vm::dismissNotice, dismissGuide = vm::dismissGuide, askAssistant = vm::askAssistant, offlineAction = { offline++ }),
                     offlineMessage = offline,
                 )
             }
@@ -171,6 +174,8 @@ class HomeScreenTest {
         show()
         compose.onNodeWithTag(HomeTags.ASSISTANT).performScrollTo().performClick()
         assertEquals(listOf<MfpRoute>(MfpRoute.Assistant), navigated)
+        // Its field gets the focus there.
+        assertTrue(assistantField.take())
     }
 
     @Test fun `RF-INI-ATALHO-001 C02 os atalhos escolhidos aparecem e o de seção abre a seção`() {

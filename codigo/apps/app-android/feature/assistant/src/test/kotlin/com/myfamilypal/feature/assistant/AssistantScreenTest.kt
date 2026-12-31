@@ -1,10 +1,13 @@
 package com.myfamilypal.feature.assistant
 
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.AssistantField
 import com.myfamilypal.core.navigation.MemberPreferences
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpRoute
@@ -28,6 +31,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 
 /** The start and the conversation of the assistant, mocked layer: the real screen and rules over a scripted service, in Portuguese on a phone. */
@@ -72,6 +76,20 @@ class AssistantScreenTest {
         app.leaveOpen(8)
         // "Você não faz mais parte da família…" is shown by the entry of the app (module 01).
         assertEquals(listOf<MfpRoute>(MfpRoute.AccountStart), app.wentTo)
+    }
+
+    @Test
+    fun `(RF-INI-RESUMO-005) C01 Abrir o assistente pelo Início - the focus is on the field, and only that time`() {
+        val asked = AssistantField().apply { ask() }
+        val app = AssistantHarness(compose, asked = asked)
+        app.field.assertIsFocused()
+        assertEquals(emptyList(), app.requests)
+        assertFalse(asked.take())
+    }
+
+    @Test
+    fun `opened by its tab, the field waits for the touch`() {
+        AssistantHarness(compose).field.assertIsNotFocused()
     }
 
     @Test

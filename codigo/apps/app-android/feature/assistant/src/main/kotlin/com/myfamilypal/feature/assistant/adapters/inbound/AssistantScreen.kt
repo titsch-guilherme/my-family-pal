@@ -92,6 +92,7 @@ data class AssistantActions(
     val choose: (Chosen, label: String) -> Unit = { _, _ -> },
     val decide: (pendingActionId: String, Decision) -> Unit = { _, _ -> },
     val restart: () -> Unit = {},
+    val fieldFocused: () -> Unit = {},
     val open: (MfpRoute) -> Unit = {},
     val shareInvite: (inviteId: String) -> Unit = {},
     val dismissUnknownLink: () -> Unit = {},
@@ -116,7 +117,7 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
     val context = LocalContext.current
     LaunchedEffect(viewModel) { viewModel.shares.collect { context.share(it) } }
     val actions = remember(viewModel, navigator) {
-        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink, viewModel::pickPhoto, viewModel::removePhoto, viewModel::dictate, viewModel::stopDictation, viewModel::askInWorkout,
+        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, viewModel::fieldFocused, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink, viewModel::pickPhoto, viewModel::removePhoto, viewModel::dictate, viewModel::stopDictation, viewModel::askInWorkout,
             with(viewModel.coach) {
                 WorkoutActions(::enter, ::leave, ::step, ::log, ::skip, ::goTo, ::adjustRest, ::skipRest, ::finish, ::discard, ::undo, ::start, openFull = { navigator.navigate(MfpRoute.WorkoutSession(memberId = it)) }, now = ::now)
             },
@@ -150,6 +151,12 @@ private fun Context.share(invite: SharedInvite) {
 @Composable
 internal fun AssistantScreen(state: AssistantUiState, text: String, actions: AssistantActions, modifier: Modifier = Modifier, snackbars: SnackbarHostState = remember { SnackbarHostState() }) {
     val field = remember { FocusRequester() }
+    LaunchedEffect(state.wantsField, state.isFieldEnabled) {
+        if (state.wantsField && state.isFieldEnabled) {
+            field.requestFocus()
+            actions.fieldFocused()
+        }
+    }
     /** "Ajustar" was touched: the field asks what to change. */
     var isAdjusting by rememberSaveable { mutableStateOf(false) }
     val adjust: () -> Unit = {
