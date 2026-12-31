@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respondendo em dev com o modelo real; jornadas web 01 a 04 passam; idioma e buscas menores (DEC-2534) conferidos em dev; falta conferir a DEC-2535 (nome junto com o id do alimento)"
+resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respondendo em dev com o modelo real; jornadas web 01 a 04 passam; idioma e buscas menores (DEC-2534) conferidos em dev; DEC-2535 (nome junto com o id do alimento) conferida; falta conferir a DEC-2536 (o mesmo nos exercícios)"
 ---
 # 2026-12-30: Modelo do assistente pela API da Anthropic
 
@@ -23,6 +23,11 @@ resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respon
   - numa do item 04, o modelo usou um exercício que não existe e o pedido acabou em "tentativas"; "pode montar" resolveu. Em outra, inventou um e se corrigiu;
   - pergunta sem botões em 2 de 3 "comi um iogurte", e "queijo" dado como não encontrado em 1 de 3. Com as opções pedidas, os botões vieram nas três, sempre depois de uma recusa por rótulo longo.
 - **PR seguinte (DEC-2535):** nome do alimento conferido com o id, ids inventados ditos um a um na recusa, medida aceita pelo nome que a busca mostra, rótulo longo cortado em vez de recusado e buscar antes de perguntar.
+- **Conferência em `dev` com o PR 1061 no ar (2026-12-31, 05:41 a 05:43 UTC):**
+  - refeições: 8 de 8 cartões de refeição com vários itens certos; em 2 deles a conferência ou o id recusou a primeira proposta e o modelo acertou na segunda. O texto do item 05 parou na pergunta de escolha nas três rodadas;
+  - botões em 8 de 9 perguntas; numa do item 05, arroz e feijão vieram misturados nos mesmos botões. Carne moída oferecida crua;
+  - planos: 3 de 3 saíram sem "pode montar"; um trouxe "Supino reto com barra" onde o texto dizia halteres.
+- **PR seguinte (DEC-2536):** nome do exercício conferido com o id, uma pergunta por alimento e nenhuma opção crua.
 - **Jornadas web `04-assistente-ia` em `dev` (2026-12-31):** `02-cartoes-de-visualizacao` passou às 01:04 UTC (encerra as DEC-1542 e DEC-2455) e `03-conectar-outra-ia` às 01:07 UTC.
 - **Jornadas web em `dev` com o modelo real (2026-12-31, 00:26 UTC):** `01-conversar-e-confirmar` passou. `04-modo-treino` passou numa cópia temporária que recarregava a tela nos dois pontos com defeito, corrigidos neste PR: o serviço nunca dizia "Salvando…", e o painel não lia a sessão depois de uma série dita na conversa; a tela de treinos oferecia iniciar o treino que o painel já tinha começado. Com o PR 1053 em `dev`, as quatro jornadas da pasta passaram sem adaptação (2026-12-31, 02:20 UTC). Custo estimado: US$ 0,01 a 0,02 por rodada das duas (3 pedidos na `04`).
 - **As jornadas `01` e `04` e a matriz de cobertura do módulo** entram no mesmo PR das correções da DEC-2533. A rodada em `dev` foi antes do deploy dessas correções, que elas não exercitam.
