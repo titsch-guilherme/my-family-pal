@@ -494,9 +494,10 @@ import XCTest
         // `isHittable` alone is true for a field under the button at the bottom.
         let floor = app.frame.height * limit
         for _ in 0..<10 where !(element.exists && element.isHittable && element.frame.maxY < floor) {
-            // A drag that starts on the keyboard does not scroll the form behind it.
+            // A drag that starts on the keyboard, or on the bar over the number pad, does not scroll the form behind it.
             let keyboard = app.keyboards.firstMatch
-            let start = keyboard.exists ? min(0.55, keyboard.frame.minY / app.frame.height * 0.8) : 0.55
+            let top = !keyboard.exists ? nil : nextKey.exists ? min(keyboard.frame.minY, nextKey.frame.minY) : keyboard.frame.minY
+            let start = top.map { min(0.55, $0 / app.frame.height * 0.8) } ?? 0.55
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start))
             from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: min(0.25, start / 2))),
                        withVelocity: .default, thenHoldForDuration: 0.1)
