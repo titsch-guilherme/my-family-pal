@@ -10,3 +10,11 @@ resumo: "Seis jornadas da alimentação que só o Android tinha passam a rodar n
 - **Armadilha:** no Android, o rótulo acima do campo tem o mesmo texto do começo do nome do campo ("Data de nascimento" e "Data de nascimento, ..."). Uma regex que serve às duas plataformas toca no rótulo; o toque fica num bloco por plataforma.
 - **Falta no iPhone:** 18, 19, 24, 25, 28, 30 e 31, de outra thread.
 - **Na vez de entrar:** `jornadas_do_pr.py` e `gate` com `--rfs RF-ALI-DIARIO-002,RF-ALI-CARDAPIO-008`, porque o diff não cita os RFs do gesto. São `core`, `core-simulador`, dez jornadas no iPhone (01/01 e 02/03, 06, 08, 13, 20, 21, 23, 26 e 29) e três no Android (02/08, 20 e 29). Falta também conferir o deslize sobre um cartão de refeição do Cardápio.
+
+## 2026-12-30: provas no SHA de entrada
+
+- **Dez jornadas no iPhone, nos dois Macs:** 01/01 e 02/06 na MMB; 02/03, 08, 13, 20, 21, 23, 26 e 29 no MacBook Air. O app é o de `df04fa781`; `codigo/apps/app-ios` não mudou depois.
+- **02/26:** falhou duas vezes no iPhone 18 Pro porque "Feijão caseiro" parava atrás da barra do app e o toque caía em "Início". O roteiro centraliza o item antes do toque (`312fc57eb`). Por isso a 02/26 roda também no Android.
+- **`registrar-peso`:** salva com um toque, e só toca de novo se a folha continuar aberta.
+- **Armadilha da máquina:** jornadas junto com suítes, comparação de imagens ou início de simulador levaram a carga acima de 100. O app abriu em branco (01/01 e 02/20) e o simulador deixou de responder (02/06 e 02/03). Repetidas com a carga abaixo de 30, passaram.
+- **DEC-2135:** exceção renovada para uma captura do Diário, até o PR da lista de compras.
