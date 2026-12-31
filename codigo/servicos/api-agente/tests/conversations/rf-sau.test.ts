@@ -166,6 +166,14 @@ describe('exercises', () => {
     expect(names.indexOf('Barra com remada')).toBeGreaterThan(starts.lastIndexOf(true));
   });
 
+  it('[RF-SAU-EXERCICIO-001] one search of the essential exercises is enough for a plan of the whole gym (DEC-2537)', async () => {
+    const answer = JSON.stringify((await ask('search_exercises', { curated: true })).data);
+    for (const id of ['barbell-bench-press', 'seated-cable-row', 'leg-press-45', 'lying-leg-curl', 'overhead-press', 'triceps-rope-pushdown']) expect(answer).toContain(`"${id}"`);
+    expect(answer).not.toContain('Alongamento');
+    // It goes again with each call of the request, which has 40 thousand tokens.
+    expect(answer.length).toBeLessThan(16_000);
+  });
+
   it('[RF-SAU-EXERCICIO-005] C03 Histórico de outro membro: o adulto vê o de Marina, e a dependente com conta vê só o próprio', async () => {
     const { marinaId, liaId } = world.family;
     for (const [index, memberId] of [marinaId, liaId].entries()) {
