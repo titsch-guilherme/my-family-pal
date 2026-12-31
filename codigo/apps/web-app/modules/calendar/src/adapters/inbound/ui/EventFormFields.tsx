@@ -3,11 +3,12 @@
 import { Avatar, Button, Checkbox, Chip, DateField, Field, IconButton, ListItem, ListItemIcon, SegmentedControl, Sheet, type DateFieldProps } from '@mfp/ui';
 import { useId, useState, type ReactNode } from 'react';
 import type { FamilyContext } from '../../../domain/calendar.ts';
-import { WEEKDAYS } from '../../../domain/dates.ts';
+import { WEEKDAYS, type Weekday } from '../../../domain/dates.ts';
 import { INTERVAL_MAX, LOCATION_MAX, NOTES_MAX, TITLE_MAX, withAllDay, withDate, withStart, type EventForm, type FormField, type RepeatUnit } from '../../../domain/event-form.ts';
 import { REMINDERS, REMINDERS_MAX, type Reminder } from '../../../domain/event.ts';
 import { toggled } from '../../../domain/filter.ts';
-import { fullDate, reminderText, weekdayName } from './format.ts';
+import { chosenDay, chosenWeek, MONTH_WEEKS } from '../../../domain/month-day.ts';
+import { fullDate, monthWeekName, reminderText, weekdayName } from './format.ts';
 import { Glyph, ICON } from './icons.tsx';
 import { t } from './texts.ts';
 import { toneOf } from './view.ts';
@@ -53,7 +54,65 @@ const UNITS: ReadonlyArray<readonly [RepeatUnit, () => string]> = [
   ['year', () => t.planner.unitYears],
 ];
 
-function Repetition({ today, form, errors, onChange }: FieldsProps) {
+/** Every month: a weekday of one of its weeks, or a day by its number (RN-TAR-CHORE-016). */
+function DayOfMonth({ form, onChange }: FieldsProps) {
+  const chosen = chosenWeek(form, form.startDate);
+  const [typed, setTyped] = useState<string>();
+  return (
+    <>
+      <SegmentedControl<EventForm['monthBy']>
+        mode="pressed"
+        label={t.planner.monthWay}
+        value={form.monthBy}
+        items={[
+          { id: 'week', label: t.planner.monthByWeek },
+          { id: 'day', label: t.planner.monthByDay },
+        ]}
+        onChange={(monthBy) => onChange({ monthBy })}
+      />
+      {form.monthBy === 'week' ? (
+        <>
+          <div className="cal-chips cal-chips--members" role="group" aria-label={t.planner.monthWeek}>
+            {MONTH_WEEKS.map((week) => (
+              <Chip key={week} selected={chosen.week === week} onClick={() => onChange({ monthWeek: { week, weekday: chosen.weekday } })}>
+                {monthWeekName(week)}
+              </Chip>
+            ))}
+          </div>
+          <Weekdays chosen={[chosen.weekday]} onToggle={(weekday) => onChange({ monthWeek: { week: chosen.week, weekday } })} />
+        </>
+      ) : (
+        <Field
+          label={t.planner.monthDay}
+          inputMode="numeric"
+          maxLength={2}
+          value={typed ?? String(chosenDay(form, form.startDate))}
+          help={t.planner.monthDayHint}
+          onChange={(e) => {
+            const day = Number(e.target.value.trim());
+            setTyped(e.target.value);
+            if (Number.isInteger(day) && day >= 1 && day <= 31) onChange({ monthDay: day });
+          }}
+          // What is not a day goes back to the last one that was.
+          onBlur={() => setTyped(undefined)}
+        />
+      )}
+    </>
+  );
+}
+
+const Weekdays = ({ chosen, onToggle }: { readonly chosen: ReadonlyArray<Weekday>; readonly onToggle: (day: Weekday) => void }) => (
+  <div className="cal-weekdays" role="group" aria-label={t.planner.weekdays}>
+    {WEEKDAYS.map((day) => (
+      <button key={day} type="button" aria-pressed={chosen.includes(day)} aria-label={weekdayName(day, 'long')} onClick={() => onToggle(day)}>
+        {weekdayName(day, 'short')}
+      </button>
+    ))}
+  </div>
+);
+
+function Repetition(props: FieldsProps) {
+  const { today, form, errors, onChange } = props;
   const { interval, unit, weekdays, until } = form;
   return (
     <>
@@ -82,13 +141,7 @@ function Repetition({ today, form, errors, onChange }: FieldsProps) {
       </div>
       {unit === 'week' ? (
         <div>
-          <div className="cal-weekdays" role="group" aria-label={t.planner.weekdays}>
-            {WEEKDAYS.map((day) => (
-              <button key={day} type="button" aria-pressed={weekdays.includes(day)} aria-label={weekdayName(day, 'long')} onClick={() => onChange({ weekdays: toggled(weekdays, day) })}>
-                {weekdayName(day, 'short')}
-              </button>
-            ))}
-          </div>
+          <Weekdays chosen={weekdays} onToggle={(day) => onChange({ weekdays: toggled(weekdays, day) })} />
           {errors.includes('weekdays') ? (
             <p className="mfp-field__error cal-error" role="alert">
               <Glyph d={ICON.info} />
@@ -97,6 +150,7 @@ function Repetition({ today, form, errors, onChange }: FieldsProps) {
           ) : null}
         </div>
       ) : null}
+      {unit === 'month' ? <DayOfMonth {...props} /> : null}
       <EventDate
         label={t.planner.endsOn}
         optionalLabel={t.common.optional}
