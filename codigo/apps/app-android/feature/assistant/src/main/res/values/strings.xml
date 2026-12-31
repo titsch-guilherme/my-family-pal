@@ -20,6 +20,8 @@
     <string name="assistant_status_saving">Saving…</string>
     <string name="assistant_interrupted">Response stopped</string>
     <string name="assistant_not_sent">Not sent</string>
+    <string name="assistant_said_you">You said</string>
+    <string name="assistant_said_assistant">Assistant said</string>
     <string name="assistant_suggestion_invite">Invite someone</string>
     <string name="assistant_suggestion_today_workout">See today\'s workout</string>
     <string name="assistant_suggestion_weekly_menu">Plan this week\'s menu</string>
