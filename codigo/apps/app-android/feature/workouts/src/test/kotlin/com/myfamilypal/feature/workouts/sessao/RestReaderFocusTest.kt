@@ -280,6 +280,7 @@ class RestReaderFocusTest {
         load.performTextReplacement("17")
         readerTo(compose.onNodeWithContentDescription("Pular descanso"))
         keyboard(0)
+        settled()
         assertEquals(2, done())
         compose.onNodeWithText("Pular descanso").assertIsFocused()
     }
@@ -305,7 +306,7 @@ class RestReaderFocusTest {
     }
 
     private fun settled() {
-        compose.mainClock.advanceTimeBy(600)
+        compose.mainClock.advanceTimeBy(2_100)
         compose.waitForIdle()
     }
 

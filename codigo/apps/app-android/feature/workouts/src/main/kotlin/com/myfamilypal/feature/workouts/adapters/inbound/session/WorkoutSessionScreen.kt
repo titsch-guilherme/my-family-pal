@@ -277,31 +277,30 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
             }
         }
         // The keyboard that closed: one more set soon after is the one it logged, whose field went away. The screen reader
-        // then goes to the main action, and also when it was left nowhere, but not when it is on a control that stays.
+        // then goes to the main action, and also when it was left nowhere, but not when the control it was on stays.
         val setsDone = s.exercises.sumOf { it.doneSets }
         var closed by remember { mutableStateOf<KeyboardClosed?>(null) }
         val setsNow by rememberUpdatedState(setsDone)
         // A sheet or a warning over the screen has the screen reader, and nothing here may take it.
         val covered by rememberUpdatedState(ui.overlay != null)
-        val typedRow = rememberMfpReaderFocus()
         val footer = rememberMfpReaderFocus()
-        val dock = rememberMfpReaderFocus()
         LaunchedEffect(closed) {
             val now = closed ?: return@LaunchedEffect
-            delay(KEYBOARD_SETTLE_MILLIS)
-            if (covered) {
-                closed = null
-            } else if (footer.lost) {
-                now.lost = true
-            } else {
-                delay(KEYBOARD_LOG_MILLIS - KEYBOARD_SETTLE_MILLIS)
-                if (now.sets == setsNow) closed = null
+            val settle = if (now.control == null) KEYBOARD_SETTLE_MILLIS else KEYBOARD_SETTLE_MILLIS * 2
+            listOf(settle, KEYBOARD_LOG_MILLIS - settle).forEach { wait ->
+                delay(wait)
+                if (covered) {
+                    closed = null
+                    return@LaunchedEffect
+                }
+                if (footer.lost || setsNow > now.sets && footer.control() != now.control) {
+                    now.takes = true
+                    return@LaunchedEffect
+                }
             }
+            closed = null
         }
-        val typed = {
-            val stays = !footer.lost && !typedRow.here() && (dock.here() || !footer.here())
-            closed = if (covered) null else KeyboardClosed(setsDone, stays)
-        }
+        val typed = { closed = if (covered) null else KeyboardClosed(setsDone, footer.control()) }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::previousExercise, vm::nextExercise), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
             Row(
@@ -319,14 +318,14 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                             modifier = Modifier.padding(top = 7.dp),
                         )
                     } else {
-                        ExerciseBlock(ui, e, vm, typed = typed, typedRow = typedRow)
+                        ExerciseBlock(ui, e, vm, typed = typed)
                     }
                 }
                 // Not in a free workout nor in a dependent's session, as the prototype.
                 if (wide && !s.free && !ui.context.guardian) SidePanel(ui, Modifier.width(360.dp).padding(top = 25.dp))  // ex-side margin-top 16 below the section start (the header sits 9 lower)
             }
         }
-        Bottom(ui, vm, compact, reader = footer, dock = dock, readerTurn = closed?.takeIf { it.lost || setsDone > it.sets && !it.stays })
+        Bottom(ui, vm, compact, reader = footer, readerTurn = closed?.takeIf { it.takes || setsDone > it.sets && it.control == null })
     }
 }
 
@@ -357,7 +356,7 @@ private fun WorkoutClock(ui: SessionScreenUi, onToggle: () -> Unit) {
 }
 
 @Composable
-private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, typed: () -> Unit, typedRow: MfpReaderFocus) {
+private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, typed: () -> Unit) {
     val c = MfpTheme.colors
     val s = ui.session
     val block = SessionRules.blockOf(s, s.current)
@@ -407,7 +406,7 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
         NoteBox(bold(full, label))
     }
     e.note?.let { NoteBox(buildAnnotatedString { append(stringResource(R.string.health_note_ref, it)) }) }
-    SetTable(ui, e, vm, typed, typedRow, top = if (e.lastNote != null && !ui.context.guardian || e.note != null) 5.dp else 0.dp)
+    SetTable(ui, e, vm, typed, top = if (e.lastNote != null && !ui.context.guardian || e.note != null) 5.dp else 0.dp)
 }
 
 /** The name opens the detail of the exercise; the underline (1 dp, 4 dp below the text, `border-strong`) says it is a link. */
@@ -497,7 +496,7 @@ private fun exerciseLine(e: SessionExercise, v: ExerciseVocabulary?): String {
 }
 
 @Composable
-private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, typed: () -> Unit, typedRow: MfpReaderFocus, top: androidx.compose.ui.unit.Dp = 8.dp) {
+private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, typed: () -> Unit, top: androidx.compose.ui.unit.Dp = 8.dp) {
     val s = ui.session
     val started = !ui.preview
     val single = !e.weighted
@@ -536,7 +535,6 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
                     MfpSetState.Current -> stringResource(R.string.session_log_set_n, n)
                     else -> stringResource(R.string.health_set_n, n)
                 },
-                modifier = if (current) Modifier.mfpReaderFocus(typedRow) else Modifier,
                 repsOnly = single,
                 record = if (set.done && set.record) stringResource(R.string.health_record_badge) else null,
                 onCheck = if (current) vm::logCurrent else null,
@@ -574,7 +572,7 @@ private fun SidePanel(ui: SessionScreenUi, modifier: Modifier) {
 }
 
 @Composable
-private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Boolean, reader: MfpReaderFocus, dock: MfpReaderFocus, readerTurn: Any?) {
+private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Boolean, reader: MfpReaderFocus, readerTurn: Any?) {
     val c = MfpTheme.colors
     val s = ui.session
     val rest = s.rest
@@ -640,7 +638,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
         }
         // ex-dock: swap + the main action.
         Row(
-            Modifier.mfpReaderFocus(dock).fillMaxWidth().background(c.bgApp).drawBehind { drawLine(c.borderDefault, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
+            Modifier.fillMaxWidth().background(c.bgApp).drawBehind { drawLine(c.borderDefault, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
                 .navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
@@ -750,10 +748,10 @@ private const val LAST_SECONDS = 10
 private const val KEYBOARD_LOG_MILLIS = 2_000L
 private const val KEYBOARD_SETTLE_MILLIS = 500L
 
-/** A keyboard that closed with [sets] done; [stays]: the screen reader was on a control that does not go away with it. */
-private class KeyboardClosed(val sets: Int, val stays: Boolean) {
-    /** The screen reader ended up nowhere. */
-    var lost by mutableStateOf(false)
+/** A keyboard that closed with [sets] done and the screen reader on [control]: null when it was on a key or nowhere. */
+private class KeyboardClosed(val sets: Int, val control: Any?) {
+    /** The screen reader lost its place: the control went away, or it ended up nowhere. */
+    var takes by mutableStateOf(false)
 }
 
 /** "14 kg × 12" of the set after the rest ("6" for reps only, "30 s" of a time). */
