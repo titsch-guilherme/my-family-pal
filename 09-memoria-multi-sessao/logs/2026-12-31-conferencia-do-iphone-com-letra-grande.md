@@ -25,7 +25,7 @@ Conferido no iPhone 18 Pro Max simulado, com o app Mock:
 Falta conferir:
 
 - iPad mini e iPad de 13 polegadas em 200%: a ferramenta espera a permissão de uso desses simuladores no Mac.
-- O número do selo cobre parte do ícone de Família na barra em 200%: sem correção aqui.
+- O número do selo cobria parte do ícone de Família na barra em 200%. Agora ele não cresce, como o rótulo, e o visualizador de conteúdo grande mostra também o aviso ("Família, 1 convite falhou"). Escrito, sem compilar.
 
 ## Só num iPhone de verdade
 
