@@ -25,7 +25,10 @@ import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.toSize
 import kotlinx.coroutines.delay
@@ -55,10 +58,28 @@ class MfpReaderFocus internal constructor(private val view: View) {
     /** The control with the focus, to ask later whether it is still [shown]; null without a reader or with it nowhere here. */
     fun control(): Int? {
         val at = (if (on) focused() else null)?.let { Offset(it.exactCenterX(), it.exactCenterY()) } ?: return null
-        return (view as? RootForTest)?.semanticsOwner?.getAllSemanticsNodes(mergingEnabled = false)
-            ?.filter { androidx.compose.ui.geometry.Rect(it.positionOnScreen, it.size.toSize()).contains(at) }
-            ?.firstOrNull { view.accessibilityNodeProvider?.createAccessibilityNodeInfo(it.id)?.isAccessibilityFocused == true }?.id
+        return controls().filter { androidx.compose.ui.geometry.Rect(it.positionOnScreen, it.size.toSize()).contains(at) }
+            .firstOrNull { view.accessibilityNodeProvider?.createAccessibilityNodeInfo(it.id)?.isAccessibilityFocused == true }?.id
     }
+
+    /** The field with the focus of the keyboard, if any. */
+    fun field(): Int? = if (on) controls().firstOrNull { it.config.getOrNull(SemanticsProperties.Focused) == true && SemanticsActions.SetText in it.config }?.id else null
+
+    /**
+     * Whether [control] is where TalkBack goes by itself when it loses its place, and not where the person took it: the
+     * [field] that had the keyboard, or the first control of the screen.
+     */
+    fun jumped(control: Int, field: Int? = null): Boolean = control == field || control == first()
+
+    /** Takes the reader back to a [control] of another moment. */
+    fun giveBack(control: Int) {
+        view.accessibilityNodeProvider?.performAction(control, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+    }
+
+    private fun controls() = (view as? RootForTest)?.semanticsOwner?.getAllSemanticsNodes(mergingEnabled = false).orEmpty()
+
+    private fun first(): Int? = controls().filter { SemanticsActions.OnClick in it.config && it.size.toSize() != Size.Zero }
+        .minWithOrNull(compareBy({ it.positionOnScreen.y }, { it.positionOnScreen.x }))?.id
 
     /** Whether a [control] of another moment is still on the screen. */
     fun shown(control: Int): Boolean = view.accessibilityNodeProvider?.createAccessibilityNodeInfo(control) != null
@@ -119,8 +140,8 @@ internal fun MfpFocusGate?.clearOr(manager: FocusManager) = if (this != null) cl
 /**
  * One stop for the screen reader, which goes to it when it shows. On a busy phone TalkBack may only notice later that the
  * control with its focus went away, and jump to the first one of the screen after the request: while the focus has not
- * been here, the request is made again (DIV-2414). It stops once the focus has been here, once it was in two places
- * elsewhere (the first is the jump, the second is the person), and once the focus of the keyboard went to another control.
+ * been here, the request is made again (DIV-2414). It stops once the focus has been here, once it is where neither
+ * TalkBack takes it by itself nor it was at the start, and once the focus of the keyboard went to another control.
  */
 @Composable
 internal fun Modifier.takesReaderFocus(turn: Any = Unit): Modifier {
@@ -130,15 +151,16 @@ internal fun Modifier.takesReaderFocus(turn: Any = Unit): Modifier {
     val reader = rememberMfpReaderFocus()
     val held = remember { booleanArrayOf(false) }
     LaunchedEffect(requester, turn) {
+        val start = reader.control()
         requester.requestFocus()
-        var jump: Rect? = null
+        var left = false
         repeat(READER_RETRIES) {
             repeat(READER_CHECKS) {
                 delay(READER_CHECK_MILLIS)
                 if (reader.here()) return@LaunchedEffect
-                val elsewhere = reader.focused()
-                if (jump != null && elsewhere != null && elsewhere != jump) return@LaunchedEffect
-                jump = jump ?: elsewhere
+                val at = reader.control()
+                if (at != start) left = true
+                if (at != null && left && !reader.jumped(at)) return@LaunchedEffect
             }
             if (!held[0]) return@LaunchedEffect
             // The reader only hears of a focus that changes: it leaves for as long as that takes to be sent.

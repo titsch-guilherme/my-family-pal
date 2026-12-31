@@ -8,6 +8,8 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -350,6 +352,7 @@ class RestReaderFocusTest {
     }
 
     private fun closeAndMoveOn(moment: Long) {
+        compose.mainClock.advanceTimeBy(300)
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { SimulatedKeyboard.show(0) }
         compose.mainClock.advanceTimeBy(moment)
@@ -387,6 +390,97 @@ class RestReaderFocusTest {
         compose.onNodeWithText("Pular descanso").assertIsFocused()
     }
 
+    /** DIV-2650: as the keyboard closes TalkBack itself leaves the control, for the field or for the first one of the screen. */
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) O leitor de tela que o TalkBack tirou do controle escolhido volta a ele com a pagina rolada`() {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.imePadding()) { WorkoutSessionScreen(harness.vm) } }
+        }
+        val name = { compose.onNodeWithText("Pullover com halter").fetchSemanticsNode().positionInRoot.y }
+        val top = name()
+        listOf("Mais ações do exercício" to false, "Trocar" to true).forEachIndexed { i, (control, toTheFirst) ->
+            compose.mainClock.autoAdvance = true
+            if (i > 0) compose.onNodeWithText("Pular descanso").performClick()
+            val load = compose.onNodeWithContentDescription("Carga da série ${i + 1}", substring = true)
+            load.performClick()
+            keyboard(SimulatedKeyboard.HEIGHT)
+            load.performTextReplacement("1118")
+            keyboard(0)
+            settled()
+            load.performClick()
+            keyboard(SimulatedKeyboard.HEIGHT)
+            load.performTextReplacement("118")
+            compose.onNodeWithText("Pullover com halter").performTouchInput { swipeUp(startY = 0f, endY = -400f) }
+            compose.waitForIdle()
+            assertTrue(name() < top, "a página rolou")
+            val chosen = compose.onNodeWithContentDescription(control).fetchSemanticsNode().id
+            readerTo(compose.onNodeWithContentDescription(control))
+            compose.mainClock.advanceTimeBy(300)
+            val field = load.fetchSemanticsNode().id
+            compose.mainClock.autoAdvance = false
+            compose.runOnUiThread {
+                SimulatedKeyboard.show(0)
+                assertTrue(view.accessibilityNodeProvider.performAction(field, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null))
+            }
+            compose.mainClock.advanceTimeBy(300)
+            assertEquals(i + 1, done())
+            if (toTheFirst) readerTo(compose.onNodeWithContentDescription("Sair da execução", substring = true))
+            repeat(25) {
+                compose.mainClock.advanceTimeBy(100)
+                compose.onAllNodes(isFocused()).assertCountEquals(0)
+            }
+            assertTrue(compose.runOnUiThread { view.accessibilityNodeProvider.createAccessibilityNodeInfo(chosen)!!.isAccessibilityFocused }, control)
+        }
+    }
+
+    /** DIV-2650: with nothing changed the field stays, and TalkBack may be left without a place though the app still sees it there. */
+    private fun closeAfterTheRest(lost: Boolean) {
+        endOfRest(compose.onNodeWithText("Pullover com halter"))
+        val load = compose.onNodeWithContentDescription("Carga da série 2", substring = true)
+        load.performClick()
+        readerTo(load)
+        keyboard(SimulatedKeyboard.HEIGHT)
+        val field = load.fetchSemanticsNode().id
+        keyboard(0)
+        if (lost) compose.runOnUiThread { view.accessibilityNodeProvider.performAction(field, AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null) }
+        settled()
+        assertEquals(1, done())
+        compose.onNodeWithText("Registrar série").assertIsFocused()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Fechar o teclado com o descanso acabado leva o leitor de tela sem lugar ao botao principal`() = closeAfterTheRest(lost = true)
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Fechar o teclado com o descanso acabado leva o leitor de tela do campo ao botao principal`() = closeAfterTheRest(lost = false)
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Quem estava numa tecla e segue para outro controle nao e puxado para o botao principal`() {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        val load = compose.onNodeWithContentDescription("Carga da série 1", substring = true)
+        load.performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        load.performTextReplacement("16")
+        compose.mainClock.advanceTimeBy(300)
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { SimulatedKeyboard.show(0) }
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals(1, done())
+        val held = { compose.onAllNodes(isFocused()).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(held(), "o botão principal pede o foco")
+        readerTo(compose.onNodeWithContentDescription("Mais ações do exercício"))
+        repeat(25) {
+            compose.mainClock.advanceTimeBy(100)
+            assertTrue(held(), "e não o pede de novo")
+        }
+    }
+
     private fun settled() {
         compose.mainClock.advanceTimeBy(2_100)
         compose.waitForIdle()
@@ -402,6 +496,8 @@ class RestReaderFocusTest {
     private fun done() = runBlocking { world.drafts.byId("session-1") }!!.exercises[3].doneSets
 
     private fun keyboard(heightPx: Int) {
+        // What the person does with the keyboard open takes longer than two looks of the app at where the reader is.
+        if (heightPx == 0) compose.mainClock.advanceTimeBy(300)
         compose.runOnIdle { SimulatedKeyboard.show(heightPx) }
         compose.waitForIdle()
     }
