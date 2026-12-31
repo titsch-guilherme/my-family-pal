@@ -468,11 +468,17 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
 
     override fun shown(): Any? = (_state.value as? Load.Ready)?.value
 
-    fun rename(name: String, onDone: () -> Unit) {
+    /** "Nome da família" open. Here, and not on the screen, so that a save that ends after the phone turned still closes it. */
+    val renaming = MutableStateFlow(false)
+
+    fun rename(name: String, onDone: () -> Unit = {}) {
         // Before the members arrive, from the header: the pencil is there too (DadosEConexao · primeiraVez).
         val familyId = ((state.value as? Load.Ready)?.value?.viewer ?: opening.value?.viewer)?.familyId ?: return
         val renamed = FamilyRules.normalizeName(name)
-        act({ useCases.renameFamily(familyId, name) }, confirmed = { (it as? FamilyData)?.family?.name == renamed }) { onDone() }
+        act({ useCases.renameFamily(familyId, name) }, confirmed = { (it as? FamilyData)?.family?.name == renamed }) {
+            renaming.value = false
+            onDone()
+        }
     }
 }
 
@@ -597,7 +603,11 @@ class MemberViewModel @Inject constructor(
         if (value is Content) _state.value = Load.Ready(value)
     }
 
-    fun rename(name: String, onDone: () -> Unit) {
+    /** "Editar nome" or "Corrigir nome", and "Nome da família", open (see [FamilyViewModel.renaming]). */
+    val renaming = MutableStateFlow(false)
+    val renamingFamily = MutableStateFlow(false)
+
+    fun rename(name: String, onDone: () -> Unit = {}) {
         val c = content ?: return
         // RF-IDF-MEMBRO-009: the new name shows at once, even while the projection still holds the old one
         // (manual test of 2026-12-13, B4).
@@ -608,19 +618,23 @@ class MemberViewModel @Inject constructor(
                 val members = now.data.members.map { if (it.memberId == member.memberId) it.copy(displayName = renamed) else it }
                 _state.value = Load.Ready(now.copy(data = now.data.copy(members = members), profile = now.profile.copy(member = member)))
             }
+            renaming.value = false
             onDone()
         }
     }
 
     /** Renomear a família pelo lápis da TopBar da lista-detalhe (FamiliaAdaptativa · renomear, RF-IDF-FAMILIA-003). */
-    fun renameFamily(name: String, onDone: () -> Unit) {
+    fun renameFamily(name: String, onDone: () -> Unit = {}) {
         val c = content ?: return
         val renamed = FamilyRules.normalizeName(name)
         act(
             { useCases.renameFamily(c.data.viewer.familyId, name) },
             confirmed = { (it as? Content)?.data?.family?.name == renamed },
             onList = ListEffect("family") { it.family.name == renamed },
-        ) { onDone() }
+        ) {
+            renamingFamily.value = false
+            onDone()
+        }
     }
 
     fun changeRole(role: MemberRole) {
