@@ -13,7 +13,7 @@ import { foodAmount, ingredientMeta, kcal, mealsText, num, prepText, weeksText }
 import { useFoodUnits } from './food-units.ts';
 import { EditIcon, HeartIcon, MoreIcon, PlusIcon, TrashIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
-import { CaloriesPanel, factsRows, RestrictionWarnings } from './recipe-view.tsx';
+import { CaloriesPanel, factsRows, RestrictionWarnings, servingsText } from './recipe-view.tsx';
 import { t } from './texts.ts';
 import { errorCode, recipesKeys, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
@@ -75,7 +75,7 @@ export function RecipeDetailPage() {
       <MoreIcon />
     </IconButton>
   );
-  const facts = [r.servings ? t.recipes.servingsCount(String(r.servings)) : null, r.prepMinutes ? prepText(r.prepMinutes) : null, r.meals?.length ? t.recipes.mealsLine(mealsText(r.meals)) : null].filter(Boolean).join(' · ');
+  const facts = [r.servings ? servingsText(r.servings) : null, r.prepMinutes ? prepText(r.prepMinutes) : null, r.meals?.length ? t.recipes.mealsLine(mealsText(r.meals)) : null].filter(Boolean).join(' · ');
   const share = ingredient ? ingredientPerServing(ingredient, r.servings) : null;
   const error = commandErrorText(action.error);
 

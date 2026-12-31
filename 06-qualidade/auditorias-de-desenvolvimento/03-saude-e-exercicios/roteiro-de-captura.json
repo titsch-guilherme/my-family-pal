@@ -1987,6 +1987,31 @@
       "como_chegar": "Saúde → ResumoTreino, estado \"resumo\" do protótipo: Resumo com recordes e mapa muscular"
     },
     {
+      "id": "resumo-treino-varias-mudancas",
+      "tela": "ResumoTreino",
+      "estado": "variasMudancas",
+      "rfs": [
+        "RF-SAU-EXECUCAO-008"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C08"
+      ],
+      "descricao": "Várias mudanças: uma linha para cada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=variasMudancas",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"variasMudancas\" do protótipo: uma linha para cada mudança (SAU-P-43)"
+    },
+    {
       "id": "resumo-treino-incompleto",
       "tela": "ResumoTreino",
       "estado": "incompleto",
@@ -2448,6 +2473,28 @@
         ]
       },
       "como_chegar": "Saúde → Objetivos, estado \"criado\" do protótipo: Objetivo criado"
+    },
+    {
+      "id": "objetivos-arquivado",
+      "tela": "Objetivos",
+      "estado": "arquivado",
+      "rfs": [
+        "RF-SAU-OBJETIVO-005"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-005:C02"
+      ],
+      "descricao": "Objetivo arquivado: aviso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "goals?state=arquivado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"arquivado\" do protótipo: aviso depois de arquivar (SAU-P-51)"
     },
     {
       "id": "objetivos-alvo-atingido",
