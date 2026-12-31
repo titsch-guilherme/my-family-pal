@@ -5409,7 +5409,8 @@
       "cenario": "C01",
       "titulo": "Receita registrada mostra os ingredientes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-018",
@@ -5432,7 +5433,8 @@
       "cenario": "C02",
       "titulo": "Abrir a lista inteira",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-018",
@@ -5455,7 +5457,8 @@
       "cenario": "C03",
       "titulo": "Alimento composto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-018",
@@ -5478,7 +5481,8 @@
       "cenario": "C05",
       "titulo": "A receita muda depois",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-018",
@@ -5501,7 +5505,8 @@
       "cenario": "C07",
       "titulo": "Copiar e remover o prato",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-018",
@@ -5524,7 +5529,8 @@
       "cenario": "C01",
       "titulo": "Comi o planejado, com ajuste",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5547,7 +5553,8 @@
       "cenario": "C02",
       "titulo": "Registrar uma receita com flexíveis",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5570,7 +5577,8 @@
       "cenario": "C03",
       "titulo": "Mudar a porção depois do ajuste",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5593,7 +5601,8 @@
       "cenario": "C04",
       "titulo": "Não comeu o ingrediente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5616,7 +5625,8 @@
       "cenario": "C06",
       "titulo": "Alterar depois de registrar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5639,7 +5649,8 @@
       "cenario": "C08",
       "titulo": "Registro rápido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5662,7 +5673,8 @@
       "cenario": "C09",
       "titulo": "Tirar um ingrediente que não usei",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5685,7 +5697,8 @@
       "cenario": "C10",
       "titulo": "Mudar a quantidade de um ingrediente não flexível",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5708,7 +5721,8 @@
       "cenario": "C11",
       "titulo": "Tirar um ingrediente do alimento composto",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -5731,7 +5745,8 @@
       "cenario": "C12",
       "titulo": "Pôr de volta ao alterar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "35-ingredientes-do-prato-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-019",
@@ -6320,14 +6335,16 @@
       "cenario": "C01",
       "titulo": "Ícone nas quatro seções",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",
       "cenario": "C01",
       "titulo": "Ícone nas quatro seções",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",
@@ -6342,14 +6359,16 @@
       "cenario": "C02",
       "titulo": "Abrir a lista pelo Diário",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",
       "cenario": "C02",
       "titulo": "Abrir a lista pelo Diário",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",
@@ -6364,14 +6383,16 @@
       "cenario": "C03",
       "titulo": "Voltar para a seção de origem",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",
       "cenario": "C03",
       "titulo": "Voltar para a seção de origem",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-008",

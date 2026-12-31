@@ -86,14 +86,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ícone nas quatro seções | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Ícone nas quatro seções | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Ícone nas quatro seções | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ícone nas quatro seções | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/20-lista-de-compras.yaml` | dev | E7 | passou |
 | C02 Abrir a lista pelo Diário | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Abrir a lista pelo Diário | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Abrir a lista pelo Diário | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/20-lista-de-compras.yaml` | dev | E7 | passou |
 | C03 Voltar para a seção de origem | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 Voltar para a seção de origem | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/20-lista-de-compras.yaml` | dev | E7 | passou |
 | C04 Tela interna não mostra o ícone | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C04 Tela interna não mostra o ícone | and | mockado | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliCompras008Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Ícone nas quatro seções | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
 | C02 Abrir a lista pelo Diário | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
 | C03 Voltar para a seção de origem | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
+| C01 Ícone nas quatro seções | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Ícone nas quatro seções | ios | mockado | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Ícone nas quatro seções | ios | mockado | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Ícone nas quatro seções | ios | screenshot (simulador) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (simulador iPhone 18 Pro Max, iOS 27.2) | E6 | passou |
+| C01 Ícone nas quatro seções | ios | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/20-lista-de-compras.yaml` | dev | E8 | passou |
+| C02 Abrir a lista pelo Diário | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Abrir a lista pelo Diário | ios | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/20-lista-de-compras.yaml` | dev | E8 | passou |
+| C03 Voltar para a seção de origem | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Voltar para a seção de origem | ios | mockado | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Voltar para a seção de origem | ios | mockado | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Voltar para a seção de origem | ios | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/20-lista-de-compras.yaml` | dev | E8 | passou |
+| C04 Tela interna não mostra o ícone | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Tela interna não mostra o ícone | ios | mockado | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Tela interna não mostra o ícone | ios | mockado | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E6 | passou |
 
 ## 2. Execuções
 
@@ -106,6 +123,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-26 | `e33e6d462` | dev | passou | PR da branch `claude/project-thread-628hi2`; site de dev na entrega `504600570`: suíte web do 02, 26 de 26, com a jornada `14-lista-de-compras` |
 | E4 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051): servico-alimentacao command-side 499 e query-side 365; web-app foods 356, menu 205, recipes 82 e shell 223, sem falha |
 | E5 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | [PR 1047](https://github.com/titsch-guilherme/my-family-pal/pull/1047): suíte do módulo 02 no Android, 4.286 testes sem falha |
+| E6 | 2026-12-31 | `91aa464ffd` | Local (swift test, macOS; simulador) | passou | [PR 1063](https://github.com/titsch-guilherme/my-family-pal/pull/1063): app-ios, lista de compras nas quatro seções: Foods 325, Menu 202, Recipes 76, Core 206 e capturas 163; 1.216 imagens comparadas com o protótipo, sem imagem nova abaixo de 95%; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E7 | 2026-12-31 | `fc45efabcd` | dev | passou | [PR 1063](https://github.com/titsch-guilherme/my-family-pal/pull/1063): app-android, jornada `02/20-lista-de-compras` no emulador, contra dev |
+| E8 | 2026-12-31 | `5aaf049e83` | dev | passou | [PR 1063](https://github.com/titsch-guilherme/my-family-pal/pull/1063): app-ios, jornada `02/20-lista-de-compras` no simulador, contra dev |
 
 ## 3. RNF verificados junto
 
@@ -131,4 +151,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Falta a jornada E2E do Android (C01, C02 e C03), que vai com o iPhone (DEC-673). O iPhone vem em PR próprio (DEC-2250).
+A jornada `02/20-lista-de-compras` prova C01, C02 e C03 no Android e no iPhone. O C04 não tem jornada: fica nos testes de tela.

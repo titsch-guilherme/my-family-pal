@@ -19,7 +19,7 @@ import UIKit
         try await Captura.gravar(id, moldura: .destino, secao: 2) {
             let _ = { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }()
             // Each render shows the notice again: without the Snackbar's slide, so the capture never takes it halfway.
-            RecipesListView(model: m, sectionNav: Captura.abas(2), snackbar: snackbar, onOpen: { _ in }, onOpenApp: { _ in }, onCreate: {})
+            RecipesListView(model: m, sectionNav: Captura.abas(2), snackbar: snackbar, onOpen: { _ in }, onOpenApp: { _ in }, onCreate: {}, onList: {})
                 .transaction { $0.disablesAnimations = true }
         }
     }
