@@ -3252,6 +3252,38 @@
    "como_chegar": "Cardapio, estado `refeicao` do protótipo: Ajustar uma refeição, restrição de quem come"
   },
   {
+   "id": "cardapio-refeicao-nao-lida",
+   "tela": "Cardapio",
+   "estado": "refeicaoNaoLida",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C05"
+   ],
+   "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `refeicaoNaoLida` do protótipo: `refeicao` com a leitura das restrições de Lia falhando"
+  },
+  {
+   "id": "cardapio-trocar-nao-lida",
+   "tela": "Cardapio",
+   "estado": "trocarNaoLida",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C06"
+   ],
+   "descricao": "Trocar a receita com restrições de Lia não lidas",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Cardapio, estado `trocarNaoLida` do protótipo: escolher uma receita com leite com a leitura das restrições de Lia falhando"
+  },
+  {
    "id": "cardapio-refeicao-flexivel",
    "tela": "Cardapio",
    "estado": "refeicaoFlexivel",

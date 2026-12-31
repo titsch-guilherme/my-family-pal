@@ -13758,6 +13758,132 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-cardapio-refeicao-nao-lida-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "refeicaoNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
+      "roteiro": "cardapio-refeicao-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:18",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-refeicao-nao-lida-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "refeicaoNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
+      "roteiro": "cardapio-refeicao-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:18",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-refeicao-nao-lida-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "refeicaoNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
+      "roteiro": "cardapio-refeicao-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:18",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-refeicao-nao-lida-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "refeicaoNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
+      "roteiro": "cardapio-refeicao-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:18",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-refeicao-nao-lida-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "refeicaoNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
+      "roteiro": "cardapio-refeicao-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:18",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-refeicao-nao-lida-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "refeicaoNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição, restrições de Lia não lidas",
+      "roteiro": "cardapio-refeicao-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:18",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-cardapio-semana-atendida-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -14337,6 +14463,132 @@
       "dados": "app com adaptadores simulados",
       "sha": "24297a8bd4",
       "capturado_em": "2026-12-28T09:17:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-trocar-nao-lida-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "trocarNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar a receita com restrições de Lia não lidas",
+      "roteiro": "cardapio-trocar-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-trocar-nao-lida-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "trocarNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar a receita com restrições de Lia não lidas",
+      "roteiro": "cardapio-trocar-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-trocar-nao-lida-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "trocarNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Trocar a receita com restrições de Lia não lidas",
+      "roteiro": "cardapio-trocar-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-trocar-nao-lida-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "trocarNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Trocar a receita com restrições de Lia não lidas",
+      "roteiro": "cardapio-trocar-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-trocar-nao-lida-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "trocarNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Trocar a receita com restrições de Lia não lidas",
+      "roteiro": "cardapio-trocar-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-cardapio-trocar-nao-lida-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Cardapio",
+      "estado": "trocarNaoLida",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-RESTRICAO-004:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Trocar a receita com restrições de Lia não lidas",
+      "roteiro": "cardapio-trocar-nao-lida",
+      "dados": "app com adaptadores simulados",
+      "sha": "21450fee42",
+      "capturado_em": "2026-12-31T14:30:19",
       "origem": "roborazzi"
     },
     {
