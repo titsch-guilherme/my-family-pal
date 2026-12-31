@@ -5,7 +5,7 @@ import type { Args } from './confirmation-card.ts';
 import { dayLabel, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
 import { MAX_TITLE, NONE, macrosOf, measuredFood, plus, times, type Marked, type Values } from './portions.ts';
 import type { DescribeProposal } from './proposals.ts';
-import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
+import { ifFound, invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
 /** Limit of the contract for the name of quick calories. */
 const MAX_QUICK_NAME = 60;
@@ -58,7 +58,8 @@ const foodItem = async (read: Read, { foodId, name, measureId, quantity }: Asked
 
 const recipeItem = async (read: Read, { recipeId, quantity }: Asked, restrictions: Restrictions, context: ToolContext): Promise<Item | Refusal> => {
   if (!recipeId) return invalid('An item of the kind "recipe" needs its recipeId.');
-  const recipe = await read<Marked & { readonly perServing: Values }>('nutrition', 'GetRecipe', { recipeId });
+  const recipe = await ifFound(read<Marked & { readonly perServing: Values }>('nutrition', 'GetRecipe', { recipeId }));
+  if (!recipe) return invalid(`No recipe has the id ${JSON.stringify(recipeId)}: use only ids that search_recipes returned.`);
   const servings = quantity ?? 1;
   const values = times(recipe.perServing, servings);
   const { flag, hasAllergen } = flagOf(recipe, restrictions, quantity === undefined);

@@ -167,11 +167,24 @@ describe('a meal told in free words, with the real services', () => {
 
   it('says every wrong item at once: an id of another food, one made up, and one without its name', async () => {
     const { world, rice, bread } = await setup();
-    const items = [{ kind: 'food', foodId: bread, name: 'Feijão carioca' }, { kind: 'food', foodId: 'invented', name: 'Ovo' }, { kind: 'food', foodId: rice }, { kind: 'food', foodId: rice, name: 'arroz' }];
+    const items = [{ kind: 'food', foodId: bread, name: 'Feijão carioca' }, { kind: 'food', foodId: 'invented', name: 'Ovo' }, { kind: 'recipe', recipeId: 'made-up' }, { kind: 'food', foodId: rice }, { kind: 'food', foodId: rice, name: 'arroz' }];
     const answer = await refused(world, { meal: 'lunch', items });
     expect(answer).toContain('is of \\"Pão da casa\\", not of \\"Feijão carioca\\"');
     expect(answer).toContain('No food has the id \\"invented\\"');
+    expect(answer).toContain('No recipe has the id \\"made-up\\"');
     expect(answer).toContain('needs its name');
+  });
+
+  it('takes a measure without a name by its kind, as the search says it', async () => {
+    const { world, bread, diary } = await setup();
+    const two = { kind: 'food', foodId: bread, name: 'Pão da casa', quantity: 2 };
+    world.model.add(call('search_foods', { text: 'pão da casa' }), call('propose_meal_log', { meal: 'lunch', items: [{ ...two, measureId: 'slice' }] }));
+    const card = cardOf((await world.send('comi 2 fatias de pão', guilherme)).events);
+    expect(world.lastAnswers()[0]?.content).toContain('"defaultMeasure":"slice"');
+    expect(card.items).toMatchObject([{ detail: expect.stringMatching(/^2 fatia.* \(100 g\) · 250 kcal$/) }]);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    expect(await diary()).toMatchObject([{ quantity: 2, values: { kcal: 250 } }]);
+    expect(await refused(world, { meal: 'lunch', items: [{ ...two, measureId: 'cup' }] })).toContain('(slice), gram');
   });
 
   it('takes the measure by the name that the search says', async () => {

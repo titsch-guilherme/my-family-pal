@@ -55,10 +55,15 @@ interface KnownMeasure {
   readonly baseAmount: number;
 }
 
+type OwnMeasure = Food['measures'][number];
+
+/** As the searches say it: a slice or a unit has no name of its own. */
+const saidOf = ({ name, kind }: OwnMeasure): string => name ?? kind;
+
 /** The searches say the default measure only by its name, so the name is as good as the id. */
 const measureOf = ({ state, measures }: Food, asked: string): KnownMeasure | undefined => {
-  const own = measures.find((each) => each.measureId === asked) ?? measures.find((each) => each.measureId && each.name === asked);
-  if (own) return { measureId: own.measureId ?? asked, name: own.name ?? own.kind, baseAmount: own.baseAmount };
+  const own = measures.find((each) => each.measureId === asked) ?? measures.find((each) => each.measureId && saidOf(each) === asked);
+  if (own) return { measureId: own.measureId ?? asked, name: saidOf(own), baseAmount: own.baseAmount };
   const universal = UNIVERSAL_PORTIONS[asked];
   return universal?.unit === (state === 'liquid' ? 'mL' : 'g') ? { measureId: asked, name: asked, baseAmount: universal.baseAmount } : undefined;
 };
@@ -100,7 +105,7 @@ export const measuredFood = async (read: Read, { foodId, name, measureId, quanti
   const [chosen, amount] = [measureId ?? standard ?? plain, quantity ?? (standard ? 1 : 100)];
   const measure = measureOf(food, chosen);
   if (!measure) {
-    const known = [...food.measures.flatMap((each) => (each.measureId ? [each.name && each.name !== each.measureId ? `${each.measureId} (${each.name})` : each.measureId] : [])), plain];
+    const known = [...food.measures.flatMap((each) => (each.measureId ? [`${each.measureId} (${saidOf(each)})`] : [])), plain];
     return invalid(`${JSON.stringify(food.name)} does not have this measure. The ones it has: ${known.join(', ')}.`);
   }
   const base = amount * measure.baseAmount;
