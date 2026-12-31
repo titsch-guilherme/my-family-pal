@@ -299,8 +299,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e2040593d6",
-      "comparado_em": "2026-12-31T13:25:51"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:56:55"
     },
     {
       "arquivo": "web-inicio-en-us-large.png",
@@ -322,8 +322,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e2040593d6",
-      "comparado_em": "2026-12-31T13:25:54"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:56:58"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-compact.png",
@@ -345,8 +345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e2040593d6",
-      "comparado_em": "2026-12-31T13:25:57"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:01"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-expanded.png",
@@ -368,8 +368,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e2040593d6",
-      "comparado_em": "2026-12-31T13:25:59"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:04"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-large.png",
@@ -391,8 +391,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e2040593d6",
-      "comparado_em": "2026-12-31T13:26:02"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:07"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-medium.png",
@@ -414,8 +414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e2040593d6",
-      "comparado_em": "2026-12-31T13:26:05"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:10"
     },
     {
       "arquivo": "web-inicio-preferencias-compact.png",
