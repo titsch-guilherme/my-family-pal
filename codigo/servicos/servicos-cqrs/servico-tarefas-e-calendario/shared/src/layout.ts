@@ -13,11 +13,12 @@
 //   CONNECTION#<id>           a connected account or link
 //   CREDENTIAL#<id>           its token or link, encrypted, only in the write table
 //   PENDING#<state>           a connection being authorized, only in the write table, for minutes
+//   REMINDERS#<item>          reminders waiting, only in the write table; its next time is also in the partition REMINDERS
 // The board then reads its period with range queries, whatever the size of the history.
 import { addDays } from './dates.ts';
 import { daysOf, isLong, lastDayOf, NEVER_ENDS, SHORT_DAYS } from './calendar.ts';
 import { parseKey } from './keys.ts';
-import type { AnyDoc, DocKind } from './model.ts';
+import type { AnyDoc, DocKind, ReminderPlan } from './model.ts';
 import { shownOn } from './occurrences.ts';
 
 const NO_DATE = '0000-00-00';
@@ -42,6 +43,10 @@ export const copySks = (doc: AnyDoc): string[] => {
   const day = shownOn(doc, date);
   return day === null || day === date ? [] : [`SHOWN#${day}#${doc.id}`];
 };
+
+/** Partition with the next time of every plan of reminders, whatever the family: what the sweep reads. */
+export const DUE_REMINDERS_PK = 'REMINDERS';
+export const dueReminderSk = (plan: Pick<ReminderPlan, 'familyId' | 'id' | 'nextAt'>): string | undefined => (plan.nextAt === null ? undefined : `${plan.nextAt}#${plan.familyId}#${plan.id}`);
 
 /** Requests declined since a day and, as letters sort after digits, every one that waits. */
 export const askedRange = (since: string): readonly [string, string] => [`ASKED#${since}`, 'ASKED#waiting#~~'];

@@ -50,7 +50,7 @@ export const OIDC_ISSUER_ID = 'mfp-local';
 export interface Subscription {
   /** Events whose `type` starts with this prefix are delivered to the consumer queue. */
   readonly eventTypePrefix: string;
-  /** Service whose projector consumes the queue, or the consumer of its worker. */
+  /** Service whose projector consumes the queue, or the consumer of one of its workers. */
   readonly consumer: string;
 }
 
@@ -63,6 +63,8 @@ export interface WorkerDefinition {
   readonly everySeconds: number;
   readonly queueVariable: string;
   readonly keyVariable: string;
+  /** What the key is named after when two services share it; by default, the consumer. */
+  readonly keyOf?: string;
 }
 
 export interface ServiceDefinition {
@@ -71,7 +73,7 @@ export interface ServiceDefinition {
   readonly commandPort: number;
   readonly queryPort: number;
   readonly subscriptions: readonly Subscription[];
-  readonly worker?: WorkerDefinition;
+  readonly workers?: readonly WorkerDefinition[];
 }
 
 export const loadServices = (file = path.join(LOCAL_ROOT, 'config/services.json')): ServiceDefinition[] =>
@@ -121,6 +123,15 @@ export const deadLetterQueueName = (consumer: string): string => `${queueName(co
 export const servicePath = (service: string, side: 'command' | 'query'): string =>
   path.join(CODE_ROOT, 'servicos/servicos-cqrs', service, `${side}-side`);
 
+const workerVariables = ({ workers = [] }: ServiceDefinition, sqs: string): Record<string, string> =>
+  Object.fromEntries(
+    workers.flatMap(({ consumer, queueVariable, keyVariable, keyOf = consumer }) => [
+      [queueVariable, `${sqs}/000000000000/${queueName(consumer)}`],
+      // In place of KMS: the same in every process and every run, and it protects nothing.
+      [keyVariable, createHash('sha256').update(keyOf).digest('base64')],
+    ]),
+  );
+
 /** Environment of a service process in the full profile (ADR-0035 §1). */
 export const serviceEnv = (
   service: ServiceDefinition,
@@ -128,7 +139,6 @@ export const serviceEnv = (
   env: NodeJS.ProcessEnv = process.env,
 ): Record<string, string> => {
   const endpoints = awsEndpoints(env);
-  const { worker } = service;
   return {
     ...FAKE_AWS_ENV,
     SERVICE_ENV: 'local',
@@ -137,12 +147,6 @@ export const serviceEnv = (
     PORT: String((side === 'command' ? service.commandPort : service.queryPort) + portOffset(env)),
     AWS_ENDPOINT_URL_DYNAMODB: endpoints.dynamodb,
     AWS_ENDPOINT_URL_SQS: endpoints.sqs,
-    ...(worker && side === 'command'
-      ? {
-          [worker.queueVariable]: `${endpoints.sqs}/000000000000/${queueName(worker.consumer)}`,
-          // In place of KMS: the same in every process and every run, and it protects nothing.
-          [worker.keyVariable]: createHash('sha256').update(worker.consumer).digest('base64'),
-        }
-      : {}),
+    ...(side === 'command' ? workerVariables(service, endpoints.sqs) : {}),
   };
 };
