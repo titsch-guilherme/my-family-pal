@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -179,6 +180,21 @@ class DataAndConnectionTest {
         g.hold!!.complete(Unit)
         compose.waitForIdle()
         assertTrue(count("Tentar de novo") > 0, "the members failed")
+        assertTrue(count("Nome da família") > 0, "the dialog is still there")
+        assertTrue(count("Os Silva") > 0, "with what was typed")
+    }
+
+    @Test
+    fun `the rename dialog stays open, with what was typed, when the phone turns or the font changes`() {
+        val w = World()
+        val vm = FamilyViewModel(w.useCases, w.data)
+        val tester = StateRestorationTester(compose)
+        tester.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { FamilyRoute(vm) } } }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Renomear a família").performClick()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextReplacement("Os Silva")
+        tester.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
         assertTrue(count("Nome da família") > 0, "the dialog is still there")
         assertTrue(count("Os Silva") > 0, "with what was typed")
     }

@@ -89,9 +89,9 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
     val confirm = rememberConfirm()
-    var renaming by remember { mutableStateOf(false) }
-    var renamingFamily by remember { mutableStateOf(false) }
-    var unknownLink by remember { mutableStateOf(false) }
+    var renaming by rememberSaveable { mutableStateOf(false) }
+    var renamingFamily by rememberSaveable { mutableStateOf(false) }
+    var unknownLink by rememberSaveable { mutableStateOf(false) }
     val training by viewModel.training.state.collectAsStateWithLifecycle()
     var editingTraining by rememberSaveable { mutableStateOf(false) }
     val content = (state as? Load.Ready)?.value

@@ -46,6 +46,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -144,7 +145,7 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
     val actionError by viewModel.actionError.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
-    var renaming by remember { mutableStateOf(false) }
+    var renaming by rememberSaveable { mutableStateOf(false) }
     CollectEffects(viewModel.effect, snackbar)
     ShowLeftNotice(snackbar)
     LaunchedEffect(Unit) { viewModel.refreshOnReturn() }
@@ -387,7 +388,7 @@ fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
     val error by viewModel.actionError.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
-    var signingOut by remember { mutableStateOf(false) }
+    var signingOut by rememberSaveable { mutableStateOf(false) }
     CollectEffects(viewModel.effect, snackbar)
     val content = (state as? Load.Ready)?.value
     val first = FamilyRules.firstName(content?.displayName.orEmpty())
