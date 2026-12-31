@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   arrangeDestinations,
   DEFAULT_ORDER,
+  DESTINATIONS,
+  currentDestination,
   destinationOf,
   isDefaultOrder,
   isDestinationRoot,
@@ -88,6 +90,15 @@ describe('RF-APP-NAV-007/-009 owning destination, sections and addresses', () =>
     expect(destinationOf('/settings/navigation')?.id).toBe('family');
     expect(destinationOf('/invite/abc')).toBeNull();
     expect(destinationOf('/')).toBeNull();
+  });
+
+  it('a screen opened from another destination belongs to it, and only a destination counts', () => {
+    expect(currentDestination('/calendar/reminders', '')?.id).toBe('calendar');
+    expect(currentDestination('/calendar/reminders', '?from=tasks')?.id).toBe('tasks');
+    expect(currentDestination('/foods/barcode', '?from=diary')?.id).toBe('nutrition');
+    // A destination the person does not have is not marked.
+    const withoutTasks = DESTINATIONS.filter((d) => d.id !== 'tasks');
+    expect(currentDestination('/calendar/reminders', '?from=tasks', withoutTasks)?.id).toBe('calendar');
   });
 
   it('root screen of a destination or section', () => {

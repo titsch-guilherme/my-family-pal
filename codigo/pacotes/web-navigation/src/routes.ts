@@ -124,6 +124,8 @@ export const routes = {
   calendar: {
     root: () => '/calendar',
     day: (date: string) => `/calendar?date=${seg(date)}`,
+    /** What to be reminded of; from the board, it goes back to it and "Tarefas" stays marked. */
+    reminders: (from?: 'tasks') => `/calendar/reminders${from ? `?from=${from}` : ''}`,
   },
 } as const;
 

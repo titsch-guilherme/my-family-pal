@@ -12,6 +12,7 @@ export {
   arrangeDestinations,
   DEFAULT_ORDER,
   DESTINATIONS,
+  currentDestination,
   destinationOf,
   FIXED_FIRST,
   isCurrentInMore,

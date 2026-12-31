@@ -5613,7 +5613,7 @@
           "compact",
           "large"
         ],
-        "rota": "calendar/reminders",
+        "rota": "calendar/reminders?from=tasks",
         "passos": [
           {
             "pausa": 600

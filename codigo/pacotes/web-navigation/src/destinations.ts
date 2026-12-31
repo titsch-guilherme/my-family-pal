@@ -88,6 +88,15 @@ export function destinationOf(path: string, destinations: readonly Destination[]
   return null;
 }
 
+/**
+ * Destination of the screen on show: the one it was opened from, when the address says so (`?from=tasks` in "Lembretes",
+ * which the board and the calendar open), else the one that owns the path. So the item stays marked and its last place too.
+ */
+export function currentDestination(pathname: string, search: string, destinations: readonly Destination[] = DESTINATIONS): Destination | null {
+  const from = new URLSearchParams(search).get('from');
+  return destinations.find((d) => d.id === from) ?? destinationOf(pathname, destinations);
+}
+
 /** Section of a destination that contains the path. */
 export function sectionOf(destination: Destination, path: string): DestinationSection | null {
   const first = firstSegment(path);
