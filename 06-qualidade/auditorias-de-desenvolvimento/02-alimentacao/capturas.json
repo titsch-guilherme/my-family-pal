@@ -61790,8 +61790,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:55",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:35",
       "origem": "playwright"
     },
     {
@@ -61811,8 +61811,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:10:04",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:43",
       "origem": "playwright"
     },
     {
@@ -61832,8 +61832,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:10:09",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:48",
       "origem": "playwright"
     },
     {
@@ -61853,8 +61853,8 @@
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:10:00",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:39",
       "origem": "playwright"
     },
     {
@@ -63975,8 +63975,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:07:52",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:31",
       "origem": "playwright"
     },
     {
@@ -64001,8 +64001,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:07:58",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:38",
       "origem": "playwright"
     },
     {
@@ -64022,8 +64022,8 @@
       "descricao": "Ajustar o arroz: o dia da pessoa muda antes de salvar",
       "roteiro": "cardapio-refeicao-flexivel-ajustada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:21",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:00",
       "origem": "playwright"
     },
     {
@@ -64043,8 +64043,8 @@
       "descricao": "Ajustar o arroz: o dia da pessoa muda antes de salvar",
       "roteiro": "cardapio-refeicao-flexivel-ajustada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:32",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:12",
       "origem": "playwright"
     },
     {
@@ -64064,8 +64064,8 @@
       "descricao": "Ajustar o arroz: o dia da pessoa muda antes de salvar",
       "roteiro": "cardapio-refeicao-flexivel-ajustada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:37",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:17",
       "origem": "playwright"
     },
     {
@@ -64085,8 +64085,8 @@
       "descricao": "Ajustar o arroz: o dia da pessoa muda antes de salvar",
       "roteiro": "cardapio-refeicao-flexivel-ajustada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:26",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:06",
       "origem": "playwright"
     },
     {
@@ -64108,8 +64108,8 @@
       "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
       "roteiro": "cardapio-refeicao-flexivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:05",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:44",
       "origem": "playwright"
     },
     {
@@ -64131,8 +64131,8 @@
       "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
       "roteiro": "cardapio-refeicao-flexivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:12",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:51",
       "origem": "playwright"
     },
     {
@@ -64154,8 +64154,8 @@
       "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
       "roteiro": "cardapio-refeicao-flexivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:15",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:55",
       "origem": "playwright"
     },
     {
@@ -64175,8 +64175,8 @@
       "descricao": "Ajustar para Lia, sem meta: só o total do dia",
       "roteiro": "cardapio-refeicao-flexivel-lia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:08",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:48",
       "origem": "playwright"
     },
     {
@@ -64196,8 +64196,8 @@
       "descricao": "Ajustar para Lia, sem meta: só o total do dia",
       "roteiro": "cardapio-refeicao-flexivel-lia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:18",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:59",
       "origem": "playwright"
     },
     {
@@ -64217,8 +64217,8 @@
       "descricao": "Ajustar para Lia, sem meta: só o total do dia",
       "roteiro": "cardapio-refeicao-flexivel-lia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:23",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:04",
       "origem": "playwright"
     },
     {
@@ -64238,8 +64238,8 @@
       "descricao": "Ajustar para Lia, sem meta: só o total do dia",
       "roteiro": "cardapio-refeicao-flexivel-lia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:13",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:53",
       "origem": "playwright"
     },
     {
@@ -64259,8 +64259,8 @@
       "descricao": "Ajustar para Marina: o impacto é no dia dela",
       "roteiro": "cardapio-refeicao-flexivel-marina",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:43",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:23",
       "origem": "playwright"
     },
     {
@@ -64280,8 +64280,8 @@
       "descricao": "Ajustar para Marina: o impacto é no dia dela",
       "roteiro": "cardapio-refeicao-flexivel-marina",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:56",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:36",
       "origem": "playwright"
     },
     {
@@ -64301,8 +64301,8 @@
       "descricao": "Ajustar para Marina: o impacto é no dia dela",
       "roteiro": "cardapio-refeicao-flexivel-marina",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:03",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:43",
       "origem": "playwright"
     },
     {
@@ -64322,8 +64322,8 @@
       "descricao": "Ajustar para Marina: o impacto é no dia dela",
       "roteiro": "cardapio-refeicao-flexivel-marina",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:49",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:21:30",
       "origem": "playwright"
     },
     {
@@ -64345,8 +64345,8 @@
       "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
       "roteiro": "cardapio-refeicao-flexivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:08",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:48",
       "origem": "playwright"
     },
     {
@@ -64371,8 +64371,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:08:02",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:41",
       "origem": "playwright"
     },
     {
@@ -64397,8 +64397,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:07:55",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:20:34",
       "origem": "playwright"
     },
     {
@@ -64916,8 +64916,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:30",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:10",
       "origem": "playwright"
     },
     {
@@ -64939,8 +64939,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:44",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:24",
       "origem": "playwright"
     },
     {
@@ -64962,8 +64962,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:50",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:31",
       "origem": "playwright"
     },
     {
@@ -64985,8 +64985,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 3380)",
-      "sha": "7a635abbb3",
-      "capturado_em": "2026-12-31T06:09:37",
+      "sha": "c1c8308a6c",
+      "capturado_em": "2026-12-31T06:22:17",
       "origem": "playwright"
     },
     {
