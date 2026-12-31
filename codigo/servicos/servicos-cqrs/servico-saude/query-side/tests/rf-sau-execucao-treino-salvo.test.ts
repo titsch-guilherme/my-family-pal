@@ -90,6 +90,22 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(await changes([1, 1, 1, 1])).toMatchObject({ supersets: [{ length: 4 }], supersetsUndone: [], other: false });
   });
 
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: série tirada do exercício pulado que ainda tinha série a fazer (DIV-2660)', async () => {
+    const [doneSet] = done(40);
+    const { completedAt: _completedAt, ...toDo } = doneSet!;
+    const skipped = (own: SessionExercise['sets']) => changesOf([SAME[0]!, { ...SAME[1]!, sets: own, skipped: true }]);
+    expect(await skipped([toDo])).toEqual({ ...NOTHING, other: true, setCounts: [{ exerciseName: 'Remada curvada com barra', setCount: 1 }] });
+    // The phones bring only what was done: fewer sets there are not a change.
+    expect(await skipped([doneSet!])).toBeUndefined();
+    expect(await skipped([])).toBeUndefined();
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: mover dentro do superset é só outra ordem', async () => {
+    const planned = PLANNED.map((e) => ({ ...e, restSeconds: 90, supersetGroup: 1 }));
+    const today = SAME.map((e) => ({ ...e, supersetGroup: 1 }));
+    expect(await changesOf([today[1]!, today[0]!], { workout: { exercises: planned } })).toEqual({ ...NOTHING, reordered: true, other: true });
+  });
+
   it('[RF-SAU-EXECUCAO-017] C03 Usar as cargas de hoje', async () => {
     expect(await changesOf([sessionExercise(PULLOVER, done(16)), SAME[1]!])).toEqual({ ...NOTHING, loadsDiffer: true });
   });

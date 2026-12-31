@@ -114,7 +114,8 @@ export const workoutChanges = (session: Session, workout: Workout, nameOf: NameO
 
   const before = groupsOf(workout.exercises.map((e) => e.supersetGroup)).map((members) => members.map((i) => workout.exercises[i]!));
   const now = groupsOf(entering.map(({ today }) => today.supersetGroup)).map((members) => members.map((i) => entering[i]!));
-  const inBoth = (a: ReadonlyArray<WorkoutExercise | null>, b: ReadonlyArray<WorkoutExercise | null>) => a.length === b.length && a.every((x, i) => x !== null && x === b[i]);
+  // The order inside a superset is not another superset: `reordered` says it.
+  const inBoth = (a: ReadonlyArray<WorkoutExercise | null>, b: ReadonlyArray<WorkoutExercise | null>) => a.length === b.length && a.every((x) => x !== null && b.includes(x));
   const made = now.filter((members) => !before.some((of) => inBoth(members.map(({ own }) => own), of)));
   // Undone: no two of its exercises are together today. What only grew or shrank is a superset made today.
   const undone = before.filter((of) => !now.some((members) => members.filter(({ own }) => own !== null && of.includes(own)).length > 1));
@@ -128,11 +129,15 @@ export const workoutChanges = (session: Session, workout: Workout, nameOf: NameO
   const added = entering.filter(({ own, today }) => !own && today.sets.length > 0).map(nameInWorkout);
   const reordered = positions.some((p, i) => i > 0 && p < positions[i - 1]!);
   const setCounts = entering
-    // A skipped exercise sent by the phones brings only the sets done, so fewer sets there are not a change; swapped and
-    // skipped, it gives the place back as it was.
+    // A skipped exercise sent by the phones brings only the sets done, so fewer sets there are not a change. With one still
+    // to do, as the web sends it, the list is whole and fewer sets are a change too (DIV-2660). Swapped and skipped, it
+    // gives the place back as it was.
     .filter(({ own, today }) => {
       if (!own || replaced.has(today)) return false;
-      if (today.skipped) return own.exerciseId === today.exerciseId && today.sets.length > own.sets.length;
+      if (today.skipped) {
+        const whole = today.sets.some((s) => s.completedAt === undefined);
+        return own.exerciseId === today.exerciseId && (whole ? today.sets.length !== own.sets.length : today.sets.length > own.sets.length);
+      }
       return today.sets.length > 0 && today.sets.length !== own.sets.length;
     })
     .map((pair) => ({ exerciseName: nameInWorkout(pair), setCount: pair.today.sets.length }));
