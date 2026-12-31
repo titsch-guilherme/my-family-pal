@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-OBJETIVO-002 Criar objetivo, on the web-app over the fake health gateway.
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MARINA, toGoal } from '../src/adapters/outbound/fake-health-gateway.ts';
 import { renderGoals } from './harness.tsx';
@@ -79,17 +79,137 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     await waitFor(() => expect(state.goals.find((g) => g.memberId === MARINA)).toMatchObject({ type: 'performance', performanceName: 'Corrida 5 km', unit: 'min', targetValue: 28 }));
   });
 
-  it('[RF-SAU-OBJETIVO-002] C03 "Voltar" sai do formulário: o que foi digitado para o peso não fica no desempenho (DIV-2415)', async () => {
+  const filled = () => ['Valor de partida', 'Alvo'].map((label) => (screen.getByLabelText(label) as HTMLInputElement).value);
+  const blur = (label: string) => fireEvent.blur(screen.getByLabelText(label));
+
+  it('[RF-SAU-OBJETIVO-002] C07 Voltar um passo', async () => {
+    await renderGoals('/goals', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click('Criar o primeiro objetivo');
+    await click(/Medida corporal/, 'radio');
+    await click('Continuar');
+    await click(/^Cintura/, 'radio');
+    await click('Continuar');
+    type('Valor de partida', '96');
+    type('Alvo', '86');
+    await click('Voltar');
+    expect(((await screen.findByRole('radio', { name: /^Cintura/ })) as HTMLInputElement).checked).toBe(true);
+    await click('Continuar');
+    expect(await screen.findByLabelText('Alvo')).toBeTruthy();
+    expect(filled()).toEqual(['96', '86']);
+    // Only the first step leaves the form.
+    await click('Voltar');
+    await screen.findByRole('radio', { name: /^Cintura/ });
+    await click('Voltar');
+    expect(((await screen.findByRole('radio', { name: /Medida corporal/ })) as HTMLInputElement).checked).toBe(true);
+    await click('Voltar', 'link');
+    expect(await screen.findByRole('heading', { name: 'Objetivos', level: 1 })).toBeTruthy();
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C07 Voltar um passo: o voltar do navegador faz o mesmo, e o peso volta direto ao tipo', async () => {
+    const { back } = await renderGoals('/goals', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click('Criar o primeiro objetivo');
+    await click('Continuar');
+    type('Alvo', '78');
+    back();
+    expect(((await screen.findByRole('radio', { name: /Peso corporal/ })) as HTMLInputElement).checked).toBe(true);
+    await click('Continuar');
+    expect(await screen.findByLabelText('Alvo')).toBeTruthy();
+    expect(filled()[1]).toBe('78');
+    back();
+    await screen.findByRole('radio', { name: /Peso corporal/ });
+    back();
+    expect(await screen.findByRole('heading', { name: 'Objetivos', level: 1 })).toBeTruthy();
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C07 Voltar um passo: aberto de uma medida, os valores são o primeiro passo', async () => {
+    await renderGoals('/goals/new?measure=circumference-waist');
+    expect(await screen.findByLabelText('Alvo')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Voltar' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C08 Trocar a medida', async () => {
+    await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click(/^Desempenho/, 'radio');
+    await click('Continuar');
+    type('Nome do desempenho', 'Correr');
+    type('Unidade', 'min');
+    type('Valor de partida', '36');
+    type('Alvo', '28');
+    // Case and spaces at the ends are the same name.
+    type('Nome do desempenho', ' correr ');
+    blur('Nome do desempenho');
+    expect(filled()).toEqual(['36', '28']);
+    type('Nome do desempenho', 'Correr na rua');
+    blur('Nome do desempenho');
+    expect(filled()).toEqual(['', '']);
+    type('Valor de partida', '36');
+    type('Alvo', '28');
+    type('Unidade', 'km');
+    blur('Unidade');
+    expect(filled()).toEqual(['', '']);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C08 Trocar a medida: enviado do teclado, o objetivo não leva o alvo do outro nome', async () => {
+    const { state } = await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click(/^Desempenho/, 'radio');
+    await click('Continuar');
+    // The values before the name: naming it is no change.
+    type('Valor de partida', '36');
+    type('Alvo', '28');
+    type('Nome do desempenho', 'Correr');
+    type('Unidade', 'min');
+    blur('Unidade');
+    expect(filled()).toEqual(['36', '28']);
+    type('Nome do desempenho', 'Correr na rua');
+    await click('Criar objetivo');
+    await waitFor(() => expect(filled()).toEqual(['', '']));
+    expect(state.goals.some((g) => g.memberId === MARINA)).toBe(false);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C08 Trocar a medida: do peso para a cintura', async () => {
     await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
     await click('Continuar');
     type('Valor de partida', '81,4');
     type('Alvo', '78');
-    await click('Voltar', 'link');
-    await click('Criar o primeiro objetivo');
-    await click(/^Desempenho/, 'radio');
+    await click('Voltar');
+    await click(/Medida corporal/, 'radio');
     await click('Continuar');
-    type('Unidade', 'km');
-    expect(['Valor de partida', 'Alvo'].map((label) => (screen.getByLabelText(label) as HTMLInputElement).value)).toEqual(['', '']);
+    await click(/^Cintura/, 'radio');
+    await click('Continuar');
+    expect(await screen.findByLabelText('Alvo')).toBeTruthy();
+    expect(filled()).toEqual(['', '']);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C08 Trocar a medida: pelo voltar e pelo avançar do navegador', async () => {
+    const { back, forward } = await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click(/Medida corporal/, 'radio');
+    await click('Continuar');
+    await click(/^Cintura/, 'radio');
+    await click('Continuar');
+    type('Valor de partida', '96');
+    type('Alvo', '86');
+    back();
+    await click(/gordura/i, 'radio');
+    forward();
+    expect(await screen.findByLabelText('Alvo')).toBeTruthy();
+    expect(filled()).toEqual(['', '']);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C01 depois de criar, o voltar do navegador não abre o formulário vazio', async () => {
+    const { back, state } = await renderGoals('/goals', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click('Criar o primeiro objetivo');
+    await click(/Medida corporal/, 'radio');
+    await click('Continuar');
+    await click(/^Cintura/, 'radio');
+    await click('Continuar');
+    type('Valor de partida', '96');
+    type('Alvo', '86');
+    await click('Criar objetivo');
+    expect(await screen.findByRole('heading', { name: 'Objetivos', level: 1 })).toBeTruthy();
+    expect(state.goals.filter((g) => g.memberId === MARINA)).toHaveLength(1);
+    back();
+    expect(await screen.findByRole('heading', { name: 'Objetivos', level: 1 })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Continuar' })).toBeNull();
   });
 
   it('[RF-SAU-OBJETIVO-002] C04 Alvo igual ao valor atual', async () => {

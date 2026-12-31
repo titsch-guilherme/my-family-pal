@@ -19,10 +19,10 @@
     ]
   },
   "x-assistant": {
-    "exposed": false,
-    "tool": null,
+    "exposed": true,
+    "tool": "update_composite_food",
     "confirmation": "none",
-    "description": "Altera um alimento composto da família: nome, categoria, nome da porção ou ingredientes; os valores são recalculados, e os registros do diário já feitos ficam como estavam."
+    "description": "Altera um alimento composto da família, feito pelos ingredientes: nome, categoria, nome da porção, quantas porções rende ou os ingredientes. Os valores são recalculados, e os registros do diário já feitos ficam como estavam."
   },
   "type": "object",
   "additionalProperties": false,

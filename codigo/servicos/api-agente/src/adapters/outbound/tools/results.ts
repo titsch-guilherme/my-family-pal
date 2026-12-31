@@ -5,6 +5,7 @@ import type { ToolContext } from '../../../ports/tools.ts';
 import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { FAMILY_RESULTS } from './family.ts';
+import { createCompositeFood, updateCompositeFood } from './composite-foods.ts';
 import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
 import { logFood } from './food-log.ts';
 import { createGoal, updateGoal } from './goals.ts';
@@ -145,6 +146,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   AddFoodToFamilyCatalog: addFoodToFamily,
   CopyDiaryMeal: copyDiaryMeal,
   CreateCustomExercise: createCustomExercise,
+  CreateCompositeFood: createCompositeFood,
   CreateFood: createFood,
   CreateGoal: createGoal,
   CreateRecipe: createRecipe,
@@ -163,6 +165,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   SetTrainingDefaults: setTrainingDefaults,
   UpdateCustomExercise: updateCustomExercise,
   UpdateDiaryEntry: updateDiaryEntry,
+  UpdateCompositeFood: updateCompositeFood,
   UpdateFood: updateFood,
   UpdateGoal: updateGoal,
   UpdateMemberProfile: ({ memberId, displayName }) => ({

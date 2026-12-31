@@ -13,7 +13,7 @@ import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
 import { DishSheet } from './dish-sheet.tsx';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, dishNotice, foodPortion, kcalText, mealInText, mealName, memberName, restrictionName, restrictionsOfAll, weekdayInText } from './format.ts';
+import { allergenName, dayLong, dietName, dishNotice, foodPortion, kcalText, listText, mealInText, mealName, memberName, restrictionName, restrictionsOfAll, weekdayInText } from './format.ts';
 import { WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { useMemberUnits } from './menu-view.tsx';
@@ -36,6 +36,12 @@ export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions
     if (diets && r.diet && recipe.notForDiets.includes(r.diet)) out.push(`${t.diary.dietWarning(dietName(r.diet), name)}.`);
   }
   return out;
+}
+
+/** "Não foi possível ler as restrições de Lia.": who was left out of the warnings; empty when everyone was read (ALI-P-68). */
+export function unreadText(context: MenuContext, read: ReadonlyArray<MemberRestrictions>): string[] {
+  const names = context.members.filter((m) => !read.some((r) => r.memberId === m.memberId)).map((m) => m.displayName);
+  return names.length === 0 ? [] : [names.length === 1 ? t.menu.restrictionsUnread(names[0]!) : t.menu.restrictionsUnreadMany(listText(names))];
 }
 
 export function MealPage() {
@@ -91,17 +97,13 @@ function useRecipePick(context: MenuContext, meal: Meal, dishes: ReturnType<type
       const [kind, id = ''] = code.split(':');
       return !!info && own.some((x) => context.members.some((m) => m.memberId === x.memberId) && (kind === 'diet' ? x.diet === id && info.notForDiets.includes(id) : x.excludedAllergens.includes(id) && info.allergens.includes(id)));
     };
-    // Without everyone's restrictions the question says what the dish has and names nobody: the names of some would leave
-    // somebody out (DIV-2582). What was read still counts, as the list may be from before a restriction.
-    const everyone = known(own);
-    const read = [...(info?.notForDiets ?? []).map((id) => `diet:${id}`), ...(info?.allergens ?? []).map((id) => `allergen:${id}`)].filter(explained);
-    const others = everyone
-      ? dishNotice({ warnings: r.warnings.filter((code) => !explained(code)), meals: [] }, meal, context.members, own)
-      : dishNotice({ warnings: [...new Set([...r.warnings, ...read])], meals: [] }, meal, context.members, []);
+    const others = dishNotice({ warnings: r.warnings.filter((code) => !explained(code)), meals: [] }, meal, context.members, own);
     const reasons = [
       ...(r.meals.length > 0 && !servesMeal(r, meal) ? [t.menu.incompatibleMeal(r.meals.map(mealInText).join(', '), mealInText(meal))] : []),
-      ...(everyone ? restrictionWarnings(info, own, context) : []),
+      ...restrictionWarnings(info, own, context),
       ...(others ? [others] : []),
+      // Always asks when somebody's were not read, saying whose (RN-ALI-RESTRICAO-006, ALI-P-69).
+      ...unreadText(context, own),
     ];
     if (reasons.length > 0) setConfirm({ dish: r, reasons });
     else onPicked(r.recipeId);
@@ -327,6 +329,20 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
         {warnings.map((w) => (
           <Banner key={w} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
             {w}
+          </Banner>
+        ))}
+        {(restrictions.data ? unreadText(context, restrictions.data) : []).map((text) => (
+          <Banner
+            key="unread"
+            tone="warning"
+            icon={<BannerIcon path={WARNING_PATH} circle={false} />}
+            actions={
+              <Button variant="text" busy={restrictions.isFetching} onClick={() => void restrictions.refetch()}>
+                {t.common.retry}
+              </Button>
+            }
+          >
+            {text}
           </Banner>
         ))}
         <PeopleChips context={table} selected={member.memberId} onSelect={setSelected} />

@@ -1162,9 +1162,9 @@
       "tema": "claro",
       "descricao": "Ficha (Marina selecionada), aberta pela ficha dela",
       "roteiro": "bko-ficha-familia-ficha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 20713)",
-      "sha": "a591de51a",
-      "capturado_em": "2026-12-28T02:16:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 23951)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:53:30",
       "origem": "playwright"
     },
     {
@@ -1186,9 +1186,9 @@
       "tema": "claro",
       "descricao": "Ficha (Marina selecionada), aberta pela ficha dela",
       "roteiro": "bko-ficha-familia-ficha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 20713)",
-      "sha": "a591de51a",
-      "capturado_em": "2026-12-28T02:16:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 23951)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:53:35",
       "origem": "playwright"
     },
     {
@@ -1805,9 +1805,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo",
       "roteiro": "bko-ficha-usuario-linha-do-tempo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 20713)",
-      "sha": "a591de51a",
-      "capturado_em": "2026-12-28T02:20:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 23951)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:53:39",
       "origem": "playwright"
     },
     {
@@ -1826,9 +1826,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo só com conta e acesso",
       "roteiro": "bko-ficha-usuario-linha-do-tempo-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 20713)",
-      "sha": "a591de51a",
-      "capturado_em": "2026-12-28T02:21:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 23951)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:53:49",
       "origem": "playwright"
     },
     {
@@ -1847,9 +1847,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo só com conta e acesso",
       "roteiro": "bko-ficha-usuario-linha-do-tempo-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 20713)",
-      "sha": "a591de51a",
-      "capturado_em": "2026-12-28T02:21:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 23951)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:53:55",
       "origem": "playwright"
     },
     {
@@ -1870,9 +1870,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo",
       "roteiro": "bko-ficha-usuario-linha-do-tempo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 20713)",
-      "sha": "a591de51a",
-      "capturado_em": "2026-12-28T02:20:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 23951)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:53:44",
       "origem": "playwright"
     },
     {

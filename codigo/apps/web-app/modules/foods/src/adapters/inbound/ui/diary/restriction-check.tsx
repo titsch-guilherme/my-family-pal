@@ -18,13 +18,16 @@ import { diaryKeys } from './use-diary.ts';
 interface Marks {
   readonly allergens?: readonly string[];
   readonly notForDiets?: readonly string[];
+  /** The catalog no longer has the dish nor all of its ingredients, and reading again changes nothing (ALI-P-70). */
+  readonly gone?: boolean;
 }
 
 export interface Conflict {
   readonly name: string;
   readonly allergens: readonly string[];
-  /** One line per allergen and one for the diet. */
+  /** One line per allergen, one for the diet and one when the item could not be checked. */
   readonly reasons: readonly string[];
+  readonly gone: boolean;
 }
 
 /** What of the item conflicts with the member's restrictions; without a conflict, `reasons` is empty. */
@@ -36,7 +39,8 @@ export function conflictOf(name: string, item: Marks, own: DietaryRestrictions |
     return t.nutrition.restrictionWarning(allergen, restriction ? lower(restrictionName(restriction)) : allergen, memberName);
   });
   if (own?.diet && item.notForDiets?.includes(own.diet)) reasons.push(warningText(`diet:${own.diet}`, memberName));
-  return { name, allergens, reasons };
+  if (item.gone) reasons.push(t.diary.restrictionsUncheckedTitle(memberName));
+  return { name, allergens, reasons, gone: item.gone === true };
 }
 
 export interface ItemToLog {
@@ -45,7 +49,7 @@ export interface ItemToLog {
   readonly name: string;
   /**
    * Only for an item logged from the menu's own copy, which outlives the recipe (RN-ALI-RECEITA-006): its ingredients
-   * say what it contains when the recipe is gone.
+   * say what it contains when the recipe is gone. Without them too, the person is told and may log it.
    */
   readonly menuCopy?: { readonly foodIds: readonly string[] };
 }
@@ -89,9 +93,16 @@ export function useRestrictionCheck(context: FoodsContext | null | undefined, me
         if (!notFound(error)) throw error;
         // The service refuses an item deleted meanwhile, and that is what the person reads.
         if (!item.menuCopy) return {};
-        if (item.menuCopy.foodIds.length === 0) throw error;
-        const parts = await Promise.all(item.menuCopy.foodIds.map(food));
-        return { allergens: [...new Set(parts.flatMap((p) => p.allergens ?? []))], notForDiets: [...new Set(parts.flatMap((p) => p.notForDiets ?? []))] };
+        const read = await Promise.all(
+          item.menuCopy.foodIds.map((id) =>
+            food(id).catch((missing: unknown) => {
+              if (notFound(missing)) return null;
+              throw missing;
+            }),
+          ),
+        );
+        const parts = read.filter((p) => p !== null);
+        return { gone: parts.length === 0 || parts.length < read.length, allergens: [...new Set(parts.flatMap((p) => p.allergens ?? []))], notForDiets: [...new Set(parts.flatMap((p) => p.notForDiets ?? []))] };
       }
     };
     let conflicts: readonly Conflict[];
@@ -140,7 +151,13 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
       title={only ? only.reasons.join('. ') : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
       body={
         only ? (
-          only.allergens.length > 0 ? t.addFood.restrictionConfirm(only.name, lower(joinNames(only.allergens.map(allergenName)))) : undefined
+          only.allergens.length > 0 ? (
+            t.addFood.restrictionConfirm(only.name, lower(joinNames(only.allergens.map(allergenName))))
+          ) : only.gone ? (
+            t.diary.dishGoneConfirm(only.name)
+          ) : (
+            t.addFood.restrictionConfirmDiet
+          )
         ) : (
           // Spans: the dialog's body, which also describes it, is a paragraph.
           <span style={column(16)}>

@@ -31,6 +31,8 @@ export const ICON = {
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 8v5M12 16h.01',
+  box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z',
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
 } as const;
 
@@ -64,6 +66,9 @@ const TASK_ICON: Readonly<Record<string, string>> = {
 
 /** The default icon stands for a task without one, or with an id this version does not know. */
 export const taskIcon = (id: string | null, type: 'routine' | 'chore' = 'chore'): string => TASK_ICON[id ?? ''] ?? (type === 'routine' ? ICON.repeat : ICON.tasks);
+
+/** A reward without an icon, or with an id this version does not know, is a present. */
+export const rewardIcon = (id: string | null): string => TASK_ICON[id ?? ''] ?? GIFT;
 
 /** The icons the form offers, in the order of the prototype; `null` is the default one. */
 export const ICON_CHOICES: ReadonlyArray<readonly [string | null, () => string]> = [

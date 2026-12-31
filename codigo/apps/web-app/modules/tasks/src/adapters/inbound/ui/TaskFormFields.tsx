@@ -306,6 +306,37 @@ export const When = (props: FieldsProps) => (props.form.type === 'routine' ? <Ro
 
 const Description = ({ form, onChange }: FieldsProps) => <LongText label={t.taskForm.description} value={form.description} max={DESCRIPTION_MAX} onChange={(description) => onChange({ description })} />;
 
+/** What a template of the task box keeps besides the title and the icon: no date and no members (RN-TAR-MODELO-001). */
+export function TemplateFields(props: FieldsProps) {
+  const { form, onChange } = props;
+  const routine = form.type === 'routine';
+  return (
+    <>
+      <Block title={t.taskBox.kindAndRepeat}>
+        <p className="tk-note">{t.taskBox.kindFixed(routine ? t.planner.routineKind : t.planner.choreKind)}</p>
+        {routine ? (
+          <>
+            <Every {...props} />
+            <PartsOfDay {...props} />
+          </>
+        ) : (
+          <>
+            <Checkbox label={t.planner.repeat} checked={form.repeats} onChange={(e) => onChange({ repeats: e.target.checked })} />
+            {form.repeats ? <ChoreRule {...props} /> : null}
+            <div className="mfp-field-row">
+              <Hour {...props} />
+            </div>
+          </>
+        )}
+      </Block>
+      <Block title={t.planner.details}>
+        <Description {...props} />
+      </Block>
+      <p className="tk-note">{t.taskBox.editNote}</p>
+    </>
+  );
+}
+
 export function MoreOptions(props: FieldsProps) {
   const { form, errors, onChange } = props;
   const [open, setOpen] = useState(form.description !== '' || form.stars > 0 || form.duration !== '');
