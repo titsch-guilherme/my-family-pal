@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { click, renderFoods, type } from './harness.tsx';
+import { createFakeFoodsGateway, createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 
 afterEach(cleanup);
 
@@ -81,6 +82,37 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
     expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '' } });
     expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(within(sheet).getByText('Informe uma quantidade maior que 0.')).toBeTruthy();
+    // ALI-P-72: 10 kg is still taken; above it, the field asks for less.
+    fireEvent.change(within(sheet).getByRole('combobox', { name: 'Medida' }), { target: { value: 'gram' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '10000' } });
+    expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '10001' } });
+    expect(within(sheet).getByText('Informe uma quantidade menor.')).toBeTruthy();
+    expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('[RF-ALI-DIARIO-003] C07 Alimento que não combina com a dieta: o aviso termina com a pergunta e deixa registrar', async () => {
+    const h = await renderFoods('/diary/add', {
+      gateway: {
+        getDietaryRestrictions: async () => ({ diet: 'vegetarian', restrictions: [], excludedAllergens: [] }),
+        getFood: async (...args) => ({ ...(await createFakeFoodsGateway(createFakeFoodsState()).getFood(...args)), allergens: [], notForDiets: ['vegetarian'] }),
+      },
+    });
+    const sheet = await openFood('banana', 'Banana');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar' }));
+    const confirm = await screen.findByRole('alertdialog', { name: 'Não combina com a dieta vegetariana de Guilherme' });
+    expect(confirm.textContent).toContain('O aviso não impede: registrar mesmo assim?');
+    expect(h.calls.logFood).not.toHaveBeenCalled();
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Registrar' }));
+    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
+  });
+
+  it('[RF-ALI-DIARIO-003] receita que rende uma porção só: a linha diz "rende 1 porção" (ALI-P-74)', async () => {
+    const recipe = createFakeFoodsGateway(createFakeFoodsState());
+    await renderFoods('/diary/add', { gateway: { searchRecipes: async (...args) => ({ items: (await recipe.searchRecipes(...args)).items.map((r) => ({ ...r, servings: 1 })) }) } });
+    const sheet = await openFood('strogonoff', 'Strogonoff leve de frango');
+    expect(await within(sheet).findByText('Receita da família · rende 1 porção · contém leite: atenção à intolerância à lactose de Guilherme')).toBeTruthy();
   });
 
   it('[RF-ALI-DIARIO-003] C06 Alimento com restrição do membro', async () => {

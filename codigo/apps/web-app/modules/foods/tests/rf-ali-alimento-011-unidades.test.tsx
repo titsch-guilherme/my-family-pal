@@ -166,7 +166,7 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     // 400 oz are 11,340 g, above the 10,000 the service takes.
     type('Quanto?', '400');
     await click('Adicionar');
-    expect(await screen.findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
+    expect(await screen.findByText('Informe uma quantidade menor.')).toBeTruthy();
   });
 
   it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - a preferência que chega ao escolher um alimento mantém a quantidade em fatias', async () => {
