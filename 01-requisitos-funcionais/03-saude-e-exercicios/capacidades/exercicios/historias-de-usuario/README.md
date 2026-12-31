@@ -52,7 +52,7 @@ Cenário: Filtros recolhidos (pedido de 2026-12-15, EXR-01)
   E, fechados, só os filtros escolhidos aparecem abaixo da busca, cada um como um Chip com "×" para tirá-lo
   E o botão mostra quantos filtros estão ativos, como em "Filtros, 2 ativos"
 
-Cenário: Buscar com o celular deitado (decidido em 2026-12-31, SAU-P-48)
+Cenário: Buscar com o celular deitado
   Dado o celular deitado, com o teclado aberto na busca
   Quando o usuário digita "remada"
   Então o primeiro resultado aparece inteiro logo abaixo do campo

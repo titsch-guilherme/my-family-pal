@@ -72,14 +72,14 @@ Cenário: Outro objetivo da mesma medida
   Então os dois objetivos mostram 81 kg como valor atual
   E, se o valor informado fosse 82,4 kg, o histórico do primeiro objetivo não ganharia um registro repetido
 
-Cenário: Voltar um passo (decidido em 2026-12-31, SAU-P-45)
+Cenário: Voltar um passo
   Dado que o usuário está nos valores de um objetivo de "Cintura", com a partida e o alvo digitados
   Quando toca em "Voltar"
   Então vê a escolha da medida, com "Cintura" marcada
   E, ao continuar com a mesma medida, a partida e o alvo ainda estão lá
   E "Voltar" só sai do formulário no primeiro passo
 
-Cenário: Trocar a medida (decidido em 2026-12-31, SAU-P-46)
+Cenário: Trocar a medida
   Dado que o usuário digitou a partida e o alvo do desempenho "Correr", em min
   Quando volta e muda o nome para "Correr na rua"
   Então a partida e o alvo ficam vazios
