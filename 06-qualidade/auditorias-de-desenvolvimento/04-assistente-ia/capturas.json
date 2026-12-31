@@ -2,6 +2,184 @@
   "modulo": "04-assistente-ia",
   "capturas": [
     {
+      "arquivo": "and-assistente-ajustar-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ajustar a proposta",
+      "roteiro": "assistente-ajustar",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-ajustar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar a proposta",
+      "roteiro": "assistente-ajustar",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-cancelada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "cancelada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Cancelada",
+      "roteiro": "assistente-cancelada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-cancelada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "cancelada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cancelada",
+      "roteiro": "assistente-cancelada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-confirmacao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "confirmacao",
+      "rfs": [
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C02",
+        "RF-IA-LIMITES-004:C05",
+        "RF-IA-LIMITES-005:C01",
+        "RF-IA-LIMITES-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmação simples",
+      "roteiro": "assistente-confirmacao",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-confirmacao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "confirmacao",
+      "rfs": [
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-001"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C02",
+        "RF-IA-LIMITES-004:C05",
+        "RF-IA-LIMITES-005:C01",
+        "RF-IA-LIMITES-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação simples",
+      "roteiro": "assistente-confirmacao",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-confirmada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "confirmada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmada, com resultado",
+      "roteiro": "assistente-confirmada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-confirmada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "confirmada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmada, com resultado",
+      "roteiro": "assistente-confirmada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-assistente-erro-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -18,8 +196,8 @@
       "descricao": "Falha ao executar",
       "roteiro": "assistente-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -39,8 +217,98 @@
       "descricao": "Falha ao executar",
       "roteiro": "assistente-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-escolha-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "escolha",
+      "rfs": [
+        "RF-IA-CONVERSA-004",
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-004:C02",
+        "RF-IA-CONVERSA-004:C03",
+        "RF-IA-REGISTRO-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Escolha por botões",
+      "roteiro": "assistente-escolha",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-escolha-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "escolha",
+      "rfs": [
+        "RF-IA-CONVERSA-004",
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-004:C02",
+        "RF-IA-CONVERSA-004:C03",
+        "RF-IA-REGISTRO-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolha por botões",
+      "roteiro": "assistente-escolha",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-expirada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "expirada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmação expirada",
+      "roteiro": "assistente-expirada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-expirada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "expirada",
+      "rfs": [
+        "RF-IA-LIMITES-005"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação expirada",
+      "roteiro": "assistente-expirada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -62,8 +330,8 @@
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -85,8 +353,8 @@
       "descricao": "Falha parcial",
       "roteiro": "assistente-falha-parcial",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -106,8 +374,8 @@
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -127,8 +395,8 @@
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -150,8 +418,8 @@
       "descricao": "Início, administrador",
       "roteiro": "assistente-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -173,8 +441,8 @@
       "descricao": "Início, administrador",
       "roteiro": "assistente-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -196,8 +464,8 @@
       "descricao": "Início, dependente com conta",
       "roteiro": "assistente-inicio-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -219,8 +487,8 @@
       "descricao": "Início, dependente com conta",
       "roteiro": "assistente-inicio-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -240,8 +508,8 @@
       "descricao": "Início, membro",
       "roteiro": "assistente-inicio-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -261,8 +529,8 @@
       "descricao": "Início, membro",
       "roteiro": "assistente-inicio-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -285,8 +553,8 @@
       "descricao": "Resposta interrompida",
       "roteiro": "assistente-interrompida",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -309,8 +577,8 @@
       "descricao": "Resposta interrompida",
       "roteiro": "assistente-interrompida",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -331,8 +599,8 @@
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -353,8 +621,8 @@
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -374,8 +642,8 @@
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
       "origem": "roborazzi"
     },
     {
@@ -395,8 +663,50 @@
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-lote-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "lote",
+      "rfs": [
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Pedido em lote",
+      "roteiro": "assistente-lote",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:55:59",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-lote-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "lote",
+      "rfs": [
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedido em lote",
+      "roteiro": "assistente-lote",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -416,8 +726,8 @@
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -437,8 +747,8 @@
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -458,8 +768,8 @@
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -479,8 +789,8 @@
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -500,8 +810,8 @@
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -521,8 +831,8 @@
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -542,8 +852,8 @@
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -563,8 +873,8 @@
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -586,8 +896,8 @@
       "descricao": "Pedido enviado: pensando",
       "roteiro": "assistente-pensando",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -609,8 +919,562 @@
       "descricao": "Pedido enviado: pensando",
       "roteiro": "assistente-pensando",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-ajustado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-ajustado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Proposta substituída por outra",
+      "roteiro": "assistente-plano-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-ajustado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-ajustado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta substituída por outra",
+      "roteiro": "assistente-plano-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C01",
+        "RF-IA-PLANOS-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Proposta de plano de treino",
+      "roteiro": "assistente-plano",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C01",
+        "RF-IA-PLANOS-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta de plano de treino",
+      "roteiro": "assistente-plano",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-dependente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-dependente",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C12"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Plano para a Lia",
+      "roteiro": "assistente-plano-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-dependente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-dependente",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C12"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Plano para a Lia",
+      "roteiro": "assistente-plano-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-descartado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-descartado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Proposta descartada",
+      "roteiro": "assistente-plano-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-descartado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-descartado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta descartada",
+      "roteiro": "assistente-plano-descartado",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-expirado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-expirado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Proposta expirada",
+      "roteiro": "assistente-plano-expirado",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-expirado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-expirado",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta expirada",
+      "roteiro": "assistente-plano-expirado",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-falha-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-falha",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Falha ao salvar o plano",
+      "roteiro": "assistente-plano-falha",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-falha-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-falha",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha ao salvar o plano",
+      "roteiro": "assistente-plano-falha",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-salvo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-salvo",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Plano salvo",
+      "roteiro": "assistente-plano-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-plano-salvo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "plano-salvo",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "criterios": [
+        "RF-IA-PLANOS-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Plano salvo",
+      "roteiro": "assistente-plano-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C01",
+        "RF-IA-REGISTRO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Proposta de refeição",
+      "roteiro": "assistente-refeicao",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C01",
+        "RF-IA-REGISTRO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta de refeição",
+      "roteiro": "assistente-refeicao",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-dependente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-dependente",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C09",
+        "RF-IA-REGISTRO-001:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Refeição da Lia, com aviso de restrição",
+      "roteiro": "assistente-refeicao-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-dependente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-dependente",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C09",
+        "RF-IA-REGISTRO-001:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Refeição da Lia, com aviso de restrição",
+      "roteiro": "assistente-refeicao-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-falha-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-falha",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C13"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Falha ao registrar",
+      "roteiro": "assistente-refeicao-falha",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-falha-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-falha",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C13"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha ao registrar",
+      "roteiro": "assistente-refeicao-falha",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-marcas-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-marcas",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C05",
+        "RF-IA-REGISTRO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Medida padrão e item não encontrado",
+      "roteiro": "assistente-refeicao-marcas",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-marcas-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-marcas",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C05",
+        "RF-IA-REGISTRO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Medida padrão e item não encontrado",
+      "roteiro": "assistente-refeicao-marcas",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-registrada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-registrada",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Refeição registrada",
+      "roteiro": "assistente-refeicao-registrada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-refeicao-registrada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "refeicao-registrada",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-IA-REGISTRO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Refeição registrada",
+      "roteiro": "assistente-refeicao-registrada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-reforcada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "reforcada",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmação reforçada",
+      "roteiro": "assistente-reforcada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-reforcada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "reforcada",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação reforçada",
+      "roteiro": "assistente-reforcada",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -633,8 +1497,8 @@
       "descricao": "Resposta chegando, com Parar",
       "roteiro": "assistente-respondendo",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -657,8 +1521,8 @@
       "descricao": "Resposta chegando, com Parar",
       "roteiro": "assistente-respondendo",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -678,8 +1542,8 @@
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {
@@ -699,8 +1563,92 @@
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "1ad31d9bcb",
-      "capturado_em": "2026-12-31T14:08:46",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-sem-permissao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "sem-permissao",
+      "rfs": [
+        "RF-IA-LIMITES-010"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-010:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Permissão mudou antes de confirmar",
+      "roteiro": "assistente-sem-permissao",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-sem-permissao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "sem-permissao",
+      "rfs": [
+        "RF-IA-LIMITES-010"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-010:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Permissão mudou antes de confirmar",
+      "roteiro": "assistente-sem-permissao",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-so-na-tela-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "so-na-tela",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ação que só existe na tela",
+      "roteiro": "assistente-so-na-tela",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-so-na-tela-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "so-na-tela",
+      "rfs": [
+        "RF-IA-LIMITES-004"
+      ],
+      "criterios": [
+        "RF-IA-LIMITES-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ação que só existe na tela",
+      "roteiro": "assistente-so-na-tela",
+      "dados": "app com adaptadores simulados",
+      "sha": "daf36b1406",
+      "capturado_em": "2026-12-31T14:56:00",
       "origem": "roborazzi"
     },
     {

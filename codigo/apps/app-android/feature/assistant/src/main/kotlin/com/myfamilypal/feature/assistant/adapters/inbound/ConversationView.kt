@@ -152,6 +152,9 @@ internal fun ConversationView(
     }
 }
 
+/** Where the list is, in an order that grows towards the end. */
+private fun LazyListState.place(): Long = firstVisibleItemIndex * 1_000_000L + firstVisibleItemScrollOffset
+
 /**
  * A request just sent goes into view. The answer is followed only by who is reading its end, so the text never jumps
  * (RF-IA-CONVERSA-011).
@@ -160,9 +163,12 @@ internal fun ConversationView(
 private fun FollowTheEnd(list: LazyListState, lastRequest: String?) {
     var isFollowing by remember { mutableStateOf(true) }
     LaunchedEffect(list) {
-        // Only scrolling back leaves the end: text that arrives meanwhile leaves it behind for a moment, too.
-        snapshotFlow { list.isScrollInProgress }.collect { isScrolling ->
-            if (!isScrolling) isFollowing = !list.canScrollForward || (isFollowing && !list.lastScrolledBackward)
+        // Only going back leaves the end: text that arrives meanwhile leaves it behind for a moment, too. The place itself is
+        // compared, because `lastScrolledBackward` is already false when a fling stops at the top.
+        var last = list.place()
+        snapshotFlow { list.place() to list.canScrollForward }.collect { (place, canScrollForward) ->
+            isFollowing = !canScrollForward || (isFollowing && place >= last)
+            last = place
         }
     }
     LaunchedEffect(list, lastRequest) { isFollowing = true }

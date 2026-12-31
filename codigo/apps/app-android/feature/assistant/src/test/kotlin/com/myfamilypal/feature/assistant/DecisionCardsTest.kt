@@ -1,7 +1,11 @@
 package com.myfamilypal.feature.assistant
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
@@ -265,5 +269,17 @@ class DecisionCardsTest {
         val talk = PrototypeConversations.byState.getValue("escolha")
         val app = AssistantHarness(compose, initial = Conversation("c1", talk.messages + Message("m9", talk.messages[0].role, talk.messages[0].state, listOf(MessagePart.Text("deixa")))))
         app.hasButton("Iogurte grego", enabled = false)
+    }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp")
+    fun `(RF-IA-CONVERSA-011) C03 Texto chegando - who flings back to the start of the conversation stays there`() {
+        shown("plano")
+        val list = compose.onNode(hasScrollToIndexAction())
+        val place = { list.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value() }
+        assertNotEquals(0f, place())
+        repeat(8) { list.performTouchInput { swipeDown() } }
+        compose.waitForIdle()
+        assertEquals(0f, place())
     }
 }
