@@ -46,6 +46,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -104,6 +105,8 @@ import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpLowWindow
+import com.myfamilypal.core.designsystem.components.mfpReaderFocus
+import com.myfamilypal.core.designsystem.components.rememberMfpReaderFocus
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -548,7 +551,10 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
     val keep = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) }
     // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
     val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
-    Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
+    val reader = rememberMfpReaderFocus()
+    // Each second of the rest, so that the end knows where the focus was.
+    if (rest != null) SideEffect { reader.look() }
+    Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).mfpReaderFocus(reader)) {
         ClockAnnouncer(ui)
         if (panel == MfpFooterPanel.Hidden) Unit else if (counting != null) {
             SetClock(counting, s.exercises[s.current], onTogglePause = vm::toggleClock, onCancel = vm::cancelClock)
@@ -587,6 +593,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 done = true,
                 oneLine = typing,
                 low = low,
+                takesReaderFocus = reader.inside && !typing,
             )
         }
         // ex-dock: swap + the main action.
