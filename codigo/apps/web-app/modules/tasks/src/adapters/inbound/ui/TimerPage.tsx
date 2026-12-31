@@ -3,9 +3,10 @@
 
 import { ActionDock, ASSISTIVE_ONLY, Button, Screen, TopBar, iconButtonClass, useOnlineStatus, useReducedMotion, useSnackbar } from '@mfp/ui';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useTasksDependencies } from '../../../di/tasks-dependencies.tsx';
+import type { Occurrence } from '../../../domain/board.ts';
 import { hasEnded, MINUTE_MS, shownMs, timerText, type TaskTimer } from '../../../domain/timer.ts';
 import { Glyph, ICON } from './icons.tsx';
 import { NotLoaded } from './star-parts.tsx';
@@ -21,6 +22,11 @@ export const timerPath = ({ seriesId, occurrenceKey }: Pick<TaskTimer, 'seriesId
 export interface MarkOnBoard {
   readonly mark: string;
 }
+
+/** Already done, or skipped: there is nothing left to time. */
+const isOver = (o: Pick<Occurrence, 'state'>) => o.state === 'done' || o.state === 'skipped';
+/** Of a day that is over: it is marked on its own day, and only a timer that crossed midnight gets here. */
+const isOfPastDay = (o: Pick<Occurrence, 'state'>) => o.state === 'blank' || o.state === 'notDone';
 
 const RING = 2 * Math.PI * 120;
 
@@ -73,15 +79,24 @@ export function TimerPage() {
   const durationMs = timer ? timer.durationMs : data?.durationMinutes ? data.durationMinutes * MINUTE_MS : null;
   const begin = () => title && start({ seriesId, occurrenceKey, title, durationMs });
   // With no time to choose there is nothing to wait for, unless it would end the timer of another task.
-  const startsAlone = current === null && data !== undefined && durationMs === null;
+  const occurrence = data?.occurrence;
+  const startsAlone = current === null && data !== undefined && durationMs === null && !(occurrence && (isOver(occurrence) || isOfPastDay(occurrence)));
+  const started = useRef(false);
   useEffect(() => {
-    if (startsAlone) begin();
-    // Only when the screen opens: "Parar" leaves it.
+    // Once: "Parar" takes the timer away a moment before the screen leaves.
+    if (!startsAlone || started.current) return;
+    started.current = true;
+    begin();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startsAlone]);
 
-  // Marked meanwhile, on another device: there is nothing left to time.
-  if (occurrenceKey === '' || (data?.occurrence && data.occurrence.state !== 'todo' && data.occurrence.state !== 'pending')) return <Navigate to="/tasks" replace />;
+  // Marked meanwhile, on another device. What was read before a change of this device does not count.
+  const over = occurrence != null && !task.isFetching && isOver(occurrence);
+  const counting = timer !== null;
+  useEffect(() => {
+    if (over && counting) stop();
+  }, [over, counting, stop]);
+  if (occurrenceKey === '' || over || (occurrence && !task.isFetching && !timer && isOfPastDay(occurrence))) return <Navigate to="/tasks" replace />;
 
   const ended = timer !== null && hasEnded(timer, at);
   const ms = timer ? shownMs(timer, at) : (durationMs ?? 0);
@@ -94,11 +109,12 @@ export function TimerPage() {
     void navigate('/tasks');
   };
   const markDone = () => {
-    if (online) void navigate('/tasks', { state: { mark: occurrenceKey } satisfies MarkOnBoard });
+    const day = occurrence && isOfPastDay(occurrence) ? occurrence.date : null;
+    if (online) void navigate(day ? `/tasks?${new URLSearchParams({ date: day })}` : '/tasks', { state: { mark: occurrenceKey } satisfies MarkOnBoard });
     else snackbar({ text: t.timer.offline });
   };
 
-  const who = context.data && data?.occurrence?.memberId ? nameOf(context.data, data.occurrence.memberId) : null;
+  const who = context.data && occurrence?.memberId ? nameOf(context.data, occurrence.memberId) : null;
   return (
     <Screen
       centered

@@ -13,6 +13,8 @@ interface Timer {
   readonly pause: () => void;
   readonly resume: () => void;
   readonly stop: () => void;
+  /** The end was said. */
+  readonly tell: () => void;
 }
 
 const TimerContext = createContext<Timer | null>(null);
@@ -38,15 +40,17 @@ export function TimerProvider({ children }: { readonly children?: ReactNode }) {
     document.addEventListener('visibilitychange', look);
     return () => document.removeEventListener('visibilitychange', look);
   }, [device]);
+  const stop = useCallback(() => change(null), [change]);
   const value = useMemo(
     (): Timer => ({
       timer,
       start: (task) => change(startTimer(task, Date.now())),
       pause: () => timer && change(pauseTimer(timer, Date.now())),
       resume: () => timer && change(resumeTimer(timer, Date.now())),
-      stop: () => change(null),
+      stop,
+      tell: () => timer && change({ ...timer, told: true }),
     }),
-    [timer, change],
+    [timer, change, stop],
   );
   return <TimerContext.Provider value={value}>{children}</TimerContext.Provider>;
 }

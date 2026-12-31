@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeTasksGateway, createFakeTasksState } from '../src/adapters/outbound/fake-tasks-gateway.ts';
 import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
@@ -58,6 +58,24 @@ describe('RF-TAR-HABITO-001 Ver o mês de uma rotina', () => {
     expect(calls.getHabit).toHaveBeenLastCalledWith(expect.objectContaining({ month: '2026-11', memberId: 'marina', today: '2026-12-08' }), expect.anything());
     expect(habitMonth('2025-12', '2026-12-08')).toBe('2025-12');
     for (const out of ['2025-11', '2027-01', 'x', null]) expect(habitMonth(out, '2026-12-08')).toBe('2026-12');
+  });
+
+  it('[RF-TAR-HABITO-001] two quick taps go back two months', async () => {
+    const { location } = await history('s-devocional/history?member=marina');
+    press('Mês anterior');
+    press('Mês anterior');
+    await screen.findByRole('grid', { name: 'Outubro de 2026' });
+    expect(location()).toContain('month=2026-10');
+  });
+
+  it('[RF-TAR-HABITO-001] without a connection a month not read yet leaves the one on screen, with its own time', async () => {
+    await history('s-devocional/history?member=marina');
+    act(() => setOnline(false));
+    const before = (await screen.findByText(/Este é o histórico de/)).textContent;
+    press('Mês anterior');
+    await act(async () => {});
+    expect(screen.getByRole('grid', { name: 'Dezembro de 2026' })).toBeTruthy();
+    expect(screen.getByText(/Este é o histórico de/).textContent).toBe(before);
   });
 
   it('[RF-TAR-HABITO-001] a dependent only sees their own', async () => {
@@ -237,8 +255,83 @@ describe('RF-TAR-HABITO-004 Usar o cronômetro', () => {
     expect(location()).toContain('/tasks/s-dentes/timer');
   });
 
-  it('[RF-TAR-HABITO-003] C02 a task without a duration counts forward as soon as it opens', async () => {
+  it('[RF-TAR-HABITO-004] C01 the end is told once, also when the module is opened again', async () => {
+    const device = createMemoryDevice();
+    device.setTimer({ seriesId: 's-dentes', occurrenceKey: 's-dentes:2026-12-08:theo:evening', title: 'Escovar os dentes', durationMs: 120_000, countedMs: 0, runningSince: START - 600_000 });
+    await renderTasks('/tasks', { device });
+    await screen.findByText('Escovar os dentes: tempo encerrado');
+    cleanup();
+    await renderTasks('/tasks', { device });
+    await group('Theo');
+    await goBy(500);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    expect(device.timer()).not.toBeNull();
+  });
+
+  it('[RF-TAR-HABITO-004] the end waits for the page to be in sight to be told', async () => {
+    const device = createMemoryDevice();
+    const timer = { seriesId: 's-dentes', occurrenceKey: 's-dentes:2026-12-08:theo:evening', title: 'Escovar os dentes', durationMs: 120_000, countedMs: 0, runningSince: START };
+    device.setTimer(timer);
+    await renderTasks('/tasks', { device: { ...device, timer: () => { const now = device.timer(); return now && { ...now }; } } });
+    await group('Theo');
+    const sight = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    await goBy(121_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    sight.mockRestore();
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    await screen.findByText('Escovar os dentes: tempo encerrado');
+  });
+
+  it('[RF-TAR-HABITO-004] opens for a task that was marked and unmarked, whatever was read before', async () => {
     const { location } = await renderTasks();
+    mark(await group('Theo'), 'Escovar os dentes');
+    await goBy(500);
+    const sheet = await openTask(await group('Theo'), 'Escovar os dentes');
+    await goBy(500);
+    fireEvent.click(option(sheet, 'Desmarcar'));
+    await goBy(500);
+    fireEvent.click(within(await group('Theo')).getAllByRole('link', { name: 'Cronômetro de Escovar os dentes' }).at(-1)!);
+    await goBy(500);
+    expect(location()).toContain('/timer');
+    await screen.findByRole('button', { name: 'Começar' });
+  });
+
+  it('[RF-TAR-HABITO-004] C04 done on another device, the timer stops too', async () => {
+    const device = createMemoryDevice();
+    device.setTimer({ seriesId: 's-dentes', occurrenceKey: 's-dentes:2026-12-08:theo:evening', title: 'Escovar os dentes', durationMs: 120_000, countedMs: 0, runningSince: START });
+    const real = createFakeTasksGateway(createFakeTasksState(), FAKE_NOW);
+    const { location } = await renderTasks(THEO, { device, gateway: { getTask: async (input, call) => { const task = await real.getTask(input, call); return { ...task, occurrence: task.occurrence && { ...task.occurrence, state: 'done' } }; } } });
+    await waitFor(() => expect(location()).toBe('/tasks'));
+    expect(device.timer()).toBeNull();
+  });
+
+  it('[RF-TAR-HABITO-004] C03 one that goes past midnight goes on, and marks the day it is of', async () => {
+    const device = createMemoryDevice();
+    let now = new Date(2026, 11, 8, 23, 59);
+    const state = createFakeTasksState();
+    const real = createFakeTasksGateway(state, () => now);
+    const { location, calls } = await renderTasks(THEO, {
+      device,
+      state,
+      now: () => now,
+      // As the service answers for a routine of a day that is over.
+      gateway: { getTask: async (input, call) => { const task = await real.getTask({ ...input, today: '2026-12-08' }, call); return input.today === '2026-12-09' && task.occurrence ? { ...task, occurrence: { ...task.occurrence, state: 'blank' } } : task; } },
+    });
+    await screen.findByRole('button', { name: 'Começar' });
+    press('Começar');
+    now = new Date(2026, 11, 9, 0, 0, 30);
+    await goBy(61_000);
+    expect(location()).toContain('/timer');
+    expect(time()).toBe('0:59');
+    press('Marcar como feita');
+    await waitFor(() => expect(calls.complete).toHaveBeenCalledWith(expect.objectContaining({ occurrenceKey: 's-dentes:2026-12-08:theo:evening', date: '2026-12-08', today: '2026-12-09' })));
+    expect(location()).toBe('/tasks?date=2026-12-08');
+    await waitFor(() => expect(device.timer()).toBeNull());
+  });
+
+  it('[RF-TAR-HABITO-003] C02 a task without a duration counts forward as soon as it opens', async () => {
+    const device = createMemoryDevice();
+    const { location } = await renderTasks('/tasks', { device });
     const sheet = await openTask(await group('Guilherme'), 'Levar o lixo');
     fireEvent.click(option(sheet, 'Abrir cronômetro'));
     await waitFor(() => expect(caption()).toBe('contando'));
@@ -246,6 +339,8 @@ describe('RF-TAR-HABITO-004 Usar o cronômetro', () => {
     expect(time()).toBe('3:25');
     press('Parar');
     expect(location()).toBe('/tasks');
+    await goBy(500);
+    expect(device.timer()).toBeNull();
   });
 
   it('[RF-TAR-HABITO-003] C01 a task with a duration has its timer on the row and in the options', async () => {

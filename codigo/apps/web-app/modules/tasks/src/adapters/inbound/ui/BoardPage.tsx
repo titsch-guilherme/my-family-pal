@@ -66,6 +66,7 @@ import { TaskOptions, WhoDid } from './TaskSheets.tsx';
 import { timerPath, type MarkOnBoard } from './TimerPage.tsx';
 import { useBoard, useBoardActions, useBoardContext, useBoardFilter, useToday } from './use-board.ts';
 import { useRewards } from './use-stars.ts';
+import { useTimer } from './use-timer.tsx';
 import { ChangeDate, PassOn } from './MoveTask.tsx';
 import { nameOf, nameWithYou, starsWord, toneOf } from './view.ts';
 import { WeekBoard } from './WeekBoard.tsx';
@@ -283,16 +284,21 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
   const navigate = useNavigate();
   const { keep, dialog: keepDialog } = useKeepTask(context, today, () => void navigate(BOX_PATH));
   const { run, toggle, celebrating } = useBoardActions(context, date, today, setWhoDid);
+  const { stop: stopTimer } = useTimer();
   // The timer leaves the task here to be marked, once.
   const { state, pathname, search } = useLocation();
   const toMark = (state as MarkOnBoard | null)?.mark;
   useEffect(() => {
     if (!toMark) return;
-    void navigate(`${pathname}${search}`, { replace: true, state: null });
     const o = findOccurrence(day, toMark);
-    if (o && o.state !== 'done') run({ kind: 'mark', occurrence: o });
+    // A task that is not in the board yet can still come.
+    if (!o && reading) return;
+    void navigate(`${pathname}${search}`, { replace: true, state: null });
+    if (o && o.state !== 'done') return run({ kind: 'mark', occurrence: o });
+    stopTimer();
+    if (!o) snackbar({ text: t.tasks.gone });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [toMark]);
+  }, [toMark, reading]);
   // A link (a reminder, the search) can point to a task that was deleted since then.
   const missing = openKey !== null && !opened && !reading;
   useEffect(() => {

@@ -11,6 +11,8 @@ export interface TaskTimer {
   readonly countedMs: number;
   /** When it was started or resumed, in ms; `null` while paused. */
   readonly runningSince: number | null;
+  /** The person was already told that the time is over: it is said once, also after the page is loaded again. */
+  readonly told?: true;
 }
 
 export const MINUTE_MS = 60_000;

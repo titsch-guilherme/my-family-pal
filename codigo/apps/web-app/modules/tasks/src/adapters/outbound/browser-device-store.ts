@@ -41,9 +41,9 @@ const isMsOrNull = (x: unknown): x is number | null => x === null || isMs(x);
 
 const readTimer = (): TaskTimer | null => {
   try {
-    const { seriesId, occurrenceKey, title, durationMs, countedMs, runningSince } = JSON.parse(read('mfp.tasks.timer') ?? '{}') as Partial<Record<keyof TaskTimer, unknown>>;
+    const { seriesId, occurrenceKey, title, durationMs, countedMs, runningSince, told } = JSON.parse(read('mfp.tasks.timer') ?? '{}') as Partial<Record<keyof TaskTimer, unknown>>;
     if (typeof seriesId !== 'string' || typeof occurrenceKey !== 'string' || typeof title !== 'string' || !isMsOrNull(durationMs) || !isMs(countedMs) || !isMsOrNull(runningSince)) return null;
-    return { seriesId, occurrenceKey, title, durationMs, countedMs, runningSince };
+    return { seriesId, occurrenceKey, title, durationMs, countedMs, runningSince, ...(told === true ? { told } : {}) };
   } catch {
     return null;
   }

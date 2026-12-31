@@ -2,7 +2,7 @@
 // RF-TAR-HABITO-001 and -002). It never says that a day was missed as a fault (DEC-1241).
 
 import { Banner, IconButton, MonthGrid, Screen, StatGroup, TopBar, formatDataTime, iconButtonClass, useOnlineStatus, type HabitGridDay } from '@mfp/ui';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { useTasksDependencies } from '../../../di/tasks-dependencies.tsx';
 import { addDays, dateOf, weekStartOf, type BoardContext } from '../../../domain/board.ts';
@@ -67,12 +67,15 @@ const inMonth = (n: number) => (n === 0 ? t.habit.days(0) : <>{n} <small>{n === 
 interface HabitProps {
   readonly habit: HabitProgress;
   readonly task: TaskDetail | undefined;
+  /** The month on screen. */
   readonly month: string;
+  /** The month asked for, which can still be on its way: the arrows go on from it. */
+  readonly asked: string;
   readonly today: string;
   readonly onMonth: (month: string) => void;
 }
 
-function Habit({ habit, task, month, today, onMonth }: HabitProps) {
+function Habit({ habit, task, month, asked, today, onMonth }: HabitProps) {
   const now = monthOf(today);
   return (
     <>
@@ -86,13 +89,13 @@ function Habit({ habit, task, month, today, onMonth }: HabitProps) {
       />
       <section className="tk-block">
         <div className="tk-datenav tk-datenav--wide">
-          <IconButton label={t.datePicker.previousMonth} disabled={month <= addToMonth(now, -HABIT_MONTHS)} onClick={() => onMonth(addToMonth(month, -1))}>
+          <IconButton label={t.datePicker.previousMonth} disabled={asked <= addToMonth(now, -HABIT_MONTHS)} onClick={() => onMonth(addToMonth(asked, -1))}>
             <Glyph d={ICON.back} />
           </IconButton>
           <p className="tk-datenav__label" aria-live="polite">
             {monthTitle(month)}
           </p>
-          <IconButton label={t.datePicker.nextMonth} disabled={month >= now} onClick={() => onMonth(addToMonth(month, 1))}>
+          <IconButton label={t.datePicker.nextMonth} disabled={asked >= now} onClick={() => onMonth(addToMonth(asked, 1))}>
             <Glyph d={ICON.next} />
           </IconButton>
         </div>
@@ -110,6 +113,7 @@ export function HabitPage() {
   const [params, setParams] = useSearchParams();
   const { gateway } = useTasksDependencies();
   const online = useOnlineStatus();
+  const client = useQueryClient();
   const context = useBoardContext();
   const { data: family } = context;
   // A dependent sees only their own (RN-TAR-HABITO-006).
@@ -130,6 +134,8 @@ export function HabitPage() {
   const whose = family && memberId && (memberId === family.memberId ? t.habit.yours : t.habit.routineOf(nameOf(family, memberId)));
   // While another month is read, the numbers are the ones of the month on screen.
   const shown = habit.isPlaceholderData && habit.data?.days[0] ? monthOf(habit.data.days[0].date) : month;
+  // Without a connection it stays there, with the time of what is on screen.
+  const readAt = (memberId && client.getQueryState(keys.habit(familyId, seriesId, memberId, shown, today))?.dataUpdatedAt) || habit.dataUpdatedAt;
   return (
     <Screen
       centered
@@ -150,10 +156,10 @@ export function HabitPage() {
         <>
           {!online ? (
             <Banner tone="info" icon={<span className="mfp-banner__icon"><Glyph d={ICON.offline} /></span>}>
-              {t.habit.offline(formatDataTime(habit.dataUpdatedAt))}
+              {t.habit.offline(formatDataTime(readAt))}
             </Banner>
           ) : null}
-          <Habit habit={habit.data} task={task.data} month={shown} today={today} onMonth={onMonth} />
+          <Habit habit={habit.data} task={task.data} month={shown} asked={online ? month : shown} today={today} onMonth={onMonth} />
         </>
       ) : (
         <NotLoaded context={context} reads={[habit]} />
