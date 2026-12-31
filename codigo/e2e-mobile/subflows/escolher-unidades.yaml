@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "escolher as unidades em Preferências e voltar à Família"
+---
+# Começa em Preferências. No Android as opções abrem numa tela; no iPhone, numa folha, e o nome da opção vem com as unidades.
+# env: OPCAO, regex da opção.
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\).*"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: ${OPCAO}
+- runFlow:
+    when:
+      platform: Android
+    file: voltar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"
+      - waitForAnimationToEnd
+- runFlow: voltar-de-preferencias.yaml
+- runFlow:
+    when:
+      visible: "Sair da conta"
+    file: voltar-para-familia.yaml

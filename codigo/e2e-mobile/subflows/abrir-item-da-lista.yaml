@@ -1,13 +1,23 @@
 appId: ${APP_ID}
 name: "abrir o campo de um item do cardápio na lista de compras"
 ---
-# O toque na quantidade abre o campo; o nome também serve, mas a caixa de marcar responde pelo mesmo texto. env: ITEM.
+# O toque na quantidade abre o campo; o nome também serve, mas a caixa de marcar responde pelo mesmo texto. No
+# iPhone o nome e a quantidade são um botão só. env: ITEM.
 - scrollUntilVisible:
     element: "Mover ${ITEM}"
     direction: DOWN
-- tapOn:
-    text: "[\\d.,]+ (k?g|oz)"
-    rightOf: "Mover ${ITEM}"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "${ITEM}, .*\\d+.*"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "[\\d.,]+ (k?g|oz)"
+          rightOf: "Mover ${ITEM}"
 - extendedWaitUntil:
     visible: "Remover"
     timeout: 10000
