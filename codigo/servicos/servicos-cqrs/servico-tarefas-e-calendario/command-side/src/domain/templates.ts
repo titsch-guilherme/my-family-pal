@@ -97,13 +97,20 @@ export const saveTemplate = (work: Work, box: ReadonlyArray<TaskTemplate>, input
   return store(work, content);
 };
 
+const withoutEnd = (rule: Recurrence | null): Recurrence | null => {
+  if (rule?.mode !== 'scheduled') return rule;
+  const { until: _until, ...rest } = rule;
+  return rest;
+};
+
 /** RF-TAR-MODELO-003. A template goes on being of the same type. */
 export const updateTemplate = (work: Work, { templateId, changes, expectedVersion }: UpdateTemplateInput): void => {
   assertAdult(work.actor);
   const before = find(work, templateId);
   if (before.version !== expectedVersion) throw new ConflictError('O modelo mudou enquanto era editado. Abra de novo para ver como ficou.', 'version-conflict');
   if (changes.type && changes.type !== before.type) throw invalid('/changes/type', 'cannot change', 'O tipo de um modelo não muda.');
-  const content = contentOf({ ...before, ...changes });
+  // One kept with an end before that was refused is changed all the same, and loses it.
+  const content = contentOf({ ...before, recurrence: withoutEnd(before.recurrence), ...changes });
   check(content);
   store(work, content, before);
 };

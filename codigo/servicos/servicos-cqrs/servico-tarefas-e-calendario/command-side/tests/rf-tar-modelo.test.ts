@@ -73,6 +73,11 @@ describe('RF-TAR-MODELO-001 Guardar uma tarefa na caixa de tarefas', () => {
     const templateId = (await save(t, mala)).body.result.templateId;
     expect((await t.send('jessica', 'UpdateTaskTemplate', { templateId, changes: { recurrence }, expectedVersion: 1 })).status).toBe(400);
     expect(await box(t)).toMatchObject([{ recurrence: null, version: 1 }]);
+    // One from before the rule can still be changed.
+    t.repo.docs.set(`${FAMILY}|TEMPLATE|${templateId}`, { ...(await t.repo.get(FAMILY, 'TEMPLATE', templateId))!, recurrence } as never);
+    expect((await t.send('jessica', 'UpdateTaskTemplate', { templateId, changes: { title: 'Mala' }, expectedVersion: 1 })).status).toBe(200);
+    expect(await box(t)).toMatchObject([{ title: 'Mala', recurrence: weekly('MO') }]);
+    expect((await box(t))[0]?.recurrence).not.toHaveProperty('until');
   });
 
   it('[RF-TAR-MODELO-001] from a task that exists; one that is gone is refused', async () => {
