@@ -21477,6 +21477,7 @@
       "pt-BR": "Pular",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ]
     },

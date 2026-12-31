@@ -380,9 +380,10 @@ public final class GoalFormModel: GoalsActionModel {
     }
 
     public func next() {
-        guard canContinue, let s = Step(rawValue: step.rawValue + 1) else { return }
+        // The weight is its own measure: there is nothing to choose in the step of the measure.
+        guard canContinue, let s = type == .bodyWeight ? .values : Step(rawValue: step.rawValue + 1) else { return }
         step = s
-        if s == .values { suggestInitial() }
+        if s == .values { startValues() }
     }
 
     /// "Criar objetivo de peso" opens straight on the values, before the entries are read: the suggestion comes with the
@@ -390,19 +391,38 @@ public final class GoalFormModel: GoalsActionModel {
     @ObservationIgnored private var suggestedOnLoad = false
 
     override func didLoad(_ data: MemberHealth) {
-        guard !suggestedOnLoad else { return }
+        let another = valuesOf.map { $0.member != data.member.memberId } ?? false
+        if step == .values, another || !suggestedOnLoad { startValues() }
         suggestedOnLoad = true
-        if step == .values { suggestInitial() }
+    }
+
+    /// Whose the values on the screen are: the member, the measure and its unit.
+    @ObservationIgnored private var valuesOf: (member: String?, measure: MeasureKey, unit: String)?
+
+    /// The values stay only while the measure is the same: 81,4 kg would become 81,4 km (DIV-2415). In a performance the
+    /// name may be corrected; another unit asks for other values. For another member, the start is the one of that member.
+    private func startValues() {
+        guard editing == nil, let m = measure else { return }
+        if let was = valuesOf {
+            if was.unit != unit || was.measure != m && (was.measure.performanceName == nil || m.performanceName == nil) {
+                initialText = ""; targetText = ""
+                if !titleEdited { title = "" }
+            } else if was.member != data?.member.memberId || was.measure != m && latest(m) != nil {
+                initialText = ""
+            }
+        }
+        valuesOf = (data?.member.memberId, m, unit)
+        suggestInitial()
     }
 
     /// The starting value suggested: the latest entry of the measure (RN-SAU-PROGRESSO-008).
     private func suggestInitial() {
-        guard editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) else { return }
+        guard initialText.isEmpty, let m = measure, let l = latest(m) else { return }
         initialText = GoalsFormat.number(GoalsFormat.shown(l.value, l.unit, m), minDecimals: m.measureId == nil ? 0 : 1)
     }
 
     public func back() -> Bool {
-        guard editing == nil, let s = Step(rawValue: step.rawValue - 1) else { return false }
+        guard editing == nil, let s = type == .bodyWeight && step == .values ? .type : Step(rawValue: step.rawValue - 1) else { return false }
         step = s
         return true
     }

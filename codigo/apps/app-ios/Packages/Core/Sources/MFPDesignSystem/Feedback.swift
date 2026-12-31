@@ -321,7 +321,7 @@ public struct MfpField: View {
             if let error { MfpFieldMessage(error, error: true) }
             else if let help { MfpFieldMessage(help) }
         }
-        .mfpKeptInView(focused)
+        .mfpKeptInView(focused, fromTop: kind != .longText)
         .mfpAdvances($focused, numeric: kind == .integer || kind == .decimal, reachable: enabled && !readOnly,
                      submits: onSubmit != nil || kind == .longText)
     }

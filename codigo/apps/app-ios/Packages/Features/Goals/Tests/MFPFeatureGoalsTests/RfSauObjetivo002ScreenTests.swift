@@ -37,8 +37,11 @@ import ViewInspector
         let w = World()
         let (m, view) = await newGoal(w)
         try screenChoose(view, T.goalsTypeBodyWeight)
-        // The weight is its own measure: the step of the measure is only passed through.
-        while m.step != .values { try screenButton(view, T.commonContinue).tap() }
+        // The weight is its own measure: from the type straight to the values, and back.
+        try screenButton(view, T.commonContinue).tap()
+        #expect(m.step == .values)
+        #expect(m.back() && m.step == .type)
+        m.next()
         try screenType(view, T.goalsStartValue, "86")
         try screenType(view, T.goalsTarget, "78")
         m.deadline = Day(2027, 6, 30)
@@ -77,6 +80,66 @@ import ViewInspector
         m.initialText = start
         m.targetText = "28"
         #expect(GoalFormView(model: m, sectionNav: AnyView(EmptyView())).suggestedTitle == "Chegar a 28 min")
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C03 Desempenho depois de ver o peso não leva os valores do peso (DIV-2415)")
+    func valuesOfAnotherMeasure() async {
+        let m = GoalFormModel(useCases: World().useCases, session: GoalsSession())
+        await m.refresh()
+        m.type = .bodyWeight
+        m.next()
+        let weight = m.initialText
+        #expect(!weight.isEmpty, "o peso sugere o último registro")
+        m.targetText = "78"
+        m.title = "Chegar a 78 kg"
+        _ = m.back()
+        m.next()
+        #expect(m.initialText == weight && m.targetText == "78", "a mesma medida guarda o que foi digitado")
+        _ = m.back()
+        m.type = .performance
+        m.next()
+        m.performanceName = "Correr"
+        m.performanceUnit = "km"
+        m.next()
+        #expect(m.initialText.isEmpty && m.targetText.isEmpty && m.title.isEmpty)
+
+        m.initialText = "3"; m.targetText = "5"
+        _ = m.back()
+        m.performanceName = "Correr na rua"
+        m.next()
+        #expect(m.initialText == "3" && m.targetText == "5", "corrigir o nome guarda os valores")
+        _ = m.back()
+        m.performanceUnit = "min"
+        m.next()
+        #expect(m.initialText.isEmpty && m.targetText.isEmpty, "a unidade nova pede valores novos")
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C02 Medida corporal: trocar de medida ou de pessoa traz o registro dela (DIV-2415)")
+    func valuesOfAnotherBodyMeasure() async throws {
+        let m = GoalFormModel(useCases: World(seed: .waistWithoutGoal).useCases, session: GoalsSession())
+        await m.refresh()
+        m.type = .bodyMeasure
+        m.next()
+        m.measureId = "circumference-waist"
+        m.next()
+        #expect(m.initialText == "90,5")
+        m.targetText = "88"
+        _ = m.back()
+        m.measureId = "circumference-abdomen"
+        m.next()
+        // Both in cm, and still two measures.
+        #expect(m.latest(.catalog("circumference-abdomen")) == nil && m.initialText.isEmpty && m.targetText.isEmpty)
+
+        _ = m.back()
+        _ = m.back()
+        m.type = .bodyWeight
+        m.next()
+        for member in [FakeGoalsGateway.marina, FakeGoalsGateway.guilherme] {
+            await m.select(member: member)
+            #expect(m.data?.member.memberId == member)
+            let latest = m.latest(.bodyWeight).map { GoalsFormat.number($0.value, minDecimals: 1) } ?? ""
+            #expect(m.initialText == latest, "o valor de partida é o de quem está escolhido")
+        }
     }
 
     @Test("[RF-SAU-OBJETIVO-002] C03 Desempenho: nome e unidade digitados na tela")

@@ -91,15 +91,6 @@ onFlowComplete:
           checked: true
           containsChild: "Peso corporal"
 - tapOn: "Continuar"
-# O iPhone mostra o passo 2 (a medida) também para o peso; o Android vai direto aos valores.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: "PASSO 2 DE 3.*"
-          timeout: 5000
-      - tapOn: "Continuar"
 - extendedWaitUntil:
     visible: "PASSO 3 DE 3.*"
     timeout: 5000

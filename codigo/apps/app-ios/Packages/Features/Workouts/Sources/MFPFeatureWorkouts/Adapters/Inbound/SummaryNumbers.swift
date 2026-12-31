@@ -93,7 +93,7 @@ struct SummaryNumbers: View {
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
                     // Colunas fixas como o SetRow (DIV-069): Série 44, 1RM 112, carga × repetições com o resto.
-                    Text(T.healthColSet).frame(width: 44, alignment: .leading)
+                    Text(T.healthColSet).mfpSetColumn()
                     Text(T.summaryColWeightReps).frame(maxWidth: .infinity, alignment: .leading)
                     Text(T.summaryCol1rm).frame(width: 112, alignment: .trailing)
                 }
@@ -101,7 +101,7 @@ struct SummaryNumbers: View {
                 .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
                 ForEach(row.rows, id: \.index) { r in
                     HStack(spacing: 0) {
-                        Text("\(r.index + 1)").frame(width: 44, alignment: .leading)
+                        Text("\(r.index + 1)").mfpSetColumn()
                         setValue(r, e)
                         Text(oneRm(r, e.exercise)).frame(width: 112, alignment: .trailing)
                     }
