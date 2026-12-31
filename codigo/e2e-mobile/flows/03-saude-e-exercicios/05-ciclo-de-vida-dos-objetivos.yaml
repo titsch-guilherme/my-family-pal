@@ -197,6 +197,13 @@ onFlowComplete:
       - tapOn:
           text: "Prazo"
           index: 1
+      # O calendário abre abaixo do campo: numa tela menor, as últimas semanas ficam atrás de "Criar objetivo".
+      - waitForAnimationToEnd
+      - swipe:
+          start: "50%,45%"
+          end: "50%,15%"
+          duration: 600
+      - waitForAnimationToEnd
       - runFlow:
           file: ../../subflows/escolher-data-ios.yaml
           env:

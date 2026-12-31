@@ -180,8 +180,7 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
-      - tapOn:
-          point: "50%,63%"
+      - tapOn: "Peso, kg"
 - runFlow:
     when:
       platform: Android
@@ -251,8 +250,7 @@ onFlowComplete:
     commands:
       - tapOn: "Registrar peso"
       - waitForAnimationToEnd
-      - tapOn:
-          point: "50%,63%"
+      - tapOn: "Peso, kg"
       - eraseText: 10
       - inputText: "78,0"
       - waitForAnimationToEnd
