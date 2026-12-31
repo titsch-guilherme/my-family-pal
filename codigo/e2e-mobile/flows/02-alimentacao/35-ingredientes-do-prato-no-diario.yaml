@@ -429,6 +429,14 @@ onFlowComplete:
 - tapOn: "Buscar alimento ou receita"
 - inputText: "café com"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone, rolar antes de a busca responder deixa a linha atrás do relógio, e o toque ali só volta ao topo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolher Café com leite"
+          timeout: 20000
 - scrollUntilVisible:
     element: "Café com leite(, .*)?"
     direction: DOWN
@@ -475,6 +483,14 @@ onFlowComplete:
 - tapOn: "Buscar alimento ou receita"
 - inputText: "café com"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone, rolar antes de a busca responder deixa a linha atrás do relógio, e o toque ali só volta ao topo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolher Café com leite"
+          timeout: 20000
 - scrollUntilVisible:
     element: "Café com leite(, .*)?"
     direction: DOWN
@@ -728,6 +744,15 @@ onFlowComplete:
     file: ../../subflows/ir-para-secao.yaml
     env:
       SECAO: "Receitas"
+# A mesma espera da busca acima, pela lista de receitas.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Prato da casa(, .*)?"
+          timeout: 20000
+          optional: true
 - scrollUntilVisible:
     element: "Prato da casa"
     direction: DOWN
@@ -743,6 +768,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Creme da casa"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Creme da casa(, .*)?"
 - tapOn: "Creme da casa(, .*)?"
 - extendedWaitUntil:
     visible: "Quanto\\?(, .+)?"
