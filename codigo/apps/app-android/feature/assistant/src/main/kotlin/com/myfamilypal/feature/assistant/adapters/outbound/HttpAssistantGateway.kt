@@ -13,9 +13,12 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Resolution
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonObject
 import javax.inject.Inject
 
 /** HTTP adapter of [AssistantGateway]: the api-agente service (`codigo/contratos/agent`, `/agent/v1`). */
@@ -36,12 +39,26 @@ class HttpAssistantGateway(
             put("clientMessageId", request.clientMessageId)
             put("text", request.text)
             request.suggestionId?.let { put("suggestionId", it) }
+            request.choice?.let {
+                putJsonObject("choice") {
+                    put("choiceId", it.choiceId)
+                    put("optionId", it.optionId)
+                }
+            }
             put("locale", request.locale)
             put("inputMode", "text")
         }
         return api.stream(ApiPaths.agentCommand(1, "SendMessage"), body, request.clientMessageId) { data ->
             answerEventOf(data)?.let { onEvent(it) }
         }
+    }
+
+    override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {
+        val body = buildJsonObject {
+            put("pendingActionId", pendingActionId)
+            put("decision", if (decision == Decision.Confirm) "confirm" else "reject")
+        }
+        return parsed(api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "ResolvePendingAction"), body, ids.newId())) { it.toResolution() }
     }
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> {
@@ -52,10 +69,12 @@ class HttpAssistantGateway(
         return api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "StopResponse"), body, ids.newId()).map { }
     }
 
-    /** An answer out of the contract is a failure of the read, never a crash of the screen. */
     private suspend fun <T> read(name: String, params: Map<String, String> = emptyMap(), parse: (JsonObject) -> T): MfpResult<T> =
-        when (val answer = api.query<JsonObject>(ApiPaths.agentQuery(1, name), params)) {
-            is MfpResult.Failure -> answer
-            is MfpResult.Success -> runCatching { parse(answer.value) }.fold({ MfpResult.Success(it) }, { MfpResult.Failure(MfpError.Unknown(it)) })
-        }
+        parsed(api.query<JsonObject>(ApiPaths.agentQuery(1, name), params), parse)
+
+    /** An answer out of the contract is a failure of the request, never a crash of the screen. */
+    private fun <T> parsed(answer: MfpResult<JsonObject>, parse: (JsonObject) -> T): MfpResult<T> = when (answer) {
+        is MfpResult.Failure -> answer
+        is MfpResult.Success -> runCatching { parse(answer.value) }.fold({ MfpResult.Success(it) }, { MfpResult.Failure(MfpError.Unknown(it)) })
+    }
 }

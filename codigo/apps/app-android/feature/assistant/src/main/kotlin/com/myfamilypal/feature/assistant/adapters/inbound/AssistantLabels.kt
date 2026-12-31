@@ -49,10 +49,39 @@ internal fun noticeText(notice: MessagePart.Notice): NoticeText {
         "assistant.attempts.proposal" -> NoticeText(stringResource(R.string.assistant_attempts_proposal))
         "assistant.limit.title" -> NoticeText(stringResource(R.string.assistant_limit_title), date?.let { stringResource(R.string.assistant_limit_body, longDay(it)) })
         "assistant.paused.title" -> NoticeText(stringResource(R.string.assistant_paused_title), pausedBody(date))
+        "assistant.proposal.logFailed" -> NoticeText(stringResource(R.string.assistant_proposal_log_failed))
+        "assistant.proposal.saveFailedPlan" -> NoticeText(stringResource(R.string.assistant_proposal_save_failed_plan))
+        "assistant.menu.notApplied" -> NoticeText(stringResource(R.string.assistant_menu_not_applied, notice.params["detail"].orEmpty()))
         "assistant.safety.emergency" -> NoticeText(stringResource(R.string.assistant_safety_emergency))
         else -> NoticeText(stringResource(R.string.assistant_unavailable_title), stringResource(R.string.assistant_unavailable_body))
     }
 }
+
+/** Text of a card by its key in the catalog, or `null` when this version does not have it. It takes one value at most. */
+@Composable
+@ReadOnlyComposable
+internal fun cardText(key: String, params: Map<String, String> = emptyMap()): String? {
+    val text = when (key) {
+        "assistant.confirm.confirm" -> R.string.assistant_confirm_confirm
+        "assistant.confirm.removeMember" -> R.string.assistant_confirm_remove_member
+        "assistant.confirm.irreversible" -> R.string.assistant_confirm_irreversible
+        "assistant.confirm.title.removeMember" -> R.string.assistant_confirm_title_remove_member
+        "assistant.confirm.title.cancelInvite" -> R.string.assistant_confirm_title_cancel_invite
+        "assistant.confirm.title.batch" -> R.string.assistant_confirm_title_batch
+        "assistant.confirm.title.replaceMenu" -> R.string.assistant_confirm_title_replace_menu
+        "assistant.confirm.label.who" -> R.string.assistant_confirm_label_who
+        "assistant.confirm.label.effect" -> R.string.assistant_confirm_label_effect
+        "assistant.confirm.label.data" -> R.string.assistant_confirm_label_data
+        CHANGE -> R.string.assistant_confirm_label_change
+        "assistant.proposal.notice" -> R.string.assistant_proposal_notice
+        "assistant.proposal.restrictionNotice" -> R.string.assistant_proposal_restriction_notice
+        else -> return null
+    }
+    return stringResource(text, params.values.firstOrNull().orEmpty())
+}
+
+/** The label of one change of a batch. */
+internal const val CHANGE = "assistant.confirm.label.change"
 
 @Composable
 @ReadOnlyComposable

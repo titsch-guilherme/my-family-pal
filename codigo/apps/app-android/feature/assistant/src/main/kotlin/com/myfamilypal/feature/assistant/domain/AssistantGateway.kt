@@ -32,6 +32,8 @@ data class AssistantRequest(
     /** `pt-BR` or `en-US`. */
     val locale: String,
     val suggestionId: String? = null,
+    /** The button touched, when the text is the label of one. */
+    val choice: Chosen? = null,
 )
 
 /** Outbound port of the assistant: the api-agente service. */
@@ -47,6 +49,9 @@ interface AssistantGateway {
      * accepted or the connection falls. Cancelling it closes the connection, and the service goes on: [stop] stops it.
      */
     suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit>
+
+    /** The touch on a card, which may already be over: the answer says what became of it (RF-IA-LIMITES-005). */
+    suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution>
 
     suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit>
 }

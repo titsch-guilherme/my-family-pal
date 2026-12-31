@@ -6,6 +6,7 @@ import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.isConversationGone
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -41,10 +42,10 @@ class Talk(
 
     /** Ignored while an answer arrives (RF-IA-CONVERSA-011). */
     fun ask(request: AssistantRequest) {
-        if (state.value.isAnswering) return
+        if (state.value.isBusy) return
         val call = Call(request, state.value.conversationId)
         live = call
-        state.value = state.value.asked(request.clientMessageId, request.text)
+        state.value = state.value.asked(request.clientMessageId, request.text, request.choice)
         call.job = scope.launch { listen(call) }
     }
 
@@ -95,13 +96,25 @@ class Talk(
         if (answer != null && conversationId != null) scope.launch { gateway.stop(conversationId, answer.messageId) }
     }
 
+    /** The touch on a card. A second one is ignored while the first is on its way (RF-IA-LIMITES-005). */
+    fun decide(pendingActionId: String, decision: Decision) {
+        val now = state.value
+        if (now.isBusy) return
+        state.value = now.copy(deciding = pendingActionId)
+        scope.launch {
+            val resolution = (gateway.decide(pendingActionId, decision) as? MfpResult.Success)?.value
+            // "Nova conversa" may have been touched meanwhile.
+            if (state.value.conversationId == now.conversationId && state.value.deciding == pendingActionId) state.value = state.value.decided(resolution)
+        }
+    }
+
     /** Reads the conversation from the service: what was really done (RF-IA-CONVERSA-013). The error is of who asks. */
     suspend fun reload(): MfpError? {
         val conversationId = state.value.conversationId
-        if (conversationId == null || live != null) return null
+        if (conversationId == null || live != null || state.value.deciding != null) return null
         val result = gateway.conversation(conversationId)
         // Something newer than what was read began meanwhile.
-        if (live != null || state.value.conversationId != conversationId) return null
+        if (live != null || state.value.deciding != null || state.value.conversationId != conversationId) return null
         when (result) {
             is MfpResult.Success -> state.value = state.value.readAgain(result.value)
             is MfpResult.Failure -> if (result.error.isConversationGone) state.value = state.value.gone() else return result.error

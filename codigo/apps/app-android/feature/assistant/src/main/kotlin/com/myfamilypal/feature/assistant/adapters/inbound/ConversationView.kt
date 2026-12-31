@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -45,7 +46,9 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.ScrollToTopOnReselect
 import com.myfamilypal.feature.assistant.R
 import com.myfamilypal.feature.assistant.domain.ActionDomain
+import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
@@ -63,6 +66,9 @@ internal sealed interface Block {
     data class Bubble(val parts: List<MessagePart>, val isLast: Boolean) : Block
     data class Status(val key: String) : Block
     data class Notice(val part: MessagePart.Notice) : Block
+    data class Card(val part: MessagePart.Card) : Block
+    data class Choice(val part: MessagePart.Choice) : Block
+    data class Screen(val route: MfpRoute) : Block
 }
 
 internal fun blocksOf(message: Message): List<Block> {
@@ -83,6 +89,18 @@ internal fun blocksOf(message: Message): List<Block> {
             close()
             blocks += Block.Notice(part)
         }
+        is MessagePart.Card -> {
+            close()
+            blocks += Block.Card(part)
+        }
+        is MessagePart.Choice -> {
+            close()
+            blocks += Block.Choice(part)
+        }
+        is MessagePart.OpenScreen -> routeOf(part.link)?.let {
+            close()
+            blocks += Block.Screen(it)
+        }
         MessagePart.Unknown -> Unit
     }
     // An answer cut before it said anything still shows that it was cut.
@@ -92,13 +110,17 @@ internal fun blocksOf(message: Message): List<Block> {
 
 /**
  * The messages of one conversation. Everything that is not text of the assistant is drawn by the app from typed parts
- * (ADR-0056). [onRetry] is `null` while nothing can be sent.
+ * (ADR-0056). Each action is `null` while it cannot be done.
  */
 @Composable
 internal fun ConversationView(
     conversation: Conversation,
     contentPadding: PaddingValues,
     onRetry: ((Message) -> Unit)?,
+    onChoose: ((Chosen, label: String) -> Unit)?,
+    onDecide: ((pendingActionId: String, Decision) -> Unit)?,
+    /** Takes the person to the field, to say what to change in a proposal. */
+    onAdjust: (() -> Unit)?,
     onOpen: (MfpRoute) -> Unit,
     banner: (@Composable () -> Unit)?,
     list: LazyListState = rememberLazyListState(),
@@ -115,7 +137,15 @@ internal fun ConversationView(
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(MfpChatGap)) {
                 val retry = onRetry?.let { ask -> { ask(message) } }
                 if (message.role == Role.User) UserMessage(message, retry)
-                else AssistantMessage(message, blocks, announce = message.messageId == arriving && message.state != MessageState.Streaming, retry, onOpen)
+                else AssistantMessage(
+                    message, blocks,
+                    announce = message.messageId == arriving && message.state != MessageState.Streaming,
+                    deciding = conversation.deciding,
+                    onRetry = retry,
+                    // An older question was answered by what was asked after it.
+                    onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
+                    onDecide, onAdjust, onOpen,
+                )
             }
         }
         conversation.activity?.let { key -> item("activity") { MfpChatStatus(stringResource(statusText(key))) } }
@@ -153,11 +183,42 @@ private fun UserMessage(message: Message, onRetry: (() -> Unit)?) {
 }
 
 @Composable
-private fun AssistantMessage(message: Message, blocks: List<Block>, announce: Boolean, onRetry: (() -> Unit)?, onOpen: (MfpRoute) -> Unit) {
+private fun AssistantMessage(
+    message: Message,
+    blocks: List<Block>,
+    announce: Boolean,
+    deciding: String?,
+    onRetry: (() -> Unit)?,
+    onChoose: ((Chosen, label: String) -> Unit)?,
+    onDecide: ((pendingActionId: String, Decision) -> Unit)?,
+    onAdjust: (() -> Unit)?,
+    onOpen: (MfpRoute) -> Unit,
+) {
+    /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
+    fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
+        val unsaved = message.unsavedProposal
+        return when {
+            // Only a touch saves: when it is the answer that failed, nobody touched the card yet.
+            message.state == MessageState.Failed -> onRetry.takeIf { notice.retry }
+            unsaved != null && notice.kind == NoticeKind.Error && notice.messageKey != "assistant.menu.notApplied" ->
+                onDecide?.let { decide -> { decide(unsaved.pendingActionId, Decision.Confirm) } }
+            else -> null
+        }
+    }
     for (block in blocks) when (block) {
         is Block.Status -> MfpChatStatus(stringResource(statusText(block.key)))
         // An answer that failed is asked again. The rest of a request done in part is said, not offered (RF-IA-CONVERSA-008).
-        is Block.Notice -> Notice(block.part, onRetry.takeIf { block.part.retry && message.state == MessageState.Failed })
+        is Block.Notice -> Notice(block.part, retryOf(block.part))
+        is Block.Card -> key(block.part.pendingActionId) {
+            val id = block.part.pendingActionId
+            val decide = onDecide?.let { send -> { decision: Decision -> send(id, decision) } }
+            when (val card = block.part) {
+                is MessagePart.Confirmation -> ConfirmationCard(card, announce, deciding == id, decide, onAskAgain = onRetry)
+                is MessagePart.Proposal -> ProposalCard(card, announce, deciding == id, decide, onAdjust, onAskAgain = onRetry, onOpen)
+            }
+        }
+        is Block.Choice -> Choices(block.part, onChoose)
+        is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,
             authorLabel = stringResource(R.string.assistant_said_assistant),
@@ -206,7 +267,8 @@ private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen:
 @Composable
 private fun Notice(part: MessagePart.Notice, onRetry: (() -> Unit)?) {
     val (title, body) = noticeText(part)
-    if (part.kind == NoticeKind.Safety) {
+    // A request of the menu that did not fit: the menu itself was made (RN-IA-CARDAPIO-003).
+    if (part.kind == NoticeKind.Safety || part.messageKey == "assistant.menu.notApplied") {
         MfpBanner(title, tone = MfpTone.Warning)
         return
     }

@@ -14,7 +14,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -46,6 +49,8 @@ import com.myfamilypal.feature.assistant.R
 import com.myfamilypal.feature.assistant.domain.ActingAs
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
+import com.myfamilypal.feature.assistant.domain.Chosen
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import java.text.NumberFormat
@@ -62,6 +67,8 @@ data class AssistantActions(
     val suggest: (id: String, label: String) -> Unit = { _, _ -> },
     val stop: () -> Unit = {},
     val retry: (Message) -> Unit = {},
+    val choose: (Chosen, label: String) -> Unit = { _, _ -> },
+    val decide: (pendingActionId: String, Decision) -> Unit = { _, _ -> },
     val restart: () -> Unit = {},
     val open: (MfpRoute) -> Unit = {},
 )
@@ -76,7 +83,7 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
     }
     LaunchedEffect(state.hasNoFamily) { if (state.hasNoFamily) navigator.reset(MfpRoute.AccountStart) }
     val actions = remember(viewModel, navigator) {
-        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::restart, navigator::navigate)
+        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate)
     }
     AssistantScreen(state, viewModel.text, actions)
 }
@@ -85,6 +92,8 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
 @Composable
 internal fun AssistantScreen(state: AssistantUiState, text: String, actions: AssistantActions, modifier: Modifier = Modifier) {
     val field = remember { FocusRequester() }
+    /** "Ajustar" was touched: the field asks what to change. */
+    var isAdjusting by rememberSaveable { mutableStateOf(false) }
     BoxWithConstraints(modifier.fillMaxSize().background(MfpTheme.colors.bgApp)) {
         val margin = if (mfpCompactWindow()) 16.dp else 24.dp
         val side = maxOf(margin, (maxWidth - COLUMN) / 2)
@@ -96,6 +105,7 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                 actions = {
                     MfpIconButton(MfpGlyphs.Add, stringResource(R.string.assistant_new_conversation), onClick = {
                         actions.restart()
+                        isAdjusting = false
                         if (state.isFieldEnabled) field.requestFocus()
                     })
                 },
@@ -105,12 +115,26 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                 else ConversationView(
                     conversation = state.conversation,
                     contentPadding = PaddingValues(start = side, end = side, top = 8.dp, bottom = 24.dp),
-                    onRetry = actions.retry.takeIf { state.isFieldEnabled && !state.conversation.isAnswering },
+                    onRetry = actions.retry.takeIf { state.isFieldEnabled && !state.conversation.isBusy },
+                    onChoose = actions.choose.takeIf { state.isFieldEnabled && !state.conversation.isBusy },
+                    // A card already shown can still be decided when the limit or a pause begins: it calls no model.
+                    onDecide = actions.decide.takeIf { state.online && !state.conversation.isAnswering },
+                    onAdjust = {
+                        isAdjusting = true
+                        field.requestFocus()
+                    }.takeIf { state.isFieldEnabled },
                     onOpen = actions.open,
                     banner = stateBanner(state),
                 )
             }
-            Field(state, text, actions, field, side)
+            Field(
+                state, text, field, side,
+                actions = actions.copy(send = { request ->
+                    actions.send(request)
+                    isAdjusting = false
+                }),
+                isAdjusting = isAdjusting,
+            )
         }
     }
 }
@@ -143,7 +167,7 @@ private fun stateBanner(state: AssistantUiState): (@Composable () -> Unit)? {
 }
 
 @Composable
-private fun Field(state: AssistantUiState, text: String, actions: AssistantActions, field: FocusRequester, side: Dp) {
+private fun Field(state: AssistantUiState, text: String, field: FocusRequester, side: Dp, actions: AssistantActions, isAdjusting: Boolean) {
     val length = lengthOf(text)
     val name = state.actorName
     val suggestions = if (state.conversation.messages.isEmpty() && text.isEmpty() && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
@@ -152,7 +176,7 @@ private fun Field(state: AssistantUiState, text: String, actions: AssistantActio
         value = text,
         onValueChange = actions.write,
         onSend = actions.send,
-        labels = MfpComposerLabels(label, label, stringResource(R.string.assistant_send), stringResource(R.string.assistant_stop)),
+        labels = MfpComposerLabels(label, if (isAdjusting) stringResource(R.string.assistant_proposal_adjust_hint) else label, stringResource(R.string.assistant_send), stringResource(R.string.assistant_stop)),
         enabled = state.isFieldEnabled,
         responding = state.conversation.isAnswering,
         onStop = actions.stop,

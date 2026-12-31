@@ -14,7 +14,9 @@ import com.myfamilypal.feature.assistant.application.Talk
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
+import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessageState
@@ -62,7 +64,7 @@ data class AssistantUiState(
     val isFieldEnabled: Boolean get() = start?.isBlocked != true && !isLockedOffline
 }
 
-/** The conversation with the assistant (RF-IA-CONVERSA-001, -006, -008, -011, -012, -013 and -018). */
+/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -011, -012, -013 and -018). */
 @HiltViewModel
 class AssistantViewModel(
     private val gateway: AssistantGateway,
@@ -102,7 +104,7 @@ class AssistantViewModel(
         // After a cut or a stop, the conversation is read again until the service has finished it (RF-IA-CONVERSA-013).
         viewModelScope.launch {
             combine(talk.conversation, connectivity.online, isVisible) { now, online, visible ->
-                online && visible && now.outdated && now.conversationId != null && !now.isAnswering
+                online && visible && now.outdated && now.conversationId != null && !now.isBusy
             }.distinctUntilChanged().collectLatest { isPending ->
                 while (isPending) {
                     talk.reload()
@@ -159,19 +161,24 @@ class AssistantViewModel(
 
     /** Sends what is in the field, and empties it. */
     fun send(request: String) {
-        if (talk.conversation.value.isAnswering || !uiState.value.isFieldEnabled || lengthOf(request) !in 1..MAX_MESSAGE_LENGTH) return
+        if (talk.conversation.value.isBusy || !uiState.value.isFieldEnabled || lengthOf(request) !in 1..MAX_MESSAGE_LENGTH) return
         ask(request)
         text = ""
     }
 
     fun suggest(suggestionId: String, label: String) = ask(label, suggestionId = suggestionId)
 
+    /** The touch on a button of a question (RF-IA-CONVERSA-004). */
+    fun choose(choice: Chosen, label: String) = ask(label, choice = choice)
+
+    fun decide(pendingActionId: String, decision: Decision) = talk.decide(pendingActionId, decision)
+
     /** Asks again what [message] says, or answers. */
     fun retry(message: Message) {
         val request = requestOf(message) ?: return
         // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
         val isSame = request.state == MessageState.NotSent || message.refuses != null
-        ask(request.text, if (isSame) request.messageId else ids.newId())
+        ask(request.text, if (isSame) request.messageId else ids.newId(), choice = request.choice.takeIf { isSame })
     }
 
     private fun requestOf(message: Message): Message? =
@@ -182,9 +189,9 @@ class AssistantViewModel(
     /** "Nova conversa". What is in the field stays: it was not sent. */
     fun restart() = talk.restart()
 
-    private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null) {
+    private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null, choice: Chosen? = null) {
         val locale = if (Locale.getDefault().language == "pt") "pt-BR" else "en-US"
-        talk.ask(AssistantRequest(text, clientMessageId, locale, suggestionId))
+        talk.ask(AssistantRequest(text, clientMessageId, locale, suggestionId, choice))
     }
 }
 

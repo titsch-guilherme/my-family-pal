@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.assistant.domain
 
+import java.time.Instant
+
 /** Most characters of one request (RN-IA-CONVERSA-016). */
 const val MAX_MESSAGE_LENGTH = 2000
 
@@ -29,12 +31,85 @@ sealed interface MessagePart {
         val retry: Boolean = false,
     ) : MessagePart
 
+    /** A change waiting for the touch of the person (RF-IA-LIMITES-005). Everything it says comes from the service. */
+    data class Confirmation(
+        override val pendingActionId: String,
+        /** Reinforced: it cannot be undone. */
+        val isReinforced: Boolean,
+        val titleKey: String,
+        val titleParams: Map<String, String> = emptyMap(),
+        val details: List<Detail>,
+        val consequenceKey: String? = null,
+        val confirmLabelKey: String,
+        val actor: String,
+        override val state: CardState,
+        override val expiresAt: Instant? = null,
+    ) : Card {
+        data class Detail(val labelKey: String, val value: String)
+
+        override fun withState(state: CardState) = copy(state = state)
+    }
+
+    /** Something the assistant put together, to be reviewed before it is saved (ADR-0054). It shows all that will be saved. */
+    data class Proposal(
+        override val pendingActionId: String,
+        val kind: ProposalKind,
+        val title: String,
+        val subtitle: String? = null,
+        /** For whom it is, when not the person. */
+        val targetName: String? = null,
+        val items: List<ProposalItem>,
+        val total: String? = null,
+        val noticeKey: String? = null,
+        val hasNoticeEmphasis: Boolean = false,
+        /** False while an item has to be solved first (RN-IA-RECEITA-003). */
+        val isSaveEnabled: Boolean,
+        override val state: CardState,
+        override val expiresAt: Instant? = null,
+        val link: CardLink? = null,
+    ) : Card {
+        override fun withState(state: CardState) = copy(state = state)
+    }
+
+    /** Buttons of a question about which member or item (RF-IA-CONVERSA-004). */
+    data class Choice(val choiceId: String, val options: List<Option>, val selectedOptionId: String? = null) : MessagePart {
+        data class Option(val optionId: String, val label: String)
+    }
+
+    /** A button to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
+    data class OpenScreen(val link: CardLink) : MessagePart
+
+    /** What waits for a touch of the person: a [Confirmation] or a [Proposal]. */
+    sealed interface Card : MessagePart {
+        val pendingActionId: String
+        val state: CardState
+        val expiresAt: Instant?
+        fun withState(state: CardState): Card
+    }
+
     /** A part this version of the app does not draw yet: kept in its place, never shown. */
     data object Unknown : MessagePart
 }
 
 /** Where "Abrir" takes the person: a destination of the catalog and what to open there. */
 data class CardLink(val destination: String, val entityId: String? = null)
+
+/** [Done] is confirmed, or saved; [Rejected] is cancelled, or discarded. */
+enum class CardState { Pending, Done, Rejected, Expired, Superseded }
+
+enum class ProposalKind { WorkoutPlan, MealLog, Recipe }
+
+data class ProposalItem(val title: String, val detail: String? = null, val flag: ProposalFlag? = null, val lines: List<String> = emptyList())
+
+enum class ProposalFlag { DefaultMeasure, NotFound, NoQuantity, Restriction }
+
+enum class Decision { Confirm, Reject }
+
+/** What the service made of a touch on a card. */
+enum class Resolution { Done, Rejected, Expired, Failed }
+
+/** The touch on one of the buttons of a [MessagePart.Choice]. */
+data class Chosen(val choiceId: String, val optionId: String)
 
 enum class ToolState { Running, Done, Failed }
 
@@ -53,8 +128,13 @@ data class Message(
     val parts: List<MessagePart>,
     /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
     val refuses: String? = null,
+    /** This request was a touch on a button: sent again, it still is. */
+    val choice: Chosen? = null,
 ) {
     val text: String get() = parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
+
+    /** The proposal that was not saved, there for another touch: the notice of the same message says so (ADR-0054). */
+    val unsavedProposal: MessagePart.Proposal? get() = parts.filterIsInstance<MessagePart.Proposal>().find { it.state == CardState.Pending }
 }
 
 /** What the service says while it answers, in order (CMD-SendMessage). */
@@ -76,7 +156,12 @@ data class Conversation(
     val activity: String? = null,
     /** What is on the screen may not be what was done (a cut, or "Parar"): the service has to be read again. */
     val outdated: Boolean = false,
+    /** Card whose touch is on its way to the service. */
+    val deciding: String? = null,
 ) {
+    /** Something is on its way to the service: nothing else can be asked. */
+    val isBusy: Boolean get() = isAnswering || deciding != null
+
     /** An answer is on its way: nothing else can be asked (RF-IA-CONVERSA-011). */
     val isAnswering: Boolean get() = activity != null || answerInProgress != null
 
@@ -88,11 +173,50 @@ data class Conversation(
         messages.takeWhile { it.messageId != answer.messageId }.lastOrNull { it.role == Role.User }
 
     /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
-    fun asked(clientMessageId: String, text: String): Conversation {
-        val others = messages.filter { it.messageId != clientMessageId && it.refuses != clientMessageId }
-        val request = Message(clientMessageId, Role.User, MessageState.Complete, listOf(MessagePart.Text(text)))
+    fun asked(clientMessageId: String, text: String, choice: Chosen? = null): Conversation {
+        // Another request takes the place of a change still to be confirmed.
+        val others = (if (choice == null) this else chosen(choice)).withCards(CardState.Superseded).messages.filter { it.messageId != clientMessageId && it.refuses != clientMessageId }
+        val request = Message(clientMessageId, Role.User, MessageState.Complete, listOf(MessagePart.Text(text)), choice = choice)
         return copy(messages = withoutFailedAttempt(others, text) + request, activity = THINKING)
     }
+
+    private fun chosen(choice: Chosen): Conversation = changeParts { part ->
+        if (part is MessagePart.Choice && part.choiceId == choice.choiceId) part.copy(selectedOptionId = choice.optionId) else part
+    }
+
+    /** Closes the pending cards: the one with the id, or all of them. */
+    private fun withCards(state: CardState, pendingActionId: String? = null): Conversation = changeParts { part ->
+        if (part is MessagePart.Card && part.state == CardState.Pending && (pendingActionId ?: part.pendingActionId) == part.pendingActionId) part.withState(state) else part
+    }
+
+    /** What the service made of the touch on the card. `null`: no answer came back, and only reading again tells. */
+    fun decided(resolution: Resolution?): Conversation {
+        val next = copy(deciding = null, outdated = true)
+        return when (resolution) {
+            null -> next
+            Resolution.Done -> next.withCards(CardState.Done, deciding)
+            Resolution.Rejected -> next.withCards(CardState.Rejected, deciding)
+            Resolution.Expired -> next.withCards(CardState.Expired, deciding)
+            // A proposal waits for another touch (ADR-0054). A change was confirmed: what went wrong comes in the messages.
+            Resolution.Failed -> if (messages.any { it.unsavedProposal?.pendingActionId == deciding }) next else next.withCards(CardState.Done, deciding)
+        }
+    }
+
+    /**
+     * Once the request is answered, a proposal it replaced without an adjustment has expired instead (RN-IA-PLANOS-006):
+     * the service says the same when it is read again.
+     */
+    private fun withoutAdjustment(): Conversation = copy(
+        messages = messages.mapIndexed { index, message ->
+            message.copy(
+                parts = message.parts.map { part ->
+                    if (part !is MessagePart.Proposal || part.state != CardState.Superseded) return@map part
+                    val isAdjusted = messages.drop(index + 1).any { later -> later.parts.any { it is MessagePart.Proposal && it.kind == part.kind } }
+                    if (isAdjusted) part else part.copy(state = CardState.Expired)
+                },
+            )
+        },
+    )
 
     /** The service never got the request: nothing was done (RN-IA-CONVERSA-017). */
     fun notSent(clientMessageId: String): Conversation =
@@ -138,9 +262,9 @@ data class Conversation(
             else copy(messages = messages + refusal(event.messageId, MessageState.Streaming, emptyList<MessagePart>().put(event.partIndex, event.part)))
         is AnswerEvent.Completed -> change(event.messageId) {
             it.copy(state = if (event.interrupted) MessageState.Interrupted else MessageState.Complete)
-        }.copy(activity = null)
+        }.copy(activity = null).withoutAdjustment()
         is AnswerEvent.Failed ->
-            if (has(event.messageId)) change(event.messageId) { it.copy(state = MessageState.Failed, parts = it.parts + event.notice) }.copy(activity = null)
+            if (has(event.messageId)) change(event.messageId) { it.copy(state = MessageState.Failed, parts = it.parts + event.notice) }.copy(activity = null).withoutAdjustment()
             // Refused before it began (limit, pause, too many requests): the notice is the whole answer.
             else copy(messages = messages + refusal(event.messageId, MessageState.Failed, listOf(event.notice)), activity = null)
     }
@@ -164,6 +288,9 @@ data class Conversation(
 
     private fun change(messageId: String, update: (Message) -> Message): Conversation =
         copy(messages = messages.map { if (it.messageId == messageId) update(it) else it })
+
+    private fun changeParts(update: (MessagePart) -> MessagePart): Conversation =
+        copy(messages = messages.map { it.copy(parts = it.parts.map(update)) })
 
     companion object {
         /** Id of the mark left by an answer cut before it began. */
