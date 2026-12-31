@@ -1,5 +1,5 @@
 // Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033).
-// Usage: `pnpm build` -> dist/{lambda,intake,delivery}/index.mjs. Zipping and publishing belong to IaC/CI.
+// Usage: `pnpm build` -> dist/{lambda,intake,delivery,data-export}/index.mjs. Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
@@ -18,6 +18,8 @@ const functions = {
   intake: 'src/main/intake-lambda.ts',
   // Reminders whose time came, out through FCM.
   delivery: 'src/main/delivery-lambda.ts',
+  // Copy of the data a person asked for.
+  'data-export': 'src/main/data-export-lambda.ts',
 } as const;
 
 for (const [name, entry] of Object.entries(functions)) {

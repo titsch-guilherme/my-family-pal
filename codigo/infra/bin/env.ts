@@ -35,6 +35,8 @@ import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 import type { ManagementAccess } from '../lib/services/management-access.ts';
+import { NotificacoesDataStack } from '../lib/services/notificacoes-data-stack.ts';
+import { NotificacoesStack } from '../lib/services/notificacoes-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
 import { TarefasECalendarioDataStack } from '../lib/services/tarefas-e-calendario-data-stack.ts';
@@ -210,7 +212,10 @@ const svcAlimentacao = stack('svc-alimentacao', 'service', 'servico-alimentacao'
 // It reads the bucket of the catalog batches from SSM at deploy.
 backofficeWeb?.addStackDependency(svcAlimentacao);
 
-// Tasks and calendar service (module 08).
+// Tasks and calendar service (module 08), and the notifications service its reminders go through (ADR-0089).
+const notificationsData = stack('svc-notificacoes-data', 'data', 'servico-notificacoes', 'personal', (id) =>
+  new NotificacoesDataStack(app, id, config, data.key, { env }),
+);
 const plannerData = stack('svc-tarefas-e-calendario-data', 'data', 'servico-tarefas-e-calendario', 'personal', (id) =>
   new TarefasECalendarioDataStack(app, id, config, data.key, { env }),
 );
@@ -221,6 +226,21 @@ stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'pe
     writeTable: plannerData.writeTable,
     readTable: plannerData.readTable,
     calendarKey: plannerData.calendarKey,
+    reminderKey: notificationsData.reminderKey,
+    bus: messaging.bus,
+    exports: svcData.exports,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+    alarms: observability.alarms,
+  }),
+);
+stack('svc-notificacoes', 'service', 'servico-notificacoes', 'personal', (id) =>
+  new NotificacoesStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: notificationsData.writeTable,
+    reminderKey: notificationsData.reminderKey,
     bus: messaging.bus,
     exports: svcData.exports,
     api: api.api,
