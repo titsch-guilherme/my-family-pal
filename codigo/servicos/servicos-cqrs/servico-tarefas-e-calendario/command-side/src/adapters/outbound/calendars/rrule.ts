@@ -163,7 +163,8 @@ export const daysOfRule = (given: Rule, first: number, from: number, to: number,
   let seen = 1;
   for (let index = rule.count === null ? Math.max(0, Math.floor((from - first) / (longest * rule.interval)) - 1) : 0; ; index += 1) {
     const [start, size] = periodOf(rule, first, index);
-    if (start > to) return found;
+    // Not a number after the last date there is: a large interval gets there in one step.
+    if (!(start <= to)) return found;
     // A period that ends before the one asked for only matters to count.
     if (rule.count === null && start + size <= from) continue;
     const days = rule.freq === 'YEARLY' && rule.byMonth.length > 0 ? monthsOf(rule, start) : Array.from({ length: size }, (_, i) => start + i);
