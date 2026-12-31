@@ -15,16 +15,19 @@ interface Dependencies {
   /** Clock of the screens: the real one, or the example data's with the fake of the local build. */
   readonly now: () => Date;
   readonly device: DeviceStore;
+  /** Leaves the app for another address: Google's, to connect an account. */
+  readonly leaveTo: (url: string) => void;
 }
 
 const DependenciesContext = createContext<Dependencies | null>(null);
 const systemNow = () => new Date();
+const openHere = (url: string) => window.location.assign(url);
 
 export function CalendarDependenciesProvider(props: Partial<Dependencies> & { readonly children?: ReactNode }) {
   const outer = useContext(DependenciesContext);
   const http = useHttpClient('api');
   const fakes = useLocalAdapters();
-  const { gateway, now, device } = props;
+  const { gateway, now, device, leaveTo } = props;
   const value = useMemo((): Dependencies => {
     // The tests wrap the module with their own dependencies.
     if (!gateway && outer) return outer;
@@ -32,8 +35,9 @@ export function CalendarDependenciesProvider(props: Partial<Dependencies> & { re
       gateway: gateway ?? (fakes ? fakes.gateway() : createHttpCalendarGateway(http)),
       now: now ?? fakes?.now ?? systemNow,
       device: device ?? browserDeviceStore,
+      leaveTo: leaveTo ?? openHere,
     };
-  }, [gateway, now, device, outer, fakes, http]);
+  }, [gateway, now, device, leaveTo, outer, fakes, http]);
   return <DependenciesContext.Provider value={value}>{props.children}</DependenciesContext.Provider>;
 }
 

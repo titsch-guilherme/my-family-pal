@@ -4,8 +4,9 @@ import { daysOf, isOver, type CalendarItem, type FamilyContext, type When } from
 import { EventRefusedError, type CalendarGateway, type Call, type MenuMeal, type WorkoutPlan } from '../../domain/calendar-gateway.ts';
 import { addDays, dateOf, daysBetween, instantOf, localDate, WEEKDAYS, weekStartOf } from '../../domain/dates.ts';
 import type { EventChanges, EventDetail, NewEvent, Recurrence, Reminder } from '../../domain/event.ts';
+import { createFakeAgendas, createFakeAgendasGateway, type FakeAgendas, type FakeAgendasCase } from './fake-agendas.ts';
 
-export type FakeCase = 'month' | 'empty' | 'dependent' | 'otherAdult' | 'mealsFailed' | 'loading' | 'freeDay';
+export type FakeCase = 'month' | 'empty' | 'dependent' | 'otherAdult' | 'mealsFailed' | 'loading' | 'freeDay' | Exclude<FakeAgendasCase, 'connected' | 'none'>;
 
 export interface FakeEvent {
   readonly id: string;
@@ -34,6 +35,7 @@ export interface FakeCalendarState {
   /** The first reading goes on. */
   loading: boolean;
   plans: Record<string, WorkoutPlan>;
+  agendas: FakeAgendas;
 }
 
 const timed = (day: string, start: string, end: string): When => ({ allDay: false, start: instantOf(day, start), end: instantOf(day, end) });
@@ -113,6 +115,7 @@ export function createFakeCalendarState(which: FakeCase = 'month'): FakeCalendar
     meals: which === 'mealsFailed' ? null : [{ date: '2026-12-08', meal: 'lunch', name: 'Frango com legumes', memberIds: EVERYBODY }],
     plans: { guilherme: { model: 'cycle', next: { workoutId: 'w-pull-1', name: 'Puxar 1' } } },
     loading: which === 'loading',
+    agendas: createFakeAgendas(which === 'empty' ? 'none' : which === 'reauth' || which === 'stale' || which === 'limit' ? which : 'connected'),
   };
 }
 
@@ -196,9 +199,16 @@ export function createFakeCalendarGateway(state: FakeCalendarState, now: () => D
     return { ...applied(e, { ...changes, ...(when ? { when: shifted(when, back) as NonNullable<EventChanges['when']> } : {}) }), recurrence: changes.recurrence === undefined ? turned : changes.recurrence, version: e.version + 1 };
   };
 
+  /** The events of a calendar are here while it is on. */
+  const shown = () => {
+    const on = new Set([...state.agendas.accounts.flatMap((a) => a.calendars), ...state.agendas.links].filter((a) => a.enabled).map((a) => a.calendarId));
+    return state.events.filter((e) => !e.calendar || on.has(e.calendar.calendarId));
+  };
+
   return {
+    ...createFakeAgendasGateway(state.agendas, me, now, answer),
     getContext: (call) => answer(() => state.context, call),
-    listEvents: ({ from, to }, call) => state.loading ? new Promise(() => {}) : answer(() => state.events.flatMap((e) => itemsOf(e, from, to)).filter((item) => inPeriod(item, from, to) && mine(item)), call),
+    listEvents: ({ from, to }, call) => state.loading ? new Promise(() => {}) : answer(() => shown().flatMap((e) => itemsOf(e, from, to)).filter((item) => inPeriod(item, from, to) && mine(item)), call),
     listChores: ({ from, to }, call) => answer(() => state.chores.filter((item) => inPeriod(item, from, to) && mine(item)), call),
     listMeals: ({ weekStart }, call) => answer(() => {
         if (!state.meals) throw new Error('menu-down');
@@ -214,7 +224,7 @@ export function createFakeCalendarGateway(state: FakeCalendarState, now: () => D
       }, call),
     search: ({ text, today }, call) =>
       answer(() => {
-        const found = state.events.flatMap((e) => {
+        const found = shown().flatMap((e) => {
           if (!mine(e) || !plain([e.title, e.location, e.notes].join('\n')).includes(plain(text)) || !e.title) return [];
           const next = itemsOf(e, today, addDays(today, 365))[0];
           return next ? [next] : [];

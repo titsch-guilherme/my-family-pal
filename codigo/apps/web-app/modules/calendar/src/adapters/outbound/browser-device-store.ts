@@ -27,9 +27,10 @@ const idsOf = (list: unknown): string[] => (Array.isArray(list) ? list.filter((i
 
 const readFilter = (): CalendarFilter => {
   try {
-    const { hiddenMemberIds, layers } = JSON.parse(read(FILTER) ?? '{}') as { readonly [K in keyof CalendarFilter]?: unknown };
+    const { hiddenMemberIds, hiddenCalendarIds, layers } = JSON.parse(read(FILTER) ?? '{}') as { readonly [K in keyof CalendarFilter]?: unknown };
     return {
       hiddenMemberIds: idsOf(hiddenMemberIds),
+      hiddenCalendarIds: idsOf(hiddenCalendarIds),
       layers: Array.isArray(layers) ? LAYERS.filter((layer) => layers.includes(layer)) : [],
     };
   } catch {

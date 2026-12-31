@@ -18,6 +18,15 @@ export const clockTime = (iso: string): string => {
   return `${at.getHours()}h${minutes ? String(minutes).padStart(2, '0') : ''}`;
 };
 
+/** "às 10h48", "ontem às 14h10", "domingo às 10h30", "3 de dez. às 9h": when something happened, in a sentence. */
+export const momentText = (iso: string, now: Date): string => {
+  const [day, today] = [localDate(new Date(iso)), localDate(now)];
+  const time = clockTime(iso);
+  if (day >= today) return t.agendas.todayAt(time);
+  if (day === addDays(today, -1)) return t.session.yesterdayAt(time);
+  return t.agendas.dayAt(day > addDays(today, -7) ? formatDay(day, { weekday: 'long' }) : dayMonth(day, today), time);
+};
+
 const yearOf = (day: string, today: string): Intl.DateTimeFormatOptions => (day.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' });
 /** "8 de dez."; with the year when it is not this one. */
 export const dayMonth = (day: string, today: string): string => formatDay(day, { day: 'numeric', month: 'short', ...yearOf(day, today) });

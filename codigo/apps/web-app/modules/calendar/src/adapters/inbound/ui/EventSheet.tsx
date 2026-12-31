@@ -86,10 +86,12 @@ interface SheetProps {
   readonly title: string | undefined;
   readonly onEdit: () => void;
   readonly onDelete: (event: EventDetail) => void;
+  /** To the connected calendars, for who may see them. */
+  readonly onAgendas?: (() => void) | undefined;
   readonly onClose: () => void;
 }
 
-export function EventSheet({ context, eventId, day, today, title, onEdit, onDelete, onClose }: SheetProps) {
+export function EventSheet({ context, eventId, day, today, title, onEdit, onDelete, onAgendas, onClose }: SheetProps) {
   const event = useEvent(context, eventId, day);
   const snackbar = useSnackbar();
   const { data } = event;
@@ -118,6 +120,10 @@ export function EventSheet({ context, eventId, day, today, title, onEdit, onDele
               {t.common.delete}
             </Button>
           </>
+        ) : data?.calendar && data.title !== null && onAgendas ? (
+          <Button variant="secondary" onClick={onAgendas}>
+            {t.calendar.seeAgendas}
+          </Button>
         ) : undefined
       }
     >

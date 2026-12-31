@@ -68,3 +68,4 @@ body:has(.cal-screen):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
 .cal-weekdays button[aria-pressed='true'] { background: var(--mfp-action-secondary-bg); color: var(--mfp-action-secondary-fg); border-color: var(--mfp-action-secondary-fg); font-weight: 700; }
 .cal-weekdays button:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
 .cal-error { display: flex; margin-top: 6px; }
+.cal-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font: 400 15px/1.45 var(--mfp-font-sans); }

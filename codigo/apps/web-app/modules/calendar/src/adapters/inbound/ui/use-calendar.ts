@@ -21,11 +21,12 @@ export const keys = {
   meals: (familyId: string, weekStart: string) => ['calendar', familyId, 'meals', weekStart] as const,
   plan: (familyId: string, memberId: string) => ['calendar', familyId, 'plan', memberId] as const,
   event: (familyId: string, eventId: string, day: string | null) => ['calendar', familyId, 'event', eventId, day] as const,
+  agendas: (familyId: string) => ['calendar', familyId, 'agendas'] as const,
   search: (familyId: string, text: string, today: string) => ['calendar', familyId, 'search', text, today] as const,
 };
 
 /** Changes of other devices show in up to 60 s (RNF-DESEMP-011): the wait plus the read fit in it. */
-const REFRESH_EVERY_MS = 45_000;
+export const REFRESH_EVERY_MS = 45_000;
 
 /**
  * The device's clock, once a minute: what ended fades and the calendar left open moves to the new day by itself. A

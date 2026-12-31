@@ -74,6 +74,7 @@ export interface HarnessOptions {
   readonly gateway?: Partial<CalendarGateway>;
   readonly now?: () => Date;
   readonly device?: DeviceStore;
+  readonly leaveTo?: (url: string) => void;
 }
 
 export async function renderCalendar(path = '/calendar', options: HarnessOptions = {}): Promise<Harness> {
@@ -96,7 +97,7 @@ export async function renderCalendar(path = '/calendar', options: HarnessOptions
   render(
     <WebRuntimeProvider runtime={runtime}>
       <SnackbarProvider>
-        <CalendarDependenciesProvider gateway={calls as unknown as CalendarGateway} now={now} device={options.device ?? createMemoryDevice()}>
+        <CalendarDependenciesProvider gateway={calls as unknown as CalendarGateway} now={now} device={options.device ?? createMemoryDevice()} leaveTo={options.leaveTo ?? (() => {})}>
           <MemoryRouter initialEntries={[path]}>
             <Where />
             <StandaloneModuleRoutes module={calendarModule} />

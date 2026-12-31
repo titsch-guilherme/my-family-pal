@@ -26,19 +26,23 @@ import {
 import { useCallback, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useCalendarDependencies } from '../../../di/calendar-dependencies.tsx';
+import { agendasOn, withAgenda } from '../../../domain/agendas.ts';
 import { daysIn, inReach, isView, moved, type CalendarItem, type View } from '../../../domain/calendar.ts';
-import { isDate } from '../../../domain/dates.ts';
+import { isDate, localDate } from '../../../domain/dates.ts';
 import type { EventDetail } from '../../../domain/event.ts';
 import { filtered, type Layer } from '../../../domain/filter.ts';
+import { AGENDAS_PATH } from './AgendaParts.tsx';
 import { FilterChip, FilterSheet } from './CalendarFilter.tsx';
 import { AgendaView, MonthView, WeekView, type ViewProps } from './CalendarViews.tsx';
 import './calendar.css';
 import { DeleteEvent } from './DeleteEvent.tsx';
 import { titleOf } from './EventLine.tsx';
 import { EventSheet } from './EventSheet.tsx';
-import { monthTitle, rangeText } from './format.ts';
+import { clockTime, monthTitle, rangeText } from './format.ts';
 import { Glyph, ICON } from './icons.tsx';
+import { MoreOptions, StaleAgenda } from './MoreOptions.tsx';
 import { t } from './texts.ts';
+import { useConnections, useRefreshAgendas } from './use-agendas.ts';
 import { useCalendarFilter, useClock, useEvents, useFamilyContext, useLayers, useLayersOffered, useNothingYet } from './use-calendar.ts';
 
 export const NEW_EVENT_PATH = '/calendar/new';
@@ -117,7 +121,7 @@ export function CalendarPage() {
   const date = isDate(askedDate) && inReach(askedDate, today) ? askedDate : today;
   const days = daysIn(view, date);
 
-  const paramsWith = (changes: Partial<Record<'view' | 'date' | 'event' | 'on', string | null>>) => {
+  const paramsWith = (changes: Partial<Record<'view' | 'date' | 'event' | 'on' | 'more', string | null>>) => {
     const to = new URLSearchParams(params);
     for (const [key, value] of Object.entries(changes)) {
       if (value) to.set(key, value);
@@ -135,16 +139,20 @@ export function CalendarPage() {
   const eventPath = ({ id, occurrenceDate }: CalendarItem) => `/calendar?${paramsWith({ event: id, on: occurrenceDate })}`;
   const closeEvent = () => setParams(paramsWith({ event: null, on: null }), { replace: true });
 
+  const closeMore = () => setParams(paramsWith({ more: null }), { replace: true });
+
   const [filter, setFilter] = useCalendarFilter();
   const [choosing, setChoosing] = useState(false);
   const [deleting, setDeleting] = useState<EventDetail | null>(null);
   const context = useFamilyContext();
   const family = context.data;
+  const connections = useConnections(family).data;
+  const agendas = agendasOn(connections);
   const events = useEvents(family, days[0] ?? date, days.at(-1) ?? date, today);
   const offered = useLayersOffered();
   const layers = useLayers(family, days, today, filter.layers.filter((layer) => offered.includes(layer)));
   const failedLayers = layers.filter((layer) => layer.failed);
-  const all = [...(events.data ?? []), ...layers.flatMap((layer) => layer.items)];
+  const all = [...withAgenda(events.data ?? [], agendas), ...layers.flatMap((layer) => layer.items)];
   // "It starts here" only for who has nothing yet, not for an empty month.
   const nothingYet = useNothingYet(family, today, events.data !== undefined && all.length === 0 && days.includes(today));
 
@@ -162,6 +170,17 @@ export function CalendarPage() {
   const onOffline = useCallback(() => snackbar({ text: t.data.offlinePull(time) }), [snackbar, time]);
   const { refresh, refreshing, announcement, failed } = useScreenRefresh({ refetch, online, onOffline, doneText: t.data.refreshed, failedText: t.data.refreshFailedShowing(time) });
 
+  const readAgendas = useRefreshAgendas(family, connections);
+  /** What the person asks for also reads the connected calendars again, and says the time of the last reading (RF-TAR-AGENDA-004 C03). */
+  const refreshAll = async () => {
+    await refresh();
+    if (!online) return;
+    const last = await readAgendas().catch(() => null);
+    if (!last) return;
+    await readEvents();
+    if (localDate(new Date(last)) === today) snackbar({ text: t.calendar.refreshedToast(clockTime(last)) });
+  };
+
   const waiting = isWaitingForNetwork(context) || (family != null && isWaitingForNetwork(events));
   const loadError = context.isLoadingError || events.isLoadingError || (context.isSuccess && !context.isFetching && !family);
   const memberIds = family?.members.map((m) => m.memberId) ?? [];
@@ -170,13 +189,19 @@ export function CalendarPage() {
   const openDay = params.get('on');
   const editPath = `/calendar/${encodeURIComponent(openId ?? '')}/edit?${paramsWith({ event: null })}`;
 
+  const connectLink = (
+    <Link to={AGENDAS_PATH} className="mfp-button mfp-button--secondary">
+      {t.calendar.connect}
+    </Link>
+  );
+
   const body = () => {
     if (family && events.data && nothingYet !== null) {
-      if (nothingYet) return <EmptyState illustration={<Glyph d={ICON.calendar} />} title={t.calendar.emptyTitle} body={t.calendar.emptyBody} />;
+      if (nothingYet) return <EmptyState illustration={<Glyph d={ICON.calendar} />} title={t.calendar.emptyTitle} body={t.calendar.emptyBody} actions={family.isAdult ? connectLink : undefined} />;
       const props: ViewProps = { context: family, items: filtered(all, filter, memberIds), days, date, now, today, eventPath, onDate };
       return (
         <>
-          <FilterChip context={family} filter={filter} onFilter={setFilter} onOpen={() => setChoosing(true)} />
+          <FilterChip context={family} filter={filter} agendas={agendas} onFilter={setFilter} onOpen={() => setChoosing(true)} />
           <Shown {...props} />
         </>
       );
@@ -191,7 +216,7 @@ export function CalendarPage() {
       gap={4}
       overlays={
         family && choosing ? (
-          <FilterSheet context={family} filter={filter} layers={offered} onFilter={setFilter} onClose={() => setChoosing(false)} />
+          <FilterSheet context={family} filter={filter} agendas={agendas} layers={offered} onFilter={setFilter} onClose={() => setChoosing(false)} />
         ) : family && deleting ? (
           <DeleteEvent context={family} event={deleting} today={today} onClose={() => setDeleting(null)} />
         ) : family && openId ? (
@@ -207,7 +232,18 @@ export function CalendarPage() {
               closeEvent();
               setDeleting(event);
             }}
+            onAgendas={family.isAdult ? () => void navigate(AGENDAS_PATH) : undefined}
             onClose={closeEvent}
+          />
+        ) : family?.isAdult && params.has('more') ? (
+          <MoreOptions
+            connections={connections}
+            today={today}
+            onRefresh={() => {
+              closeMore();
+              void refreshAll();
+            }}
+            onClose={closeMore}
           />
         ) : undefined
       }
@@ -227,7 +263,7 @@ export function CalendarPage() {
           title={t.calendar.title}
           actions={
             <>
-              <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={refreshing || undefined} onClick={() => void refresh()}>
+              <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={refreshing || undefined} onClick={() => void refreshAll()}>
                 <Glyph d={ICON.refresh} />
               </IconButton>
               <Link to="/calendar/search" className={iconButtonClass()} aria-label={t.addFood.search}>
@@ -236,12 +272,17 @@ export function CalendarPage() {
               <IconButton label={t.planner.filter} disabled={!family} onClick={() => setChoosing(true)}>
                 <Glyph d={ICON.filter} />
               </IconButton>
+              {family?.isAdult ? (
+                <IconButton label={t.planner.moreOptions} onClick={() => setParams(paramsWith({ more: '1' }))}>
+                  <Glyph d={ICON.more} />
+                </IconButton>
+              ) : null}
             </>
           }
         />
       }
     >
-      <PullToRefresh onRefresh={() => void refresh()} refreshing={refreshing} label={t.data.refreshing}>
+      <PullToRefresh onRefresh={() => void refreshAll()} refreshing={refreshing} label={t.data.refreshing}>
         <div className="cal-page">
           <DataStatus
             refreshing={refreshing}
@@ -264,6 +305,7 @@ export function CalendarPage() {
                 </Banner>
               ))
             : null}
+          {connections ? <StaleAgenda connections={connections} now={now} /> : null}
           <CalendarNav view={view} date={date} days={days} today={today} onView={onView} onDate={onDate} />
           {body()}
         </div>

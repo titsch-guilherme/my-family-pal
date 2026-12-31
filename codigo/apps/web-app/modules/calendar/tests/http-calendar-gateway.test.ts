@@ -56,15 +56,18 @@ describe('HTTP gateway of the calendar', () => {
     };
     const gateway = createHttpCalendarGateway(http);
     const event = { familyId: 'f1', title: 'Ioga', when: { allDay: true, startDate: '2026-12-08', endDate: '2026-12-08' }, memberIds: [], reminders: [], timeZone: 'America/New_York' } as const;
-    const make = () => gateway.createEvent(event);
-    await expect(make()).rejects.toThrow('network');
-    lost = false;
-    await make();
-    await make();
-    const [first, again, another] = sent.map((r) => r.idempotencyKey);
-    expect(first).toBeTruthy();
-    expect(again).toBe(first);
-    expect(another).not.toBe(first);
+    for (const make of [() => gateway.createEvent(event), () => gateway.subscribeLink({ familyId: 'f1', url: 'https://example.com/a.ics', name: 'Escola' } as never)]) {
+      sent.length = 0;
+      lost = true;
+      await expect(make()).rejects.toThrow('network');
+      lost = false;
+      await make();
+      await make();
+      const [first, again, another] = sent.map((r) => r.idempotencyKey);
+      expect(first).toBeTruthy();
+      expect(again).toBe(first);
+      expect(another).not.toBe(first);
+    }
   });
 
   it('says why the service refused', async () => {
@@ -90,5 +93,28 @@ describe('HTTP gateway of the calendar', () => {
       ListWorkouts: { data: { items: [{ workoutId: 'w1', name: 'Pernas' }] } },
     });
     expect(await createHttpCalendarGateway(http).getWorkoutPlan({ familyId: 'f1', memberId: 'm1' })).toEqual({ model: 'weekly', days: [{ workoutId: 'w1', name: 'Pernas', weekday: 2, time: '07:00' }] });
+  });
+
+  it('the connected calendars wait for what this session wrote, and the link never comes back', async () => {
+    const { http, sent } = client({
+      SubscribeCalendarLink: { data: { commandId: 'c1', result: { calendarId: 'k1-0' }, versions: [{ aggregateId: 'connection/k1', version: 1 }] } },
+      ListCalendarConnections: { data: { accounts: [], links: [], enabledCount: 0, enabledLimit: 20 } },
+      StartCalendarConnection: { data: { commandId: 'c2', result: { authorizationUrl: 'https://accounts.google.com/x', state: 's', expiresAt: 'z' } } },
+    });
+    const gateway = createHttpCalendarGateway(http);
+    expect(await gateway.subscribeLink({ familyId: 'f1', url: 'https://a.example/a.ics', name: 'Escola', ownerMemberId: null, detail: 'full' })).toBeUndefined();
+    await gateway.listConnections({ familyId: 'f1' });
+    expect(JSON.stringify(sent.at(-1))).toContain('connection/k1:1');
+    expect(await gateway.startConnection({ familyId: 'f1' })).toBe('https://accounts.google.com/x');
+    expect(sent.at(-1)?.body).toEqual({ familyId: 'f1', provider: 'google', platform: 'web' });
+  });
+
+  it('says why a link or an account was refused', async () => {
+    const { http } = client({ SubscribeCalendarLink: refused(422, 'link-not-a-calendar'), FinishCalendarConnection: refused(422, 'permission-missing'), UpdateExternalCalendar: refused(503, 'google-unavailable') });
+    const gateway = createHttpCalendarGateway(http);
+    const choices = { name: 'Escola', ownerMemberId: null, detail: 'full' } as const;
+    await expect(gateway.subscribeLink({ familyId: 'f1', url: 'https://a.example', ...choices })).rejects.toMatchObject({ name: 'AgendaRefusedError', reason: 'notACalendar' });
+    await expect(gateway.finishConnection({ familyId: 'f1', state: 's', code: 'c' })).rejects.toMatchObject({ reason: 'permissionMissing' });
+    await expect(gateway.updateAgenda({ familyId: 'f1', calendarId: 'k', enabled: true, ...choices })).rejects.toBeInstanceOf(HttpError);
   });
 });
