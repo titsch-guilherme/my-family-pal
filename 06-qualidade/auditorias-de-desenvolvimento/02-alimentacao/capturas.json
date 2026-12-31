@@ -57272,6 +57272,434 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-adicionar-alimento-cardapio-aviso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioAviso",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "No cardápio: um aviso só, com a restrição de quem come",
+      "roteiro": "adicionar-alimento-cardapio-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:54:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-aviso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioAviso",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "No cardápio: um aviso só, com a restrição de quem come",
+      "roteiro": "adicionar-alimento-cardapio-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:54:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-aviso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioAviso",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "No cardápio: um aviso só, com a restrição de quem come",
+      "roteiro": "adicionar-alimento-cardapio-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:54:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-aviso-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioAviso",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "No cardápio: um aviso só, com a restrição de quem come",
+      "roteiro": "adicionar-alimento-cardapio-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:54:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-busca-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioBusca",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
+      "roteiro": "adicionar-alimento-cardapio-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-busca-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioBusca",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
+      "roteiro": "adicionar-alimento-cardapio-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-busca-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioBusca",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
+      "roteiro": "adicionar-alimento-cardapio-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-busca-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioBusca",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
+      "roteiro": "adicionar-alimento-cardapio-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-detalhe-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioDetalhe",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "No cardápio: quanto de um alimento na porção de partida",
+      "roteiro": "adicionar-alimento-cardapio-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:52:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-detalhe-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioDetalhe",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "No cardápio: quanto de um alimento na porção de partida",
+      "roteiro": "adicionar-alimento-cardapio-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:52:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-detalhe-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioDetalhe",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "No cardápio: quanto de um alimento na porção de partida",
+      "roteiro": "adicionar-alimento-cardapio-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:53:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-detalhe-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioDetalhe",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "No cardápio: quanto de um alimento na porção de partida",
+      "roteiro": "adicionar-alimento-cardapio-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:52:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-escolhidos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioEscolhidos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "No cardápio: vários itens escolhidos para a mesma refeição",
+      "roteiro": "adicionar-alimento-cardapio-escolhidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-escolhidos-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioEscolhidos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "No cardápio: vários itens escolhidos para a mesma refeição",
+      "roteiro": "adicionar-alimento-cardapio-escolhidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:02:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-escolhidos-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioEscolhidos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "No cardápio: vários itens escolhidos para a mesma refeição",
+      "roteiro": "adicionar-alimento-cardapio-escolhidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:02:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-escolhidos-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioEscolhidos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "No cardápio: vários itens escolhidos para a mesma refeição",
+      "roteiro": "adicionar-alimento-cardapio-escolhidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:02:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-resultados-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioResultados",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C12"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "No cardápio: resultados com receitas da família e alimentos do catálogo",
+      "roteiro": "adicionar-alimento-cardapio-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-resultados-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioResultados",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C12"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "No cardápio: resultados com receitas da família e alimentos do catálogo",
+      "roteiro": "adicionar-alimento-cardapio-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-resultados-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioResultados",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C12"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "No cardápio: resultados com receitas da família e alimentos do catálogo",
+      "roteiro": "adicionar-alimento-cardapio-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-cardapio-resultados-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "cardapioResultados",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C12"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "No cardápio: resultados com receitas da família e alimentos do catálogo",
+      "roteiro": "adicionar-alimento-cardapio-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:01:17",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-adicionar-alimento-codigo-invalido-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -64844,9 +65272,9 @@
       "tema": "claro",
       "descricao": "Dia pronto, com a quantidade de cada um",
       "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:52:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:40",
       "origem": "playwright"
     },
     {
@@ -64868,9 +65296,9 @@
       "tema": "claro",
       "descricao": "Dia pronto, com a quantidade de cada um",
       "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:53:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:04:03",
       "origem": "playwright"
     },
     {
@@ -64892,9 +65320,9 @@
       "tema": "claro",
       "descricao": "Dia pronto, com a quantidade de cada um",
       "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:53:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:04:14",
       "origem": "playwright"
     },
     {
@@ -64916,9 +65344,9 @@
       "tema": "claro",
       "descricao": "Dia pronto, com a quantidade de cada um",
       "roteiro": "cardapio-montar-dia-pronto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:53:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:51",
       "origem": "playwright"
     },
     {
@@ -65258,87 +65686,179 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-montar-todas-compact.png",
+      "arquivo": "web-cardapio-montar-varios-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "montarTodas",
+      "estado": "montarVarios",
       "rfs": [
-        "RF-ALI-CARDAPIO-016"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "C05"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:52:15",
+      "descricao": "Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa",
+      "roteiro": "cardapio-montar-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:51",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-montar-todas-expanded.png",
+      "arquivo": "web-cardapio-montar-varios-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "montarTodas",
+      "estado": "montarVarios",
       "rfs": [
-        "RF-ALI-CARDAPIO-016"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "C05"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:52:31",
+      "descricao": "Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa",
+      "roteiro": "cardapio-montar-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:04:37",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-montar-todas-large.png",
+      "arquivo": "web-cardapio-montar-varios-large.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "montarTodas",
+      "estado": "montarVarios",
       "rfs": [
-        "RF-ALI-CARDAPIO-016"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "C05"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:52:38",
+      "descricao": "Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa",
+      "roteiro": "cardapio-montar-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:05:00",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-montar-todas-medium.png",
+      "arquivo": "web-cardapio-montar-varios-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "montarTodas",
+      "estado": "montarVarios",
       "rfs": [
-        "RF-ALI-CARDAPIO-016"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "C05"
+        "RF-ALI-CARDAPIO-021:C01",
+        "RF-ALI-CARDAPIO-021:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "Todas as receitas, com aviso de restrição",
-      "roteiro": "cardapio-montar-todas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20415)",
-      "sha": "adaaa6fb95",
-      "capturado_em": "2026-12-28T07:52:22",
+      "descricao": "Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa",
+      "roteiro": "cardapio-montar-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:04:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-montar-varios-pronto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "montarVariosPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C03",
+        "RF-ALI-CARDAPIO-021:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Passo a passo: dia pronto com uma refeição de vários itens",
+      "roteiro": "cardapio-montar-varios-pronto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-montar-varios-pronto-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "montarVariosPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C03",
+        "RF-ALI-CARDAPIO-021:C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passo a passo: dia pronto com uma refeição de vários itens",
+      "roteiro": "cardapio-montar-varios-pronto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:04:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-montar-varios-pronto-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "montarVariosPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C03",
+        "RF-ALI-CARDAPIO-021:C08"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Passo a passo: dia pronto com uma refeição de vários itens",
+      "roteiro": "cardapio-montar-varios-pronto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:05:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-montar-varios-pronto-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "montarVariosPronto",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C03",
+        "RF-ALI-CARDAPIO-021:C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Passo a passo: dia pronto com uma refeição de vários itens",
+      "roteiro": "cardapio-montar-varios-pronto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:04:20",
       "origem": "playwright"
     },
     {
@@ -66154,6 +66674,94 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-cardapio-refeicao-varios-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicaoVarios",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C04",
+        "RF-ALI-CARDAPIO-021:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição com vários itens: uma barra por item e a do prato",
+      "roteiro": "cardapio-refeicao-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-refeicao-varios-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicaoVarios",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C04",
+        "RF-ALI-CARDAPIO-021:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição com vários itens: uma barra por item e a do prato",
+      "roteiro": "cardapio-refeicao-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-refeicao-varios-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicaoVarios",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C04",
+        "RF-ALI-CARDAPIO-021:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição com vários itens: uma barra por item e a do prato",
+      "roteiro": "cardapio-refeicao-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-refeicao-varios-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicaoVarios",
+      "rfs": [
+        "RF-ALI-CARDAPIO-021"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-021:C04",
+        "RF-ALI-CARDAPIO-021:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição com vários itens: uma barra por item e a do prato",
+      "roteiro": "cardapio-refeicao-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:47",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-cardapio-semana-atendida-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -66650,171 +67258,87 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-trocar-nao-lida-compact-escuro.png",
+      "arquivo": "web-cardapio-semana-varios-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "trocarNaoLida",
+      "estado": "semanaVarios",
       "rfs": [
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:54:38",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-trocar-nao-lida-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "trocarNaoLida",
-      "rfs": [
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
+        "RF-ALI-CARDAPIO-021:C05"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:41:52",
+      "descricao": "Semana com uma refeição de vários itens: o nome junta os itens",
+      "roteiro": "cardapio-semana-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:32",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-trocar-nao-lida-expanded-escuro.png",
+      "arquivo": "web-cardapio-semana-varios-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "trocarNaoLida",
+      "estado": "semanaVarios",
       "rfs": [
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:55:03",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-trocar-nao-lida-expanded.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "trocarNaoLida",
-      "rfs": [
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
+        "RF-ALI-CARDAPIO-021:C05"
       ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:42:18",
+      "descricao": "Semana com uma refeição de vários itens: o nome junta os itens",
+      "roteiro": "cardapio-semana-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:38",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-trocar-nao-lida-large-escuro.png",
+      "arquivo": "web-cardapio-semana-varios-large.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "trocarNaoLida",
+      "estado": "semanaVarios",
       "rfs": [
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:55:16",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-trocar-nao-lida-large.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "trocarNaoLida",
-      "rfs": [
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
+        "RF-ALI-CARDAPIO-021:C05"
       ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:42:31",
+      "descricao": "Semana com uma refeição de vários itens: o nome junta os itens",
+      "roteiro": "cardapio-semana-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:41",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-trocar-nao-lida-medium-escuro.png",
+      "arquivo": "web-cardapio-semana-varios-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Cardapio",
-      "estado": "trocarNaoLida",
+      "estado": "semanaVarios",
       "rfs": [
-        "RF-ALI-RESTRICAO-004"
+        "RF-ALI-CARDAPIO-021"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:54:50",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-trocar-nao-lida-medium.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "trocarNaoLida",
-      "rfs": [
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-RESTRICAO-004:C06"
+        "RF-ALI-CARDAPIO-021:C05"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-      "roteiro": "cardapio-trocar-nao-lida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11774)",
-      "sha": "072eb83c2e",
-      "capturado_em": "2026-12-31T18:42:05",
+      "descricao": "Semana com uma refeição de vários itens: o nome junta os itens",
+      "roteiro": "cardapio-semana-varios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T20:03:35",
       "origem": "playwright"
     },
     {
@@ -66835,9 +67359,9 @@
       "tema": "claro",
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16107)",
-      "sha": "ee273cd5bf",
-      "capturado_em": "2026-12-31T11:28:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:51:59",
       "origem": "playwright"
     },
     {
@@ -66858,9 +67382,9 @@
       "tema": "claro",
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16107)",
-      "sha": "ee273cd5bf",
-      "capturado_em": "2026-12-31T11:29:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:52:20",
       "origem": "playwright"
     },
     {
@@ -66881,9 +67405,9 @@
       "tema": "claro",
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16107)",
-      "sha": "ee273cd5bf",
-      "capturado_em": "2026-12-31T11:29:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:52:30",
       "origem": "playwright"
     },
     {
@@ -66904,9 +67428,9 @@
       "tema": "claro",
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16107)",
-      "sha": "ee273cd5bf",
-      "capturado_em": "2026-12-31T11:29:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6622)",
+      "sha": "879f03278",
+      "capturado_em": "2026-12-31T19:52:10",
       "origem": "playwright"
     },
     {

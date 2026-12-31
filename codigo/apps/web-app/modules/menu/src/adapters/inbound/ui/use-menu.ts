@@ -1,12 +1,13 @@
 // Screen state of the menu over TanStack Query: one query per contract and `useMenuAction` for commands (invalidates
 // the module's cache now and once more shortly after, because the read side is eventually consistent).
 
+import { pickedFoods, type PickedFoods } from '@mfp/web-navigation';
 import { isHttpError } from '@mfp/web-networking';
 import { keepPreviousData, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
-import { isDate, localDate, mondayOf, type Meal, type MenuContext, type WeeklyMenu } from '../../../domain/menu.ts';
+import { isDate, localDate, mondayOf, type Meal, type MenuContext, type PickedItem, type WeeklyMenu } from '../../../domain/menu.ts';
 import { choicesToSend, type PlanDraft } from '../../../domain/plan.ts';
 import { MenuError } from '../../../domain/menu-gateway.ts';
 
@@ -71,6 +72,21 @@ export function useMenuContext() {
     meta: { household: true },
   });
   return !context.data && context.isFetching ? ({ ...context, isPending: true } as typeof context) : context;
+}
+
+/** What was picked in the search of foods for this screen: handed over once, when it is `ready` (RN-ALI-CARDAPIO-027). */
+export function usePickedFoods(ready: boolean, onPicked: (picked: PickedFoods) => void) {
+  const { state, pathname, search } = useLocation();
+  const navigate = useNavigate();
+  const taken = useRef<PickedFoods | null>(null);
+  useEffect(() => {
+    const picked = pickedFoods(state);
+    if (!picked || !ready || taken.current === picked) return;
+    taken.current = picked;
+    // Reading the page again, or coming back to it, does not add them twice.
+    void navigate(`${pathname}${search}`, { replace: true, state: null });
+    onPicked(picked);
+  });
 }
 
 /** Today (client's local date), the week in the URL (`?week=`, a Monday) and the day (`?day=`). */
@@ -175,14 +191,14 @@ export function useWeeklyMenu(context: MenuContext | null | undefined, weekStart
  * Everything the family can put in a meal: the recipes and the foods marked for the menu ("Ver todas"). Read on every
  * open: a diet or an allergy set in another screen changes the warnings of each dish.
  */
-export function useDishes(context: MenuContext | null | undefined, enabled = true) {
+export function useDishes(context: MenuContext | null | undefined) {
   const gateway = useMenuGateway();
   const today = localDate(useNow()());
   const familyId = context?.familyId ?? '';
   return useQuery({
     queryKey: menuKeys.dishes(familyId),
     queryFn: async ({ signal }) => (await gateway.previewDay(familyId, { date: today, choices: [], listDishes: true }, { signal })).dishes ?? [],
-    enabled: !!familyId && enabled,
+    enabled: !!familyId,
     staleTime: 0,
   });
 }
@@ -226,15 +242,15 @@ export function useTargets(context: MenuContext, memberId: string) {
   return useQuery({ queryKey: menuKeys.targets(context.familyId, memberId), queryFn: ({ signal }) => gateway.getTargets(context.familyId, memberId, { signal }), staleTime: 60_000 });
 }
 
-/** Allergens and diets of the dish: a recipe, or a food of the menu (RF-ALI-ALIMENTO-019 C05). */
-export function useDishInfo(context: MenuContext | null | undefined, id: string, isFood: boolean) {
+/** Allergens and diets of what the meal has: recipes, and foods of the menu (RF-ALI-ALIMENTO-019 C05). */
+export function useDishInfos({ familyId }: MenuContext, dishes: ReadonlyArray<Pick<PickedItem, 'itemKind' | 'itemId'>>) {
   const gateway = useMenuGateway();
-  const familyId = context?.familyId ?? '';
-  return useQuery({
-    queryKey: isFood ? menuKeys.food(familyId, id) : menuKeys.recipe(familyId, id),
-    queryFn: ({ signal }) => (isFood ? gateway.getFood(familyId, id, { signal }) : gateway.getRecipe(familyId, id, { signal })),
-    enabled: !!familyId,
-  });
+  return useQueries({
+    queries: dishes.map(({ itemKind, itemId }) => ({
+      queryKey: itemKind === 'food' ? menuKeys.food(familyId, itemId) : menuKeys.recipe(familyId, itemId),
+      queryFn: ({ signal }: { signal: AbortSignal }) => (itemKind === 'food' ? gateway.getFood(familyId, itemId, { signal }) : gateway.getRecipe(familyId, itemId, { signal })),
+    })),
+  }).flatMap((read) => read.data ?? []);
 }
 
 export function useRestrictions(context: MenuContext | null | undefined, memberIds: ReadonlyArray<string>) {

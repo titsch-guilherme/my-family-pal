@@ -1,20 +1,22 @@
-// A day of "Montar passo a passo" (prototype Cardapio, states montarDia, montarDiaPronto, montarTodas, montarCopiar and
-// montarRepetir): the coverage while it is made, three suggestions for the open meal, "Ver todas", copying from the day
-// before and repeating on other days. RF-ALI-CARDAPIO-016, RN-ALI-CARDAPIO-021.
+// A day of "Montar passo a passo" (prototype Cardapio, states montarDia, montarDiaPronto, montarVarios, montarCopiar and
+// montarRepetir): the coverage while it is made, the search of foods and three suggestions for the open meal, a meal with
+// several items, copying from the day before and repeating on other days. RF-ALI-CARDAPIO-016, -021, RN-ALI-CARDAPIO-021.
 
-import { ActionDock, Avatar, Badge, Banner, Button, Checkbox, Dialog, ListItem, ProgressBar, Screen, Sheet } from '@mfp/ui';
+import { ActionDock, Avatar, Badge, Banner, Button, Checkbox, Dialog, IconButton, ListItem, ProgressBar, Screen, Sheet } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
-import { addDays, hasKcalTarget, isTargetMet, type Coverage, type Dish, type Meal, type MenuContext, type PreviewMeal, type WeeklyMenu } from '../../../domain/menu.ts';
-import { accept, choiceOf, choose, copySource, copyWholeDay, isDayReady, openMeals, reopen, repeatConflicts, type PlanDraft } from '../../../domain/plan.ts';
-import { DishNotice, DishSheet } from './dish-sheet.tsx';
+import { useNavigate } from 'react-router';
+import { addDays, contentOf, hasKcalTarget, isTargetMet, itemsOf, MEAL_ITEMS_MAX, withItems, type Coverage, type Dish, type Meal, type MealChoice, type MenuContext, type PickedItem, type PreviewItem, type PreviewMeal, type WeeklyMenu } from '../../../domain/menu.ts';
+import { accept, choiceAt, choose, copySource, copyWholeDay, idsOf, isDayReady, isPlanned, openMeals, reopen, repeatConflicts, withoutItem, withoutLost, type PlanDraft } from '../../../domain/plan.ts';
+import { DishNotice } from './dish-notice.tsx';
 import { commandErrorText } from './error-text.ts';
-import { dayInText, dayLong, dishNotice, listText, macrosLine, mealInText, mealName, nameOf, plannedAmount, restrictionsOfAll, weekdayInText } from './format.ts';
-import { CheckIcon, CopyIcon, PlusIcon } from './icons.tsx';
+import { dayInText, dayLong, dishNotice, listText, macrosLine, mealInText, mealName, nameInText, nameOf, plannedAmount, plannedItem, plateName, restrictionsOfAll, weekdayInText } from './format.ts';
+import { CheckIcon, CloseIcon, CopyIcon, PlusIcon, SearchIcon } from './icons.tsx';
 import { Loading } from './MenuBar.tsx';
 import { MacroLine, toneOf, useMemberUnits } from './menu-view.tsx';
 import { t } from './texts.ts';
-import { useDayPreview, useRestrictions, useWeeklyMenu } from './use-menu.ts';
+import { useDayPreview, usePickedFoods, useRestrictions, useWeeklyMenu } from './use-menu.ts';
 
 export function PlanDay(props: {
   readonly context: MenuContext;
@@ -33,8 +35,9 @@ export function PlanDay(props: {
 }) {
   const { context, plan, days, date, dishes, onChange } = props;
   useMemberUnits();
+  const navigate = useNavigate();
   const [picked, setPicked] = useState<Meal | null>(null);
-  const [sheet, setSheet] = useState<'all' | 'copy' | null>(null);
+  const [copying, setCopying] = useState(false);
   const [repeating, setRepeating] = useState<Meal | null>(null);
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
   const lastWeek = useWeeklyMenu(date === days[0] ? context : null, addDays(plan.weekStart, -7));
@@ -45,24 +48,40 @@ export function PlanDay(props: {
   const data = preview.data;
   const suggestions = data && open && data.suggestedFor === open && !preview.isPlaceholderData ? data.suggestions : null;
   // Shown while the day is calculated again: the amounts of before stay until the new ones arrive.
-  const planned = (meal: Meal): PreviewMeal | undefined => data?.meals.find((m) => m.meal === meal && m.recipeId === choiceOf(plan, date, meal));
+  const planned = (meal: Meal): PreviewMeal | undefined => data?.meals.find((m) => m.meal === meal && !m.items && m.recipeId === choiceAt(plan, date, meal)?.recipeId);
+  const plannedItems = (meal: Meal): ReadonlyArray<PreviewItem> => data?.meals.find((m) => m.meal === meal)?.items ?? [];
 
   // C12: a dish that left the catalog in the middle of the plan opens its meal again.
-  const lost = preview.isPlaceholderData ? [] : (data?.unavailable ?? []).filter((u) => typeof choiceOf(plan, u.date, u.meal) === 'string');
-  const lostKey = lost.map((u) => `${u.date}:${u.meal}`).join();
+  const left = preview.isPlaceholderData ? plan : withoutLost(plan, data?.unavailable ?? []);
+  const hasLost = left !== plan;
   useEffect(() => {
-    if (lostKey) onChange(reopen(plan, lost));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `lostKey` is the content of `lost`
-  }, [lostKey]);
+    if (hasLost) onChange(left);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each loss: `onChange` brings a plan without it
+  }, [hasLost]);
 
   const dishOf = (id: string) => dishes.data?.find((d) => d.recipeId === id);
   // Without everyone's, the notice says what the dish has and names nobody: the names would leave somebody out.
-  const noticeOf = (dish: Dish, meal: Meal) => dishNotice(dish, meal, context.members, restrictionsOfAll(context.members, restrictions.data) ?? []);
-  const pick = (meal: Meal, recipeId: string | null) => {
-    setSheet(null);
+  const noticeOf = (dish: Pick<Dish, 'warnings' | 'meals'>, meal: Meal) => dishNotice(dish, meal, context.members, restrictionsOfAll(context.members, restrictions.data) ?? []);
+  const pick = (meal: Meal, choice: Pick<MealChoice, 'recipeId' | 'items'>) => {
+    setCopying(false);
     setPicked(null);
-    onChange(choose(recipeId ? accept(plan, dishOf(recipeId)) : plan, [{ date, meal, recipeId }]));
+    onChange(choose(accept(plan, idsOf(choice), dishes.data ?? []), [{ date, meal, ...choice }]));
   };
+  /** The items of the meal, whatever was chosen: a food of the app's comes with its serving in the preview. */
+  const currentItems = (meal: Meal): ReadonlyArray<PickedItem> => {
+    const choice = choiceAt(plan, date, meal);
+    if (!isPlanned(choice)) return [];
+    if (choice.items) return choice.items;
+    const amounts = planned(meal);
+    return amounts ? itemsOf(amounts) : [{ itemKind: 'recipe', itemId: choice.recipeId!, name: dishOf(choice.recipeId!)?.name, quantity: 1 }];
+  };
+  /** Opens the search of the diary, which comes back here with what was picked. */
+  const search = (meal: Meal) => {
+    const items = currentItems(meal);
+    if (items.length > 0 && !choiceAt(plan, date, meal)?.items) onChange(choose(plan, [{ date, meal, ...contentOf(items) }]));
+    void navigate(routes.foods.forMenu({ date, meal, room: MEAL_ITEMS_MAX - items.length, returnTo: routes.menu.plan(plan.weekStart, date) }));
+  };
+  usePickedFoods(!dishes.isPending && !dishes.isFetching, ({ meal, foods }) => pick(meal as Meal, contentOf(withItems(currentItems(meal as Meal), foods))));
   const swap = (meal: Meal) => {
     setPicked(meal);
     onChange(reopen(plan, [{ date, meal }]));
@@ -72,40 +91,71 @@ export function PlanDay(props: {
   const sourceDay = source ? (source.fromMenu ? dayInText(source.date) : weekdayInText(source.date)) : '';
   const copyDay = () => {
     if (!source) return;
-    setSheet(null);
+    setCopying(false);
     setPicked(null);
-    onChange(source.meals.reduce((p, m) => accept(p, dishOf(m.recipeId)), copyWholeDay(plan, date, source)));
+    onChange(accept(copyWholeDay(plan, date, source), source.meals.flatMap(idsOf), dishes.data ?? []));
   };
+  const titleOf = (choice: Pick<MealChoice, 'recipeId' | 'items'>) => (choice.items ? plateName(choice.items.map((i) => i.name ?? '')) : (dishOf(choice.recipeId ?? '')?.name ?? ''));
 
   const slot = (meal: Meal) => {
-    const choice = choiceOf(plan, date, meal);
-    if (choice) {
+    const choice = choiceAt(plan, date, meal);
+    if (isPlanned(choice)) {
       const amounts = planned(meal);
+      const calculated = plannedItems(meal);
+      const items = [...new Map((choice.items ?? []).map((i) => [i.itemId, i])).values()];
+      const only = items.length === 1 ? calculated.find((i) => i.itemId === items[0]!.itemId) : undefined;
+      const people = (amountFor: (memberId: string) => string) => (
+        <ul className="mfp-menu-plan__people">
+          {context.members.map((m) => (
+            <li key={m.memberId}>
+              <Avatar name={m.displayName} size="sm" tone={toneOf(context, m.memberId)} />
+              <span className="mfp-visually-hidden">{nameOf(m, context.memberId)}: </span>
+              {amountFor(m.memberId)}
+            </li>
+          ))}
+        </ul>
+      );
+      const full = items.length >= MEAL_ITEMS_MAX;
       return (
         <article className="mfp-card mfp-menu-plan__done">
           <div className="mfp-nutri-row">
             <div>
               <p className="mfp-meal-card__time">{mealName(meal)}</p>
-              <h3 className="mfp-meal-card__name">{amounts?.recipeName ?? dishOf(choice)?.name}</h3>
+              <h3 className="mfp-meal-card__name">{items.length > 1 ? t.menu.itemCount(String(items.length)) : (amounts?.recipeName ?? titleOf(choice))}</h3>
             </div>
             <span className="mfp-menu-plan__check">
               <CheckIcon />
             </span>
           </div>
-          {amounts ? (
-            <ul className="mfp-menu-plan__people">
-              {context.members.map((m) => (
-                <li key={m.memberId}>
-                  <Avatar name={m.displayName} size="sm" tone={toneOf(context, m.memberId)} />
-                  <span className="mfp-visually-hidden">{nameOf(m, context.memberId)}: </span>
-                  {plannedAmount(amounts, m.memberId)}
-                </li>
-              ))}
+          {amounts ? people((id) => plannedAmount(amounts, id)) : only ? people((id) => plannedItem(only, id)) : null}
+          {items.length > 1 ? (
+            <ul className="mfp-menu-plan__items">
+              {items.map((item) => {
+                const mine = calculated.find((i) => i.itemId === item.itemId);
+                const name = item.name ?? mine?.name ?? '';
+                return (
+                  <li key={item.itemId}>
+                    <div>
+                      <p>{name}</p>
+                      {mine ? people((id) => plannedItem(mine, id)) : null}
+                    </div>
+                    <IconButton label={t.menu.removeItemNamed(nameInText(name))} onClick={() => onChange(withoutItem(plan, date, meal, item.itemId))}>
+                      <CloseIcon />
+                    </IconButton>
+                  </li>
+                );
+              })}
             </ul>
           ) : null}
+          {full ? <p className="mfp-nutri-note">{t.menu.mealFull}</p> : null}
           <div className="mfp-menu-plan__actions">
-            <Button variant="text" size="sm" aria-label={t.menu.plan.swapNamed(mealInText(meal))} onClick={() => swap(meal)}>
-              {t.diary.swap}
+            {items.length > 1 ? null : (
+              <Button variant="text" size="sm" aria-label={t.menu.plan.swapNamed(mealInText(meal))} onClick={() => swap(meal)}>
+                {t.diary.swap}
+              </Button>
+            )}
+            <Button variant="text" size="sm" aria-label={t.menu.addItemTo(mealInText(meal))} disabled={full || (!choice.items && !amounts)} onClick={() => search(meal)}>
+              {t.menu.addItem}
             </Button>
             {days.length > 1 ? (
               <Button variant="text" size="sm" aria-label={t.menu.plan.repeatNamed(mealInText(meal))} onClick={() => setRepeating(meal)}>
@@ -116,16 +166,20 @@ export function PlanDay(props: {
         </article>
       );
     }
-    if (meal !== open) return <ListItem as="button" title={mealName(meal)} meta={choice === null ? t.menu.plan.skipped : t.menu.plan.toChoose} onClick={() => (choice === null ? swap(meal) : setPicked(meal))} />;
+    if (meal !== open) return <ListItem as="button" title={mealName(meal)} meta={choice ? t.menu.plan.skipped : t.menu.plan.toChoose} onClick={() => (choice ? swap(meal) : setPicked(meal))} />;
     return (
       <section className="mfp-nutri-panel" aria-label={mealName(meal)}>
         <h3>{mealName(meal)}</h3>
         {source ? (
-          <Button variant="outline" size="sm" className="mfp-menu-plan__copy" onClick={() => setSheet('copy')}>
+          <Button variant="outline" size="sm" className="mfp-menu-plan__copy" onClick={() => setCopying(true)}>
             <CopyIcon />
             {t.menu.plan.copyFrom(sourceDay)}
           </Button>
         ) : null}
+        <Button variant="outline" size="sm" className="mfp-menu-plan__copy" onClick={() => search(meal)}>
+          <SearchIcon />
+          {t.addFood.searchPlaceholder}
+        </Button>
         {suggestions ? <p className="mfp-nutri-note">{suggestions.length > 0 ? t.menu.plan.suggestions : t.menu.plan.noSuggestions}</p> : preview.isError ? null : <Loading shape="list" what={t.nav.recipes} />}
         {suggestions && suggestions.length > 0 ? (
           <ul className="mfp-list">
@@ -149,17 +203,14 @@ export function PlanDay(props: {
                       <PlusIcon />
                     </span>
                   }
-                  onClick={() => pick(meal, s.recipeId)}
+                  onClick={() => pick(meal, { recipeId: s.recipeId })}
                 />
               </li>
             ))}
           </ul>
         ) : null}
         <div className="mfp-menu-plan__actions">
-          <Button variant="text" size="sm" onClick={() => setSheet('all')}>
-            {t.menu.plan.seeAll}
-          </Button>
-          <Button variant="text" size="sm" onClick={() => pick(meal, null)}>
+          <Button variant="text" size="sm" onClick={() => pick(meal, { recipeId: null })}>
             {t.menu.plan.skip}
           </Button>
         </div>
@@ -209,20 +260,8 @@ export function PlanDay(props: {
           ))}
         </div>
       </div>
-      {open ? (
-        <DishSheet
-          open={sheet === 'all'}
-          title={t.menu.plan.allTitle(mealName(open))}
-          meal={open}
-          dishes={dishes.data ?? []}
-          loading={dishes.isPending}
-          noticeOf={(d) => noticeOf(d, open)}
-          onClose={() => setSheet(null)}
-          onPick={(d) => pick(open, d.recipeId)}
-        />
-      ) : null}
       {open && source ? (
-        <Sheet open={sheet === 'copy'} title={t.menu.plan.copyFrom(sourceDay)} onClose={() => setSheet(null)} closeLabel={t.common.close}>
+        <Sheet open={copying} title={t.menu.plan.copyFrom(sourceDay)} onClose={() => setCopying(false)} closeLabel={t.common.close}>
           <div className="mfp-nutri-sheet-body mfp-menu-plan__sheet">
             {source.fromMenu ? (
               <p className="mfp-nutri-note">
@@ -231,22 +270,22 @@ export function PlanDay(props: {
             ) : null}
             <p className="mfp-nutri-note">{t.menu.plan.copyFor(mealInText(open), weekdayInText(date))}</p>
             <ul className="mfp-list">
-              {source.meals.map((m) => {
-                const dish = dishOf(m.recipeId)!;
+              {source.meals.map(({ meal: from, ...choice }) => {
                 // Bringing the dinner to the lunch is the point here: only a restriction is worth a warning.
-                const notice = noticeOf({ ...dish, meals: [] }, open);
+                const warnings = [...new Set(idsOf(choice).flatMap((id) => dishOf(id)?.warnings ?? []))];
+                const notice = noticeOf({ warnings, meals: [] }, open);
                 return (
-                  <li key={m.meal}>
+                  <li key={from}>
                     <ListItem
                       as="button"
-                      title={dish.name}
+                      title={titleOf(choice)}
                       meta={
                         <>
-                          {mealName(m.meal)}
+                          {mealName(from)}
                           {notice ? <DishNotice text={notice} /> : null}
                         </>
                       }
-                      onClick={() => pick(open, m.recipeId)}
+                      onClick={() => pick(open, choice)}
                     />
                   </li>
                 );
@@ -259,7 +298,7 @@ export function PlanDay(props: {
           </div>
         </Sheet>
       ) : null}
-      {repeating ? <RepeatSheet plan={plan} days={days} date={date} meal={repeating} name={dishOf(choiceOf(plan, date, repeating) ?? '')?.name ?? ''} onClose={() => setRepeating(null)} onChange={onChange} /> : null}
+      {repeating ? <RepeatSheet plan={plan} days={days} date={date} meal={repeating} name={titleOf(choiceAt(plan, date, repeating) ?? {})} onClose={() => setRepeating(null)} onChange={onChange} /> : null}
     </Screen>
   );
 }
@@ -294,12 +333,12 @@ function DayCoverage({ context, coverage, complete }: { readonly context: MenuCo
 /** C06: the days that receive the same dish; one with another choice asks before losing it. */
 function RepeatSheet(props: { readonly plan: PlanDraft; readonly days: ReadonlyArray<string>; readonly date: string; readonly meal: Meal; readonly name: string; readonly onClose: () => void; readonly onChange: (plan: PlanDraft) => void }) {
   const { plan, date, meal } = props;
-  const recipeId = choiceOf(plan, date, meal) ?? null;
+  const choice = choiceAt(plan, date, meal);
   const [marked, setMarked] = useState<ReadonlyArray<string>>([]);
   const [asking, setAsking] = useState(false);
-  const conflicts = recipeId ? repeatConflicts(plan, meal, recipeId, marked) : [];
+  const conflicts = choice ? repeatConflicts(plan, choice, marked) : [];
   const repeat = (dates: ReadonlyArray<string>) => {
-    props.onChange(choose(plan, dates.map((d) => ({ date: d, meal, recipeId }))));
+    if (choice) props.onChange(choose(plan, dates.map((d) => ({ ...choice, date: d }))));
     props.onClose();
   };
   return (

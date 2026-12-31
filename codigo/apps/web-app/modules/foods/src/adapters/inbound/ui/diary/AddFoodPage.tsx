@@ -1,6 +1,7 @@
 // Adicionar alimento (RF-ALI-DIARIO-003, -007, -009, -014 C05, -017): compact summary, the meal, search, the tabs
 // Recentes · Favoritos · Escolhidos, family recipes in the search (RF-ALI-DIARIO-005), "+" to choose several and log them at once, "Quanto?" of one item with the
 // heart, quick calories and "Cadastrar". Prototype 05-design/telas/3-aprovado/alimentacao/AdicionarAlimento.
+// With `menu`, the same screen picks the foods of a meal of the menu and hands them back (RF-ALI-CARDAPIO-021).
 // The barcode reader (RF-ALI-DIARIO-004) is a mobile requirement: the web shows no "Código de barras" chip.
 
 import {
@@ -24,9 +25,9 @@ import {
   useSnackbar,
   type FoodItemMacro,
 } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withPickedFoods, type PickedFood } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type FoodDiary, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
 import { changedAmounts, dishAt, dishOfFood, dishOfRecipe, dishValues, withAmounts, type Dish, type IngredientAmount } from '../../../../domain/dish.ts';
@@ -44,6 +45,8 @@ import { errorCode, searchText, useFood, useFoodAction, useFoodSearch, useRecipe
 import { baseAmountText, kcal, mealName, measureLabel, quantityText } from './diary-format.ts';
 import { plainMeasureBase, quantityError, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
 import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
+import { useMembersRestrictions, useMenuCheck } from './menu-check.tsx';
+import { fromMenuParams, menuDay, menuSearchOf, type MenuSearch } from './menu-search.ts';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 import { RestrictionDialog, conflictOf, useRestrictionCheck } from './restriction-check.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, useRestrictions } from './use-diary.ts';
@@ -126,7 +129,7 @@ export const chosenFromSearch = (item: FoodSummary): Chosen => {
   const base = { key: `food#${item.foodId}`, kind: 'food' as const, id: item.foodId, name: item.name, ...(item.verified ? { verified: true } : {}) };
   if (item.defaultMeasure) {
     const q = item.defaultQuantity ?? 1;
-    return { ...base, unitValues: per(item.perDefault, q), quantity: q, measureName: item.defaultMeasure, ...(item.nutrients?.fiber ? { unitFiber: item.nutrients.fiber / q } : {}) };
+    return { ...base, unitValues: per(item.perDefault, q), quantity: q, measureName: item.defaultMeasure, ...(item.baseAmount !== undefined ? { unitBase: { amount: item.baseAmount / q, unit: item.baseUnit ?? 'g' } } : {}), ...(item.nutrients?.fiber ? { unitFiber: item.nutrients.fiber / q } : {}) };
   }
   // No measure: grams (or milliliters) of the base amount.
   const universal = item.baseUnit === 'mL' ? 'milliliter' : 'gram';
@@ -147,6 +150,12 @@ const toLogItem = (c: Chosen): LogItem => ({
   ...(c.kind === 'food' ? { kind: 'food', foodId: c.id, quantity: c.quantity, ...(c.measureId ? { measureId: c.measureId } : {}) } : { kind: 'recipe', recipeId: c.id, quantity: c.quantity }),
   ...(c.ingredientAmounts ? { ingredientAmounts: c.ingredientAmounts } : {}),
 });
+
+const toPicked = (c: Chosen): PickedFood => ({ itemKind: c.kind, itemId: c.id, name: c.name, quantity: c.quantity, ...(c.kind === 'food' && c.measureId ? { measureId: c.measureId } : {}) });
+
+/** What was chosen for the menu, kept while "Código de barras" or "Cadastrar" is open over the search. */
+let kept: { readonly address: string; readonly chosen: readonly Chosen[] } | null = null;
+const addressOf = (menu: MenuSearch) => routes.foods.forMenu(menu);
 
 const quickMeta = (item: QuickItem) => {
   const q = item.lastQuantity ?? 1;
@@ -175,7 +184,16 @@ const macrosOf = (m: Macros, fiber?: number): FoodItemMacro[] => [
   ...(fiber ? [{ text: `${nutrientName('fiber')} ${num(fiber, 0)} ${nutrientUnit('fiber')}` }] : []),
 ];
 
-export function AddFoodPage() {
+/** The search for a meal of the menu; only who plans the menu picks foods for it. */
+export function AddFoodForMenuPage() {
+  const [params] = useSearchParams();
+  const { context } = useDiaryParams();
+  const menu = menuSearchOf(params);
+  if (!menu || context?.canEdit === false) return <Navigate to={menu?.returnTo ?? routes.menu.root()} replace />;
+  return <AddFoodPage menu={menu} />;
+}
+
+export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   useFoodFormsOver();
   const params = useDiaryParams();
   const { context, memberId, date, meal: initialMeal } = params;
@@ -183,12 +201,12 @@ export function AddFoodPage() {
   const gateway = useFoodsGateway();
   const snackbar = useSnackbar();
   const action = useFoodAction();
-  const diary = useFoodDiary(context?.familyId, memberId, date);
+  const diary = useFoodDiary(menu ? undefined : context?.familyId, memberId, date);
   const quick = useQuickItems(context?.familyId, memberId);
   // Read here so that "Quanto?" and "Registrar N itens" have it at hand.
   useRestrictions(context?.familyId, memberId);
   useFoodUnits();
-  const [meal, setMeal] = useState<Meal>(initialMeal);
+  const [meal, setMeal] = useState<Meal>(menu?.meal ?? initialMeal);
   const [text, setText] = useState('');
   const search = useFoodSearch(context, text, '');
   const recipes = useRecipeSearch(context, text);
@@ -199,17 +217,25 @@ export function AddFoodPage() {
   const createdRecipe = useRecipeHit(context, searchParams.get('createdRecipe') ?? '');
   const [tab, setTab] = useState<Tab>('recent');
   const tabsRef = useRef<HTMLDivElement>(null);
-  const [chosen, setChosen] = useState<readonly Chosen[]>([]);
+  const [chosen, setChosen] = useState<readonly Chosen[]>(() => (menu && kept?.address === addressOf(menu) ? kept.chosen : []));
+  useEffect(() => void (kept = null), []);
   const [detail, setDetail] = useState<Chosen | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const memberName = params.member?.displayName ?? context?.memberNames[memberId] ?? '';
   const check = useRestrictionCheck(context, memberId, memberName);
-  const { cancel: cancelCheck } = check;
+  const menuCheck = useMenuCheck(context, meal);
+  const { cancel: cancelCheck } = menu ? menuCheck : check;
   // What was asked to be logged changed: the answer still on its way is not about it any more.
   useEffect(() => cancelCheck(), [cancelCheck, chosen, meal, date, memberId, detail]);
-  const diaryLink = `${routes.diary.root()}${params.query()}`;
-  const createLink = (root: string) => `${root}/new${params.query({ from: 'diary', meal })}`;
+  const diaryLink = menu ? menu.returnTo : `${routes.diary.root()}${params.query()}`;
+  const createLink = (root: string) => `${root}/new${menu ? `?${new URLSearchParams(fromMenuParams(searchParams))}` : params.query({ from: 'diary', meal })}`;
+  /** Opens a screen that comes back here. */
+  const goOver = (link: string) => {
+    if (menu) kept = { address: addressOf(menu), chosen };
+    void navigate(link);
+  };
+  const leave = () => void navigate(diaryLink, { replace: !!menu });
   // Opened from a recipe ("Registrar no diário"): its "Quanto?" opens with 1 serving.
   useEffect(() => {
     if (!fromRecipe.data) return;
@@ -241,7 +267,8 @@ export function AddFoodPage() {
     }, { replace: true });
   }, [createdName, setSearchParams]);
 
-  const back = () => (chosen.length > 0 ? setDiscardOpen(true) : void navigate(diaryLink));
+  const back = () => (chosen.length > 0 ? setDiscardOpen(true) : leave());
+  const title = menu ? t.addFood.addTo(lower(mealName(meal))) : t.addFood.title;
   const topBar = (
     <header className="mfp-top-bar mfp-top-bar--large mfp-top-bar--centered">
       <IconButton label={t.common.back} variant="outline" onClick={back}>
@@ -250,21 +277,25 @@ export function AddFoodPage() {
         </svg>
       </IconButton>
       <div className="mfp-top-bar__titles">
-        <p className="mfp-top-bar__overline">{t.addFood.overline(mealName(meal))}</p>
-        <h1 className="mfp-top-bar__title">{t.addFood.title}</h1>
+        <p className="mfp-top-bar__overline">{menu ? t.addFood.menuOverline(menuDay(menu.date)) : t.addFood.overline(mealName(meal))}</p>
+        <h1 className="mfp-top-bar__title">{title}</h1>
       </div>
     </header>
   );
-  if (!context || !diary.data) {
+  if (!context || (!menu && !diary.data)) {
     return (
-      <Screen centered gap={4} topBar={<FoodBar title={t.addFood.title} back={diaryLink} />}>
+      <Screen centered gap={4} topBar={<FoodBar title={title} back={diaryLink} />}>
         {diary.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}
       </Screen>
     );
   }
 
   const isChosen = (key: string) => chosen.some((c) => c.key === key);
-  const toggle = (c: Chosen) => setChosen((list) => (list.some((x) => x.key === c.key) ? list.filter((x) => x.key !== c.key) : [...list, c]));
+  /** The meal of the menu has no room for one more (RN-ALI-CARDAPIO-026); a swap changes the one picked. */
+  const full = !!menu && !menu.swap && chosen.length >= menu.room;
+  const withItem = (list: readonly Chosen[], c: Chosen) => (list.some((x) => x.key === c.key) ? list.map((x) => (x.key === c.key ? c : x)) : menu?.swap ? [c] : [...list, c]);
+  const toggle = (c: Chosen) => setChosen((list) => (list.some((x) => x.key === c.key) ? list.filter((x) => x.key !== c.key) : withItem(list, c)));
+  const use = (items: readonly Chosen[]) => void navigate(diaryLink, { replace: true, state: withPickedFoods({ date: menu!.date, meal, foods: items.map(toPicked) }) });
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
 
   const logged = (count: number, name: string | null) => {
@@ -286,13 +317,13 @@ export function AddFoodPage() {
   };
 
   /* ------------------------------------------------------------------------------------- summary */
-  const summary = <DaySummaryCompact diary={diary.data} />;
+  const summary = diary.data ? <DaySummaryCompact diary={diary.data} /> : null;
 
   /* --------------------------------------------------------------------------------------- lists */
   const chooseButton = (c: Chosen) => {
     const on = isChosen(c.key);
     return (
-      <IconButton className="mfp-food-item__action" label={on ? t.addFood.unchoose(c.name) : t.addFood.choose(c.name)} aria-pressed={on} variant={on ? 'filled' : 'tonal'} onClick={() => toggle(c)}>
+      <IconButton className="mfp-food-item__action" label={on ? t.addFood.unchoose(c.name) : t.addFood.choose(c.name)} aria-pressed={on} disabled={full && !on} variant={on ? 'filled' : 'tonal'} onClick={() => toggle(c)}>
         {on ? <CheckIcon /> : <PlusIcon />}
       </IconButton>
     );
@@ -391,8 +422,8 @@ export function AddFoodPage() {
           actions={
             context.canEdit ? (
               <>
-                <Button onClick={() => void navigate(createLink(routes.foods.root()))}>{t.foods.createFood}</Button>
-                <Button variant="outline" onClick={() => void navigate(createLink(routes.recipes.root()))}>{t.addFood.createRecipe}</Button>
+                <Button onClick={() => goOver(createLink(routes.foods.root()))}>{t.foods.createFood}</Button>
+                <Button variant="outline" onClick={() => goOver(createLink(routes.recipes.root()))}>{t.addFood.createRecipe}</Button>
               </>
             ) : undefined
           }
@@ -452,7 +483,13 @@ export function AddFoodPage() {
             />
           ))}
         </div>
-        <p className="mfp-nutri-note">{chosen.length === 1 ? t.addFood.chosenSummaryOne(kcal(total)) : t.addFood.chosenSummary(String(chosen.length), kcal(total))}</p>
+        <p className="mfp-nutri-note">{menu
+            ? chosen.length === 1
+              ? t.addFood.startingSummaryOne(kcal(total))
+              : t.addFood.startingSummary(String(chosen.length), kcal(total))
+            : chosen.length === 1
+              ? t.addFood.chosenSummaryOne(kcal(total))
+              : t.addFood.chosenSummary(String(chosen.length), kcal(total))}</p>
       </>
     );
   } else {
@@ -469,7 +506,7 @@ export function AddFoodPage() {
   }
 
   const tabs = (
-    <div ref={tabsRef} className="mfp-tabs" role="tablist" aria-label={t.addFood.title}>
+    <div ref={tabsRef} className="mfp-tabs" role="tablist" aria-label={title}>
       {(['recent', 'favorites', 'chosen'] as const).map((id) => (
         <button key={id} type="button" role="tab" className="mfp-tabs__tab" aria-selected={tab === id} onClick={() => { setTab(id); setText(''); }}>
           {id === 'recent' ? t.addFood.tabRecent : id === 'favorites' ? t.addFood.tabFavorites : chosen.length > 0 ? t.addFood.tabChosenCount(String(chosen.length)) : t.addFood.tabChosen}
@@ -481,9 +518,15 @@ export function AddFoodPage() {
   const dock =
     chosen.length > 0 ? (
       <ActionDock className="mfp-nutri-action-dock">
-        <Button size="lg" busy={action.busy || check.reading} onClick={() => void check.ask(chosen, () => void log(chosen))}>
-          {chosen.length === 1 ? t.addFood.logCountOne : t.addFood.logCount(String(chosen.length))}
-        </Button>
+        {menu ? (
+          <Button size="lg" busy={menuCheck.reading} onClick={() => void menuCheck.ask(chosen, () => use(chosen))}>
+            {chosen.length === 1 ? t.addFood.addCountOne : t.addFood.addCount(String(chosen.length))}
+          </Button>
+        ) : (
+          <Button size="lg" busy={action.busy || check.reading} onClick={() => void check.ask(chosen, () => void log(chosen))}>
+            {chosen.length === 1 ? t.addFood.logCountOne : t.addFood.logCount(String(chosen.length))}
+          </Button>
+        )}
       </ActionDock>
     ) : undefined;
 
@@ -494,16 +537,21 @@ export function AddFoodPage() {
         item={detail}
         meal={meal}
         diary={diary.data}
+        {...(menu ? { menu: { search: menu, check: menuCheck, full: full && !isChosen(detail.key) } } : {})}
         memberName={memberName}
         favorite={favorites.has(detail.key)}
         busy={action.busy}
         error={action.error}
         onFavorite={(on) => void action.run(() => gateway.setFavoriteItem(context.familyId, memberId, detail.kind, detail.id, on))}
         onChoose={(c) => {
-          setChosen((list) => (list.some((x) => x.key === c.key) ? list.map((x) => (x.key === c.key ? c : x)) : [...list, c]));
+          setChosen((list) => withItem(list, c));
           setDetail(null);
         }}
-        onLog={(c) => void log([c]).then((ok) => ok && setDetail(null))}
+        onLog={(c) => {
+          if (!menu) return void log([c]).then((ok) => ok && setDetail(null));
+          const items = withItem(chosen, c);
+          void menuCheck.ask(items, () => use(items));
+        }}
         onClose={() => setDetail(null)}
       />
     );
@@ -518,14 +566,14 @@ export function AddFoodPage() {
       dock={dock}
       overlays={
         <>
-          {check.dialog}
+          {menu ? menuCheck.dialog : check.dialog}
           <Sheet open={createOpen} title={t.addFood.createWhat} onClose={() => setCreateOpen(false)} closeLabel={t.common.close}>
             <ul className="mfp-list">
               <li>
-                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => void navigate(createLink(routes.foods.root()))} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => goOver(createLink(routes.foods.root()))} />
               </li>
               <li>
-                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => void navigate(createLink(routes.recipes.root()))} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => goOver(createLink(routes.recipes.root()))} />
               </li>
             </ul>
           </Sheet>
@@ -533,7 +581,7 @@ export function AddFoodPage() {
             open={discardOpen}
             alert
             title={chosen.length === 1 ? t.addFood.discardTitleOne : t.addFood.discardTitle(String(chosen.length))}
-            body={chosen.length === 1 ? t.addFood.discardBodyOne(chosen[0]!.name) : t.addFood.discardBody(joinNames(chosen.map((c) => c.name)))}
+            body={chosen.length === 1 ? (menu ? t.addFood.discardMenuBodyOne : t.addFood.discardBodyOne)(chosen[0]!.name) : (menu ? t.addFood.discardMenuBody : t.addFood.discardBody)(joinNames(chosen.map((c) => c.name)))}
             onClose={() => setDiscardOpen(false)}
             actions={
               <>
@@ -541,7 +589,7 @@ export function AddFoodPage() {
                   {t.addFood.keepChoosing}
                 </Button>
                 {/* Prototype `descartar`: the chosen items are not logged yet, so leaving is not a destructive action. */}
-                <Button onClick={() => void navigate(diaryLink)}>
+                <Button onClick={leave}>
                   {t.addFood.discard}
                 </Button>
               </>
@@ -551,16 +599,17 @@ export function AddFoodPage() {
       }
     >
       {summary}
-      <SelectField label={t.nutrition.meal} value={meal} onChange={(e) => setMeal(e.target.value as Meal)} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} />
+      {menu ? null : <SelectField label={t.nutrition.meal} value={meal} onChange={(e) => setMeal(e.target.value as Meal)} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} />}
       <Field label={t.addFood.searchPlaceholder} hideLabel type="search" placeholder={t.addFood.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
       <div className="mfp-nutri-chips">
-        <Chip mode="action" icon={<BarcodeIcon />} onClick={() => void navigate(barcodeLink(Object.fromEntries(new URLSearchParams(params.query({ meal })))))}>
+        <Chip mode="action" icon={<BarcodeIcon />} onClick={() => goOver(barcodeLink(menu ? fromMenuParams(searchParams) : Object.fromEntries(new URLSearchParams(params.query({ meal })))))}>
           {t.addFood.barcode}
         </Chip>
-        <Chip mode="action" icon={<BoltIcon />} onClick={() => void navigate(`${routes.diary.root()}/quick${params.query({ meal })}`)}>{t.addFood.quickCalories}</Chip>
+        {menu ? null : <Chip mode="action" icon={<BoltIcon />} onClick={() => void navigate(`${routes.diary.root()}/quick${params.query({ meal })}`)}>{t.addFood.quickCalories}</Chip>}
         {context.canEdit ? <Chip mode="action" icon={<ChipPlusIcon />} onClick={() => setCreateOpen(true)}>{t.addFood.create}</Chip> : null}
       </div>
-      {check.unread ? (
+      {full ? <Banner>{t.menu.mealFull}</Banner> : null}
+      {check.unread || menuCheck.unread ? (
         <Banner tone="danger" role="alert">
           {t.common.loadError}
         </Banner>
@@ -581,7 +630,9 @@ export function AddFoodPage() {
 function HowMuchScreen(props: {
   readonly item: Chosen;
   readonly meal: Meal;
-  readonly diary: FoodDiary;
+  readonly diary: FoodDiary | undefined;
+  /** For a meal of the menu: the starting portion, checked against everyone's restrictions by the search. */
+  readonly menu?: { readonly search: MenuSearch; readonly check: ReturnType<typeof useMenuCheck>; readonly full: boolean };
   readonly memberName: string;
   readonly favorite: boolean;
   readonly busy: boolean;
@@ -591,9 +642,10 @@ function HowMuchScreen(props: {
   readonly onLog: (c: Chosen) => void;
   readonly onClose: () => void;
 }) {
-  const { item, memberName } = props;
+  const { item, memberName, menu } = props;
   const { context, memberId } = useDiaryParams();
   const own = useRestrictions(context?.familyId, memberId);
+  const everyone = useMembersRestrictions(menu ? context : null);
   const food = useFood(item.kind === 'food' ? context : null, item.kind === 'food' ? item.id : '');
   // The search brings a recipe without its ingredients.
   const recipe = useRecipeHit(item.kind === 'recipe' ? context : null, item.kind === 'recipe' ? item.id : '');
@@ -632,7 +684,9 @@ function HowMuchScreen(props: {
   const adjusted = ingredientAmounts.length > 0;
   const values = dish && q !== null && adjusted ? dishValues(dish) : scale(unitValues, q ?? 0);
   // An item of "Recentes" and "Favoritos" brings no allergens: they are in the recipe or the food itself.
-  const conflict = conflictOf(item.name, food.data ?? recipe.data ?? item, own.data, memberName);
+  const marks = food.data ?? recipe.data ?? item;
+  const conflict = conflictOf(item.name, marks, own.data, memberName);
+  const reasons = menu ? everyone.flatMap((m) => conflictOf(item.name, marks, m.own, m.name).reasons) : conflict.reasons;
   const { ingredientAmounts: _before, ...plainItem } = item;
   const next = (): Chosen => ({
     ...plainItem,
@@ -647,6 +701,7 @@ function HowMuchScreen(props: {
   const [asked, setAsked] = useState(false);
   const [unread, setUnread] = useState(false);
   const askToLog = () => {
+    if (menu) return props.onLog(next());
     setUnread(false);
     setAsked(true);
     for (const read of [source, own]) if (!read.data && !read.isFetching) void read.refetch();
@@ -671,7 +726,7 @@ function HowMuchScreen(props: {
       : t.foods.measureLine(num(q ?? item.quantity, 2), measureLabel(item.measureName, q ?? item.quantity));
   const split = !adjusted && food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
   // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.
-  const recipeConflict = item.kind === 'recipe' && item.servings && conflict.allergens.length > 0 ? conflict.allergens[0]! : null;
+  const recipeConflict = !menu && item.kind === 'recipe' && item.servings && conflict.allergens.length > 0 ? conflict.allergens[0]! : null;
   const recipeRestriction = recipeConflict ? restrictionOf(recipeConflict, own.data?.restrictions ?? []) : undefined;
   const restrictionText = recipeConflict ? lower(recipeRestriction ? restrictionName(recipeRestriction) : allergenName(recipeConflict)) : '';
   const note =
@@ -695,7 +750,7 @@ function HowMuchScreen(props: {
         </svg>
       </IconButton>
       <div className="mfp-top-bar__titles">
-        <p className="mfp-top-bar__overline">{mealName(props.meal)}</p>
+        <p className="mfp-top-bar__overline">{menu ? `${mealName(props.meal)} · ${menuDay(menu.search.date)}` : mealName(props.meal)}</p>
         <h1 className="mfp-top-bar__title">{item.name}</h1>
       </div>
     </header>
@@ -703,11 +758,11 @@ function HowMuchScreen(props: {
   const dock = (
     <ActionDock>
       <div className="mfp-nutri-dock">
-        <Button variant="outline" disabled={q === null} onClick={() => props.onChoose(next())}>
+        <Button variant="outline" disabled={q === null || menu?.full} onClick={() => props.onChoose(next())}>
           {t.addFood.chooseOne}
         </Button>
-        <Button busy={props.busy || asked} disabled={q === null} onClick={askToLog}>
-          {t.nutrition.log}
+        <Button busy={props.busy || asked || !!menu?.check.reading} disabled={q === null || menu?.full} onClick={askToLog}>
+          {menu ? t.addFood.addTo(lower(mealName(props.meal))) : t.nutrition.log}
         </Button>
       </div>
     </ActionDock>
@@ -720,7 +775,9 @@ function HowMuchScreen(props: {
       topBar={topBar}
       dock={dock}
       overlays={
-        confirm ? (
+        menu ? (
+          menu.check.dialog
+        ) : confirm ? (
           <RestrictionDialog
             conflicts={[conflict]}
             total={1}
@@ -734,7 +791,7 @@ function HowMuchScreen(props: {
       }
     >
       <div className="mfp-nutri-stack">
-        {dish ? <DaySummaryCompact diary={dayWith(props.diary, values)} /> : null}
+        {dish && props.diary ? <DaySummaryCompact diary={dayWith(props.diary, values)} /> : null}
         <div className="mfp-nutri-row">
           <div>
             <p className="mfp-nutri-note mfp-nutri-note--inline">
@@ -753,7 +810,7 @@ function HowMuchScreen(props: {
           </IconButton>
         </div>
         {!recipeConflict
-          ? conflict.reasons.map((reason) => (
+          ? reasons.map((reason) => (
               <Banner key={reason} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
                 {reason}
               </Banner>
@@ -767,7 +824,7 @@ function HowMuchScreen(props: {
             <SelectField label={t.nutrition.measure} value="one" onChange={() => undefined} options={[{ value: 'one', label: measureLabel(item.measureName, 1) }]} />
           )}
         </div>
-        {dish ? <DishIngredients dish={dish} onChange={setChanged} /> : null}
+        {menu ? <p className="mfp-nutri-note">{menu.full ? t.menu.mealFull : t.addFood.startingPortion}</p> : dish ? <DishIngredients dish={dish} onChange={setChanged} /> : null}
         <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
           <div className="mfp-nutri-row">
             <p className="mfp-nutri-big" aria-live="polite">
@@ -788,7 +845,7 @@ function HowMuchScreen(props: {
           ) : null}
         </section>
         {food.data ? <FactsPanel food={food.data} note={sourceLine(food.data)} /> : null}
-        {props.error || unread ? (
+        {props.error || unread || menu?.check.unread ? (
           <Banner tone="danger" role="alert">
             {props.error ? commandErrorText(props.error) : t.common.loadError}
           </Banner>

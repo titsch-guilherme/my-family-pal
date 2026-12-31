@@ -11,6 +11,39 @@ const withReturnTo = (path: string, returnTo?: string): string => (returnTo ? `$
 /** Navigation state of an entry that takes the person to the assistant to write: it opens with the focus on the field (RN-INI-RESUMO-005). */
 export const TO_ASSISTANT_FIELD = 'assistant-field';
 
+/** A food or a recipe picked for a meal of the menu: the quantity is one serving of the plate (RN-ALI-CARDAPIO-026). */
+export interface PickedFood {
+  readonly itemKind: 'food' | 'recipe';
+  readonly itemId: string;
+  /** To show it before the menu reads the item again. */
+  readonly name: string;
+  /** Only of a food. */
+  readonly measureId?: string;
+  readonly quantity: number;
+}
+
+/** The search of foods opened for a meal of the menu (RN-ALI-CARDAPIO-027). */
+export interface FoodSearch {
+  readonly date: string;
+  readonly meal: string;
+  /** Where it goes back to, with what was picked in the navigation state (`pickedFoods`). */
+  readonly returnTo: string;
+  /** How many items still fit in the meal. */
+  readonly room: number;
+  /** "Trocar": picks one item, in the place of another. */
+  readonly swap?: boolean;
+}
+
+/** What was picked, and for which meal. */
+export interface PickedFoods extends Pick<FoodSearch, 'date' | 'meal'> {
+  readonly foods: ReadonlyArray<PickedFood>;
+}
+
+const PICKED = 'pickedFoods';
+/** Navigation state that hands the picked foods back to the screen that opened the search. */
+export const withPickedFoods = (picked: PickedFoods): Readonly<Record<string, unknown>> => ({ [PICKED]: picked });
+export const pickedFoods = (state: unknown): PickedFoods | null => (state as Readonly<Record<string, PickedFoods | undefined>> | null | undefined)?.[PICKED] ?? null;
+
 export const routes = {
   root: () => '/',
   auth: {
@@ -60,6 +93,8 @@ export const routes = {
   foods: {
     root: () => '/foods',
     food: (foodId: string) => `/foods/${seg(foodId)}`,
+    /** The search of the diary, for a meal of the menu (RF-ALI-CARDAPIO-021). */
+    forMenu: ({ date, meal, returnTo, room, swap }: FoodSearch) => `/foods/for-menu?${new URLSearchParams({ date, meal, room: String(room), ...(swap ? { swap: '1' } : {}), returnTo })}`,
   },
   recipes: {
     /** `?meal=` opens the list on a meal group (`breakfast`, `lunchAndDinner`, `snacks`): the menu guide's steps (RF-ALI-CARDAPIO-013 C02). */

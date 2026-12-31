@@ -13,6 +13,12 @@ export function commandErrorText(code: string | undefined): string | undefined {
       return t.foods.errorAdultRequired;
     case 'past-week':
       return t.menu.errorPastWeek;
+    case 'meal-full':
+      return t.menu.mealFull;
+    case 'week-full':
+      return t.menu.errorWeekFull;
+    case 'menu-too-large':
+      return t.menu.errorTooLarge;
     case 'menu-exists':
       return t.menu.errorMenuExists;
     case 'no-recipes':

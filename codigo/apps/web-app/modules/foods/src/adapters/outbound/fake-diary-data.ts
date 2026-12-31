@@ -7,6 +7,8 @@ import type {
   ActivityLevel,
   DiaryEntry,
   DietaryRestrictions,
+  FoodServing,
+  PlannedItem,
   PlannedMeal,
   QuickItem,
   TargetsHistoryItem,
@@ -577,6 +579,30 @@ export const DIARY_ENTRIES: StoredEntry[] = [
   },
 ];
 
+/** What the person ate last, in the search of the menu (prototype AdicionarAlimento, state `cardapioBusca`). */
+export const PLANNING_RECENTS: StoredEntry[] = (
+  [
+    ["alimento-arroz-integral-cozido", "Arroz integral cozido", 5, "medida-colher-de-sopa", "colheres de sopa", 150, [184.5, 4.05, 37.95, 1.5]],
+    ["receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", 1, "", "porção", 0, [620, 43, 65, 19]],
+    ["alimento-ovo-cozido", "Ovo cozido", 1, "medida-unidade", "unit", 50, [78, 6.3, 0.6, 5.3]],
+    ["alimento-salada-de-folhas", "Salada de folhas", 1, "medida-prato", "prato", 60, [12, 0.72, 2.04, 0.12]],
+  ] as const
+).map(([sourceId, name, quantity, measureId, measureName, baseAmount, [kcal, proteinG, carbsG, fatG]], i) => ({
+  entryId: `registro-recente-${i + 1}`,
+  meal: "lunch",
+  kind: baseAmount > 0 ? "food" : "recipe",
+  name,
+  quantity,
+  measureName,
+  ...(baseAmount > 0 ? { measureId, baseAmount, baseUnit: "g" as const } : {}),
+  values: { kcal, proteinG, carbsG, fatG },
+  recordedBy: "guilherme",
+  recordedAt: `2026-12-11T12:3${9 - i}:00-03:00`,
+  memberId: "guilherme",
+  date: "2026-12-11",
+  sourceId,
+}));
+
 /** Extra entries of the `acima` state (Marina past her target): lunch out, pizza, juice and ice cream. */
 export const ABOVE_TARGET_ENTRIES: StoredEntry[] = [
   {
@@ -660,6 +686,23 @@ export const PLANNED_TODAY: PlannedMeal[] = [
 
 /** Another item in the same dinner (prototype Diario, state `avisoPlanejado`). */
 export const PLANNED_SALAD: PlannedMeal = { meal: "dinner", recipeId: "receita-salada-de-grao-de-bico", recipeName: "Salada de grão-de-bico", portion: 1, kcal: 350 };
+
+const plannedFood = (itemId: string, name: string, quantity: number, kcal: number, serving: FoodServing): PlannedItem => ({ itemId, name, itemKind: "food", quantity, kcal, serving });
+/** A lunch of four foods, still ahead (Cardapio, state `semanaVarios`; RF-ALI-CARDAPIO-021 C09). */
+export const PLANNED_PLATE: PlannedMeal = {
+  meal: "lunch",
+  itemKind: "food",
+  recipeId: "alimento-arroz-integral-cozido",
+  recipeName: "Arroz integral cozido",
+  portion: 1.75,
+  kcal: 714.5,
+  items: [
+    plannedFood("alimento-arroz-integral-cozido", "Arroz integral cozido", 265, 326, { quantity: 150, measureId: "gram", measureName: "gram", baseAmount: 1, baseUnit: "g" }),
+    plannedFood("alimento-feijao-preto-cozido", "Feijão preto cozido", 1.75, 231, { quantity: 1, measureId: "medida-concha", measureName: "concha", baseAmount: 100, baseUnit: "g" }),
+    plannedFood("alimento-ovo-cozido", "Ovo cozido", 1.75, 136.5, { quantity: 1, measureId: "medida-unidade", measureName: "unit", baseAmount: 50, baseUnit: "g" }),
+    plannedFood("alimento-salada-de-folhas", "Salada de folhas", 105, 21, { quantity: 60, measureId: "gram", measureName: "gram", baseAmount: 1, baseUnit: "g" }),
+  ],
+};
 
 /** The lunch still ahead, with 80 g of rice for Guilherme instead of the 46 g of the recipe (prototype Diario, state `registrarFlexivel`). */
 export const PLANNED_LUNCH: PlannedMeal = {

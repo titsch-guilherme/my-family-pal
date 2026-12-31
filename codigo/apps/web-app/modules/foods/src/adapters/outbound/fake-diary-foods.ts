@@ -63,4 +63,28 @@ export const DIARY_FOODS: FakeFood[] = [
   food('alimento-sal', 'Sal', 'sauces-and-condiments', { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 }, [{ measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 6 }]),
   food('alimento-pimenta-do-reino', 'Pimenta-do-reino', 'sauces-and-condiments', { kcal: 251, proteinG: 10.4, carbsG: 64, fatG: 3.3 }, [{ measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 2.3 }]),
   food('alimento-paprica', 'Páprica', 'sauces-and-condiments', { kcal: 282, proteinG: 14.1, carbsG: 54, fatG: 13 }, [{ measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 2.3 }]),
+  // The lunch of four foods of the menu (Cardapio, `montarVarios` and `refeicaoVarios`): 184.5, 132, 78 and 12 kcal.
+  food('alimento-arroz-integral-cozido', 'Arroz integral cozido', 'grains-and-cereals', { kcal: 123, proteinG: 2.7, carbsG: 25.3, fatG: 1 }, []),
+  food('alimento-feijao-preto-cozido', 'Feijão preto cozido', 'legumes', { kcal: 132, proteinG: 8.9, carbsG: 23.7, fatG: 0.5 }, [
+    { measureId: 'medida-concha', kind: 'custom', name: 'concha', baseAmount: 100 },
+    { measureId: 'medida-colher-de-sopa', kind: 'custom', name: 'colher de sopa', baseAmount: 25 },
+  ], { nutrientsPer100: { fiber: 8.7 } }),
+  food('alimento-feijao-branco-cozido', 'Feijão branco cozido', 'legumes', { kcal: 139, proteinG: 9.7, carbsG: 25.1, fatG: 0.4 }, [{ measureId: 'medida-concha', kind: 'custom', name: 'concha', baseAmount: 100 }]),
+  food('alimento-ovo-cozido', 'Ovo cozido', 'eggs', { kcal: 156, proteinG: 12.6, carbsG: 1.2, fatG: 10.6 }, [{ measureId: 'medida-unidade', kind: 'unit', baseAmount: 50 }], { allergens: ['egg'] }),
+  food('alimento-salada-de-folhas', 'Salada de folhas', 'vegetables', { kcal: 20, proteinG: 1.2, carbsG: 3.4, fatG: 0.2 }, []),
+  // The warning of a meal for everyone (AdicionarAlimento, state `cardapioAviso`).
+  food('alimento-queijo-minas', 'Queijo minas', 'dairy', { kcal: 263, proteinG: 17.4, carbsG: 3.2, fatG: 20.2 }, [{ measureId: 'medida-fatia', kind: 'slice', baseAmount: 30 }], { allergens: ['milk'] }),
 ];
+
+/** The same foods as the search of the menu shows them (prototype AdicionarAlimento, states `cardapioBusca` on): rice by the spoon, salad by the plate. */
+const PLANNING: Readonly<Record<string, Partial<FakeFood>>> = {
+  'alimento-arroz-integral-cozido': { measures: [{ measureId: 'medida-colher-de-sopa', kind: 'custom', name: 'colheres de sopa', baseAmount: 150 }], defaultQuantity: 5 },
+  'alimento-feijao-preto-cozido': { nutrientsPer100: {} },
+  'alimento-feijao-carioca-cozido': {
+    per100: { kcal: 127, proteinG: 8.7, carbsG: 22.8, fatG: 0.5 },
+    nutrientsPer100: {},
+    measures: [{ measureId: 'medida-concha', kind: 'custom', name: 'concha', baseAmount: 100 }],
+  },
+  'alimento-salada-de-folhas': { measures: [{ measureId: 'medida-prato', kind: 'custom', name: 'prato', baseAmount: 60 }] },
+};
+export const asPlanning = (foods: FakeFood[]): FakeFood[] => foods.map((f) => ({ ...f, ...PLANNING[f.foodId] }));
