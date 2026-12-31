@@ -3,7 +3,7 @@ import type { PendingCommand } from '../../../domain/pending-action.ts';
 import { fitted, joined, textOf } from './labels.ts';
 import type { DescribeProposal, Proposed } from './proposals.ts';
 import { isTimed, lineOf, problemOf, type AskedExercise, type LibraryExercise } from './exercise-targets.ts';
-import { findMember, invalid, isRefusal, type Read, type Refusal } from './reads.ts';
+import { findMember, ifFound, invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import { WEEKDAYS, countOf, summaryOf, weekdayLabel } from './workouts.ts';
 
 interface AskedWorkout {
@@ -93,7 +93,10 @@ export const proposeWorkoutPlan: DescribeProposal = async (args, context, read):
   const whose = memberId === member.memberId ? undefined : await findMember(read, memberId);
   if (whose && isRefusal(whose)) return whose;
   const ids = [...new Set(workouts.flatMap(({ exercises }) => exercises.map(({ exerciseId }) => exerciseId)))];
-  const known = new Map(await Promise.all(ids.map(async (id) => [id, await readExercise(read, memberId, id)] as const)));
+  const found = await Promise.all(ids.map(async (id) => [id, await ifFound(readExercise(read, memberId, id))] as const));
+  const madeUp = found.flatMap(([id, exercise]) => (exercise ? [] : [JSON.stringify(id)]));
+  if (madeUp.length > 0) return invalid(`Not in the library: ${madeUp.join(', ')}. Use only ids that search_exercises returned, or leave these out.`);
+  const known = new Map(found.flatMap(([id, exercise]) => (exercise ? [[id, exercise] as const] : [])));
   const problem = workouts.map((workout) => problemOf(workout, known)).find(Boolean);
   if (problem) return invalid(problem);
 
