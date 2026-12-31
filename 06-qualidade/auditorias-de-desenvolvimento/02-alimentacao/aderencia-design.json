@@ -12259,8 +12259,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6043fd52d7",
-      "comparado_em": "2026-12-31T11:18:10"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:22"
     },
     {
       "arquivo": "and-cardapio-refeicao-compact-nativo.png",
@@ -12282,8 +12282,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6043fd52d7",
-      "comparado_em": "2026-12-31T11:18:11"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:24"
     },
     {
       "arquivo": "and-cardapio-refeicao-expanded-escuro-nativo.png",
@@ -12305,8 +12305,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6043fd52d7",
-      "comparado_em": "2026-12-31T11:18:13"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:25"
     },
     {
       "arquivo": "and-cardapio-refeicao-expanded-nativo.png",
@@ -12328,8 +12328,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6043fd52d7",
-      "comparado_em": "2026-12-31T11:18:14"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:27"
     },
     {
       "arquivo": "and-cardapio-refeicao-flexivel-ajustada-compact-escuro-nativo.png",
@@ -12903,8 +12903,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6043fd52d7",
-      "comparado_em": "2026-12-31T11:18:15"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:28"
     },
     {
       "arquivo": "and-cardapio-refeicao-medium-nativo.png",
@@ -12926,8 +12926,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6043fd52d7",
-      "comparado_em": "2026-12-31T11:18:17"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:29"
     },
     {
       "arquivo": "and-cardapio-semana-atendida-compact-escuro-nativo.png",
@@ -13501,8 +13501,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1b4c8a4d22",
-      "comparado_em": "2026-12-31T10:55:32"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:31"
     },
     {
       "arquivo": "and-cardapio-trocar-receita-compact-nativo.png",
@@ -13524,8 +13524,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1b4c8a4d22",
-      "comparado_em": "2026-12-31T10:55:34"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:32"
     },
     {
       "arquivo": "and-cardapio-trocar-receita-expanded-escuro-nativo.png",
@@ -13547,8 +13547,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1b4c8a4d22",
-      "comparado_em": "2026-12-31T10:55:35"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:34"
     },
     {
       "arquivo": "and-cardapio-trocar-receita-expanded-nativo.png",
@@ -13570,8 +13570,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1b4c8a4d22",
-      "comparado_em": "2026-12-31T10:55:36"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:35"
     },
     {
       "arquivo": "and-cardapio-trocar-receita-medium-escuro-nativo.png",
@@ -13593,8 +13593,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1b4c8a4d22",
-      "comparado_em": "2026-12-31T10:55:38"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:37"
     },
     {
       "arquivo": "and-cardapio-trocar-receita-medium-nativo.png",
@@ -13616,8 +13616,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1b4c8a4d22",
-      "comparado_em": "2026-12-31T10:55:39"
+      "sha": "35705e72c5",
+      "comparado_em": "2026-12-31T11:51:38"
     },
     {
       "arquivo": "and-cardapio-vazio-compact-escuro-nativo.png",
