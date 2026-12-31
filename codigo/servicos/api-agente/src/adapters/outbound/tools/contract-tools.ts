@@ -10,6 +10,7 @@ import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { askToChoose } from './ask-to-choose.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
+import { briefOf } from './brief.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { fitted, textOf } from './labels.ts';
@@ -90,7 +91,7 @@ const query =
     const outcome = await ask();
     if (outcome.state !== 'ok') return outcome;
     const view = await viewOf(services, context, { operation, params, result: outcome.result });
-    return { ...outcome, ...(view ? { shown: [view] } : {}) };
+    return { ...outcome, result: briefOf(operation, outcome.result), ...(view ? { shown: [view] } : {}) };
   };
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */

@@ -116,7 +116,7 @@ const messageOf = (message: ModelMessage): MessageParam => {
     case 'assistant':
       return { role: 'assistant', content: message.blocks.map(contentOf) };
     case 'tools':
-      return { role: 'user', content: message.answers.map(({ callId, failed, content }) => ({ type: 'tool_result', tool_use_id: callId, is_error: failed, content })) };
+      return { role: 'user', content: [...message.answers.map(({ callId, failed, content }) => ({ type: 'tool_result' as const, tool_use_id: callId, is_error: failed, content })), ...(message.note ? [{ type: 'text' as const, text: message.note }] : [])] };
   }
 };
 
