@@ -62,6 +62,7 @@ private struct NavIcon: View {
                 if let badge = item.badge {
                     Text("\(badge)")
                         .font(MfpFont.sans(10, .caption2, .bold))
+                        .dynamicTypeSize(.large)  // as the label: a larger number would cover the icon
                         .foregroundStyle(MfpColor.bgSurface)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 16, minHeight: 16)
@@ -116,7 +117,7 @@ public struct MfpTabBar: View {
                 .accessibilityLabel(item.accessibilityText)
                 .accessibilityAddTraits(look.selectedTrait ? [.isSelected, .isButton] : .isButton)
                 // Fonte grande: segurar mostra o rótulo ampliado (RF-APP-NAV-004).
-                .accessibilityShowsLargeContentViewer { Text(item.label) }
+                .accessibilityShowsLargeContentViewer { Text(item.accessibilityText) }
             }
         }
         .padding(.horizontal, 4)
@@ -172,7 +173,7 @@ public struct MfpNavRail: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.accessibilityText)
                     .accessibilityAddTraits(active ? [.isSelected, .isButton] : .isButton)
-                    .accessibilityShowsLargeContentViewer { Text(item.label) }
+                    .accessibilityShowsLargeContentViewer { Text(item.accessibilityText) }
                 if expanded && active {
                     ForEach(sections) { section in
                         Button { onSelectSection(section) } label: {
