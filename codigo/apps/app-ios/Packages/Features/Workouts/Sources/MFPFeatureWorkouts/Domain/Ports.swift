@@ -67,8 +67,8 @@ public protocol WorkoutsGateway: Sendable {
     func history(memberId: String, exerciseId: String) async throws -> [ExerciseHistoryEntry]
     // Treinos e plano
     func workouts(memberId: String) async throws -> [Workout]
-    /// Cria ou altera; devolve o id do treino (o do serviço, quando cria: DEC-050).
-    @discardableResult func saveWorkout(_ w: Workout) async throws -> String
+    /// Cria ou altera; devolve o id do treino (o do serviço, quando cria: DEC-050) e a versão em que ele ficou.
+    @discardableResult func saveWorkout(_ w: Workout) async throws -> SavedWorkout
     /// A new workout in its `placement` of the active plan; without one, or without an active plan, it is free
     /// (RN-SAU-TREINO-017). Returns the service's id.
     @discardableResult func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String
