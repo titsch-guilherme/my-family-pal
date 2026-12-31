@@ -115,6 +115,8 @@ fun MfpChip(
     leading: (@Composable () -> Unit)? = null,
     /** For a text that no one can shorten, as an option of the assistant: the chip grows instead of cutting it. */
     wraps: Boolean = false,
+    /** Does something at the touch, with nothing to mark: a button for the screen reader. */
+    action: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val shape = CircleShape
@@ -141,13 +143,13 @@ fun MfpChip(
             .then(if (enabled) Modifier.border(1.5.dp, border, shape) else Modifier.dashedRounded(c.borderStrong, 20.dp))
             .then(
                 // A suggestion is said as it is touched: a button, with nothing to mark.
-                if (onClick != null && suggestion) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+                if (onClick != null && (suggestion || action)) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 else if (onClick != null) Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
                 else Modifier.semantics { if (selected) stateDescription = "selecionado" },
             )
             // mfp-chip: 16 of padding inside the 1.5 border (border-box), so 17.5 from the outer edge.
             .padding(horizontal = 17.5.dp, vertical = if (wraps) 8.dp else 0.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = if (action) Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally) else Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading?.invoke()
@@ -642,6 +644,8 @@ fun MfpRestTimer(
     takesReaderFocus: Boolean = false,
     /** With [done]: false when the end was already announced and the panel only changed its form. */
     announces: Boolean = true,
+    /** Inside the panel of the assistant (mfp-workout-coach): no shadow, and closer together. */
+    inPanel: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val bg = if (done) c.successBg else c.bgBrand
@@ -677,20 +681,20 @@ fun MfpRestTimer(
     }
     Column(
         modifier.fillMaxWidth()
-            .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
+            .then(if (inPanel) Modifier else Modifier.shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18)))
             .background(bg, shape)
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
+            .padding(if (inPanel) 12.dp else 16.dp)
             .then(announce),
-        verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 12.dp),
+        verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else if (inPanel) 8.dp else 12.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus)
+        Row(horizontalArrangement = Arrangement.spacedBy(if (inPanel) 8.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus, tight = inPanel)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(label.uppercase(), color = fg.copy(alpha = 0.85f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
                 Text(time, color = if (paused) fg.copy(alpha = 0.7f) else fg, textAlign = TextAlign.Center, modifier = if (done) Modifier else Modifier.lineBox(50.4.sp), style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = 50.4.sp, fontFeatureSettings = "tnum"))
                 if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = 2.dp))
             }
-            if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(plusText, plusLabel, fg, onPlus)
+            if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(plusText, plusLabel, fg, onPlus, tight = inPanel)
         }
         if (!done) Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(fg.copy(alpha = 0.25f))) {
             Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(4.dp).background(fg))
@@ -726,10 +730,10 @@ private fun RestAction(text: String, icon: ImageVector?, color: Color, onClick: 
 }
 
 @Composable
-private fun RestAdjust(text: String, label: String, color: Color, onClick: () -> Unit, minHeight: Dp = 48.dp) {
+private fun RestAdjust(text: String, label: String, color: Color, onClick: () -> Unit, minHeight: Dp = 48.dp, tight: Boolean = false) {
     Box(
-        Modifier.widthIn(min = 64.dp).heightIn(min = minHeight).clip(CircleShape).border(1.5.dp, color, CircleShape)
-            .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label }.padding(horizontal = 12.dp),
+        Modifier.widthIn(min = if (tight) 60.dp else 64.dp).heightIn(min = minHeight).clip(CircleShape).border(1.5.dp, color, CircleShape)
+            .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label }.padding(horizontal = if (tight) 8.dp else 12.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold), modifier = Modifier.clearAndSetSemantics {}) }
 }

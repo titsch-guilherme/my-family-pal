@@ -125,7 +125,7 @@ class SessionUseCases(
      * plan or any other workout. With a session already open, nothing starts. The history is not waited for: each
      * exercise receives it with [withHistory].
      */
-    suspend fun start(memberId: String, workoutId: String?): MfpResult<StartResult> {
+    suspend fun start(memberId: String, workoutId: String?, sessionId: String = ids.newId()): MfpResult<StartResult> {
         drafts.get(memberId)?.let { return MfpResult.Success(StartResult.AlreadyOpen(it)) }
         val viewer = when (val v = members.viewer()) {
             is MfpResult.Success -> v.value
@@ -138,7 +138,7 @@ class SessionUseCases(
             }
         }
         val session = SessionRules.start(
-            id = ids.newId(), memberId = memberId, loggedBy = viewer.memberId, workoutId = workout?.id,
+            id = sessionId, memberId = memberId, loggedBy = viewer.memberId, workoutId = workout?.id,
             workoutName = workout?.name.orEmpty(), exercises = workout?.exercises.orEmpty(), history = emptyMap(), now = now(),
             member = viewer.member(memberId)?.let { SessionMember(it.name, it.tone, it.dependent) },
             workoutVersion = workout?.version,
@@ -369,6 +369,14 @@ class SessionUseCases(
     suspend fun cancelTimer(s: WorkoutSession) = update(s) { SetTimers.cancel(it, now()) }
     suspend fun goTo(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.goTo(it, exercise, now()) }
     suspend fun skip(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.skip(it, exercise, now()) }
+    suspend fun unskip(s: WorkoutSession, itemId: String) = update(s) { SessionRules.unskip(it, itemId, now()) }
+
+    /** A set said in the conversation with the assistant, and its "Desfazer" (RF-IA-TREINO-003). */
+    suspend fun logSaid(s: WorkoutSession, exercise: Int, set: Int, said: SessionSet) = update(s) { SessionRules.logSaid(it, exercise, set, said, now(), knownHistory(s, exercise)) }
+    suspend fun undoSaid(s: WorkoutSession, itemId: String, set: Int, before: SessionSet?) = update(s) { session ->
+        val known = session.exercises.indexOfFirst { it.item.id == itemId }.takeIf { it >= 0 }?.let { knownHistory(session, it) }
+        SessionRules.undoSaid(session, itemId, set, before, now(), known)
+    }
     suspend fun exerciseNote(s: WorkoutSession, exercise: Int, note: String) = update(s) { SessionRules.exerciseNote(it, exercise, note, now()) }
     suspend fun sessionNote(s: WorkoutSession, note: String) = update(s) { SessionRules.sessionNote(it, note) }
 
