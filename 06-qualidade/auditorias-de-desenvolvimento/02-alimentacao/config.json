@@ -927,30 +927,6 @@
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
     {
-      "arquivo": "ios-diario-futuro-expanded-nativo.png",
-      "decisao": "DEC-2135",
-      "tela": "Diario",
-      "estado": "futuro",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "ebfcd19549e7b9ee",
-      "aderencia": 0.9482,
-      "regioes": [],
-      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\""
-    },
-    {
-      "arquivo": "ios-diario-trocar-item-expanded-nativo.png",
-      "decisao": "DEC-2133",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "586985585eccc725",
-      "aderencia": 0.9451,
-      "regioes": [],
-      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\""
-    },
-    {
       "arquivo": "ios-meta-nutricional-remover-compact-nativo.png",
       "decisao": "DEC-1981",
       "tela": "MetaNutricional",

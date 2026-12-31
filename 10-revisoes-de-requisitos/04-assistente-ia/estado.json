@@ -230,6 +230,20 @@
           "hash": "5bfb5b16a5edf8e2",
           "hash_anterior": "f295d15736b2198d",
           "feedback": "correção mecânica (DEC-2544 e cartão do Guilherme de 2026-12-30: textos aprovados; muda só o destino do Android); DIV-2472, DIV-2475"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone",
+          "divergencias": [
+            "DIV-1993"
+          ],
+          "hash": "6d2d737e92d963e9",
+          "hash_anterior": "5bfb5b16a5edf8e2",
+          "feedback": "correção mecânica (DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone); DIV-1993"
         }
       ],
       "decisao": "aprovado",
@@ -237,7 +251,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5bfb5b16a5edf8e2"
+      "hash": "6d2d737e92d963e9"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

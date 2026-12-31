@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
@@ -70,7 +71,16 @@ fun Modifier.mfpFixedPart(part: MfpFixedPart): Modifier {
     val room = LocalMfpTypingRoom.current ?: return this
     val self = remember { Any() }
     DisposableEffect(room, part) { onDispose { room.heights(part).remove(self) } }
-    return onSizeChanged { room.heights(part)[self] = it.height }
+    return layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        // With no room left, the part measures what the others left it, down to zero, and would seem to fit: its height
+        // stays the last one it had with room, which sends the action to the end, where it is measured whole again.
+        val squeezed = constraints.hasBoundedHeight && placeable.height >= constraints.maxHeight
+        val heights = room.heights(part)
+        val known = Snapshot.withoutReadObservation { heights[self] }
+        if (known == null || !squeezed && known != placeable.height) heights[self] = placeable.height
+        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
 }
 
 /**
