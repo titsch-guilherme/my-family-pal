@@ -500,21 +500,25 @@ fun MfpWidgetMembers(members: List<MfpWidgetMember>, onClick: (MfpWidgetMember) 
 /** [state] is written, and [done] only adds the colour. */
 data class MfpWidgetListItem(val id: String, val name: String, val tone: Int, val state: String, val done: Boolean = false)
 
-/** Short list, one pill per member. */
+/** Short list, one pill per member. With an accessibility font a state that does not fit beside the name goes below it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MfpWidgetList(items: List<MfpWidgetListItem>, modifier: Modifier = Modifier) {
     val c = MfpTheme.colors
+    val large = LocalWidgetLook.current.large
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         items.forEach { item ->
+            val texts: @Composable () -> Unit = {
+                Text(item.name, style = widgetSans(12f, 1.3f), color = c.textPrimary)
+                Text(item.state, style = widgetSans(12f, 1.3f, if (item.done) FontWeight.Medium else FontWeight.Normal), color = if (item.done) c.successFg else c.textSecondary)
+            }
             Row(
-                Modifier.background(c.bgSubtle, CircleShape).padding(start = 2.dp, top = 2.dp, end = 8.dp, bottom = 2.dp),
+                Modifier.background(c.bgSubtle, if (large) RoundedCornerShape(18.dp) else CircleShape).padding(start = 2.dp, top = 2.dp, end = 8.dp, bottom = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 MfpMiniAvatar(item.name, item.tone)
-                Text(item.name, style = widgetSans(12f, 1.3f), color = c.textPrimary)
-                Text(item.state, style = widgetSans(12f, 1.3f, if (item.done) FontWeight.Medium else FontWeight.Normal), color = if (item.done) c.successFg else c.textSecondary)
+                if (large) FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) { texts() } else texts()
             }
         }
     }

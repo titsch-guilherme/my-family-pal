@@ -51,6 +51,12 @@ Cenário: Filtros recolhidos (pedido de 2026-12-15, EXR-01)
   E tocar nele abre os grupos musculares e os equipamentos
   E, fechados, só os filtros escolhidos aparecem abaixo da busca, cada um como um Chip com "×" para tirá-lo
   E o botão mostra quantos filtros estão ativos, como em "Filtros, 2 ativos"
+
+Cenário: Buscar com o celular deitado
+  Dado o celular deitado, com o teclado aberto na busca
+  Quando o usuário digita "remada"
+  Então o primeiro resultado aparece inteiro logo abaixo do campo
+  E o título, "Filtros" e "Criar exercício da família" voltam quando o teclado fecha
 ```
 
 **Casos de teste**
@@ -64,6 +70,7 @@ Cenário: Filtros recolhidos (pedido de 2026-12-15, EXR-01)
 | C05 Escolher vários para o treino | — | and, ios, web | — | and, ios, web |
 | C06 Buscar com erro de digitação | sau | and, ios, web | — | — |
 | C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | — | and, ios, web | and, ios, web | and, ios, web |
+| C08 Buscar com o celular deitado | — | and, ios | and, ios | — |
 
 ### RF-SAU-EXERCICIO-002 — Ver exercício
 

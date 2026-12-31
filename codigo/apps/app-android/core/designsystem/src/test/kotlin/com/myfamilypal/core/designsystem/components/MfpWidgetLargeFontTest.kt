@@ -100,6 +100,26 @@ class MfpWidgetLargeFontTest {
     fun `RF-INI-PAINEL-001 fonte em 200% no celular mais estreito`() = panel(288.dp).also { oneWidgetPerRow(288.dp) }
 
     @Test
+    @Config(fontScale = 2f)
+    fun `RF-INI-PAINEL-001 fonte em 200% - a situação do treino que não cabe ao lado do nome desce inteira`() {
+        compose.setContent {
+            MfpTheme {
+                Box(Modifier.requiredWidth(288.dp)) {
+                    MfpWidgetGrid {
+                        MfpWidget(MfpWidgetFormat.Rect) {
+                            MfpWidgetList(listOf(MfpWidgetListItem("g", "Guilherme", 0, "em andamento"), MfpWidgetListItem("l", "Lia", 1, "folga")))
+                        }
+                    }
+                }
+            }
+        }
+        listOf("Guilherme", "em andamento", "Lia", "folga").forEach(::whole)
+        fun bounds(of: String) = text(of).getUnclippedBoundsInRoot()
+        assertTrue("the state is below the name", bounds("em andamento").top >= bounds("Guilherme").bottom)
+        assertEquals("a state that fits stays beside the name", bounds("Lia").top, bounds("folga").top)
+    }
+
+    @Test
     @Config(fontScale = 1.5f)
     fun `RF-INI-PAINEL-001 a primeira fonte de acessibilidade, numa área larga`() = panel(1040.dp).also { oneWidgetPerRow(1040.dp) }
 

@@ -87,6 +87,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E17 | passou |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/23-planejado-no-diario-e-metas.spec.mjs` | dev | E18 | passou |
+| C08 Prato que saiu do catálogo | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Prato que saiu do catálogo | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Prato que saiu do catálogo | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 

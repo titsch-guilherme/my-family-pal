@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXECUCAO-008
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-31
 ---
 
@@ -103,6 +103,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 O treino mudou durante a sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E39 | passou |
 | C07 O treino mudou durante a sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E39 | passou |
 | C07 O treino mudou durante a sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E44 | passou |
+| C08 Uma linha para cada mudança | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Uma linha para cada mudança | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Uma linha para cada mudança | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 

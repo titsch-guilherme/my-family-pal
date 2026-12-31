@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-31-r55",
+  "gerado_em": "2026-12-31T04:37:23",
+  "exportado_em": "2026-12-31T13:29:48Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem no chat do projeto em 2026-12-31 13:29 UTC (\"Pode aprovar os 3\"), em resposta à pergunta do coordenador \"Posso registrar as três como aprovadas, ou você quer mudar alguma?\", que resumia as 20 decisões das rodadas r42 do 03, r37 do 02 e r55 do 05 com o link das três páginas e recomendava aprovar todas. O preenchimento deste arquivo é da thread \"Fechar o web e o serviço da Saúde\".",
+  "itens": {
+    "PQ:BKO-P-27": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b0ee5a65f9770e3",
+      "tipo": "PQ",
+      "id": "BKO-P-27",
+      "titulo": "A linha do tempo da família mostra quando alguém **descarta o cardápio da semana**?"
+    },
+    "RF:RF-BKO-VISAO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e2f25240020fac63",
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-006",
+      "titulo": "Linha do tempo da conta e da família"
+    }
+  }
+}
