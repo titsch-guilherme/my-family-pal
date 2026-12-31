@@ -95,4 +95,31 @@ class MfpLargeFontDetailsTest {
         assertFalse("the line is cut", text("G").layout().didOverflowHeight)
         assertEquals("the center of the circle", 28f, ((b.top + b.bottom) / 2).value, 0.6f)
     }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun `(RNF-USAB-005) fonte em 200% - a inicial não passa da borda do círculo, também no filtro de pessoas`() {
+        compose.setContent {
+            MfpTheme {
+                Column(Modifier.padding(16.dp)) {
+                    MfpMiniAvatar("Marina", 2)
+                    MfpAvatar("William", diameter = 40.dp)
+                }
+            }
+        }
+        listOf("M" to 16.dp..38.dp, "W" to 38.dp..78.dp).forEach { (letter, circle) ->
+            val b = text(letter).getUnclippedBoundsInRoot()
+            assertFalse("$letter is cut", text(letter).layout().didOverflowHeight)
+            assertTrue("$letter is ${b.right - b.left} wide", b.right - b.left <= (circle.endInclusive - circle.start) * 0.85f)
+            assertEquals("the center of the circle", ((circle.start + circle.endInclusive) / 2).value, ((b.top + b.bottom) / 2).value, 0.6f)
+        }
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun `(RNF-USAB-005) fonte em 200% - um pedaço da próxima aba mostra que há mais`() {
+        showSections(2)
+        assertTrue("the current one is whole", text("Receitas").getUnclippedBoundsInRoot().right <= 374.dp)
+        assertTrue("and the next one shows", text("Alimentos").getUnclippedBoundsInRoot().left <= 356.dp)
+    }
 }
