@@ -1998,7 +1998,8 @@
       ],
       "descricao": "Várias mudanças: uma linha para cada",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "workouts/session/summary?state=variasMudancas",
@@ -2486,7 +2487,8 @@
       ],
       "descricao": "Objetivo arquivado: aviso",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "goals?state=arquivado",
