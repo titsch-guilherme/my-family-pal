@@ -182,6 +182,14 @@ describe('over the real services', () => {
       const refused = await using('cup');
       expect(refused).toMatchObject({ isError: true });
       expect(JSON.stringify(refused)).toContain('colherinha');
+      // Editing takes the same.
+      const foodId = idOf(await call(guilherme, 'create_composite_food', latte));
+      const editing = (measureId: string) => call(guilherme, 'update_composite_food', { foodId, ingredients: [line(sugar, measureId, 3)] });
+      expect(await editing('colherinha')).toMatchObject({ kind: 'done' });
+      expect((await detail(foodId)).composition.servingAmount).toBe(15);
+      const refusedEdit = await editing('cup');
+      expect(refusedEdit).toMatchObject({ isError: true });
+      expect(JSON.stringify(refusedEdit)).toContain('colherinha');
       expect(await call(guilherme, 'create_composite_food', { ...latte, ingredients: [line('made-up', 'gram', 2)] })).toMatchObject({ isError: true });
     });
 

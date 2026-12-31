@@ -3,7 +3,7 @@ id: FL-ALI-CARDAPIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, api-agente]
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 ---
 
 # fluxos — cardapio-semanal
@@ -35,17 +35,18 @@ atualizado: 2026-12-27
 ### FL-ALI-CARDAPIO-02 — Revisar, ajustar e aprovar
 
 - Ator principal: membro adulto.
-- Requisitos: RF-ALI-CARDAPIO-001, -003, -004, -005.
+- Requisitos: RF-ALI-CARDAPIO-001, -003, -004, -005, -021.
 - Pré-condições: cardápio em Rascunho (protótipo `Cardapio.dc.html`).
 
 **Caminho feliz**
 1. Navega pelos dias (Seg a Dom) e vê refeições, porções e "Metas atendidas no dia".
-2. Em uma refeição, escolhe outra receita; o app recalcula porções e cobertura.
+2. Em uma refeição, toca em "Trocar" ou "Adicionar item", escolhe na mesma busca do Diário (`RN-ALI-CARDAPIO-027`) e o app recalcula porções e cobertura.
 3. Satisfeito, toca em "Aprovar cardápio da semana"; o estado vai para Aprovado.
 
 **Caminhos alternativos**
 - A1 — no passo 2, em "Ajustar refeição", escolhe a pessoa e muda a porção ou os ingredientes flexíveis pela barra, vendo o dia dela mudar (`RF-ALI-CARDAPIO-015`): fica marcada como manual; cobertura recalculada.
 - A2 — no passo 2, escolhe receita de categoria incompatível: aviso e confirmação.
+- A4 — no passo 2, numa refeição com vários itens, muda a barra de um item, a do prato inteiro, ou tira um item (`RF-ALI-CARDAPIO-021`).
 - A3 — o cardápio já é Aprovado: os ajustes valem e são registrados.
 
 **Erros**
@@ -73,20 +74,21 @@ Removido em 2026-12-12 (revisão r02 do módulo 02): o fluxo dependia do assiste
 ### FL-ALI-CARDAPIO-05 — Montar o cardápio passo a passo
 
 - Ator principal: membro adulto.
-- Requisitos: RF-ALI-CARDAPIO-016, -017, -003, -006, -010; RF-ALI-RESTRICAO-004.
+- Requisitos: RF-ALI-CARDAPIO-016, -017, -021, -003, -006, -010; RF-ALI-RESTRICAO-004.
 - Pré-condições: o catálogo tem receitas elegíveis; com conexão.
 - Gatilho: toca em "Montar passo a passo" na semana vazia, no guia ou na folha "Gerar cardápio" de uma semana que já tem cardápio.
 
 **Caminho feliz**
 1. Confere a semana e marca as refeições que quer planejar.
 2. O app abre a segunda-feira com as sugestões do café da manhã.
-3. Escolhe uma sugestão; o app calcula as quantidades de cada membro, atualiza a cobertura do dia e abre a próxima refeição.
+3. Escolhe uma sugestão, ou um ou mais itens em "Buscar alimento ou receita"; o app calcula as quantidades de cada membro, atualiza a cobertura do dia e abre a próxima refeição.
 4. Com o dia pronto, toca em "Próximo dia"; repete até domingo.
 5. No resumo, confere a cobertura de cada um por dia e toca em "Criar cardápio".
 6. O cardápio abre em **Rascunho**, para ajustar e aprovar (`FL-ALI-CARDAPIO-02`).
 
 **Caminhos alternativos**
-- A1 — no passo 3, nenhuma sugestão serve: "Ver todas" abre o catálogo da família com busca, com os avisos de restrição.
+- A1 — no passo 3, nenhuma sugestão serve: "Buscar alimento ou receita" abre a mesma busca do Diário (`RN-ALI-CARDAPIO-027`). A pessoa escolhe até 10 itens, confere o aviso de restrição, se houver, e volta com a refeição pronta.
+- A9 — no passo 3, "Adicionar item" junta outros itens a uma refeição já escolhida, e o × tira um deles (`RF-ALI-CARDAPIO-021`).
 - A2 — no passo 3, "Repetir em outros dias" leva a escolha para os dias marcados.
 - A3 — no passo 3, "Não planejar" deixa a refeição fora do dia.
 - A4 — em qualquer passo, "Completar com o app" escolhe o que falta e vai ao passo 5.
@@ -106,14 +108,14 @@ Removido em 2026-12-12 (revisão r02 do módulo 02): o fluxo dependia do assiste
 ### FL-ALI-CARDAPIO-06 — Limpar um dia ou descartar o cardápio
 
 - Ator principal: membro adulto.
-- Requisitos: RF-ALI-CARDAPIO-019, -020, -004.
+- Requisitos: RF-ALI-CARDAPIO-019, -020, -004, -021.
 - Pré-condições: a semana atual ou uma futura tem cardápio, em Rascunho ou Aprovado; com conexão.
 - Gatilho: "Mais ações" no topo do Cardápio.
 
 **Caminho feliz**
 1. Toca em "Limpar <dia>", com o dia aberto na tela.
 2. Lê quantas refeições saem e confirma em "Limpar o dia".
-3. O dia fica sem refeições; em cada uma, "Escolher" abre a escolha de receita ou alimento.
+3. O dia fica sem refeições; em cada uma, "Escolher" abre a mesma busca do Diário, para um ou mais itens (`RN-ALI-CARDAPIO-027`).
 
 **Caminhos alternativos**
 - A1 — no passo 1, toca em "Descartar o cardápio" e confirma: a semana volta a ficar sem cardápio, com "Montar passo a passo", "Gerar cardápio" e "Repetir uma semana".
