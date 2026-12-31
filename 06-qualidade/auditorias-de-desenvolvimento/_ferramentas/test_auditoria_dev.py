@@ -1572,6 +1572,19 @@ class TestesExecutarTest(unittest.TestCase):
         self.lose_the_device(['<testcase name="b"/>'], jornadas="02-b", antes='<testcase name="a"><failure/></testcase>')
         self.assertEqual(self.falharam, [])
 
+    def test_requested_journeys_that_did_not_run_end_with_error(self):
+        """The list has a journey of the other platform, or the machine has no Maestro: nothing runs, and it cannot look like a pass."""
+        suite = {"componente": "app-ios", "nome": "e2e", "pasta": ".", "comando": "exit 0", "requer": ["maestro"]}
+        for jornadas, tem_maestro, motivo in (("01-a,02-android", True, "Nenhuma suíte"), ("01-a", False, "app-ios/e2e")):
+            with self.subTest(jornadas), tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                    mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                    mock.patch.object(ad, "jornadas_da_suite", return_value={"01-a": "a"}), \
+                    mock.patch.object(ad, "disponivel", return_value=tem_maestro), \
+                    mock.patch.object(ad, "config", return_value={"suites": [suite]}), mock.patch("builtins.print"):
+                with self.assertRaises(SystemExit) as e:
+                    ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes="app-ios/e2e", jornadas=jornadas))
+                self.assertIn(motivo, str(e.exception.code))
+
     def test_a_partial_run_that_is_interrupted_leaves_the_previous_result(self):
         with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
                 mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
