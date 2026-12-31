@@ -36,7 +36,10 @@ describe('RF-LND-IDIOMA-001 páginas nos dois idiomas', () => {
 
   it('[RF-LND-IDIOMA-001] Páginas nos dois idiomas: no convite, o aviso de cookies e o título da aba seguem o idioma da página (DIV-184)', async () => {
     stubNavigator({ languages: ['pt-BR', 'pt'] });
-    await renderSite('/invite/abc');
+    const onPageView = vi.fn();
+    await renderSite('/invite/abc', { onPageView });
+    // The language is known after the load, and it is still one visit.
+    expect(onPageView).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('heading', { name: 'Este convite não está mais disponível' })).toBeTruthy();
     expect(screen.getByText('Cookies e análise de uso')).toBeTruthy();
     expect(screen.queryByText('Cookies and usage analytics')).toBeNull();
