@@ -65,8 +65,9 @@ class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlan
 
     /** Restrictions of every member; one that fails to load is left out, and said to be. The members come empty when their list fails. */
     suspend fun restrictions(ctx: MenuContext): TableRestrictions = coroutineScope {
-        val all = ctx.members.map { async { gateway.getRestrictions(ctx.familyId, it.memberId) } }.awaitAll()
-        TableRestrictions(all.mapNotNull { (it as? MfpResult.Success)?.value }, everyone = all.isNotEmpty() && all.none { it is MfpResult.Failure })
+        val all = ctx.members.map { async { it to gateway.getRestrictions(ctx.familyId, it.memberId) } }.awaitAll()
+        val (failed, answered) = all.partition { (_, read) -> read is MfpResult.Failure }
+        TableRestrictions(answered.mapNotNull { (_, read) -> (read as? MfpResult.Success)?.value }, unread = failed.map { (member) -> member }, everyone = all.isNotEmpty() && failed.isEmpty())
     }
 
     /** Null when someone's could not be read: what is said about the whole table needs them all (DIV-2581, DIV-2582). */

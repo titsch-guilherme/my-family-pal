@@ -37,6 +37,7 @@ import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FoodRules
@@ -113,7 +114,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         val food = c.food
         val res = LocalContext.current.resources
         Note(stringResource(R.string.foods_measures_of, food.name))
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
         val listLabel = stringResource(R.string.foods_measures)
         MfpList(Modifier.semantics { contentDescription = listLabel }) {
             food.measures.forEach { m ->
@@ -175,7 +176,7 @@ fun FoodAllergensRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
         },
     ) { c, error ->
         Note(stringResource(R.string.foods_allergens_hint, c.food.name))
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
         // Fieldsets of the prototype: group label, then the 44 dp boxes 12 dp apart (56 dp a row).
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             NutriGroup(stringResource(R.string.foods_contains_heading))
@@ -219,7 +220,7 @@ fun FoodMenuMealsRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
         baseAllowed = true,
     ) { c, error ->
         Note(stringResource(R.string.foods_menu_meals_hint, c.food.name))
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
         NutriGroup(stringResource(R.string.foods_menu_meals))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             MenuMealGroup.entries.forEach { g ->

@@ -147,8 +147,11 @@ data class RecipeInfo(
 
 data class MemberRestrictions(val memberId: String, val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
 
-/** The restrictions that could be read; without [everyone], who is missing is not known to have none (DIV-2582). */
-data class TableRestrictions(val read: List<MemberRestrictions>, val everyone: Boolean)
+/**
+ * The restrictions that could be read, and the members whose could not: who is missing is not known to have none
+ * (RN-ALI-RESTRICAO-006). Without the list of members nobody was read, and there is no one to name.
+ */
+data class TableRestrictions(val read: List<MemberRestrictions>, val unread: List<Member>, val everyone: Boolean)
 
 data class Slot(val date: LocalDate, val meal: Meal)
 
@@ -267,9 +270,6 @@ object MenuRules {
             is Conflict.Diet -> "diet:$diet"
             is Conflict.Unnamed -> code
         }
-
-    /** What the dish has, without saying whose: the names of some would leave somebody out (DIV-2582). */
-    fun unnamed(conflicts: List<Conflict>): List<Conflict> = conflicts.map { Conflict.Unnamed(it.asCode) }.distinct()
 
     /**
      * What to ask about before a dish goes into a meal (RF-ALI-RESTRICAO-004 C04). The service already says in the list that it

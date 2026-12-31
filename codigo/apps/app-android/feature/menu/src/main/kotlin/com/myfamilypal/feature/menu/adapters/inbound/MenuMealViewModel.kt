@@ -15,6 +15,7 @@ import com.myfamilypal.feature.menu.domain.MealAdjust
 import com.myfamilypal.feature.menu.domain.MealChange
 import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.TableRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
@@ -60,6 +61,9 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         /** Allergens and diets of the dishes read, by id. */
         val infos: Map<String, RecipeInfo> = emptyMap(),
         val restrictions: List<MemberRestrictions> = emptyList(),
+        /** Whose restrictions could not be read: the warnings on screen are not all there is (RF-ALI-RESTRICAO-004 C05). */
+        val unread: List<Member> = emptyList(),
+        val readingRestrictions: Boolean = false,
         /** By member, once it was read; null without a target. */
         val targets: Map<String, MacroTargets?> = emptyMap(),
     ) {
@@ -114,8 +118,11 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     /** A meal of the menu without a dish: the one chosen goes into it, with the amounts of each member (RF-ALI-CARDAPIO-019 C03). */
     data class Empty(val context: MenuContext, val menuId: String, val slot: Slot, val restrictions: List<MemberRestrictions> = emptyList())
 
-    /** A dish that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04). */
-    data class Confirm(val dish: Dish, val otherMeals: List<Meal>?, val conflicts: List<MenuRules.Conflict>)
+    /**
+     * A dish that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04); always,
+     * with a member of [unread], whose restrictions could not be read (C06).
+     */
+    data class Confirm(val dish: Dish, val otherMeals: List<Meal>?, val conflicts: List<MenuRules.Conflict>, val unread: List<Member> = emptyList())
 
     private val _state = MutableStateFlow<Load<State?>>(Load.Loading)
 
@@ -128,7 +135,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private val _dishes = MutableStateFlow<Load<List<Dish>>>(Load.Loading)
     val dishes: StateFlow<Load<List<Dish>>> = _dishes.asStateFlow()
     private var restrictionsRead: Job? = null
-    private var everyoneRead = false
+    private var table: TableRestrictions? = null
 
     /** The dish picked that still waits for the restrictions: what the person does next takes its place. */
     private var picking: Job? = null
@@ -194,11 +201,17 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private fun readRestrictions(ctx: MenuContext) {
         restrictionsRead?.cancel()
         restrictionsRead = viewModelScope.launch {
-            val (restrictions, everyone) = useCases.restrictions(ctx)
-            everyoneRead = everyone
-            change { it.copy(restrictions = restrictions) }
-            _empty.update { it?.copy(restrictions = restrictions) }
+            change { it.copy(readingRestrictions = true) }
+            val now = useCases.restrictions(ctx)
+            table = now
+            change { it.copy(restrictions = now.read, unread = now.unread, readingRestrictions = false) }
+            _empty.update { it?.copy(restrictions = now.read) }
         }
+    }
+
+    /** "Tentar de novo" of the restrictions that could not be read: the meal and what was adjusted in it stay. */
+    fun retryRestrictions() {
+        current()?.let { readRestrictions(it.context) }
     }
 
     /** A target that did not load is as one not read yet: the day shows only its total. */
@@ -252,11 +265,12 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             restrictionsRead?.join()
             val ctx = current()?.context ?: _empty.value?.context ?: return@launch
             // Someone whose restrictions failed to load is not someone without any: they are read again and, if they fail again,
-            // the list of now says what the dish has, whoever it matters to (DIV-2582).
-            if (!everyoneRead) {
+            // the question says who was not read, with what the list of now says the dish has (RF-ALI-RESTRICAO-004 C06).
+            if (table?.everyone != true) {
                 readRestrictions(ctx)
                 restrictionsRead?.join()
             }
+            val everyoneRead = table?.everyone == true
             val list = if (everyoneRead) null else (useCases.dishes(ctx) as? MfpResult.Success)?.value
             val dish = list?.firstOrNull { it.recipeId == picked.recipeId } ?: picked
             val s = current()
@@ -269,8 +283,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             val info = if (dish.warnings.isEmpty() && !restricted) null else (useCases.dish(ctx, dish) as? MfpResult.Success)?.value
             val other = dish.meals.takeIf { it.isNotEmpty() && !dish.serves(meal) }
             val conflicts = MenuRules.conflicts(dish, info, restrictions, MenuFormat::restrictionFor)
-                .let { if (everyoneRead) it else MenuRules.unnamed(it) }
-            if (other != null || conflicts.isNotEmpty()) _confirm.value = Confirm(dish, other, conflicts) else use(dish)
+            if (other != null || conflicts.isNotEmpty() || !everyoneRead) _confirm.value = Confirm(dish, other, conflicts, table?.unread.orEmpty()) else use(dish)
         }
     }
 

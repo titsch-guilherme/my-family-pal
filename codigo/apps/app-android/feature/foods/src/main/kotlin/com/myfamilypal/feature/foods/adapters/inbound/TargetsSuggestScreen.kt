@@ -30,6 +30,7 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.SuggestedTarget
@@ -111,7 +112,7 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
             } else if (calculating && result == null) {
                 FoodsLoading()
             }
-            error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+            error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
         }
     }
 }

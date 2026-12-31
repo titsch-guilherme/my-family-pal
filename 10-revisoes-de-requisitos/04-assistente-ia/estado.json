@@ -330,6 +330,36 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)",
+          "divergencias": [
+            "DIV-2473",
+            "DIV-2582"
+          ],
+          "hash": "8dd0c647279103c2",
+          "hash_anterior": "fd21715d813ca483",
+          "feedback": "correção mecânica (DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)); DIV-2473, DIV-2582"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)",
+          "divergencias": [
+            "DIV-2473",
+            "DIV-2582"
+          ],
+          "hash": "61587aaa0a2c99c8",
+          "hash_anterior": "68232780cbc5cceb",
+          "feedback": "correção mecânica (DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)); DIV-2473, DIV-2582"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02",
           "divergencias": [
             "DIV-2721"
@@ -337,6 +367,20 @@
           "hash": "00da7490964c6493",
           "hash_anterior": "68232780cbc5cceb",
           "feedback": "correção mecânica (DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02); DIV-2721"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos dos PRs 1114 e 1117 juntos; cada texto mudou de um lado só",
+          "divergencias": [
+            "DIV-2721"
+          ],
+          "hash": "00a4755be4799870",
+          "hash_anterior": "61587aaa0a2c99c8",
+          "feedback": "correção mecânica (DEC-054: textos dos PRs 1114 e 1117 juntos; cada texto mudou de um lado só); DIV-2721"
         }
       ],
       "decisao": "aprovado",
@@ -344,7 +388,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "00da7490964c6493"
+      "hash": "00a4755be4799870"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

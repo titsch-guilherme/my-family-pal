@@ -87,7 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E22 | passou |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/23-planejado-no-diario-e-metas.spec.mjs` | dev | E18 | passou |
-| C08 Prato que saiu do catálogo | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Prato que saiu do catálogo | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E26 | passou |
 | C08 Prato que saiu do catálogo | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C08 Prato que saiu do catálogo | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E22 | passou |
 | C08 Prato que saiu do catálogo | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/21-receita-em-uso.spec.mjs` | dev | E23 | passou |
@@ -123,6 +123,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-31 | `9e3fa1a7b3` | dev | passou | [PR 1116](https://github.com/titsch-guilherme/my-family-pal/pull/1116); site e API de dev (entrega `be40f0c5ab`): jornada web `21-receita-em-uso` passou inteira; o prato sem receita nem ingrediente no catálogo pede confirmação e registra com os valores do cardápio |
 | E24 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; com letra de acessibilidade, quantidade e medida uma abaixo da outra (o mesmo caso da DIV-2477, do Android); pacote `Foods` do app-ios 341 de 341 |
 | E25 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornadas 02/07 e 02/34 passaram inteiras; a 02/28 perdeu um toque na primeira vez, com o Mac sobrecarregado, e passou inteira na repetição |
+| E26 | 2026-12-31 | `3e432f0549` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
+| E27 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornadas 02/07 (MMB), 02/28 e 02/34 (Air) passaram inteiras |
 
 ## 3. RNF verificados junto
 

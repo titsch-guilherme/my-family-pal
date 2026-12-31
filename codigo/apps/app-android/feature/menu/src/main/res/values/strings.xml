@@ -94,6 +94,8 @@
     <string name="menu_without_for">without %1$s for %2$s</string>
     <string name="menu_diet_for">%1$s diet for %2$s</string>
     <string name="menu_no_restrictions_at_table">with no restrictions at the table</string>
+    <string name="menu_restrictions_unread">We couldn\'t read %1$s\'s restrictions.</string>
+    <string name="menu_restrictions_unread_many">We couldn\'t read the restrictions of %1$s.</string>
     <string name="menu_draft_banner">Draft. Adjust anything you want and approve it so the family sees it as the week\'s menu.</string>
     <string name="menu_approve">Approve</string>
     <string name="menu_protein_not_met_title">%1$s\'s protein target not met</string>
