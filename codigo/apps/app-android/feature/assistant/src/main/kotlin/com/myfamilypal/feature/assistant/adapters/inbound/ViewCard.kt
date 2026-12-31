@@ -57,7 +57,7 @@ private fun rowOf(row: ViewRow) = MfpViewCardRow(
 )
 
 @Composable
-internal fun ViewCard(part: MessagePart.View, announce: Boolean, onOpen: (MfpRoute) -> Unit) {
+internal fun ViewCard(part: MessagePart.View, announce: Boolean, onOpen: (MfpRoute) -> Unit, onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)?) {
     val look = lookOf(part.kind)
     val isDay = part.kind == ViewKind.DaySummary
     // A number with no name on this version is not shown: alone, it would say nothing.
@@ -84,7 +84,7 @@ internal fun ViewCard(part: MessagePart.View, announce: Boolean, onOpen: (MfpRou
         actions = if (workoutId == null && route == null) null else {
             {
                 if (workoutId != null) {
-                    MfpButton(stringResource(R.string.assistant_view_start_workout), { onOpen(MfpRoute.WorkoutSession(workoutId, part.target?.memberId)) }, Modifier.fillMaxWidth(), size = MfpButtonSize.Large)
+                    MfpButton(stringResource(R.string.assistant_view_start_workout), { onStartWorkout?.invoke(workoutId, part.target?.memberId) }, Modifier.fillMaxWidth(), enabled = onStartWorkout != null, size = MfpButtonSize.Large)
                 }
                 if (route != null) MfpButton(stringResource(look.open), { onOpen(route) }, Modifier.mfpTightTouch(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
             }

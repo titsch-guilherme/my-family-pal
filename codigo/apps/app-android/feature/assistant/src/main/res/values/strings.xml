@@ -276,4 +276,15 @@
     <string name="assistant_voice_dictated">Dictated</string>
     <string name="assistant_view_pending">Not logged</string>
     <string name="assistant_input_short">Message</string>
+
+    <string name="health_unit_lb">lb</string>
+    <string name="health_duration_minutes">%1$s min</string>
+
+    <string name="exercises_metric1rm">Estimated 1RM</string>
+    <string name="exercises_metric_heaviest">Heaviest weight</string>
+    <string name="exercises_record_most_reps">Most reps</string>
+
+    <string name="workouts_free_workout">Empty workout</string>
+    <string name="workouts_count_exercises">%1$s exercises</string>
+    <string name="workouts_count_exercises_one">%1$s exercise</string>
 </resources>

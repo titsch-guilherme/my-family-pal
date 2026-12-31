@@ -7,15 +7,22 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -40,9 +48,12 @@ import com.myfamilypal.core.designsystem.components.MfpComposerLabels
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpHideTabBar
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
@@ -51,6 +62,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.assistant.R
+import com.myfamilypal.feature.assistant.application.CoachNotice
 import com.myfamilypal.feature.assistant.domain.ActingAs
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
@@ -60,9 +72,13 @@ import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import java.text.NumberFormat
+import kotlinx.coroutines.flow.collectLatest
 
 /** From medium up, bar, messages and field share one centred column. */
 private val COLUMN = 720.dp
+
+/** How much of the screen the panel of the workout takes at most: some of the conversation is always in view. */
+private const val PANEL_SHARE = 0.6f
 
 private val SPARK: ImageVector by lazy { mfpStrokeIcon("Spark", MfpNavGlyphs.ASSISTANT) }
 
@@ -83,6 +99,9 @@ data class AssistantActions(
     val removePhoto: () -> Unit = {},
     val dictate: (isAllowed: Boolean) -> Unit = {},
     val stopDictation: () -> Unit = {},
+    /** "Como fazer" of the panel of the workout. */
+    val askInWorkout: (String) -> Unit = {},
+    val workout: WorkoutActions = WorkoutActions(),
 )
 
 @Composable
@@ -97,9 +116,27 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
     val context = LocalContext.current
     LaunchedEffect(viewModel) { viewModel.shares.collect { context.share(it) } }
     val actions = remember(viewModel, navigator) {
-        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink, viewModel::pickPhoto, viewModel::removePhoto, viewModel::dictate, viewModel::stopDictation)
+        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink, viewModel::pickPhoto, viewModel::removePhoto, viewModel::dictate, viewModel::stopDictation, viewModel::askInWorkout,
+            with(viewModel.coach) {
+                WorkoutActions(::enter, ::leave, ::step, ::log, ::skip, ::goTo, ::adjustRest, ::skipRest, ::finish, ::discard, ::undo, ::start, openFull = { navigator.navigate(MfpRoute.WorkoutSession(memberId = it)) }, now = ::now)
+            },
+        )
     }
-    AssistantScreen(state, viewModel.text, actions)
+    val freeWorkout = stringResource(R.string.workouts_free_workout)
+    SideEffect { viewModel.freeWorkoutName = freeWorkout }
+    val snackbars = remember { SnackbarHostState() }
+    LaunchedEffect(viewModel) { viewModel.notices.collectLatest { snackbars.tell(it, context, viewModel.coach::unskip) } }
+    AssistantScreen(state, viewModel.text, actions, snackbars = snackbars)
+}
+
+private suspend fun SnackbarHostState.tell(notice: CoachNotice, context: Context, unskip: (CoachNotice.Skipped) -> Unit) {
+    when (notice) {
+        CoachNotice.Failed -> showSnackbar(MfpSnackbarVisuals(context.getString(R.string.assistant_error_failed), error = true))
+        is CoachNotice.Skipped -> {
+            val touch = showSnackbar(MfpSnackbarVisuals(context.getString(R.string.assistant_workout_skipped), context.getString(R.string.assistant_card_undo)))
+            if (touch == SnackbarResult.ActionPerformed) unskip(notice)
+        }
+    }
 }
 
 /** The share sheet of the device: the person chooses where the link goes, and sends it. */
@@ -109,8 +146,9 @@ private fun Context.share(invite: SharedInvite) {
 }
 
 /** Assistente (approved prototype assistente-ia/Assistente): start and conversation. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun AssistantScreen(state: AssistantUiState, text: String, actions: AssistantActions, modifier: Modifier = Modifier) {
+internal fun AssistantScreen(state: AssistantUiState, text: String, actions: AssistantActions, modifier: Modifier = Modifier, snackbars: SnackbarHostState = remember { SnackbarHostState() }) {
     val field = remember { FocusRequester() }
     /** "Ajustar" was touched: the field asks what to change. */
     var isAdjusting by rememberSaveable { mutableStateOf(false) }
@@ -140,7 +178,12 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
         }
         val margin = if (mfpCompactWindow()) 16.dp else 24.dp
         val side = maxOf(margin, (maxWidth - COLUMN) / 2)
-        Column(Modifier.fillMaxSize()) {
+        val panelRoom = maxHeight * PANEL_SHARE
+        val keyboard = LocalFocusManager.current
+        // Between two sets the field and the panel take the room of the navigation; the drawer and the rail stay.
+        if (state.coach.isWorkoutMode) MfpHideTabBar()
+        val ownsBottom = state.coach.isWorkoutMode || !mfpCompactWindow()
+        Column(Modifier.fillMaxSize().then(if (ownsBottom) Modifier.navigationBarsPadding() else Modifier)) {
             MfpTopBar(
                 title = stringResource(R.string.assistant_title),
                 modifier = Modifier.padding(horizontal = side - margin),
@@ -154,7 +197,7 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                 },
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                if (state.conversation.messages.isEmpty()) Greeting(state, side, photoProblem)
+                if (state.conversation.messages.isEmpty()) Greeting(state, side, photoProblem, showsGreeting = !state.coach.isWorkoutMode)
                 else ConversationView(
                     conversation = state.conversation,
                     contentPadding = PaddingValues(start = side, end = side, top = 8.dp, bottom = 24.dp),
@@ -169,8 +212,21 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                     photoProblem = photoProblem,
                     sharingInviteId = state.sharingInviteId,
                     banner = stateBanner(state),
+                    onStartWorkout = actions.workout.start,
+                    outcomes = state.coach.outcomes,
+                    onUndo = actions.workout.undo,
                 )
+                MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))
             }
+            WorkoutPanel(
+                state.coach,
+                isTyping = WindowInsets.isImeVisible,
+                onExpand = { keyboard.clearFocus() },
+                onAsk = actions.askInWorkout.takeIf { state.online && state.isFieldEnabled && !state.conversation.isBusy },
+                actions = actions.workout,
+                maxHeight = panelRoom,
+                modifier = Modifier.padding(horizontal = if (mfpCompactWindow()) 0.dp else side),
+            )
             Field(
                 state, text, field, side,
                 actions = actions.copy(send = { request ->
@@ -185,12 +241,12 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
 }
 
 @Composable
-private fun Greeting(state: AssistantUiState, side: Dp, photoProblem: String?) {
+private fun Greeting(state: AssistantUiState, side: Dp, photoProblem: String?, showsGreeting: Boolean) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = side, end = side, top = 8.dp, bottom = 24.dp)) {
         stateBanner(state)?.let { banner -> Box(Modifier.padding(bottom = 16.dp)) { banner() } }
         // The greeting stays in the middle of what the banner leaves, and scrolls when that is less than its height.
         Spacer(Modifier.weight(1f))
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        if (showsGreeting) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             MfpEmptyState(stringResource(R.string.assistant_greeting), icon = SPARK, module = MfpModule.Assistente, heading = true)
         }
         Spacer(Modifier.weight(1f))
@@ -228,12 +284,13 @@ private fun answerBanner(state: AssistantUiState): (@Composable () -> Unit)? {
 private fun Field(state: AssistantUiState, text: String, field: FocusRequester, side: Dp, actions: AssistantActions, isAdjusting: Boolean, onPickPhoto: (() -> Unit)?) {
     val length = lengthOf(text)
     val name = state.actorName
-    val suggestions = if (state.conversation.messages.isEmpty() && text.isEmpty() && state.photo.photo == null && state.dictation != DictationState.Listening && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
+    val suggestions = if (!state.coach.isWorkoutMode && state.conversation.messages.isEmpty() && text.isEmpty() && state.photo.photo == null && state.dictation != DictationState.Listening && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
     val label = stringResource(R.string.assistant_input_label)
     val isListening = state.dictation == DictationState.Listening
     val hint = when {
         isListening -> stringResource(R.string.assistant_voice_listening)
         isAdjusting -> stringResource(R.string.assistant_proposal_adjust_hint)
+        state.coach.isWorkoutMode && state.online -> stringResource(R.string.assistant_workout_voice_hint)
         // Between two buttons there is no room for the whole name.
         state.takesPhotos -> stringResource(R.string.assistant_input_short)
         else -> label
@@ -262,7 +319,7 @@ private fun Field(state: AssistantUiState, text: String, field: FocusRequester, 
         },
         attachment = state.photo.photo?.let { photo -> { AttachedPhoto(photo, actions.removePhoto) } },
         trailing = if (state.dictation == DictationState.None) null else {
-            { DictationButton(isListening, state.isFieldEnabled, actions.dictate, actions.stopDictation) }
+            { DictationButton(isListening, state.isFieldEnabled, state.coach.isWorkoutMode, actions.dictate, actions.stopDictation) }
         },
         status = if (isListening) stringResource(R.string.assistant_voice_listening) else null,
         waiting = state.photo.isPreparing,

@@ -17,6 +17,7 @@ import com.myfamilypal.feature.assistant.domain.ProposalItem
 import com.myfamilypal.feature.assistant.domain.ProposalKind
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.Role
+import com.myfamilypal.feature.assistant.domain.SaidSet
 import com.myfamilypal.feature.assistant.domain.ToolState
 import com.myfamilypal.feature.assistant.domain.ViewKind
 import com.myfamilypal.feature.assistant.domain.ViewRow
@@ -123,6 +124,7 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
         options = getValue("options").jsonArray.map { option -> option.jsonObject.let { MessagePart.Choice.Option(it.text("optionId"), it.text("label")) } },
         selectedOptionId = textOrNull("selectedOptionId"),
     )
+    "session_action" -> toSessionAction()
     "device_action" -> when (text("action")) {
         "open_screen" -> link()?.let { MessagePart.OpenScreen(it) }
         "share_invite" -> textOrNull("payloadRef")?.let { MessagePart.ShareInvite(it) }
@@ -133,6 +135,38 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
     } ?: MessagePart.Unknown
     else -> MessagePart.Unknown
 }
+
+private fun JsonObject.toSessionAction(): MessagePart {
+    val action = when (text("action")) {
+        "start" -> MessagePart.SessionAction.Action.Start
+        "log_set" -> MessagePart.SessionAction.Action.LogSet
+        "finish" -> MessagePart.SessionAction.Action.Finish
+        "discard" -> MessagePart.SessionAction.Action.Discard
+        // Of a newer service: the workout stays as it is.
+        else -> return MessagePart.Unknown
+    }
+    return MessagePart.SessionAction(
+        sessionId = text("sessionId"),
+        sessionRevision = getValue("sessionRevision").jsonPrimitive.int,
+        action = action,
+        workoutId = textOrNull("workoutId"),
+        target = target(),
+        set = get("set")?.jsonObject?.let { set ->
+            SaidSet(
+                exerciseIndex = set.getValue("exerciseIndex").jsonPrimitive.int,
+                setIndex = set.getValue("setIndex").jsonPrimitive.int,
+                reps = set["reps"]?.jsonPrimitive?.int,
+                loadKg = set["weightKg"]?.jsonPrimitive?.double,
+                seconds = set["durationSeconds"]?.jsonPrimitive?.int,
+            )
+        },
+        titleKey = text("titleKey"),
+        titleParams = params("titleParams"),
+        meta = textOrNull("meta"),
+    )
+}
+
+private fun JsonObject.target(): ViewTarget? = get("target")?.jsonObject?.let { ViewTarget(it.text("memberId"), it.text("displayName")) }
 
 private fun JsonObject.toProposal(): MessagePart {
     val kind = when (text("kind")) {
@@ -174,7 +208,7 @@ private fun JsonObject.toView(): MessagePart {
         kind = kind,
         title = text("title"),
         subtitle = textOrNull("subtitle"),
-        target = get("target")?.jsonObject?.let { ViewTarget(it.text("memberId"), it.text("displayName")) },
+        target = target(),
         stats = list("stats") { it.jsonObject.toViewStat() },
         rows = list("rows") { it.jsonObject.toViewRow() },
         tags = list("tags") { it.jsonPrimitive.content },

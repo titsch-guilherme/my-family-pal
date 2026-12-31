@@ -58,9 +58,9 @@ val LocalMicrophoneAccess = staticCompositionLocalOf<MicrophoneAccess> {
 
 /** "Ditar", and "Parar de ouvir" while it hears (RF-IA-CONVERSA-015). */
 @Composable
-internal fun DictationButton(isListening: Boolean, enabled: Boolean, onStart: (allowed: Boolean) -> Unit, onStop: () -> Unit) {
+internal fun DictationButton(isListening: Boolean, enabled: Boolean, /** Between two sets, talking is the easiest way. */ isProminent: Boolean, onStart: (allowed: Boolean) -> Unit, onStop: () -> Unit) {
     val start = LocalMicrophoneAccess.current.request(onStart)
-    if (!isListening) return MfpIconButton(MICROPHONE, stringResource(R.string.assistant_voice_start), start, enabled = enabled)
+    if (!isListening) return MfpIconButton(MICROPHONE, stringResource(R.string.assistant_voice_start), start, style = if (isProminent) MfpIconButtonStyle.Tonal else MfpIconButtonStyle.Standard, enabled = enabled)
     val halo = MfpTheme.colors.actionPrimaryBg
     // Still when the person turned the animations of the device off.
     val pulse by rememberInfiniteTransition(label = "listening").animateFloat(0f, 1f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "halo")

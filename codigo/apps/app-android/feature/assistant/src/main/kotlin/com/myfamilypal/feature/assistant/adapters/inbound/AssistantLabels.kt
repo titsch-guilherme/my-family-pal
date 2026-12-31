@@ -79,6 +79,7 @@ internal fun cardText(key: String, params: Map<String, String> = emptyMap()): St
         "assistant.workout.confirm.discard" -> R.string.assistant_workout_confirm_discard
         "assistant.workout.confirm.done" -> R.string.assistant_workout_confirm_done
         "assistant.workout.confirm.left" -> R.string.assistant_workout_confirm_left
+        "assistant.workout.setLogged" -> R.string.assistant_workout_set_logged
         "assistant.workout.finish" -> R.string.assistant_workout_finish
         "assistant.workout.discard" -> R.string.assistant_workout_discard
         "assistant.confirm.label.who" -> R.string.assistant_confirm_label_who
@@ -160,7 +161,7 @@ internal fun routeOf(link: CardLink, isOwn: Boolean = false): MfpRoute? {
         "nutrition.food" -> if (id != null) MfpRoute.FoodDetail(id) else MfpRoute.Foods
         "nutrition.recipe" -> if (id != null) MfpRoute.RecipeDetail(id) else MfpRoute.Recipes()
         "health.workout" -> if (id != null) MfpRoute.WorkoutEdit(id) else MfpRoute.Workouts
-        "health.workoutSummary" -> id?.let { MfpRoute.WorkoutSummary(it) }
+        "health.workoutSummary" -> id?.let { MfpRoute.SavedWorkoutSummary(it) }
         "health.exercise" -> if (id != null) MfpRoute.ExerciseDetail(id) else MfpRoute.ExerciseLibrary()
         "health.goal" -> if (id != null) MfpRoute.GoalDetail(id) else MfpRoute.Goals
         "health.plan" -> if (id != null) MfpRoute.WorkoutPlans(id) else MfpRoute.Workouts

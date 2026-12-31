@@ -40,6 +40,8 @@ data class AssistantRequest(
     val photo: Photo? = null,
     /** Some of the text was said, not typed. */
     val isDictated: Boolean = false,
+    /** In the workout mode, what is on the panel. Never logged (ADR-0065). */
+    val sessionContext: SessionContext? = null,
 )
 
 /** What the person sends of an invite, by the app they choose. */

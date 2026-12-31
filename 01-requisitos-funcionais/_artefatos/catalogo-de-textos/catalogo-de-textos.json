@@ -18065,6 +18065,7 @@
       "en-US": "lb",
       "pt-BR": "lb",
       "destinos": [
+        "android:assistant",
         "android:foods",
         "android:workouts",
         "ios:workouts",
@@ -18138,6 +18139,7 @@
         "minutes:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -18855,6 +18857,7 @@
       "en-US": "Estimated 1RM",
       "pt-BR": "1RM estimado",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -18865,6 +18868,7 @@
       "en-US": "Heaviest weight",
       "pt-BR": "Maior carga",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -18910,6 +18914,7 @@
       "en-US": "Most reps",
       "pt-BR": "Mais repetições",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19525,6 +19530,7 @@
       "en-US": "Empty workout",
       "pt-BR": "Treino livre",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19702,6 +19708,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19716,6 +19723,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",

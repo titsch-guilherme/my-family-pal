@@ -21,6 +21,7 @@ import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.SENT_PHOTO_TYPE
+import com.myfamilypal.feature.assistant.domain.SessionContext
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -62,6 +63,7 @@ class HttpAssistantGateway(
             }
             put("locale", request.locale)
             put("inputMode", if (request.isDictated) "voice" else "text")
+            request.sessionContext?.let { put("sessionContext", it.toJson()) }
         }
         return api.stream(ApiPaths.agentCommand(1, "SendMessage"), body, request.clientMessageId) { data ->
             answerEventOf(data)?.let { onEvent(it) }
@@ -116,4 +118,27 @@ class HttpAssistantGateway(
         is MfpResult.Failure -> answer
         is MfpResult.Success -> runCatching { parse(answer.value) }.fold({ MfpResult.Success(it) }, { MfpResult.Failure(MfpError.Unknown(it)) })
     }
+}
+
+private fun SessionContext.toJson() = buildJsonObject {
+    put("sessionId", sessionId)
+    put("revision", revision)
+    put("workoutName", workoutName)
+    target?.let {
+        putJsonObject("target") {
+            put("memberId", it.memberId)
+            put("displayName", it.name)
+        }
+    }
+    put("exerciseIndex", exerciseIndex)
+    put("exerciseCount", exerciseCount)
+    put("exerciseId", exerciseId)
+    put("exerciseName", exerciseName)
+    put("setIndex", setIndex)
+    put("setCount", setCount)
+    suggestedWeightKg?.let { put("suggestedWeightKg", it) }
+    suggestedReps?.let { put("suggestedReps", it) }
+    put("remainingSets", remainingSets)
+    put("remainingExercises", remainingExercises)
+    put("startedAt", startedAt.toString())
 }

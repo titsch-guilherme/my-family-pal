@@ -276,4 +276,15 @@
     <string name="assistant_voice_dictated">Ditado</string>
     <string name="assistant_view_pending">Não registrado</string>
     <string name="assistant_input_short">Mensagem</string>
+
+    <string name="health_unit_lb">lb</string>
+    <string name="health_duration_minutes">%1$s min</string>
+
+    <string name="exercises_metric1rm">1RM estimado</string>
+    <string name="exercises_metric_heaviest">Maior carga</string>
+    <string name="exercises_record_most_reps">Mais repetições</string>
+
+    <string name="workouts_free_workout">Treino livre</string>
+    <string name="workouts_count_exercises">%1$s exercícios</string>
+    <string name="workouts_count_exercises_one">%1$s exercício</string>
 </resources>

@@ -22,10 +22,12 @@ import com.myfamilypal.feature.workouts.domain.session.LoadChange
 import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.domain.session.RestState
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.SessionMember
 import com.myfamilypal.feature.workouts.domain.session.SessionPause
+import com.myfamilypal.feature.workouts.domain.session.SessionRecord
 import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
@@ -103,6 +105,29 @@ class SessionUseCases(
 
     /** Moves on every time a session on the device starts, changes or ends: whoever shows it reads it again. */
     val changes: StateFlow<Int> = _changes.asStateFlow()
+
+    /** The rests whose last seconds and end were already announced here, by when they end. */
+    private var countdownOf: Instant? = null
+    private var endOf: Instant? = null
+
+    /**
+     * The 3 pulses of the last seconds of the rest and the warning at its end, once each: the workout screen and the panel of
+     * the assistant may both be following it (RN-SAU-EXECUCAO-013).
+     */
+    fun soundRest(rest: RestState) {
+        val left = rest.takeIf { it.paused == null }?.remainingSeconds(now()) ?: return
+        if (left in 1..3 && countdownOf != rest.endsAt) {
+            countdownOf = rest.endsAt
+            alerts.countdown()
+        }
+        if (left == 0 && endOf != rest.endsAt) {
+            endOf = rest.endsAt
+            alerts.restFinished()
+        }
+    }
+
+    /** The records of the workout, for the summary of the conversation (RF-IA-TREINO-007). */
+    fun records(s: WorkoutSession): List<SessionRecord> = SessionRules.records(s) { knownHistory(s, it).orEmpty() }
 
     /** The session ended or another account signed in: nothing read for the previous one stays in memory (DIV-2090). */
     fun signedOut() {

@@ -45,6 +45,7 @@ import com.myfamilypal.core.designsystem.components.mfpTightTouch
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.ScrollToTopOnReselect
 import com.myfamilypal.feature.assistant.R
+import com.myfamilypal.feature.assistant.application.ActionOutcome
 import com.myfamilypal.feature.assistant.domain.ActionDomain
 import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
@@ -55,9 +56,10 @@ import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.domain.ToolState
+import com.myfamilypal.feature.assistant.domain.WorkoutDone
 import kotlinx.coroutines.flow.collectLatest
 
-private val HEALTH: ImageVector by lazy { mfpStrokeIcon("Health", MfpNavGlyphs.HEALTH) }
+internal val HEALTH: ImageVector by lazy { mfpStrokeIcon("Health", MfpNavGlyphs.HEALTH) }
 private val FOOD: ImageVector by lazy { mfpStrokeIcon("Food", MfpNavGlyphs.FOOD) }
 private val FAMILY: ImageVector by lazy { mfpStrokeIcon("Person", "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7") }
 
@@ -69,20 +71,23 @@ internal sealed interface Block {
     data class Card(val part: MessagePart.Card) : Block
     data class Choice(val part: MessagePart.Choice) : Block
     data class View(val part: MessagePart.View) : Block
+    /** What was asked of the workout of this device was not done. */
+    data class NotDone(val isStale: Boolean) : Block
+    data class WorkoutSaved(val summary: WorkoutDone) : Block
     data class ShareInvite(val inviteId: String) : Block
     data object Scanner : Block
     data object PickPhoto : Block
     data class Screen(val route: MfpRoute) : Block
 }
 
-internal fun blocksOf(message: Message): List<Block> {
+internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = emptyMap()): List<Block> {
     val blocks = mutableListOf<Block>()
     var inside = mutableListOf<MessagePart>()
     fun close() {
         if (inside.isNotEmpty()) blocks += Block.Bubble(inside, isLast = false)
         inside = mutableListOf()
     }
-    for (part in message.parts) when (part) {
+    for ((index, part) in message.parts.withIndex()) when (part) {
         is MessagePart.Text -> if (part.text.isNotEmpty()) inside += part
         is MessagePart.ResultCard -> inside += part
         is MessagePart.ToolStatus -> if (part.state == ToolState.Running) {
@@ -104,6 +109,23 @@ internal fun blocksOf(message: Message): List<Block> {
         is MessagePart.View -> {
             close()
             blocks += Block.View(part)
+        }
+        is MessagePart.SessionAction -> when (val outcome = outcomes[MessagePart.SessionAction.key(message.messageId, index)]) {
+            null, ActionOutcome.Running -> Unit
+            is ActionOutcome.Finished -> {
+                close()
+                blocks += Block.WorkoutSaved(outcome.summary)
+            }
+            ActionOutcome.Failed, ActionOutcome.Stale -> {
+                close()
+                blocks += Block.NotDone(isStale = outcome == ActionOutcome.Stale)
+            }
+            // The panel that opened already says that it started.
+            else -> if (part.action != MessagePart.SessionAction.Action.Start || outcome == ActionOutcome.Past) inside += part
+        }
+        is MessagePart.WorkoutSaved -> {
+            close()
+            blocks += Block.WorkoutSaved(part.summary)
         }
         is MessagePart.ShareInvite -> {
             close()
@@ -145,6 +167,10 @@ internal fun ConversationView(
     onAdjust: (() -> Unit)?,
     onOpen: (MfpRoute) -> Unit,
     onShareInvite: ((inviteId: String) -> Unit)?,
+    onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)?,
+    /** What became of each request to the workout of this device, and "Desfazer" of a set. */
+    outcomes: Map<String, ActionOutcome>,
+    onUndo: (key: String) -> Unit,
     /** `null` where no photo can be sent: its button is not there. */
     onPickPhoto: (() -> Unit)?,
     /** Why the photo just chosen cannot be sent. */
@@ -154,7 +180,7 @@ internal fun ConversationView(
     sharingInviteId: String? = null,
     list: LazyListState = rememberLazyListState(),
 ) {
-    val shown = remember(conversation.messages) { conversation.messages.map { it to blocksOf(it) }.filter { (message, blocks) -> blocks.isNotEmpty() || message.hasPhoto } }
+    val shown = remember(conversation.messages, outcomes) { conversation.messages.map { it to blocksOf(it, outcomes) }.filter { (message, blocks) -> blocks.isNotEmpty() || message.hasPhoto } }
     // An answer seen arriving is read aloud when it ends. What was already there when the screen opened is not.
     var arriving by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(conversation.answerInProgress?.messageId) { conversation.answerInProgress?.let { arriving = it.messageId } }
@@ -173,7 +199,7 @@ internal fun ConversationView(
                     onRetry = retry,
                     // An older question was answered by what was asked after it.
                     onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
-                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto,
+                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto, onStartWorkout, outcomes, onUndo,
                 )
             }
         }
@@ -234,6 +260,9 @@ private fun AssistantMessage(
     sharingInviteId: String?,
     canAsk: Boolean,
     onPickPhoto: (() -> Unit)?,
+    onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)?,
+    outcomes: Map<String, ActionOutcome>,
+    onUndo: (key: String) -> Unit,
 ) {
     /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
     fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
@@ -259,7 +288,9 @@ private fun AssistantMessage(
             }
         }
         is Block.Choice -> Choices(block.part, onChoose)
-        is Block.View -> ViewCard(block.part, announce, onOpen)
+        is Block.View -> ViewCard(block.part, announce, onOpen, onStartWorkout)
+        is Block.NotDone -> ProblemBubble(stringResource(if (block.isStale) R.string.assistant_workout_stale else R.string.assistant_error_failed))
+        is Block.WorkoutSaved -> WorkoutSummaryCard(block.summary, onOpen)
         is Block.ShareInvite -> MfpButton(
             stringResource(R.string.assistant_card_share_invite),
             { onShareInvite?.invoke(block.inviteId) },
@@ -282,6 +313,10 @@ private fun AssistantMessage(
                 when (part) {
                     is MessagePart.Text -> MfpChatText(part.text, Modifier.padding(top = if (index > 0) 8.dp else 0.dp), caret = isEnd && message.state == MessageState.Streaming)
                     is MessagePart.ResultCard -> ResultCard(part, Modifier.padding(top = 12.dp), onOpen)
+                    is MessagePart.SessionAction -> {
+                        val key = MessagePart.SessionAction.key(message.messageId, message.parts.indexOfFirst { it === part })
+                        SessionResult(part, outcomes[key], Modifier.padding(top = if (index > 0) 12.dp else 0.dp)) { onUndo(key) }
+                    }
                     else -> Unit
                 }
             }

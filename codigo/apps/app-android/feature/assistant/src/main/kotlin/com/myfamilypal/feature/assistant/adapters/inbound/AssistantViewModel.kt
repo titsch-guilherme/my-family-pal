@@ -12,6 +12,9 @@ import com.myfamilypal.core.common.RandomUuidGenerator
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.networking.ConnectivityMonitor
+import com.myfamilypal.feature.assistant.application.Coach
+import com.myfamilypal.feature.assistant.application.CoachNotice
+import com.myfamilypal.feature.assistant.application.CoachState
 import com.myfamilypal.feature.assistant.application.Talk
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
@@ -28,6 +31,7 @@ import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.ReducePhoto
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.domain.SharedInvite
+import com.myfamilypal.feature.assistant.domain.WorkoutOnDevice
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
 import com.myfamilypal.feature.assistant.domain.joined
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -80,6 +84,8 @@ data class AssistantUiState(
     val dictation: DictationState = DictationState.None,
     /** The person has no family: the entry of the app knows where to take them. */
     val hasNoFamily: Boolean = false,
+    /** The workout in progress, beside the conversation. */
+    val coach: CoachState = CoachState(),
 ) {
     val actorName: String? get() = start?.actingAs?.displayName ?: sessionName?.trim()?.substringBefore(' ')?.ifEmpty { null }
     val isFieldEnabled: Boolean get() = start?.isBlocked != true && !isLockedOffline
@@ -118,15 +124,23 @@ class AssistantViewModel(
     private val createdFood: CreatedFood,
     private val reducePhoto: ReducePhoto,
     private val dictation: Dictation,
+    private val workouts: WorkoutOnDevice,
     private val ids: IdGenerator,
     initial: Conversation = Conversation(),
 ) : ViewModel() {
-    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto, dictation: Dictation) :
-        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, dictation, RandomUuidGenerator)
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto, dictation: Dictation, workouts: WorkoutOnDevice) :
+        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, dictation, workouts, RandomUuidGenerator)
 
     private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft(), val dictation: DictationState = DictationState.None)
 
     private val talk = Talk(gateway, viewModelScope, initial)
+    private val toTell = Channel<CoachNotice>(Channel.BUFFERED)
+
+    /** The workout in progress: its touches never go through the assistant (RN-IA-TREINO-005). */
+    val coach = Coach(workouts, viewModelScope, notify = { toTell.trySend(it) }, onDone = talk::workoutSaved)
+
+    /** What to say over the conversation about the workout. */
+    val notices: Flow<CoachNotice> = toTell.receiveAsFlow()
     private val own = MutableStateFlow(Own(isLockedOffline = !connectivity.online.value && !isWaitingToSend()))
     private val isVisible = MutableStateFlow(false)
     private val toShare = Channel<SharedInvite>(Channel.BUFFERED)
@@ -147,10 +161,12 @@ class AssistantViewModel(
     private var hearing: Hearing? = null
     private class Hearing { var stop: () -> Unit = {} }
 
-    val uiState: StateFlow<AssistantUiState> = combine(talk.conversation, own, connectivity.online, ::stateOf)
-        .stateIn(viewModelScope, SharingStarted.Eagerly, stateOf(talk.conversation.value, own.value, connectivity.online.value))
+    val uiState: StateFlow<AssistantUiState> = combine(talk.conversation, own, connectivity.online, coach.current, ::stateOf)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, stateOf(talk.conversation.value, own.value, connectivity.online.value, coach.current.value))
 
     init {
+        coach.begin(initial)
+        viewModelScope.launch { talk.conversation.collect(coach::follow) }
         viewModelScope.launch {
             connectivity.online.drop(1).collect { online ->
                 own.value = own.value.copy(isLockedOffline = !online && text.isBlank() && own.value.photo.photo == null && !isWaitingToSend())
@@ -189,14 +205,15 @@ class AssistantViewModel(
         }
     }
 
-    private fun stateOf(conversation: Conversation, own: Own, online: Boolean) =
-        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.dictation, own.hasNoFamily)
+    private fun stateOf(conversation: Conversation, own: Own, online: Boolean, coach: CoachState) =
+        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.dictation, own.hasNoFamily, coach)
 
     private fun isWaitingToSend() = talk.conversation.value.messages.lastOrNull()?.state == MessageState.NotSent
 
     /** The screen shows: the limit, a pause or the person's role may have changed since the last visit. */
     fun onShown() {
         isVisible.value = true
+        coach.onVisible(true)
         readStart()
         // The person may have been to the settings, to bring a language to the device. A refusal stays until the next touch:
         // the answer to the question of the system comes right before the screen shows again.
@@ -210,6 +227,7 @@ class AssistantViewModel(
 
     fun onHidden() {
         isVisible.value = false
+        coach.onVisible(false)
         endDictation()
         startJob?.cancel()
     }
@@ -268,6 +286,8 @@ class AssistantViewModel(
             onEnd = { reason ->
                 if (hearing === mine) {
                     hearing = null
+                    // With the hands on the weights, the end of the speech is the touch on "Enviar" (RN-IA-CONVERSA-020).
+                    if (reason == DictationEnd.Ended && text != before && coach.current.value.isWorkoutMode) send(text.trim())
                     own.value = own.value.copy(
                         dictation = when (reason) {
                             DictationEnd.Denied -> DictationState.Denied
@@ -365,6 +385,7 @@ class AssistantViewModel(
     /** "Nova conversa". What is in the field stays: it was not sent. */
     fun restart() {
         talk.restart()
+        coach.forget()
         forgetPhotoProblem()
     }
 
@@ -373,9 +394,15 @@ class AssistantViewModel(
         own.value = own.value.copy(photo = own.value.photo.copy(problem = null))
     }
 
+    /** The name of a workout without one, in the language of the screen: it goes with what is asked in the workout mode. */
+    var freeWorkoutName: String = ""
+
+    /** "Como fazer" of the panel. */
+    fun askInWorkout(request: String) = ask(request)
+
     private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null, choice: Chosen? = null, photo: Photo? = null, isDictated: Boolean = false) {
         forgetPhotoProblem()
-        talk.ask(AssistantRequest(text, clientMessageId, appLocaleTag(), suggestionId, choice, photo, isDictated))
+        talk.ask(AssistantRequest(text, clientMessageId, appLocaleTag(), suggestionId, choice, photo, isDictated, coach.context(freeWorkoutName)))
     }
 }
 

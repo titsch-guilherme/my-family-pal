@@ -7,6 +7,7 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.WorkoutDone
 import com.myfamilypal.feature.assistant.domain.isConversationGone
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -129,6 +130,11 @@ class Talk(
             is MfpResult.Failure -> if (result.error.isConversationGone) state.value = state.value.gone() else return result.error
         }
         return null
+    }
+
+    /** The workout was saved on the panel: the conversation says so. */
+    fun workoutSaved(summary: WorkoutDone) {
+        state.value = state.value.workoutSaved(summary)
     }
 
     /** Empty again. An answer still being written ends on the service, out of sight. */

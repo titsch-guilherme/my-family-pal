@@ -163,6 +163,9 @@ data class SessionSummary(
     val complete: Boolean get() = doneSets >= totalSets
 }
 
+/** The best record of an exercise in the session: what it beat, and the set that did it. */
+data class SessionRecord(val exerciseName: String, val kind: RecordKind, val set: SessionSet)
+
 /** The two options before saving, both unchecked (RN-SAU-EXECUCAO-006), and "Salvar como treino novo" for a free one. */
 data class SaveOptions(
     val updateWorkout: Boolean = false,
@@ -687,6 +690,18 @@ object SessionRules {
         val after = (exercise + 1..list.lastIndex) + (0 until exercise)
         after.forEach { i -> list[i].pendingSet?.let { return i to it } }
         return null
+    }
+
+    /** One for each exercise with a record: the last set that beat one, which is the best. */
+    fun records(s: WorkoutSession, previous: (exercise: Int) -> List<ExerciseSession>): List<SessionRecord> = s.exercises.mapIndexedNotNull { i, e ->
+        val set = e.sets.lastOrNull { it.done && it.record } ?: return@mapIndexedNotNull null
+        val before = previous(i).flatMap { it.sets }
+        val kind = when {
+            e.weighted && (set.loadKg ?: 0.0) > (before.mapNotNull { it.loadKg }.maxOrNull() ?: 0.0) -> RecordKind.Heaviest
+            (set.reps ?: 0) > (before.mapNotNull { it.reps }.maxOrNull() ?: 0) -> RecordKind.MostReps
+            else -> RecordKind.OneRepMax
+        }
+        SessionRecord(e.item.name, kind, set)
     }
 
     private fun markRecords(s: WorkoutSession, exercise: Int, previous: List<ExerciseSession>?, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->

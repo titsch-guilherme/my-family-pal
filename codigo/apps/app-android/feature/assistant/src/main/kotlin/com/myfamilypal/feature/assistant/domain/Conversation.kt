@@ -116,6 +116,33 @@ sealed interface MessagePart {
     /** Opens the reader of barcodes; the code read is the next request (RF-IA-CONVERSA-010). */
     data object OpenScanner : MessagePart
 
+    /**
+     * What the assistant asks of the workout, which lives on this device (ADR-0065). The app applies it once, over the
+     * revision the answer was made for.
+     */
+    data class SessionAction(
+        val sessionId: String,
+        val sessionRevision: Int,
+        val action: Action,
+        /** With [Action.Start]; `null` starts a free one. */
+        val workoutId: String? = null,
+        val target: ViewTarget? = null,
+        /** With [Action.LogSet]. */
+        val set: SaidSet? = null,
+        val titleKey: String,
+        val titleParams: Map<String, String> = emptyMap(),
+        val meta: String? = null,
+    ) : MessagePart {
+        enum class Action { Start, LogSet, Finish, Discard }
+
+        companion object {
+            fun key(messageId: String, partIndex: Int): String = "$messageId/$partIndex"
+        }
+    }
+
+    /** The workout saved on the panel. Only this screen says so: the service keeps no message of it (RF-IA-TREINO-007). */
+    data class WorkoutSaved(val summary: WorkoutDone) : MessagePart
+
     /** What waits for a touch of the person: a [Confirmation] or a [Proposal]. */
     sealed interface Card : MessagePart {
         val pendingActionId: String
@@ -185,6 +212,8 @@ data class Message(
     val isDictated: Boolean = false,
 ) {
     val hasPhoto: Boolean get() = MessagePart.Attachment in parts
+
+    val isWorkoutSaved: Boolean get() = parts.singleOrNull() is MessagePart.WorkoutSaved
 
     val text: String get() = parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
 
@@ -307,9 +336,21 @@ data class Conversation(
     fun readAgain(stored: Conversation): Conversation {
         if (stored.messages.any { it.state == MessageState.Streaming }) return this
         val refused = messages.mapNotNull { it.refuses }.toSet()
+        val saved = messages.filter { it.isWorkoutSaved }
         val onlyHere = messages.filter { it.state == MessageState.NotSent || it.refuses != null || it.messageId in refused }
-        return stored.copy(messages = stored.messages.withPhotos(messages - onlyHere.toSet()) + onlyHere)
+        return stored.copy(messages = stored.messages.withPhotos(messages - onlyHere.toSet() - saved.toSet()).withSaved(saved) + onlyHere)
     }
+
+    /** Each workout saved here goes back after the answer it followed, or to the end. */
+    private fun List<Message>.withSaved(saved: List<Message>): List<Message> = saved.fold(this) { all, message ->
+        val before = messages.takeWhile { it != message }.lastOrNull { it.role == Role.Assistant }?.messageId
+        val at = all.indexOfFirst { it.messageId == before }
+        if (at < 0) all + message else all.take(at + 1) + message + all.drop(at + 1)
+    }
+
+    /** The workout was saved on the panel (RF-IA-TREINO-007). */
+    fun workoutSaved(summary: WorkoutDone): Conversation =
+        copy(messages = messages + Message("workout:${summary.sessionId}", Role.Assistant, MessageState.Complete, listOf(MessagePart.WorkoutSaved(summary))))
 
     /**
      * The service has no photo to give, and its own ids for the requests: the photos still here go back by the answer that
