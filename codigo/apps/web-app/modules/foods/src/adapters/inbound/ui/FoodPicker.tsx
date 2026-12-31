@@ -7,7 +7,7 @@ import { round2, scaleMacros, type FoodDetail, type FoodIngredient, type FoodSou
 import { measureOption, parseQuantity, recordableMeasures } from './diary/EditEntryPage.tsx';
 import { BarcodeLookup } from './BarcodeLookup.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
-import { plainMeasureBase, storedQuantity, useUnitsChange } from './food-units.ts';
+import { plainMeasureBase, quantityError, storedQuantity, useUnitsChange } from './food-units.ts';
 import { amount, basis, num, unitOf } from './format.ts';
 import { BackIcon, BarcodeIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
@@ -205,7 +205,7 @@ function QuantityForm(props: QuantityProps & { readonly food: FoodDetail }) {
       <PickedFood food={food} size={basis(unit)} values={food.per100} />
       {refused || props.error ? <Banner tone="danger" role="alert">{refused ?? props.error}</Banner> : null}
       <div className="mfp-nutri-qty">
-        <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} error={tried && stored === null ? t.addFood.quantityInvalid : undefined} onChange={(e) => setQuantity(e.target.value)} />
+        <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} error={tried && stored === null ? quantityError(quantity) : undefined} onChange={(e) => setQuantity(e.target.value)} />
         <SelectField label={t.nutrition.measure} value={measure.measureId} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} onChange={(e) => setMeasureId(e.target.value)} />
       </div>
       {stored === null ? null : <p className="mfp-nutri-note">{t.recipes.ingredientValues(amount(baseAmount, unit), num(values.kcal, 0), num(values.carbsG, 0), num(values.proteinG, 0), num(values.fatG, 0))}</p>}

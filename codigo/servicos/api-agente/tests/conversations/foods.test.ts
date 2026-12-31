@@ -64,6 +64,22 @@ describe('foods of the family, with the real services', () => {
     expect(await refused(world, 'create_food', { ...label, allergens: ['leite'] })).toContain('allowed values');
   });
 
+  it('[RF-ALI-ALIMENTO-018] one made of other foods has its serving and its ingredients on the card, and then what changes in it', async () => {
+    const { world, foodId: bread } = await setup();
+    const cheese = (await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { ...BREAD, name: 'Queijo', values: { kcal: 300, proteinG: 20, carbsG: 0, fatG: 25 } })).foodId;
+    const line = (foodId: string, quantity: number) => ({ foodId, measureId: 'gram', quantity });
+    const card = await ask(world, 'create_composite_food', { name: 'Misto', category: 'snacks', servingName: '1 sanduíche', servings: 2, ingredients: [line(bread, 100), line(cheese, 60)], menuMeals: ['breakfast'] });
+    const { foodId } = (await foodOf(world, 'Misto')) ?? {};
+    expect(card).toMatchObject({
+      domain: 'nutrition',
+      title: 'Misto',
+      meta: '1 sanduíche (80 g): 215 kcal · P 10 g · C 24 g · G 9 g · 2 porções · Pão da casa 100 g · Queijo 60 g · Petiscos · Café da manhã',
+      link: { destination: 'nutrition.food', entityId: foodId },
+    });
+    expect(await ask(world, 'update_composite_food', { foodId, name: 'Misto quente', category: 'prepared-meals', ingredients: [line(bread, 100), line(cheese, 80)] })).toMatchObject({ title: 'Misto quente', meta: expect.stringMatching(/^Misto → Misto quente · .+ → .+ · Queijo 60 g → 80 g$/) });
+    expect(await refused(world, 'update_composite_food', { foodId: bread, name: 'Outro' })).toContain('update_food');
+  });
+
   it('one is changed right away: only what changes is on the card, and the other nutrients stay', async () => {
     const { world, foodId } = await setup({ nutrients: { fiber: 2, sodium: 400 } });
     expect(await ask(world, 'update_food', { foodId, name: 'Pão integral', brand: 'Da vila' })).toMatchObject({ title: 'Pão integral', meta: 'Pão da casa → Pão integral · Da vila' });

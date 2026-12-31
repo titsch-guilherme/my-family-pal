@@ -32,6 +32,8 @@ describe('Lambda entry point (API Gateway HTTP API v2 with the JWT authorizer)',
     await expect(createContainer(testConfig)).rejects.toThrow('ADR-0067');
     expect(() => loadConfig({ SERVICE_ENV: 'dev', STORE: 'memory' })).toThrow();
     expect(() => loadConfig({ SERVICE_ENV: 'dev' })).toThrow('TABLE_NAME');
-    expect(loadConfig({ SERVICE_ENV: 'dev', TABLE_NAME: 'mfp-dev-x-write' }).readTableName).toBe('mfp-dev-x-read');
+    const table = { SERVICE_ENV: 'dev', TABLE_NAME: 'mfp-dev-x-write' };
+    expect(() => loadConfig(table)).toThrow('CALENDAR_KMS_KEY_ID');
+    expect(loadConfig({ ...table, CALENDAR_KMS_KEY_ID: 'k', CALENDAR_SYNC_QUEUE_URL: 'q' }).readTableName).toBe('mfp-dev-x-read');
   });
 });

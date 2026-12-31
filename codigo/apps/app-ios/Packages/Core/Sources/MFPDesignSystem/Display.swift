@@ -111,6 +111,7 @@ public struct MfpAvatar: View {
         let (bg, fg) = Self.colors(tone)
         Text(placeholder ? symbol : Self.initial(name))
             .font(MfpFont.sans(size.rawValue * 0.4, .body, .bold))
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)  // the circle does not grow, so the letter stops inside it
             .foregroundStyle(placeholder ? MfpColor.textSecondary : fg)
             .frame(width: size.rawValue, height: size.rawValue)
             .background(placeholder ? MfpColor.bgSubtle : bg, in: .circle)

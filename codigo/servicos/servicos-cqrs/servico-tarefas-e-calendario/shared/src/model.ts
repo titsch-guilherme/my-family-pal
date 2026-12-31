@@ -216,6 +216,105 @@ export interface RewardRequest extends Doc {
   readonly decidedAt: string | null;
 }
 
+export type EventWhen =
+  | { readonly allDay: false; readonly start: string; readonly end: string | null }
+  /** Dates only, the same in every zone (DEC-1244); the last day is included. */
+  | { readonly allDay: true; readonly startDate: string; readonly endDate: string };
+
+export type EventReminder = 'atStart' | '10min' | '30min' | '1hour' | '1day' | 'dayBeforeAt9';
+
+/** A change to one occurrence only (RN-TAR-CALENDARIO-007). A field that is absent follows the event. */
+export interface EventChange {
+  readonly deleted?: true;
+  readonly title?: string;
+  readonly when?: EventWhen;
+  readonly memberIds?: ReadonlyArray<string>;
+  readonly location?: string | null;
+  readonly notes?: string | null;
+  readonly reminders?: ReadonlyArray<EventReminder>;
+  readonly timeZone?: string | null;
+}
+
+/** An event of the family calendar. `EVENT#` is the outbox, so the kind is another word. */
+export interface CalendarEvent extends Doc {
+  readonly kind: 'CALEVENT';
+  readonly title: string;
+  /** The first occurrence. */
+  readonly when: EventWhen;
+  /** Empty: the whole family (RN-TAR-CALENDARIO-006). */
+  readonly memberIds: ReadonlyArray<string>;
+  readonly location: string | null;
+  readonly notes: string | null;
+  /** "This and the next ones" ends it on the day before (`until`) and starts another event. */
+  readonly recurrence: ScheduledRecurrence | null;
+  readonly reminders: ReadonlyArray<EventReminder>;
+  /** Zone of the device that created it; a reminder at 9 o'clock needs it (PQ-1265). */
+  readonly timeZone: string | null;
+  /** Changes to one occurrence only, by its original date. */
+  readonly exceptions: Readonly<Record<string, EventChange>>;
+  /** Only the id and the version stay. */
+  readonly deleted: boolean;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+export type CalendarDetail = 'full' | 'busyOnly';
+
+/** A calendar from outside the app and what the person who connected it chose to show (RN-TAR-AGENDA-006). */
+export interface ConnectedCalendar {
+  /** The id of the connection in a link; in an account, also the position of the calendar (`connections.ts`). */
+  readonly calendarId: string;
+  /** Id in the provider; `null` in a link. */
+  readonly providerId: string | null;
+  readonly name: string;
+  readonly enabled: boolean;
+  readonly detail: CalendarDetail;
+  /** `null`: the whole family. */
+  readonly ownerMemberId: string | null;
+}
+
+/** A Google account with its calendars, or a link, which is one calendar (ADR-0088). Never the token nor the link. */
+export interface CalendarConnection extends Doc {
+  readonly kind: 'CONNECTION';
+  readonly provider: 'google' | 'link';
+  readonly connectedBy: string;
+  /** E-mail of the account, only for who connected it; `null` in a link. */
+  readonly accountLabel: string | null;
+  readonly calendars: ReadonlyArray<ConnectedCalendar>;
+  /** The problem already announced, once for the whole account, and the credential that had it. */
+  readonly broken?: { readonly reason: 'reauthRequired' | 'notUpdating'; readonly credential: number } | null;
+  readonly deleted: boolean;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** Token or link of a connection, encrypted. It stays in the write table: the projector never copies it (RNF-SEG-021). */
+export interface ConnectionCredential extends Doc {
+  readonly kind: 'CREDENTIAL';
+  /** `null`: erased. */
+  readonly cipher: string | null;
+}
+
+/** A connection the person started and has not finished in the browser (ADR-0088). It works once and for a few minutes. */
+export interface PendingConnection extends Doc {
+  readonly kind: 'PENDING';
+  /** The `state` that goes to the provider and comes back. */
+  readonly id: string;
+  readonly startedBy: string;
+  readonly platform: Platform;
+  /** The account to connect again; `null`: a new one. */
+  readonly connectionId: string | null;
+  /** PKCE: useless without the code, which only the person who authorizes receives. */
+  readonly verifier: string;
+  readonly used: boolean;
+  /** In seconds, for the TTL of the table. */
+  readonly expiresAt: number;
+}
+
+export type Platform = 'web' | 'android' | 'ios';
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
@@ -225,6 +324,10 @@ export interface DocMap {
   readonly STAR: StarEntry;
   readonly REWARD: Reward;
   readonly REQUEST: RewardRequest;
+  readonly CALEVENT: CalendarEvent;
+  readonly CONNECTION: CalendarConnection;
+  readonly CREDENTIAL: ConnectionCredential;
+  readonly PENDING: PendingConnection;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];
