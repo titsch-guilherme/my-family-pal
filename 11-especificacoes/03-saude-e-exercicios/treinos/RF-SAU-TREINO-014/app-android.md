@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-014
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: d48f57e8e1fe1fd8
-atualizado: 2026-12-30
+base: 8b5e19f11a16ab40
+atualizado: 2026-12-31
 ---
 
 # RF-SAU-TREINO-014 · app-android — Trocar um exercício do treino por outro equivalente
@@ -272,6 +272,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-2351** (2026-12-27): **"Sem grupo muscular não aparece no mapa" (RF-SAU-EXERCICIO-003 C03) se prova por teste de tela e captura no Android e no iPhone, sem jornada E2E nos dois apps.** O mapa é um desenho sem texto, e a jornada no aparelho não lê o que está pintado. A jornada 68 segue conferindo que o exercício é salvo sem grupo, e o we…
 - **DEC-2353** (2026-12-27): **O PR 873 leva a rodada completa das 43 jornadas Android do módulo 03, no commit dele, em vez de só o que o portão cobra.** Uma rodada feita antes venceria quando ele entrasse. Depois dela, um PR só de documentos marca as specs provadas. Na mesma decisão, a ordem dos PRs de aparelho: no Android, o 897 antes do 914;…
 - **DEC-2411** (2026-12-28): **Cada PR de código da rodada r41 do módulo 03 entra só com a própria plataforma completa.** Vale para três PRs: o do iPhone (955), o do serviço e web (957) e o do Android. O portão de código cobra de cada um a validação, os testes e as capturas dos RFs da r41 em todas as plataformas, e nenhum entraria primeiro. Cad…
+- **DEC-2413** (2026-12-30): **Com o celular deitado, o painel do descanso vira uma faixa baixa de uma linha: −15 s, +15 s e "Pausar" à esquerda, sempre no mesmo lugar, e o tempo à direita deles.** "Usar {tempo} sempre" vai para o começo do rodapé, ao lado de trocar e "Pular descanso", onde aparece e some sem mover nada. Tocar num botão não mud…
 - **DEC-2436** (2026-12-28): **Exceção ao portão só para o PR 989, que faz a troca de receita no Android sempre avisar da restrição alimentar.** Ele pode entrar com dois itens em aberto: (1) a captura `cardapio-gerar` do Android abaixo de 95%, só pelo botão "Montar passo a passo", que chega no PR do Montar o cardápio (`RF-ALI-CARDAPIO-016`), co…
 - **DEC-2544** (2026-12-28): **Registrar vários itens de uma vez, ou trocar um item em "Comi o planejado", mostra um aviso só de restrição alimentar, com a lista dos itens, antes de gravar.** O aviso não impede o registro. Texto, desenho e caso de teste vão para o responsável na próxima rodada do 02; até lá, nada muda nos apps. Alternativa recu…
 - **DEC-2547** (2026-12-28): **O registro de progresso feito no mesmo dia da criação do objetivo, antes dele, fica fora do histórico do objetivo.** Continua no histórico da medida. É o que o serviço e os três apps já fazem; nada muda. Alternativa recusada: incluí-lo, com dois valores no dia da partida
@@ -318,7 +319,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Troca mantém as séries` | `710f66370e16950f` |
 | RN | `RN-SAU-TREINO-014` | `b12206f8652d9165` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `544a27aede97781f` |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `dc3dfa5dbe9c081b` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `055145cdb1055049` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -379,3 +380,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (a7987878→836b0155); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (4edc440f→544a27ae) |
 | 2026-12-30 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (74642d7f→055145cd); Tela `saude-e-exercicios/TreinosPlano` (ae9fbef8→7ef133d3) |
 | 2026-12-30 | status a atualizar → implementada |  |
+| 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (544a27ae→dc3dfa5d) |
+| 2026-12-31 | status a atualizar → implementada |  |
