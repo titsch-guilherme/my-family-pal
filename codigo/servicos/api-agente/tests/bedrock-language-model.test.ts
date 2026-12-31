@@ -10,7 +10,7 @@ const request: ModelRequest = {
   messages: [
     { role: 'user', text: 'oi' },
     { role: 'assistant', blocks: [{ type: 'opaque', value: { reasoningText: { text: '', signature: 's' } } }, { type: 'tool_call', id: 'c1', name: 'get_family', input: {} }] },
-    { role: 'tools', answers: [{ callId: 'c1', failed: true, content: '{}' }] },
+    { role: 'tools', answers: [{ callId: 'c1', failed: true, content: '{}' }], note: 'em português' },
   ],
   maxOutputTokens: 500,
 };
@@ -44,7 +44,7 @@ describe('BedrockLanguageModel', () => {
       messages: [
         { role: 'user', content: [{ guardContent: { text: { text: 'oi' } } }] },
         { role: 'assistant', content: [{ reasoningContent: { reasoningText: { text: '', signature: 's' } } }, { toolUse: { toolUseId: 'c1', name: 'get_family', input: {} } }] },
-        { role: 'user', content: [{ toolResult: { toolUseId: 'c1', status: 'error', content: [{ text: '{}' }] } }] },
+        { role: 'user', content: [{ toolResult: { toolUseId: 'c1', status: 'error', content: [{ text: '{}' }] } }, { text: 'em português' }] },
       ],
       inferenceConfig: { maxTokens: 500 },
       guardrailConfig: { guardrailIdentifier: 'g', guardrailVersion: '2', streamProcessingMode: 'sync' },

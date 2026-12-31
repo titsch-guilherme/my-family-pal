@@ -10,6 +10,7 @@ import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, typ
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
+import { WRITE_IN } from './prompt.ts';
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
@@ -402,7 +403,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       log.record('turn.failed', { reason: 'service_unavailable' });
       throw failed(NOTICES.failed);
     }
-    if (!waiting) messages.push({ role: 'tools', answers: round.answers });
+    if (!waiting) messages.push({ role: 'tools', answers: round.answers, note: WRITE_IN[input.toolContext.locale] });
     return waiting;
   };
 
