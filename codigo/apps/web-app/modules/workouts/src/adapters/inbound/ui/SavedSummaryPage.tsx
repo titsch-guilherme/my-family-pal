@@ -11,7 +11,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
-import type { SavedSession, WorkoutTake } from '../../../domain/session.ts';
+import { listsChange, type SavedSession, type WorkoutTake } from '../../../domain/session.ts';
 import type { Household } from '../../../domain/workouts.ts';
 import { keys } from './library-common.tsx';
 import { useLoadUnit } from './load-unit.ts';
@@ -73,7 +73,7 @@ function SavedSummary({ household, saved }: SavedData) {
   }, [proto, snackbar]);
 
   const { changes } = saved;
-  const canUpdate = !!changes && (changes.swaps.length > 0 || changes.rests.length > 0 || changes.supersets.length > 0 || changes.other);
+  const canUpdate = !!changes && (listsChange(changes) || changes.other);
   const lines = changes ? changeLinesOf(changes, saved.workoutName) : [];
   const offered = !settled && (!!changes || saved.canSaveAsWorkout);
   const chosen = saved.canSaveAsWorkout ? saveAsNew && !!newName.trim() : updateWorkout || useLoads;

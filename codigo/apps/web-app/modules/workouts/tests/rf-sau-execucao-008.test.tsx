@@ -65,6 +65,13 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     expect(fake.state.session.finished[0]!.options).toMatchObject({ updateWorkout: true, useTodayLoadsAsTargets: false });
   });
 
+  it('[RF-SAU-EXECUCAO-008] C08 Uma linha para cada mudança', async () => {
+    await open('/workouts/session/summary?state=variasMudancas');
+    await heading('Treino concluído');
+    const lines = [...screen.getByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ }).closest('label')!.querySelectorAll('.mfp-rs-change')].map((x) => x.textContent);
+    expect(lines).toEqual(['Remada curvada com barra vira Remada baixa no cabo em “Puxar 1”', 'Prancha entra em “Puxar 1”', 'Pullover com halter · 5 séries']);
+  });
+
   it('[RF-SAU-EXECUCAO-008] C07 O treino mudou durante a sessão', async () => {
     const fake = await open('/workouts/session/summary?state=resumo', {
       edit: (f) => {

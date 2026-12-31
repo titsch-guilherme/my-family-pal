@@ -11,7 +11,7 @@ import { commandErrorText } from './error-text.ts';
 import { useFoodUnits } from './food-units.ts';
 import { ingredientMeta, kcal, mealsText } from './format.ts';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
-import { CaloriesPanel, RestrictionWarnings } from './recipe-view.tsx';
+import { CaloriesPanel, RestrictionWarnings, servingsText } from './recipe-view.tsx';
 import { t } from './texts.ts';
 import { errorCode, useAppRecipe, useMyRestrictions, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
@@ -73,7 +73,7 @@ export function AppRecipePage() {
           <Banner tone="info">{t.recipes.fromAppRecipeNote}</Banner>
           <RestrictionWarnings recipe={r} restrictions={restrictions.data} member={ctx.displayName} />
           <CaloriesPanel perServing={r.perServing} servings={r.servings} />
-          <p className="mfp-nutri-note">{[t.recipes.servingsCount(String(r.servings)), t.recipes.mealsLine(mealsText(r.meals))].join(' · ')}</p>
+          <p className="mfp-nutri-note">{[servingsText(r.servings), t.recipes.mealsLine(mealsText(r.meals))].join(' · ')}</p>
         </div>
         <div className="mfp-nutri-stack">
           <section className="mfp-nutri-panel">

@@ -112,7 +112,7 @@ Convenção proposta na fundação do `web-admin-app` (iteração 06). Os contra
 | Dono | Só o serviço dono do agregado publica eventos dele |
 | Conteúdo | Fatos necessários aos consumidores conhecidos, **sem dados sensíveis desnecessários** (dados de saúde e de dependentes trafegam por referência sempre que possível) |
 | Entrega | Pelo menos uma vez (at-least-once), sem ordem global garantida; ordem por agregado verificável por `aggregateVersion` |
-| Retenção | Eventos ficam na tabela de escrita (outbox) com TTL (proposta: 90 dias) e no arquivo do EventBridge (proposta: 30 dias, para replay); ver `03-arquitetura/01-sistema/04-dados` |
+| Retenção | Eventos ficam na tabela de escrita (outbox) com TTL (proposta: 90 dias) e no arquivo do EventBridge (proposta: 30 dias, para replay; o código usa 30 em `dev` e 365 em `prod`); ver `03-arquitetura/01-sistema/04-dados` |
 
 ### Envelope (CloudEvents 1.0 no `detail` do EventBridge)
 

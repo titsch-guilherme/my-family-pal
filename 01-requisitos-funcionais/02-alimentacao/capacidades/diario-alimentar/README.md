@@ -3,7 +3,7 @@ id: CAP-ALI-DIARIO
 status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 ---
 
 # diario-alimentar
@@ -43,6 +43,7 @@ Membro adulto (o próprio diário e, pela regra de adultos, o de outro adulto (d
 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | referência Lifesum (itens escolhidos) | aprovado |
 | RF-ALI-DIARIO-018 | Ver no diário os ingredientes de cada prato | pedido do responsável em 2026-12-27 | aprovado |
 | RF-ALI-DIARIO-019 | Ajustar os ingredientes ao registrar | pedido do responsável em 2026-12-27 | aprovado |
+| RF-ALI-DIARIO-020 | Alterar os valores de um registro de calorias rápidas | pedido do responsável em 2026-12-31 | aprovado |
 
 ## Backlog
 

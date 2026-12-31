@@ -90,6 +90,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-017 Vários itens | AdicionarAlimento `escolhidos`, `avisoVarios`, `descartar` |
 | RF-ALI-DIARIO-018 Ingredientes no diário | Diario `hoje`, `ingredientes`, `ingredientesAbertos` |
 | RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar | Diario `registrarFlexivel`, `registrarOutros`, `registrarSemIngrediente`, `ingredientesSemUm`, `editarFlexivel`; AdicionarAlimento `receita`, `receitaFlexivel` |
+| RF-ALI-DIARIO-020 Alterar calorias rápidas | Diario `editarRapidas`, `editarRapidasAviso` |
 | RF-ALI-ALIMENTO-001 a -016 | Alimentos (todos os estados); AdicionarAlimento `resultados`, `detalhe`, `liquido`, `naoEncontrado` |
 | RF-ALI-RECEITA-001 a -009 | Receitas (todos os estados) |
 | RF-ALI-RECEITA-012 Ingrediente flexível | Receitas `ingrediente`, `ingredienteFlexivel`, `detalheFlexivel` |

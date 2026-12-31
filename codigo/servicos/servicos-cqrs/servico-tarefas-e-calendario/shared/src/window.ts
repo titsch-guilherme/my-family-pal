@@ -1,5 +1,5 @@
 import type { Window } from './board.ts';
-import type { FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from './model.ts';
+import type { CalendarConnection, CalendarEvent, FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from './model.ts';
 import { parseKey } from './keys.ts';
 import { occurrenceOf, occurrencesOf } from './occurrences.ts';
 
@@ -27,6 +27,10 @@ export interface TaskReader {
   rewards(familyId: string): Promise<Reward[]>;
   /** Requests without an answer and the ones declined since a day (UTC). */
   requests(familyId: string, declinedSince: string): Promise<RewardRequest[]>;
+  /** Calendar events that may be on a day of the period; the caller calculates the occurrences. */
+  events(familyId: string, from: string, to: string): Promise<CalendarEvent[]>;
+  /** Accounts and links connected by the family, without the disconnected ones. */
+  connections(familyId: string): Promise<CalendarConnection[]>;
 }
 
 /**

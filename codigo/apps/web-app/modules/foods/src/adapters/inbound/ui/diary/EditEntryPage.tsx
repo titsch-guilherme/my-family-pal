@@ -15,7 +15,7 @@ import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { amount, grams, fieldQuantity, num } from '../format.ts';
-import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
+import { MAX_QUANTITY, plainMeasureBase, plainMeasureName, quantityError, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
@@ -39,7 +39,7 @@ export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
 
 export const parseQuantity = (text: string): number | null => {
   const n = Number(withoutThousands(text).replace(',', '.'));
-  return text.trim() !== '' && Number.isFinite(n) && n > 0 && n <= 9999 ? Math.round(n * 100) / 100 : null;
+  return text.trim() !== '' && Number.isFinite(n) && n > 0 && n <= MAX_QUANTITY ? Math.round(n * 100) / 100 : null;
 };
 
 const scale = (m: Macros, k: number): Macros => ({ kcal: m.kcal * k, proteinG: m.proteinG * k, carbsG: m.carbsG * k, fatG: m.fatG * k });
@@ -168,7 +168,7 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
         {dish ? total : null}
         {hasQuantity ? (
           <div className="mfp-nutri-qty mfp-nutri-qty--measure">
-            <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
+            <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? quantityError(quantity) : undefined} />
             {measures.length > 0 ? (
               <SelectField label={t.nutrition.measure} value={measureId} onChange={(e) => setMeasureId(e.target.value)} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} />
             ) : dish ? (

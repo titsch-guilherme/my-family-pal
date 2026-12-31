@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-31-r28",
+  "gerado_em": "2026-12-31T15:46:07",
+  "exportado_em": "2026-12-31T15:46:39Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread 'Criar alimentos compostos pelo MCP' em 2026-12-31 15:46 UTC ('Aprovar as duas'): create_composite_food e update_composite_food, no MCP e no assistente do app.",
+  "itens": {
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4f001ea5b0e65382",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    }
+  }
+}

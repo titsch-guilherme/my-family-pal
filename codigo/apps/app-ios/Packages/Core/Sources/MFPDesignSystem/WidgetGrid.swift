@@ -37,7 +37,7 @@ private struct WidgetSlot: LayoutValueKey { static let defaultValue: MfpWidgetFo
 
 extension View {
     /// Place of a child of `MfpWidgetGrid`; without it the child takes the whole row. `MfpWidget` does it by itself.
-    func mfpWidgetSlot(_ format: MfpWidgetFormat) -> some View { layoutValue(key: WidgetSlot.self, value: format) }
+    func mfpWidgetSlot(_ format: MfpWidgetFormat?) -> some View { layoutValue(key: WidgetSlot.self, value: format) }
 }
 
 /// Grid of the panel: 2, 4 or 6 columns by the width of its own area, dense. It has the height of its content, so it goes
