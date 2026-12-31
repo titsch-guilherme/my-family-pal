@@ -99,6 +99,7 @@ import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSetTableAdd
 import com.myfamilypal.core.designsystem.components.MfpSetTableHead
+import com.myfamilypal.core.designsystem.components.MfpSetTableRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
@@ -362,7 +363,8 @@ private fun OngoingBanner(title: String, body: String, action: String, onAction:
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(WorkoutGlyphs.Clock, contentDescription = null, tint = c.successFg, modifier = Modifier.size(20.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // Read as one, before the button (DIV-2634).
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold), color = c.successFg)
             Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.textPrimary)
         }
@@ -884,14 +886,17 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
                     ),
                 ) {
                     HorizontalDivider(color = c.borderDefault)
-                    Row(Modifier.fillMaxWidth().heightIn(min = 55.dp).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text((i + 1).toString(), modifier = Modifier.width(44.dp), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold))
-                        if (weighted) Box(Modifier.weight(1f)) { SetField(o.loads[i], { vm.setLoad(i, it) }, stringResource(R.string.health_weight_of_set, i + 1), KeyboardType.Decimal, { vm.focusSet(i) }) }
-                        Box(Modifier.weight(1f)) { SetField(o.reps[i], { vm.setReps(i, it) }, stringResource(if (timed) R.string.session_time_of_set else R.string.health_reps_of_set, i + 1), if (timed) KeyboardType.Text else KeyboardType.Number, { vm.focusSet(i) }) }
-                        Box(Modifier.width(48.dp), contentAlignment = Alignment.Center) {
-                            MfpIconButton(MfpGlyphs.Close, stringResource(R.string.workouts_remove_set, i + 1), { vm.removeSet(i) }, enabled = o.reps.size > 1)
-                        }
-                    }
+                    MfpSetTableRow(
+                        Modifier.heightIn(min = 55.dp),
+                        index = { Text((i + 1).toString(), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold)) },
+                        load = if (!weighted) null else ({ SetField(o.loads[i], { vm.setLoad(i, it) }, stringResource(R.string.health_weight_of_set, i + 1), KeyboardType.Decimal, { vm.focusSet(i) }) }),
+                        reps = { SetField(o.reps[i], { vm.setReps(i, it) }, stringResource(if (timed) R.string.session_time_of_set else R.string.health_reps_of_set, i + 1), if (timed) KeyboardType.Text else KeyboardType.Number, { vm.focusSet(i) }) },
+                        action = {
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                MfpIconButton(MfpGlyphs.Close, stringResource(R.string.workouts_remove_set, i + 1), { vm.removeSet(i) }, enabled = o.reps.size > 1)
+                            }
+                        },
+                    )
                 }
             }
             MfpSetTableAdd(stringResource(R.string.health_add_set), vm::addSet)

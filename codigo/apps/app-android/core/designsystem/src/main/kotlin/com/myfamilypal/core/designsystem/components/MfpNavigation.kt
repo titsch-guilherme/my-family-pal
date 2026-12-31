@@ -280,7 +280,11 @@ private fun NavItem(d: MfpNavDestination, active: Boolean, labelSize: TextUnit, 
  * `action-secondary-bg/-fg`, 700. O leitor de tela ouve o nome do seletor e "selecionado" no atual.
  */
 @Composable
-fun MfpSectionNav(label: String, sections: List<Pair<String, Boolean>>, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun MfpSectionNav(label: String, sections: List<Pair<String, Boolean>>, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) =
+    MfpTabsWhenCut(label, sections.map { it.first }, sections.indexOfFirst { it.second }, onSelect, modifier, padding = 16.dp) { SectionSegments(label, sections, onSelect, it) }
+
+@Composable
+private fun SectionSegments(label: String, sections: List<Pair<String, Boolean>>, onSelect: (Int) -> Unit, modifier: Modifier) {
     val c = MfpTheme.colors
     Layout(
         content = {

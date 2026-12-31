@@ -32,4 +32,13 @@ public final class MenuModule: Sendable {
                                         onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
         MenuRootView(useCases: useCases, shopping: shopping, connectivity: connectivity, changes: changes, flow: flow, sectionNav: sectionNav, onLink: onLink, onDepthChange: onDepthChange)
     }
+
+    /// The shopping list over another section of Alimentação (RF-ALI-COMPRAS-008). `onOpenMenu` leads to Cardápio, always on the week.
+    @MainActor public func makeShoppingList(connectivity: any ConnectivityMonitor, onBack: @escaping () -> Void, onOpenMenu: @escaping () -> Void) -> some View {
+        ShoppingListRootView(useCases: shopping, connectivity: connectivity, onBack: onBack, onViewMenu: { [flow] in
+            flow.stack = []
+            onBack()
+            onOpenMenu()
+        })
+    }
 }

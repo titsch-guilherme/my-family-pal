@@ -3,7 +3,7 @@
 // (05-design/design-system/componentes/3-aprovado/<Name>/README.md; specs in 11-especificacoes/00-design-system/<Name>/web-app.md).
 // Texts always come from the caller (catalog); nothing here is hard-coded copy.
 
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type FocusEvent, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type FocusEvent, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -94,9 +94,21 @@ export interface SegmentedControlProps<T extends string = string> {
 }
 
 export function SegmentedControl<T extends string = string>({ label, items, value, onChange, mode = 'tabs', inline, className }: SegmentedControlProps<T>) {
+  const track = useRef<HTMLDivElement>(null);
+  // Where the options do not fit, the track scrolls: the current one is in view (RNF-USAB-005). Only as much as it takes,
+  // with the 4 px of the track around it.
+  useLayoutEffect(() => {
+    const el = track.current;
+    const item = el?.querySelector('[aria-selected="true"], [aria-checked="true"], [aria-pressed="true"]');
+    if (!el || !item) return;
+    const [box, at] = [el.getBoundingClientRect(), item.getBoundingClientRect()];
+    const [before, after] = [at.left - box.left - 4, at.right - box.right + 4];
+    if (after > 0) el.scrollLeft += after;
+    else if (before < 0) el.scrollLeft += before;
+  }, [value]);
   const role = mode === 'tabs' ? 'tablist' : mode === 'radio' ? 'radiogroup' : 'group';
   return (
-    <div className={cx('mfp-segmented', inline && 'mfp-segmented--inline', className)} role={role} aria-label={label}>
+    <div ref={track} className={cx('mfp-segmented', inline && 'mfp-segmented--inline', className)} role={role} aria-label={label}>
       {items.map((item) => {
         const on = item.id === value;
         const state = mode === 'tabs' ? { role: 'tab', 'aria-selected': on } : mode === 'radio' ? { role: 'radio', 'aria-checked': on } : { 'aria-pressed': on };
@@ -365,6 +377,8 @@ export interface RestTimerProps {
   readonly skipText?: string;
   readonly skipLabel?: string;
   readonly onSkip?: () => void;
+  /** The screen says the end aloud in a live region of its own, there since before it: this one stays quiet. */
+  readonly announced?: boolean;
 }
 
 export const formatClock = (seconds: number): string => {
@@ -372,7 +386,7 @@ export const formatClock = (seconds: number): string => {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
 
-export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust, paused, pauseText, onTogglePause, keepText, onKeep, compact, skipText, skipLabel, onSkip }: RestTimerProps) {
+export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust, paused, pauseText, onTogglePause, keepText, onKeep, compact, skipText, skipLabel, onSkip, announced }: RestTimerProps) {
   const center = (
     <div className="mfp-rest-timer__center">
       <p className="mfp-rest-timer__label">{label}</p>
@@ -382,7 +396,7 @@ export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, a
   );
   if (done) {
     return (
-      <section className={compact ? 'mfp-rest-timer mfp-rest-timer--done mfp-rest-timer--compact' : 'mfp-rest-timer mfp-rest-timer--done'} role="status" aria-live="assertive">
+      <section className={compact ? 'mfp-rest-timer mfp-rest-timer--done mfp-rest-timer--compact' : 'mfp-rest-timer mfp-rest-timer--done'} tabIndex={-1} {...(announced ? {} : { role: 'status', 'aria-live': 'assertive' as const })}>
         {compact ? null : <span />}
         {center}
         {compact ? null : <span />}

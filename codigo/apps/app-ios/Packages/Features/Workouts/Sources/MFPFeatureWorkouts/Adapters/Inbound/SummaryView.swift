@@ -131,8 +131,7 @@ public struct SummaryView: View {
     }
 
     private func updateHelp(_ s: WorkoutSession) -> String? {
-        guard let swapped = SessionRules.swapToKeep(s), let from = swapped.swappedFrom else { return nil }
-        return T.summaryUpdateWorkoutHelp(from.name(Fmt.language), swapped.exercise.name(Fmt.language), s.workoutName)
+        SavedSummaryView.lines(SessionRules.changes(s, language: Fmt.language), workoutName: s.workoutName)
     }
 
     private func dock(_ s: WorkoutSession, regular: Bool) -> some View {

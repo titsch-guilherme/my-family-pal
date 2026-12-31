@@ -10,6 +10,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
@@ -60,11 +61,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.TextRange
@@ -84,6 +87,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -95,6 +99,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -431,7 +436,8 @@ fun MfpField(
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     if (!readOnly && kind != MfpFieldKind.Search) MfpTrackTyped(value, focused)
-    Column(modifier.fillMaxWidth().mfpKeepInView(focused)) {
+    // Read whole before what is beside it: label, then field.
+    Column(modifier.fillMaxWidth().mfpKeepInView(focused).semantics { isTraversalGroup = true }) {
         if (!hideLabel) Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
             if (optionalLabel != null) Text(optionalLabel, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
@@ -447,7 +453,13 @@ fun MfpField(
             errorBorderColor = c.dangerFg,
             disabledTextColor = c.textDisabled,
         )
-        val singleLine = kind != MfpFieldKind.LongText
+        // A choice is read, not typed: in a larger font what does not fit goes to the next line instead of being cut.
+        val density = LocalDensity.current
+        var fieldWidth by remember { mutableIntStateOf(0) }
+        val measurer = rememberTextMeasurer()
+        val wraps = select && density.fontScale > 1f && fieldWidth > 0 &&
+            measurer.measure(value, MaterialTheme.typography.bodyLarge, maxLines = 1).size.width > fieldWidth - with(density) { 28.dp.roundToPx() }
+        val singleLine = kind != MfpFieldKind.LongText && !wraps
         val shape = RoundedCornerShape(12.dp)
         val textColor = if (enabled) c.textPrimary else c.textDisabled
         // mfp-field--leading: a 20 dp icon and the text 44 dp from the edge (Material leaves 50).
@@ -467,7 +479,7 @@ fun MfpField(
                     onValueChange(if (maxLength != null) next.text.take(maxLength) else next.text)
                 }
             },
-            modifier = Modifier.fillMaxWidth().heightIn(min = if (singleLine) 48.dp else 96.dp).semantics {
+            modifier = Modifier.fillMaxWidth().then(if (select) Modifier.onSizeChanged { fieldWidth = it.width } else Modifier).heightIn(min = if (singleLine || wraps) 48.dp else 96.dp).semantics {
                 // The label sits above the field, so the field carries it (and the unit) as its accessible name.
                 contentDescription = accessibleName ?: if (unit != null) "$label, $unit" else label
                 if (error != null) error(error)
@@ -479,7 +491,7 @@ fun MfpField(
             textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp, color = textColor, textAlign = if (unit != null) TextAlign.End else TextAlign.Start),
             cursorBrush = SolidColor(c.borderFocus),
             singleLine = singleLine,
-            minLines = if (singleLine) 1 else 3,
+            minLines = if (singleLine || wraps) 1 else 3,
             interactionSource = interaction,
             visualTransformation = if (kind == MfpFieldKind.Password && !revealed) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = when (kind) {
@@ -516,8 +528,9 @@ fun MfpField(
                     // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).
                     // A fixed slot, so the number ends at the same place whatever the unit ("mm", "cm", "kg").
                     unit != null -> ({
-                        Box(Modifier.width(54.dp), contentAlignment = Alignment.CenterEnd) {
-                            Text(unit, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp), color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(end = 8.dp))
+                        // It grows with the font size, so that "min" does not become "mi" (DIV-2634).
+                        Box(Modifier.widthIn(min = 54.dp, max = 160.dp), contentAlignment = Alignment.CenterEnd) {
+                            Text(unit, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp), color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(start = 6.dp, end = 8.dp))
                         }
                     })
                     else -> null
@@ -568,7 +581,8 @@ fun MfpFieldRow(fields: List<@Composable () -> Unit>, modifier: Modifier = Modif
  * largura da tela menos 2×24 até 560 dp, sobre o véu `scrim` do design system. Simples = título em pergunta e uma frase;
  * reforçada = ícone de 28 dp (triângulo de alerta em `danger-fg`, ou `icon`), lista do que muda (14/1,5 `text-primary`,
  * marcadores com recuo de 20) e botão de perigo com o verbo. Ações à direita (Text + confirmatória), 8 dp entre elas; a
- * ação destrutiva não fecha pelo véu. O que passa da altura da tela rola, e as ações ficam sempre à vista (RNF-USAB-005).
+ * ação destrutiva não fecha pelo véu. O que passa da altura da tela rola, e as ações ficam sempre à vista (RNF-USAB-005);
+ * só com um campo e pouca altura (celular deitado com o teclado) elas vão para o fim da rolagem.
  */
 @Composable
 fun MfpDialog(
@@ -601,7 +615,7 @@ fun MfpDialog(
                 window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
             }
         }
-        Box(
+        BoxWithConstraints(
             Modifier
                 .fillMaxSize()
                 .background(c.scrim)
@@ -610,6 +624,9 @@ fun MfpDialog(
                 .windowInsetsPadding(WindowInsets.safeDrawing),
             contentAlignment = Alignment.Center,
         ) {
+            // A field and the keyboard on a phone on its side: the field with its label takes what is left, and the actions
+            // come after it in the scroll. The content keeps its place, so the field keeps the focus.
+            val short = content != null && maxHeight < SHORT_FOR_FIELD
             Column(
                 Modifier
                     .padding(horizontal = 24.dp)
@@ -619,11 +636,12 @@ fun MfpDialog(
                     .background(c.bgSurfaceRaised, RoundedCornerShape(28.dp))
                     .pointerInput(Unit) { detectTapGestures { } }
                     .semantics { paneTitle = title }
-                    .padding(24.dp),
+                    .then(if (short) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                    .padding(horizontal = 24.dp, vertical = if (short) 16.dp else 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // RNF-USAB-005: with a large font or a short screen the text scrolls, and the actions below stay in sight.
-                Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column((if (short) Modifier else Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     if (icon != null) Icon(icon, contentDescription = null, tint = iconTint ?: if (danger) c.dangerFg else c.textSecondary, modifier = Modifier.size(28.dp))
                     Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.semantics { heading() })
                     // mfp-dialog__body: 15/1.5 text-secondary.
@@ -653,6 +671,9 @@ fun MfpDialog(
     }
 }
 
+/** Below it, the title, a field with its label and the actions do not fit together (224 dp at the usual font size). */
+private val SHORT_FOR_FIELD = 224.dp
+
 /** Measures the content [extra] wider than the parent allows and lets the surplus out at the start edge. */
 private fun Modifier.startOverhang(extra: Dp) = layout { measurable, constraints ->
     val more = extra.roundToPx()
@@ -666,7 +687,8 @@ private fun Modifier.startOverhang(extra: Dp) = layout { measurable, constraints
  * `dimBehind = false` deixa o véu para a tela, que escurece só o conteúdo (`mfp-scrim--contained`, a barra do topo fica clara).
  *
  * Arrastar é o gesto da folha do Material 3 (RN-APP-TELA-004 e -005): pela alça, pelo cabeçalho e pelo conteúdo no topo.
- * O conteúdo rola por dentro quando não cabe; `actions` fica fixo embaixo dele, acima do teclado (RN-APP-TELA-007).
+ * O conteúdo rola por dentro quando não cabe; `actions` fica fixo embaixo dele, acima do teclado (RN-APP-TELA-007). Se o
+ * cabeçalho e as ações não deixam espaço nem para um campo (celular deitado, letra grande), a folha inteira rola.
  * `busy` segura a folha enquanto a ação é enviada. Com algo digitado ou uma escolha trocada, fechar pergunta
  * antes de descartar (RN-APP-TELA-006, DEC-631): a folha descobre sozinha pelos campos, caixas e datas; `unsaved` dá a
  * resposta da tela quando ela sabe melhor (uma linha incluída ou removida). Ocupa no máximo 90% da altura da tela.
@@ -697,6 +719,7 @@ fun MfpSheet(
     val dirty by rememberUpdatedState(unsaved ?: typed.any)
     val dismiss by rememberUpdatedState(onDismiss)
     val finger = remember { FingerDown() }
+    val room = remember { MfpTypingRoom() }
     // mfp-sheet: at most 90% of the screen, less the handle above the content.
     val tallest = (LocalConfiguration.current.screenHeightDp * 0.9f).dp - HANDLE
     // On the parts of the sheet, not on its `modifier`: that one covers the top of the window, over the scrim.
@@ -735,10 +758,10 @@ fun MfpSheet(
         },
     ) {
         // The sheet covers the navigation, so what stays above it does not come to the sheet's own dock.
-        CompositionLocalProvider(LocalMfpTypedFields provides typed, LocalMfpAboveNavigation provides null, LocalMfpTypingRoom provides null) {
-            Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp)) {
+        CompositionLocalProvider(LocalMfpTypedFields provides typed, LocalMfpAboveNavigation provides null, LocalMfpTypingRoom provides room) {
+            Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).mfpSheetRoom(room, padding = 40.dp).padding(top = 16.dp, bottom = 24.dp)) {
                 if (title != null) {
-                    Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.mfpSheetPart(room, MfpFixedPart.TopBar).padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
                         MfpIconButton(MfpGlyphs.Close, closeLabel, ::close, enabled = !busy)
                     }
@@ -748,7 +771,7 @@ fun MfpSheet(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     content = content,
                 )
-                if (actions != null) Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = actionsGap), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)
+                if (actions != null) Column(Modifier.mfpSheetPart(room, MfpFixedPart.MainAction).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = actionsGap), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)
             }
         }
         if (asking) MfpDialog(

@@ -33,7 +33,7 @@ export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions
       const what = sources?.length ? `${allergenName(allergen)} (${sources.join(', ')})` : allergenName(allergen);
       out.push(`${t.nutrition.restrictionWarning(what, restriction ? restrictionName(restriction.id) : allergenName(allergen), name)}.`);
     }
-    if (diets && r.diet && recipe.notForDiets.includes(r.diet)) out.push(t.diary.dietWarning(dietName(r.diet), name));
+    if (diets && r.diet && recipe.notForDiets.includes(r.diet)) out.push(`${t.diary.dietWarning(dietName(r.diet), name)}.`);
   }
   return out;
 }

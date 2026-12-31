@@ -421,6 +421,7 @@ enum T {
     static func menuFoodInUnit(_ food: String, _ unit: String) -> String { pick("\(food), em \(unit)", "\(food), in \(unit)") }
     static var menuNotIncluded: String { pick("Não entra", "Left out") }
     static func menuKcalAmount(_ kcal: String) -> String { pick("\(kcal) kcal", "\(kcal) kcal") }
+    static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
     static var healthUnitKg: String { pick("kg", "kg") }
     static var healthUnitLb: String { pick("lb", "lb") }
     static func goalsDefaultNameReach(_ value: String) -> String { pick("Chegar a \(value)", "Reach \(value)") }

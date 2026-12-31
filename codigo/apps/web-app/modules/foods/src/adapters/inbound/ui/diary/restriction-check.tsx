@@ -137,14 +137,15 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
     <Dialog
       open
       alert
-      title={only ? only.reasons.join(' ') : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
+      title={only ? only.reasons.join('. ') : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
       body={
         only ? (
           only.allergens.length > 0 ? t.addFood.restrictionConfirm(only.name, lower(joinNames(only.allergens.map(allergenName)))) : undefined
         ) : (
           // Spans: the dialog's body, which also describes it, is a paragraph.
           <span style={column(16)}>
-            <span role="list" style={listStyle}>
+            {/* A stop of the Tab key, for the arrows to scroll it. */}
+            <span role="list" tabIndex={0} style={listStyle}>
               {conflicts.map((c, i) => (
                 <span key={i} role="listitem" style={column(2)}>
                   <strong style={nameStyle}>{c.name}</strong>
@@ -161,7 +162,7 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
       onClose={onCancel}
       actions={
         <>
-          <Button variant="text" onClick={onCancel}>
+          <Button variant="text" data-autofocus onClick={onCancel}>
             {t.common.cancel}
           </Button>
           <Button onClick={onLog}>{t.nutrition.log}</Button>

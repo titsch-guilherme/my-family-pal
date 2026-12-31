@@ -285,3 +285,37 @@ html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 .lp-invite .mfp-empty-state { padding: var(--mfp-space-8) 0; }
 .lp-invite .mfp-store-badge { display: flex; justify-content: center; min-height: 54px; }
 .lp-invite__legal { text-align: center; line-height: 1.5; margin: auto 0 0; }
+/* The rows drawn here are samples in narrow cards: the large-text rule of the app's rows (`@mfp/ui`, DIV-2586) would also
+   catch the normal text, so they have their own limit. The narrowest one with the normal text has 13em inside. */
+body .mfp-list-item { container-type: normal; }
+body .mfp-list-item:not(li > *) { flex-wrap: nowrap; }
+body li > .mfp-list-item { container: lp-sample / inline-size; }
+@container lp-sample (max-width: 12em) {
+  .mfp-list-item__title { white-space: normal; overflow-wrap: anywhere; }
+  .mfp-list-item__trailing { flex: 1 0 100%; }
+  .mfp-list-item__leading ~ .mfp-list-item__trailing { box-sizing: border-box; padding-inline-start: 56px; }
+}
+body .lp-minor .mfp-list-item { flex-wrap: wrap; }
+.lp-minor .mfp-list-item__content { min-width: min-content; }
+
+/* Large text and 200% zoom: nothing leaves the page (RNF-USAB-005, DIV-2589). The widths are in `em`, so with the normal
+   text only the page of 320 px changes. */
+body { overflow-wrap: break-word; }
+body .mfp-badge--lg, body .mfp-chip--suggestion { max-width: max(100%, 200px); box-sizing: border-box; white-space: normal; }
+.mfp-site-header { container: lp-header / inline-size; }
+@container lp-header (max-width: 21.9em) {
+  .mfp-site-header__brand { flex: 0 1 auto; min-width: 0; height: auto; }
+  .mfp-site-header__brand img { width: 100%; height: auto; max-height: 40px; }
+}
+/* The sections of the site go to a line of their own when they do not fit beside the brand and the actions. */
+@media (min-width: 840px) {
+  @container lp-header (max-width: 45em) {
+    .mfp-site-header__inner { flex-wrap: wrap; padding-block: var(--mfp-space-2); }
+    .mfp-site-header__nav { order: 1; flex: 1 0 100%; margin-left: 0; }
+    .mfp-site-header__list { flex-wrap: wrap; }
+  }
+}
+.mfp-site-footer__cols > *, .lp-facts > * { min-width: 0; }
+.mfp-site-footer__link { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.lp-facts > * > * { min-width: 0; }
+.lp-module__sample .mfp-composer__bar > :not(.mfp-icon-button) { min-width: 0; overflow-wrap: anywhere; }

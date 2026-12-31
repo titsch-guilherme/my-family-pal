@@ -17253,7 +17253,9 @@
         "web:menu",
         "web:foods",
         "web:recipes",
-        "ios:menu"
+        "ios:menu",
+        "ios:foods",
+        "ios:recipes"
       ]
     },
     "shopping.viewList": {
@@ -21477,6 +21479,7 @@
       "pt-BR": "Pular",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ]
     },
