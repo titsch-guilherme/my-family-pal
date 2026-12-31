@@ -351,7 +351,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "d41118b31c3272eb",
+    "ROTEIRO": "eaf87b43ae14715e",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -784,13 +784,13 @@
     "TEXTO:addFood.discardTitleOne": "9432dddea2ffd1f4",
     "TEXTO:addFood.logCountOne": "d8c0c5c159535ac3",
     "TEXTO:diary.copiedCountOne": "441537ca50915801",
-    "TEXTO:addFood.quantityTooLarge": "9b8f8a32af018770",
-    "TEXTO:addFood.recipeSubtitleOne": "aeee0d73188ea4d9",
-    "TEXTO:addFood.restrictionConfirmDiet": "efa5d82d63ef9ede",
-    "TEXTO:diary.dishGoneConfirm": "d059887fd5380ad6",
-    "TEXTO:diary.restrictionsUncheckedTitle": "ff42ddb706d8a603",
-    "TEXTO:menu.restrictionsUnread": "c9ec22195d16b12b",
-    "TEXTO:menu.restrictionsUnreadMany": "2bccbf8ec20d9cf8"
+    "TEXTO:addFood.quantityTooLarge": "a77c484068109860",
+    "TEXTO:addFood.recipeSubtitleOne": "93cf92d62d698b1c",
+    "TEXTO:addFood.restrictionConfirmDiet": "ffd40ad555e30f94",
+    "TEXTO:diary.dishGoneConfirm": "d7d18cf7aaaf82b1",
+    "TEXTO:diary.restrictionsUncheckedTitle": "5911680e72823fbd",
+    "TEXTO:menu.restrictionsUnread": "a8e85e963f639e4b",
+    "TEXTO:menu.restrictionsUnreadMany": "5ff96ccdcda2db8f"
   },
   "mudancas": [
     {
@@ -16787,6 +16787,78 @@
       "para": "cc4bf204d8ec3c39"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2582",
+      "em": "2026-12-31T16:06:48",
+      "sha": "93373951d0",
+      "de": "a600c4e39517373c",
+      "para": "8f67e95f99af64f6"
+    },
+    {
+      "item": "TEXTO:addFood.quantityTooLarge",
+      "classe": "mecanica",
+      "ref": "DIV-2661",
+      "em": "2026-12-31T16:06:50",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "c4b599cff5e20eab"
+    },
+    {
+      "item": "TEXTO:addFood.recipeSubtitleOne",
+      "classe": "mecanica",
+      "ref": "DIV-2473",
+      "em": "2026-12-31T16:06:52",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "ce1452f8e7de9be7"
+    },
+    {
+      "item": "TEXTO:addFood.restrictionConfirmDiet",
+      "classe": "mecanica",
+      "ref": "DIV-2472",
+      "em": "2026-12-31T16:06:54",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "e48b919c5353d728"
+    },
+    {
+      "item": "TEXTO:diary.dishGoneConfirm",
+      "classe": "mecanica",
+      "ref": "DIV-2472",
+      "em": "2026-12-31T16:06:56",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "49eb9afe4ffe008e"
+    },
+    {
+      "item": "TEXTO:diary.restrictionsUncheckedTitle",
+      "classe": "mecanica",
+      "ref": "DIV-2472",
+      "em": "2026-12-31T16:06:58",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "800a730870fa188b"
+    },
+    {
+      "item": "TEXTO:menu.restrictionsUnread",
+      "classe": "mecanica",
+      "ref": "DIV-2582",
+      "em": "2026-12-31T16:07:00",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "71ebe330c87fd576"
+    },
+    {
+      "item": "TEXTO:menu.restrictionsUnreadMany",
+      "classe": "mecanica",
+      "ref": "DIV-2582",
+      "em": "2026-12-31T16:07:02",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "ff8e889cd5b6a737"
+    },
+    {
       "item": "TEXTO:addFood.quantityTooLarge",
       "classe": "mecanica",
       "ref": "DIV-2661",
@@ -16857,6 +16929,78 @@
       "sha": "022068ce16",
       "de": "a600c4e39517373c",
       "para": "d41118b31c3272eb"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2582",
+      "em": "2026-12-31T18:25:18",
+      "sha": "0eaa598165",
+      "de": "d41118b31c3272eb",
+      "para": "eaf87b43ae14715e"
+    },
+    {
+      "item": "TEXTO:addFood.quantityTooLarge",
+      "classe": "mecanica",
+      "ref": "DIV-2661",
+      "em": "2026-12-31T18:25:20",
+      "sha": "0eaa598165",
+      "de": "9b8f8a32af018770",
+      "para": "a77c484068109860"
+    },
+    {
+      "item": "TEXTO:addFood.recipeSubtitleOne",
+      "classe": "mecanica",
+      "ref": "DIV-2473",
+      "em": "2026-12-31T18:25:21",
+      "sha": "0eaa598165",
+      "de": "aeee0d73188ea4d9",
+      "para": "93cf92d62d698b1c"
+    },
+    {
+      "item": "TEXTO:addFood.restrictionConfirmDiet",
+      "classe": "mecanica",
+      "ref": "DIV-2472",
+      "em": "2026-12-31T18:25:22",
+      "sha": "0eaa598165",
+      "de": "efa5d82d63ef9ede",
+      "para": "ffd40ad555e30f94"
+    },
+    {
+      "item": "TEXTO:diary.dishGoneConfirm",
+      "classe": "mecanica",
+      "ref": "DIV-2472",
+      "em": "2026-12-31T18:25:24",
+      "sha": "0eaa598165",
+      "de": "d059887fd5380ad6",
+      "para": "d7d18cf7aaaf82b1"
+    },
+    {
+      "item": "TEXTO:diary.restrictionsUncheckedTitle",
+      "classe": "mecanica",
+      "ref": "DIV-2472",
+      "em": "2026-12-31T18:25:25",
+      "sha": "0eaa598165",
+      "de": "ff42ddb706d8a603",
+      "para": "5911680e72823fbd"
+    },
+    {
+      "item": "TEXTO:menu.restrictionsUnread",
+      "classe": "mecanica",
+      "ref": "DIV-2582",
+      "em": "2026-12-31T18:25:27",
+      "sha": "0eaa598165",
+      "de": "c9ec22195d16b12b",
+      "para": "a8e85e963f639e4b"
+    },
+    {
+      "item": "TEXTO:menu.restrictionsUnreadMany",
+      "classe": "mecanica",
+      "ref": "DIV-2582",
+      "em": "2026-12-31T18:25:28",
+      "sha": "0eaa598165",
+      "de": "2bccbf8ec20d9cf8",
+      "para": "5ff96ccdcda2db8f"
     }
   ]
 }

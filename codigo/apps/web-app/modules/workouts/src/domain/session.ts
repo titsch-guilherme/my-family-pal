@@ -42,6 +42,8 @@ export interface SessionExercise {
   readonly extraSet?: boolean;
   /** Sets added or removed during the session (RF-SAU-EXECUCAO-003). */
   readonly setsChanged?: boolean;
+  /** Sets the workout has for it, kept when they first change here: as many again is no change (SAU-P-43). */
+  readonly workoutSets?: number;
   /** Rest changed for the next sets of the session (RF-SAU-EXECUCAO-004). */
   readonly restChanged?: boolean;
   /** Estimated 1RM shown under the name: the current estimate, or the one of the last session. */
@@ -85,6 +87,8 @@ export interface ActiveSession {
   readonly pausedAt?: string | null;
   /** Supersets made or undone in this session: they no longer follow the workout's. */
   readonly regrouped?: boolean;
+  /** Supersets of the workout, by its exercises, kept when they first change here: what was undone follows from them (SAU-P-43). */
+  readonly workoutSupersets?: ReadonlyArray<ReadonlyArray<string>>;
   /** Position of the workout's day in the active plan ("o plano continua no Dia 2"). */
   readonly planDay?: number | null;
   /** Exercise on screen and the rest running (device state, restored when the page reopens: RF-SAU-EXECUCAO-009). */
@@ -122,7 +126,11 @@ export interface SavedSession {
   readonly performedAt: string;
   readonly summary: SessionSummary;
   /** Null when there is nothing to take, or when the workout changed after the session started. */
-  readonly changes: (SessionChanges & { readonly loadsDiffer: boolean }) | null;
+  readonly changes: (SessionChanges & {
+    /** A change the service does not name: one of an older service, or an exercise of the workout the session no longer has. */
+    readonly other: boolean;
+    readonly loadsDiffer: boolean;
+  }) | null;
   /** Free workout that did not become a workout of the library yet. */
   readonly canSaveAsWorkout: boolean;
 }
@@ -205,9 +213,14 @@ export function addSet(s: ActiveSession, exercise: number): ActiveSession {
   return replaceExercise(s, exercise, (ex) => {
     const last = ex.sets[ex.sets.length - 1];
     const copy: SessionSet = last ? setValues(last) : {};
-    return { ...ex, sets: [...ex.sets, copy], setsChanged: true };
+    return { ...ex, sets: [...ex.sets, copy], ...setsOther(ex) };
   });
 }
+
+/** Sets of the exercise in the workout: the ones it has here until they change. */
+const workoutSetsOf = (ex: SessionExercise): number => ex.workoutSets ?? ex.sets.length;
+
+const setsOther = (ex: SessionExercise) => ({ setsChanged: true, workoutSets: workoutSetsOf(ex) });
 
 /** The clock goes with what it was counting: a set removed, or an exercise swapped or skipped. */
 const withoutTimerOf = (s: ActiveSession, exercise: number, set?: number): ActiveSession =>
@@ -215,7 +228,7 @@ const withoutTimerOf = (s: ActiveSession, exercise: number, set?: number): Activ
 
 /** Removes a set not yet done (RF-SAU-EXECUCAO-003); the session only. */
 export function removeSet(s: ActiveSession, exercise: number, set: number): ActiveSession {
-  return replaceExercise(withoutTimerOf(s, exercise, set), exercise, (ex) => (ex.sets[set] && !isDone(ex.sets[set]) ? { ...ex, sets: ex.sets.filter((_, i) => i !== set), setsChanged: true } : ex));
+  return replaceExercise(withoutTimerOf(s, exercise, set), exercise, (ex) => (ex.sets[set] && !isDone(ex.sets[set]) ? { ...ex, sets: ex.sets.filter((_, i) => i !== set), ...setsOther(ex) } : ex));
 }
 
 /** Puts back the set "Remover série" took ("Desfazer"), without touching what was logged since. */
@@ -283,14 +296,14 @@ export function swapExercise(session: ActiveSession, exercise: number, by: Omit<
     ...(ex.added ? { added: true } : from.exerciseId === by.exerciseId ? {} : { swappedFrom: from }),
   };
   if (done.length > 0) {
-    const { setsChanged: _changed, skipped: _skipped, ...kept } = ex;
+    const { setsChanged: _changed, skipped: _skipped, ...kept } = { ...ex, workoutSets: workoutSetsOf(ex) };
     return putInPlace(s, exercise, 1, [{ ...kept, sets: done, replaced: true }, { ...taker, sets: freshSets(by, Math.max(1, pending.length), last), ...(pending.length === 0 ? { extraSet: true } : {}) }], exercise + 1);
   }
   const sets =
     byDuration(ex.logType) === byDuration(by.logType)
       ? setsInPlace(by, pending).map((x) => setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined }))
       : freshSets(by, pending.length, last);
-  return replaceExercise(s, exercise, () => ({ ...taker, sets, ...(ex.setsChanged ? { setsChanged: true } : {}), ...(ex.extraSet ? { extraSet: true } : {}) }));
+  return replaceExercise(s, exercise, () => ({ ...taker, sets, ...(ex.setsChanged ? { setsChanged: true } : {}), ...(ex.workoutSets !== undefined ? { workoutSets: ex.workoutSets } : {}), ...(ex.extraSet ? { extraSet: true } : {}) }));
 }
 
 /** Whether a swap leaves the new exercise with values of its own, not the ones of the exercise it took the place of. */
@@ -321,7 +334,8 @@ export function addExerciseAfter(s: ActiveSession, exercise: number, ex: Omit<Se
   const added: SessionExercise = { ...ex, sets: newSets(ex, APP_TRAINING_DEFAULTS).map(() => set), added: true, supersetGroup: null };
   const at = s.exercises.length === 0 ? 0 : exercise + 1;
   const timer = s.timer && s.timer.exercise >= at ? { timer: { ...s.timer, exercise: s.timer.exercise + 1 } } : {};
-  return { ...s, ...timer, exercises: withRuns([...s.exercises.slice(0, at), added, ...s.exercises.slice(at)]) };
+  // In the middle of a superset it takes it apart.
+  return { ...s, ...timer, ...keptSupersets(s), exercises: withRuns([...s.exercises.slice(0, at), added, ...s.exercises.slice(at)]) };
 }
 
 export const setNote = (s: ActiveSession, exercise: number, note: string): ActiveSession => replaceExercise(s, exercise, (ex) => ({ ...ex, note }));
@@ -408,13 +422,13 @@ export function linkSuperset(s: ActiveSession, index: number): ActiveSession {
   if (!canLinkSuperset(s, index)) return s;
   const joined = joinedWithNext(s, index);
   const group = s.exercises.reduce((n, e) => Math.max(n, e.supersetGroup ?? 0), 0) + 1;
-  return { ...s, regrouped: true, exercises: s.exercises.map((e, i) => (joined.has(i) ? { ...e, supersetGroup: group } : e)) };
+  return { ...s, regrouped: true, ...keptSupersets(s), exercises: s.exercises.map((e, i) => (joined.has(i) ? { ...e, supersetGroup: group } : e)) };
 }
 
 /** Undoes the superset that holds the exercise, for this session. */
 export function unlinkSuperset(s: ActiveSession, index: number): ActiveSession {
   const group = supersetOf(s, index);
-  return group.length < 2 ? s : { ...s, regrouped: true, exercises: s.exercises.map((e, i) => (group.includes(i) ? { ...e, supersetGroup: null } : e)) };
+  return group.length < 2 ? s : { ...s, regrouped: true, ...keptSupersets(s), exercises: s.exercises.map((e, i) => (group.includes(i) ? { ...e, supersetGroup: null } : e)) };
 }
 
 export interface AfterLog {
@@ -573,35 +587,66 @@ const nameInWorkout = (e: SessionExercise): string | null => (e.replaced ? null 
 /** The exercise of the workout this one stands for: itself, or the one it was swapped for. */
 const placeOf = (e: SessionExercise): string => e.swappedFrom?.exerciseId ?? e.exerciseId;
 
-/** What a session changed of its workout, as the summary lists it. */
+/** The supersets of the session as they would enter the workout: the exercise of the workout of each place (null for one added today) and its name. */
+const groupsNow = (s: ActiveSession): Array<ReadonlyArray<{ readonly place: string | null; readonly name: string }>> =>
+  s.exercises.flatMap((_, i) => {
+    const group = supersetOf(s, i);
+    if (group[0] !== i) return [];
+    const members = group.flatMap((k) => {
+      const e = s.exercises[k]!;
+      const name = nameInWorkout(e);
+      return name === null ? [] : [{ place: e.added ? null : placeOf(e), name }];
+    });
+    return members.length > 1 ? [members] : [];
+  });
+
+/**
+ * The supersets of the workout, for a session about to change them: the ones it has until then. A session regrouped by an
+ * older version of the app did not keep them, and none can be told to be undone.
+ */
+const keptSupersets = (s: ActiveSession): Pick<ActiveSession, 'workoutSupersets'> =>
+  s.workoutSupersets || s.regrouped ? {} : { workoutSupersets: groupsNow(s).map((members) => members.flatMap(({ place }) => place ?? [])) };
+
+/** What a session changed of its workout, as the summary lists it: one line for each (SAU-P-43). */
 export interface SessionChanges {
   readonly swaps: ReadonlyArray<{ readonly from: string; readonly to: string }>;
+  /** Exercises added today. */
+  readonly added: ReadonlyArray<string>;
+  /** Sets the exercise goes to the workout with, when they are not as many as there. */
+  readonly setCounts: ReadonlyArray<{ readonly name: string; readonly count: number }>;
   readonly rests: ReadonlyArray<{ readonly name: string; readonly seconds: number }>;
-  /** Exercise names of each superset made today. */
+  /** Exercise names of each superset made or changed today. */
   readonly supersets: ReadonlyArray<ReadonlyArray<string>>;
-  /** Changes without a line of their own (exercises added, sets added or removed). */
-  readonly other: boolean;
+  /** Exercise names of each superset of the workout undone today. */
+  readonly supersetsUndone: ReadonlyArray<ReadonlyArray<string>>;
+  /** The exercises are in another order: never here, only in a workout saved by a phone. */
+  readonly reordered: boolean;
 }
 
 /** Changes the person can take to the workout when saving (RF-SAU-EXECUCAO-008): the same ones the service applies. */
 export const sessionChanges = (s: ActiveSession): SessionChanges => {
   const enters = s.exercises.filter((e) => nameInWorkout(e) === e.exerciseName);
+  const before = s.workoutSupersets ?? [];
+  const now = s.regrouped || s.workoutSupersets ? groupsNow(s) : [];
+  const nameOfPlace = (place: string) => s.exercises.flatMap((e) => (!e.added && placeOf(e) === place ? (nameInWorkout(e) ?? []) : []))[0] ?? place;
   return {
     swaps: enters.filter((e) => e.swappedFrom).map((e) => ({ from: e.swappedFrom!.exerciseName, to: e.exerciseName })),
+    added: enters.filter((e) => e.added).map((e) => e.exerciseName),
+    setCounts: enters
+      // One that took the place of another halfway goes with the number of sets the workout had.
+      .filter((e) => !e.added && !s.exercises.some((x) => x.replaced && placeOf(x) === placeOf(e)))
+      // Skipped with every set left done: the service reads the ones missing as not done, and the workout keeps them (DEC-566).
+      .filter((e) => (e.workoutSets === undefined ? !!e.setsChanged : e.skipped && e.sets.every(isDone) ? e.sets.length > e.workoutSets : e.sets.length !== e.workoutSets))
+      .map((e) => ({ name: e.exerciseName, count: e.sets.length })),
     rests: enters.filter((e) => e.restChanged).map((e) => ({ name: e.exerciseName, seconds: e.restSeconds })),
-    supersets: s.regrouped
-      ? s.exercises.flatMap((_, i) => {
-          const group = supersetOf(s, i);
-          const names = group[0] === i ? group.flatMap((k) => nameInWorkout(s.exercises[k]!) ?? []) : [];
-          return names.length > 1 ? [names] : [];
-        })
-      : [],
-    // One that took the place of another halfway goes with the number of sets the workout had.
-    other: enters.some((e) => e.added || (e.setsChanged && !s.exercises.some((x) => x.replaced && placeOf(x) === placeOf(e)))),
+    supersets: now.filter((members) => !before.some((of) => of.length === members.length && members.every(({ place }) => place !== null && of.includes(place)))).map((members) => members.map(({ name }) => name)),
+    // One that only grew or shrank is a superset changed today.
+    supersetsUndone: before.filter((of) => !now.some((members) => members.filter(({ place }) => place !== null && of.includes(place)).length > 1)).map((of) => of.map(nameOfPlace)),
+    reordered: false,
   };
 };
 
-export const hasChanges = (s: ActiveSession): boolean => {
-  const c = sessionChanges(s);
-  return c.swaps.length > 0 || c.rests.length > 0 || !!s.regrouped || c.other;
-};
+export const hasChanges = (s: ActiveSession): boolean => listsChange(sessionChanges(s)) || (!!s.regrouped && !s.workoutSupersets);
+
+/** Whether the summary has a line to show. */
+export const listsChange = (c: SessionChanges): boolean => [c.swaps, c.added, c.setCounts, c.rests, c.supersets, c.supersetsUndone].some((lines) => lines.length > 0) || c.reordered;

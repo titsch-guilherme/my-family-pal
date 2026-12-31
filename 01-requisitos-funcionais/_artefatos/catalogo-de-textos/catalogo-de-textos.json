@@ -6634,7 +6634,8 @@
         "member"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-74)."
     },
@@ -6655,7 +6656,8 @@
       "en-US": "The warning doesn't stop you: log it anyway?",
       "pt-BR": "O aviso não impede: registrar mesmo assim?",
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-71)."
     },
@@ -9396,7 +9398,8 @@
         "member"
       ],
       "destinos": [
-        "android:menu"
+        "android:menu",
+        "web:menu"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
     },
@@ -9407,7 +9410,8 @@
         "members"
       ],
       "destinos": [
-        "android:menu"
+        "android:menu",
+        "web:menu"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
     },
@@ -10689,7 +10693,9 @@
       "pt-BR": "Informe uma quantidade menor.",
       "destinos": [
         "android:foods",
-        "android:recipes"
+        "android:recipes",
+        "web:foods",
+        "web:recipes"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-72)."
     },
@@ -10700,7 +10706,8 @@
         "member"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
     },
@@ -10711,7 +10718,8 @@
         "dish"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
     },
@@ -22211,6 +22219,34 @@
         "web:workouts"
       ]
     },
+    "summary.changeAdded": {
+      "en-US": "{exercise} is added to “{workout}”",
+      "pt-BR": "{exercise} entra em “{workout}”",
+      "parametros": [
+        "exercise",
+        "workout"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.changeSupersetUndone": {
+      "en-US": "Superset undone · {exercises}",
+      "pt-BR": "Superset desfeito · {exercises}",
+      "parametros": [
+        "exercises"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "summary.changeOrder": {
+      "en-US": "New exercise order",
+      "pt-BR": "Nova ordem dos exercícios",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "summary.useTodayWeights": {
       "en-US": "Use today's weights as targets",
       "pt-BR": "Usar as cargas de hoje como alvo",
@@ -23107,6 +23143,34 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.completedNotice": {
+      "en-US": "Goal completed.",
+      "pt-BR": "Objetivo concluído.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.archivedNotice": {
+      "en-US": "Goal archived.",
+      "pt-BR": "Objetivo arquivado.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.reactivatedNotice": {
+      "en-US": "Goal reactivated.",
+      "pt-BR": "Objetivo reativado.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.deletedNotice": {
+      "en-US": "Goal deleted.",
+      "pt-BR": "Objetivo excluído.",
+      "destinos": [
         "web:goals"
       ]
     },
@@ -30023,6 +30087,13 @@
     "opsTimeline.eventWeeklyMenuApproved": {
       "en-US": "Weekly menu approved",
       "pt-BR": "Cardápio aprovado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWeeklyMenuDiscarded": {
+      "en-US": "Weekly menu discarded",
+      "pt-BR": "Cardápio descartado",
       "destinos": [
         "web:admin-users-families"
       ]
