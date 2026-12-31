@@ -53958,8 +53958,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:11"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:16"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-expanded-escuro.png",
@@ -54004,8 +54004,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:13"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:18"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-large-escuro.png",
@@ -54050,8 +54050,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:15"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:19"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-medium-escuro.png",
@@ -54096,8 +54096,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:16"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:21"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-compact.png",
@@ -55309,14 +55309,14 @@
       "ssim": 0.9641,
       "layout": 1,
       "cor": 0.9959,
-      "conteudo": 0.6248,
+      "conteudo": 0.625,
       "aderencia": 0.9812,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:31"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:22"
     },
     {
       "arquivo": "web-adicionar-alimento-receita-expanded.png",
@@ -55338,8 +55338,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:32"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:23"
     },
     {
       "arquivo": "web-adicionar-alimento-receita-flexivel-compact.png",
@@ -55444,7 +55444,7 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "prototipo_img": "proto-AdicionarAlimento-receita-large-light-web.png",
       "diff_img": "diff-web-adicionar-alimento-receita-large.png",
-      "ssim": 0.9439,
+      "ssim": 0.9438,
       "layout": 0.9851,
       "cor": 0.9966,
       "conteudo": 0.2824,
@@ -55453,8 +55453,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:34"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:25"
     },
     {
       "arquivo": "web-adicionar-alimento-receita-medium.png",
@@ -55476,8 +55476,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "43794e2dca",
-      "comparado_em": "2026-12-30T21:21:35"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:26"
     },
     {
       "arquivo": "web-adicionar-alimento-registrado-compact.png",
@@ -62307,8 +62307,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c1c8308a6c",
-      "comparado_em": "2026-12-31T06:24:00"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:28"
     },
     {
       "arquivo": "web-cardapio-trocar-receita-expanded.png",
@@ -62330,8 +62330,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c1c8308a6c",
-      "comparado_em": "2026-12-31T06:24:02"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:29"
     },
     {
       "arquivo": "web-cardapio-trocar-receita-large.png",
@@ -62353,8 +62353,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c1c8308a6c",
-      "comparado_em": "2026-12-31T06:24:03"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:31"
     },
     {
       "arquivo": "web-cardapio-trocar-receita-medium.png",
@@ -62376,8 +62376,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c1c8308a6c",
-      "comparado_em": "2026-12-31T06:24:05"
+      "sha": "ee273cd5bf",
+      "comparado_em": "2026-12-31T11:29:32"
     },
     {
       "arquivo": "web-cardapio-vazio-compact-escuro.png",
