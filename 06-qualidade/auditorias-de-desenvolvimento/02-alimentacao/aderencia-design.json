@@ -62307,8 +62307,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:03"
+      "sha": "527129f194",
+      "comparado_em": "2026-12-31T06:00:55"
     },
     {
       "arquivo": "web-cardapio-trocar-receita-expanded.png",
@@ -62330,8 +62330,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:05"
+      "sha": "527129f194",
+      "comparado_em": "2026-12-31T06:00:56"
     },
     {
       "arquivo": "web-cardapio-trocar-receita-large.png",
@@ -62353,8 +62353,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:06"
+      "sha": "527129f194",
+      "comparado_em": "2026-12-31T06:00:57"
     },
     {
       "arquivo": "web-cardapio-trocar-receita-medium.png",
@@ -62376,8 +62376,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72645509cf",
-      "comparado_em": "2026-12-28T09:57:07"
+      "sha": "527129f194",
+      "comparado_em": "2026-12-31T06:00:59"
     },
     {
       "arquivo": "web-cardapio-vazio-compact-escuro.png",
