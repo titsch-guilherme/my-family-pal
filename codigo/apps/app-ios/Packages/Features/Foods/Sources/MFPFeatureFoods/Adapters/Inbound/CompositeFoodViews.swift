@@ -194,8 +194,8 @@ struct FoodPickerView: View {
             if model.duplicate { MfpBanner(T.foodsDuplicateIngredient, tone: .danger) }
             if let error { MfpBanner(commandErrorText(error), tone: .danger) }
             // `.sx-qty`: 120 pt for the amount, the measure takes the rest, 12 apart.
-            HStack(alignment: .top, spacing: MfpSpace.s3) {
-                MfpField(T.addFoodHowMuch, text: $model.quantity, error: model.quantityInvalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: 120)
+            MfpQuantityRow { width in
+                MfpField(T.addFoodHowMuch, text: $model.quantity, error: model.quantityInvalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: width)
                 PickerField(label: T.nutritionMeasure, value: model.measureId, options: measures) { picking = true }.frame(maxWidth: .infinity)
             }
             if let i = model.ingredient {

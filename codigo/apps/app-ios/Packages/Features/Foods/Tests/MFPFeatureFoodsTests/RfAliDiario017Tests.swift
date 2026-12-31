@@ -73,6 +73,7 @@ import Testing
         await m.logChosen()
         let curry = try #require(m.warning?.conflicts.last)
         #expect(curry.reasons == [milk, "Não combina com a dieta vegetariana de Guilherme"])
+        #expect(curry.title == "\(milk). Não combina com a dieta vegetariana de Guilherme")   // the title with one item (DIV-2587)
     }
 
     @Test("[RF-ALI-DIARIO-017] C04 Cancelar o aviso - nada registrado, e os três seguem escolhidos com as mesmas quantidades") func rfAliDiario017C04() async throws {
