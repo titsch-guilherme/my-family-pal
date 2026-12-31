@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -55,9 +56,11 @@ import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import kotlinx.coroutines.launch
 
 // The diary's "Alterar registro" screen (RF-ALI-DIARIO-008), "Copiar de outro dia" (RF-ALI-DIARIO-010) and the
 // calendar of RF-ALI-DIARIO-002 C02 (the platform date picker, DEC-107).
@@ -108,14 +111,15 @@ fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: D
         busy,
         error,
         snackbar,
-        onSave = { newMeal, measure, quantity, ingredients -> viewModel.saveEdit(entry, newMeal, measure, quantity, ingredients) { navigator.back() } },
+        onSave = { newMeal, measure, quantity, ingredients, quick -> viewModel.saveEdit(entry, newMeal, measure, quantity, ingredients, quick) { navigator.back() } },
         onClose = close,
     )
 }
 
 /**
  * "Alterar registro" (prototype Diario `editar`, the web's EditEntryPage): a screen of its own with the entry's panel —
- * quantity and measure side by side, the meal, and the calories recomputed while typing — and "Salvar" in the dock.
+ * quantity and measure side by side, the meal, and the calories recomputed while typing — and "Salvar" in the dock. Quick
+ * calories have their values and description instead (RF-ALI-DIARIO-020, prototype `editarRapidas`).
  */
 @Composable
 internal fun EditEntryScreen(
@@ -128,7 +132,7 @@ internal fun EditEntryScreen(
     busy: Boolean,
     error: ActionError?,
     snackbar: SnackbarHostState,
-    onSave: (Meal, String?, Double?, List<IngredientAmount>) -> Unit,
+    onSave: (Meal, String?, Double?, List<IngredientAmount>, QuickChanges?) -> Unit,
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
@@ -139,6 +143,8 @@ internal fun EditEntryScreen(
     var measureId by retain(entry.entryId, FoodUnits.us) { mutableStateOf(entry.measureId.orEmpty()) }
     var meal by retain(entry.entryId) { mutableStateOf(entry.meal) }
     val hasQuantity = entry.kind != EntryKind.Quick
+    val quick = retain(entry.entryId) { QuickFieldsState(if (hasQuantity) QuickTexts() else QuickTexts.of(entry)) }
+    val scope = rememberCoroutineScope()
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
     val untouched = quantity == initialText && measureId == entry.measureId.orEmpty()
     val q = if (untouched) entry.quantity ?: 1.0 else DiaryFormat.parseQuantity(quantity, measureId.ifEmpty { entry.measureName })
@@ -172,7 +178,13 @@ internal fun EditEntryScreen(
             MfpActionDock(nutri = true) {
                 MfpButton(
                     stringResource(R.string.common_save),
-                    { onSave(meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, start?.let { dish?.settled?.changesFrom(it) }.orEmpty()) },
+                    {
+                        when {
+                            hasQuantity -> onSave(meal, measureId.ifEmpty { null }, q, start?.let { dish?.settled?.changesFrom(it) }.orEmpty(), null)
+                            quick.texts.valid -> onSave(meal, null, null, emptyList(), quick.texts.changesOf(entry))
+                            else -> scope.launch { quick.showWrong() }
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     large = true,
                     enabled = !hasQuantity || q != null,
@@ -212,6 +224,8 @@ internal fun EditEntryScreen(
                         PickerField(measureLabel, chosen, options, onPick = { if (measures.isNotEmpty()) measureId = it }, rest)
                     })
                 }
+            } else {
+                QuickFields(quick, showErrors = true)
             }
             PickerField(
                 label = stringResource(R.string.nutrition_meal),
@@ -219,15 +233,17 @@ internal fun EditEntryScreen(
                 options = Meal.entries.map { it.wire to DiaryFormat.mealName(res, it) },
                 onPick = { Meal.of(it)?.let { m -> meal = m } },
             )
-            Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (dish == null) BigCalories(values.kcal)
-                Note(
-                    listOf(
-                        res.getString(R.string.foods_carbs_short, FoodsFormat.grams(values.carbsG)),
-                        res.getString(R.string.foods_protein_short, FoodsFormat.grams(values.proteinG)),
-                        res.getString(R.string.foods_fat_short, FoodsFormat.grams(values.fatG)),
-                    ).joinToString(" · "),
-                )
+            if (hasQuantity) {
+                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (dish == null) BigCalories(values.kcal)
+                    Note(
+                        listOf(
+                            res.getString(R.string.foods_carbs_short, FoodsFormat.grams(values.carbsG)),
+                            res.getString(R.string.foods_protein_short, FoodsFormat.grams(values.proteinG)),
+                            res.getString(R.string.foods_fat_short, FoodsFormat.grams(values.fatG)),
+                        ).joinToString(" · "),
+                    )
+                }
             }
         }
         if (dish != null) DishIngredients(dish, { changed = it }, planned = diary.menuOf(entry)?.let { PlannedDish(it, memberName) })

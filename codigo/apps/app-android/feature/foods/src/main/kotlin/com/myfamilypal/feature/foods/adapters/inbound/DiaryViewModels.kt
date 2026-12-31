@@ -15,6 +15,7 @@ import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import com.myfamilypal.feature.foods.domain.RecipeHit
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
@@ -349,15 +350,16 @@ class DiaryViewModel @Inject constructor(
         }
     }
 
-    /** RF-ALI-DIARIO-008 C01, C02 and RF-ALI-DIARIO-019 C06: quantity, measure, meal and ingredients; nothing changed closes without a command. */
-    fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, onDone: () -> Unit) {
+    /** RF-ALI-DIARIO-008 C01, C02 and RF-ALI-DIARIO-019 C06: quantity, measure, meal and ingredients, or the values of quick calories (RF-ALI-DIARIO-020); nothing changed closes without a command. */
+    fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges? = null, onDone: () -> Unit) {
         val day = current() ?: return
         if (!canChange()) return
         val newMeal = meal.takeIf { it != entry.meal }
         val newQuantity = quantity?.takeIf { entry.kind != EntryKind.Quick && it != entry.quantity }
+        val newValues = quick?.takeIf { entry.kind == EntryKind.Quick && !it.isEmpty }
         val newMeasure = measureId?.takeIf { it.isNotEmpty() && it != entry.measureId }
-        if (newMeal == null && newQuantity == null && newMeasure == null && ingredientAmounts.isEmpty()) return onDone()
-        run({ diary.update(day.context, entry.entryId, newMeal, newMeasure, newQuantity, ingredientAmounts) }) {
+        if (newMeal == null && newQuantity == null && newMeasure == null && ingredientAmounts.isEmpty() && newValues == null) return onDone()
+        run({ diary.update(day.context, entry.entryId, newMeal, newMeasure, newQuantity, ingredientAmounts, newValues) }) {
             changed()
             onDone()
         }
