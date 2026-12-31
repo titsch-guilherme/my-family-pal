@@ -16,6 +16,8 @@ class CardDestinationsTest {
             CardLink("family.preferences") to MfpRoute.FamilyPreferences,
             CardLink("family.preferences", "lia") to MfpRoute.FamilyMember("lia"),
             CardLink("nutrition.menu") to MfpRoute.Menu,
+            CardLink("nutrition.menu", "2026-12-14") to MfpRoute.MenuWeek("2026-12-14"),
+            CardLink("nutrition.menu", "menu-1") to MfpRoute.Menu,
             CardLink("nutrition.shopping") to MfpRoute.ShoppingList,
             CardLink("nutrition.diary", "lia") to MfpRoute.Diary(memberId = "lia"),
             CardLink("nutrition.targets", "lia") to MfpRoute.MacroTargets("lia"),

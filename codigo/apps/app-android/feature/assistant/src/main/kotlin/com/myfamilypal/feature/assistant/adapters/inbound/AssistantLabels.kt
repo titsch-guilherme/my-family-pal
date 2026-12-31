@@ -95,7 +95,8 @@ internal fun routeOf(link: CardLink): MfpRoute? {
         // The preferences of another person are on their profile.
         "family.preferences" -> if (id != null) MfpRoute.FamilyMember(id) else MfpRoute.FamilyPreferences
         "family.navigation" -> MfpRoute.NavigationSettings
-        "nutrition.menu" -> MfpRoute.Menu
+        // The week the card is about, by any of its days.
+        "nutrition.menu" -> id?.let(::dateOf)?.let { MfpRoute.MenuWeek(it.toString()) } ?: MfpRoute.Menu
         "nutrition.shopping" -> MfpRoute.ShoppingList
         "nutrition.diary" -> MfpRoute.Diary(memberId = id)
         "nutrition.targets" -> id?.let { MfpRoute.MacroTargets(it) }

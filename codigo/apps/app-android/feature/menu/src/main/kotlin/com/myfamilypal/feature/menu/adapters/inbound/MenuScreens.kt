@@ -76,7 +76,8 @@ import java.time.LocalDate
 private enum class WeekSheet { Generate, Repeat, More }
 
 @Composable
-fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
+fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel(), week: String? = null) {
+    LaunchedEffect(viewModel, week) { week?.let { viewModel.openOn(LocalDate.parse(it)) } }
     LaunchedEffect(viewModel) { viewModel.shown() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }

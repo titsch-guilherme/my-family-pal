@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.menu
 
+import com.myfamilypal.feature.menu.adapters.inbound.MenuRoute
+import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -28,5 +30,20 @@ class RfAliCardapio001Test : MenuScreenTest() {
         s.exists("Ainda não há cardápio para esta semana")
         s.exists("Gerar cardápio")
         s.exists("Repetir uma semana")
+    }
+
+    /** "Revisar" of the assistant opens the week of its card; the member goes on from there. */
+    @Test
+    fun `(RF-ALI-CARDAPIO-001, RF-IA-CONVERSA-006) aberto na semana que o assistente montou, e só ao abrir`() {
+        val s = screens()
+        s.world.withDraft()
+        val vm = MenuWeekViewModel(s.world.useCases, s.world.changes)
+        s.show { MenuRoute(vm, week = NEXT_WEEK.plusDays(2).toString()) }
+        s.exists("14 a 20 de dezembro · rascunho")
+        s.tap("Semana anterior")
+        s.exists("Esta semana")
+        // Turning the device draws the screen again.
+        s.show { MenuRoute(vm, week = NEXT_WEEK.plusDays(2).toString()) }
+        s.exists("Esta semana")
     }
 }

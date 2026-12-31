@@ -196,7 +196,7 @@ private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen:
         actions = route?.let {
             {
                 // A menu is a draft to look over before it is approved.
-                val label = if (it == MfpRoute.Menu) R.string.assistant_card_review else R.string.assistant_card_open
+                val label = if (it == MfpRoute.Menu || it is MfpRoute.MenuWeek) R.string.assistant_card_review else R.string.assistant_card_open
                 MfpButton(stringResource(label), { onOpen(it) }, Modifier.mfpTightTouch(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
             }
         },

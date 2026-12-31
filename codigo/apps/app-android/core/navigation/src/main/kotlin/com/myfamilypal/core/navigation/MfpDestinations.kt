@@ -46,7 +46,7 @@ enum class MfpDestination {
         /** Destino dono de uma rota; `null` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família (APP-P-06). */
         fun of(route: NavKey?): MfpDestination? = when (route) {
             MfpRoute.Home -> Home
-            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, is MfpRoute.MenuPlan, MfpRoute.ShoppingList, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, is MfpRoute.AppRecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, MfpRoute.FoodCreateForRecipe, is MfpRoute.FoodCreateWithCode, MfpRoute.FoodBarcode, is MfpRoute.IngredientBarcode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
+            MfpRoute.Menu, is MfpRoute.MenuWeek, is MfpRoute.MenuMeal, MfpRoute.MenuToday, is MfpRoute.MenuPlan, MfpRoute.ShoppingList, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, is MfpRoute.AppRecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, MfpRoute.FoodCreateForRecipe, is MfpRoute.FoodCreateWithCode, MfpRoute.FoodBarcode, is MfpRoute.IngredientBarcode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
             is MfpRoute.Diary, is MfpRoute.DiaryAdd, is MfpRoute.DiaryMeal, is MfpRoute.DiaryNutrients, is MfpRoute.DiaryEntryEdit, is MfpRoute.MacroTargets, is MfpRoute.MacroTargetsEdit,
             is MfpRoute.MacroTargetsSuggest, is MfpRoute.MacroTargetsHistory, is MfpRoute.MacroTargetsDaily, is MfpRoute.Restrictions, is MfpRoute.RestrictionsDiet, is MfpRoute.RestrictionsAllergies -> Nutrition
             MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.GoalCreate, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
@@ -63,12 +63,13 @@ enum class MfpDestination {
 
         /**
          * The section a route opens: Receitas with a meal group (the menu guide's "Adicionar") is still the Receitas section,
-         * the diary of another member or day ("Ver diário") is still the Diário section (DIV-1628), and Objetivos with the
+         * the diary of another member or day ("Ver diário") is still the Diário section (DIV-1628), so is the menu of another week, and Objetivos with the
          * creation open is still Objetivos.
          */
         fun sectionOf(route: NavKey?): NavKey? = when (route) {
             is MfpRoute.Recipes -> MfpRoute.Recipes()
             is MfpRoute.Diary -> MfpRoute.Diary()
+            is MfpRoute.MenuWeek -> MfpRoute.Menu
             MfpRoute.GoalCreate -> MfpRoute.Goals
             else -> route
         }

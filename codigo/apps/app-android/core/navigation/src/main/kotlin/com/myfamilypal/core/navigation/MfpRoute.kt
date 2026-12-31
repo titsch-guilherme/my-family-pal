@@ -114,6 +114,9 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class RecipeEdit(val recipeId: String) : MfpRoute
     @Serializable data object Menu : MfpRoute
 
+    /** The menu of the week of [week] (ISO), as the web's `?week=`: where "Revisar" of the assistant opens. It is still the Cardápio section. */
+    @Serializable data class MenuWeek(val week: String) : MfpRoute
+
     /** Cardápio da família (módulo 02): ajustar uma refeição (`date` ISO, `meal` do contrato) e o cardápio de hoje. */
     @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
     @Serializable data object MenuToday : MfpRoute
