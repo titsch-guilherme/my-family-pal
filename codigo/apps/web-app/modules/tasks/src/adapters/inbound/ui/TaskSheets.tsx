@@ -33,11 +33,12 @@ export function TaskOptions({
   onChange,
   onWhoDid,
   onEdit,
+  onKeep,
   onDelete,
   onPassOn,
   onChangeDate,
   onClose,
-}: SheetProps & { readonly date: string; readonly today: string; readonly onWhoDid: (occurrence: Occurrence) => void; readonly onEdit: () => void; readonly onDelete: () => void; readonly onPassOn: () => void; readonly onChangeDate: () => void }) {
+}: SheetProps & { readonly date: string; readonly today: string; readonly onWhoDid: (occurrence: Occurrence) => void; readonly onEdit: () => void; readonly onKeep: () => void; readonly onDelete: () => void; readonly onPassOn: () => void; readonly onChangeDate: () => void }) {
   const { task, next } = useTaskDetail(context, o, today);
   const navigate = useNavigate();
   const { memberId: me, isAdult, members } = context;
@@ -91,6 +92,8 @@ export function TaskOptions({
     current && isAdult && o.type === 'chore' && !o.open && !shared && members.length > 1 && { icon: ICON.swap, title: t.tasks.reassign, hint: o.recurring ? t.tasks.reassignHint : null, onSelect: onPassOn },
     skipped && isAdult && date === today && { icon: ICON.undo, title: t.tasks.undoSkip, hint: t.tasks.undoSkipHint, onSelect: change('unskip') },
     isAdult && { icon: ICON.edit, title: t.common.edit, onSelect: onEdit },
+    // One already done or over is for looking back: the prototype does not offer the box there.
+    isAdult && !done && { icon: ICON.box, title: t.taskForm.saveToBox, onSelect: onKeep },
     isAdult && { icon: ICON.trash, title: t.common.delete, danger: true, onSelect: onDelete },
   ];
 

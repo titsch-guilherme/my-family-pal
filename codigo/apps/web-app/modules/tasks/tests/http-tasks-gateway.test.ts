@@ -42,6 +42,41 @@ describe('HTTP gateway of the tasks', () => {
     expect(read).not.toContain('stars/m1');
   });
 
+  it('the task box waits only for the templates this session wrote', async () => {
+    const { http, sent } = client({
+      SaveTaskTemplate: { data: { commandId: 'c1', aggregateId: 't1', versions: [{ aggregateId: 'template/t1', version: 1 }], result: { templateId: 't1' } } },
+      ListTaskTemplates: { data: { templates: [] } },
+      GetTaskBoard: { data: { days: [] } },
+    });
+    const gateway = createHttpTasksGateway(http);
+    await gateway.saveTemplate({ familyId: 'f1', template: { type: 'chore', title: 'Faxina', icon: null, description: null, recurrence: null, dayParts: [], localTime: null } });
+    await gateway.getBoard({ familyId: 'f1', from: '2026-12-08', days: 1, today: '2026-12-08' });
+    expect(JSON.stringify(sent.at(-1))).not.toContain('template/');
+    expect(await gateway.listTemplates({ familyId: 'f1' })).toEqual([]);
+    expect(JSON.stringify(sent.at(-1))).toContain('template/t1:1');
+  });
+
+  it('stars and rewards go as the contract has them, and wait for what this session wrote', async () => {
+    const { http, sent } = client({
+      RedeemReward: { data: { commandId: 'c1', aggregateId: 'r1', versions: [{ aggregateId: 'balance/lia', version: 4 }, { aggregateId: 'star/lia~e1', version: 1 }, { aggregateId: 'request/p1', version: 1 }], result: { outcome: 'redeemed', requestId: null, balance: 2 } } },
+      SaveReward: { data: { commandId: 'c2', aggregateId: 'r1', versions: [{ aggregateId: 'reward/r1', version: 2 }], result: { rewardId: 'r1' } } },
+      GetStars: { data: { members: [], history: null, nextToken: null } },
+      ListRewards: { data: { rewards: [], requests: [] } },
+    });
+    const gateway = createHttpTasksGateway(http);
+    expect(await gateway.redeemReward({ familyId: 'f1', attempt: 'k1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 })).toMatchObject({ balance: 2 });
+    expect(sent.at(-1)).toMatchObject({ idempotencyKey: 'k1', body: { familyId: 'f1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 } });
+    expect(sent.at(-1)?.body).not.toHaveProperty('attempt');
+    await gateway.saveReward({ familyId: 'f1', reward: { title: 'Filme', icon: null, description: null, cost: 10, memberIds: null }, existing: { rewardId: 'r1', expectedVersion: 1 } });
+    expect(sent.at(-1)?.body).toEqual({ familyId: 'f1', rewardId: 'r1', expectedVersion: 1, title: 'Filme', cost: 10 });
+    await gateway.getStars({ familyId: 'f1' });
+    expect(JSON.stringify(sent.at(-1))).toContain('balance/lia:4');
+    // Another event can bring the balance before the line of the history.
+    expect(JSON.stringify(sent.at(-1))).toContain('star/lia~e1:1');
+    await gateway.listRewards({ familyId: 'f1' });
+    expect(JSON.stringify(sent.at(-1))).toMatch(/request\/p1:1.*reward\/r1:2/);
+  });
+
   it('the search reads every page', async () => {
     const pages = [{ data: { items: [{ seriesId: 's-1' }], nextToken: 'p2' } }, { data: { items: [{ seriesId: 's-2' }], nextToken: null } }];
     const sent: HttpRequest[] = [];
@@ -56,12 +91,22 @@ describe('HTTP gateway of the tasks', () => {
     expect(JSON.stringify(sent[1])).toContain('p2');
   });
 
+  it('the refusal for lack of stars brings the balance the service has', async () => {
+    const problem = { code: 'insufficient-stars', errors: [{ pointer: '/memberId', detail: 'balance -2' }] };
+    const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status: 422, correlationId: 'c', problem } as never)) };
+    const refused = await createHttpTasksGateway(http).redeemReward({ familyId: 'f1', attempt: 'k1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 }).catch((e: unknown) => e);
+    expect(refused).toMatchObject({ reason: 'notEnoughStars', balance: -2 });
+  });
+
   it.each([
     ['task-not-found', 404, 'gone'],
     ['occurrence-not-found', 404, 'gone'],
     ['version-conflict', 409, 'changed'],
     ['date-outside-cycle', 422, 'dateOutsideCycle'],
     ['too-many-tasks', 422, 'tooMany'],
+    ['template-not-found', 404, 'gone'],
+    ['template-exists', 409, 'templateExists'],
+    ['too-many-templates', 422, 'boxFull'],
   ] as const)('%s is a refusal the form explains', async (code, status, reason) => {
     const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status, correlationId: 'c', method: 'POST', path: '/', problem: { code } } as never)) };
     const gateway = createHttpTasksGateway(http);
