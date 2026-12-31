@@ -14,11 +14,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** RF-APP-NAV-009 in Objetivos and Medidas: the system back does what the arrow does in a form, and loses nothing (DIV-2656). */
+/** The other forms of Objetivos and Medidas; the new goal is in [RfSauObjetivo002ScreenTest]. The system back does what the arrow does in a form, and loses nothing (DIV-2656). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h2000dp")
-class RfAppNav009Test {
+class SystemBackTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun back() {
@@ -29,35 +29,7 @@ class RfAppNav009Test {
     private fun handled() = compose.runOnIdle { compose.activity.onBackPressedDispatcher.hasEnabledCallbacks() }
 
     @Test
-    fun `(RF-SAU-OBJETIVO-002)(RF-APP-NAV-009) the system back goes back one step of the new goal, with what was typed`() {
-        val app = HealthScreens(compose, World(viewer = "marina"))
-        app.goals()
-        assertFalse(handled(), "the list leaves the back to the app")
-        app.tap("Criar o primeiro objetivo")
-        app.tap("Desempenho")
-        app.tap("Continuar")
-        app.type("Nome do desempenho", "Corrida 5 km")
-        app.type("Unidade", "min")
-        app.tap("Continuar")
-        app.type("Valor de partida", "36")
-        app.type("Alvo", "28")
-        back()
-        app.field("Nome do desempenho").assertTextContains("Corrida 5 km")
-        back()
-        app.sees("Desempenho")
-        app.tap("Continuar")
-        app.tap("Continuar")
-        app.field("Valor de partida").assertTextContains("36")
-        app.field("Alvo").assertTextContains("28")
-        back()
-        back()
-        back()
-        app.sees("Criar o primeiro objetivo")
-        assertFalse(handled())
-    }
-
-    @Test
-    fun `(RF-SAU-OBJETIVO-004)(RF-APP-NAV-009) the system back closes the edit form and stays on the goal`() {
+    fun `(RF-SAU-OBJETIVO-004) the system back closes the edit form and stays on the goal`() {
         val app = HealthScreens(compose)
         app.goal("g-weight")
         app.tap("Mais ações")
@@ -70,7 +42,7 @@ class RfAppNav009Test {
     }
 
     @Test
-    fun `(RF-SAU-PROGRESSO-007)(RF-APP-NAV-009) the system back goes back one step of the assessment, with what was typed`() {
+    fun `(RF-SAU-PROGRESSO-007) the system back goes back one step of the assessment, with what was typed`() {
         val app = HealthScreens(compose)
         app.assessment()
         assertFalse(handled(), "the first step leaves the screen")

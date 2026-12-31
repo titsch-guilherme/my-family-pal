@@ -109,8 +109,7 @@ class SessionScreenTest {
 
     @Test
     fun `(RF-SAU-EXECUCAO-001)(RNF-USAB-006) the shortcuts of the exercise are said as buttons, with nothing to mark`() {
-        atPullover()
-        x.route(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME))
+        openedPullover()
         for (shortcut in listOf("Descanso", "Histórico", "Nota", "Pular exercício")) {
             compose.onNode(hasText(shortcut, substring = true) and hasClickAction() and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
                 .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ToggleableState))
