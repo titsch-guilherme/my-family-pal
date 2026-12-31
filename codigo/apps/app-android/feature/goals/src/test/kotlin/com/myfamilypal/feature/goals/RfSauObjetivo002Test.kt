@@ -84,6 +84,37 @@ class RfSauObjetivo002Test {
         assertEquals(GoalStatus.Active, w.goal(id).status)
     }
 
+    /** DIV-2415: 81,4 kg became 81,4 km. */
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C03 Desempenho depois de ver o peso nao leva os valores do peso`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(World().useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.startCreate()
+        vm.next()
+        assertTrue(vm.create.value!!.initial.isNotEmpty(), "o peso sugere o último registro")
+        vm.updateCreate { it.copy(target = "78") }
+        vm.back()
+        vm.next()
+        assertEquals("78", vm.create.value!!.target, "a mesma medida guarda o que foi digitado")
+        vm.back()
+        vm.updateCreate { it.copy(type = GoalType.Performance) }
+        vm.next()
+        vm.updateCreate { it.copy(performanceName = "Correr", performanceUnit = "km") }
+        vm.next()
+        assertEquals("" to "", vm.create.value!!.run { initial to target })
+
+        vm.updateCreate { it.copy(initial = "3", target = "5") }
+        vm.back()
+        vm.updateCreate { it.copy(performanceName = "Correr na rua") }
+        vm.next()
+        assertEquals("3" to "5", vm.create.value!!.run { initial to target }, "corrigir o nome guarda os valores")
+        vm.back()
+        vm.updateCreate { it.copy(performanceUnit = "min") }
+        vm.next()
+        assertEquals("" to "", vm.create.value!!.run { initial to target }, "a unidade nova pede valores novos")
+    }
+
     @Test
     fun `(RF-SAU-OBJETIVO-002) C04 Alvo igual ao valor atual`() = runTest(main.dispatcher) {
         val w = World()

@@ -115,4 +115,32 @@ class RfAppTela001Test {
         val s = assertNotNull(runBlocking { world.drafts.byId("session-1") })
         assertEquals(2, s.exercises[pullover].doneSets)
     }
+
+    /** 914 x 411 dp with a status bar and a keyboard of 262 dp: the bar of the workout alone takes what is left. */
+    private fun lowPhone(steps: Int) {
+        val keyboard = 688
+        resting()
+        compose.runOnIdle { SimulatedKeyboard.show(0, statusBarPx = 63) }
+        load().performScrollTo().performClick()
+        compose.mainClock.autoAdvance = false
+        (1..steps).forEach {
+            compose.runOnUiThread { SimulatedKeyboard.show(keyboard * it / steps, statusBarPx = 63) }
+            compose.mainClock.advanceTimeByFrame()
+        }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        val top = compose.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().size.height - keyboard
+        assertTrue(load().box().bottom <= top, "a serie acima do teclado: ${load().box()}, teclado em $top")
+        compose.onNodeWithText("Registrar série").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(2, assertNotNull(runBlocking { world.drafts.byId("session-1") }).exercises[pullover].doneSets)
+    }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w914dp-h411dp-land-420dpi")
+    fun `(RF-APP-TELA-001) C07 Celular deitado no descanso, o teclado que abre de uma vez nao cobre a serie`() = lowPhone(steps = 1)
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w914dp-h411dp-land-420dpi")
+    fun `(RF-APP-TELA-001) C07 Celular deitado no descanso, o teclado que sobe aos poucos nao cobre a serie`() = lowPhone(steps = 18)
 }

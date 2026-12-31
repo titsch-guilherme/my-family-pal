@@ -196,7 +196,14 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         val s = ready() ?: return
         val metric = metricOf(form) ?: return
         val latest = s.history(selectedMember(s).id, metric).firstOrNull()
-        _create.value = form.copy(step = 3, initial = latest?.let { formatMeasured(metric, it.value, locale) } ?: form.initial)
+        // What was typed for another measure is not kept: 81,4 kg would become 81,4 km (DIV-2415).
+        val same = form.valuesOf?.let { it == metric || it is PerformanceMetric && metric is PerformanceMetric && it.unit == metric.unit } != false
+        _create.value = form.copy(
+            step = 3,
+            initial = latest?.let { formatMeasured(metric, it.value, locale) } ?: if (same) form.initial else "",
+            target = if (same) form.target else "",
+            valuesOf = metric,
+        )
     }
 
     /** RF-SAU-OBJETIVO-002: create with the title shown on screen (generated until the person edits it). */
