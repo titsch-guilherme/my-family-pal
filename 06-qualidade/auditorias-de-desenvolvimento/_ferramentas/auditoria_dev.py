@@ -244,6 +244,17 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
 
 # ------------------------------------------------------------------ testes (JUnit)
 
+def importar_capturas_da_suite(mod: str, s: dict, pasta_saida: str) -> None:
+    """Registra no manifesto as capturas que a suíte deixou, se ela declara `capturas` (testes nativos e Maestro, ADR-0044)."""
+    if not (cap := s.get("capturas")):
+        return
+    pasta_caps = cap["pasta"].replace("{saida_dir}", pasta_saida)
+    if not os.path.isabs(pasta_caps):
+        pasta_caps = os.path.join(R, s["pasta"], pasta_caps)
+    n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]), cap.get("dados", "app com adaptadores simulados"))
+    print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+
+
 def cmd_testes(a) -> None:
     """Termina com 1 se alguma suíte desta execução falhou, pelo critério do portão: teste falhando ou comando com erro.
 
@@ -257,7 +268,7 @@ def rodar_testes(a) -> list[str]:
     """Roda as suítes pedidas, guarda e mostra os resultados; devolve as que falharam nesta execução."""
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
-    destino = os.path.join(R, pasta_mod(mod), LOCAL, "testes")
+    destino = getattr(a, "destino", None) or os.path.join(R, pasta_mod(mod), LOCAL, "testes")
     os.makedirs(destino, exist_ok=True)
     falharam = []
     pedidas = [j.strip() for j in (a.jornadas or "").split(",") if j.strip()]
@@ -335,14 +346,8 @@ def rodar_testes(a) -> list[str]:
             print(f"  {tot['passou']} passou / {tot['falhou']} falhou / {tot['pulou']} pulou (saída {r.returncode})")
             if r.returncode and not tot["falhou"]:   # o motivo está na saída do comando, não nos testes
                 print("  " + (r.stderr or r.stdout)[-800:].replace("\n", "\n  "))
-            if s.get("capturas"):   # testes de captura nativos e Maestro (ADR-0044)
-                cap = s["capturas"]
-                pasta_caps = cap["pasta"].replace("{saida_dir}", pasta_saida)
-                if not os.path.isabs(pasta_caps):
-                    pasta_caps = os.path.join(R, s["pasta"], pasta_caps)
-                n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
-                                           cap.get("dados", "app com adaptadores simulados"))
-                print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
+            if not getattr(a, "destino", None):   # na fila, quem importa é ela, uma jornada por vez: o manifesto é um arquivo só
+                importar_capturas_da_suite(mod, s, pasta_saida)
         for suite, faltam, resto_passou in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
             recuperou = False
             if getattr(a, "retomada", False):
@@ -3930,6 +3935,8 @@ def main() -> None:
     t.add_argument("--componentes", help="só estes componentes ou suítes (ex.: web-app,servico-identidade-familia ou app-ios/family)")
     t.add_argument("--jornadas", help="com --executar, só estas jornadas do Maestro (ex.: 02-receitas-da-familia,03-diario-alimentar), "
                                       "juntadas ao resultado que já existe; a lista do PR sai do jornadas_do_pr.py")
+    t.add_argument("--destino", type=os.path.abspath, help="grava os resultados nesta pasta, e não em _local/testes: a fila_de_jornadas.py "
+                                                           "dá uma a cada aparelho e junta tudo no fim")
     t.set_defaults(f=cmd_testes)
     c = sub.add_parser("capturas", help="confere o manifesto contra o roteiro e os arquivos")
     c.add_argument("modulo")
