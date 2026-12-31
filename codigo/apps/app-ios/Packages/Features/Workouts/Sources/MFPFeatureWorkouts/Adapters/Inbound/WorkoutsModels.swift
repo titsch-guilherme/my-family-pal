@@ -381,6 +381,8 @@ public final class TrainingModel {
         var w = SessionRules.updatedWorkout(before, from: taken.session, applyChanges: taken.options.updateWorkout, useLoads: taken.options.useTodayLoads)
         guard !w.items.isEmpty else { return }
         w.lastSessionAt = taken.session.endedAt ?? taken.session.lastActivityAt
+        // The service makes this content: its version comes with the next read (DIV-2349).
+        w.version = nil
         remember(w, over: before)
     }
 
@@ -403,7 +405,10 @@ public final class TrainingModel {
         for (id, entry) in written {
             if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
             guard let read = d.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
-            let caughtUp = Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
+            // By version when both are known: a change taken back looks the same as the workout of before it.
+            let caughtUp = if let now = read.version, let saved = entry.workout.version { now >= saved } else {
+                Self.same(read, entry.workout) || entry.before.map { !Self.same(read, $0) } == true
+            }
             if caughtUp { written[id] = nil; taken[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
         if let w = writtenPlan {
@@ -638,7 +643,7 @@ public final class TrainingModel {
         return await act {
             guard var w = await latest(asked).workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
             change(&w)
-            try await useCases.updateWorkout(w, member: asked.member, viewer: asked.viewer)
+            w.version = try await useCases.updateWorkout(w, member: asked.member, viewer: asked.viewer)
             remember(w)
             // Shown even when the read after it fails: the next change starts from here and would undo this one.
             if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(w)) }
@@ -653,8 +658,8 @@ public final class TrainingModel {
         defer { endTurn() }
         let d = await latest(asked)
         guard let w = d.workouts.first(where: { $0.id == workoutId }) else { throw WorkoutsError(.notFound) }
-        guard let updated = try await block(w, d) else { return }
-        try await useCases.updateWorkout(updated, member: asked.member, viewer: asked.viewer)
+        guard var updated = try await block(w, d) else { return }
+        updated.version = try await useCases.updateWorkout(updated, member: asked.member, viewer: asked.viewer)
         // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
         remember(updated)
         if let d = data, d.member.id == asked.member.id { state = .ready(d.replacing(updated)) }
@@ -695,6 +700,8 @@ public final class TrainingModel {
         let items = WorkoutRules.moveBlock(w.items, from: from, to: to)
         guard items != w.items else { return }
         w.items = items
+        // Of the order before: the answer brings the one of this (DIV-2349).
+        w.version = nil
         // On the screen already: a read that answers before the service has the new order does not take it back (DIV-2292).
         show(w)
         state = .ready(d.replacing(w))
@@ -2290,7 +2297,7 @@ public final class SummaryModel {
         viewerId = try? await useCases.gateway.viewer().memberId
         guard let s = flow.session, let overview = try? await useCases.overview(memberId: s.memberId) else { return }
         if let next = overview.next { discardDay = next.position + 1 }
-        if let edited = overview.workouts.first(where: { $0.id == s.workoutId })?.updatedAt { workoutChanged = edited > s.startedAt }
+        if let workout = overview.workouts.first(where: { $0.id == s.workoutId }) { workoutChanged = SessionRules.edited(workout, since: s) }
     }
 
     public var summary: SessionSummary? {

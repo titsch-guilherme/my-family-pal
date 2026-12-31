@@ -28,6 +28,11 @@ resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respon
   - botões em 8 de 9 perguntas; numa do item 05, arroz e feijão vieram misturados nos mesmos botões. Carne moída oferecida crua;
   - planos: 3 de 3 saíram sem "pode montar"; um trouxe "Supino reto com barra" onde o texto dizia halteres.
 - **PR seguinte (DEC-2536):** nome do exercício conferido com o id, uma pergunta por alimento e nenhuma opção crua.
+- **Conferência em `dev` com o PR 1064 no ar (2026-12-31, 06:33 UTC, quatro rodadas de planos e três de refeições):**
+  - planos com halteres e banco: 4 de 4 saíram só com esse equipamento, e nenhuma correção foi gasta com o nome do exercício. O pedido de `synonyms` no contrato de `GetExercise` fica sem motivo por ora;
+  - plano para academia completa, pedido novo nesta avaliação: 0 de 4, com aviso de tentativas também depois de dois "pode montar";
+  - refeições: 6 de 6 cartões certos, 3 deles depois de uma recusa; uma pergunta por alimento e nenhuma opção crua. Uma pergunta, em 4, veio sem botões.
+- **PR seguinte (DEC-2537):** os exercícios essenciais numa busca só, antes de montar o plano.
 - **Jornadas web `04-assistente-ia` em `dev` (2026-12-31):** `02-cartoes-de-visualizacao` passou às 01:04 UTC (encerra as DEC-1542 e DEC-2455) e `03-conectar-outra-ia` às 01:07 UTC.
 - **Jornadas web em `dev` com o modelo real (2026-12-31, 00:26 UTC):** `01-conversar-e-confirmar` passou. `04-modo-treino` passou numa cópia temporária que recarregava a tela nos dois pontos com defeito, corrigidos neste PR: o serviço nunca dizia "Salvando…", e o painel não lia a sessão depois de uma série dita na conversa; a tela de treinos oferecia iniciar o treino que o painel já tinha começado. Com o PR 1053 em `dev`, as quatro jornadas da pasta passaram sem adaptação (2026-12-31, 02:20 UTC). Custo estimado: US$ 0,01 a 0,02 por rodada das duas (3 pedidos na `04`).
 - **As jornadas `01` e `04` e a matriz de cobertura do módulo** entram no mesmo PR das correções da DEC-2533. A rodada em `dev` foi antes do deploy dessas correções, que elas não exercitam.

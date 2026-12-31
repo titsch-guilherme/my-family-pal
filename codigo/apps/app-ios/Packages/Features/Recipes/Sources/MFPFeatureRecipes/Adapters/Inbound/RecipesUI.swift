@@ -8,6 +8,8 @@ import SwiftUI
 /// Line icons of the Receitas prototype (24x24, stroke 2).
 enum RecipeGlyph {
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
+    /// Shopping cart, as the menu draws it (prototype Cardapio).
+    static let cart = "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01"
     static let barcode = "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
     static let edit = "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"
@@ -42,6 +44,8 @@ struct RecipesPage<Content: View, Dock: View>: View {
     let title: String
     var onBack: (() -> Void)?
     var onMore: (() -> Void)?
+    /// Opens the shopping list, which the four sections of Alimentação show (RF-ALI-COMPRAS-008).
+    var onList: (() -> Void)?
     var sectionNav: AnyView?
     var fab: (label: String, action: () -> Void)?
     var snackbar: MfpSnackbarCenter?
@@ -65,11 +69,14 @@ struct RecipesPage<Content: View, Dock: View>: View {
     private func page(margin: CGFloat, viewport: CGFloat, leading: CGFloat) -> some View {
         VStack(spacing: 0) {
             Group {
-                if let onMore {
+                if onMore != nil || onList != nil {
                     MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack) {
-                        Button(action: onMore) { MfpStrokeIcon(RecipeGlyph.more, size: 24, lineWidth: 2.5) }
-                            .buttonStyle(.mfpIcon())
-                            .accessibilityLabel(T.nutritionMoreActions)
+                        if let onList { MfpIconButton(T.shoppingTitle, glyph: RecipeGlyph.cart, action: onList) }
+                        if let onMore {
+                            Button(action: onMore) { MfpStrokeIcon(RecipeGlyph.more, size: 24, lineWidth: 2.5) }
+                                .buttonStyle(.mfpIcon())
+                                .accessibilityLabel(T.nutritionMoreActions)
+                        }
                     }
                 } else {
                     MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack)
@@ -78,15 +85,18 @@ struct RecipesPage<Content: View, Dock: View>: View {
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
             ScrollView {
-                VStack(alignment: .leading, spacing: spacing) {
-                    if let sectionNav { sectionNav }
-                    content()
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: spacing) {
+                        if let sectionNav { sectionNav }
+                        content()
+                    }
+                    .frame(maxWidth: 720, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
+                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { dock() }
                 }
-                .frame(maxWidth: 720, alignment: .leading)
-                .padding(.horizontal, margin)
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
-                .frame(maxWidth: .infinity)
             }
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
@@ -106,7 +116,7 @@ struct RecipesPage<Content: View, Dock: View>: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock, so the snackbar has a place at the bottom.
-                VStack(spacing: 0) { dock() }
+                VStack(spacing: 0) { MfpAction(.fixed) { dock() } }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
                         if Dock.self != EmptyView.self, let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
@@ -117,10 +127,10 @@ struct RecipesPage<Content: View, Dock: View>: View {
 }
 
 extension RecipesPage where Dock == EmptyView {
-    init(title: String, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+    init(title: String, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, onList: (() -> Void)? = nil, sectionNav: AnyView? = nil,
          fab: (label: String, action: () -> Void)? = nil, snackbar: MfpSnackbarCenter? = nil, spacing: CGFloat = MfpSpace.s4,
          @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, onBack: onBack, onMore: onMore, sectionNav: sectionNav, fab: fab, snackbar: snackbar, spacing: spacing, content: content,
+        self.init(title: title, onBack: onBack, onMore: onMore, onList: onList, sectionNav: sectionNav, fab: fab, snackbar: snackbar, spacing: spacing, content: content,
                   dock: { EmptyView() })
     }
 }

@@ -13,6 +13,8 @@ struct DiaryDayView: View {
     let snackbar: MfpSnackbarCenter
     let navigator: (any Navigator)?
     let onNavigate: (FoodsScreen) -> Void
+    /// The shopping list, also from another member's diary (RF-ALI-COMPRAS-008).
+    var onList: (() -> Void)?
     @State private var addOpen = false
     @State private var moreOpen = false
     @State private var itemOpen: DiaryEntry?
@@ -24,8 +26,9 @@ struct DiaryDayView: View {
     enum Sheet { case date, add, more, item(DiaryEntry), copy(Meal), planned(PlannedLog) }
 
     init(model: DiaryModel, sectionNav: AnyView?, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?,
-         onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
+         onNavigate: @escaping (FoodsScreen) -> Void, onList: (() -> Void)? = nil, sheet: Sheet? = nil) {
         self.model = model; self.sectionNav = sectionNav; self.snackbar = snackbar; self.navigator = navigator; self.onNavigate = onNavigate
+        self.onList = onList
         switch sheet {
         case .date: _pickDate = State(initialValue: true)
         case .add: _addOpen = State(initialValue: true)
@@ -41,7 +44,7 @@ struct DiaryDayView: View {
         let day = model.day
         // Prototype Diario `marina` and `lia`: another member's diary names them in the overline, as the web.
         let other = day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
-        FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil || day?.future == true ? nil : { moreOpen = true }, sectionNav: sectionNav,
+        FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil || day?.future == true ? nil : { moreOpen = true }, onList: onList, sectionNav: sectionNav,
                   fab: day?.canLog == true && day?.diary.value != nil && model.isOnline ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
             if let day {
                 DiaryDayContent(model: model, day: day, navigator: navigator, onNavigate: onNavigate,

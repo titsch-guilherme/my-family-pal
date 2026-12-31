@@ -29,7 +29,7 @@ import UIKit
         let mostrar = aviso(notice, undo: undo)
         try await Captura.gravar(id, moldura: .destino, secao: 0, rolarAteAltura: altura) {
             let _ = mostrar()
-            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
+            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, onList: {}, sheet: sheet)
         }
     }
 
@@ -154,7 +154,7 @@ import UIKit
         let (_, m, log) = try await FoodsWorld.beforeLunch()
         #expect(await log.logAll())
         try await Captura.gravar("diario-ingredientes-abertos", moldura: .destino, secao: 0, rolarAteAltura: ingredienteDoAlmoco(5)) {   // "Cebola"
-            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in })
+            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, onList: {})
                 .environment(\.mfpIngredientsOpen, true)
         }
     }
@@ -580,7 +580,7 @@ import UIKit
         let mostrar = aviso(notice)
         try await Captura.gravar(id, moldura: .destino, secao: 3) {
             let _ = mostrar()
-            FoodsListView(model: m, sectionNav: Captura.abas(3), snackbar: snackbar, onOpen: { _ in }, onCreate: {})
+            FoodsListView(model: m, sectionNav: Captura.abas(3), snackbar: snackbar, onOpen: { _ in }, onCreate: {}, onList: {})
         }
     }
 

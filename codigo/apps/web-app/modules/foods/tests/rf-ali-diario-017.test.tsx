@@ -86,6 +86,9 @@ describe('RF-ALI-DIARIO-017 Adicionar vários alimentos de uma vez', () => {
       const warning = await screen.findByRole('alertdialog', { name: 'Atenção a 2 itens' });
       expect(within(warning).getAllByRole('listitem').map((i) => i.textContent)).toEqual([`${YOGURT}${REASON}`, `${CURRY}${REASON}`]);
       expect(warning.textContent).toContain('O aviso não impede: registrar os 3 itens mesmo assim?');
+      // The list scrolls by itself: a stop of the Tab key, while the focus starts on "Cancelar".
+      expect(within(warning).getByRole('list').tabIndex).toBe(0);
+      expect(document.activeElement?.textContent).toBe('Cancelar');
       expect(h.calls.logFood).not.toHaveBeenCalled();
       fireEvent.click(within(warning).getByRole('button', { name: 'Registrar' }));
       expect(await screen.findByText('3 itens registrados no lanche da tarde.')).toBeTruthy();

@@ -1,6 +1,6 @@
 // Field, Checkbox and Banner over the `mfp-*` classes (05-design/design-system/componentes/3-aprovado/).
 
-import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from 'react';
 
 /** The info-circle the approved prototypes draw before a field error. */
 function ErrorIcon() {
@@ -30,6 +30,12 @@ export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   readonly ref?: Ref<HTMLInputElement>;
 }
 
+/** Room for the unit at the end of the input, in em of its text: "g" 0.58, "kcal" 2.03. A long one keeps the usual room. */
+const unitRoom = (unit: string): string => {
+  const width = [...unit].reduce((sum, c) => sum + (/[mw%@]/.test(c) ? 0.92 : /[il.,' ]/.test(c) ? 0.29 : /[A-Z]/.test(c) ? 0.72 : 0.58), 0);
+  return `${Math.min(width, 2.25).toFixed(2)}em`;
+};
+
 export function Field({ label, help, error, optionalLabel, unit, leading, trailing, hideLabel, className, id, ...input }: FieldProps) {
   const generated = useId();
   const inputId = id ?? generated;
@@ -46,7 +52,7 @@ export function Field({ label, help, error, optionalLabel, unit, leading, traili
     />
   );
   return (
-    <div className={cx('mfp-field', Boolean(unit) && 'mfp-field--unit', Boolean(leading) && 'mfp-field--leading', Boolean(error) && 'mfp-field--error', className)}>
+    <div className={cx('mfp-field', Boolean(unit) && 'mfp-field--unit', Boolean(leading) && 'mfp-field--leading', Boolean(error) && 'mfp-field--error', className)} {...(unit ? { style: { '--mfp-field-unit': unitRoom(unit) } as CSSProperties } : {})}>
       <label className={cx('mfp-field__label', hideLabel && 'mfp-visually-hidden')} htmlFor={inputId}>
         {label}
         {optionalLabel ? <span className="mfp-field__optional"> {optionalLabel}</span> : null}
