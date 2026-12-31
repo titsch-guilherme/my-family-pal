@@ -825,8 +825,8 @@ export interface MealUpdate {
 
 /**
  * A meal with several items (RN-ALI-CARDAPIO-009, -026). Adding or taking out an item, or another starting quantity, works the
- * plate out again for everyone; one item in the place of another keeps the calories it gave each member, and the others
- * stay. What someone set by hand stays, unless the member goes back to what was calculated or gets another number of
+ * plate out again for everyone; one item in the place of another keeps the calories it gave each member, none for who did not
+ * eat it, and the others stay. What someone set by hand stays, unless the member goes back to what was calculated or gets another number of
  * servings of the plate, which moves everything on it.
  */
 function updatePlate(current: MenuMeal | undefined, input: MealUpdate, members: ReadonlyArray<MenuMember>, withLateSnack: boolean): { readonly meal: MenuMeal; readonly from: FitOptions['from'] } {
@@ -877,8 +877,9 @@ function updatePlate(current: MenuMeal | undefined, input: MealUpdate, members: 
       if (byItem !== undefined) return byItem;
       const old = kept.get(item);
       if (old && !reworked && portionSet === undefined) return old.quantity;
-      const left = item === swappedIn && member.targets && portionSet === undefined ? mine(swappedOut!.servings) : undefined;
-      if (left && !isFlexible(item) && item.recipe.perServing.kcal > 0) return measurable(item.recipe, (eatenOf(swappedOut!.recipe, asServing(swappedOut!.recipe, left)).kcal / item.recipe.perServing.kcal) * (item.recipe.food?.quantity ?? 1));
+      const left = item === swappedIn && portionSet === undefined ? mine(swappedOut!.servings) : undefined;
+      if (left?.quantity === 0) return 0;
+      if (left && member.targets && !isFlexible(item) && item.recipe.perServing.kcal > 0) return measurable(item.recipe, (eatenOf(swappedOut!.recipe, asServing(swappedOut!.recipe, left)).kcal / item.recipe.perServing.kcal) * (item.recipe.food?.quantity ?? 1));
       return itemServing(item, portion).quantity;
     };
     return {
@@ -889,8 +890,10 @@ function updatePlate(current: MenuMeal | undefined, input: MealUpdate, members: 
           ...(old ? manualAmounts(item, asServing(item.recipe, old)) : {}),
           ...Object.fromEntries((input.ingredientAmounts ?? []).filter((a) => a.memberId === memberId && (a.itemId ?? item.recipe.recipeId) === item.recipe.recipeId && item.recipe.flexibleIngredients?.some((f) => f.foodId === a.foodId)).map((a) => [a.foodId, a.amount])),
         };
-        const byItem = Object.keys(amounts);
-        return { memberId, quantity: quantityOf(item), manual: set.has(item), ...(byItem.length > 0 ? { ingredientAmounts: amounts, manualIngredients: byItem } : {}) };
+        const quantity = quantityOf(item);
+        // Who does not eat the item eats none of its ingredients, not even the amount set by hand before.
+        const byItem = quantity === 0 ? [] : Object.keys(amounts);
+        return { memberId, quantity, manual: set.has(item), ...(byItem.length > 0 ? { ingredientAmounts: amounts, manualIngredients: byItem } : {}) };
       }),
     };
   });
@@ -902,7 +905,7 @@ function updatePlate(current: MenuMeal | undefined, input: MealUpdate, members: 
           recipeId: swappedIn.recipe.recipeId,
           amounts: new Map(
             swappedOut!.servings
-              .filter((s) => members.some((m) => m.memberId === s.memberId && m.targets))
+              .filter((s) => s.quantity > 0 && members.some((m) => m.memberId === s.memberId && m.targets))
               .map((s) => {
                 const amounts = amountsForKcal(swappedIn.recipe, eatenOf(swappedOut!.recipe, asServing(swappedOut!.recipe, s)).kcal / swappedIn.quantity);
                 return [s.memberId, Object.fromEntries(Object.entries(amounts).map(([foodId, amount]) => [foodId, amount * swappedIn.quantity]))];

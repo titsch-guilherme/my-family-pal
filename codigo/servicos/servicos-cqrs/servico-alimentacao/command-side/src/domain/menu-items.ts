@@ -130,6 +130,8 @@ export const wholeFood = (food: PlannedFood): PlannedFood => {
   return { ...food, basis: { ...food.basis, measures: [...measures, ...missing] } };
 };
 
+export const hasMeasure = (food: PlannedFood, measureId: string): boolean => wholeFood(food).basis.measures.some((m) => m.measureId === measureId);
+
 const baseAmountOf = ({ recipe, quantity }: PlateItem): number => computeFromBasis(recipe.food!.basis, recipe.food!.measureId, quantity).baseAmount!;
 
 /** The same food picked twice adds up, in the measure it was picked in first (RN-ALI-CARDAPIO-026 a). */

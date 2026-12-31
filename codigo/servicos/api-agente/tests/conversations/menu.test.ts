@@ -191,6 +191,20 @@ describe('a meal of the menu, with the real services', () => {
       expect(await itemsAt(world)).toBeUndefined();
     });
 
+    it('[RN-ALI-CARDAPIO-026] without a measure, the card and the menu both take the default one of the food', async () => {
+      const { world, menuId } = await setup();
+      const egg = await food(world, 'Ovo', { measures: [{ kind: 'unit', baseAmount: 50 }] });
+      const dinner = { menuId, date: TODAY, meal: 'dinner' };
+      const calories = async () => ((await menuOf(world))?.meals.find(({ date, meal }) => date === TODAY && meal === 'dinner')?.recipe as unknown as { perServing: { kcal: number } }).perServing.kcal;
+      await ask(world, 'update_menu_meal', { ...dinner, items: [pick(egg, 100)] }, true);
+      expect((await ask(world, 'update_menu_meal', { ...dinner, items: [pick(egg, 2, {})] }, true)).meta).toMatch(/^Jantar · Hoje: Ovo 100 g → 2 .*\(100 g\)$/);
+      expect(await calories()).toBe(100);
+      expect(await refused(world, 'update_menu_meal', { ...dinner, items: [pick(egg, 2, {})] })).toContain('already has these items');
+      // A food that is only in a plate goes alone to another meal.
+      expect((await ask(world, 'update_menu_meal', { ...dinner, meal: 'lunch', recipeId: egg }, true)).meta).toContain('Ovo');
+      expect(await dishAt(world, TODAY, 'lunch')).toBe('Ovo');
+    });
+
     it('[RF-ALI-CARDAPIO-021] C07 with an item that someone may not eat, a draft waits for the touch, and the card says who', async () => {
       const { world, menuId } = await setup();
       const [rice, peanut] = [await food(world, 'Arroz'), await food(world, 'Amendoim', { allergens: ['peanut'], notForDiets: [] })];

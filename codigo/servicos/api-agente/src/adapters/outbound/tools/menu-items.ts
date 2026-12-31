@@ -57,12 +57,14 @@ export const plateChange = async (read: Read, before: readonly PlanItem[], asked
   const pieces: string[] = [];
   for (const { itemId, itemKind, measureId, quantity } of asked) {
     const old = before.find((each) => each.itemId === itemId);
-    const isSameMeasure = old && (!old.serving || !measureId || measureId === old.serving.measureId);
-    let amount = isSameMeasure ? itemAmount(old, quantity, context) : itemAmount({}, quantity, context);
+    let isSameMeasure = old && (!old.serving || measureId === old.serving.measureId);
+    let amount = isSameMeasure ? itemAmount(old!, quantity, context) : itemAmount({}, quantity, context);
     if (itemKind === 'food' && !isSameMeasure) {
+      // Without a measure it is the default one of the food, whatever the menu has: the service reads it the same way.
       const food = await measuredFood(read, { foodId: itemId, quantity, ...(measureId ? { measureId } : {}) }, context);
       if (isRefusal(food)) return food;
       amount = food.portion;
+      isSameMeasure = food.chosen.measureId === old?.serving?.measureId;
     }
     if (!old) pieces.push(`+ ${dishes.get(itemId)?.name ?? ''} ${amount}`);
     else if (!isSameMeasure || old.quantity !== quantity) pieces.push(`${old.name} ${itemAmount(old, old.quantity, context)} → ${amount}`);

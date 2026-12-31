@@ -34,7 +34,7 @@ import {
   type MenuMember,
   type WeeklyMenu,
 } from '../domain/menu.ts';
-import { picked, type PlateItem } from '../domain/menu-items.ts';
+import { hasMeasure, picked, type PlateItem } from '../domain/menu-items.ts';
 import { chosenDishes, plansLateSnack, type FindItem, type MealChoice, type PickedItem } from '../domain/menu-plan.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
@@ -197,7 +197,8 @@ export const itemFinder = async (deps: MenuDeps, familyId: string, picks: Readon
 
 /**
  * The items a meal should have. One that the meal already has stays as it was copied, so a change to another item does not
- * change it; a food, from any meal of the menu (RF-ALI-ALIMENTO-019).
+ * change it; a food, from any meal of the menu (RF-ALI-ALIMENTO-019). Without a measure, it is the default one of the food
+ * and not that of the copy; the copy's only when the food left the catalog.
  */
 export const plateItems = async (deps: MenuDeps, familyId: string, menu: WeeklyMenu, slot: { readonly date: string; readonly meal: Meal }, picks: ReadonlyArray<PickedItem>, locale: Locale | undefined): Promise<PlateItem[]> => {
   const copies = menu.meals.flatMap((m) => (m.items ?? [m]).map(({ recipe }) => ({ recipe, here: m.date === slot.date && m.meal === slot.meal })));
@@ -205,23 +206,38 @@ export const plateItems = async (deps: MenuDeps, familyId: string, menu: WeeklyM
     const same = copies.filter(({ recipe, here }) => recipe.recipeId === itemId && !recipe.food === (itemKind === 'recipe') && (here || recipe.food));
     return (same.find((c) => c.here) ?? same[0])?.recipe;
   };
-  const find = await itemFinder(deps, familyId, picks.filter((p) => !copyOf(p)), locale);
+  const isEnough = (pick: PickedItem) => {
+    const copy = copyOf(pick);
+    return copy !== undefined && (!copy.food || (pick.measureId !== undefined && hasMeasure(copy.food, pick.measureId)));
+  };
+  const find = await itemFinder(deps, familyId, picks.filter((p) => !isEnough(p)), locale);
   return picks.map((pick) => {
     const dish = find(pick);
     if (dish && (dish.ingredients.length === 0 || dish.servings < 1)) throw new DomainError('recipe-not-eligible', 'The recipe has no ingredient or serving.');
-    const recipe = copyOf(pick) ?? (dish && snapshotOf(dish));
+    const copy = copyOf(pick);
+    const measureId = pick.measureId ?? dish?.food?.measureId;
+    // The copy may be from before the food got this measure.
+    const recipe = copy && (!dish || !copy.food || hasMeasure(copy.food, measureId!)) ? copy : dish && snapshotOf(dish);
     if (!recipe) throw new NotFoundError('Recipe or food not found in the family.', 'recipe-not-found');
-    return picked(recipe, pick.quantity, pick.measureId);
+    return picked(recipe, pick.quantity, measureId);
   });
 };
 
 /**
  * The dish for a meal of the menu: a recipe of the family or a food marked for it. A food already in this menu is kept as
- * it was copied (RF-ALI-ALIMENTO-019).
+ * it was copied (RF-ALI-ALIMENTO-019); when it is an item of a plate, in the serving of the food and not in what was picked there.
  */
 export const dishFor = async (deps: MenuDeps, familyId: string, menu: WeeklyMenu, recipeId: string, locale: Locale | undefined): Promise<RecipeSnapshot> => {
   const planned = menu.meals.find((m) => m.recipe.food && m.recipe.recipeId === recipeId)?.recipe;
   if (planned) return planned;
+  const onPlate = menu.meals.flatMap((m) => m.items ?? []).find((i) => i.recipe.food && i.recipe.recipeId === recipeId)?.recipe;
+  if (onPlate) {
+    const pick: PickedItem = { itemKind: 'food', itemId: recipeId, quantity: 1 };
+    const current = (await itemFinder(deps, familyId, [pick], locale))(pick);
+    if (!current?.food) return onPlate;
+    const { measureId, quantity } = current.food;
+    return hasMeasure(onPlate.food!, measureId) ? picked(onPlate, quantity, measureId).recipe : snapshotOf(current);
+  }
   const recipe = await deps.store.get<Recipe>(familyId, 'recipe', recipeId);
   const marked = recipe ? undefined : await deps.store.get<FoodMenuMeals>(familyId, 'foodmeals', recipeId);
   const dish = recipe?.data ?? (marked ? (await markedDish(deps, familyId, marked.data, locale))[0] : undefined);

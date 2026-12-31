@@ -6,6 +6,7 @@ import { ON_SATURDAY, SATURDAY, makePlates } from './plate-helpers.ts';
 import { packed } from '../src/application/menu-records.ts';
 import { assertWeekFits, eatenInMeal, plateName } from '../src/domain/menu-items.ts';
 import type { MenuMeal, WeeklyMenu } from '../src/domain/menu.ts';
+import { needsOf } from '../src/domain/shopping.ts';
 
 const { guilherme, marina, lia } = MEMBERS;
 type Plates = Awaited<ReturnType<typeof makePlates>>;
@@ -96,6 +97,58 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos', () =
     await w.change({ items: [w.pick('arroz', 150), w.pick('frango', 100)] });
     expect(w.eats(guilherme)).toEqual([rice, Math.round((eggs! * 75) / 1.6 / 5) * 5]);
     expect(w.eats(lia)).toEqual([150, 100]);
+  });
+
+  it('[RN-ALI-CARDAPIO-009] quem não comia o item trocado não come o que entra no lugar', async () => {
+    const w = await makePlates();
+    await target(w, guilherme, FOR_175);
+    await w.plan([w.pick('arroz', 150), w.pick('ovo', 2)]);
+    await w.change({ itemAmounts: [guilherme, lia].map((memberId) => ({ memberId, itemId: w.ids.ovo, quantity: 0 })) });
+    const [rice] = w.eats(guilherme);
+    await w.change({ items: [w.pick('arroz', 150), w.pick('frango', 100)] });
+    expect([w.eats(guilherme), w.eats(lia)]).toEqual([[rice, 0], [150, 0]]);
+    expect(w.eats(marina)[1]).toBeGreaterThan(0);
+    // It is not by hand: "Voltar ao calculado" gives him his part of the plate.
+    expect(w.meal().items[1].servings.some((s: any) => s.manual)).toBe(false);
+    await w.change({ recalculate: [guilherme] });
+    expect(w.eats(guilherme)[1]).toBeGreaterThan(0);
+  });
+
+  it('[RN-ALI-CARDAPIO-026] sem medida, a quantidade é na medida padrão do alimento, e não na que ele tem em outra refeição', async () => {
+    const w = await makePlates();
+    await w.plan([w.pick('feijao', 200, 'gram')]);
+    const bare = { itemKind: 'food', itemId: w.ids.feijao, quantity: 1 };
+    const at = (meal: string) => mealOf(w.h, SATURDAY, meal)!.items[0].recipe;
+    await w.change({ meal: 'dinner', items: [bare] });
+    expect(at('dinner').food).toMatchObject({ measureId: w.pick('feijao', 1).measureId, quantity: 1 });
+    expect(at('dinner').perServing.kcal).toBeCloseTo(69.3, 1);
+    // The preview of the change says the same, and so does the meal that already had it in grams.
+    const { body } = await w.preview({ adjust: { meal: 'lunch', items: [bare] } });
+    await w.change({ items: [bare] });
+    expect(at('lunch').food).toMatchObject({ measureId: w.pick('feijao', 1).measureId, quantity: 1 });
+    expect(body.adjusted.meal.items[0].members).toEqual(w.meal().items[0].servings);
+    // Out of the catalog, there is only the measure of the copy.
+    await w.h.ok(PEOPLE.guilherme, 'DeleteFood', { familyId: FAMILY, foodId: w.ids.feijao });
+    await w.change({ items: [{ ...bare, quantity: 2 }] });
+    expect(at('lunch').food).toMatchObject({ measureId: w.pick('feijao', 1).measureId, quantity: 2 });
+  });
+
+  it('[RN-ALI-CARDAPIO-026] a medida que o alimento ganhou depois de entrar no cardápio também serve', async () => {
+    const w = await makePlates();
+    await w.plan([w.pick('arroz', 150)]);
+    await w.h.ok(PEOPLE.marina, 'AddFoodMeasure', { familyId: FAMILY, foodId: w.ids.arroz, measure: { kind: 'custom', name: 'escumadeira', baseAmount: 80 } });
+    const { measureId } = (w.h.food(w.ids.arroz)!.measures as Array<{ measureId: string }>)[0]!;
+    await w.change({ meal: 'dinner', items: [w.pick('arroz', 2, measureId)] });
+    expect(mealOf(w.h, SATURDAY, 'dinner')!.items[0].recipe.perServing.kcal).toBeCloseTo(192, 5);
+  });
+
+  it('[RF-ALI-ALIMENTO-019] um alimento que só está num prato vai sozinho para outra refeição, na porção dele', async () => {
+    const w = await makePlates();
+    await w.plan(w.lunch);
+    await w.change({ meal: 'dinner', recipeId: w.ids.ovo });
+    expect(mealOf(w.h, SATURDAY, 'dinner')!.recipe).toMatchObject({ recipeId: w.ids.ovo, perServing: { kcal: 75 }, food: { measureId: w.pick('ovo', 1).measureId, quantity: 1 } });
+    await w.change({ meal: 'dinner', recipeId: w.ids.arroz });
+    expect(mealOf(w.h, SATURDAY, 'dinner')!.recipe).toMatchObject({ recipeId: w.ids.arroz, perServing: { kcal: 120 }, food: { measureId: 'gram', quantity: 100 } });
   });
 
   it('[RF-ALI-CARDAPIO-021] C07 Aviso de restrição para quem come', async () => {
@@ -208,6 +261,25 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos', () =
     // Swapping a food for the flexible recipe keeps its calories with the rice, and the amount by hand names the recipe.
     await w.change({ meal: 'lunch', ingredientAmounts: [{ memberId: guilherme, itemId: w.recipes[CURRY], foodId: w.foods['Arroz branco cru'], amount: 40 }] });
     expect(mealOf(w.h, SATURDAY, 'lunch')!.items[0].servings.find((s: any) => s.memberId === guilherme)).toMatchObject({ ingredientAmounts: { [w.foods['Arroz branco cru']]: 40 }, manualIngredients: [w.foods['Arroz branco cru']] });
+  });
+
+  it('[RF-ALI-CARDAPIO-021] C04 quem fica com 0 da receita não come nem compra o ingrediente que tinha mudado à mão', async () => {
+    const w = await makeWorld(['Arroz branco cru']);
+    await w.targets(guilherme, { proteinG: 160, carbsG: 330, fatG: 90 });
+    const [curry, rice] = [w.recipes[CURRY]!, w.foods['Arroz branco cru']];
+    const items = [{ itemKind: 'recipe', itemId: curry, quantity: 1 }, { itemKind: 'food', itemId: w.foods['Jantar pronto'], measureId: 'gram', quantity: 60 }];
+    await w.generate({ plan: { choices: [{ ...ON_SATURDAY, items }], missing: 'empty' } });
+    await w.change({ meal: 'lunch', ingredientAmounts: [{ memberId: guilherme, itemId: curry, foodId: rice, amount: 40 }] });
+    const bought = () => needsOf(menuOf(w.h) as WeeklyMenu, WEEK).find((n) => n.foodId === rice)!.amount;
+    const before = bought();
+    await w.change({ meal: 'lunch', itemAmounts: [{ memberId: guilherme, itemId: curry, quantity: 0 }] });
+    const lunch = mealOf(w.h, SATURDAY, 'lunch')!;
+    expect(lunch.items[0].servings.find((s: any) => s.memberId === guilherme)).toEqual({ memberId: guilherme, quantity: 0, manual: true });
+    expect(eatenInMeal({ ...lunch, items: [lunch.items[0]] } as unknown as MenuMeal, guilherme).kcal).toBe(0);
+    expect(before - bought()).toBeCloseTo(40, 5);
+    // Another flexible recipe in its place is not for him either.
+    await w.change({ meal: 'lunch', items: [{ itemKind: 'recipe', itemId: w.recipes[PAO], quantity: 1 }, items[1]] });
+    expect(mealOf(w.h, SATURDAY, 'lunch')!.items[0].servings.find((s: any) => s.memberId === guilherme)).toEqual({ memberId: guilherme, quantity: 0, manual: false });
   });
 
   it('[RN-ALI-CARDAPIO-012] repetir a refeição, o dia e a semana leva todos os itens', async () => {
