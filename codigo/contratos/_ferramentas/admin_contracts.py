@@ -429,7 +429,7 @@ EVENT_CONSUMERS = {
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
     "MemberMcpAccessRevoked": ["projeções"],
-    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario", "api-agente"],
+    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario", "servico-notificacoes", "api-agente"],
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],
 }

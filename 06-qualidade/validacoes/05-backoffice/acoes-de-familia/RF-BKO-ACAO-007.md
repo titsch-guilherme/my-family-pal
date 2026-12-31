@@ -50,9 +50,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Prazo do pedido | id-fam, admin |  |  |  |  |  |
 | C03 Suporte não exporta | id-fam, admin |  |  |  |  |  |
 | C01 Gerar exportação | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Gerar exportação | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Gerar exportação | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Prazo do pedido | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Prazo do pedido | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Prazo do pedido | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Suporte não exporta | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
@@ -62,6 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f617cbef` | Local (Vitest) | passou | PR da exportação dos dados pelo backoffice; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-31 | `1ee29719d` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; a parte do serviço de notificações (DEC-1261) |
 
 ## 3. RNF verificados junto
 
