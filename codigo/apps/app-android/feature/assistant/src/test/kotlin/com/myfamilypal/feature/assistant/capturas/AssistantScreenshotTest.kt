@@ -160,6 +160,7 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("expirada", "LIMITES-005"),
             Caso("lote", "LIMITES-011"),
             Caso("so-na-tela", "LIMITES-004"),
+            Caso("convite", "010"),
             Caso("sem-permissao", "LIMITES-010"),
             Caso("plano", "PLANOS-001"),
             Caso("ajustar", "PLANOS-001"),

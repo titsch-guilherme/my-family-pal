@@ -36,6 +36,9 @@ data class AssistantRequest(
     val choice: Chosen? = null,
 )
 
+/** What the person sends of an invite, by the app they choose. */
+data class SharedInvite(val url: String, val inviterName: String, val familyName: String)
+
 /** Outbound port of the assistant: the api-agente service. */
 interface AssistantGateway {
     /** Fails with [isNotInFamily] for who is in no family. */
@@ -52,6 +55,9 @@ interface AssistantGateway {
 
     /** The touch on a card, which may already be over: the answer says what became of it (RF-IA-LIMITES-005). */
     suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution>
+
+    /** The invite of [MessagePart.ShareInvite], read only at the touch: its link is in no conversation (RN-IA-CONVERSA-011). */
+    suspend fun invite(inviteId: String): MfpResult<SharedInvite>
 
     suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit>
 }

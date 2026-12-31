@@ -104,6 +104,9 @@ sealed interface MessagePart {
         val startsWorkoutId: String? = null,
     ) : MessagePart
 
+    /** A button for what only the person does: nothing leaves the device before the touch (RF-IA-CONVERSA-010). */
+    data class ShareInvite(val inviteId: String) : MessagePart
+
     /** What waits for a touch of the person: a [Confirmation] or a [Proposal]. */
     sealed interface Card : MessagePart {
         val pendingActionId: String

@@ -13,6 +13,7 @@ import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.Role
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import kotlinx.coroutines.delay
 
 /**
@@ -65,6 +66,8 @@ class FakeAssistantGateway(
         stored.replaceAll { _, talk -> talk.copy(deciding = pendingActionId).decided(resolution).copy(outdated = false) }
         return MfpResult.Success(resolution)
     }
+
+    override suspend fun invite(inviteId: String): MfpResult<SharedInvite> = MfpResult.Success(SharedInvite("https://my-family-pal.com/i/$inviteId", "Guilherme", "Família Castro"))
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> = MfpResult.Success(Unit)
 

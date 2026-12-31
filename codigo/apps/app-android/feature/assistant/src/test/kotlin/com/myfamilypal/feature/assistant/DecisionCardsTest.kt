@@ -1,11 +1,14 @@
 package com.myfamilypal.feature.assistant
 
+import android.app.Application
+import android.content.Intent
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
@@ -17,11 +20,13 @@ import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.Resolution
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.Instant
@@ -281,5 +286,40 @@ class DecisionCardsTest {
         repeat(8) { list.performTouchInput { swipeDown() } }
         compose.waitForIdle()
         assertEquals(0f, place())
+    }
+
+    private val shareSheets get() = generateSequence { shadowOf(ApplicationProvider.getApplicationContext<Application>()).nextStartedActivity }
+        .map { it.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)?.getStringExtra(Intent.EXTRA_TEXT) }.toList()
+
+    @Test
+    fun `(RF-IA-CONVERSA-010) C04 Nada sai do dispositivo sem toque - the touch opens the share sheet with the link read then`() {
+        val app = shown("convite")
+        assertEquals(emptyList(), app.gateway.invitesRead)
+        // An invite just made may not be in the readings of the family yet.
+        app.gateway.invites += listOf(MfpResult.Failure(MfpError.NotFound()), MfpResult.Success(SharedInvite("https://my-family-pal.com/i/abc", "Guilherme", "Família Castro")))
+        app.tap("Compartilhar convite")
+        assertEquals(emptyList(), shareSheets)
+        app.leaveOpen(seconds = 4)
+        assertEquals(listOf<String?>("Guilherme convidou você para a família Família Castro no My Family Pal. Toque para entrar: https://my-family-pal.com/i/abc"), shareSheets)
+        assertEquals(listOf("inv-ana", "inv-ana"), app.gateway.invitesRead)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-010) says when the link of the invite cannot be read, and lets the person try again`() {
+        val app = shown("convite")
+        app.gateway.invites += List(3) { MfpResult.Failure(MfpError.Network()) }
+        app.tap("Compartilhar convite")
+        app.leaveOpen(seconds = 4)
+        app.sees("Não foi possível recuperar o link deste convite.")
+        app.tap("Fechar")
+        assertEquals(emptyList(), shareSheets)
+        app.hasButton("Compartilhar convite")
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-010) shares nothing without a connection`() {
+        val app = shown("convite")
+        app.setOnline(false)
+        app.hasButton("Compartilhar convite", enabled = false)
     }
 }

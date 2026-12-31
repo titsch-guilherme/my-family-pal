@@ -69,6 +69,7 @@ internal sealed interface Block {
     data class Card(val part: MessagePart.Card) : Block
     data class Choice(val part: MessagePart.Choice) : Block
     data class View(val part: MessagePart.View) : Block
+    data class ShareInvite(val inviteId: String) : Block
     data class Screen(val route: MfpRoute) : Block
 }
 
@@ -102,6 +103,10 @@ internal fun blocksOf(message: Message): List<Block> {
             close()
             blocks += Block.View(part)
         }
+        is MessagePart.ShareInvite -> {
+            close()
+            blocks += Block.ShareInvite(part.inviteId)
+        }
         is MessagePart.OpenScreen -> routeOf(part.link)?.let {
             close()
             blocks += Block.Screen(it)
@@ -127,7 +132,10 @@ internal fun ConversationView(
     /** Takes the person to the field, to say what to change in a proposal. */
     onAdjust: (() -> Unit)?,
     onOpen: (MfpRoute) -> Unit,
+    onShareInvite: ((inviteId: String) -> Unit)?,
     banner: (@Composable () -> Unit)?,
+    /** Invite whose link is on its way. */
+    sharingInviteId: String? = null,
     list: LazyListState = rememberLazyListState(),
 ) {
     val shown = remember(conversation.messages) { conversation.messages.map { it to blocksOf(it) }.filter { it.second.isNotEmpty() } }
@@ -149,7 +157,7 @@ internal fun ConversationView(
                     onRetry = retry,
                     // An older question was answered by what was asked after it.
                     onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
-                    onDecide, onAdjust, onOpen,
+                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId,
                 )
             }
         }
@@ -204,6 +212,8 @@ private fun AssistantMessage(
     onDecide: ((pendingActionId: String, Decision) -> Unit)?,
     onAdjust: (() -> Unit)?,
     onOpen: (MfpRoute) -> Unit,
+    onShareInvite: ((inviteId: String) -> Unit)?,
+    sharingInviteId: String?,
 ) {
     /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
     fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
@@ -230,6 +240,13 @@ private fun AssistantMessage(
         }
         is Block.Choice -> Choices(block.part, onChoose)
         is Block.View -> ViewCard(block.part, announce, onOpen)
+        is Block.ShareInvite -> MfpButton(
+            stringResource(R.string.assistant_card_share_invite),
+            { onShareInvite?.invoke(block.inviteId) },
+            style = MfpButtonStyle.Secondary,
+            enabled = onShareInvite != null,
+            busy = block.inviteId == sharingInviteId,
+        )
         is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,

@@ -23,6 +23,7 @@ import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.Resolution
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import io.ktor.client.engine.mock.MockEngine
@@ -139,6 +140,19 @@ class HttpAssistantGatewayTest {
             val read = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", state)).conversation("c1"), state).value
             assertEquals(shownIn(talk), shownIn(read), state)
         }
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-010) the button to share an invite reads its link only when asked`() = runTest {
+        val (_, heard) = hear("""{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"device_action","action":"share_invite","labelKey":"assistant.card.shareInvite","payloadRef":"inv-1","state":"available"}}""")
+        assertEquals<List<AnswerEvent>>(listOf(AnswerEvent.PartAdded("m1", 0, MessagePart.ShareInvite("inv-1"))), heard)
+        requests.clear()
+        // Both readings get the same body, each taking from it what it needs.
+        val family = """{"familyId":"f1","name":"Família Castro","memberId":"m1","kind":"adult","role":"admin"}"""
+        val body = """{"userId":"u1","displayName":"Guilherme Castro","family":$family,"inviteId":"inv-1","url":"https://my-family-pal.com/i/abc","expiresAt":"2027-01-07T00:00:00Z"}"""
+        assertEquals(MfpResult.Success(SharedInvite("https://my-family-pal.com/i/abc", "Guilherme", "Família Castro")), gateway(body).invite("inv-1"))
+        assertEquals(listOf("GetMyContext", "GetInviteShareLink"), requests.map { it.url.encodedPath.substringAfterLast('/') })
+        assertEquals("f1" to "inv-1", requests.last().url.parameters.let { it["familyId"] to it["inviteId"] })
     }
 
     @Test

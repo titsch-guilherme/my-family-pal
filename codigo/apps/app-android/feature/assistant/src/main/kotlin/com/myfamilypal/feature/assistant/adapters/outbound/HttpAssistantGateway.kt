@@ -6,6 +6,9 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.RandomUuidGenerator
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.ApiPaths
+import com.myfamilypal.core.contracts.FamilyContracts
+import com.myfamilypal.core.contracts.InviteShareLinkDto
+import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.stream
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
@@ -15,6 +18,7 @@ import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Resolution
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -59,6 +63,16 @@ class HttpAssistantGateway(
             put("decision", if (decision == Decision.Confirm) "confirm" else "reject")
         }
         return parsed(api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "ResolvePendingAction"), body, ids.newId())) { it.toResolution() }
+    }
+
+    override suspend fun invite(inviteId: String): MfpResult<SharedInvite> {
+        val context = when (val answer = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
+            is MfpResult.Failure -> return answer
+            is MfpResult.Success -> answer.value
+        }
+        val family = context.family ?: return MfpResult.Failure(MfpError.NotFound())
+        return api.query<InviteShareLinkDto>(FamilyContracts.getInviteShareLinkPath, mapOf("familyId" to family.familyId, "inviteId" to inviteId))
+            .map { SharedInvite(it.url, inviterName = context.displayName.trim().substringBefore(' '), familyName = family.name) }
     }
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> {

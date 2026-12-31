@@ -170,6 +170,10 @@ internal object PrototypeDecisions {
             "so-na-tela", "exclui a família inteira",
             text("Excluir a família apaga os dados de todos e não pode ser desfeito."), text("Por segurança, isso só pode ser feito na tela da família."), MessagePart.OpenScreen(CardLink("family.settings")),
         ),
+        "convite" to answered(
+            "convite", "convida a ana para a família", text("Criei o convite da Ana. Ele vale por 7 dias."),
+            MessagePart.ResultCard("act-044", ActionDomain.Family, "Convite da Ana", "Válido até 15 dez", link = CardLink("family.members")), MessagePart.ShareInvite("inv-ana"),
+        ),
         "plano" to answered("plano-antes", PLAN, text("Você treina com quais equipamentos?")).followedBy(answered("plano", "academia completa", planReady, plan(items = listOf(a, b, c, d)))),
         "ajustar" to answered("ajustar", PLAN, planReady, plan()),
         "plano-ajustado" to answered("plano-antigo", PLAN, planReady, plan(CardState.Superseded, listOf(a)))

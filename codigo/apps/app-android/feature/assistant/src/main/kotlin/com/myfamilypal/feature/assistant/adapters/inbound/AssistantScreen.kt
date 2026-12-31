@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.assistant.adapters.inbound
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -22,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -33,6 +36,7 @@ import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpChip
 import com.myfamilypal.core.designsystem.components.MfpComposer
 import com.myfamilypal.core.designsystem.components.MfpComposerLabels
+import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
@@ -53,6 +57,7 @@ import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import java.text.NumberFormat
 
 /** From medium up, bar, messages and field share one centred column. */
@@ -71,6 +76,8 @@ data class AssistantActions(
     val decide: (pendingActionId: String, Decision) -> Unit = { _, _ -> },
     val restart: () -> Unit = {},
     val open: (MfpRoute) -> Unit = {},
+    val shareInvite: (inviteId: String) -> Unit = {},
+    val dismissUnknownLink: () -> Unit = {},
 )
 
 @Composable
@@ -82,10 +89,18 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
         onPauseOrDispose { viewModel.onHidden() }
     }
     LaunchedEffect(state.hasNoFamily) { if (state.hasNoFamily) navigator.reset(MfpRoute.AccountStart) }
+    val context = LocalContext.current
+    LaunchedEffect(viewModel) { viewModel.shares.collect { context.share(it) } }
     val actions = remember(viewModel, navigator) {
-        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate)
+        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink)
     }
     AssistantScreen(state, viewModel.text, actions)
+}
+
+/** The share sheet of the device: the person chooses where the link goes, and sends it. */
+private fun Context.share(invite: SharedInvite) {
+    val message = getString(R.string.share_message, invite.inviterName, invite.familyName, invite.url)
+    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message), getString(R.string.share_chooser)))
 }
 
 /** Assistente (approved prototype assistente-ia/Assistente): start and conversation. */
@@ -99,6 +114,16 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
         field.requestFocus()
     }
     BoxWithConstraints(modifier.fillMaxSize().background(MfpTheme.colors.bgApp)) {
+        if (state.isInviteLinkUnknown) {
+            MfpDialog(
+                title = stringResource(R.string.share_chooser),
+                body = stringResource(R.string.share_unknown_link),
+                confirm = stringResource(R.string.common_close),
+                onConfirm = actions.dismissUnknownLink,
+                onDismiss = actions.dismissUnknownLink,
+                dismiss = stringResource(R.string.assistant_confirm_cancel),
+            )
+        }
         val margin = if (mfpCompactWindow()) 16.dp else 24.dp
         val side = maxOf(margin, (maxWidth - COLUMN) / 2)
         Column(Modifier.fillMaxSize()) {
@@ -125,6 +150,8 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                     onDecide = actions.decide.takeIf { state.online && !state.conversation.isAnswering },
                     onAdjust = adjust.takeIf { state.isFieldEnabled },
                     onOpen = actions.open,
+                    onShareInvite = actions.shareInvite.takeIf { state.online },
+                    sharingInviteId = state.sharingInviteId,
                     banner = stateBanner(state),
                 )
             }

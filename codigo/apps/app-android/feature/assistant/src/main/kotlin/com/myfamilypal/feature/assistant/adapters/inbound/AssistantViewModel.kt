@@ -22,10 +22,13 @@ import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.Role
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -36,6 +39,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -62,6 +66,10 @@ data class AssistantUiState(
     val isLockedOffline: Boolean = false,
     /** Name of the session, while the service does not say in whose name the assistant acts. */
     val sessionName: String? = null,
+    /** The invite whose link is being read, to be shared. */
+    val sharingInviteId: String? = null,
+    /** Its link could not be read. */
+    val isInviteLinkUnknown: Boolean = false,
     /** The person has no family: the entry of the app knows where to take them. */
     val hasNoFamily: Boolean = false,
 ) {
@@ -69,7 +77,7 @@ data class AssistantUiState(
     val isFieldEnabled: Boolean get() = start?.isBlocked != true && !isLockedOffline
 }
 
-/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -011, -012, -013 and -018). */
+/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -010, -011, -012, -013 and -018). */
 @HiltViewModel
 class AssistantViewModel(
     private val gateway: AssistantGateway,
@@ -82,12 +90,16 @@ class AssistantViewModel(
     @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore) :
         this(gateway, connectivity, session, preferences, RandomUuidGenerator)
 
-    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false)
+    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false)
 
     private val talk = Talk(gateway, viewModelScope, initial)
     private val own = MutableStateFlow(Own(isLockedOffline = !connectivity.online.value && !isWaitingToSend()))
     private val isVisible = MutableStateFlow(false)
+    private val toShare = Channel<SharedInvite>(Channel.BUFFERED)
     private var startJob: Job? = null
+
+    /** Invites whose link was read, for the share sheet of the device. */
+    val shares: Flow<SharedInvite> = toShare.receiveAsFlow()
 
     /** What is in the field. Kept here and not in [uiState]: a text field must see each key at once. */
     var text by mutableStateOf("")
@@ -129,7 +141,7 @@ class AssistantViewModel(
     }
 
     private fun stateOf(conversation: Conversation, own: Own, online: Boolean) =
-        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.hasNoFamily)
+        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.hasNoFamily)
 
     private fun isWaitingToSend() = talk.conversation.value.messages.lastOrNull()?.state == MessageState.NotSent
 
@@ -197,6 +209,26 @@ class AssistantViewModel(
 
     private fun requestOf(message: Message): Message? =
         (if (message.role == Role.User) message else talk.conversation.value.requestOf(message))?.takeIf { it.text.isNotBlank() }
+
+    /** The touch on "Compartilhar convite" (RF-IA-CONVERSA-010): only now is the link read. */
+    fun shareInvite(inviteId: String) {
+        if (own.value.sharingInviteId != null) return
+        own.value = own.value.copy(sharingInviteId = inviteId)
+        viewModelScope.launch {
+            var answer = gateway.invite(inviteId)
+            // An invite just made may not be there yet.
+            if (answer is MfpResult.Failure) {
+                delay(CAUGHT_UP_MS)
+                answer = gateway.invite(inviteId)
+            }
+            own.value = own.value.copy(sharingInviteId = null, isInviteLinkUnknown = answer is MfpResult.Failure)
+            if (answer is MfpResult.Success) toShare.send(answer.value)
+        }
+    }
+
+    fun dismissUnknownLink() {
+        own.value = own.value.copy(isInviteLinkUnknown = false)
+    }
 
     fun stop() = talk.stop()
 

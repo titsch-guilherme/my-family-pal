@@ -120,8 +120,12 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
         options = getValue("options").jsonArray.map { option -> option.jsonObject.let { MessagePart.Choice.Option(it.text("optionId"), it.text("label")) } },
         selectedOptionId = textOrNull("selectedOptionId"),
     )
-    // The other actions of the device are not on this version yet.
-    "device_action" -> link()?.takeIf { text("action") == "open_screen" }?.let { MessagePart.OpenScreen(it) } ?: MessagePart.Unknown
+    "device_action" -> when (text("action")) {
+        "open_screen" -> link()?.let { MessagePart.OpenScreen(it) }
+        "share_invite" -> textOrNull("payloadRef")?.let { MessagePart.ShareInvite(it) }
+        // The other actions of the device are not on this version yet.
+        else -> null
+    } ?: MessagePart.Unknown
     else -> MessagePart.Unknown
 }
 

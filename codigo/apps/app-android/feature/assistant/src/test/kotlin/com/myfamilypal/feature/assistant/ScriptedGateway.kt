@@ -9,6 +9,7 @@ import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Resolution
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
@@ -58,6 +59,15 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
     override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {
         decided += pendingActionId to decision
         return resolution.await()
+    }
+
+    /** One answer for each time the link is read. */
+    val invites = ArrayDeque<MfpResult<SharedInvite>>()
+    val invitesRead = mutableListOf<String>()
+
+    override suspend fun invite(inviteId: String): MfpResult<SharedInvite> {
+        invitesRead += inviteId
+        return invites.removeFirst()
     }
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> {
