@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -34,14 +35,16 @@ class MfpReaderFocus internal constructor(private val view: View) {
     var inside = false
         private set
 
+    internal val on: Boolean get() = manager?.isTouchExplorationEnabled == true
+
     fun look() {
-        inside = manager?.isTouchExplorationEnabled == true && here()
+        inside = on && here()
     }
 
     /** Whether the focus is inside the part now. */
     internal fun here(): Boolean = focused()?.let { place.contains(Offset(it.exactCenterX(), it.exactCenterY())) } == true
 
-    private fun focused(): Rect? =
+    internal fun focused(): Rect? =
         view.accessibilityNodeProvider?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.let { node -> Rect().also(node::getBoundsInScreen) }
 
     internal fun placed(at: Offset, size: Size) {
@@ -61,27 +64,45 @@ fun Modifier.mfpReaderFocus(focus: MfpReaderFocus): Modifier = onGloballyPositio
 /**
  * One stop for the screen reader, which goes to it when it shows. On a busy phone TalkBack may only notice later that the
  * control with its focus went away, and jump to the first one of the screen after the request: while the focus has not
- * been here, the request is made again (DIV-2414). Once it has, the person goes wherever they want.
+ * been here, the request is made again (DIV-2414). It stops once the focus has been here, once it was in two places
+ * elsewhere (the first is the jump, the second is the person), and once the focus of the keyboard went to another control.
  */
 @Composable
 internal fun Modifier.takesReaderFocus(): Modifier {
     val requester = remember { FocusRequester() }
     val manager = LocalFocusManager.current
     val reader = rememberMfpReaderFocus()
+    val held = remember { booleanArrayOf(false) }
     LaunchedEffect(requester) {
         requester.requestFocus()
+        var jump: Rect? = null
         repeat(READER_RETRIES) {
             repeat(READER_CHECKS) {
                 delay(READER_CHECK_MILLIS)
                 if (reader.here()) return@LaunchedEffect
+                val elsewhere = reader.focused()
+                if (jump != null && elsewhere != null && elsewhere != jump) return@LaunchedEffect
+                jump = jump ?: elsewhere
             }
-            // The reader only hears of a focus that changes: it leaves the panel for as long as that takes to be sent.
+            if (!held[0]) return@LaunchedEffect
+            // The reader only hears of a focus that changes: it leaves for as long as that takes to be sent.
             manager.clearFocus()
             delay(READER_CHECK_MILLIS * 2)
             requester.requestFocus()
         }
     }
-    return mfpReaderFocus(reader).focusRequester(requester).focusable().semantics(mergeDescendants = true) {}
+    return mfpReaderFocus(reader).focusRequester(requester).onFocusChanged { held[0] = it.hasFocus }.focusable().semantics(mergeDescendants = true) {}
+}
+
+/**
+ * Takes the focus of the screen reader when [taken] becomes true, for a control that stays while the one in use goes away,
+ * as the field of a set that was logged by closing the keyboard: the focus was on a key, and TalkBack has nowhere to go
+ * back to (DIV-2414). Without a screen reader it does nothing.
+ */
+@Composable
+fun Modifier.mfpTakesReaderFocus(taken: Boolean): Modifier {
+    val reader = rememberMfpReaderFocus()
+    return if (taken && reader.on) takesReaderFocus() else this
 }
 
 private const val READER_RETRIES = 2

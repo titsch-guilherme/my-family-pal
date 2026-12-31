@@ -105,9 +105,9 @@ internal fun loadLabel(): String = if (loadUnit() == UnitChoice.Mass.Lb) LB else
 internal fun shownLoad(kg: Double, unit: UnitChoice.Mass = UnitsInUse.current.trainingLoad): Double =
     if (unit == UnitChoice.Mass.Lb) UnitConversion.shown(kg, UnitConversion.Shown.Lb) else Math.round(kg * 100) / 100.0
 
-/** A load kept in kg as a field shows it: no thousands separator, and the decimal mark of the language, as the table (DIV-2637). */
+/** A load kept in kg as a field shows it: no thousands separator, and a comma where the language uses it, as the table; else a point, which is always read back (DIV-2637). */
 internal fun typedLoad(kg: Double, locale: Locale = Locale.getDefault()): String = shownLoad(kg).let { v ->
-    if (v % 1.0 == 0.0) v.toLong().toString() else v.toString().replace('.', DecimalFormatSymbols.getInstance(locale).decimalSeparator)
+    if (v % 1.0 == 0.0) v.toLong().toString() else v.toString().let { if (DecimalFormatSymbols.getInstance(locale).decimalSeparator == ',') it.replace('.', ',') else it }
 }
 
 /** A load typed on the screen, as kept in kg with two decimals: 135 (lb) → 61,23. */

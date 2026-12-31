@@ -20,6 +20,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performImeAction
 import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
@@ -80,6 +84,24 @@ class RestReaderFocusTest {
         compose.waitForIdle()
     }
 
+    /** The end of the rest, and TalkBack that went to the first control of the screen. */
+    private fun jumped() {
+        compose.mainClock.autoAdvance = false
+        harness.open(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), 3), 3, 0) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        compose.mainClock.advanceTimeBy(500)
+        readerTo(compose.onNodeWithText("Pular descanso"))
+        world.clock.advance(1); compose.runOnUiThread { harness.vm.tick() }
+        compose.mainClock.advanceTimeBy(100)
+        world.clock.advance(120); compose.runOnUiThread { harness.vm.tick() }
+        compose.mainClock.advanceTimeBy(100)
+        panelTakesTheFocus()
+        readerTo(compose.onNodeWithContentDescription("Sair da execução", substring = true))
+    }
+
     private fun panelTakesTheFocus() {
         compose.onNodeWithText("DESCANSO ACABOU").assertIsFocused().assertTextContains("Série 2", substring = true)
     }
@@ -106,20 +128,7 @@ class RestReaderFocusTest {
 
     @Test
     fun `(RF-SAU-EXECUCAO-004) Fim do descanso pede o foco de novo se o leitor de tela pulou para outro lugar`() {
-        compose.mainClock.autoAdvance = false
-        harness.open(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), 3), 3, 0) })
-        compose.setContent {
-            view = LocalView.current
-            MfpTheme { WorkoutSessionScreen(harness.vm) }
-        }
-        compose.mainClock.advanceTimeBy(500)
-        readerTo(compose.onNodeWithText("Pular descanso"))
-        world.clock.advance(1); compose.runOnUiThread { harness.vm.tick() }
-        compose.mainClock.advanceTimeBy(100)
-        world.clock.advance(120); compose.runOnUiThread { harness.vm.tick() }
-        compose.mainClock.advanceTimeBy(100)
-        panelTakesTheFocus()
-        readerTo(compose.onNodeWithContentDescription("Sair da execução", substring = true))
+        jumped()
         val held = { compose.onAllNodes(isFocused()).fetchSemanticsNodes().isNotEmpty() }
         assertTrue((1..10).any { compose.mainClock.advanceTimeBy(100); !held() }, "o painel solta o foco")
         assertTrue((1..4).any { compose.mainClock.advanceTimeBy(100); held() }, "e o pede de novo")
@@ -160,6 +169,69 @@ class RestReaderFocusTest {
         compose.onNodeWithText("DESCANSO ACABOU").assertExists()
         compose.onNode(told).assertDoesNotExist()
     }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Pedido de foco para quando a pessoa ja foi para outro controle`() {
+        jumped()
+        compose.mainClock.advanceTimeBy(200)
+        readerTo(compose.onNodeWithText("Pullover com halter"))
+        repeat(20) {
+            compose.mainClock.advanceTimeBy(100)
+            panelTakesTheFocus()
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Toque que comeca em Pular descanso nao registra a serie se o descanso acaba`() {
+        harness.open(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), 3), 3, 0) })
+        compose.setContent { MfpTheme { WorkoutSessionScreen(harness.vm) } }
+        val at = compose.onNodeWithText("Pular descanso").fetchSemanticsNode().boundsInRoot.center
+        compose.onRoot().performTouchInput { down(at) }
+        advance(120)
+        compose.onNodeWithText("Registrar série").assertExists()
+        compose.onRoot().performTouchInput { up() }
+        compose.waitForIdle()
+        assertEquals(1, done())
+        compose.onNodeWithText("Registrar série").performClick()
+        compose.waitForIdle()
+        assertEquals(2, done())
+    }
+
+    private fun logWithTheKeyboard(close: () -> Unit) {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        val load = compose.onNodeWithContentDescription("Carga da série 1", substring = true)
+        load.performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        load.performTextReplacement("16")
+        close()
+        compose.waitForIdle()
+        assertEquals(1, done())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Serie registrada ao fechar o teclado leva o leitor de tela ao botao principal`() {
+        logWithTheKeyboard { keyboard(0) }
+        compose.onNodeWithText("Pular descanso").assertIsFocused()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Serie registrada pela tecla do teclado leva o leitor de tela ao botao principal`() {
+        logWithTheKeyboard { compose.onNodeWithContentDescription("Carga da série 1", substring = true).performImeAction(); keyboard(0) }
+        compose.onNodeWithText("Pular descanso").assertIsFocused()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Sem leitor de tela o foco nao vai ao botao principal`() {
+        shadowOf(ApplicationProvider.getApplicationContext<Context>().getSystemService(AccessibilityManager::class.java)).setTouchExplorationEnabled(false)
+        logWithTheKeyboard { keyboard(0) }
+        compose.onNode(isFocused()).assertDoesNotExist()
+    }
+
+    private fun done() = runBlocking { world.drafts.byId("session-1") }!!.exercises[3].doneSets
 
     private fun keyboard(heightPx: Int) {
         compose.runOnIdle { SimulatedKeyboard.show(heightPx) }

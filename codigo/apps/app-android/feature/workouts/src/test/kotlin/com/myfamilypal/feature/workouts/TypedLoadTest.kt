@@ -12,6 +12,8 @@ class TypedLoadTest {
         val pt = Locale.forLanguageTag("pt-BR")
         assertEquals("50,5", typedLoad(50.5, pt))
         assertEquals("50.5", typedLoad(50.5, Locale.US))
+        // Persian writes "50٫5", which is not read back.
+        assertEquals("50.5", typedLoad(50.5, Locale.forLanguageTag("fa")))
         assertEquals("1288", typedLoad(1288.0, pt))
     }
 }

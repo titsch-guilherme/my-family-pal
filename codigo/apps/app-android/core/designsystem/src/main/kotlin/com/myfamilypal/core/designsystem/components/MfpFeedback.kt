@@ -518,7 +518,7 @@ fun MfpField(
                     unit != null -> ({
                         // It grows with the font size, so that "min" does not become "mi" (DIV-2634).
                         Box(Modifier.widthIn(min = 54.dp, max = 160.dp), contentAlignment = Alignment.CenterEnd) {
-                            Text(unit, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp), color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(end = 8.dp))
+                            Text(unit, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp), color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(start = 6.dp, end = 8.dp))
                         }
                     })
                     else -> null
