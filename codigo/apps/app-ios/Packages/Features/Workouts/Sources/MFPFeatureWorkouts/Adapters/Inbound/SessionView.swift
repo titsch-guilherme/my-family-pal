@@ -16,8 +16,8 @@ public struct SessionView: View {
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var field: MfpSetField?
     @AccessibilityFocusState private var reader: MfpReaderSpot?
-    /// Top of the last open keyboard and the sets done when the typing began, to know what the closing took away.
-    @State private var keyboardTop: CGFloat?
+    /// Whether the reader is on a key, and the sets done when the typing began, to know what the closing takes away.
+    @State private var onKey = false
     @State private var doneAtTyping = 0
     @Environment(\.mfpFooterPanel) private var fixedPanel
     @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
@@ -62,14 +62,17 @@ public struct SessionView: View {
         .onChange(of: model.session, initial: true) { _, _ in model.syncFields() }
         // Fechar o teclado com a série atual preenchida registra a série (RN-SAU-EXECUCAO-004).
         .onChange(of: field) { old, new in
-            if old == nil { doneAtTyping = setsDone }
+            if old == nil { doneAtTyping = setsDone; onKey = false }
             if old != nil, new == nil {
-                let place = SessionReader.place(reader, focused: SessionReader.focused, keyboardTop: keyboardTop)
+                let place = SessionReader.place(reader, onKey: onKey)
                 model.keyboardClosed()
                 Task { await keyboardLeft(place) }
             }
         }
-        .onChange(of: MfpKeyboard.shared.top) { _, top in if let top { keyboardTop = top } }
+        // Once the keyboard is closing, the reader leaving a key by itself does not count.
+        .onReceive(SessionReader.moves) { _ in
+            if field != nil, let top = MfpKeyboard.shared.top { onKey = SessionReader.isKey(SessionReader.focused, keyboardTop: top) }
+        }
     }
 
     // MARK: Screen reader
@@ -83,8 +86,8 @@ public struct SessionView: View {
         try? await Task.sleep(for: .milliseconds(500))
         // A sheet that opened meanwhile has the reader, and so does another field.
         guard model.sheet == nil, field == nil,
-              SessionReader.actionTakes(from: place, lost: SessionReader.focused == nil, logged: logged) else { return }
-        await send(to: .action)
+              let spot = SessionReader.destination(from: place, lost: SessionReader.focused == nil, logged: logged) else { return }
+        await send(to: spot)
     }
 
     /// The part that comes in has the same spot as the one that left, and the focus only moves when the value changes.
@@ -205,6 +208,7 @@ public struct SessionView: View {
             Button(action: onExit) { MfpChevron(back: true) }
                 .buttonStyle(.mfpIcon())
                 .accessibilityLabel(T.sessionExit)
+                .mfpReader($reader, at: .moved("exit"))
             VStack(spacing: 0) {
                 Text(guardian(s) ? T.healthJoinDot(s.workoutName, memberName(s) ?? "") : s.workoutName)
                     .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary)
@@ -221,6 +225,7 @@ public struct SessionView: View {
             Button { if s.current != nil { model.sheet = .menu } } label: { MfpStrokeIcon(HealthGlyph.more) }
                 .buttonStyle(.mfpIcon())
                 .accessibilityLabel(T.sessionExerciseActions)
+                .mfpReader($reader, at: .moved("menu"))
         }
         .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
     }
@@ -244,6 +249,7 @@ public struct SessionView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(paused ? T.sessionResumeWorkout : T.sessionPauseWorkout)
         .accessibilityValue(text)
+        .mfpReader($reader, at: .moved("clock"))
     }
 
     /// Um segmento por exercício da sessão; `page` é o exercício na tela, ou nil no resumo.
@@ -574,6 +580,7 @@ public struct SessionView: View {
                 .disabled(model.isPreview)
                 .accessibilityLabel(T.exercisesSwapTitle)
                 .disabled(s.current?.isReplaced == true)
+                .mfpReader($reader, at: .moved("swap"))
             Group {
                 switch dockAction(s, room: room) {
                 case .start: MfpButton(T.sessionStartWorkout, large: true) { Task { await model.startWorkout() } }

@@ -423,6 +423,8 @@ private struct SetInput: View {
 public enum MfpReaderSpot: Hashable, Sendable {
     /// The main action, a field of the current set, and anything of the rest.
     case action, field, rest
+    /// Another control, that the screen makes again in another place as the room changes.
+    case moved(String)
     public typealias Focus = AccessibilityFocusState<MfpReaderSpot?>.Binding
 }
 

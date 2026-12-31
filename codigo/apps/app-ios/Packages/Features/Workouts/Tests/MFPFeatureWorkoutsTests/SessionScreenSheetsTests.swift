@@ -75,17 +75,20 @@ import ViewInspector
         typealias R = SessionReader
         // A key and the line of the rest leave with the keyboard, whether or not a set was logged.
         for logged in [true, false] {
-            #expect(R.actionTakes(from: .key, lost: false, logged: logged) && R.actionTakes(from: .restLine, lost: false, logged: logged))
+            #expect(R.destination(from: .key, lost: false, logged: logged) == .action && R.destination(from: .restLine, lost: false, logged: logged) == .action)
             // Another control, chosen by the person: the reader stays, unless it is nowhere.
-            #expect(!R.actionTakes(from: .elsewhere, lost: false, logged: logged) && R.actionTakes(from: .elsewhere, lost: true, logged: logged))
+            #expect(R.destination(from: .elsewhere, lost: false, logged: logged) == nil && R.destination(from: .elsewhere, lost: true, logged: logged) == .action)
+            // One that changed places: the reader goes back to it, and not to the main action.
+            #expect(R.destination(from: .moved("swap"), lost: false, logged: logged) == nil)
+            #expect(R.destination(from: .moved("swap"), lost: true, logged: logged) == .moved("swap"))
         }
-        #expect(R.actionTakes(from: .field, lost: false, logged: true) && !R.actionTakes(from: .field, lost: false, logged: false))
-        // The keyboard is known by its place on the screen.
+        // The field stays when nothing was logged, as with a load over the limit.
+        #expect(R.destination(from: .field, lost: false, logged: true) == .action && R.destination(from: .field, lost: false, logged: false) == nil)
+        // A key is known by its place on the screen, only with the keyboard open.
         let key = CGRect(x: 0, y: 600, width: 100, height: 50), above = CGRect(x: 0, y: 200, width: 100, height: 50)
-        #expect(R.place(nil, focused: key, keyboardTop: 560) == .key && R.place(nil, focused: above, keyboardTop: 560) == .elsewhere)
-        #expect(R.place(nil, focused: nil, keyboardTop: 560) == .elsewhere && R.place(nil, focused: key, keyboardTop: nil) == .elsewhere)
-        #expect(R.place(.field, focused: above, keyboardTop: 560) == .field && R.place(.rest, focused: above, keyboardTop: 560) == .restLine)
-        #expect(R.place(.action, focused: above, keyboardTop: 560) == .elsewhere)
+        #expect(R.isKey(key, keyboardTop: 560) && !R.isKey(above, keyboardTop: 560) && !R.isKey(nil, keyboardTop: 560) && !R.isKey(key, keyboardTop: nil))
+        #expect(R.place(nil, onKey: true) == .key && R.place(nil, onKey: false) == .elsewhere && R.place(.action, onKey: false) == .elsewhere)
+        #expect(R.place(.field, onKey: false) == .field && R.place(.rest, onKey: false) == .restLine && R.place(.moved("exit"), onKey: false) == .moved("exit"))
     }
 
     @Test("[RF-SAU-EXECUCAO-004] C02 Pular ou encurtar o descanso não anuncia o fim")
