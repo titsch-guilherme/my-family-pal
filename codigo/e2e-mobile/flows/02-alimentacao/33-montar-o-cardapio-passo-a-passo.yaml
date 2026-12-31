@@ -3,16 +3,16 @@ name: "[RF-ALI-CARDAPIO-016][RF-ALI-CARDAPIO-018] 33 montar o cardápio passo a 
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 33 — Montar o cardápio da semana passo a passo (módulo 02, Android; o iPhone entra com a tela dele). Caixa preta contra dev
+# Jornada 33 — Montar o cardápio da semana passo a passo (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): uma conta de teste vazia gera esta semana direto e monta a próxima dia a dia. Nada é simulado. A montagem
 # é sempre a da próxima semana, que tem os 7 dias pela frente em qualquer dia da rodada.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-ALI-CARDAPIO-016 · C01 a C12 e C14 a C16 (o C13, do dependente com conta, é conferido na jornada 10; ela só cita o RF no nome quando o iPhone
-#                          tiver a tela, para não vencer a rodada dele)
+#   RF-ALI-CARDAPIO-016 · C01 a C12 e C14 a C16 (o C13, do dependente com conta, é conferido na jornada 10)
 #   RF-ALI-CARDAPIO-018 · C02, C03 ("Ver agora" na espera de completar, que é a mesma cena) e C08
 
 # Pré-voo: conta de teste vazia; entra, cria a família com a dependente Lia, sem meta, e define a própria meta.
@@ -127,9 +127,21 @@ onFlowComplete:
     visible: "Gerar"
     timeout: 15000
 - tapOn: "Gerar"
-- extendedWaitUntil:
-    visible: "Gerando o cardápio|Cardápio pronto"
-    timeout: 10000
+# No Android a espera pode acabar antes de o Maestro ler a tela: o rascunho pronto também vale.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto|\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
+          timeout: 10000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto"
+          timeout: 10000
 - extendedWaitUntil:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · rascunho"
     timeout: 60000
@@ -272,9 +284,21 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "As quantidades se ajustam conforme você escolhe o resto do dia\\."
     timeout: 15000
-- scrollUntilVisible:
-    element: "Cobertura do dia"
-    direction: UP
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Cobertura do dia"
+          direction: UP
+# No iPhone "Cobertura do dia" é o nome do cartão, só para o leitor de tela.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "(.*\\D)?\\d+% da meta"
+          direction: UP
 - assertVisible: "(.*\\D)?\\d+% da meta"
 - takeScreenshot: ${PLAT}-e2e-02-33-dia-pronto
 
@@ -482,9 +506,20 @@ onFlowComplete:
     element: "Completar com o app"
     direction: UP
 - tapOn: "Completar com o app"
-- extendedWaitUntil:
-    visible: "Gerando o cardápio|Cardápio pronto|Ver agora"
-    timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto|Ver agora|Sua semana"
+          timeout: 10000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Gerando o cardápio|Cardápio pronto|Ver agora"
+          timeout: 10000
 - extendedWaitUntil:
     visible: "Ver agora|Sua semana"
     timeout: 60000

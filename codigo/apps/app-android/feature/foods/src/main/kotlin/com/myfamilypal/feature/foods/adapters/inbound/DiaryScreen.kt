@@ -98,6 +98,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
             go = viewModel::go,
             retry = viewModel::retry,
             logPlanned = viewModel::logPlanned,
+            giveUpPlanned = viewModel::giveUp,
             searchSwap = viewModel::searchSwap,
             swapFood = viewModel::swapFood,
             swapRecipe = viewModel::swapRecipe,
@@ -115,7 +116,8 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
 internal class DiaryActions(
     val go: (LocalDate?, String?) -> Unit,
     val retry: () -> Unit,
-    val logPlanned: (Meal, List<PlannedRecord>, () -> Unit) -> Unit,
+    val logPlanned: (Meal, () -> List<PlannedRecord>, Boolean, (List<PlannedRecord>, RestrictionWarning) -> Unit, () -> Unit) -> Unit,
+    val giveUpPlanned: () -> Unit,
     val searchSwap: (String) -> Unit,
     val swapFood: (String, (FoodDetail) -> Unit) -> Unit,
     val swapRecipe: (String, (RecipeHit) -> Unit) -> Unit,
@@ -275,7 +277,7 @@ internal fun DiaryScreen(
     }
 
     planned?.takeIf { diary != null }?.let { items ->
-        PlannedMealSheet(items, diary!!, day.memberName.takeUnless { day.self }, swapResults, busy, error, actions, onClose = {
+        PlannedMealSheet(items, diary!!, day.memberName, day.self, swapResults, busy, error, actions, onClose = {
             planned = null
             actions.searchSwap("")
             actions.clearError()

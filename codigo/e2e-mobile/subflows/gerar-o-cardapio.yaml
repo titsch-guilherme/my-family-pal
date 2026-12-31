@@ -29,3 +29,8 @@ name: "gerar o primeiro cardápio da semana na tela"
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: esperar-o-cardapio-gerado.yaml

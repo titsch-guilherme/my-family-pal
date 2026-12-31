@@ -43,6 +43,10 @@ internal object RecipesFormat {
     fun percent(value: Int): String = NumberFormat.getPercentInstance(locale()).format(value / 100.0)
     fun lower(text: String) = text.lowercase(locale())
 
+    /** What a recipe yields: "1 porção", "4 porções" (DIV-2473). */
+    fun servings(res: Resources, count: Int): String =
+        if (count == 1) "$count ${res.getString(R.string.nutrition_serving)}" else res.getString(R.string.recipes_servings_count, count.toString())
+
     /** "g", "mL", or "oz" and "fl oz" in the units of the preferences (RN-ALI-ALIMENTO-011). */
     fun unit(res: Resources, liquid: Boolean): String = when {
         FoodUnits.us -> res.getString(if (liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz)

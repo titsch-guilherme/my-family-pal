@@ -172,6 +172,64 @@
           "hash": "4f5fbef4da20a293",
           "hash_anterior": "1649200a7f90338f",
           "feedback": "correção mecânica (DEC-2544: um aviso só, com os textos aprovados na r36 do 02); DIV-2472, DIV-2475"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-30",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino é mecânico",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "3ae54854543b11ff",
+          "hash_anterior": "1649200a7f90338f",
+          "feedback": "correção mecânica (DEC-054: destino é mecânico); DIV-2137"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-30",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: propagação da decisão já tomada nos RFs do cardápio aos destinos do catálogo",
+          "divergencias": [
+            "DIV-2137"
+          ],
+          "hash": "f295d15736b2198d",
+          "hash_anterior": "4f5fbef4da20a293",
+          "feedback": "correção mecânica (DEC-054: propagação da decisão já tomada nos RFs do cardápio aos destinos do catálogo); DIV-2137"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-30",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2544 e cartão do Guilherme de 2026-12-30: textos aprovados; muda só o destino do Android",
+          "divergencias": [
+            "DIV-2472",
+            "DIV-2475"
+          ],
+          "hash": "1469d772f7234172",
+          "hash_anterior": "4f5fbef4da20a293",
+          "feedback": "correção mecânica (DEC-2544 e cartão do Guilherme de 2026-12-30: textos aprovados; muda só o destino do Android); DIV-2472, DIV-2475"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2544 e cartão do Guilherme de 2026-12-30: textos aprovados; muda só o destino do Android",
+          "divergencias": [
+            "DIV-2472",
+            "DIV-2475"
+          ],
+          "hash": "5bfb5b16a5edf8e2",
+          "hash_anterior": "f295d15736b2198d",
+          "feedback": "correção mecânica (DEC-2544 e cartão do Guilherme de 2026-12-30: textos aprovados; muda só o destino do Android); DIV-2472, DIV-2475"
         }
       ],
       "decisao": "aprovado",
@@ -179,7 +237,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4f5fbef4da20a293"
+      "hash": "5bfb5b16a5edf8e2"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

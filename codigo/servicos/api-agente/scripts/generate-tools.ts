@@ -338,7 +338,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
         properties: {
           memberId,
           date: { ...date, description: 'Local day, today or before. Leave out for today.' },
-          meal: { ...meal, description: 'Leave out when the person does not say it and it was today.' },
+          meal: { ...meal, description: 'The meal the person says, also by the verb: "almocei" or "had lunch" is lunch, at any time of the day. Leave out only when nothing says it and it was today.' },
           items: {
             ...items,
             items: {

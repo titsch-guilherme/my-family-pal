@@ -120,3 +120,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 - As telas do web foram comparadas com o protótipo aprovado: 40 capturas da `ConexaoMcp`, a menor com 98,9%.
 - O E2E do servidor já está na jornada `01-conectar-e-perder-o-acesso` e passou em `dev` em 2026-12-30. O do web (C02, C04 e C05) ainda não foi escrito.
 - O nome é o que o cliente informou no cadastro; o cliente de teste aparece como `mcp-e2e`, sem site.
+- `prod`, à mão: em 2026-12-31 o MCP aberto a qualquer cliente foi publicado (`deploy-prod` 52876267393, `1763e7961`; conferências automáticas passaram), e às 02:48 UTC o Guilherme conectou um cliente de IA com a própria conta. Ele não disse qual; em `dev`, Claude e Muse foram conferidos em 2026-12-30.
