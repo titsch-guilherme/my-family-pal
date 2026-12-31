@@ -180,19 +180,33 @@ public final class PlannedLog {
         }
         do {
             let found = try await diary.useCases.restrictionWarning(d.context, member: d.memberId, memberName: d.memberName, items: items)
-            guard checking, asking?.id == mine else { return false }
-            asking = nil
+            guard answered(mine) else { return false }
             if let found { warning = found; return false }
         } catch {
-            guard checking, asking?.id == mine else { return false }
-            asking = nil
+            guard answered(mine) else { return false }
             diary.error = ActionError(error)
             return false
         }
         return await logAll()
     }
 
-    /// "Cancelar" of the warning, or the sheet was closed: nothing is logged and the lines stay as they are.
+    /// The answer to `ask` is about what is on screen. A late one also ends the question: the lines may come back to what was
+    /// asked, and nobody would answer again.
+    private func answered(_ ask: Int) -> Bool {
+        guard asking?.id == ask else { return false }
+        let current = checking
+        asking = nil
+        return current
+    }
+
+    /// "Trocar": what "Registrar tudo" was still asking about is dropped, so it does not log when the person comes back.
+    public func openSwap(_ i: Int) {
+        diary.clearError()
+        cancelLog()
+        swapping = i
+    }
+
+    /// "Cancelar" of the warning, the sheet was closed or a choice opened over it: nothing is logged and the lines stay as they are.
     public func cancelLog() { asking = nil; warning = nil }
 
     /// Logs what is checked: nothing when no line is checked or one is invalid (the fields say why).
@@ -277,7 +291,7 @@ struct PlannedMealSheet: View {
                         MfpField(T.diaryQuantity, text: line.quantity, error: log.error(l), kind: .decimal)
                             .frame(width: 120)   // prototype `.sx-qty`: 120 pt, the measure takes the rest
                         PickerField(label: T.nutritionMeasure, value: l.measureId, options: log.measureOptions(l), chevron: false) {
-                            if l.swap?.kind == .food { picking = l.id }
+                            if l.swap?.kind == .food { log.cancelLog(); picking = l.id }
                         }
                     }
                     if l.swap != nil { Note(T.diarySwapSuggested) }
@@ -286,7 +300,7 @@ struct PlannedMealSheet: View {
                             // Another item in the line starts closed, with nothing refused.
                             .id(l.swap?.id ?? l.plan.recipeId)
                     }
-                    MfpButton(T.diarySwap, variant: .text, size: .small, glyph: FoodGlyph.swap, fullWidth: false) { log.diary.clearError(); log.swapping = l.id }
+                    MfpButton(T.diarySwap, variant: .text, size: .small, glyph: FoodGlyph.swap, fullWidth: false) { log.openSwap(l.id) }
                         .accessibilityLabel(T.diarySwapFor(l.name))
                         .frame(maxWidth: .infinity)
                 }

@@ -135,6 +135,42 @@ import Testing
         #expect(await log.askToLogAll())
     }
 
+    @Test("[RF-ALI-DIARIO-006] C07 quantidade mudada e desfeita depois da resposta - o botão volta a registrar") func changedAndBack() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [try #require(m.d.plannedMeals.first { $0.meal == .dinner })])
+        let lines = log.lines, before = await w.state().entries.count
+        await w.gateway.holdReads(of: "guilherme")
+        let asked = Task { await log.askToLogAll() }
+        while await w.gateway.waitingReads(of: "guilherme") == 0 { await Task.yield() }
+        #expect(log.checking)
+        log.lines[0].quantity = "2"
+        await w.gateway.answerReads(of: "guilherme")
+        #expect(await asked.value == false)
+        #expect(await w.state().entries.count == before)
+        log.lines = lines
+        #expect(!log.checking)
+        #expect(await log.askToLogAll())
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C07 \"Trocar\" aberto e fechado enquanto as leituras chegam - não registra sem novo toque") func swapOpenedMeanwhile() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [try #require(m.d.plannedMeals.first { $0.meal == .dinner })])
+        let before = await w.state().entries.count
+        await w.gateway.holdReads(of: "guilherme")
+        let asked = Task { await log.askToLogAll() }
+        while await w.gateway.waitingReads(of: "guilherme") == 0 { await Task.yield() }
+        log.openSwap(0)
+        log.swapping = nil
+        #expect(!log.checking)
+        await w.gateway.answerReads(of: "guilherme")
+        #expect(await asked.value == false)
+        #expect(log.warning == nil)
+        #expect(await w.state().entries.count == before)
+        #expect(await log.askToLogAll())
+    }
+
     @Test("[RF-ALI-DIARIO-006] C01 Registrar tudo sem um item e com outra porção") func rfAliDiario006C01Lines() async throws {
         let w = FoodsWorld()
         let m = await w.diary()
