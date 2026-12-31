@@ -123,17 +123,43 @@ import Testing
         #expect(warnings()?.isEmpty == false)
     }
 
-    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - as restrições de uma pessoa não carregam, e a pergunta ainda diz o que a lista avisa")
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - as restrições de uma pessoa não carregam, e a pergunta diz o que o prato tem, sem nomear só quem foi lido (DIV-2582)")
     func rfAliRestricao004C04WithoutOneMember() async throws {
         let w = await MenuWorld().withDraft()
         await w.edit { $0.failRestrictionsOf = ["marina"] }
         let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
         await m.choose("Frango ao curry com arroz")
         let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
-        #expect(body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme"))
+        #expect(body.contains("\(MFmt.restrictionCodeName("allergen:milk"))."))
         #expect(body.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))."))
-        #expect(!body.contains("Contém leite: Guilherme."))  // already said, with the ingredient
+        #expect(!body.contains("Guilherme"))
         #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - a restrição que não carregou ao abrir é lida de novo antes de perguntar (DIV-2582)")
+    func rfAliRestricao004C04ReadAgainBeforeAsking() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failRestrictionsOf = ["marina"] }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.openSwap()
+        await w.edit { $0.failRestrictionsOf = [] }
+        #expect(await !m.pick(try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })))
+        let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme"))
+        #expect(body.contains("Não combina com a dieta vegetariana de Marina"))
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] Sem ler as restrições de todos, o passo a passo não diz o que considera nem deixa alguém de fora do aviso (DIV-2582)")
+    func planWithoutOneMember() async throws {
+        let w = MenuWorld(.planning)
+        await w.edit { $0.failRestrictionsOf = ["marina"] }
+        let s = try #require(await w.plan().content)
+        #expect(consideredText(s) == "Metas de Guilherme e Marina.")
+        let curry = Dish(recipeId: "r", name: "Curry", meals: [.dinner], perServing: .zero, warnings: ["allergen:milk", "diet:vegetarian"])
+        #expect(MFmt.dishNotice(curry, .dinner, s.context.members, s.restrictions)
+            == "\(MFmt.restrictionCodeName("diet:vegetarian")). \(MFmt.restrictionCodeName("allergen:milk")).")
+        await w.edit { $0.failRestrictionsOf = [] }
+        #expect(consideredText(try #require(await w.plan().content))?.contains("para Guilherme") == true)
     }
 
     @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - sem as restrições de ninguém, o aviso da lista ainda pede confirmação")

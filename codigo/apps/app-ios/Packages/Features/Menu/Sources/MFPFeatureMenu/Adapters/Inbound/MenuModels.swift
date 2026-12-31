@@ -398,6 +398,10 @@ public final class MenuMealModel: MenuCommandModel {
         /// Of the dish on screen.
         public var info: RecipeInfo?
         public var restrictions: [MemberRestrictions] = []
+        /// Without the restrictions of everyone at the table nobody is named: the names of some would leave somebody out (DIV-2582).
+        public var knowsEveryone: Bool {
+            !context.members.isEmpty && context.members.allSatisfy { m in restrictions.contains { $0.memberId == m.memberId } }
+        }
 
         public var shown: MenuMeal? { adjustment?.shown }
         /// Who can be adjusted. When only the reading of the members failed, the person adjusts their own amounts (DIV-2583).
@@ -542,15 +546,19 @@ public final class MenuMealModel: MenuCommandModel {
     public func pick(_ dish: Dish) async -> Bool {
         sheet = nil
         await restrictionsReading?.value
+        // Someone whose restrictions failed to load is not someone without any: they are read again before asking (DIV-2582).
+        if let s = current, !s.knowsEveryone { await readRestrictions(s.context).value }
         guard let s = current else { return false }
         // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a restriction
         // that was just set: only a family without any skips them.
         let restricted = s.restrictions.contains { $0.diet != nil || !$0.excludedAllergens.isEmpty }
         let info = dish.warnings.isEmpty && !restricted ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
         let other = !dish.meals.isEmpty && !dish.serves(mealSlot) ? dish.meals : nil
-        let conflicts = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
+        let found = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
         // A known restriction always asks, also when the details or someone's restrictions did not load (DIV-2136).
-        let notice = MFmt.dishNotice(MenuRules.unexplained(dish, conflicts), nil, s.context.members, s.restrictions)
+        let conflicts = s.knowsEveryone ? found : []
+        let notice = s.knowsEveryone ? MFmt.dishNotice(MenuRules.unexplained(dish, found), nil, s.context.members, s.restrictions)
+            : MFmt.dishNotice(MenuRules.unnamed(dish, found), nil, [], [])
         if other == nil, conflicts.isEmpty, notice == nil { return await use(dish) }
         confirm = Confirm(dish: dish, otherMeals: other, conflicts: conflicts, notice: notice)
         return false
