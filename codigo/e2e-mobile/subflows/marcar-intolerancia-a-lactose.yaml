@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "marcar a intolerância à lactose da própria pessoa"
+---
+# Do Diário, em qualquer altura da tela: Mais ações, Dieta e alergias, marca a intolerância, salva e volta ao Diário.
+- scrollUntilVisible:
+    element: "Resumo do dia"
+    direction: UP
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alterar: Alergias e intolerâncias"
+    timeout: 20000
+- tapOn: "Alterar: Alergias e intolerâncias"
+- extendedWaitUntil:
+    visible: "Amendoim"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Intolerância à lactose"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Intolerância à lactose"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alterar: Dieta"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Intolerância à lactose"
+    timeout: 15000
+- runFlow: voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000

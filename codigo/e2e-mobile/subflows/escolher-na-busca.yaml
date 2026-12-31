@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "escolher um alimento da busca, sem abrir a quantidade"
+---
+# Em "Adicionar alimento": apaga a busca de antes, procura e toca no "+" do alimento.
+# env: BUSCA e ALIMENTO (o nome, como na lista).
+- scrollUntilVisible:
+    element: "Buscar alimento ou receita"
+    direction: UP
+# O toque no fim do campo põe o cursor depois do texto: no meio, a busca de antes ficaria pela metade.
+- tapOn:
+    text: "Buscar alimento ou receita"
+    point: "87%,50%"
+- eraseText: 40
+- inputText: ${BUSCA}
+- runFlow: fechar-teclado.yaml
+- scrollUntilVisible:
+    element: ${"Escolher " + ALIMENTO}
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    text: ${"Escolher " + ALIMENTO}
+    index: 0
+- extendedWaitUntil:
+    visible: ${"Tirar " + ALIMENTO + " dos escolhidos"}
+    timeout: 10000
