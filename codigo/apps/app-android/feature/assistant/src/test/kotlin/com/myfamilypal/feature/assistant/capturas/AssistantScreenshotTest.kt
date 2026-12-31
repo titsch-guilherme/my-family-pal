@@ -17,6 +17,7 @@ import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.networking.FixedConnectivity
@@ -90,6 +91,7 @@ class AssistantScreenshotTest(private val v: Variante) {
             FakeAssistantGateway(PrototypeConversations.start(estado)),
             connectivity,
             FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme")),
+            MemberPreferencesStore(),
             SequentialIdGenerator(),
             PrototypeConversations.byState[estado] ?: Conversation(),
         )

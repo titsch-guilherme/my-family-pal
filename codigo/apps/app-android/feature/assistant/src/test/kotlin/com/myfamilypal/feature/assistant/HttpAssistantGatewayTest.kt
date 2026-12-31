@@ -16,11 +16,15 @@ import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
 import com.myfamilypal.feature.assistant.domain.CardLink
+import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
+import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
+import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
@@ -104,6 +108,57 @@ class HttpAssistantGatewayTest {
         assertEquals(MessageState.Complete, answer.state)
         assertEquals(MessagePart.ResultCard("act-051", ActionDomain.Health, "Treino de segunda", "Criado", link = CardLink("health.workout", "wk-seg")), answer.parts[1])
         assertEquals(MessagePart.Notice(NoticeKind.Error, "assistant.error.partial", mapOf("item" to "Treino de sexta"), retry = true), answer.parts.last())
+    }
+
+    /**
+     * Without the ids and the time to answer, which the recorded data and the fakes choose each on its own, nor where
+     * the recorded data is behind the service, which puts the notice of a failed save in the message of the proposal and
+     * gives emphasis to the one of a restriction.
+     */
+    private fun shownIn(talk: Conversation) = talk.messages.flatMap { message ->
+        message.parts.map { part ->
+            when (part) {
+                is MessagePart.Notice -> part.copy(retry = false)
+                is MessagePart.Confirmation -> part.copy(pendingActionId = "", expiresAt = null)
+                is MessagePart.Proposal -> part.copy(
+                    pendingActionId = "", expiresAt = null, hasNoticeEmphasis = part.hasNoticeEmphasis || part.noticeKey == "assistant.proposal.restrictionNotice",
+                )
+                is MessagePart.Choice -> part.copy(choiceId = "", options = part.options.map { it.copy(optionId = "") })
+                else -> part
+            }
+        }
+    }
+
+    @Test
+    fun `reads the cards that wait for the person as the screens draw them`() = runTest {
+        val waiting = PrototypeConversations.byState.filterValues { talk ->
+            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen } }
+        }
+        assertEquals(22, waiting.size)
+        for ((state, talk) in waiting) {
+            val read = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", state)).conversation("c1"), state).value
+            assertEquals(shownIn(talk), shownIn(read), state)
+        }
+    }
+
+    @Test
+    fun `the touch on a card and on a button goes as the contract asks`() = runTest {
+        val answers = mapOf(
+            "confirmed" to Resolution.Done, "saved" to Resolution.Done, "cancelled" to Resolution.Rejected, "discarded" to Resolution.Rejected,
+            "expired" to Resolution.Expired, "failed" to Resolution.Failed,
+        )
+        for ((state, resolution) in answers) {
+            val decision = if (resolution == Resolution.Rejected) Decision.Reject else Decision.Confirm
+            assertEquals(MfpResult.Success(resolution), gateway("""{"state":"$state"}""").decide("pa-1", decision), state)
+        }
+        gateway("", type = "text/event-stream").send(AssistantRequest("Iogurte grego", "r1", "pt-BR", choice = Chosen("ch-1", "opt-1")), "c1") {}
+        val bodies = requests.map { Json.parseToJsonElement((it.body as OutgoingContent.ByteArrayContent).bytes().decodeToString()) }
+        for ((request, body) in requests.zip(bodies)) {
+            val name = request.url.encodedPath.substringAfterLast('/')
+            assertEquals(emptyList(), ContractSchemas.commandErrors("agent", name, body), name)
+        }
+        assertEquals(listOf("confirm", "confirm", "reject", "reject", "confirm", "confirm"), bodies.dropLast(1).map { it.jsonObject.getValue("decision").jsonPrimitive.content })
+        assertEquals("""{"choiceId":"ch-1","optionId":"opt-1"}""", bodies.last().jsonObject.getValue("choice").toString())
     }
 
     @Test

@@ -168,6 +168,9 @@ data class Conversation(
     /** The answer that "Parar" stops, once the service has said which one it is. */
     val answerInProgress: Message? get() = messages.find { it.role == Role.Assistant && it.state == MessageState.Streaming }
 
+    /** What the assistant did in the conversation on the screen: it changes each time something more is done. */
+    val done: List<String> get() = messages.flatMap { message -> message.parts.filterIsInstance<MessagePart.ResultCard>().map { it.actionId } }
+
     /** The request answered by [answer], to ask again. */
     fun requestOf(answer: Message): Message? =
         messages.takeWhile { it.messageId != answer.messageId }.lastOrNull { it.role == Role.User }

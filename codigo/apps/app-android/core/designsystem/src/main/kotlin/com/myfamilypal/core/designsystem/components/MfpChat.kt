@@ -70,8 +70,7 @@ enum class MfpChatFrom { User, Assistant, Error }
 val MfpChatGap = 12.dp
 
 @Composable
-private fun chatStyle(size: Float, line: Float, weight: FontWeight): TextStyle =
-    MaterialTheme.typography.bodyMedium.copy(fontSize = size.sp, lineHeight = (size * line).sp, fontWeight = weight)
+private fun chatStyle(size: Float, line: Float, weight: FontWeight): TextStyle = cardStyle(size, line, weight)
 
 /**
  * One message: up to 80 % of the width at the end for the person, 88 % at the start for the assistant and the notices, with

@@ -9,6 +9,7 @@ import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.common.IdGenerator
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.assistant.application.Talk
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
@@ -32,6 +33,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -41,6 +43,9 @@ import javax.inject.Inject
 
 /** Time between readings while the service still has something to finish. */
 private const val READ_AGAIN_MS = 3_000L
+
+/** The reads of the services follow a change a moment later (CQRS). */
+private const val CAUGHT_UP_MS = 3_000L
 
 /** While a limit or a pause holds the field, how often to see whether it is over (RF-IA-CONVERSA-018). */
 private const val CHECK_AGAIN_MS = 60_000L
@@ -70,11 +75,12 @@ class AssistantViewModel(
     private val gateway: AssistantGateway,
     private val connectivity: ConnectivityMonitor,
     private val session: SessionProvider,
+    private val preferences: MemberPreferencesStore,
     private val ids: IdGenerator,
     initial: Conversation = Conversation(),
 ) : ViewModel() {
-    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider) :
-        this(gateway, connectivity, session, RandomUuidGenerator)
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore) :
+        this(gateway, connectivity, session, preferences, RandomUuidGenerator)
 
     private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false)
 
@@ -100,6 +106,14 @@ class AssistantViewModel(
         // The limit, a pause or the end of the person's time in the family may have come in the middle of the conversation.
         viewModelScope.launch {
             talk.conversation.map { it.lastRefusal }.distinctUntilChanged().filterNotNull().collect { readStart() }
+        }
+        // The assistant may have changed the language or the units, which are of the whole app.
+        viewModelScope.launch {
+            talk.conversation.map { it.done }.distinctUntilChanged().filter { it.isNotEmpty() }.collectLatest {
+                preferences.refresh()
+                delay(CAUGHT_UP_MS)
+                preferences.refresh()
+            }
         }
         // After a cut or a stop, the conversation is read again until the service has finished it (RF-IA-CONVERSA-013).
         viewModelScope.launch {

@@ -22,6 +22,7 @@ import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.networking.FixedConnectivity
@@ -41,6 +42,7 @@ class AssistantHarness(
     val gateway: ScriptedGateway = ScriptedGateway(),
     initial: Conversation = Conversation(),
     online: Boolean = true,
+    preferences: MemberPreferencesStore = MemberPreferencesStore(),
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -48,6 +50,7 @@ class AssistantHarness(
         gateway,
         connectivity,
         FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme Castro")),
+        preferences,
         SequentialIdGenerator("r"),
         initial,
     )

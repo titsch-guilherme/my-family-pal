@@ -5,7 +5,11 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MemberPreferences
+import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.PreferencesBackend
+import com.myfamilypal.core.navigation.PreferencesUpdate
 import com.myfamilypal.feature.assistant.domain.ActionDomain
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.CardLink
@@ -16,6 +20,7 @@ import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -255,6 +260,25 @@ class AssistantScreenTest {
         app.tap("Tentar de novo")
         assertEquals(app.requests[0].clientMessageId, app.requests[1].clientMessageId)
         app.doesNotSee("Não enviada")
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-008) what the assistant did reaches the language and the units of the app, once now and once when the reads caught up`() {
+        var reads = 0
+        val backend = object : PreferencesBackend {
+            override suspend fun load() = MemberPreferences().also { reads++ }
+            override suspend fun save(update: PreferencesUpdate) = Unit
+        }
+        val app = AssistantHarness(compose, preferences = MemberPreferencesStore().also { runBlocking { it.configure(backend, "guilherme") } })
+        app.send("usa libras")
+        app.says(started, says("Pronto."))
+        assertEquals(1, reads)
+        app.says(AnswerEvent.PartAdded("a1", 1, MessagePart.ResultCard("act-1", ActionDomain.Family, "Unidades")), AnswerEvent.Completed("a1"))
+        assertEquals(2, reads)
+        app.leaveOpen(4)
+        assertEquals(3, reads)
+        app.leaveOpen(30)
+        assertEquals(3, reads)
     }
 
     @Test
