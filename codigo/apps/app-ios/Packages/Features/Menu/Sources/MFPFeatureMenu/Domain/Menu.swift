@@ -410,14 +410,24 @@ public enum MenuRules {
 
     /// The dish with only the warnings that `conflicts` does not explain: the details or someone's restrictions did not load.
     public static func unexplained(_ dish: Dish, _ conflicts: [Conflict]) -> Dish {
-        let codes = Set(conflicts.map { c in
+        let explained = codes(conflicts)
+        return Dish(recipeId: dish.recipeId, food: dish.food, name: dish.name, meals: dish.meals, perServing: dish.perServing,
+                    warnings: dish.warnings.filter { !explained.contains($0) })
+    }
+
+    /// The dish with everything it conflicts with as warnings, whoever it matters to (DIV-2582).
+    public static func unnamed(_ dish: Dish, _ conflicts: [Conflict]) -> Dish {
+        Dish(recipeId: dish.recipeId, food: dish.food, name: dish.name, meals: dish.meals, perServing: dish.perServing,
+             warnings: codes(conflicts).reduce(into: dish.warnings) { all, code in if !all.contains(code) { all.append(code) } })
+    }
+
+    private static func codes(_ conflicts: [Conflict]) -> [String] {
+        conflicts.map { c in
             switch c {
             case .allergen(let allergen, _, _, _): "allergen:\(allergen)"
             case .diet(let diet, _): "diet:\(diet)"
             }
-        })
-        return Dish(recipeId: dish.recipeId, food: dish.food, name: dish.name, meals: dish.meals, perServing: dish.perServing,
-                    warnings: dish.warnings.filter { !codes.contains($0) })
+        }
     }
 
     public static func conflicts(_ recipe: RecipeInfo?, _ restrictions: [MemberRestrictions],

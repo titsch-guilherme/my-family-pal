@@ -67,9 +67,9 @@ export const bootstrap = async (services: readonly ServiceDefinition[], env: Nod
   const created: string[] = [];
   for (const service of services) {
     if (await ensureTable(dynamo, tableName(service.name, 'write'), true)) created.push(tableName(service.name, 'write'));
-    if (await ensureTable(dynamo, tableName(service.name, 'read'), false)) created.push(tableName(service.name, 'read'));
+    if (!service.singleTable && await ensureTable(dynamo, tableName(service.name, 'read'), false)) created.push(tableName(service.name, 'read'));
   }
-  const consumers = new Set(services.flatMap((service) => service.subscriptions.map((s) => s.consumer)));
+  const consumers = new Set(services.flatMap((service) => [...service.subscriptions, ...(service.workers ?? [])].map(({ consumer }) => consumer)));
   for (const consumer of consumers) await ensureQueue(sqs, consumer);
   dynamo.destroy();
   sqs.destroy();

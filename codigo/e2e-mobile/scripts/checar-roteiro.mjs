@@ -6,6 +6,8 @@
 //   3. iPhone: a tap after typing, before anything shows where the keyboard is. In the simulator it hides while Maestro types and
 //      comes back over the screen: the tap hits a key (2026-12-28, 02/18: "1 xícarayv").
 //   4. A tab of the bar tapped only by its text. The screen may repeat it; the bar comes last (index: -1).
+//   5. A tap, or a drag by the side of the screen (where the handles are), at a place of the screen. Another screen size has something
+//      else there (2026-12-28, 03/52 on the 440 × 956 iPhone). Scrolling and turning pages by place are fine.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TABS = ['Início', 'Alimentação', 'Saúde', 'Família', 'Assistente'];
 const indentOf = (line) => /^ */.exec(line)[0].length;
+/** `{ a: "1%, 2%", b: 3 }`, a command written in one line, as its arguments. */
+const inlineArgs = (text) => Object.fromEntries([...text.matchAll(/(\w+):\s*("[^"]*"|'[^']*'|[^,}]*)/g)].map((m) => [m[1], unquote(m[2])]));
 const unquote = (text) => text.trim().replace(/^(['"])(.*)\1$/, '$2');
 
 /** The commands of a flow, nested ones too: `{ line, name, value, args, platform }`; `platform` when only one runs it. */
@@ -29,7 +33,10 @@ export const commandsOf = (text) => {
     const parent = open.at(-1);
     const item = /^ *- (\w+)(?::\s*(.*))?$/.exec(line);
     if (item) {
-      const command = { line: i + 1, indent, name: item[1], value: unquote(item[2] ?? ''), args: {}, platform: parent?.platform };
+      const inline = /^\{.*\}\s*$/.test(item[2] ?? '');
+      const command = {
+        line: i + 1, indent, name: item[1], value: inline ? '' : unquote(item[2] ?? ''), args: inline ? inlineArgs(item[2]) : {}, platform: parent?.platform,
+      };
       commands.push(command);
       open.push(command);
       continue;
@@ -60,11 +67,26 @@ export const labelsOf = (texts) =>
     }),
   );
 
+const TAPS = ['tapOn', 'doubleTapOn', 'longPressOn'];
+const BY_PLACE = 'depende do tamanho da tela; parta do nome do elemento (`text` com `point`, ou `swipe` com `from`)';
+/** What depends on the size of the screen, if anything: a tap at a place, or an up or down drag by the side, as on a handle. */
+const byPlace = ({ name, args }) => {
+  if (TAPS.includes(name) && args.point && !Object.keys(args).some((key) => ['text', 'id', 'index', 'below', 'above', 'leftOf', 'rightOf'].includes(key))) {
+    return `toque em "${args.point}" da tela ${BY_PLACE}`;
+  }
+  if (name !== 'swipe' || !args.start || !args.end) return null;
+  const [from, to] = [args.start, args.end].map((place) => Number.parseFloat(place));
+  const bySide = from === to && from > 0 && (from <= 12 || from >= 88) && args.start.includes('%');
+  return bySide ? `arrasto a partir de "${args.start}" da tela ${BY_PLACE}` : null;
+};
+
 /** Warnings of one file for one platform (`and` or `ios`): `{ line, rule }`. */
 export const warningsOf = (text, platform, labels = new Set()) => {
   const commands = commandsOf(text).filter((c) => !c.platform || c.platform === platform);
   return commands.flatMap((c, i) => {
     if (c.name === 'hideKeyboard' && platform === 'ios') return [{ line: c.line, rule: 'hideKeyboard no iPhone toca na tela; use `pressKey: Enter`' }];
+    const place = byPlace(c);
+    if (place) return [{ line: c.line, rule: place }];
     if (c.name !== 'tapOn') return [];
     const onlyText = Object.keys(c.args).every((key) => ['text', 'optional', 'enabled', 'retryTapIfNoChange'].includes(key));
     if (!onlyText) return [];
@@ -87,7 +109,6 @@ export const pathOf = (file, platform, seen = new Set()) => {
   return seen;
 };
 
-const TAPS = ['tapOn', 'doubleTapOn', 'longPressOn'];
 const KEYBOARD = /space|espaço|delete|\bOK\b/i; // its keys, as the journeys look for them
 /** Whether the command leaves the keyboard in a known place: field released, app or page changed, or its keys looked for. */
 const settlesKeyboard = ({ name, value, args }) =>

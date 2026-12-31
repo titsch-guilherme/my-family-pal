@@ -1622,6 +1622,22 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
             self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
+    def test_the_simulator_keyboard_is_adjusted_once_before_the_journeys_and_only_with_a_device(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            rodou, ajustes = Path(pasta, "ran"), []
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": f"touch {rodou}"}
+            for udid, esperado in (("UDID", [("UDID", False)]), ("", [])):
+                rodou.unlink(missing_ok=True)
+                ajustes.clear()
+                with mock.patch.dict(os.environ, {"MFP_IOS_DEVICE": udid}), mock.patch.object(ad, "config", return_value={"suites": [suite]}), \
+                        mock.patch.object(ad, "ajustar_teclado", side_effect=lambda u: ajustes.append((u, rodou.exists())) or []):
+                    ad.rodar_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None))
+                self.assertTrue(rodou.exists())
+                self.assertEqual(ajustes, esperado)
+
     def lose_the_device(self, falhas: list[str], reinicia=True, jornadas="01-a,02-b,03-c", antes=""):
         """Runs `testes` over a fake Maestro: each run writes the next XML of `falhas`. Returns (journeys of each run, result, log)."""
         with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
@@ -1661,42 +1677,18 @@ class TestesExecutarTest(unittest.TestCase):
         with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=0, stdout="1")) as run:
             self.assertTrue(ad.reiniciar_simulador("UDID"))
         comandos = [c.args[0] for c in run.call_args_list]
-        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", *["spawn"] * 4])
+        self.assertEqual([c[2] for c in comandos], ["shutdown", "bootstatus", *["spawn"] * 2])
         self.assertTrue(all(c[3] == "UDID" for c in comandos))
-        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[3::2]))
+        self.assertTrue(all(c[-3:] == ["AutomaticMinimizationEnabled", "-bool", "false"] for c in comandos[2:]))
 
         with mock.patch.object(ad.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as run:
             self.assertFalse(ad.reiniciar_simulador("UDID"))   # não ligou: não mexe no teclado
             self.assertFalse(ad.reiniciar_simulador(""))
         self.assertEqual(run.call_count, 2)
 
-    def test_the_keyboard_stays_on_the_screen_while_the_round_runs(self):
-        import threading
-        ligada, consertada = dict.fromkeys(ad.DOMINIOS_DO_TECLADO, "0"), threading.Event()
-
-        def run(cmd, **_):
-            if "write" in cmd:
-                ligada[cmd[6]] = "0"
-                if set(ligada.values()) == {"0"}:
-                    consertada.set()
-            return SimpleNamespace(returncode=0, stdout=ligada[cmd[6]])
-        with mock.patch.object(ad.subprocess, "run", side_effect=run) as chamadas, mock.patch("builtins.print") as diz:
-            with ad.teclado_na_tela("UDID", intervalo=0.01):
-                self.assertFalse(consertada.is_set())   # já desligada: só lê
-                ligada.update(dict.fromkeys(reversed(ligada), "1"))   # o sistema a liga, nos dois domínios, no meio da jornada
-                self.assertTrue(consertada.wait(5))
-        self.assertIn("1 vez(es)", diz.call_args.args[0])
-        self.assertTrue(all(c.args[0][:4] == ["xcrun", "simctl", "spawn", "UDID"] for c in chamadas.call_args_list))
-
-        with mock.patch.object(ad.subprocess, "run") as chamadas, ad.teclado_na_tela(""):
-            pass
-        chamadas.assert_not_called()
-
-    def test_without_xcrun_the_round_goes_on_with_a_warning(self):
-        with mock.patch.object(ad.subprocess, "run", side_effect=OSError), mock.patch("builtins.print") as diz:
-            with ad.teclado_na_tela("UDID"):
-                pass
-        self.assertIn("não ajustado", diz.call_args.args[0])
+    def test_without_xcrun_the_keyboard_is_reported_as_not_adjusted(self):
+        with mock.patch.object(ad.subprocess, "run", side_effect=OSError):
+            self.assertEqual(ad.ajustar_teclado("UDID"), list(ad.DOMINIOS_DO_TECLADO))
 
     def test_a_simulator_lost_twice_or_not_restarted_stays_failed(self):
         rodadas, casos, saiu, _, reinicios = self.lose_the_device([self.LOST, self.LOST.replace('<testcase name="a"/>', "")])

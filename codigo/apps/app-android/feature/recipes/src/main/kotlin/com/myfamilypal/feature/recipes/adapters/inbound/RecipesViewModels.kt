@@ -540,7 +540,11 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
     fun save() {
         val s = (state.value as? Load.Ready)?.value ?: return
         update { it.copy(showErrors = true) }
-        if (s.errors.isNotEmpty()) return
+        if (s.errors.isNotEmpty()) {
+            // The fields say what is wrong now; the last answer of the service is old.
+            clearError()
+            return
+        }
         run({ useCases.save(s.context, s.form, s.recipeId) }) { id ->
             changes.clearDraft(draftId)
             if (s.recipeId == null) changes.created(id)

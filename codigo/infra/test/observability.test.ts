@@ -145,7 +145,7 @@ describe('monitoring stack', () => {
     template.resourceCountIs('AWS::CloudWatch::Alarm', 2);
     // Every CQRS service on the dashboards, not only identity (TRV-018).
     const dashboards = JSON.stringify(template.findResources('AWS::CloudWatch::Dashboard'));
-    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-tarefas-e-calendario', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
+    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-tarefas-e-calendario', 'servico-notificacoes', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
     // CloudWatch refuses a dashboard whose widgets have a fractional place or width, and only at deploy time.
     const places = [...dashboards.matchAll(/\\"(?:x|y|width|height)\\":([\d.]+)/g)].map((m) => Number(m[1]));
     expect(places.length).toBeGreaterThan(0);
