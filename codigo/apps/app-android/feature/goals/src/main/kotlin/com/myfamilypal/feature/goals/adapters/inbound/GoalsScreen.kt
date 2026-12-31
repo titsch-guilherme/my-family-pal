@@ -1,10 +1,12 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -34,24 +36,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.myfamilypal.core.designsystem.components.MfpSkeletonList
-import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpCard
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
 import com.myfamilypal.core.designsystem.components.MfpDateField
 import com.myfamilypal.core.designsystem.components.MfpDialog
-import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -73,11 +75,11 @@ import com.myfamilypal.feature.goals.domain.MeasureGroup
 import com.myfamilypal.feature.goals.domain.MemberKind
 import com.myfamilypal.feature.goals.domain.Metric
 import com.myfamilypal.feature.goals.domain.PerformanceMetric
+import java.text.Normalizer
+import java.util.Locale
 import kotlin.math.abs
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import java.text.Normalizer
-import java.util.Locale
 
 /** Receives the ViewModel effects: navigation and Snackbar. */
 @Composable
@@ -173,6 +175,8 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
     when {
         form != null -> {
             val metric = vm.metricOf(form)
+            // The system back does what the arrow does: one step, and what was typed stays (RN-SAU-OBJETIVO-010, DIV-2656).
+            BackHandler(onBack = vm::back)
             val title = if (form.titleEdited) form.title else defaultTitle(form.type, metric, form.initial, form.target, loc)
             HealthFrame(
                 title = stringResource(R.string.goals_new),
@@ -199,6 +203,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
         }
         editing != null -> {
             val goal = s.goal(editing.first)
+            BackHandler(onBack = vm::cancelEdit)
             HealthFrame(
                 title = stringResource(R.string.goals_edit_title),
                 snackbar = snackbar,
@@ -344,14 +349,19 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
             NowValue(formatMeasured(goal.metric, p.current, loc), goal.metric.shownSymbol)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, module = MfpModule.Saude, showLabel = false)
-                Row {
-                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary, modifier = Modifier.weight(1f))
+                ProgressTexts {
+                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary)
                     Text(trailing, style = ProgressLabel, color = c.textSecondary)
                 }
             }
         }
     }
 }
+
+/** The two texts under a progress bar, at the ends of the line; the second goes below when both do not fit (DIV-2657). */
+@Composable
+internal fun ProgressTexts(modifier: Modifier = Modifier, texts: @Composable () -> Unit) =
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { texts() }
 
 internal val ProgressLabel @Composable get() = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Medium)
 
