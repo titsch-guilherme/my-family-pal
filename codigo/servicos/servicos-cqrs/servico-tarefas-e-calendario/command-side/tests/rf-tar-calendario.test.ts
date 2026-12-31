@@ -167,6 +167,24 @@ describe('RF-TAR-CALENDARIO-003 Editar e excluir um evento', () => {
     expect(await t.list('2027-01-01', '2027-03-31')).toEqual(['2027-01-08T15:00 Consulta', '2027-02-08T15:00 Consulta', '2027-03-08T15:00 Consulta']);
   });
 
+  it('a monthly event that goes to another day: the first one and the deleted ones go along, in short months too', async () => {
+    const t = await setup();
+    const monthly = (day: string) => ({ title: 'Mesada', when: allDay(day), reminders: [], recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: Number(day.slice(8)) } });
+    const starts = async () => (await t.list('2027-01-01', '2027-05-31')).map((line) => line.slice(0, 10));
+    const id = await t.id(monthly('2027-01-28'));
+    await t.remove(id, 'this', '2027-02-28');
+    await t.change(id, 'all', { when: allDay('2027-01-31') }, '2027-01-28');
+    expect(await starts()).toEqual(['2027-01-31', '2027-03-31', '2027-04-30', '2027-05-31']);
+    // Opened on the 30th of April, which is the "31st" of that month: January stays.
+    await t.change(id, 'all', { when: allDay('2027-04-29') }, '2027-04-30');
+    expect(await starts()).toEqual(['2027-01-29', '2027-03-29', '2027-04-29', '2027-05-29']);
+    // To the month before.
+    const other = await setup();
+    const first = await other.id(monthly('2027-02-01'));
+    await other.change(first, 'all', { when: allDay('2027-02-28') }, '2027-03-01');
+    expect((await other.list('2027-01-01', '2027-03-31')).map((line) => line.slice(0, 10))).toEqual(['2027-01-28', '2027-02-28', '2027-03-28']);
+  });
+
   it('refuses an old version and too many changes to one day only', async () => {
     const t = await setup();
     const id = await t.id({ ...swimming, recurrence: { mode: 'scheduled', frequency: 'daily', interval: 1, timeZone: NY } });

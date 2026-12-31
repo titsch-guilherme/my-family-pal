@@ -3,6 +3,7 @@
 import {
   activeMember,
   addDays,
+  addMonths,
   assertAdult,
   assertDate,
   Cycles,
@@ -11,6 +12,7 @@ import {
   eventOn,
   firstDateOf,
   isTimeZone,
+  monthsBetween,
   plannedOn,
   shiftTime,
   shiftWhen,
@@ -194,11 +196,21 @@ const movedRule = (rule: ScheduledRecurrence, date: string, days: number): Sched
   return { ...moved, weekdays: WEEKDAYS.filter((_, i) => turned.includes(i)) };
 };
 
+/**
+ * Where each date of the old repetition goes when one of them goes from a day to another. Months have different
+ * lengths, so in a monthly or yearly one it is the day of the month that changes, not a number of days.
+ */
+const moverOf = (rule: ScheduledRecurrence | null, from: string | null, to: string): ((date: string) => string) => {
+  if (from === null || from === to) return (date) => date;
+  if (rule?.frequency !== 'monthly' && rule?.frequency !== 'yearly') return (date) => addDays(date, daysBetween(from, to));
+  return (date) => addMonths(date, monthsBetween(from, to), Number(to.slice(8)));
+};
+
 /** What was changed only once stays, but the fields that were just changed for all follow the event again. */
-const carried = (exceptions: CalendarEvent['exceptions'], changes: EventChanges, days: number, sameKind: boolean): Record<string, EventChange> =>
+const carried = (exceptions: CalendarEvent['exceptions'], changes: EventChanges, move: (date: string) => string, sameKind: boolean): Record<string, EventChange> =>
   Object.fromEntries(
     Object.entries(exceptions).flatMap(([date, change]) => {
-      const key = addDays(date, days);
+      const key = move(date);
       if (change.deleted) return [[key, change]];
       if (changes.recurrence !== undefined) return [];
       const gone = new Set([...Object.keys(changes), ...(changes.when ? ['timeZone'] : []), ...(sameKind ? [] : ['when', 'reminders', 'timeZone'])]);
@@ -218,10 +230,11 @@ const changeMany = (work: Work, event: CalendarEvent, { occurrenceDate, scope, c
   const date = startDateOf(next.when, zone);
   const days = from === null ? 0 : daysBetween(from, date);
   const recurrence = next.recurrence && changes.recurrence === undefined ? movedRule(next.recurrence, date, days) : next.recurrence;
-  const when = recurrence && from !== null && first !== null && !divides ? shiftWhen(next.when, daysBetween(from, first), zone) : next.when;
+  const move = moverOf(event.recurrence, from, date);
+  const when = recurrence && first !== null && !divides ? shiftWhen(next.when, daysBetween(date, move(first)), zone) : next.when;
   const fields = checked({ ...next, recurrence, when });
   const later = Object.fromEntries(Object.entries(event.exceptions).filter(([day]) => !divides || day >= (from as string)));
-  const exceptions = recurrence ? carried(later, changes, days, next.when.allDay === event.when.allDay) : {};
+  const exceptions = recurrence ? carried(later, changes, move, next.when.allDay === event.when.allDay) : {};
   if (!divides) {
     store(work, { ...event, ...fields, exceptions });
     return null;

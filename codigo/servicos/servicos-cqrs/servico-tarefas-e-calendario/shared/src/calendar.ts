@@ -27,10 +27,14 @@ const lengthOf = (when: EventWhen): number => {
   return daysBetween(first, last) + 1;
 };
 
-export const shiftWhen = (when: EventWhen, days: number, timeZone: string | undefined): EventWhen =>
-  when.allDay
-    ? { allDay: true, startDate: addDays(when.startDate, days), endDate: addDays(when.endDate, days) }
-    : { allDay: false, start: shiftTime(when.start, days, timeZone), end: when.end && shiftTime(when.end, days, timeZone) };
+export const shiftWhen = (when: EventWhen, days: number, timeZone: string | undefined): EventWhen => {
+  if (when.allDay) return { allDay: true, startDate: addDays(when.startDate, days), endDate: addDays(when.endDate, days) };
+  const start = shiftTime(when.start, days, timeZone);
+  const end = when.end && shiftTime(when.end, days, timeZone);
+  // An end inside the hour that daylight saving skips goes back one hour, maybe to before the start: the duration stays.
+  if (end && Date.parse(end) < Date.parse(start)) return { allDay: false, start, end: shiftTime(new Date(Date.parse(start) + Date.parse(when.end as string) - Date.parse(when.start)).toISOString(), 0, undefined) };
+  return { allDay: false, start, end };
+};
 
 /** The date an event starts on: with a time, on the clock of the zone it repeats in. */
 export const startDateOf = (when: EventWhen, timeZone: string | null | undefined): string => {
