@@ -41,6 +41,12 @@ Os outros estados, no iPhone 18 Pro Max em pé, com um build temporário do Mock
 
 Depois da correção, já com a ponta do PR 1097 na branch: suíte Core no simulador com 72 testes, nenhuma falha. No app, na letra máxima, "Treino de hoje" quebra em duas linhas e o selo fica livre, no iPhone 18 Pro Max e no iPhone 18 Pro. No iPhone 18 Pro, mais estreito, os quatro estados foram vistos na letra máxima, passando pelo painel, sem texto cortado; em 200% ele não foi visto.
 
+Fechamento, sobre a ponta do PR 1097: no Mac, Core 207, Família 267, Objetivos 209, Início 153 e Conta 56 testes; capturas do 07, 23 testes; nenhuma falha. As 92 capturas do iPhone continuam iguais ou acima de 95% do desenho, com diferença de até 0,16 ponto para a rodada anterior; o portão não pede refazê-las, então os arquivos da rodada não foram gravados. Os apps Dev e Mock compilam. As capturas mostram o visto cortado nos widgets circulares, anterior a este trabalho: `DIV-2395`.
+
+Ajuste da revisão do PR 1098: no cartão com anel, os textos são postos só pela largura, para um arredondamento não cortar a última linha. Depois dele, rodaram de novo a suíte Core no simulador (72), as capturas do 07 (23, com as 92 imagens aprovadas) e os builds do Dev e do Mock; nenhuma falha. As suítes do Mac também rodaram de novo: Core 207, Família 267, Objetivos 209, Início 153 e Conta 56.
+
+Jornada 01/01 no iPhone 18 Pro Max simulado, contra dev, em `3e24f101a7`: 3 casos, nenhuma falha (2026-12-31, 15:29 UTC). É a única que o `jornadas_do_pr.py` pede.
+
 ## Só num iPhone de verdade
 
 - VoiceOver ligado: ordem da leitura e foco depois de dispensar um aviso; mover uma seção em "Personalizar navegação"; percorrer as abas do guia.
