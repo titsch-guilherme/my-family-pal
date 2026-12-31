@@ -9,7 +9,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -51,6 +50,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.ParentDataModifier
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -111,9 +111,25 @@ fun mfpWidgetMemberColor(place: Int): Color = when (Math.floorMod(place, 4)) {
 }
 
 /** What the pieces inside a widget need to know of it (the CSS descendants of `.mfp-widget--*`). */
-private data class WidgetLook(val circle: Boolean = false, val empty: Boolean = false, val module: MfpModule? = null, val streak: MfpWidgetStreak? = null)
+private data class WidgetLook(
+    val circle: Boolean = false,
+    val empty: Boolean = false,
+    val module: MfpModule? = null,
+    val streak: MfpWidgetStreak? = null,
+    val large: Boolean = false,
+    val done: Boolean = false,
+)
 
 private val LocalWidgetLook = compositionLocalOf { WidgetLook() }
+
+/** The first accessibility size of Android's font setting (1.5, 1.8 and 2); the ordinary ones end at 1.3. */
+private const val ACCESSIBILITY_FONT = 1.5f
+
+/**
+ * With an accessibility font every widget takes the whole row: the circle becomes a card with its ring beside the text,
+ * the meals go one below the other and the empty widget has no art (Widget README, DEC-2388). The ordinary font changes nothing.
+ */
+private val Density.accessibilityFont: Boolean get() = fontScale >= ACCESSIBILITY_FONT
 
 @Composable
 private fun widgetSans(size: Float, line: Float, weight: FontWeight = FontWeight.Normal): TextStyle =
@@ -146,7 +162,8 @@ private val WidgetCircleMax = 220.dp
 
 /**
  * Grid of the panel: 2, 4 or 6 columns by the width of its own area, dense (RN-INI-PAINEL-001). It has the height of its
- * content, so it goes inside a screen that already scrolls. Squares keep 1:1 and only grow with a larger font.
+ * content, so it goes inside a screen that already scrolls. Squares keep 1:1 and only grow with a larger font; with an
+ * accessibility font there is one widget per row, as tall as its text.
  */
 @Composable
 fun MfpWidgetGrid(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
@@ -155,7 +172,8 @@ fun MfpWidgetGrid(modifier: Modifier = Modifier, content: @Composable () -> Unit
         val columns = widgetColumns(width.toDp().value)
         val gap = (if (columns == 2) 12.dp else 16.dp).roundToPx()
         val cell = (width - gap * (columns - 1)) / columns.toFloat()
-        val formats = measurables.map { (it.parentData as? WidgetSlot)?.format }
+        val large = accessibilityFont
+        val formats = measurables.map { m -> (m.parentData as? WidgetSlot)?.format.takeUnless { large } }
         val cells = placeWidgets(formats.map { it?.span ?: columns }, columns)
         fun left(column: Int) = (column * (cell + gap)).roundToInt()
         fun widthOf(c: WidgetCell) = left(c.column + c.span) - gap - left(c.column)
@@ -211,10 +229,12 @@ fun MfpWidget(
     progress: Float = 0f,
     streak: MfpWidgetStreak? = null,
     foot: (@Composable () -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable () -> Unit,
 ) {
     val c = MfpTheme.colors
-    val circle = format == MfpWidgetFormat.Circle
+    val large = LocalDensity.current.accessibilityFont
+    val ringed = format == MfpWidgetFormat.Circle
+    val circle = ringed && !large
     val shape = if (circle) CircleShape else RoundedCornerShape(28.dp)
     val whole = if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier
     val spoken = if (label != null) Modifier.semantics { contentDescription = label } else Modifier
@@ -231,7 +251,7 @@ fun MfpWidget(
             .background(if (empty) c.bgApp else c.bgSurface)
             .border(1.dp, if (done) c.successFg.copy(alpha = c.successFg.alpha * 0.55f) else c.borderDefault, shape)
     }
-    val corner = if (art && !circle) {
+    val corner = if (art && !ringed && !large) {
         val alpha = if (c === darkTokens) 0.35f else 0.9f
         Modifier.drawBehind {
             val side = minOf(size.width * 0.34f, 112.dp.toPx())
@@ -243,16 +263,22 @@ fun MfpWidget(
     Box(modifier.mfpWidgetSlot(format).clip(shape).then(face).then(corner).then(whole).then(spoken)) {
         // The sentence of the whole widget replaces what its pieces would say one by one.
         val pieces = if (label != null) Modifier.clearAndSetSemantics {} else Modifier
-        CompositionLocalProvider(LocalWidgetLook provides WidgetLook(circle, empty, module, streak)) {
+        CompositionLocalProvider(LocalWidgetLook provides WidgetLook(circle, empty, module, streak, large, done)) {
             if (circle) {
                 Column(pieces.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
                     content()
                     foot?.invoke()
                 }
                 if (done) Box(pieces.fillMaxSize()) { CircleCheck() }
+            } else if (ringed) {
+                RingCard(pieces.padding(17.dp), { drawCircle(c.progressTrack); conicRing(if (empty) 0f else progress, ring, if (empty) c.bgApp else c.bgSurface, 9.dp.toPx()) }) {
+                    content()
+                    if (foot != null) Box(Modifier.padding(top = 8.dp)) { foot() }
+                }
+                if (done) WidgetCheck(Modifier.align(Alignment.TopEnd).padding(top = 13.dp, end = 13.dp))
             } else {
                 Column(pieces.fillMaxSize().padding(17.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
                     if (foot != null) {
                         Spacer(Modifier.weight(1f))
                         Box(Modifier.fillMaxWidth().padding(top = 8.dp)) { foot() }
@@ -264,13 +290,44 @@ fun MfpWidget(
     }
 }
 
+private object WidgetHeadId
+
+/** The circle with an accessibility font: the head on top and, below it, a ring of a fixed size beside the other texts. */
+@Composable
+private fun RingCard(modifier: Modifier, ring: DrawScope.() -> Unit, content: @Composable () -> Unit) {
+    Layout({ Canvas(Modifier.size(72.dp), ring); content() }, modifier.fillMaxWidth()) { measurables, constraints ->
+        val gap = 8.dp.roundToPx()
+        val line = 2.dp.roundToPx()
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val disc = measurables.first().measure(Constraints())
+        val start = disc.width + gap * 2
+        val (heads, others) = measurables.drop(1).partition { it.layoutId == WidgetHeadId }
+        val head = heads.map { it.measure(loose) }
+        val texts = others.map { it.measure(loose.copy(maxWidth = (constraints.maxWidth - start).coerceAtLeast(0))) }
+        val top = head.sumOf { it.height + gap }
+        val textHeight = texts.sumOf { it.height } + line * (texts.size - 1).coerceAtLeast(0)
+        val body = maxOf(disc.height, textHeight)
+        layout(constraints.maxWidth, top + body) {
+            var y = 0
+            head.forEach { it.placeRelative(0, y); y += it.height + gap }
+            disc.placeRelative(0, top + (body - disc.height) / 2)
+            y = top + (body - textHeight) / 2
+            texts.forEach { it.placeRelative(start, y); y += it.height + line }
+        }
+    }
+}
+
 /**
  * Space of a widget still loading, in the size of its [format]; without one, the day summary that takes the whole row
  * (72 dp). As approved in `InicioPainel?state=carregando`, a circle also waits as a square.
  */
 @Composable
 fun MfpWidgetSkeleton(format: MfpWidgetFormat?, still: Boolean, modifier: Modifier = Modifier) {
-    val height = if (format == null) Modifier.height(72.dp) else Modifier
+    val height = when {
+        format == null -> Modifier.height(72.dp)
+        LocalDensity.current.accessibilityFont -> Modifier.height(WidgetMinHeight)
+        else -> Modifier
+    }
     Box(modifier.mfpWidgetSlot(format).then(height).clip(RoundedCornerShape(28.dp)).skeletonShine(still))
 }
 
@@ -337,7 +394,7 @@ fun MfpWidgetHead(title: String, modifier: Modifier = Modifier, icon: ImageVecto
             m.semantics { heading(); contentDescription = title },
             style = widgetSans(if (look.circle) 10f else 11f, 1.25f, FontWeight.Bold).copy(letterSpacing = 0.05.em),
             color = c.textSecondary,
-            maxLines = 2,
+            maxLines = if (look.large) Int.MAX_VALUE else 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (look.circle) TextAlign.Center else null,
         )
@@ -348,10 +405,16 @@ fun MfpWidgetHead(title: String, modifier: Modifier = Modifier, icon: ImageVecto
             text(Modifier)
         }
     } else {
-        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // With an accessibility font the tick of a done widget would sit over a title that reaches the end.
+        val tick = if (look.large && look.done) 24.dp else 0.dp
+        Row(modifier.layoutId(WidgetHeadId).fillMaxWidth().padding(end = tick), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             pieces()
-            text(Modifier.weight(1f))
-            end?.invoke()
+            if (look.large && end != null) {
+                MfpBesideOrBelow(Modifier.weight(1f), { text(Modifier) }, { end() }, belowGap = 6.dp, atStart = true)
+            } else {
+                text(Modifier.weight(1f))
+                end?.invoke()
+            }
         }
     }
 }
@@ -386,9 +449,9 @@ fun MfpWidgetMeta(text: String, modifier: Modifier = Modifier, strong: Boolean =
     )
 }
 
-/** The text of an empty widget leaves 36 % of the width to the brand art. */
+/** The text of an empty widget leaves 36 % of the width to the brand art, which an accessibility font does not have. */
 @Composable
-private fun Modifier.emptyWidth(): Modifier = if (LocalWidgetLook.current.empty) fillMaxWidth(0.64f) else this
+private fun Modifier.emptyWidth(): Modifier = LocalWidgetLook.current.let { if (it.empty && !it.large) fillMaxWidth(0.64f) else this }
 
 /** Looks like a small button inside a widget that is one target as a whole. */
 @Composable
@@ -463,25 +526,28 @@ enum class MfpWidgetMealState { Past, Next, Later }
 
 data class MfpWidgetMeal(val meal: String, val dish: String, val state: MfpWidgetMealState)
 
-/** Meals of the day side by side, in the order of the day. */
+/** Meals of the day in their order: side by side or, with an accessibility font, one below the other with the whole dish. */
 @Composable
 fun MfpWidgetMeals(meals: List<MfpWidgetMeal>, modifier: Modifier = Modifier) {
     val c = MfpTheme.colors
-    Row(modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        meals.forEach { m ->
-            val next = m.state == MfpWidgetMealState.Next
-            Column(
-                Modifier
-                    .weight(1f)
-                    .alpha(if (m.state == MfpWidgetMealState.Past) 0.6f else 1f)
-                    .background(if (next) c.moduleAlimentacaoBg else c.bgSubtle, RoundedCornerShape(12.dp))
-                    .padding(8.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(m.meal, style = widgetSans(12f, 1.3f), color = if (next) c.moduleAlimentacaoFg else c.textSecondary)
-                Text(m.dish, style = widgetSans(12f, 1.3f, FontWeight.Medium), color = c.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+    val large = LocalWidgetLook.current.large
+    val meal: @Composable (MfpWidgetMeal, Modifier) -> Unit = { m, place ->
+        val next = m.state == MfpWidgetMealState.Next
+        Column(
+            place
+                .alpha(if (m.state == MfpWidgetMealState.Past) 0.6f else 1f)
+                .background(if (next) c.moduleAlimentacaoBg else c.bgSubtle, RoundedCornerShape(12.dp))
+                .padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(m.meal, style = widgetSans(12f, 1.3f), color = if (next) c.moduleAlimentacaoFg else c.textSecondary)
+            Text(m.dish, style = widgetSans(12f, 1.3f, FontWeight.Medium), color = c.textPrimary, maxLines = if (large) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
         }
+    }
+    if (large) {
+        Column(modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { meals.forEach { meal(it, Modifier.fillMaxWidth()) } }
+    } else {
+        Row(modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) { meals.forEach { meal(it, Modifier.weight(1f)) } }
     }
 }
 

@@ -2107,10 +2107,16 @@ public final class SessionModel {
     }
 
     /// The rest got to its end on the screen: the screen reader says it, with the set to do (RN-SAU-EXECUCAO-005).
-    func restChanged(from old: Int?, to new: Int?) -> Bool {
-        guard let old, let new, RestCues.finished(from: old, to: new), let e = session?.current, let i = e.currentSetIndex else { return false }
-        announce(T.sessionRestDoneNotification(i + 1, e.exercise.name(flow.language)))
+    /// - Parameter announces: false when the reader goes to the panel, which says it: both at once would cut each other.
+    func restChanged(from old: Int?, to new: Int?, announces: Bool = true) -> Bool {
+        guard let old, let new, RestCues.finished(from: old, to: new), session?.current?.currentSetIndex != nil else { return false }
+        if announces { announceRestEnd() }
         return true
+    }
+
+    func announceRestEnd() {
+        guard let e = session?.current, let i = e.currentSetIndex else { return }
+        announce(T.sessionRestDoneNotification(i + 1, e.exercise.name(flow.language)))
     }
 
     // MARK: Pausa (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014)

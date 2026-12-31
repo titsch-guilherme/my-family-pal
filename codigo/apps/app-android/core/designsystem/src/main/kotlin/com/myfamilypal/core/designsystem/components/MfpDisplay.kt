@@ -67,6 +67,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.cssLineBox
@@ -101,6 +102,10 @@ fun avatarToneFor(id: String): Int {
 }
 
 fun avatarInitial(name: String): String = name.trim().firstOrNull()?.uppercase() ?: "?"
+
+/** The [size] of an initial, in sp, growing with the font only while the letter fits the circle: the name is always beside it (DIV-2673). */
+@Composable
+internal fun mfpInitialSize(size: Float, diameter: Dp): TextUnit = with(LocalDensity.current) { minOf(size.sp.toDp(), diameter * 0.6f).toSp() }
 
 /**
  * Avatar com a inicial do nome sobre um dos quatro tons. Decorativo por padrão (o nome ao lado já é lido); passe
@@ -144,7 +149,7 @@ fun MfpAvatar(
             color = if (placeholder) c.textSecondary else fg,
             // The line may be taller than the circle in a larger font: the initial stays in the middle, and whole.
             modifier = Modifier.wrapContentSize(unbounded = true),
-            fontSize = (diameter.value * 0.4f).sp,
+            fontSize = mfpInitialSize(diameter.value * 0.4f, diameter),
             fontWeight = FontWeight.Bold,
         )
     }

@@ -1,0 +1,158 @@
+package com.myfamilypal.feature.assistant
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.config.AppConfig
+import com.myfamilypal.core.config.Environment
+import com.myfamilypal.core.contracts.MfpHeaders
+import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.testing.ContractSchemas
+import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.assistant.adapters.outbound.HttpAssistantGateway
+import com.myfamilypal.feature.assistant.domain.ActionDomain
+import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantRequest
+import com.myfamilypal.feature.assistant.domain.AssistantStart
+import com.myfamilypal.feature.assistant.domain.Availability
+import com.myfamilypal.feature.assistant.domain.CardLink
+import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.MessagePart
+import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.NoticeKind
+import com.myfamilypal.feature.assistant.domain.isNotInFamily
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
+import io.ktor.client.request.HttpRequestData
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.content.OutgoingContent
+import io.ktor.http.headersOf
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.io.File
+import java.time.LocalDate
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
+
+/** The HTTP adapter against the contracts of `codigo/contratos/agent` and the recorded answers of the example data. */
+class HttpAssistantGatewayTest {
+    private val requests = mutableListOf<HttpRequestData>()
+
+    private fun gateway(body: String, status: HttpStatusCode = HttpStatusCode.OK, type: String = "application/json") = HttpAssistantGateway(
+        ApiClient(
+            MfpHttpClient.create(
+                AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "1.0", debug = true),
+                FakeSessionProvider(),
+                MockEngine { request ->
+                    requests += request
+                    respond(body, status, headersOf(HttpHeaders.ContentType, type))
+                },
+            ),
+        ),
+    )
+
+    private fun examples(query: String): JsonArray {
+        val data = File(ContractSchemas.root.parentFile.parentFile, "01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json")
+        return Json.parseToJsonElement(data.readText()).jsonObject.getValue("respostas").jsonObject.getValue(query).jsonArray
+    }
+
+    private fun example(query: String, case: String): String =
+        examples(query).first { it.jsonObject.getValue("caso").jsonPrimitive.content == case }.jsonObject.getValue("result").toString()
+
+    private suspend fun hear(vararg events: String): Pair<MfpResult<Unit>, List<AnswerEvent>> {
+        val heard = mutableListOf<AnswerEvent>()
+        val stream = events.joinToString("") { "data: $it\n\n" }
+        return gateway(stream, type = "text/event-stream").send(AssistantRequest("oi", "r1", "pt-BR"), null) { heard += it } to heard
+    }
+
+    @Test
+    fun `reads the start of each example, with the limit and the pause`() = runTest {
+        val limit = assertIs<MfpResult.Success<AssistantStart>>(gateway(example("GetAssistantStart", "limite")).start()).value
+        assertEquals(Availability.LimitReached to LocalDate.of(2027, 1, 1), limit.availability to limit.limitResetsOn)
+        val admin = assertIs<MfpResult.Success<AssistantStart>>(gateway(example("GetAssistantStart", "admin")).start()).value
+        assertEquals("Guilherme" to listOf("weeklyMenu", "logMeal", "createWorkout", "invite"), admin.actingAs.displayName to admin.suggestions)
+        assertEquals("/agent/v1/queries/GetAssistantStart", requests.last().url.encodedPath)
+    }
+
+    @Test
+    fun `who is in no family is told apart from any other refusal`() = runTest {
+        val refused = gateway("""{"title":"Forbidden","code":"not-a-family-member"}""", HttpStatusCode.Forbidden, "application/problem+json").start()
+        assertTrue(assertIs<MfpResult.Failure>(refused).error.isNotInFamily)
+    }
+
+    @Test
+    fun `reads every recorded conversation`() = runTest {
+        for (case in examples("GetConversation")) {
+            val name = case.jsonObject.getValue("caso").jsonPrimitive.content
+            val read = gateway(case.jsonObject.getValue("result").toString()).conversation("c1")
+            assertTrue(assertIs<MfpResult.Success<Conversation>>(read, name).value.messages.isNotEmpty(), name)
+        }
+        assertEquals("c1", requests.last().url.parameters["conversationId"])
+    }
+
+    @Test
+    fun `reads the cards and the notice of a request done in part`() = runTest {
+        val read = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", "falha-parcial")).conversation("c1")).value
+        val answer = read.messages.last()
+        assertEquals(MessageState.Complete, answer.state)
+        assertEquals(MessagePart.ResultCard("act-051", ActionDomain.Health, "Treino de segunda", "Criado", link = CardLink("health.workout", "wk-seg")), answer.parts[1])
+        assertEquals(MessagePart.Notice(NoticeKind.Error, "assistant.error.partial", mapOf("item" to "Treino de sexta"), retry = true), answer.parts.last())
+    }
+
+    @Test
+    fun `an answer out of the contract is a failure, not a crash`() = runTest {
+        assertIs<MfpError.Unknown>(assertIs<MfpResult.Failure>(gateway("{}").start()).error)
+    }
+
+    @Test
+    fun `sends what the contract asks for, with the id of the message as the key`() = runTest {
+        val api = gateway("", type = "text/event-stream")
+        api.send(AssistantRequest("Convidar alguém", "r1", "pt-BR", suggestionId = "invite"), "c1") {}
+        api.stop("c1", "a1")
+        for ((name, request) in listOf("SendMessage", "StopResponse").zip(requests)) {
+            assertEquals("/agent/v1/commands/$name", request.url.encodedPath)
+            val body = Json.parseToJsonElement((request.body as OutgoingContent.ByteArrayContent).bytes().decodeToString())
+            assertEquals(emptyList(), ContractSchemas.commandErrors("agent", name, body), name)
+        }
+        assertEquals("r1", requests[0].headers[MfpHeaders.IDEMPOTENCY_KEY])
+    }
+
+    @Test
+    fun `reads the events of an answer, and passes over those of a newer service`() = runTest {
+        val (result, heard) = hear(
+            """{"type":"message.started","conversationId":"c1","messageId":"a1"}""",
+            """{"type":"tool.started","messageId":"a1","statusKey":"assistant.status.reading"}""",
+            """{"type":"tool.finished","messageId":"a1","state":"done"}""",
+            """{"type":"text.delta","messageId":"a1","partIndex":0,"delta":"Olá"}""",
+            """{"type":"something.new","messageId":"a1"}""",
+            """{"type":"part.added","messageId":"a1","partIndex":1,"part":{"type":"hologram","x":1}}""",
+            """{"type":"message.completed","messageId":"a1","state":"interrupted"}""",
+        )
+        assertEquals(MfpResult.Success(Unit), result)
+        assertEquals(
+            listOf(
+                AnswerEvent.Started("c1", "a1"),
+                AnswerEvent.ToolStarted("a1", "assistant.status.reading"),
+                AnswerEvent.ToolFinished("a1"),
+                AnswerEvent.TextDelta("a1", 0, "Olá"),
+                AnswerEvent.PartAdded("a1", 1, MessagePart.Unknown),
+                AnswerEvent.Completed("a1", interrupted = true),
+            ),
+            heard,
+        )
+    }
+
+    @Test
+    fun `an event out of the contract ends the answer as a failure, with what had arrived`() = runTest {
+        val (result, heard) = hear("""{"type":"message.started","conversationId":"c1","messageId":"a1"}""", """{"type":"text.delta"}""")
+        assertIs<MfpResult.Failure>(result)
+        assertEquals(1, heard.size)
+    }
+}

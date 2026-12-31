@@ -82,13 +82,13 @@ struct MenuMealView: View {
         ForEach(conflictTexts(allergens, s.context), id: \.self) {
             MfpBanner("\($0).", tone: .warning, glyph: MenuGlyph.warning)
         }
-        PeopleChips(context: s.context, selected: s.memberId) { model.select($0) }
+        PeopleChips(context: s.table, selected: s.memberId) { model.select($0) }
         DayImpact(impact: DayImpactTexts(s, a, date: model.date))
             .id(s.memberId)
             .modifier(SticksToTop())
         Panel(label: T.diaryQuantity, spacing: MfpSpace.s4) {
             PanelHeading(T.diaryQuantity)
-            AmountBars(context: s.context, meal: a.shown, portion: a.portion(s.memberId), portionFor: a.portion, servingNote: servingNote(s)) { model.set($0) }
+            AmountBars(context: s.table, meal: a.shown, portion: a.portion(s.memberId), portionFor: a.portion, servingNote: servingNote(s)) { model.set($0) }
             if s.canGoBack {
                 MfpButton(T.menuBackToCalculated, variant: .text, busy: model.previewing, size: .small, fullWidth: false) { Task { await model.backToCalculated() } }
             }

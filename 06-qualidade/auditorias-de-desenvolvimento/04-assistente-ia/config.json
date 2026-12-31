@@ -379,9 +379,31 @@
  ],
  "estados_sem_captura": [],
   "prototipo_opcoes": {
-   "web": {"Assistente": {"sessao": "servico"}}
+   "web": {"Assistente": {"sessao": "servico"}},
+   "and": {"Assistente": {"campo": "texto"}}
   },
-  "excecoes_aderencia": [],
+  "excecoes_aderencia": [
+    {
+      "arquivo": "and-assistente-falha-parcial-compact-escuro-nativo.png",
+      "decisao": "DEC-2670",
+      "tela": "Assistente",
+      "estado": "falha-parcial",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "1db11cffc036c314",
+      "aderencia": 0.9472,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0203,
+          "x": 0.041,
+          "y": 0.626,
+          "w": 0.636,
+          "h": 0.066
+        }
+      ]
+    }
+  ],
  "telas_por_plataforma": [],
  "rfs_sem_observacao": [
   {

@@ -34,7 +34,7 @@ describe('[RF-INI-PASSOS-004] a volta ao Início espera o que foi gravado (ADR-0
 
   it('[RF-INI-PASSOS-004] a leitura do guia de Alimentação leva a versão gravada e repete enquanto a projeção está atrás', async () => {
     const { http, queriesOf } = service({ GetHomeNutritionSummary: 1 });
-    readYourWritesOf(http).record([{ aggregateId: 'recipe/r-1', version: 1 }]);
+    readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'recipe/r-1', version: 1 }]);
     const read = createHttpHomeGateway(http).nutritionSummary('f-1', PERIOD);
     await vi.runAllTimersAsync();
     await read;
