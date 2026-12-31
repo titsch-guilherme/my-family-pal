@@ -18,4 +18,15 @@ class ApiPathsTest {
         assertTrue(ApiPaths.isCommandPath(path))
         assertFalse(ApiPaths.isCommandPath(FamilyContracts.listFamilyMembersPath))
     }
+
+    @Test
+    fun `the assistant answers apart from the api, with the time zone of the device`() {
+        val path = ApiPaths.agentCommand(1, "SendMessage")
+        assertEquals("/agent/v1/commands/SendMessage", path)
+        assertEquals("/agent/v1/queries/GetAssistantStart", ApiPaths.agentQuery(1, "GetAssistantStart"))
+        assertTrue(ApiPaths.isCommandPath(path))
+        assertTrue(ApiPaths.isAgentPath(path))
+        assertTrue(ApiPaths.carriesTimeZone(path))
+        assertFalse(ApiPaths.isAgentPath(FamilyContracts.listFamilyMembersPath))
+    }
 }

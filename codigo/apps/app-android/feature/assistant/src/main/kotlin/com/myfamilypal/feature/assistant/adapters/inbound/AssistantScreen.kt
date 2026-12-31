@@ -1,58 +1,180 @@
 package com.myfamilypal.feature.assistant.adapters.inbound
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.myfamilypal.core.designsystem.components.MfpCard
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpComposer
+import com.myfamilypal.core.designsystem.components.MfpComposerLabels
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.MfpTopBar
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.assistant.R
-import com.myfamilypal.feature.assistant.domain.AssistantMessage
+import com.myfamilypal.feature.assistant.domain.ActingAs
+import com.myfamilypal.feature.assistant.domain.AssistantStart
+import com.myfamilypal.feature.assistant.domain.Availability
+import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
+import com.myfamilypal.feature.assistant.domain.Message
+import java.text.NumberFormat
 
-/** Placeholder screen of the `assistant` module: shows the ViewModel state (UDF). */
+/** From medium up, bar, messages and field share one centred column. */
+private val COLUMN = 720.dp
+
+private val SPARK: ImageVector by lazy { mfpStrokeIcon("Spark", MfpNavGlyphs.ASSISTANT) }
+
+/** What the person can do on the screen of the assistant. */
+data class AssistantActions(
+    val write: (String) -> Unit = {},
+    val send: (String) -> Unit = {},
+    val suggest: (id: String, label: String) -> Unit = { _, _ -> },
+    val stop: () -> Unit = {},
+    val retry: (Message) -> Unit = {},
+    val restart: () -> Unit = {},
+    val open: (MfpRoute) -> Unit = {},
+)
+
 @Composable
 fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    AssistantScreen(state)
+    val navigator = LocalMfpNavigator.current
+    LifecycleResumeEffect(viewModel) {
+        viewModel.onShown()
+        onPauseOrDispose { viewModel.onHidden() }
+    }
+    LaunchedEffect(state.hasNoFamily) { if (state.hasNoFamily) navigator.reset(MfpRoute.AccountStart) }
+    val actions = remember(viewModel, navigator) {
+        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::restart, navigator::navigate)
+    }
+    AssistantScreen(state, viewModel.text, actions)
+}
+
+/** Assistente (approved prototype assistente-ia/Assistente): start and conversation. */
+@Composable
+internal fun AssistantScreen(state: AssistantUiState, text: String, actions: AssistantActions, modifier: Modifier = Modifier) {
+    val field = remember { FocusRequester() }
+    BoxWithConstraints(modifier.fillMaxSize().background(MfpTheme.colors.bgApp)) {
+        val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+        val side = maxOf(margin, (maxWidth - COLUMN) / 2)
+        Column(Modifier.fillMaxSize()) {
+            MfpTopBar(
+                title = stringResource(R.string.assistant_title),
+                modifier = Modifier.padding(horizontal = side - margin),
+                large = true,
+                actions = {
+                    MfpIconButton(MfpGlyphs.Add, stringResource(R.string.assistant_new_conversation), onClick = {
+                        actions.restart()
+                        if (state.isFieldEnabled) field.requestFocus()
+                    })
+                },
+            )
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                if (state.conversation.messages.isEmpty()) Greeting(state, side)
+                else ConversationView(
+                    conversation = state.conversation,
+                    contentPadding = PaddingValues(start = side, end = side, top = 8.dp, bottom = 24.dp),
+                    onRetry = actions.retry.takeIf { state.isFieldEnabled && !state.conversation.isAnswering },
+                    onOpen = actions.open,
+                    banner = stateBanner(state),
+                )
+            }
+            Field(state, text, actions, field, side)
+        }
+    }
 }
 
 @Composable
-internal fun AssistantScreen(state: AssistantUiState, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.assistant_title), style = MaterialTheme.typography.headlineLarge)
-        when (state) {
-            AssistantUiState.Loading -> CircularProgressIndicator()
-            is AssistantUiState.Content -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(state.items, key = { it.id }) { item ->
-                    MfpCard(modifier = Modifier.fillMaxWidth()) {
-                        Text(item.title, style = MaterialTheme.typography.titleMedium)
-                        Text(item.subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+private fun Greeting(state: AssistantUiState, side: Dp) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = side, end = side, top = 8.dp, bottom = 24.dp)) {
+            stateBanner(state)?.let { banner -> Box(Modifier.padding(bottom = 16.dp)) { banner() } }
+            // The greeting stays in the middle of what the banner leaves.
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                MfpEmptyState(stringResource(R.string.assistant_greeting), icon = SPARK, module = MfpModule.Assistente, heading = true)
             }
-            is AssistantUiState.Error -> Text(stringResource(R.string.assistant_error), color = MaterialTheme.colorScheme.error)
         }
     }
+}
+
+/** Why the assistant cannot answer now, above everything: no connection, a pause or the limit of the month. */
+@Composable
+private fun stateBanner(state: AssistantUiState): (@Composable () -> Unit)? {
+    val start = state.start
+    return when {
+        !state.online -> { { MfpBanner(stringResource(R.string.assistant_offline), tone = MfpTone.Warning, icon = MfpGlyphs.WifiOff) } }
+        start?.availability == Availability.Paused -> { { MfpBanner(pausedBody(start.pausedUntil), title = stringResource(R.string.assistant_paused_title)) } }
+        start?.availability == Availability.LimitReached -> {
+            { MfpBanner(start.limitResetsOn?.let { stringResource(R.string.assistant_limit_body, longDay(it)) }.orEmpty(), title = stringResource(R.string.assistant_limit_title)) }
+        }
+        else -> null
+    }
+}
+
+@Composable
+private fun Field(state: AssistantUiState, text: String, actions: AssistantActions, field: FocusRequester, side: Dp) {
+    val length = lengthOf(text)
+    val name = state.actorName
+    val suggestions = if (state.conversation.messages.isEmpty() && text.isEmpty() && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
+    val label = stringResource(R.string.assistant_input_label)
+    MfpComposer(
+        value = text,
+        onValueChange = actions.write,
+        onSend = actions.send,
+        labels = MfpComposerLabels(label, label, stringResource(R.string.assistant_send), stringResource(R.string.assistant_stop)),
+        enabled = state.isFieldEnabled,
+        responding = state.conversation.isAnswering,
+        onStop = actions.stop,
+        context = name?.let { stringResource(R.string.assistant_acting_as, it) },
+        actorName = name,
+        overLimit = if (length > MAX_MESSAGE_LENGTH) stringResource(R.string.assistant_counter, NumberFormat.getIntegerInstance(appLocale()).format(length)) else null,
+        suggestions = if (suggestions.isEmpty()) null else {
+            {
+                suggestions.forEach { (id, resource) ->
+                    val suggestion = stringResource(resource)
+                    MfpChip(suggestion, suggestion = true, onClick = { actions.suggest(id, suggestion) })
+                }
+            }
+        },
+        focus = field,
+        contentPadding = PaddingValues(horizontal = side),
+    )
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun AssistantScreenPreview() {
     MfpTheme {
-        AssistantScreen(AssistantUiState.Content(listOf(AssistantMessage("1", "Exemplo", "Texto de exemplo"))))
+        AssistantScreen(AssistantUiState(start = AssistantStart(Availability.Available, actingAs = ActingAs("1", "Guilherme"), suggestions = listOf("weeklyMenu", "logMeal"))), "", AssistantActions())
     }
 }
