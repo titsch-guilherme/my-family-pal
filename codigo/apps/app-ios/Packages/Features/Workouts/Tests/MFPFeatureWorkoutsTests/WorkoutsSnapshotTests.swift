@@ -371,14 +371,12 @@ import UIKit
                                         userInfo: [UIResponder.keyboardFrameEndUserInfoKey: CGRect(x: 0, y: 160, width: 800, height: 200)])
         defer { NotificationCenter.default.post(name: UIResponder.keyboardWillHideNotification, object: nil) }
         #expect(MfpKeyboard.shared.isOpen)
-        try await Captura.gravar("biblioteca-exercicios-busca-deitada", deitado: true) {
+        let teclado = Text(verbatim: "Teclado do celular").font(MfpFont.sans(14, .subheadline, .medium))
+            .foregroundStyle(Color(red: 0x55 / 255, green: 0x55 / 255, blue: 0x5C / 255))
+            .frame(maxWidth: .infinity).frame(height: 200)
+            .background(Color(red: 0xD9 / 255, green: 0xD9 / 255, blue: 0xDE / 255))
+        try await Captura.gravar("biblioteca-exercicios-busca-deitada", deitado: true, teclado: AnyView(teclado)) {
             LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
-                .overlay(alignment: .bottom) {
-                    Text(verbatim: "Teclado do celular").font(MfpFont.sans(14, .subheadline, .medium))
-                        .foregroundStyle(Color(red: 0x55 / 255, green: 0x55 / 255, blue: 0x5C / 255))
-                        .frame(maxWidth: .infinity).frame(height: 200)
-                        .background(Color(red: 0xD9 / 255, green: 0xD9 / 255, blue: 0xDE / 255))
-                }
         }
     }
 
@@ -1128,8 +1126,9 @@ enum Captura {
     ]
 
     /// `largo`: a tela em `expanded` quando ali ela é outra, já com o rail ao lado (não usado em Treinos).
-    /// `deitado`: o celular deitado do protótipo, 800 x 360, gravado como `compact`.
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil, deitado: Bool = false,
+    /// `deitado`: o celular deitado do protótipo, 800 x 360, gravado como `compact` e com o rail, que o app mostra a
+    /// partir de 600 pt. `teclado`: o bloco que marca o lugar do teclado, por cima também do rail.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil, deitado: Bool = false, teclado: AnyView? = nil,
                                 tamanhos todos: [Tamanho] = Tamanho.allCases, @ViewBuilder _ tela: () -> V) async throws {
         let tamanhos = deitado ? [Tamanho.compact] : todos
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
@@ -1147,15 +1146,15 @@ enum Captura {
                 let pilha = NavigationStack { tela() }
                 let host = MfpDialogHost()
                 let raiz = Group {
-                    if moldura == .nenhuma || (moldura == .detalhe && tamanho == .compact) {
+                    if moldura == .nenhuma || (moldura == .detalhe && tamanho == .compact && !deitado) {
                         pilha
-                    } else if tamanho == .compact {
+                    } else if tamanho == .compact && !deitado {
                         VStack(spacing: 0) {
                             pilha
                             MfpTabBar(items: destinos, selected: "health", label: "", onSelect: { _ in })
                         }
                     } else {
-                        HStack(spacing: 0) {
+                        HStack(alignment: .top, spacing: 0) {
                             // Gaveta em `large` (RF-APP-NAV-007): Treinos · Objetivos · Medidas abaixo de Saúde, Treinos em destaque.
                             MfpNavRail(items: destinos, selected: "health", expanded: tamanho == .large, label: "",
                                        sections: tamanho == .large ? secoes : [], onSelect: { _ in })
@@ -1164,7 +1163,9 @@ enum Captura {
                         }
                     }
                 }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .overlay { CamadaDeDialogo(host: host) }
+                    .overlay(alignment: .bottom) { teclado }
                     .background(MfpColor.bgApp)
                     .tint(MfpColor.actionPrimaryBg)
                     .environment(\.locale, Locale(identifier: "pt_BR"))
