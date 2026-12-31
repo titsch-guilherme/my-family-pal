@@ -13,6 +13,8 @@
 //   RF-ALI-DIARIO-010 · C01 Copiar o café da manhã de ontem; C02 Refeição de destino já tem itens
 //   RF-ALI-DIARIO-012 · C01 Nutrientes somados
 //   RF-ALI-DIARIO-013 · C03 Sem meta de calorias
+//   RF-ALI-DIARIO-020 · C01 Mudar só as calorias; C02 Mudar só um macro; C03 Preencher ou apagar um macro;
+//                       C04 Mudar a descrição; C06 Valor fora do limite ao alterar
 //   RF-ALI-DIARIO-014 · C04 Sem meta
 //   RF-ALI-DIARIO-015 · C01 Escolher a refeição
 // It also walks RN-ALI-DIARIO-019 (offline, the diary is read only), a rule of RF-ALI-DIARIO-003 and -008 without a
@@ -47,7 +49,7 @@ const itemMenu = async (page, item, action) => {
   await page.getByRole('dialog').getByRole('button', { name: action }).click();
 };
 
-test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar', async ({ page, env, accounts }) => {
+test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015][RF-ALI-DIARIO-020] 03 diário alimentar', async ({ page, env, accounts }) => {
   await test.step('pré-voo: conta de teste vazia, sem meta; entra, aceita os termos, cria a família e abre o Diário', async () => {
     const account = await accounts.create('Marina Teste');
     await openSignIn(page, env);
@@ -176,6 +178,57 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await expect(value('Proteína')).toHaveText('13 g');
     await expect(nutrients.getByRole('term').filter({ hasText: /^Sódio/ })).toMatchAriaSnapshot('- term: Sódio *');
     await expect(nutrients).toContainText('* Parcial: 1 item sem colesterol, sódio e potássio');
+  });
+
+  await test.step('alterar as calorias rápidas: cada valor muda sozinho, e fora do limite não salva (DIARIO-020 C01, C02, C03, C04 e C06)', async () => {
+    const quick = (name, kcal) => meal(page, 'Almoço').getByRole('button', { name: new RegExp(`^${name}, .*${kcal} kcal$`) });
+    const kcal = page.getByLabel('Calorias', { exact: true });
+    const protein = page.getByLabel('Proteína (opcional)');
+    const fat = page.getByLabel('Gordura (opcional)');
+    const description = page.getByLabel('Descrição (opcional)');
+    const save = () => main(page).getByRole('button', { name: 'Salvar', exact: true }).click();
+    const edit = async (name, value) => {
+      await quick(name, value).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Alterar registro' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Alterar registro' })).toBeVisible();
+    };
+    await nav(page).getByRole('link', { name: 'Diário' }).click();
+    await edit('Café na padaria', 250);
+    await expect(kcal).toHaveValue('250');
+    await expect(protein).toHaveValue('8');
+    await expect(fat).toHaveValue('');
+    for (const value of ['', '0', '5001']) {
+      await kcal.fill(value);
+      await save();
+      await expect(main(page).getByRole('alert')).toHaveText('Informe de 1 a 5.000 kcal.');
+    }
+    await kcal.fill('300');
+    await save();
+    await expect(quick('Café na padaria', 300)).toBeVisible();
+    // The calories changed alone; now a macro alone, and another one filled.
+    await edit('Café na padaria', 300);
+    await expect(protein).toHaveValue('8');
+    await protein.fill('12');
+    await fat.fill('10');
+    await save();
+    await edit('Café na padaria', 300);
+    await expect(protein).toHaveValue('12');
+    await expect(fat).toHaveValue('10');
+    await fat.fill('');
+    await description.fill('Lanche na padaria');
+    await save();
+    await edit('Lanche na padaria', 300);
+    await expect(fat).toHaveValue('');
+    await expect(protein).toHaveValue('12');
+    await description.fill('');
+    await save();
+    // Back to the values the next steps count on.
+    await edit('Calorias rápidas', 300);
+    await description.fill('Café na padaria');
+    await kcal.fill('250');
+    await protein.fill('8');
+    await save();
+    await expect(quick('Café na padaria', 250)).toBeVisible();
   });
 
   await test.step('editar a quantidade e mover para outra refeição (DIARIO-008 C01 e C02)', async () => {
