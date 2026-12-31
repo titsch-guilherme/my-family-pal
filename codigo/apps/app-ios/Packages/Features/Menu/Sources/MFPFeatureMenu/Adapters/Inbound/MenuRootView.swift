@@ -65,9 +65,24 @@ public struct MenuRootView: View {
         case .today:
             if let t = models.today { MenuTodayView(model: t, onBack: { flow.pop() }, onOpenWeek: { flow.stack = [] }, onAdjust: { flow.push(.meal($0.date, $0.meal)) }) }
         case .shopping:
-            if let s = models.shopping { ShoppingView(model: s, snackbar: snackbar, onBack: { flow.pop() }) }
+            if let s = models.shopping { ShoppingView(model: s, snackbar: snackbar, onBack: { flow.pop() }, onViewMenu: { flow.stack = [] }) }
         }
     }
+}
+
+/// The shopping list over another section of Alimentação (RF-ALI-COMPRAS-008): "Voltar" goes back to that section.
+struct ShoppingListRootView: View {
+    let onBack: () -> Void
+    let onViewMenu: () -> Void
+    @State private var model: ShoppingModel
+    @State private var snackbar = MfpSnackbarCenter()
+
+    init(useCases: ShoppingUseCases, connectivity: any ConnectivityMonitor, onBack: @escaping () -> Void, onViewMenu: @escaping () -> Void) {
+        self.onBack = onBack; self.onViewMenu = onViewMenu
+        _model = State(initialValue: ShoppingModel(useCases: useCases, connectivity: connectivity))
+    }
+
+    var body: some View { ShoppingView(model: model, snackbar: snackbar, onBack: onBack, onViewMenu: onViewMenu) }
 }
 
 /// Models of the stacked screens, created on entering and kept while their screen is on the stack.

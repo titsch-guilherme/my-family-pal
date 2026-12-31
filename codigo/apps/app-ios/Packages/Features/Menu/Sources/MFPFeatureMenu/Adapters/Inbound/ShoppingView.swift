@@ -10,6 +10,8 @@ struct ShoppingView: View {
     @Bindable var model: ShoppingModel
     let snackbar: MfpSnackbarCenter
     let onBack: () -> Void
+    /// The list opens from any section (RF-ALI-COMPRAS-008), so the menu may not be the screen below.
+    let onViewMenu: () -> Void
     /// False only in the captures, which have no key window to hold the focus: there the field would close at once.
     var leavesWithFocus = true
     @State private var drag = ListDrag()
@@ -49,7 +51,7 @@ struct ShoppingView: View {
         if s.list.isEmpty, model.field == nil {
             MfpEmptyState(T.shoppingEmptyTitle, message: T.shoppingEmptyBody, glyph: MenuGlyph.cart, module: .alimentacao) {
                 MfpButton(T.shoppingAdd) { model.startAdding() }.disabled(!online)
-                MfpButton(T.shoppingViewMenu, variant: .outline, action: onBack)  // the menu is the screen below
+                MfpButton(T.shoppingViewMenu, variant: .outline, action: onViewMenu)
             }
         } else {
             VStack(alignment: .leading, spacing: 0) {
