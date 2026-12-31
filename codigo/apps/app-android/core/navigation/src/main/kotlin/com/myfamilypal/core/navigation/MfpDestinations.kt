@@ -52,7 +52,7 @@ enum class MfpDestination {
             MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.GoalCreate, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
             is MfpRoute.ExerciseHistory, is MfpRoute.ExerciseCreate, is MfpRoute.WorkoutPlans, is MfpRoute.WorkoutEdit, is MfpRoute.WorkoutSession, is MfpRoute.WorkoutSummary, is MfpRoute.SavedWorkoutSummary,
             is MfpRoute.MemberGoals, is MfpRoute.GoalDetail, is MfpRoute.MeasureDetail, is MfpRoute.BodyAssessment -> Health
-            MfpRoute.Assistant -> Assistant
+            MfpRoute.Assistant, MfpRoute.AssistantBarcode -> Assistant
             MfpRoute.Family, MfpRoute.FamilyAdd, is MfpRoute.FamilyMember, MfpRoute.Account, MfpRoute.NavigationSettings, MfpRoute.FamilyPreferences,
             MfpRoute.FamilyAbout, MfpRoute.FamilyAboutFaq, MfpRoute.FamilyAboutLicenses, is MfpRoute.FamilyAboutLicense -> Family
             else -> null

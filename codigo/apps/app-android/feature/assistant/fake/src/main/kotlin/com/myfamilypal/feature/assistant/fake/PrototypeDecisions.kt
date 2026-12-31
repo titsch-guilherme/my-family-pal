@@ -174,6 +174,7 @@ internal object PrototypeDecisions {
             "convite", "convida a ana para a família", text("Criei o convite da Ana. Ele vale por 7 dias."),
             MessagePart.ResultCard("act-044", ActionDomain.Family, "Convite da Ana", "Válido até 15 dez", link = CardLink("family.members")), MessagePart.ShareInvite("inv-ana"),
         ),
+        "leitor" to answered("leitor", "escaneia este alimento", text("Abra o leitor e aponte para o código de barras da embalagem."), MessagePart.OpenScanner),
         "plano" to answered("plano-antes", PLAN, text("Você treina com quais equipamentos?")).followedBy(answered("plano", "academia completa", planReady, plan(items = listOf(a, b, c, d)))),
         "ajustar" to answered("ajustar", PLAN, planReady, plan()),
         "plano-ajustado" to answered("plano-antigo", PLAN, planReady, plan(CardState.Superseded, listOf(a)))

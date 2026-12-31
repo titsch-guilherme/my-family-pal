@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -43,6 +44,7 @@ class AssistantHarness(
     initial: Conversation = Conversation(),
     online: Boolean = true,
     preferences: MemberPreferencesStore = MemberPreferencesStore(),
+    val createdFood: CreatedFood = CreatedFood(),
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -51,6 +53,7 @@ class AssistantHarness(
         connectivity,
         FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme Castro")),
         preferences,
+        createdFood,
         SequentialIdGenerator("r"),
         initial,
     )

@@ -67,6 +67,9 @@ sealed interface MfpRoute : NavKey {
 
     /** "Código de barras" of "Escolha o ingrediente": the food found or registered goes back to the form (RN-ALI-ALIMENTO-024). */
     @Serializable data class IngredientBarcode(val ingredientFor: IngredientFor) : MfpRoute
+
+    /** "Abrir leitor" of the assistant: the code read goes back to the conversation (RF-IA-CONVERSA-010). */
+    @Serializable data object AssistantBarcode : MfpRoute
     @Serializable data class FoodEdit(val foodId: String) : MfpRoute
     @Serializable data class FoodMeasures(val foodId: String) : MfpRoute
     @Serializable data class FoodAllergens(val foodId: String) : MfpRoute

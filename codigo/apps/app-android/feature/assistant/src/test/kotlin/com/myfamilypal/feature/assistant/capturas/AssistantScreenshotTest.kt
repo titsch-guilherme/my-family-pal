@@ -16,6 +16,7 @@ import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -92,6 +93,7 @@ class AssistantScreenshotTest(private val v: Variante) {
             connectivity,
             FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme")),
             MemberPreferencesStore(),
+            CreatedFood(),
             SequentialIdGenerator(),
             PrototypeConversations.byState[estado] ?: Conversation(),
         )
@@ -161,6 +163,7 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("lote", "LIMITES-011"),
             Caso("so-na-tela", "LIMITES-004"),
             Caso("convite", "010"),
+            Caso("leitor", "010"),
             Caso("sem-permissao", "LIMITES-010"),
             Caso("plano", "PLANOS-001"),
             Caso("ajustar", "PLANOS-001"),

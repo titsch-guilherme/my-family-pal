@@ -123,6 +123,7 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
     "device_action" -> when (text("action")) {
         "open_screen" -> link()?.let { MessagePart.OpenScreen(it) }
         "share_invite" -> textOrNull("payloadRef")?.let { MessagePart.ShareInvite(it) }
+        "open_barcode_scanner" -> MessagePart.OpenScanner
         // The other actions of the device are not on this version yet.
         else -> null
     } ?: MessagePart.Unknown

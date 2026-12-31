@@ -9,6 +9,7 @@ import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.common.IdGenerator
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.assistant.application.Talk
@@ -84,11 +85,12 @@ class AssistantViewModel(
     private val connectivity: ConnectivityMonitor,
     private val session: SessionProvider,
     private val preferences: MemberPreferencesStore,
+    private val createdFood: CreatedFood,
     private val ids: IdGenerator,
     initial: Conversation = Conversation(),
 ) : ViewModel() {
-    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore) :
-        this(gateway, connectivity, session, preferences, RandomUuidGenerator)
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood) :
+        this(gateway, connectivity, session, preferences, createdFood, RandomUuidGenerator)
 
     private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false)
 
@@ -125,6 +127,13 @@ class AssistantViewModel(
                 preferences.refresh()
                 delay(CAUGHT_UP_MS)
                 preferences.refresh()
+            }
+        }
+        // The barcode read is the request: the assistant looks for the food (RF-IA-CONVERSA-010).
+        viewModelScope.launch {
+            createdFood.scannedCode.filterNotNull().collect { code ->
+                createdFood.codeTaken()
+                if (talk.conversation.value.isBusy || !uiState.value.isFieldEnabled) write(code) else ask(code)
             }
         }
         // After a cut or a stop, the conversation is read again until the service has finished it (RF-IA-CONVERSA-013).

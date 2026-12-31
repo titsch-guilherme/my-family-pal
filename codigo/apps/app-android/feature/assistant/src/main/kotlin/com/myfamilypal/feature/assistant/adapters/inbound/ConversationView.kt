@@ -70,6 +70,7 @@ internal sealed interface Block {
     data class Choice(val part: MessagePart.Choice) : Block
     data class View(val part: MessagePart.View) : Block
     data class ShareInvite(val inviteId: String) : Block
+    data object Scanner : Block
     data class Screen(val route: MfpRoute) : Block
 }
 
@@ -106,6 +107,10 @@ internal fun blocksOf(message: Message): List<Block> {
         is MessagePart.ShareInvite -> {
             close()
             blocks += Block.ShareInvite(part.inviteId)
+        }
+        MessagePart.OpenScanner -> {
+            close()
+            blocks += Block.Scanner
         }
         is MessagePart.OpenScreen -> routeOf(part.link)?.let {
             close()
@@ -157,7 +162,7 @@ internal fun ConversationView(
                     onRetry = retry,
                     // An older question was answered by what was asked after it.
                     onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
-                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId,
+                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null,
                 )
             }
         }
@@ -214,6 +219,7 @@ private fun AssistantMessage(
     onOpen: (MfpRoute) -> Unit,
     onShareInvite: ((inviteId: String) -> Unit)?,
     sharingInviteId: String?,
+    canAsk: Boolean,
 ) {
     /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
     fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
@@ -247,6 +253,8 @@ private fun AssistantMessage(
             enabled = onShareInvite != null,
             busy = block.inviteId == sharingInviteId,
         )
+        // The code read is asked right away, so it is offered only while something can be asked.
+        Block.Scanner -> MfpButton(stringResource(R.string.assistant_card_open_scanner), { onOpen(MfpRoute.AssistantBarcode) }, style = MfpButtonStyle.Secondary, enabled = canAsk)
         is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,

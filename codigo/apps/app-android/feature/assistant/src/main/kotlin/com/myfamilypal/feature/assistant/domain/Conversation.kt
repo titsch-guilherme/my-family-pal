@@ -107,6 +107,9 @@ sealed interface MessagePart {
     /** A button for what only the person does: nothing leaves the device before the touch (RF-IA-CONVERSA-010). */
     data class ShareInvite(val inviteId: String) : MessagePart
 
+    /** Opens the reader of barcodes; the code read is the next request (RF-IA-CONVERSA-010). */
+    data object OpenScanner : MessagePart
+
     /** What waits for a touch of the person: a [Confirmation] or a [Proposal]. */
     sealed interface Card : MessagePart {
         val pendingActionId: String

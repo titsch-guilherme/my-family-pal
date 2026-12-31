@@ -322,4 +322,15 @@ class DecisionCardsTest {
         app.setOnline(false)
         app.hasButton("Compartilhar convite", enabled = false)
     }
+
+    @Test
+    fun `(RF-IA-CONVERSA-010) C02 Ler código de barras - the reader opens at the touch, and the code read is asked`() {
+        val app = shown("leitor")
+        app.tap("Abrir leitor")
+        assertEquals(listOf<MfpRoute>(MfpRoute.AssistantBarcode), app.wentTo)
+        app.createdFood.giveCode("7891000100103")
+        app.settle()
+        assertEquals("7891000100103", app.requests.single().text)
+        assertEquals(null, app.createdFood.scannedCode.value)
+    }
 }
