@@ -100,6 +100,21 @@ class RfAliDiario020Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-020) C02 o valor que mudou em outro aparelho, com a tela aberta, não volta atrás`() {
+        val entry = bakery()
+        val diary = s.world.state.diary
+        diary.entries = diary.entries.map { if (it.entry.entryId == entry.entryId) it.copy(entry = entry.copy(name = "Café da esquina", meal = Meal.Dinner, values = entry.values.copy(kcal = 300.0))) else it }
+        s.world.changes.changed()
+        s.idle()
+        s.exists("Café da esquina")
+        s.type("Proteína", "12")
+        s.click("Salvar")
+        assertEquals(Macros(300.0, 12.0, 30.0, 0.0), entry.now().values)
+        assertEquals("Café da esquina", entry.now().name)
+        assertEquals(Meal.Dinner, entry.now().meal)
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-007) RN-ALI-DIARIO-023 o aviso dos macros também aparece ao registrar`() {
         s.add(meal = "afternoon_snack")
         s.click("Calorias rápidas")

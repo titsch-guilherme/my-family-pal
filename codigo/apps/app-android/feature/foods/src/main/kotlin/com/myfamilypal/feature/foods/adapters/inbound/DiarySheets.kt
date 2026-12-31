@@ -143,7 +143,10 @@ internal fun EditEntryScreen(
     var measureId by retain(entry.entryId, FoodUnits.us) { mutableStateOf(entry.measureId.orEmpty()) }
     var meal by retain(entry.entryId) { mutableStateOf(entry.meal) }
     val hasQuantity = entry.kind != EntryKind.Quick
-    val quick = retain(entry.entryId) { QuickFieldsState(if (hasQuantity) QuickTexts() else QuickTexts.of(entry)) }
+    // As the screen opened: the day may be read again meanwhile, and what nobody touched must not undo a change made
+    // elsewhere (RN-ALI-DIARIO-023).
+    val opened = retain(entry.entryId) { entry }
+    val quick = retain(entry.entryId) { QuickFieldsState(if (hasQuantity) QuickTexts() else QuickTexts.of(opened)) }
     val scope = rememberCoroutineScope()
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
     val untouched = quantity == initialText && measureId == entry.measureId.orEmpty()
@@ -181,7 +184,7 @@ internal fun EditEntryScreen(
                     {
                         when {
                             hasQuantity -> onSave(meal, measureId.ifEmpty { null }, q, start?.let { dish?.settled?.changesFrom(it) }.orEmpty(), null)
-                            quick.texts.valid -> onSave(meal, null, null, emptyList(), quick.texts.changesOf(entry))
+                            quick.texts.valid -> onSave(if (meal == opened.meal) entry.meal else meal, null, null, emptyList(), quick.texts.changesOf(opened))
                             else -> scope.launch { quick.showWrong() }
                         }
                     },
