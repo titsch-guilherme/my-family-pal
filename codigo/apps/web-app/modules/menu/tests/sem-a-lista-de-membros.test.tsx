@@ -68,4 +68,19 @@ describe('DIV-2583 Cardápio sem a lista de membros', () => {
     await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalledTimes(1));
     expect(h.calls.updateMeal.mock.calls[0]![2]).toEqual({ date: SATURDAY, meal: 'lunch', ingredientAmounts: [{ memberId: 'marina', foodId: RICE, amount: 50 }] });
   });
+
+  it('[RF-ALI-CARDAPIO-015] vale a última lista lida, também quando a página abriu sem ela', async () => {
+    const { list, options } = family(true);
+    const h = await renderMenu(LUNCH, options);
+    await rice();
+    list.fails = false;
+    await act(() => h.client.refetchQueries({ queryKey: menuKeys.context }));
+    await pickPerson('Marina');
+    typeIn(await rice(), '50');
+    list.fails = true;
+    await act(() => h.client.refetchQueries({ queryKey: menuKeys.context }));
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalledTimes(1));
+    expect(h.calls.updateMeal.mock.calls[0]![2]).toEqual({ date: SATURDAY, meal: 'lunch', ingredientAmounts: [{ memberId: 'marina', foodId: RICE, amount: 50 }] });
+  });
 });

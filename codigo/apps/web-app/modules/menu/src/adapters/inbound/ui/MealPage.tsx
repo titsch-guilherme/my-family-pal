@@ -201,11 +201,12 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   const [edits, setEdits] = useState<Readonly<Record<string, Portion>>>({});
   const [selected, setSelected] = useState(context.memberId);
   const [sheet, setSheet] = useState<'swap' | 'repeat' | null>(null);
-  // Without the list (only its read failed), the one the page opened with stands; without that one, the person adjusts
-  // their own amounts (DIV-2583). What is said of restrictions keeps to `context`: nobody was read there.
-  const [opened] = useState(context.members);
+  // Without the list (only its read failed), the last one read here stands; without any, the person adjusts their own
+  // amounts (DIV-2583). What is said of restrictions keeps to `context`: nobody was read there.
+  const [lastRead, setLastRead] = useState(context.members);
+  if (context.members.length > 0 && context.members !== lastRead) setLastRead(context.members);
   const me: Member = { memberId: context.memberId, displayName: '', kind: 'adult' };
-  const people = [context.members, opened, [me]].find((list) => list.length > 0)!;
+  const people = [context.members, lastRead, [me]].find((list) => list.length > 0)!;
   const table = { ...context, members: people };
   const member = people.find((m) => m.memberId === selected) ?? people[0]!;
   const shown = recalculated?.meal ?? meal;
