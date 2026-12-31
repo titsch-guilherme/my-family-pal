@@ -55,10 +55,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Antes do evento | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Participante sem conta | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Evento cancelado | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Agenda conectada | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Antes do evento | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Participante sem conta | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Evento cancelado | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Agenda conectada | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `b39decaff` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1110; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `861051a65` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1110, depois da revisão; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
