@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, web-app]
 rf: RF-SAU-EXECUCAO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já salvo
@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Treino livre` | `3facaa3715135349` | E1 |
 | Cenário | `Resumo de um dependente` | `3de4b68fff92e3fb` | E1 |
 | RN | `RN-SAU-EXECUCAO-018` | `58e46de0080c6b28` | E16 |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `db14dfc5b1c405f5` | E16 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `6bd0b1161e66d3b7` | E17 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `6ffaf81b0c8cbc9e` | E16 |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E1 |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` | E1 |
@@ -55,25 +55,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C05 Nada a levar | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E12 | passou |
-| C01 Abrir o resumo do treino salvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
-| C02 Levar as mudanças para o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
-| C03 Usar as cargas de hoje | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
-| C04 Nenhuma opção marcada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
-| C05 Nada a levar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
-| C06 O treino mudou depois | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
-| C07 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
-| C08 Resumo de um dependente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C05 Nada a levar | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E17 | passou |
+| C01 Abrir o resumo do treino salvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
+| C02 Levar as mudanças para o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
+| C03 Usar as cargas de hoje | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
+| C04 Nenhuma opção marcada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
+| C05 Nada a levar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
+| C06 O treino mudou depois | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
+| C07 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
+| C08 Resumo de um dependente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E17 | passou |
 | C01 Abrir o resumo do treino salvo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E11 | passou |
 | C02 Levar as mudanças para o treino | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E11 | passou |
 | C04 Nenhuma opção marcada | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E11 | passou |
@@ -133,6 +133,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-27 | `39e170ef61` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Workouts 586, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados (o `01-montar-plano` passou na segunda rodada; na primeira, o app demorou a abrir). Core 162 e Goals 201 são de `a6ac1f49d0` |
 | E15 | 2026-12-27 | `3fcb1388b0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), junto com a `main` do PR 913: Core 176, Workouts 589, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
 | E16 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#960: app-android unit-jvm 1192 |
+| E17 | 2026-12-31 | `7906289413` | Local (Vitest) | passou | [PR 1094](https://github.com/titsch-guilherme/my-family-pal/pull/1094): servico-saude query-side 191 e command-side 332; web workouts 511; campos opcionais novos em `workoutChanges` (SAU-P-44) |
 
 ## 3. RNF verificados junto
 
@@ -151,6 +152,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-27 | só web: Cenário `O treino mudou depois` falta em and, ios, web; RN `RN-SAU-EXECUCAO-018` falta em and, ios, web; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08 | — | E11 |
 | V5 | 2026-12-27 | só ios: Cenário `O treino mudou depois` falta em and, ios; RN `RN-SAU-EXECUCAO-018` falta em and, ios; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08 | — | E14 |
 | V6 | 2026-12-28 | só and: Cenário `O treino mudou depois` falta em and; RN `RN-SAU-EXECUCAO-018` falta em and; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and; Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` falta em and | C01, C02, C03, C04, C05, C06, C07, C08 | — | E16 |
+| V7 | 2026-12-31 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` db14dfc5→6bd0b116 | — | C01: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C02: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C03: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C04: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C05: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C06: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C07: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C08: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610) | E17 |
+| V8 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em ios, sau, web | — | C01: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C02: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C03: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C04: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C05: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C06: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C07: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610); C08: o cenário não mudou, o contrato só ganhou campos opcionais que o app ignora, e os que ele lê seguem com o mesmo formato (DIV-2610) | E17 |
+| V9 | 2026-12-31 | só sau: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em sau, web | C01, C02, C03, C04, C05, C06, C07, C08 | — | E17 |
+| V10 | 2026-12-31 | só web: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em web | C03, C05, C06, C08 | C01: os testes rodaram de novo na E17, e a captura compara com a tela ResumoTreino, que não mudou; C02: os testes rodaram de novo na E17, e a captura compara com a tela ResumoTreino, que não mudou; C04: os testes rodaram de novo na E17, e a captura compara com a tela ResumoTreino, que não mudou; C07: os testes rodaram de novo na E17, e a captura compara com a tela ResumoTreino, que não mudou | E17 |
 
 ## 5. Critérios retirados
 

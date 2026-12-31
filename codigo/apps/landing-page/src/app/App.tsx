@@ -49,8 +49,12 @@ function Page({ page }: { readonly page: PageDefinition }) {
   useEffect(() => {
     document.title = locale === page.locale ? page.title : INVITE_TEXTS[locale].pageTitle;
     document.documentElement.lang = locale;
+  }, [page, locale]);
+
+  // One visit per page: on the invite, the language is known only after the first render, and it is not another visit.
+  useEffect(() => {
     telemetry.pageView(page.analyticsPath);
-  }, [page, locale, telemetry]);
+  }, [page, telemetry]);
 
   // GA4 page view once the consent choice is known, and again right after "Accept" (RF-LND-COOKIES-003).
   const consentStatus = consent.choice === undefined ? 'unknown' : (consent.choice?.status ?? 'none');

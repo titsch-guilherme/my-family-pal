@@ -118,7 +118,7 @@ export function WaitlistLinkPage(props: WaitlistLinkPageProps) {
   return (
     <div aria-live="polite">
       {view === 'checking' ? (
-        <section className="lp-wrap lp-wl" aria-busy="true">
+        <section className="lp-wrap lp-wl lp-wl--short" aria-busy="true">
           <div className="lp-wl__text">
             <p className="lp-wl__where">{t.where}</p>
             <p className="lp-lead">{t.checking}</p>
@@ -144,7 +144,7 @@ export function WaitlistLinkPage(props: WaitlistLinkPageProps) {
           )
         : null}
       {view === 'error' ? (
-        <section className="lp-wrap lp-wl">
+        <section className="lp-wrap lp-wl lp-wl--short">
           <div className="lp-wl__text">
             <p className="lp-wl__where">{t.where}</p>
             <Banner

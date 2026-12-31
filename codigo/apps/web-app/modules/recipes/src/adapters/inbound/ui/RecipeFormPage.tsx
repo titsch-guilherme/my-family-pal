@@ -132,7 +132,11 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
 
   const save = async () => {
     setShowErrors(true);
-    if (Object.keys(errors).length > 0) return setRefused((n) => n + 1);
+    if (Object.keys(errors).length > 0) {
+      // The refusal of the service was about what was sent: left there, it would take the place of the field to correct.
+      action.setError(undefined);
+      return setRefused((n) => n + 1);
+    }
     const input = formInput(form);
     const done = await action.run(async () => (recipeId ? (await gateway.updateRecipe(ctx.familyId, recipeId, input), recipeId) : (await gateway.createRecipe(ctx.familyId, input)).recipeId));
     if (!done.ok) return;

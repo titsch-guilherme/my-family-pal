@@ -244,8 +244,8 @@ html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 /* ActionDock (design system rule 11): the primary action stays fixed at the page footer, always visible.
 /* ---- from LandingListaDeEspera */
 .lp-wl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-10); align-items: center; padding-block: var(--mfp-space-12) var(--mfp-space-16); }
-/* While the link is checked, the footer waits below the screen: the answer does not push it (RNF-LANDING-DESEMP-001, DIV-543). */
-.lp-wl[aria-busy='true'] { align-content: start; align-items: start; min-height: 100vh; }
+/* While the link is checked, and when that fails, the footer waits below the screen: no answer moves it (RNF-LANDING-DESEMP-001, DIV-543). */
+.lp-wl--short { align-content: start; align-items: start; min-height: 100vh; }
 .lp-wl__text { display: flex; flex-direction: column; gap: var(--mfp-space-5); align-items: flex-start; min-width: 0; }
 .lp-wl__where { margin: 0; font: 500 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .lp-wl .lp-cta { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); align-items: center; }

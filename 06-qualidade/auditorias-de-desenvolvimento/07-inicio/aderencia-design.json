@@ -3496,8 +3496,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:50"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:41"
     },
     {
       "arquivo": "web-painel-andamento-expanded.png",
@@ -3519,8 +3519,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:51"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:43"
     },
     {
       "arquivo": "web-painel-andamento-large.png",
@@ -3542,8 +3542,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:52"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:44"
     },
     {
       "arquivo": "web-painel-andamento-medium.png",
@@ -3565,8 +3565,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:54"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:45"
     },
     {
       "arquivo": "web-painel-carregando-compact.png",
@@ -3887,8 +3887,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:55"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:47"
     },
     {
       "arquivo": "web-painel-vazio-expanded.png",
@@ -3910,8 +3910,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:56"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:48"
     },
     {
       "arquivo": "web-painel-vazio-large.png",
@@ -3933,8 +3933,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:58"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:49"
     },
     {
       "arquivo": "web-painel-vazio-medium.png",
@@ -3956,8 +3956,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7408d21679",
-      "comparado_em": "2026-12-31T13:22:59"
+      "sha": "df6fa5d04b",
+      "comparado_em": "2026-12-31T13:57:51"
     },
     {
       "arquivo": "web-personalizar-atalhos-compact.png",

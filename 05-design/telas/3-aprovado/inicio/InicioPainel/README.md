@@ -5,7 +5,7 @@ modulo: inicio
 componentes: [Widget, EnergySummaryCompact, SetupGuide, SegmentedControl, Button, Badge, Avatar, Card, Banner, Composer, TopBar, IconButton, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/07-inicio, 05-design/telas/3-aprovado/inicio/Inicio, 04-identidade-visual]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-31
 aprovado_em: 2026-12-20
 ---
 
@@ -19,6 +19,7 @@ Proposta de redesenho do Início (INI-01 e INI-02 da primeira rodada de feedback
 |---|---|
 | Estados (`?state=`) | `vazio`, `guiaAlimentacao`, `guiaSaude`, `andamento`, `acimaDaMeta`, `treinoEmAndamento`, `feito`, `sequenciaZerada`, `erroSaude`, `semConexao`, `carregando` |
 | Tamanhos de tela | `compact` (TabBar, grade de 2 colunas), `medium` (NavigationRail, grade de 2 colunas), `expanded` e `large` (grade de 4 colunas na largura da área; 6 colunas de 900 px em diante); a ordem de leitura não muda |
+| Letra grande (`?font=200`) | Só nos apps, com letra de acessibilidade (`DEC-2388`): cada widget na linha inteira, círculos como cartão com o anel ao lado do texto, refeições uma embaixo da outra e widgets vazios sem a arte. O protótipo aumenta só a letra dos widgets; no aparelho cresce a da tela inteira |
 | Requisitos | RF-INI-PAINEL-001 a RF-INI-PAINEL-012; RF-INI-PASSOS-004; RF-INI-RESUMO-001, -002, -005, -006, -007 |
 | Componentes do design system | [Widget](../../../../design-system/componentes/3-aprovado/Widget/README.md), [EnergySummaryCompact](../../../../design-system/componentes/3-aprovado/EnergySummaryCompact/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [SessionBar](../../../../design-system/componentes/3-aprovado/SessionBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Composer](../../../../design-system/componentes/3-aprovado/Composer/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |
 | Classes usadas | `mfp-energy-summary-compact` (primeiro item, dentro de um link para o diário), `mfp-widget-plan` (Cardápio da semana), `mfp-widget-area`, `mfp-widget-grid`, `mfp-widget--rect`, `--square`, `--circle`, `--empty`, `--done`, `--streak`, `mfp-widget__ring` (anel por membro), `mfp-widget-week`, `mfp-widget-celebrate`, `mfp-setup-guide`, `mfp-segmented`, `mfp-card--brand` (pilha de avisos) |

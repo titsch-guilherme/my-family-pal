@@ -26,6 +26,7 @@
 // The journey also builds a plan by structure with the workout and a rest day; the other cases of the plan
 // (RF-SAU-TREINO-006 and -010) are not claimed here: journeys 10 and 11 cover them.
 import { expect, openSignIn, signInWithPassword, skipModuleTour, test, tick } from '../../support/journey.mjs';
+import { typeSecret } from '../../support/secret.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const whose = (page) => page.getByRole('group', { name: /^De quem são/ });
@@ -177,7 +178,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await skipModuleTour(english);
     await english.goto(env.appUrl);
     await english.getByLabel('E-mail', { exact: true }).fill(admin.email);
-    await english.getByLabel('Password', { exact: true }).fill(admin.password);
+    await typeSecret(english.getByLabel('Password', { exact: true }), admin.password);
     await english.getByRole('button', { name: 'Sign in with e-mail' }).click();
     await english.getByRole('navigation').getByRole('link', { name: 'Health' }).click();
     await english.getByRole('link', { name: 'Exercise library' }).click();
