@@ -423,6 +423,7 @@
     <string name="summary_update_workout">Atualizar o treino com essas mudanças</string>
     <string name="summary_update_workout_help">%1$s vira %2$s em “%3$s”</string>
     <string name="summary_change_added">%1$s entra em “%2$s”</string>
+    <string name="summary_change_order">Nova ordem dos exercícios</string>
     <string name="summary_change_superset_undone">Superset desfeito · %1$s</string>
     <string name="summary_use_today_weights">Usar as cargas de hoje como alvo</string>
     <string name="summary_save_or_discard">Salvar ou descartar</string>

@@ -40,9 +40,9 @@ class FakeSavedSessions(private val store: FakeHealthStore) : SavedSessions {
     companion object {
         /** A session as the service keeps it, from the one that ran on the device. */
         fun of(s: WorkoutSession, finishedAt: Instant): SavedSession {
-            // The service says only that there are other changes, not which ones (SAU-P-44).
+            // The service lists them too, and `other` still says that there is more than swaps, rests and supersets (SAU-P-44).
             val changes = SessionChanges.of(s).takeIf { !s.free && it.any }?.let {
-                it.copy(added = emptyList(), sets = emptyList(), undone = emptyList(), other = it.added.isNotEmpty() || it.sets.isNotEmpty() || it.undone.isNotEmpty())
+                it.copy(other = it.added.isNotEmpty() || it.sets.isNotEmpty() || it.undone.isNotEmpty())
             }
             return SavedSession(
                 id = s.id, memberId = s.memberId, workoutName = s.workoutName.ifEmpty { null }, performedAt = finishedAt,

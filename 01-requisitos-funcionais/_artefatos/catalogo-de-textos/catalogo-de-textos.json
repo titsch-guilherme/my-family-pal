@@ -22138,6 +22138,13 @@
         "android:workouts"
       ]
     },
+    "summary.changeOrder": {
+      "en-US": "New exercise order",
+      "pt-BR": "Nova ordem dos exercícios",
+      "destinos": [
+        "android:workouts"
+      ]
+    },
     "summary.changeSupersetUndone": {
       "en-US": "Superset undone · {exercises}",
       "pt-BR": "Superset desfeito · {exercises}",

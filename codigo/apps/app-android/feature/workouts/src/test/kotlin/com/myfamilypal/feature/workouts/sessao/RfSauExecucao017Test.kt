@@ -150,6 +150,18 @@ class RfSauExecucao017Test {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-017) C09 Linhas do que muda no treino salvo`() {
+        open(runBlocking { w.savedPull() }.copy(changes = SessionChanges(
+            emptyList(), emptyList(), emptyList(), regrouped = true, other = true, added = listOf("Prancha"),
+            sets = listOf(SessionChanges.Sets("Pullover com halter", 5)), undone = listOf(listOf("Rosca direta", "Rosca martelo")), reordered = true,
+        )))
+        option(UPDATE).assertIsOff()
+        listOf("Prancha entra em “Puxar 1”", "Pullover com halter · 5 séries", "Superset desfeito · Rosca direta e Rosca martelo", "Nova ordem dos exercícios").forEach {
+            compose.onNodeWithText(it, substring = true, useUnmergedTree = true).assertIsDisplayed()
+        }
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-017) C06 O treino mudou depois`() {
         service.changedLater += "s-9"
         open()

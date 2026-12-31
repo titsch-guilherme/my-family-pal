@@ -11,7 +11,7 @@ data class SessionChanges(
     /** Names of the exercises of each superset made in the session. */
     val supersets: List<List<String>>,
     val regrouped: Boolean,
-    /** Changes the service does not describe, in a session already saved: the option shows without their lines (SAU-P-44). */
+    /** In a session already saved, a change the service may not describe: the option shows even without a line (SAU-P-44). */
     val other: Boolean,
     /** Names of the exercises added. */
     val added: List<String> = emptyList(),
@@ -19,12 +19,14 @@ data class SessionChanges(
     val sets: List<Sets> = emptyList(),
     /** Names of the exercises of each superset of the workout undone in the session. */
     val undone: List<List<String>> = emptyList(),
+    /** The exercises are in another order; only a session already saved says it, the app does not move them in the workout of the day. */
+    val reordered: Boolean = false,
 ) {
     data class Swap(val from: String, val to: String)
     data class Rest(val exercise: String, val seconds: Int)
     data class Sets(val exercise: String, val count: Int)
 
-    val any: Boolean get() = swaps.isNotEmpty() || added.isNotEmpty() || sets.isNotEmpty() || rests.isNotEmpty() || regrouped || other
+    val any: Boolean get() = swaps.isNotEmpty() || added.isNotEmpty() || sets.isNotEmpty() || rests.isNotEmpty() || regrouped || reordered || other
 
     companion object {
         /** The exercise the workout has in this place after saving with the changes; null when none enters. */
