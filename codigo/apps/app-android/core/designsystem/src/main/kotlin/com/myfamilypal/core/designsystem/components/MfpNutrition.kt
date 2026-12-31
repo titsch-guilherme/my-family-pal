@@ -675,7 +675,7 @@ fun MfpMealLog(
             Canvas(Modifier.fillMaxWidth().height(1.dp)) {
                 drawLine(c.borderStrong, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = size.height, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 3f)))
             }
-            PlannedStrip(
+            MfpBesideOrBelow(
                 // The small button draws 8 dp of touch target above and below the prototype's 40 px, inside its 10 px here; the text keeps the 10 px.
                 Modifier.fillMaxWidth().background(c.bgSubtle).padding(horizontal = 16.dp, vertical = if (plannedAction != null) 2.dp else 10.dp),
                 text = { Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.padding(vertical = if (plannedAction != null) 8.dp else 0.dp)) },
@@ -691,11 +691,12 @@ fun MfpMealLog(
 }
 
 /**
- * What the menu has and "Comi o planejado" beside it, 12 dp apart. In a larger font the button goes below when the text
- * would be left with less than half of the line, where the words break (adaptatividade, "Fonte em 200 %").
+ * A text and, 12 dp apart, what goes at the end of its line (a button, a badge). In a larger font the [action] goes below
+ * when the text would be left with less than half of the line, or a word of it would break (adaptatividade, "Fonte em
+ * 200 %"): at the end of the line, or at its start with [atStart].
  */
 @Composable
-private fun PlannedStrip(modifier: Modifier, text: @Composable () -> Unit, action: (@Composable () -> Unit)?) {
+internal fun MfpBesideOrBelow(modifier: Modifier, text: @Composable () -> Unit, action: (@Composable () -> Unit)?, belowGap: Dp = 0.dp, atStart: Boolean = false) {
     val larger = LocalDensity.current.fontScale > 1f
     Layout(contents = listOf(text, action ?: {}), modifier = modifier) { (texts, actions), constraints ->
         val gap = 12.dp.roundToPx()
@@ -704,10 +705,11 @@ private fun PlannedStrip(modifier: Modifier, text: @Composable () -> Unit, actio
         val beside = if (button == null) width else (width - button.width - gap).coerceAtLeast(0)
         val below = larger && button != null && beside < maxOf(width / 2, texts.first().minIntrinsicWidth(Constraints.Infinity))
         val label = texts.first().measure(Constraints.fixedWidth(if (below) width else beside))
-        val height = if (below) label.height + button!!.height else maxOf(label.height, button?.height ?: 0)
+        val under = label.height + belowGap.roundToPx()
+        val height = if (below) under + button!!.height else maxOf(label.height, button?.height ?: 0)
         layout(width, height) {
             label.placeRelative(0, if (below) 0 else (height - label.height) / 2)
-            button?.placeRelative(width - button.width, if (below) label.height else (height - button.height) / 2)
+            button?.placeRelative(if (below && atStart) 0 else width - button.width, if (below) under else (height - button.height) / 2)
         }
     }
 }
