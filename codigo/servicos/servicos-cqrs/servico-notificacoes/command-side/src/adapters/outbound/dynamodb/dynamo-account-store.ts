@@ -1,6 +1,7 @@
 import { DeleteCommand, GetCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
+import { cancellationCodes, sendPastConflicts } from '@mfp/service-kit/transactions';
 import { ACCESS_SK, choicesKey, DEFAULT_CHOICES, DEVICE_PREFIX, deviceKey, ownerKey, userAccessKey, userKey, type Key, type ReminderChoices } from '@mfp/servico-notificacoes-shared';
 import { readAll, type DocumentClientLike } from '@mfp/servico-notificacoes-shared/dynamodb';
 import type { Device } from '../../../domain/reminder.ts';
@@ -10,10 +11,6 @@ import { putAccess, type Access } from './access.ts';
 import { idempotencyItem } from './dynamo-idempotency-store.ts';
 
 type StoredChoices = Key & ReminderChoices & { readonly version: number };
-
-/** Why each write of a cancelled transaction was refused; `undefined` for any other error. */
-const cancellationCodes = (error: unknown): ReadonlyArray<string | undefined> | undefined =>
-  error instanceof Error && error.name === 'TransactionCanceledException' ? (error as { CancellationReasons?: ReadonlyArray<{ Code?: string }> }).CancellationReasons?.map(({ Code }) => Code) : undefined;
 
 export class DynamoAccountStore implements AccountStore {
   readonly #client: DocumentClientLike;
@@ -79,10 +76,7 @@ export class DynamoAccountStore implements AccountStore {
   }
 
   async dropRefused(userId: string, { deviceId, pushToken }: Device): Promise<void> {
-    // Somebody writing it at this moment: it has another token, or the next reminder finds it refused again.
-    await this.#release(userId, deviceId, ['pushToken = :x', pushToken]).catch((error: unknown) => {
-      if (!(error instanceof ConcurrentUpdateError)) throw error;
-    });
+    await this.#release(userId, deviceId, ['pushToken = :x', pushToken]);
   }
 
   async endSessions(userId: string, at: string): Promise<void> {
@@ -108,12 +102,9 @@ export class DynamoAccountStore implements AccountStore {
     const device = deviceKey(userId, deviceId);
     const writes = [gone(ownerKey(deviceId), 'userId = :x', userId), still ? gone(device, ...still) : { Delete: { TableName: this.#table, Key: device } }];
     try {
-      await this.#client.send(new TransactWriteCommand({ TransactItems: writes }));
+      await sendPastConflicts(this.#client, new TransactWriteCommand({ TransactItems: writes }));
     } catch (error) {
-      const codes = cancellationCodes(error);
-      if (codes?.includes('ConditionalCheckFailed')) return;
-      if (codes?.includes('TransactionConflict')) throw new ConcurrentUpdateError();
-      throw error;
+      if (!cancellationCodes(error).includes('ConditionalCheckFailed')) throw error;
     }
   }
 
@@ -124,8 +115,8 @@ export class DynamoAccountStore implements AccountStore {
       await this.#client.send(new TransactWriteCommand({ TransactItems: [once, ...writes] as never }));
     } catch (error) {
       const codes = cancellationCodes(error);
-      if (codes?.[0] === 'ConditionalCheckFailed') throw new DuplicateRequestError();
-      if (codes?.some((code) => code === 'ConditionalCheckFailed' || code === 'TransactionConflict')) throw new ConcurrentUpdateError();
+      if (codes[0] === 'ConditionalCheckFailed') throw new DuplicateRequestError();
+      if (codes.some((code) => code === 'ConditionalCheckFailed' || code === 'TransactionConflict')) throw new ConcurrentUpdateError();
       throw error;
     }
   }

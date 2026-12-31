@@ -72,10 +72,8 @@ export const createCommandHandlers = ({ accounts, reminders, clock, ids }: Comma
 
     /** On leaving the account: also for who is no longer in the family, or is blocked. */
     unregisterDevice: async ({ actor }: CommandEnvelope, { deviceId }: { readonly familyId: string; readonly deviceId: string }): Promise<CommandOutput> => {
-      return retrying(async () => {
-        await accounts.unregister(actor.userId, deviceId);
-        return { aggregateId: deviceId };
-      });
+      await accounts.unregister(actor.userId, deviceId);
+      return { aggregateId: deviceId };
     },
 
     updateReminderPreferences: async ({ actor, idempotency }: CommandEnvelope, { familyId, ...changes }: UpdateReminderPreferences): Promise<CommandOutput> => {
