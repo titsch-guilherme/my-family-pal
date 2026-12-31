@@ -121,11 +121,14 @@ public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
     public var regrouped: Bool?
     /// The clock of the set done by time that is running (RF-SAU-EXECUCAO-016); one at a time.
     public var timer: SetTimer?
+    /// Version of the workout the session copied (DIV-2349); `nil` in a free workout and in a session started by an older build.
+    public var workoutVersion: Int?
     public init(id: String, memberId: String, recordedBy: String, workoutId: String?, workoutName: String, startedAt: Date,
-                exercises: [SessionExercise], currentIndex: Int = 0) {
+                exercises: [SessionExercise], currentIndex: Int = 0, workoutVersion: Int? = nil) {
         self.id = id; self.memberId = memberId; self.recordedBy = recordedBy; self.workoutId = workoutId; self.workoutName = workoutName
         self.startedAt = startedAt; self.lastActivityAt = startedAt; self.endedAt = nil; self.currentIndex = currentIndex
         self.exercises = exercises; self.note = ""; self.rest = nil; self.state = .inProgress; self.synced = true
+        self.workoutVersion = workoutVersion
     }
 
     public var isFree: Bool { workoutId == nil }
@@ -165,7 +168,14 @@ public enum SessionRules {
             return ex
         }
         return WorkoutSession(id: id, memberId: memberId, recordedBy: recordedBy, workoutId: workout?.id,
-                              workoutName: workout?.name ?? freeName, startedAt: now, exercises: exercises)
+                              workoutName: workout?.name ?? freeName, startedAt: now, exercises: exercises, workoutVersion: workout?.version)
+    }
+
+    /// Someone edited the workout after the session copied it (RN-SAU-EXECUCAO-006). By version: the start is of the clock of
+    /// this device and the edit of the clock of the service (DIV-2349). The hours are left for when one of the two is missing.
+    public static func edited(_ workout: Workout, since s: WorkoutSession) -> Bool {
+        if let now = workout.version, let copied = s.workoutVersion { return now > copied }
+        return workout.updatedAt.map { $0 > s.startedAt } ?? false
     }
 
     /// Superset do exercício `index` (índices consecutivos), sem os trocados hoje que ficaram na sessão: esses estão fora

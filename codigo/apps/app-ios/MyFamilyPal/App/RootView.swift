@@ -205,11 +205,11 @@ struct RootView: View {
                         case .memberTargets: [.targets]
                         default: []
                         }
-                        dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), navigator: router, initial: initial,
+                        dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), shoppingList: shoppingList, navigator: router, initial: initial,
                                                          connectivity: dependencies.connectivity, onDepthChange: { router.foodsDeep = $0 })
                     case .recipes:
                         dependencies.recipes.makeRootView(
-                            sectionNav: AnyView(nutritionSections),
+                            sectionNav: AnyView(nutritionSections), shoppingList: shoppingList,
                             onLog: router.allows(.diary) ? { router.go(to: .diaryLogRecipe(recipeId: $0)) } : nil,
                             onCreateFood: router.allows(.foods) ? { router.go(to: .foodCreate) } : nil,
                             onReadBarcode: router.allows(.foods) ? { router.go(to: .ingredientBarcode) } : nil,
@@ -224,7 +224,7 @@ struct RootView: View {
                         case .ingredientBarcode: .barcode
                         default: nil
                         }
-                        dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
+                        dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections), shoppingList: shoppingList,
                                                         initial: asked.map { [$0] } ?? [],
                                                         onDepthChange: { router.foodsDeep = $0 },
                                                         onCreateDone: asked != nil ? { foodId in
@@ -272,6 +272,14 @@ struct RootView: View {
         case .targets(let id):
             dependencies.foods.changes.memberId = id
             router.go(to: .memberTargets(memberId: id))
+        }
+    }
+
+    /// The shopping list opened from Diário, Receitas or Alimentos, over that section (RF-ALI-COMPRAS-008); Cardápio opens its own.
+    private var shoppingList: (@MainActor (_ onBack: @escaping () -> Void) -> AnyView)? {
+        guard router.allows(.menu) else { return nil }
+        return { back in
+            AnyView(dependencies.menu.makeShoppingList(connectivity: dependencies.connectivity, onBack: back, onOpenMenu: { router.go(to: .menu) }))
         }
     }
 

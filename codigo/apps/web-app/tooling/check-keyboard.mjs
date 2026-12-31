@@ -57,6 +57,15 @@ const type = async (page, field, keyboard) => {
   await page.evaluate((px) => window.showKeyboard(px), keyboard);
   await page.waitForTimeout(300);
 };
+/** The system's larger font: every text twice its size, the layout in the same pixels. */
+const doubleFont = (page, selector) =>
+  page.evaluate((all) => {
+    const sizes = [...document.querySelectorAll(all)].map((el) => [el, parseFloat(getComputedStyle(el).fontSize), parseFloat(getComputedStyle(el).lineHeight)]);
+    for (const [el, size, line] of sizes) {
+      el.style.fontSize = `${size * 2}px`;
+      if (line) el.style.lineHeight = `${line * 2}px`;
+    }
+  }, selector);
 const picture = (page, name) => (images ? page.screenshot({ path: path.join(images, `${name}.png`) }) : undefined);
 const between = (from, to, steps = 12) => Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps);
 const drag = async (page, ys, stepMs, sheet) => {
@@ -84,14 +93,7 @@ const drag = async (page, ys, stepMs, sheet) => {
 }
 {
   const page = await open('foods/new', { width: 320, height: 568 });
-  // The system's larger font: every text twice its size, the layout in the same pixels.
-  await page.evaluate(() => {
-    const sizes = [...document.querySelectorAll('#root *')].map((el) => [el, parseFloat(getComputedStyle(el).fontSize), parseFloat(getComputedStyle(el).lineHeight)]);
-    for (const [el, size, line] of sizes) {
-      el.style.fontSize = `${size * 2}px`;
-      if (line) el.style.lineHeight = `${line * 2}px`;
-    }
-  });
+  await doubleFont(page, '#root *');
   const input = page.getByRole('textbox').last();
   await type(page, input, 260);
   const f = await box(input);
@@ -213,6 +215,178 @@ for (const [width, height] of [[700, 480], [1000, 420], [700, 1200]]) {
   check(`Entry screen on ${width} x ${height}: the top of the content is in reach`, above >= 0, seen);
   // The drawing of the window it fits in does not change.
   if (height === 1200) check(`Entry screen on ${width} x ${height}: the content is centered`, Math.abs(above - seen.left) <= 2, seen);
+  await page.context().close();
+}
+
+// --- A long question with a larger font on a small phone, upright and on its side (RNF-USAB-005, DIV-2584): the text
+// scrolls and the actions stay in view. 180 x 320 is the browser's zoom at 200% on the same phone.
+for (const [width, height, font] of [[360, 640, 2], [640, 360, 2], [180, 320, 1], [360, 640, 1]]) {
+  const page = await open('diary/add?meal=afternoon_snack', { width, height });
+  await page.getByText('Favoritos', { exact: true }).first().click();
+  const choose = (name) => page.getByRole('button', { name: `Escolher ${name}` }).first().click();
+  await choose('Iogurte natural integral');
+  await choose('Granola');
+  await page.getByLabel('Buscar alimento ou receita').fill('curry');
+  await choose('Frango ao curry com arroz');
+  await page.getByText('Escolhidos (3)').click();
+  await page.getByRole('button', { name: 'Registrar 3 itens' }).click();
+  const dialog = page.locator('.mfp-dialog');
+  await dialog.waitFor();
+  const started = await page.evaluate(() => document.activeElement.textContent);
+  if (font === 2) await doubleFont(page, '.mfp-dialog, .mfp-dialog *');
+  await page.waitForTimeout(100);
+  await picture(page, `dialog-${width}x${height}-${font}`);
+  const buttons = await Promise.all((await dialog.getByRole('button').all()).map(box));
+  const reach = async (end) => {
+    await dialog.evaluate((el, last) => (el.scrollTop = last ? el.scrollHeight : 0), end);
+    await page.waitForTimeout(50);
+    return { title: await box(dialog.locator('.mfp-dialog__title')), body: await box(dialog.locator('.mfp-dialog__body')), actions: await box(dialog.locator('.mfp-dialog__actions')) };
+  };
+  const [whole, top, bottom] = [await box(dialog), await reach(false), await reach(true)];
+  const ok = whole.top >= 0 && whole.bottom <= height && buttons.length === 2 && buttons.every((b) => b.top >= 0 && b.bottom <= height) && top.title.top >= 0 && bottom.body.bottom <= bottom.actions.top;
+  check(`Dialog on ${width} x ${height}, text at ${font * 100}%: the actions are in view and all the text is in reach`, ok, { whole, buttons, top, bottom });
+  await picture(page, `dialog-${width}x${height}-${font}-end`);
+  // By the keyboard alone: the list of items, which scrolls inside the dialog, is one stop before "Cancelar".
+  await dialog.getByRole('button', { name: 'Cancelar' }).focus();
+  await page.keyboard.press('Shift+Tab');
+  const list = dialog.getByRole('list');
+  const focused = await list.evaluate((el) => el === document.activeElement);
+  for (let i = 0; i < 20; i += 1) {
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(40);
+  }
+  await page.waitForTimeout(300);
+  const hidden = await list.evaluate((el) => Math.round(el.scrollHeight - el.clientHeight - el.scrollTop));
+  const [end, row] = [await box(list), await box(dialog.locator('.mfp-dialog__actions'))];
+  check(`Dialog on ${width} x ${height}, text at ${font * 100}%: the keyboard alone reaches the end of the list`, started === 'Cancelar' && focused && hidden <= 1 && end.bottom <= row.top, { started, focused, hidden, end, row });
+  await picture(page, `dialog-${width}x${height}-${font}-list`);
+  await page.context().close();
+}
+
+// --- A question with a field (the password that confirms deleting the account): in focus, it stays above the actions,
+// also with the on-screen keyboard open (review of PR 1068).
+for (const [width, height, font, keyboard] of [[360, 640, 2, 0], [360, 640, 2, 300], [640, 360, 1, 0], [360, 640, 1, 300]]) {
+  const page = await open('family/members/m-marina1?session=with-password', { width, height });
+  const press = async (name) => {
+    await page.getByText(name, { exact: true }).last().click();
+    await page.waitForTimeout(500);
+  };
+  await press('Tornar administrador');
+  await press('Tornar administrador');
+  await page.getByRole('button', { name: 'Voltar para Família' }).or(page.getByRole('link', { name: 'Voltar para Família' })).first().click();
+  await page.waitForTimeout(500);
+  await page.getByText('Guilherme (você)').last().click();
+  await page.waitForTimeout(500);
+  // The service asks for the password again when the sign-in is not recent.
+  await page.evaluate(() => sessionStorage.setItem('mfp.dev-fake.old-sign-in', '1'));
+  await press('Excluir conta');
+  await press('Excluir minha conta');
+  const dialog = page.locator('.mfp-dialog');
+  await dialog.locator('input').waitFor();
+  if (font === 2) await doubleFont(page, '.mfp-dialog, .mfp-dialog *');
+  await page.evaluate(() => document.activeElement.blur());
+  await dialog.evaluate((el) => (el.scrollTop = 0));
+  await page.waitForTimeout(100);
+  if (keyboard) await type(page, dialog.locator('input'), keyboard);
+  else await dialog.locator('input').focus();
+  await page.waitForTimeout(300);
+  const visible = height - keyboard;
+  const [whole, field, actions] = [await box(dialog), await box(dialog.locator('input')), await box(dialog.locator('.mfp-dialog__actions'))];
+  const flows = await dialog.evaluate((el) => el.hasAttribute('data-actions-flow'));
+  check(`Dialog with a field on ${width} x ${height}, text at ${font * 100}%, ${visible} px left: the field in focus is not covered`, whole.top >= 0 && whole.bottom <= visible && field.top >= whole.top && field.bottom <= Math.min(actions.top, visible), { whole, field, actions, flows });
+  await picture(page, `dialog-field-${width}x${height}-${font}-${keyboard}`);
+  const seen = [];
+  for (const button of await dialog.locator('.mfp-dialog__actions button').all()) {
+    // Leaving the field closes the phone's keyboard, so with it open the buttons are measured as they are.
+    if (!keyboard) await button.focus();
+    await page.waitForTimeout(100);
+    seen.push(await box(button));
+  }
+  check(`Dialog with a field on ${width} x ${height}, text at ${font * 100}%, ${visible} px left: the actions are in reach`, seen.length > 1 && seen.every((b) => b.top >= 0 && b.bottom <= visible), seen);
+  await page.context().close();
+}
+
+// --- Four actions, one under the other, in a low screen: they leave room for the question (review of PR 1068).
+for (const [width, height, font] of [[640, 360, 2], [320, 320, 1], [320, 256, 1], [360, 640, 1]]) {
+  const page = await open('tasks', { width: 360, height: 640 });
+  await page.locator('.mfp-task-item__text', { hasText: 'Levar o lixo' }).first().click();
+  await page.waitForTimeout(400);
+  await page.getByText('Excluir', { exact: true }).first().click();
+  const dialog = page.locator('.mfp-dialog');
+  await dialog.waitFor();
+  await page.setViewportSize({ width, height });
+  if (font === 2) await doubleFont(page, '.mfp-dialog, .mfp-dialog *');
+  await page.waitForTimeout(100);
+  await dialog.evaluate((el) => (el.scrollTop = 0));
+  await page.waitForTimeout(50);
+  const [whole, title, actions] = [await box(dialog), await box(dialog.locator('.mfp-dialog__title')), await box(dialog.locator('.mfp-dialog__actions'))];
+  const seen = [];
+  for (const button of await dialog.getByRole('button').all()) {
+    await button.focus();
+    await page.waitForTimeout(100);
+    seen.push(await box(button));
+  }
+  const room = Math.min(actions.top, whole.bottom) - whole.top;
+  check(`Dialog with four actions on ${width} x ${height}, text at ${font * 100}%: half of it is for the question and each action is in reach`, seen.length === 4 && title.top >= whole.top && room * 2 >= Math.min(whole.bottom - whole.top, actions.top - whole.top) && seen.every((b) => b.top >= 0 && b.bottom <= height), { whole, title, actions, room, seen });
+  await picture(page, `dialog-four-${width}x${height}-${font}`);
+  await page.context().close();
+}
+
+// --- The workout with a larger font, during the rest (RNF-USAB-005, DIV-2585): the names of the columns do not run over
+// each other, and every button of the rest and every field of the sets is inside the screen.
+for (const [width, height, font] of [[360, 640, 2], [320, 568, 2], [320, 568, 1], [360, 640, 1]]) {
+  const page = await open('workouts/session?state=descanso', { width, height });
+  if (font === 2) await doubleFont(page, '#root *');
+  await page.waitForTimeout(200);
+  const seen = await page.evaluate((screen) => {
+    // The text itself, not its cell: a name wider than its column overflows the cell.
+    const text = (el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const r = range.getBoundingClientRect();
+      return { left: Math.round(r.left), right: Math.round(r.right) };
+    };
+    const names = [...document.querySelector('.mfp-set-table__head').children].filter((el) => !el.querySelector('.mfp-visually-hidden')).map(text);
+    const controls = [...document.querySelectorAll('.mfp-rest-timer button, .mfp-set-table button, .mfp-set-table input')].map((el) => [el.getAttribute('aria-label') ?? el.textContent, el.getBoundingClientRect()]);
+    return { names, count: controls.length, out: controls.filter(([, r]) => r.left < 0 || r.right > screen + 0.5).map(([name]) => name) };
+  }, width);
+  const apart = seen.names.every((r, i) => r.right <= width && (i === 0 || r.left >= seen.names[i - 1].right));
+  check(`Workout on ${width} x ${height}, text at ${font * 100}%: the names of the columns are apart and the controls are inside the screen`, seen.names.length === 3 && apart && seen.count > 5 && seen.out.length === 0, seen);
+  await picture(page, `workout-rest-${width}-${font}`);
+  await page.context().close();
+}
+
+// --- The unit at the end of a field ("kcal", "min") with a larger font: whole, and what is typed does not run over it.
+for (const [route, font] of [['foods/new', 2], ['recipes/new', 2], ['foods/new', 1], ['recipes/new', 1]]) {
+  const page = await open(route, { width: 360, height: 640 });
+  if (font === 2) await doubleFont(page, '#root *');
+  await page.waitForTimeout(100);
+  const units = await page.locator('.mfp-field__unit').evaluateAll((all) =>
+    all.map((unit) => {
+      const input = unit.parentElement.querySelector('input');
+      const [field, range] = [input.getBoundingClientRect(), document.createRange()];
+      range.selectNodeContents(unit);
+      const text = range.getBoundingClientRect();
+      return { unit: unit.textContent, gap: Math.round(text.left - (field.right - parseFloat(getComputedStyle(input).paddingRight))), end: Math.round(field.right - text.right) };
+    }),
+  );
+  check(`Units of the fields of ${route}, text at ${font * 100}%: whole and apart from the value`, units.length > 0 && units.every((u) => u.gap >= 4 && u.end >= 0), units);
+  await page.context().close();
+}
+
+// The narrow field beside the measure: the value typed is read whole.
+for (const [width, font] of [[320, 2], [360, 2], [320, 1], [360, 1]]) {
+  const page = await open('foods/alimento-pao-de-queijo-da-vo/measures', { width, height: 640 });
+  if (font === 2) await doubleFont(page, '#root *');
+  const field = page.locator('.mfp-nutri-qty .mfp-field--unit input');
+  await field.fill('250');
+  const seen = await field.evaluate((input) => {
+    const style = getComputedStyle(input);
+    const text = document.createElement('canvas').getContext('2d');
+    text.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    return { room: input.getBoundingClientRect().width - 2 * parseFloat(style.borderLeftWidth) - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), value: Math.ceil(text.measureText(input.value).width), beside: Math.abs(input.getBoundingClientRect().top - input.closest('.mfp-nutri-qty').querySelector('select').getBoundingClientRect().top) < 4 };
+  });
+  check(`"Equivale a" on ${width}, text at ${font * 100}%: "250" is read whole`, seen.room >= seen.value && (font === 2 || seen.beside), seen);
   await page.context().close();
 }
 

@@ -34,6 +34,15 @@ name: "cadastrar um alimento da família"
     when:
       true: ${typeof LIQUIDO !== 'undefined'}
     commands:
+      # No iPhone o gesto que fecha o teclado às vezes rola mais e deixa a unidade atrás do cabeçalho, onde o toque se perde.
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - scrollUntilVisible:
+                element: "Nome"
+                direction: UP
+            - waitForAnimationToEnd
       - scrollUntilVisible:
           element: "Líquido \\(mL\\)"
           direction: DOWN

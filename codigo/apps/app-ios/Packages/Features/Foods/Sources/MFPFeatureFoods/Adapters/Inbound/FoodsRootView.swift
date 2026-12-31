@@ -1,6 +1,9 @@
 import MFPDesignSystem
 import SwiftUI
 
+/// The family's shopping list drawn over a section; it receives how to go back to it. The app gives it, from the menu module.
+public typealias ShoppingListScreen = @MainActor (_ onBack: @escaping () -> Void) -> AnyView
+
 /// Root of Food → Alimentos: the catalog with the section selector, and the detail, form, measures and allergens
 /// stacked over it. `onDepthChange` tells the app when it leaves the root (the TabBar hides on detail screens,
 /// RN-APP-NAV-006).
@@ -8,6 +11,8 @@ public struct FoodsRootView: View {
     let useCases: FoodsUseCases
     let changes: FoodsChanges
     let sectionNav: AnyView?
+    /// The shopping list over this section, with how to come back (RF-ALI-COMPRAS-008); nil hides its icon.
+    let shoppingList: ShoppingListScreen?
     let onDepthChange: (Bool) -> Void
     /// The form or the reader another section opened (Cadastrar alimento and Código de barras from a recipe) closed: the food
     /// registered or found, or nil when cancelled.
@@ -19,9 +24,9 @@ public struct FoodsRootView: View {
     @State private var models = FoodsScreenModels()
     @State private var snackbar = MfpSnackbarCenter()
 
-    public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil, shoppingList: ShoppingListScreen? = nil,
                 onDepthChange: @escaping (Bool) -> Void = { _ in }, onCreateDone: ((String?) -> Void)? = nil) {
-        self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+        self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.shoppingList = shoppingList; self.onDepthChange = onDepthChange
         self.onCreateDone = onCreateDone
         flow.asked = onCreateDone != nil
         _flow = State(initialValue: flow)
@@ -46,7 +51,9 @@ public struct FoodsRootView: View {
         switch flow.screen {
         case nil:
             FoodsListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) }, onCreate: { flow.push(.create(barcode: nil)) },
-                          onBarcode: { flow.push(.barcode) })
+                          onBarcode: { flow.push(.barcode) }, onList: shoppingList.map { _ in { flow.push(.shopping) } })
+        case .shopping:
+            shoppingList?({ flow.pop() })
         default:
             FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow, onCreateDone: onCreateDone.map { done in
                 { id in

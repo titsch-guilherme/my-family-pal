@@ -15,11 +15,13 @@ struct FoodsListView: View {
     let onOpen: (String) -> Void
     let onCreate: () -> Void
     var onBarcode: () -> Void = {}
+    /// The shopping list (RF-ALI-COMPRAS-008).
+    var onList: (() -> Void)?
 
     var body: some View {
         let s = model.state.value
         let canEdit = s?.context.canEdit == true
-        FoodsPage(title: T.foodsTitle, large: true, sectionNav: sectionNav,
+        FoodsPage(title: T.foodsTitle, large: true, onList: onList, sectionNav: sectionNav,
                   fab: canEdit && s?.emptyFamily == false ? (T.nutritionAdd, onCreate) : nil, snackbar: snackbar) {
             if case .failed = model.state {
                 FoodsLoadError { Task { await model.retry() } }
