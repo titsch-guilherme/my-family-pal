@@ -322,8 +322,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "76039cb795",
-      "comparado_em": "2026-12-31T13:15:07"
+      "sha": "b8e0004d3e",
+      "comparado_em": "2026-12-31T13:36:36"
     },
     {
       "arquivo": "and-nav-ordem-salva-compact-nativo.png",
@@ -345,8 +345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:53:48"
+      "sha": "b8e0004d3e",
+      "comparado_em": "2026-12-31T13:36:38"
     },
     {
       "arquivo": "and-nav-personalizar-compact-nativo.png",
@@ -368,8 +368,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "76039cb795",
-      "comparado_em": "2026-12-31T13:15:09"
+      "sha": "b8e0004d3e",
+      "comparado_em": "2026-12-31T13:36:39"
     },
     {
       "arquivo": "and-nav-rail-medium-nativo.png",
