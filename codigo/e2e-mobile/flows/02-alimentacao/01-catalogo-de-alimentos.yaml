@@ -423,10 +423,6 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Biscoito de aveia"
-- runFlow:
-    when:
-      platform: iOS
-    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Por porção do rótulo"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
@@ -541,10 +537,6 @@ onFlowComplete:
     env:
       CAMPO: "Nome"
 - inputText: "Granola da casa"
-- runFlow:
-    when:
-      platform: iOS
-    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Por porção do rótulo"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml

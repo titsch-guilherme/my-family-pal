@@ -160,9 +160,8 @@ onFlowComplete:
           timeout: 20000
       - waitForAnimationToEnd
 
-# No iPhone o arrasto parte do nome do segundo exercício, em qualquer tamanho de tela, e vai até o alto: ele fica em
-# primeiro. A linha só se solta depois de tocar e segurar 0,4 s, e o gesto do Maestro não para no começo: por isso vai
-# bem devagar, como na jornada 47 no Android.
+# No iPhone a tela tem as mesmas alturas: com ela no começo, as alças ficam a 43% (primeira linha) e 52% (segunda), medidas
+# na captura desta jornada, no iPhone de 402 × 874 pontos.
 - runFlow:
     when:
       platform: iOS
@@ -170,10 +169,7 @@ onFlowComplete:
       - runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
       - copyTextFrom: "Cerca de .*·.5 exercícios.*"
       - evalScript: ${output.antesDeArrastar = maestro.copiedText}
-      - swipe:
-          from: "Prancha"
-          direction: UP
-          duration: 30000
+      - swipe: { start: "6%, 52%", end: "6%, 42%", duration: 1200 }
       - extendedWaitUntil:
           visible:
             text: "Supino reto com barra"
@@ -187,10 +183,7 @@ onFlowComplete:
           timeout: 8000
           optional: true
       - waitForAnimationToEnd
-      - swipe:
-          from: "Supino reto com barra"
-          direction: UP
-          duration: 30000
+      - swipe: { start: "6%, 52%", end: "6%, 42%", duration: 1200 }
       - extendedWaitUntil:
           visible:
             text: "Prancha"

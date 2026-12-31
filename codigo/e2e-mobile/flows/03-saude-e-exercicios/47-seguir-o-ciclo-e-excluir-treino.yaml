@@ -155,19 +155,14 @@ onFlowComplete:
           text: "hoje"
           index: 1
       - takeScreenshot: ${PLAT}-e2e-03-47-ciclo-reordenado
-# No iPhone o arrasto é pela alça de seis pontos, à esquerda da linha. A alça não tem nome, mas fica dentro da linha da
-# folga: o gesto começa na ponta esquerda dela, em qualquer tamanho de tela, e sobe até passar do Dia 1.
+# No iPhone o arrasto é pela alça de seis pontos, à esquerda da linha. A alça não tem nome: com a tela no começo, a do
+# Dia 2 fica a 68% da altura e a do Dia 1 a 58% (medidas na captura desta jornada, no iPhone de 402 × 874 pontos).
 - runFlow:
     when:
       platform: iOS
     commands:
       - runFlow: ../../subflows/saude-voltar-ao-comeco.yaml
-      - swipe:
-          from:
-            text: "Folga, Folga sugerida entre treinos.*"
-            point: "4%,50%"
-          direction: UP
-          duration: 1500
+      - swipe: { start: "8%, 68%", end: "8%, 56%", duration: 1200 }
       - runFlow:
           file: ../../subflows/plano-reler-ate-ver.yaml
           env:

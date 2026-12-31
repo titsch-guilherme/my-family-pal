@@ -97,10 +97,6 @@ onFlowComplete:
     timeout: 5000
 - tapOn: "Valor de partida, cm"
 - inputText: "95"
-- runFlow:
-    when:
-      platform: iOS
-    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Alvo, cm"
 - inputText: "86"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -201,10 +197,6 @@ onFlowComplete:
       - longPressOn: "Peitoral, mm"
       - tapOn: "(Selecionar [Tt]udo|Select All)"
 - inputText: "12,0"
-- runFlow:
-    when:
-      platform: iOS
-    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Abdominal, mm"
 - inputText: "22,5"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -304,10 +296,6 @@ onFlowComplete:
 - tapOn: "Continuar"
 - tapOn: "Peitoral, mm"
 - inputText: "10"
-- runFlow:
-    when:
-      platform: iOS
-    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Abdominal, mm"
 - inputText: "20"
 - scrollUntilVisible:
@@ -371,10 +359,6 @@ onFlowComplete:
 - tapOn: "Continuar"
 - tapOn: "Peitoral, mm"
 - inputText: "10"
-- runFlow:
-    when:
-      platform: iOS
-    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Abdominal, mm"
 - inputText: "20"
 - scrollUntilVisible:
@@ -572,10 +556,6 @@ onFlowComplete:
 - assertVisible: ".*a gordura estimada não é calculada para menores de 18 anos.*"
 - tapOn: "Peitoral, mm"
 - inputText: "8"
-- runFlow:
-    when:
-      platform: iOS
-    file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Abdominal, mm"
 - inputText: "8"
 # No iPhone a Coxa fica atrás do teclado: fecha antes de tocar nela.
