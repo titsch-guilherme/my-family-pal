@@ -219,7 +219,7 @@ const notificationsData = stack('svc-notificacoes-data', 'data', 'servico-notifi
 const plannerData = stack('svc-tarefas-e-calendario-data', 'data', 'servico-tarefas-e-calendario', 'personal', (id) =>
   new TarefasECalendarioDataStack(app, id, config, data.key, { env }),
 );
-stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'personal', (id) =>
+const planner = stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'personal', (id) =>
   new TarefasECalendarioStack(app, id, config, {
     env,
     key: data.key,
@@ -235,7 +235,7 @@ stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'pe
     alarms: observability.alarms,
   }),
 );
-stack('svc-notificacoes', 'service', 'servico-notificacoes', 'personal', (id) =>
+const notifications = stack('svc-notificacoes', 'service', 'servico-notificacoes', 'personal', (id) =>
   new NotificacoesStack(app, id, config, {
     env,
     key: data.key,
@@ -249,6 +249,9 @@ stack('svc-notificacoes', 'service', 'servico-notificacoes', 'personal', (id) =>
     alarms: observability.alarms,
   }),
 );
+
+// The planner asks for a reminder only once: whoever listens has to be there first.
+planner.addStackDependency(notifications);
 
 // Assistant (module 04), where the environment has it.
 const agent = config.assistant

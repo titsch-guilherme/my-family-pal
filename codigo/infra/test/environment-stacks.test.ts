@@ -478,6 +478,20 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     ]);
   });
 
+  it('svc-notificacoes: the intake gets every event it handles, and no other', () => {
+    const source = readFileSync(join(INFRA, '../servicos/servicos-cqrs/servico-notificacoes/command-side/src/application/intake.ts'), 'utf8');
+    const handled = [...source.matchAll(/case '(\w+\.\w+)':/g)].map(([, name]) => `mfp.${name}.`).sort();
+    const rules = ofType(services.find((s) => s.name === `mfp-${env}-svc-notificacoes`)!, 'AWS::Events::Rule').filter(([, r]) => /-intake(-family)?$/.test(String(r.Properties?.['Name'])));
+    const asked = rules.flatMap(([, r]) => (r.Properties?.['EventPattern'] as { 'detail-type': { prefix: string }[] })['detail-type'].map(({ prefix }) => prefix));
+    expect(rules).toHaveLength(2);
+    expect(asked.filter((prefix) => !prefix.startsWith('direct.')).sort()).toEqual(handled);
+  });
+
+  it('svc-notificacoes is there before the planner asks it for a reminder', () => {
+    const { artifacts } = JSON.parse(readFileSync(join(outdirs.find((dir) => dir.includes(`-${env}-`))!, 'manifest.json'), 'utf8')) as { artifacts: Record<string, { dependencies?: string[] }> };
+    expect(artifacts[`mfp-${env}-svc-tarefas-e-calendario`]?.dependencies).toContain(`mfp-${env}-svc-notificacoes`);
+  });
+
   it('svc-notificacoes: only the intake makes schedules, in the group of the service, and they reach only the deliveries', () => {
     const stack = services.find((s) => s.name === `mfp-${env}-svc-notificacoes`)!;
     const schedules = statements(stack).filter((s) => actions(s).some((a) => a.startsWith('scheduler:') || a === 'iam:PassRole'));

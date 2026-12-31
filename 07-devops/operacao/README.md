@@ -121,7 +121,7 @@ O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alim
 
 3. Confira que `GetTaskBoard` responde 200 para um membro de uma família antiga. Repetir o reenvio é seguro: o projetor ignora evento mais velho do que o que já tem.
 
-**Prazo em `prod`:** o arquivo do barramento guarda 30 dias. Os eventos de 2026-12-13 começam a sair por volta de 2027-01-12, então o primeiro deploy deste serviço em `prod` precisa acontecer antes. Depois disso, seria preciso uma carga própria a partir do serviço de identidade.
+**Prazo:** o arquivo do barramento guarda 30 dias em `dev` e 365 em `prod` (`messaging-stack.ts`). Depois disso, seria preciso uma carga própria a partir do serviço de identidade. Quando o `servico-notificacoes` entrar, faça também os dois reenvios da [ficha dele](../../04-componentes/servicos-cqrs/servico-notificacoes/README.md).
 
 ### 3.6 Ligar a cópia imutável da trilha do backoffice num ambiente
 

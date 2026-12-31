@@ -26,8 +26,9 @@ Publicar `ReminderScheduled` com um id estável, a hora em UTC, os membros que r
 
 ## Depois do primeiro deploy
 
-1. **Famílias que já existem.** O serviço só conhece os membros que chegaram por evento. Em `codigo/infra`: `node scripts/replay-to-subscriber.ts --profile mfp-<env> --env <env> --rule mfp-<env>-notificacoes-intake-family` (DEC-190). O arquivo do barramento guarda 30 dias em dev e 365 em prod. Pode repetir sem risco.
-2. **Envio pelo FCM.** No projeto do Firebase, criar um pool de identidade com um provedor AWS para a conta do ambiente, que aceite só a role da função `delivery` (`mfp-<env>-svc-notificacoes-DeliveryServiceRole…`), e uma conta de serviço que só possa enviar mensagens. Depois preencher `push` em `codigo/infra/envs/<env>.ts`. Nenhum desses valores é segredo. Para o iPhone falta também a chave do APNs no Firebase.
+1. **Famílias que já existem.** O serviço só conhece os membros que chegaram por evento. Em `codigo/infra`: `node scripts/replay-to-subscriber.ts --profile mfp-<env> --env <env> --rule mfp-<env>-notificacoes-intake-family` (DEC-190). O arquivo do barramento guarda 30 dias em dev e 365 em prod. Pode repetir sem risco: evento mais velho do que o já guardado não muda nada, e um fim de sessão antigo só retira aparelhos registrados antes dele.
+2. **Tarefas e eventos com lembrete que já existem.** Depois do primeiro reenvio, faça outro para a regra `mfp-<env>-tarefas-e-calendario-reminders-family`. Ele refaz os pedidos de lembrete de cada família; sem ele, um item antigo só é lembrado depois que alguém mexer nele.
+3. **Envio pelo FCM.** No projeto do Firebase, criar um pool de identidade com um provedor AWS para a conta do ambiente, que aceite só a role da função `delivery` (`mfp-<env>-svc-notificacoes-DeliveryServiceRole…`), e uma conta de serviço que só possa enviar mensagens. Depois preencher `push` em `codigo/infra/envs/<env>.ts`. Nenhum desses valores é segredo. Para o iPhone falta também a chave do APNs no Firebase.
 
 ## Operação
 

@@ -41,7 +41,7 @@ export interface NotificacoesStackProps extends StackProps {
 /** Route slug and event type prefix of the service (`/api/notifications/...`, `mfp.notifications.*`). */
 export const SLUG = 'notifications';
 const REMINDER_EVENTS = ['ReminderScheduled', 'ReminderCancelled'];
-/** Who has an account in each family, and the accounts that ended. */
+/** Who has an account in each family, and the accounts blocked, signed out by an operator or deleted. */
 const FAMILY_EVENTS = [
   'MemberJoined',
   'MemberLeft',
@@ -51,6 +51,11 @@ const FAMILY_EVENTS = [
   'DependentConvertedToAdult',
   'FamilyDeleted',
   'UserAccountDeleted',
+  'UserBlocked',
+  'UserUnblocked',
+  'FamilyBlocked',
+  'FamilyUnblocked',
+  'UserSessionsEnded',
 ];
 /** Seconds to send one reminder to every device of the family. */
 const WORKER_TIMEOUT = 30;
