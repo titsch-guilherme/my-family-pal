@@ -507,7 +507,8 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
                 // A product nobody has is registered by its label, as an ingredient (RN-ALI-ALIMENTO-024).
                 val label = barcode != null && ingredientFor != null
                 val form = FoodForm(barcode = barcode.orEmpty(), basis = if (label) FormBasis.PerServing else FormBasis.Per100)
-                return@launch run { _state.value = Load.Ready(Content(context, null, form, form, byIngredients = ingredientFor != IngredientFor.CompositeFood)) }
+                // Who read the code has the label at hand, and a food made of ingredients keeps no code (RN-ALI-ALIMENTO-024).
+                return@launch run { _state.value = Load.Ready(Content(context, null, form, form, byIngredients = ingredientFor != IngredientFor.CompositeFood && !label)) }
             }
             when (val r = useCases.food(context, foodId)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)

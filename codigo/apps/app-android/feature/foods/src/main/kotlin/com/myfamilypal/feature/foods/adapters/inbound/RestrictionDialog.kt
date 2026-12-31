@@ -35,7 +35,10 @@ internal object RestrictionFormat {
     /** "Contém leite: atenção à intolerância à lactose de Guilherme", "Não combina com a dieta vegana de Marina". */
     fun reasons(res: Resources, avoids: DietaryRestrictions, conflict: RestrictionConflict, memberName: String): List<String> =
         conflict.allergens.map { res.getString(R.string.nutrition_restriction_warning, FoodsFormat.lower(FoodsFormat.allergenName(it)), restrictionOf(avoids, it), memberName) } +
-            listOfNotNull(conflict.diet?.let { res.getString(R.string.diary_diet_warning, FoodsFormat.lower(FoodsFormat.dietName(it)), memberName) })
+            listOfNotNull(
+                conflict.diet?.let { res.getString(R.string.diary_diet_warning, FoodsFormat.lower(FoodsFormat.dietName(it)), memberName) },
+                if (conflict.gone) res.getString(R.string.diary_restrictions_unchecked_title, memberName) else null,
+            )
 }
 
 /**
@@ -50,8 +53,11 @@ internal fun RestrictionDialog(warning: RestrictionWarning, memberName: String, 
         val only = conflicts.single()
         MfpDialog(
             title = RestrictionFormat.reasons(res, warning.avoids, only, memberName).joinToString(". "),
-            body = only.allergens.takeIf { it.isNotEmpty() }
-                ?.let { stringResource(R.string.add_food_restriction_confirm, only.name, FoodsFormat.lower(FoodsFormat.joinNames(it.map(FoodsFormat::allergenName)))) },
+            body = when {
+                only.gone -> stringResource(R.string.diary_dish_gone_confirm, only.name)
+                only.allergens.isEmpty() -> stringResource(R.string.add_food_restriction_confirm_diet)
+                else -> stringResource(R.string.add_food_restriction_confirm, only.name, FoodsFormat.lower(FoodsFormat.joinNames(only.allergens.map(FoodsFormat::allergenName))))
+            },
             confirm = stringResource(R.string.nutrition_log),
             dismiss = stringResource(R.string.common_cancel),
             onConfirm = onConfirm,

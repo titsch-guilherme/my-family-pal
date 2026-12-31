@@ -51,6 +51,21 @@ fun Modifier.mfpKeepInView(focused: Boolean): Modifier {
     return bringIntoViewRequester(requester).onSizeChanged { height = it.height }
 }
 
+/**
+ * Scrolls to the block when it appears and at each [attempt] that keeps it: a refusal at the top of a form scrolled down
+ * would go unseen (DIV-1163).
+ */
+@Composable
+fun Modifier.mfpShowAtEach(attempt: Int): Modifier {
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(requester, attempt) {
+        // Once it has a place in the page.
+        withFrameNanos { }
+        requester.bringIntoView()
+    }
+    return bringIntoViewRequester(requester)
+}
+
 /** RN-APP-TELA-003: how a panel over the main action (the rest of the workout) shows with the keyboard open. */
 enum class MfpFooterPanel { Full, OneLine, Hidden }
 

@@ -53,9 +53,6 @@ import com.myfamilypal.feature.foods.domain.RecipeHit
 
 private const val SERVING = "serving"
 
-/** The most the service takes, as kept (CMD-LogPlannedMeal): the suggestion of a food with almost no calories may pass it. */
-private const val MAX_QUANTITY = 10_000.0
-
 /** One item "Registrar tudo" sends: [servings] when it is not the planned portion, or what was eaten instead. */
 data class PlannedRecord(
     /** What is eaten, planned or in its place: its allergens and diets are read before logging (RN-ALI-DIARIO-012). */
@@ -101,9 +98,10 @@ private data class Line(
     /** Whether it is no longer what the menu brought (RN-APP-TELA-006). */
     val touched get() = swap != null || !checked || amount != plan.portion || changes.isNotEmpty()
     private val changes get() = start?.let { dish?.settled?.changesFrom(it) }.orEmpty()
-    val valid get() = if (swap != null) amount != null && amount <= MAX_QUANTITY else DiaryRules.validServings(amount)
+    /** The suggestion of a food with almost no calories may pass the limit. */
+    val valid get() = if (swap != null) amount != null && amount <= DiaryFormat.MAX_QUANTITY else DiaryRules.validServings(amount)
 
-    fun typed(text: String) = copy(quantity = text, amount = DiaryFormat.parseQuantity(text)?.let { FoodUnits.storedQuantity(it, measureId) })
+    fun typed(text: String) = copy(quantity = text, amount = DiaryFormat.parseQuantity(text, measureId))
 
     /** The same amount in the units in use now: the account's choice may arrive with the sheet open. */
     fun inCurrentUnits() = if (amount == null) this else copy(quantity = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(amount, measureId)))
@@ -236,7 +234,7 @@ private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChang
             value = line.quantity,
             onValueChange = { text -> onChange { it.typed(text) } },
             kind = MfpFieldKind.Decimal,
-            error = if (tried && !line.valid) stringResource(if (swap != null) R.string.add_food_quantity_invalid else R.string.diary_servings_invalid) else null,
+            error = if (tried && !line.valid) stringResource(if (swap != null) DiaryFormat.quantityError(line.quantity) else R.string.diary_servings_invalid) else null,
             modifier = short,
         )
     }, wide = { rest ->

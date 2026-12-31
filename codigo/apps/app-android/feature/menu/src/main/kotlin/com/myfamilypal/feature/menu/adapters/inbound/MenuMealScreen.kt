@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
@@ -119,6 +120,12 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
         val allergens = MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor).filterIsInstance<MenuRules.Conflict.Allergen>()
         conflictTexts(allergens, s.context).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
+        if (s.unread.isNotEmpty()) {
+            MfpBanner(
+                MenuFormat.unreadText(res, s.unread), tone = MfpTone.Warning, icon = MenuIcons.Warning,
+                actions = { MfpButton(stringResource(R.string.common_retry), vm::retryRestrictions, style = MfpButtonStyle.Text, busy = s.readingRestrictions) },
+            )
+        }
         PeopleChips(s.context.copy(members = s.people), s.member.memberId, vm::select)
         // Another person starts over: what was being typed, or announced, was about the one before.
         key(s.member.memberId) {
@@ -176,11 +183,12 @@ private fun ConfirmDish(c: MenuMealViewModel.Confirm, meal: Meal, context: MenuC
     val res = LocalContext.current.resources
     val reasons = listOfNotNull(
         c.otherMeals?.let { stringResource(R.string.menu_incompatible_meal, it.joinToString(", ") { m -> MenuFormat.mealInText(res, m) }, MenuFormat.mealInText(res, meal)) },
-    ) + conflictTexts(c.conflicts, context)
+    ) + conflictTexts(c.conflicts, context) + listOfNotNull(c.unread.takeIf { it.isNotEmpty() }?.let { MenuFormat.unreadText(res, it) })
     MfpDialog(
         title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, meal)),
         // Each reason is a sentence: the catalog ends some with a period and some without it.
-        body = reasons.joinToString(" ") { if (it.endsWith(".")) it else "$it." },
+        // Without the family's list there is nobody to name, and the question goes alone.
+        body = reasons.takeIf { it.isNotEmpty() }?.joinToString(" ") { if (it.endsWith(".")) it else "$it." },
         confirm = stringResource(R.string.menu_use_anyway),
         dismiss = stringResource(R.string.common_cancel),
         onConfirm = vm::confirmPick,

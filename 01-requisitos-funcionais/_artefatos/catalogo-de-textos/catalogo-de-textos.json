@@ -6621,6 +6621,19 @@
         "web:foods"
       ]
     },
+    "addFood.recipeSubtitleOne": {
+      "en-US": "Family recipe · makes 1 serving · contains {allergen}: mind {member}'s {restriction}",
+      "pt-BR": "Receita da família · rende 1 porção · contém {allergen}: atenção à {restriction} de {member}",
+      "parametros": [
+        "allergen",
+        "restriction",
+        "member"
+      ],
+      "destinos": [
+        "android:foods"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-74)."
+    },
     "addFood.restrictionConfirm": {
       "en-US": "{name} is marked as containing {allergen}. The warning doesn't stop you: log it anyway?",
       "pt-BR": "{name} está marcado com {allergen}. O aviso não impede: registrar mesmo assim?",
@@ -6633,6 +6646,14 @@
         "ios:foods",
         "web:foods"
       ]
+    },
+    "addFood.restrictionConfirmDiet": {
+      "en-US": "The warning doesn't stop you: log it anyway?",
+      "pt-BR": "O aviso não impede: registrar mesmo assim?",
+      "destinos": [
+        "android:foods"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-71)."
     },
     "addFood.restrictionListTitle": {
       "en-US": "Check {count} items",
@@ -9360,6 +9381,28 @@
         "web:menu"
       ]
     },
+    "menu.restrictionsUnread": {
+      "en-US": "We couldn't read {member}'s restrictions.",
+      "pt-BR": "Não foi possível ler as restrições de {member}.",
+      "parametros": [
+        "member"
+      ],
+      "destinos": [
+        "android:menu"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
+    },
+    "menu.restrictionsUnreadMany": {
+      "en-US": "We couldn't read the restrictions of {members}.",
+      "pt-BR": "Não foi possível ler as restrições de {members}.",
+      "parametros": [
+        "members"
+      ],
+      "destinos": [
+        "android:menu"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
+    },
     "menu.draftBanner": {
       "en-US": "Draft. Adjust anything you want and approve it so the family sees it as the week's menu.",
       "pt-BR": "Rascunho. Ajuste o que quiser e aprove para a família ver como cardápio da semana.",
@@ -10632,6 +10675,37 @@
         "web:recipes"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "addFood.quantityTooLarge": {
+      "en-US": "Enter a smaller quantity.",
+      "pt-BR": "Informe uma quantidade menor.",
+      "destinos": [
+        "android:foods",
+        "android:recipes"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-72)."
+    },
+    "diary.restrictionsUncheckedTitle": {
+      "en-US": "We couldn't check {member}'s restrictions",
+      "pt-BR": "Não foi possível conferir as restrições de {member}",
+      "parametros": [
+        "member"
+      ],
+      "destinos": [
+        "android:foods"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
+    },
+    "diary.dishGoneConfirm": {
+      "en-US": "{dish} is no longer in the catalog. The warning doesn't stop you: log it anyway?",
+      "pt-BR": "{dish} não está mais no catálogo. O aviso não impede: registrar mesmo assim?",
+      "parametros": [
+        "dish"
+      ],
+      "destinos": [
+        "android:foods"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
     },
     "nutrition.unmarkFavorite": {
       "en-US": "Remove from favorites",

@@ -479,7 +479,7 @@ private fun HowMuchScreen(
     val chosenMeasureId = measureId.ifEmpty { initialMeasure }
     val measure = measures.firstOrNull { it.measureId == chosenMeasureId }
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
-    val q = if (quantity == initialText && measureId.isEmpty()) item.quantity else DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, chosenMeasureId.ifEmpty { item.measureId ?: item.measureName }) }
+    val q = if (quantity == initialText && measureId.isEmpty()) item.quantity else DiaryFormat.parseQuantity(quantity, chosenMeasureId.ifEmpty { item.measureId ?: item.measureName })
     val unitValues = if (food != null && measure != null) Chosen.scale(food.per100, measure.baseAmount / 100) else recipe?.perServing ?: item.unitValues
     // The ingredients follow the quantity, with what the person changed (RN-ALI-DIARIO-022).
     val start = remember(recipe, food) { recipe?.let { Dish.of(it) } ?: Dish.of(food?.composition) }
@@ -518,7 +518,9 @@ private fun HowMuchScreen(
     val note = when {
         recipeConflict != null -> {
             val name = FoodsFormat.lower(FoodsFormat.allergenName(recipeConflict))
-            stringResource(R.string.add_food_recipe_subtitle, item.servings.toString(), name, RestrictionFormat.restrictionOf(avoids, recipeConflict), memberName)
+            val restriction = RestrictionFormat.restrictionOf(avoids, recipeConflict)
+            if (item.servings == 1) stringResource(R.string.add_food_recipe_subtitle_one, name, restriction, memberName)
+            else stringResource(R.string.add_food_recipe_subtitle, item.servings.toString(), name, restriction, memberName)
         }
         else -> food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, f.brand.takeIf { f.branded }, f.barcode?.takeIf { f.branded }?.let { stringResource(R.string.foods_barcode_line, it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
     }
@@ -608,7 +610,7 @@ private fun HowMuchScreen(
                 onValueChange = { quantity = it },
                 modifier = short,
                 kind = MfpFieldKind.Decimal,
-                error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
+                error = if (q == null) stringResource(DiaryFormat.quantityError(quantity)) else null,
             )
         }, wide = { rest ->
             PickerField(measureLabel, chosenOption, options, onPick = { if (measures.isNotEmpty()) measureId = it }, rest)

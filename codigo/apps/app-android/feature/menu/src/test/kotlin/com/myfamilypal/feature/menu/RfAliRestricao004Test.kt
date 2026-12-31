@@ -202,28 +202,82 @@ class RfAliRestricao004Test : MenuScreenTest() {
     fun `(RF-ALI-RESTRICAO-004) C04 a restrição que não pôde ser lida nem de novo pergunta pelo que a lista de agora diz (DIV-2582)`() {
         val s = swappingAfterFailure(again = true)
         s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Leite.", substring = true)
-        s.absent("Guilherme.", substring = true)
+        s.exists("Leite. Não foi possível ler as restrições de Guilherme.", substring = true)
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
     }
 
     @Test
-    fun `(RF-ALI-RESTRICAO-004) C04 sem ler as de todos, a pergunta não nomeia só quem foi lido (DIV-2582)`() {
+    fun `(RF-ALI-RESTRICAO-004) C06 Trocar a receita sem ler as restrições de alguém - avisa de quem foi lido e diz quem não foi`() {
+        val s = screens(notReading("marina").withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme.", substring = true)
+        s.exists("Vegetariana. Não foi possível ler as restrições de Marina.", substring = true)
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C06 Trocar a receita sem ler as restrições de alguém - pergunta também sem conflito com quem foi lido`() {
+        val s = screens(notReading("lia").withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Salada de grão-de-bico")
+        s.exists("Usar “Salada de grão-de-bico” no jantar?")
+        s.click("Cancelar")
+        s.exists("Omelete de legumes")
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C06 sem a lista da família, a troca também pergunta`() {
         val world = MenuWorld { real ->
             object : MenuGateway by real {
-                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
-                    if (memberId == "marina") MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
+                override suspend fun getContext() = real.getContext().map { it?.copy(members = emptyList()) }
             }
         }
         val s = screens(world.withDraft())
         s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
         s.click("Trocar a receita")
+        s.clickLast("Salada de grão-de-bico")
+        s.exists("Usar “Salada de grão-de-bico” no jantar?")
+        s.click("Usar mesmo assim")
+        s.exists("Salada de grão-de-bico")
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C05 Restrições de alguém não lidas na página da refeição - diz de quem, mantém os outros avisos e tenta de novo`() {
+        var fails = true
+        val s = screens(notReading("lia") { fails }.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.exists("Não foi possível ler as restrições de Lia.")
+        s.click("Trocar a receita")
         s.clickLast("Frango ao curry com arroz")
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Leite.", substring = true)
-        s.exists("Vegetariana.", substring = true)
-        s.absent("de Guilherme", substring = true)
-        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+        s.click("Usar mesmo assim")
+        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme.")
+        s.exists("Não foi possível ler as restrições de Lia.")
+        s.click("Tentar de novo")
+        s.exists("Não foi possível ler as restrições de Lia.")
+        fails = false
+        s.click("Tentar de novo")
+        s.absent("Não foi possível ler as restrições", substring = true)
+        // The dish swapped in, not saved yet, stays.
+        s.exists("Frango ao curry com arroz")
+        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme.")
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C05 Restrições de várias pessoas não lidas - o aviso junta os nomes`() {
+        val s = screens(notReading("marina", "lia").withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.exists("Não foi possível ler as restrições de Marina e Lia.")
+    }
+
+    private fun notReading(vararg members: String, fails: () -> Boolean = { true }) = MenuWorld { real ->
+        object : MenuGateway by real {
+            override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
+                if (memberId in members && fails()) MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
+        }
     }
 
     @Test

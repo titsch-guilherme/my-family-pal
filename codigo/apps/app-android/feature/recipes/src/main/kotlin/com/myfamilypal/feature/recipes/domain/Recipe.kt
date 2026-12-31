@@ -212,6 +212,11 @@ object RecipeRules {
 
     fun parseQuantity(text: String): Double? {
         val n = typedNumber(text).toDoubleOrNull() ?: return null
-        return if (n > 0 && n <= 10000) round2(n) else null
+        return if (n > 0 && n <= MAX_QUANTITY) round2(n) else null
     }
+
+    /** Past the limit, which "a greater number" would not solve. */
+    fun isTooMuch(text: String): Boolean = (typedNumber(text).toDoubleOrNull() ?: 0.0) > MAX_QUANTITY
+
+    private const val MAX_QUANTITY = 10_000.0
 }
