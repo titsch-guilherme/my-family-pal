@@ -1583,8 +1583,8 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                 + f'<span class="barra"><i style="width:{c["aderencia"] * 100:.0f}%"></i><em style="left:{ader["limiar"] * 100:.0f}%"></em></span>'
                 f'<span class="muted">estrutura {c["ssim"]:.0%} · layout {c.get("layout", 0):.0%} · cor {c["cor"]:.0%} · <a href="{esc(rr.rel_link(c["prototipo"], saida_dir))}?state={esc(c.get("estado", ""))}&amp;size={esc(c.get("tamanho", ""))}">protótipo</a></span></div>'
                 + (f'<div class="regs">Divergências localizadas: ' + "".join(f'<span class="reg {esc(g["tipo"].replace(" ", "-"))}">{esc(g["tipo"])} · {g["area"]:.0%} da tela · a {g["y"]:.0%} do topo</span>' for g in c["regioes"]) + '</div>' if c.get("regioes") else '')
-                + f'<div class="trio-imgs">{fig(f"{pasta_de(c, design_rel)}/{c["prototipo_img"]}", "Protótipo (05-design)")}'
-                f'{fig(href(c), "Implementação")}{fig(f"{pasta_de(c, design_rel)}/{c["diff_img"]}", "Diferenças (azul: a mais · laranja: faltando · roxo: fundo de outro tom)")}</div></div>')
+                + f'<div class="trio-imgs">{fig(pasta_de(c, design_rel) + "/" + c["prototipo_img"], "Protótipo (05-design)")}'
+                f'{fig(href(c), "Implementação")}{fig(pasta_de(c, design_rel) + "/" + c["diff_img"], "Diferenças (azul: a mais · laranja: faltando · roxo: fundo de outro tom)")}</div></div>')
     chaves = [c["chave"] for c in d["rfs"][0]["checks"]] if d["rfs"] else []
     rot_curto = {"requisito": "Requisito", "specs": "Specs", "registro": "Registro", "criterios": "Critérios",
                  "status_teste": "Status", "base": "Base", "execucao": "Testes", "visual": "Capturas", "design": "Design"}
@@ -1596,6 +1596,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
            f'<code>{PASTA}/README.md</code> · ADR-0043.</p></div>']
     tot_t = {"passou": sum(s["passou"] for s in d["suites"]), "falhou": sum(s["falhou"] for s in d["suites"]),
              "pulou": sum(s["pulou"] for s in d["suites"])}
+    por_plat = {p: sum(1 for c in d["capturas"] if c["plataforma"] == p) for p in ROTULO_PLAT}
     out.append('<div class="kpis">'
                f'<div class="kpi"><b>{res["completos"]}/{res["total"]}</b><span>RFs com desenvolvimento completo</span></div>'
                + (f'<div class="kpi"><b>{res["adiados"]}</b><span>RFs adiados com decisão registrada</span></div>' if res.get("adiados") else '') +
@@ -1605,7 +1606,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                f'<div class="kpi"><b>{tot_t["passou"]}</b><span>testes passaram ({tot_t["falhou"]} falharam, {tot_t["pulou"]} pulados) em {len(d["suites"])} suítes</span></div>'
                f'<div class="kpi"><b>{n_ok_d}/{len(ader["comparacoes"])}</b><span>capturas aprovadas contra o protótipo: aderência ≥ {ader["limiar"]:.0%} e sem divergência localizada (média {media_d:.0%})'
                + (f'; {n_exc_d} aceita(s) por exceção' if n_exc_d else '') + '</span></div>'
-               f'<div class="kpi"><b>{len(d["capturas"])}</b><span>capturas e vídeos ({", ".join(f"{ROTULO_PLAT[p]} {sum(1 for c in d["capturas"] if c["plataforma"] == p)}" for p in ROTULO_PLAT)})</span></div>'
+               f'<div class="kpi"><b>{len(d["capturas"])}</b><span>capturas e vídeos ({", ".join(f"{ROTULO_PLAT[p]} {por_plat[p]}" for p in ROTULO_PLAT)})</span></div>'
                '</div>')
     out.append('<nav class="tabs"><button class="on" data-aba="matriz">Visão geral</button><button data-aba="rfs">RFs e histórias</button>'
                '<button data-aba="galeria-aba">Capturas e vídeos</button><button data-aba="design">Design × implementação</button><button data-aba="testes">Execuções de teste</button>'
@@ -1807,7 +1808,8 @@ def atualizar_readme(mod: str, d: dict, html_p: str) -> None:
               f"Gerado por `auditoria_dev.py auditar {mod}` (não edite à mão). Processo e critérios: [`{PASTA}`](../README.md).", "",
               "| Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |", "|---|---|---|---|---|---|"]
     for h in sorted(hist, key=lambda x: x["data"], reverse=True):
-        linhas.append(f"| {h['data']} | `{h['sha']}` | {h['completos']}/{h['total']}{f" (+{h['adiados']} adiado)" if h.get('adiados') else ''} | {h['cenarios_ok']}/{h['cenarios']} | {h['capturas']} | "
+        adiados = f" (+{h['adiados']} adiado)" if h.get("adiados") else ""
+        linhas.append(f"| {h['data']} | `{h['sha']}` | {h['completos']}/{h['total']}{adiados} | {h['cenarios_ok']}/{h['cenarios']} | {h['capturas']} | "
                       f"[{h['relatorio']}]({h['relatorio']}) |")
     linhas += ["", "Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), "
                "`historico.json`. As imagens ficam em `my-family-pal-screenshots/` (DEC-602) e o XML de testes em `_local/`, tudo fora do git (ADR-0043).", ""]
