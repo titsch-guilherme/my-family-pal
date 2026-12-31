@@ -471,6 +471,22 @@ else
     await page.context().close();
   }
 
+// Nothing of the landing leaves the page: 320 px is the 200% zoom, and the text alone may be twice its size (RNF-USAB-005).
+if (await fetch(landing).then((r) => r.ok, () => false))
+  for (const [route, width, font] of [['pt-br/', 320, 1], ['pt-br/', 360, 2], ['pt-br/', 840, 2], ['pt-br/', 1024, 2], ['pt-br/privacy/', 320, 1], ['pt-br/privacy/', 390, 2]]) {
+    const page = await open(new URL(route, landing).href, { width, height: 800 });
+    await page.locator('.mfp-site-footer').waitFor();
+    if (font === 2) {
+      await doubleFont(page, 'body, body *');
+      await page.setViewportSize({ width: width + 1, height: 800 });
+      await page.setViewportSize({ width, height: 800 });
+    }
+    // The emulated phone widens its page to what overflows, so the width asked for is the one to compare with.
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    check(`Landing ${route} on ${width}, text at ${font * 100}%: nothing leaves the page`, wide <= width, wide);
+    await page.context().close();
+  }
+
 // A track that scrolls and is not navigation: the option chosen comes into view (RNF-USAB-005).
 {
   const page = await open('goals', { width: 360, height: 800 });
