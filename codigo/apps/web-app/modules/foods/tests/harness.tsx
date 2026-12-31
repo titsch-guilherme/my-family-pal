@@ -9,6 +9,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { vi } from 'vitest';
 import { createFakeFoodsGateway, createFakeFoodsState, type FakeFood, type FakeFoodsState, type FakePersona } from '../src/adapters/outbound/fake-foods-gateway.ts';
+import { forgetFoodDraft } from '../src/adapters/inbound/ui/food-draft.ts';
 import { FoodsDependenciesProvider } from '../src/di/foods-dependencies.tsx';
 import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import type { FoodsGateway } from '../src/domain/foods-gateway.ts';
@@ -26,7 +27,8 @@ export interface Harness {
   readonly client: QueryClient;
 }
 
-export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway>; readonly now?: () => Date; readonly staleTime?: number } = {}): Promise<Harness> {
+export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway>; readonly now?: () => Date; readonly staleTime?: number; /** What was left in a form of this page. */ readonly keepDrafts?: boolean } = {}): Promise<Harness> {
+  if (!options.keepDrafts) forgetFoodDraft();
   const state = options.state ?? createFakeFoodsState(options.persona);
   const fake = { ...createFakeFoodsGateway(state), ...options.gateway } as FoodsGateway;
   const calls = Object.fromEntries(Object.entries(fake).map(([k, fn]) => [k, vi.fn(fn as (...a: unknown[]) => unknown)])) as Harness['calls'];

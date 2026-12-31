@@ -5,7 +5,7 @@ import { BackIcon } from './icons.tsx';
 import { t } from './texts.ts';
 
 /** Large TopBar of the food screens: overline "Alimentação" (or another given), optional back link and actions (prototype Alimentos). */
-export function FoodBar(props: { readonly title: ReactNode; readonly back?: string; readonly navigation?: ReactNode; readonly actions?: ReactNode; readonly overline?: string }) {
+export function FoodBar(props: { readonly title: ReactNode; readonly back?: string; /** Runs before `back` leaves. */ readonly onBack?: () => void; readonly navigation?: ReactNode; readonly actions?: ReactNode; readonly overline?: string }) {
   return (
     <TopBar
       large
@@ -14,7 +14,7 @@ export function FoodBar(props: { readonly title: ReactNode; readonly back?: stri
       actions={props.actions}
       navigation={
         props.back ? (
-          <Link to={props.back} className={iconButtonClass('outline')} aria-label={t.common.back}>
+          <Link to={props.back} onClick={props.onBack} className={iconButtonClass('outline')} aria-label={t.common.back}>
             <BackIcon />
           </Link>
         ) : (

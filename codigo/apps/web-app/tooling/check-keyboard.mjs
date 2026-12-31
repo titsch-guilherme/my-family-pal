@@ -487,6 +487,29 @@ if (await fetch(landing).then((r) => r.ok, () => false))
     await page.context().close();
   }
 
+// The answer of the link of the waiting list does not push the page (RNF-LANDING-DESEMP-001, DIV-543), and the skip link
+// stays out of the page until it has the focus, also in large text.
+if (await fetch(landing).then((r) => r.ok, () => false)) {
+  const page = await open(new URL('pt-br/', landing).href, { width: 390, height: 664 });
+  await page.addInitScript(() => {
+    globalThis.shifted = 0;
+    new PerformanceObserver((list) => list.getEntries().forEach((e) => (globalThis.shifted += e.hadRecentInput ? 0 : e.value))).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto(new URL('pt-br/waitlist/confirm/', landing).href);
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.waitForTimeout(500);
+  const shifted = await page.evaluate(() => globalThis.shifted);
+  check('Landing pt-br/waitlist/confirm/ on 390: the answer moves the page by 0.1 at most', shifted <= 0.1, shifted);
+  await doubleFont(page, 'body, body *');
+  const skip = page.locator('.mfp-site-header__skip');
+  const bottom = () => skip.evaluate((el) => el.getBoundingClientRect().bottom);
+  const hidden = await bottom();
+  await skip.focus();
+  const focused = await bottom();
+  check('Landing, text at 200%: the skip link shows only with the focus', hidden <= 0 && focused > 0, { hidden, focused });
+  await page.context().close();
+}
+
 // A track that scrolls and is not navigation: the option chosen comes into view (RNF-USAB-005).
 {
   const page = await open('goals', { width: 360, height: 800 });

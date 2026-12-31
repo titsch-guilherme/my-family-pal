@@ -3,7 +3,7 @@
 // chosen and measured in two steps, as in a recipe (Receitas, `ingrediente`).
 
 import { ActionDock, Banner, Button, Checkbox, Field, IconButton, ListItem, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
-import { useId, useState, type ComponentProps } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentProps } from 'react';
 import { useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import {
@@ -20,6 +20,8 @@ import {
 } from '../../../domain/food.ts';
 import { quantityText } from './diary/diary-format.ts';
 import { commandErrorText } from './error-text.ts';
+import { SaveError } from './SaveError.tsx';
+import { forgetFoodDraft, keepFoodDraft, loadFoodDraft } from './food-draft.ts';
 import { FoodBar } from './FoodBar.tsx';
 import { FoodPicker } from './FoodPicker.tsx';
 import { useFoodUnits } from './food-units.ts';
@@ -61,11 +63,13 @@ export function CompositeFoodForm(props: {
   readonly editing: FoodDetail | undefined;
   readonly done: (foodId: string) => string;
   readonly replace: boolean;
+  /** Where what is filled in is kept (`food-draft.ts`). */
+  readonly draftKey: string;
   /** Registers the product of a barcode nobody has, without leaving this form. */
   readonly registerByCode: ComponentProps<typeof FoodPicker>['registerByCode'];
   readonly onBasis: (basis: FoodForm['basis'], typed: { readonly name: string; readonly category: string }) => void;
 }) {
-  const { context, editing } = props;
+  const { context, editing, draftKey } = props;
   useFoodUnits();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
@@ -73,13 +77,19 @@ export function CompositeFoodForm(props: {
   const action = useFoodAction();
   const formId = useId();
   const [picking, setPicking] = useState(false);
-  const [name, setName] = useState(editing?.name ?? props.name);
-  const [category, setCategory] = useState(editing?.category ?? props.category);
-  const [servingName, setServingName] = useState(editing?.composition?.servingName ?? '');
-  const [makes, setMakes] = useState(String(editing?.composition?.servings ?? 1));
-  const [ingredients, setIngredients] = useState<readonly FoodIngredient[]>(editing?.composition?.ingredients ?? []);
-  const [groups, setGroups] = useState<readonly MenuMealGroup[]>([]);
+  const [kept] = useState(() => loadFoodDraft(draftKey)?.composite);
+  const [name, setName] = useState(kept?.name ?? editing?.name ?? props.name);
+  const [category, setCategory] = useState(kept?.category ?? editing?.category ?? props.category);
+  const [servingName, setServingName] = useState(kept?.servingName ?? editing?.composition?.servingName ?? '');
+  const [makes, setMakes] = useState(kept?.makes ?? String(editing?.composition?.servings ?? 1));
+  const [ingredients, setIngredients] = useState<readonly FoodIngredient[]>(kept?.ingredients ?? editing?.composition?.ingredients ?? []);
+  const [groups, setGroups] = useState<readonly MenuMealGroup[]>(kept?.groups ?? []);
   const [submitted, setSubmitted] = useState(false);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current) keepFoodDraft(draftKey, { composite: { name, category, servingName, makes, ingredients, groups } });
+    opened.current = true;
+  }, [draftKey, name, category, servingName, makes, ingredients, groups]);
 
   if (picking) {
     return (
@@ -123,6 +133,7 @@ export function CompositeFoodForm(props: {
       return editing.foodId;
     });
     if (!saved) return;
+    forgetFoodDraft();
     snackbar({ text: t.foods.saved });
     void navigate(props.done(saved), { replace: props.replace });
   };
@@ -131,7 +142,7 @@ export function CompositeFoodForm(props: {
     <Screen
       centered
       gap={4}
-      topBar={<FoodBar title={props.title} back={props.back} />}
+      topBar={<FoodBar title={props.title} back={props.back} onBack={forgetFoodDraft} />}
       bodyAs="form"
       bodyProps={{
         id: formId,
@@ -149,7 +160,7 @@ export function CompositeFoodForm(props: {
       }
     >
       <div className="mfp-nutri-stack">
-        {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
+        {action.error ? <SaveError>{commandErrorText(action.error)}</SaveError> : null}
         <Field id={`${formId}-name`} label={t.nutrition.name} value={name} maxLength={80} error={submitted && !input.name ? t.foods.errorNameRequired : undefined} onChange={(e) => setName(e.target.value)} />
         <SelectField label={t.foods.category} value={category} onChange={(e) => setCategory(e.target.value)} options={[{ value: '', label: '' }, ...categoryOptions()]} />
         {editing ? null : <BasisControl value="ingredients" onChange={(value) => (value === 'ingredients' ? undefined : props.onBasis(value, { name, category }))} />}
