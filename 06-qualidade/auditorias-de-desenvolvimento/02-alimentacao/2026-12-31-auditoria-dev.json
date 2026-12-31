@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-31T14:41:49",
-  "sha": "ce9f731de6",
+  "gerado_em": "2026-12-31T14:46:50",
+  "sha": "043964e8d8",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -38486,6 +38486,14 @@
           "onde": "Local (Vitest e Chromium, nuvem)",
           "resultado": "passou",
           "evidencia": "[PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: foods 366, sem falha; a pergunta do aviso de dieta e o limite da quantidade (r37)"
+        },
+        {
+          "id": "E10",
+          "data": "2026-12-31",
+          "sha": "9e3fa1a7b3",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "[PR 1116](https://github.com/titsch-guilherme/my-family-pal/pull/1116); site e API de dev (entrega `be40f0c5ab`): jornada web `05-dieta-e-alergias` passou inteira; o aviso de dieta pergunta e deixa registrar"
         }
       ],
       "a_revalidar": null,
@@ -39475,6 +39483,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E9",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C07 Alimento que não combina com a dieta",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/02-alimentacao/05-dieta-e-alergias.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E10",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -39507,7 +39524,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "26/29 linhas critério × componente; sem linha no registro: C07 × servico-alimentacao (`auditoria_dev.py ligar`)"
+          "detalhe": "27/30 linhas critério × componente; sem linha no registro: C07 × servico-alimentacao (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -39543,7 +39560,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "17/39 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "18/39 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
         }
       ],
       "sem_linha": [
@@ -39720,14 +39737,6 @@
           "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Alimento que não combina com a dieta",
-          "motivo": "sem jornada"
-        },
-        {
-          "caso": "C07",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Alimento que não combina com a dieta",
           "motivo": "sem jornada"
         }
@@ -39960,7 +39969,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -41674,13 +41683,21 @@
         {
           "id": "E23",
           "data": "2026-12-31",
+          "sha": "9e3fa1a7b3",
+          "onde": "dev",
+          "resultado": "passou",
+          "evidencia": "[PR 1116](https://github.com/titsch-guilherme/my-family-pal/pull/1116); site e API de dev (entrega `be40f0c5ab`): jornada web `21-receita-em-uso` passou inteira; o prato sem receita nem ingrediente no catálogo pede confirmação e registra com os valores do cardápio"
+        },
+        {
+          "id": "E24",
+          "data": "2026-12-31",
           "sha": "339b12f8cc",
           "onde": "Local (swift test, macOS)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#1101; com letra de acessibilidade, quantidade e medida uma abaixo da outra (o mesmo caso da DIV-2477, do Android); pacote `Foods` do app-ios 341 de 341"
         },
         {
-          "id": "E24",
+          "id": "E25",
           "data": "2026-12-31",
           "sha": "339b12f8cc",
           "onde": "dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2)",
@@ -42296,7 +42313,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E23",
+              "execucao": "E24",
               "resultado": "passou"
             }
           ],
@@ -42390,7 +42407,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E23",
+              "execucao": "E24",
               "resultado": "passou"
             }
           ],
@@ -42460,7 +42477,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E23",
+              "execucao": "E24",
               "resultado": "passou"
             }
           ],
@@ -42530,7 +42547,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E23",
+              "execucao": "E24",
               "resultado": "passou"
             }
           ],
@@ -42584,7 +42601,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E23",
+              "execucao": "E24",
               "resultado": "passou"
             }
           ],
@@ -42654,7 +42671,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E23",
+              "execucao": "E24",
               "resultado": "passou"
             }
           ],
@@ -42681,7 +42698,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E23",
+              "execucao": "E24",
               "resultado": "passou"
             },
             {
@@ -42767,6 +42784,15 @@
               "onde": "Local (Vitest)",
               "execucao": "E22",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C08 Prato que saiu do catálogo",
+              "componente": "web",
+              "nivel": "E2E caixa preta (Playwright, contra dev)",
+              "teste": "`codigo/e2e-web/journeys/02-alimentacao/21-receita-em-uso.spec.mjs`",
+              "onde": "dev",
+              "execucao": "E23",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
@@ -42799,7 +42825,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "31/34 linhas critério × componente; sem linha no registro: C08 × servico-alimentacao (`auditoria_dev.py ligar`)"
+          "detalhe": "32/35 linhas critério × componente; sem linha no registro: C08 × servico-alimentacao (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -42835,7 +42861,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "28/46 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web, C04 E2E × and, C04 E2E × web…"
+          "detalhe": "29/46 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web, C04 E2E × and, C04 E2E × web…"
         }
       ],
       "sem_linha": [
@@ -42980,14 +43006,6 @@
           "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Prato que saiu do catálogo",
-          "motivo": "sem jornada"
-        },
-        {
-          "caso": "C08",
-          "camada": "e2e",
-          "abrev": "web",
-          "componente": "web-app",
           "titulo": "Prato que saiu do catálogo",
           "motivo": "sem jornada"
         }
@@ -43256,7 +43274,7 @@
               ],
               [
                 "web",
-                false
+                true
               ]
             ]
           }
@@ -52088,12 +52106,18 @@
           "evidencia": "[PR 1029](https://github.com/titsch-guilherme/my-family-pal/pull/1029): Menu 198, Foods 321 e Recipes 73, sem falha"
         }
       ],
-      "a_revalidar": null,
+      "a_revalidar": [
+        "app-android",
+        "app-ios",
+        "web-app"
+      ],
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [],
+      "avisos_registro": [
+        "a revalidar: Tela `alimentacao/Diario` aebc955c→db6d6e6a → critérios C01, C02, C03, C04, C05, C06, C07"
+      ],
       "testes": {
         "app-ios": [
           {
@@ -52789,8 +52813,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "ok",
-          "detalhe": "sem erros"
+          "status": "aviso",
+          "detalhe": "a revalidar: Tela `alimentacao/Diario` aebc955c→db6d6e6a → critérios C01, C02, C03, C04, C05, C06, C07"
         },
         {
           "chave": "criterios",
@@ -52807,8 +52831,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "ok",
-          "detalhe": "fechada"
+          "status": "falha",
+          "detalhe": "a revalidar: Tela `alimentacao/Diario` aebc955c→db6d6e6a"
         },
         {
           "chave": "execucao",
@@ -53282,6 +53306,14 @@
           "onde": "Local (Vitest, nuvem)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#1034; suíte `foods` do web-app 356 de 356, que inclui `rf-ali-diario-019`, com o aviso único de restrição (DIV-2472)"
+        },
+        {
+          "id": "E7",
+          "data": "2026-12-31",
+          "sha": "215739fcbe",
+          "onde": "Local (Vitest, nuvem)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#1103; suíte do serviço de alimentação, 505 de 505 na escrita, com `rf-ali-diario-019`; o contrato só ganhou campos opcionais de calorias rápidas"
         }
       ],
       "a_revalidar": null,
@@ -53931,7 +53963,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -53997,7 +54029,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54063,7 +54095,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54108,7 +54140,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54219,7 +54251,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54285,7 +54317,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54375,7 +54407,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54461,7 +54493,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54527,7 +54559,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54572,7 +54604,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -54617,7 +54649,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -55384,6 +55416,844 @@
               [
                 "web",
                 true
+              ]
+            ]
+          }
+        }
+      ],
+      "veredito": "parcial"
+    },
+    {
+      "id": "RF-ALI-DIARIO-020",
+      "titulo": "Alterar os valores de um registro de calorias rápidas",
+      "capacidade": "diario-alimentar",
+      "componentes": [
+        "servico-alimentacao",
+        "app-android",
+        "app-ios",
+        "web-app"
+      ],
+      "plataformas_ui": [
+        "and",
+        "ios",
+        "web"
+      ],
+      "telas": [
+        "Diario"
+      ],
+      "specs": [
+        {
+          "componente": "servico-alimentacao",
+          "caminho": "11-especificacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-020/servico-alimentacao.md",
+          "status": "implementada",
+          "prontidao": "pronta"
+        },
+        {
+          "componente": "app-android",
+          "caminho": "11-especificacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-020/app-android.md",
+          "status": "a fazer",
+          "prontidao": "pronta"
+        },
+        {
+          "componente": "app-ios",
+          "caminho": "11-especificacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-020/app-ios.md",
+          "status": "a fazer",
+          "prontidao": "pronta"
+        },
+        {
+          "componente": "web-app",
+          "caminho": "11-especificacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-020/web-app.md",
+          "status": "a fazer",
+          "prontidao": "pronta"
+        }
+      ],
+      "registro": "06-qualidade/validacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-020.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-31",
+          "sha": "215739fcbe",
+          "onde": "Local (Vitest, nuvem)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
+      "a_revalidar": null,
+      "base_adiada": {},
+      "adiamentos": [],
+      "criterios_adiados": {},
+      "erros_registro": [],
+      "avisos_registro": [],
+      "testes": {},
+      "capturas": [],
+      "design": [],
+      "cenarios": [
+        {
+          "id": "C01",
+          "titulo": "Mudar só as calorias",
+          "linhas": [
+            {
+              "criterio": "C01 Mudar só as calorias",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
+          "capturas": []
+        },
+        {
+          "id": "C02",
+          "titulo": "Mudar só um macro",
+          "linhas": [
+            {
+              "criterio": "C02 Mudar só um macro",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
+          "capturas": []
+        },
+        {
+          "id": "C03",
+          "titulo": "Preencher ou apagar um macro",
+          "linhas": [
+            {
+              "criterio": "C03 Preencher ou apagar um macro",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
+          "capturas": []
+        },
+        {
+          "id": "C04",
+          "titulo": "Mudar a descrição",
+          "linhas": [
+            {
+              "criterio": "C04 Mudar a descrição",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
+          "capturas": []
+        },
+        {
+          "id": "C05",
+          "titulo": "Macros acima das calorias",
+          "linhas": [
+            {
+              "criterio": "C05 Macros acima das calorias",
+              "componente": "ali",
+              "nivel": "N/A",
+              "teste": "N/A — a linha do aviso é da tela; o serviço grava o que foi digitado, o que o C02 confere",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
+          "capturas": []
+        },
+        {
+          "id": "C06",
+          "titulo": "Valor fora do limite ao alterar",
+          "linhas": [
+            {
+              "criterio": "C06 Valor fora do limite ao alterar",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-020.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
+          "capturas": []
+        }
+      ],
+      "checks": [
+        {
+          "chave": "requisito",
+          "rotulo": "Requisito pronto para desenvolvimento",
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
+        },
+        {
+          "chave": "specs",
+          "rotulo": "Specs implementadas em todos os componentes",
+          "status": "falha",
+          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+        },
+        {
+          "chave": "registro",
+          "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
+          "status": "ok",
+          "detalhe": "sem erros"
+        },
+        {
+          "chave": "criterios",
+          "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
+          "status": "aviso",
+          "detalhe": "6/24 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
+        },
+        {
+          "chave": "status_teste",
+          "rotulo": "Status de teste `automatizado` ou acima",
+          "status": "aviso",
+          "detalhe": "em andamento"
+        },
+        {
+          "chave": "base",
+          "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
+          "status": "ok",
+          "detalhe": "fechada"
+        },
+        {
+          "chave": "execucao",
+          "rotulo": "Testes que citam o RF executados e passando, em cada componente",
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+        },
+        {
+          "chave": "visual",
+          "rotulo": "Capturas de cada tela do RF em cada plataforma",
+          "status": "falha",
+          "detalhe": "0 captura(s); faltam: Diario (Android), Diario (iOS), Diario (Web)"
+        },
+        {
+          "chave": "design",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
+          "status": "falha",
+          "detalhe": "sem comparação (`comparar-design.cjs`)"
+        },
+        {
+          "chave": "casos",
+          "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
+          "status": "aviso",
+          "detalhe": "5/38 caso × componente com teste na camada; faltam: C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × and, C02 Unitário × ios…"
+        }
+      ],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Mudar só as calorias",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Mudar só as calorias",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Mudar só as calorias",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Mudar só um macro",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Mudar só um macro",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Mudar só um macro",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Preencher ou apagar um macro",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Preencher ou apagar um macro",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Preencher ou apagar um macro",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Mudar a descrição",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Mudar a descrição",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Mudar a descrição",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Macros acima das calorias",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Macros acima das calorias",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Macros acima das calorias",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Valor fora do limite ao alterar",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Valor fora do limite ao alterar",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Valor fora do limite ao alterar",
+          "componente": "web-app"
+        }
+      ],
+      "adiamento": null,
+      "casos_faltas": [
+        {
+          "caso": "C01",
+          "camada": "screenshot",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Mudar só as calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C01",
+          "camada": "screenshot",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Mudar só as calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C01",
+          "camada": "screenshot",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Mudar só as calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C01",
+          "camada": "e2e",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Mudar só as calorias",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C01",
+          "camada": "e2e",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Mudar só as calorias",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C01",
+          "camada": "e2e",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Mudar só as calorias",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C02",
+          "camada": "unitário",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Mudar só um macro",
+          "motivo": ""
+        },
+        {
+          "caso": "C02",
+          "camada": "unitário",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Mudar só um macro",
+          "motivo": ""
+        },
+        {
+          "caso": "C02",
+          "camada": "unitário",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Mudar só um macro",
+          "motivo": ""
+        },
+        {
+          "caso": "C02",
+          "camada": "e2e",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Mudar só um macro",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C02",
+          "camada": "e2e",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Mudar só um macro",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C02",
+          "camada": "e2e",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Mudar só um macro",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C03",
+          "camada": "unitário",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Preencher ou apagar um macro",
+          "motivo": ""
+        },
+        {
+          "caso": "C03",
+          "camada": "unitário",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Preencher ou apagar um macro",
+          "motivo": ""
+        },
+        {
+          "caso": "C03",
+          "camada": "unitário",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Preencher ou apagar um macro",
+          "motivo": ""
+        },
+        {
+          "caso": "C03",
+          "camada": "e2e",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Preencher ou apagar um macro",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C03",
+          "camada": "e2e",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Preencher ou apagar um macro",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C03",
+          "camada": "e2e",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Preencher ou apagar um macro",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C04",
+          "camada": "e2e",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Mudar a descrição",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C04",
+          "camada": "e2e",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Mudar a descrição",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C04",
+          "camada": "e2e",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Mudar a descrição",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C05",
+          "camada": "unitário",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Macros acima das calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C05",
+          "camada": "unitário",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Macros acima das calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C05",
+          "camada": "unitário",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Macros acima das calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C05",
+          "camada": "screenshot",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Macros acima das calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C05",
+          "camada": "screenshot",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Macros acima das calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C05",
+          "camada": "screenshot",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Macros acima das calorias",
+          "motivo": ""
+        },
+        {
+          "caso": "C06",
+          "camada": "unitário",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Valor fora do limite ao alterar",
+          "motivo": ""
+        },
+        {
+          "caso": "C06",
+          "camada": "unitário",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Valor fora do limite ao alterar",
+          "motivo": ""
+        },
+        {
+          "caso": "C06",
+          "camada": "unitário",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Valor fora do limite ao alterar",
+          "motivo": ""
+        },
+        {
+          "caso": "C06",
+          "camada": "e2e",
+          "abrev": "and",
+          "componente": "app-android",
+          "titulo": "Valor fora do limite ao alterar",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C06",
+          "camada": "e2e",
+          "abrev": "ios",
+          "componente": "app-ios",
+          "titulo": "Valor fora do limite ao alterar",
+          "motivo": "sem jornada"
+        },
+        {
+          "caso": "C06",
+          "camada": "e2e",
+          "abrev": "web",
+          "componente": "web-app",
+          "titulo": "Valor fora do limite ao alterar",
+          "motivo": "sem jornada"
+        }
+      ],
+      "casos_tabela": [
+        {
+          "caso": "C01",
+          "titulo": "Mudar só as calorias",
+          "camadas": {
+            "unitário": [
+              [
+                "ali",
+                true
+              ]
+            ],
+            "screenshot": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ],
+            "e2e": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "caso": "C02",
+          "titulo": "Mudar só um macro",
+          "camadas": {
+            "unitário": [
+              [
+                "ali",
+                true
+              ],
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ],
+            "e2e": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "caso": "C03",
+          "titulo": "Preencher ou apagar um macro",
+          "camadas": {
+            "unitário": [
+              [
+                "ali",
+                true
+              ],
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ],
+            "e2e": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "caso": "C04",
+          "titulo": "Mudar a descrição",
+          "camadas": {
+            "unitário": [
+              [
+                "ali",
+                true
+              ]
+            ],
+            "e2e": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "caso": "C05",
+          "titulo": "Macros acima das calorias",
+          "camadas": {
+            "unitário": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ],
+            "screenshot": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "caso": "C06",
+          "titulo": "Valor fora do limite ao alterar",
+          "camadas": {
+            "unitário": [
+              [
+                "ali",
+                true
+              ],
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
+              ]
+            ],
+            "e2e": [
+              [
+                "and",
+                false
+              ],
+              [
+                "ios",
+                false
+              ],
+              [
+                "web",
+                false
               ]
             ]
           }
@@ -79263,7 +80133,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `alimentacao/Cardapio` 75abd7f9→24b56826 → critérios C01, C02, C03, C04"
+        "a revalidar: Tela `alimentacao/Cardapio` 75abd7f9→24b56826; Tela `alimentacao/Diario` aebc955c→db6d6e6a → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "app-ios": [
@@ -80055,7 +80925,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `alimentacao/Cardapio` 75abd7f9→24b56826 → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: Tela `alimentacao/Cardapio` 75abd7f9→24b56826; Tela `alimentacao/Diario` aebc955c→db6d6e6a → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -80073,7 +80943,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `alimentacao/Cardapio` 75abd7f9→24b56826"
+          "detalhe": "a revalidar: Tela `alimentacao/Cardapio` 75abd7f9→24b56826; Tela `alimentacao/Diario` aebc955c→db6d6e6a"
         },
         {
           "chave": "execucao",
@@ -80254,17 +81124,17 @@
     "preferencias-e-restricoes"
   ],
   "resumo": {
-    "total": 99,
+    "total": 100,
     "completos": 0,
     "adiados": 0,
-    "parciais": 99,
+    "parciais": 100,
     "nao_iniciados": 0,
-    "cenarios": 393,
+    "cenarios": 399,
     "cenarios_ok": 389,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
-        "ok": 99,
+        "ok": 100,
         "aviso": 0,
         "falha": 0,
         "na": 0,
@@ -80274,14 +81144,14 @@
         "rotulo": "Specs implementadas em todos os componentes",
         "ok": 7,
         "aviso": 72,
-        "falha": 20,
+        "falha": 21,
         "na": 0,
         "adiado": 0
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
         "ok": 88,
-        "aviso": 11,
+        "aviso": 12,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -80289,7 +81159,7 @@
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
         "ok": 96,
-        "aviso": 3,
+        "aviso": 4,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -80297,7 +81167,7 @@
       "status_teste": {
         "rotulo": "Status de teste `automatizado` ou acima",
         "ok": 1,
-        "aviso": 98,
+        "aviso": 99,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -80306,7 +81176,7 @@
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
         "ok": 17,
         "aviso": 71,
-        "falha": 11,
+        "falha": 12,
         "na": 0,
         "adiado": 0
       },
@@ -80314,7 +81184,7 @@
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
         "ok": 0,
         "aviso": 94,
-        "falha": 5,
+        "falha": 6,
         "na": 0,
         "adiado": 0
       },
@@ -80322,7 +81192,7 @@
         "rotulo": "Capturas de cada tela do RF em cada plataforma",
         "ok": 92,
         "aviso": 1,
-        "falha": 0,
+        "falha": 1,
         "na": 6,
         "adiado": 0
       },
@@ -80330,14 +81200,14 @@
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
         "ok": 91,
         "aviso": 0,
-        "falha": 2,
+        "falha": 3,
         "na": 6,
         "adiado": 0
       },
       "casos": {
         "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
         "ok": 7,
-        "aviso": 92,
+        "aviso": 93,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -226809,8 +227679,8 @@
     {
       "id": "02/diario-alimentar",
       "completos": 0,
-      "total": 19,
-      "faltam": 392
+      "total": 20,
+      "faltam": 455
     },
     {
       "id": "02/cardapio-semanal",
