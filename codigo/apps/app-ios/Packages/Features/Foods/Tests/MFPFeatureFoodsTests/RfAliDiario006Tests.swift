@@ -171,6 +171,31 @@ import Testing
         #expect(await log.askToLogAll())
     }
 
+    @Test("[RF-ALI-DIARIO-006] C07 escolha da medida aberta e fechada enquanto as leituras chegam - não registra sem novo toque") func measuresOpenedMeanwhile() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let ctx = try #require(m.day).context
+        let banana = try #require(try await m.useCases.search(ctx, text: "banana", category: nil).items.first)
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [try #require(m.d.plannedMeals.first { $0.meal == .dinner })])
+        // The planned recipe has only servings: there is nothing to choose.
+        log.openMeasures(0)
+        #expect(log.picking == nil)
+        await log.pickFood(0, banana)
+        try #require(log.lines[0].swap?.kind == .food)
+        let before = await w.state().entries.count
+        await w.gateway.holdReads(of: "guilherme")
+        let asked = Task { await log.askToLogAll() }
+        while await w.gateway.waitingReads(of: "guilherme") == 0 { await Task.yield() }
+        log.openMeasures(0)
+        #expect(log.picking == 0)
+        log.picking = nil
+        #expect(!log.checking)
+        await w.gateway.answerReads(of: "guilherme")
+        #expect(await asked.value == false)
+        #expect(log.warning == nil)
+        #expect(await w.state().entries.count == before)
+    }
+
     @Test("[RF-ALI-DIARIO-006] C01 Registrar tudo sem um item e com outra porção") func rfAliDiario006C01Lines() async throws {
         let w = FoodsWorld()
         let m = await w.diary()

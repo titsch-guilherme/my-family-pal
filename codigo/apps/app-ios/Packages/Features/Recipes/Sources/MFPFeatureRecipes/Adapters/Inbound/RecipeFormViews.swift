@@ -199,9 +199,9 @@ private struct IngredientQuantityStep: View {
                             macros: foodMacros(q.food.per100), badges: q.food.verified ? [(.verified, T.foodsVerified)] : [])
                 if q.duplicate { MfpBanner(T.recipesDuplicateIngredient, tone: .danger) }
                 // `.sx-qty`: 120 pt for the amount, the measure takes the rest, 12 apart.
-                HStack(alignment: .top, spacing: MfpSpace.s3) {
+                MfpQuantityRow { width in
                     MfpField(T.addFoodHowMuch, text: Binding(get: { model.quantity?.text ?? "" }, set: { model.quantity?.text = $0 }),
-                             error: q.invalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: 120)
+                             error: q.invalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: width)
                     PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { model.choosingMeasure = true }.frame(maxWidth: .infinity)
                 }
                 if let text = quantityValuesText(q) { Note(text) }

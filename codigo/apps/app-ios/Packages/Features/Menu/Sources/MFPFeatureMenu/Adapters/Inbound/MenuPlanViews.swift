@@ -42,6 +42,7 @@ struct MenuPlanView: View {
     /// Back to the menu, on the week that was being planned.
     let onBack: () -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         MenuPage(title: T.menuPlanTitle, overline: MFmt.weekRange(model.weekStart), onBack: { if model.waiting != nil || !model.back() { onBack() } }, spacing: MfpSpace.s3) {
@@ -133,7 +134,9 @@ struct MenuPlanView: View {
     // MARK: A day
 
     @ViewBuilder private func dayStep(_ s: MenuPlanModel.State, _ plan: PlanDraft, _ day: MenuDay) -> some View {
-        HStack(spacing: MfpSpace.s3) {
+        // With accessibility text the action goes under the day, which would break inside the word beside it.
+        let header = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s1)) : AnyLayout(HStackLayout(spacing: MfpSpace.s3))
+        header {
             DishTitle(MFmt.dayLong(day)).frame(maxWidth: .infinity, alignment: .leading)
             MfpButton(T.menuPlanComplete, variant: .text, size: .small, fullWidth: false) { Task { await model.complete() } }
                 .layoutPriority(1)  // one line; the day wraps first

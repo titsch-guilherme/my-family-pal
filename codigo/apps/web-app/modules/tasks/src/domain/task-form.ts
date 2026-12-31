@@ -258,6 +258,12 @@ export const changesRepetition = (before: TaskForm, after: TaskForm): boolean =>
   return !same(rule(before), rule(after)) || !same(turns(before), turns(after));
 };
 
+/** Another date for one occurrence, at the hour the clock already showed. */
+export const dateChange = ({ occurrence, recurrence }: TaskDetail, date: string): TaskChanges => {
+  const time = occurrence?.time;
+  return { date: date || null, ...(date && time && recurrence?.mode !== 'scheduled' ? { time: instantOf(date, localTime(time)) } : {}) };
+};
+
 /** Only the fields the person changed, for the scope they chose. */
 export const changesOf = (before: TaskForm, after: TaskForm, scope: 'this' | 'thisAndFollowing', timeZone: string): TaskChanges => {
   const time = after.date ? after.time : '';
@@ -265,6 +271,8 @@ export const changesOf = (before: TaskForm, after: TaskForm, scope: 'this' | 'th
   const { title, icon, description, stars, durationMinutes } = { icon: null, description: null, stars: 0, durationMinutes: null, ...commonOf(after) };
   const old = { icon: null, description: null, stars: 0, durationMinutes: null, ...commonOf(before) };
   const dateChanged = after.date !== before.date;
+  // Without a zone the service only moves the date: the hour goes with it, as daylight saving time may change in between.
+  const timeMoves = dateChanged && time !== '' && !(after.repeats && !after.afterDone);
   // The zone comes and goes with the hour, and a monthly repetition follows the new day.
   const ruleChanged = !same(recurrenceOf(before), recurrenceOf(after)) || (after.repeats && !after.afterDone && Boolean(time) !== Boolean(before.time));
   return {
@@ -275,7 +283,7 @@ export const changesOf = (before: TaskForm, after: TaskForm, scope: 'this' | 'th
     ...(durationMinutes !== old.durationMinutes ? { durationMinutes } : {}),
     ...(!same(comparable(before), comparable(after)) ? { assignment: assignmentOf(after) } : {}),
     ...(dateChanged ? { date: after.date || null } : {}),
-    ...(timeChanged ? { time: time ? instantOf(after.date, time) : null } : {}),
+    ...(timeChanged || timeMoves ? { time: time ? instantOf(after.date, time) : null } : {}),
     ...(time && after.reminder !== before.reminder ? { reminder: after.reminder } : {}),
     ...(after.type === 'routine' && !same(partsOf(before), partsOf(after)) ? { dayParts: partsOf(after) } : {}),
     ...(scope === 'thisAndFollowing' && ruleChanged ? { recurrence: recurrenceOf(after, timeZone) } : {}),

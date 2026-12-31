@@ -197,7 +197,7 @@ private struct MfpSheetInside<Sheet: View>: View {
                 MfpDialog(texts.discardTitle, danger: true, actions: [
                     MfpDialogAction(texts.keepEditing) { control?.asking = false },
                     MfpDialogAction(texts.discard, variant: .danger) { control?.discard() },
-                ])
+                ]) {}
             }
     }
 }

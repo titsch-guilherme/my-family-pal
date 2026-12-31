@@ -3,6 +3,7 @@ import type { APIGatewayProxyEventV2, Context } from 'aws-lambda';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
+import { composeReminders } from '../src/main/reminders.ts';
 import { commandUrl, FAMILY, setup, testConfig } from './helpers.ts';
 
 describe('Lambda entry point (API Gateway HTTP API v2 with the JWT authorizer)', () => {
@@ -32,6 +33,9 @@ describe('Lambda entry point (API Gateway HTTP API v2 with the JWT authorizer)',
     await expect(createContainer(testConfig)).rejects.toThrow('ADR-0067');
     expect(() => loadConfig({ SERVICE_ENV: 'dev', STORE: 'memory' })).toThrow();
     expect(() => loadConfig({ SERVICE_ENV: 'dev' })).toThrow('TABLE_NAME');
-    expect(loadConfig({ SERVICE_ENV: 'dev', TABLE_NAME: 'mfp-dev-x-write' }).readTableName).toBe('mfp-dev-x-read');
+    const table = { SERVICE_ENV: 'dev', TABLE_NAME: 'mfp-dev-x-write' };
+    await expect(createContainer(loadConfig(table))).rejects.toThrow('CALENDAR_KMS_KEY_ID');
+    await expect(composeReminders(loadConfig(table))).rejects.toThrow('REMINDER_QUEUE_URL');
+    expect(loadConfig(table).readTableName).toBe('mfp-dev-x-read');
   });
 });
