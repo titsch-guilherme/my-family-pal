@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-021
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-ALI-ALIMENTO-021 Dividir o alimento composto em porções
@@ -27,9 +27,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Número de porções inválido` | `bc8e4b859295999c` | E1 |
 | Cenário | `Só a parte da porção na lista de compras` | `42764152571fec5e` | E1 |
 | RN | `RN-ALI-ALIMENTO-023` | `c4f6e4145675ed4c` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `6bfc0beff2ed4542` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `7a46ba03712d09b4` | E6 |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `683d21d668c19c25` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `9f8a5b1b492c439a` | E6 |
 | Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E4 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `8e4fdb529` | Local (JVM) | passou | PR das porções do composto no Android: suíte unit-jvm do app (2908) e capturas do roteiro refeitas |
 | E4 | 2026-12-25 | `911109f01` | Local (Vitest) e dev | passou | PR do plural das medidas no web (DIV-2032): módulos `foods` (256) e `menu` (127) do web-app, capturas dos alimentos e do diário refeitas e jornada E2E web 02/25 contra dev, com o web do PR titsch-guilherme/my-family-pal#784 |
 | E5 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
+| E6 | 2026-12-31 | `f1686e6b5` | Local (Vitest) | passou | branch `claude/project-thread-ugmvnh` (PR do alimento composto pelo MCP e pelo assistente, DEC-2710): os contratos do composto só mudaram o `x-assistant`; command-side (499) e query-side (365) do `servico-alimentacao`, `api-agente` (794) e `mcp-membros` (130), estes com os serviços reais em memória |
 
 ## 3. RNF verificados junto
 
@@ -114,6 +115,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-25 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 | V2 | 2026-12-26 | Tela `alimentacao/Alimentos` fa94ae5e→1b4e5ba6; Componente `ScannerFrame` novo | — | C01: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C02: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C03: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C04: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C05: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C06: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF | E4 |
 | V3 | 2026-12-26 | Tela `alimentacao/Alimentos` 1b4e5ba6→c1985651 | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C05: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C06: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E4 |
+| V4 | 2026-12-31 | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` 6bfc0bef→7a46ba03; Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` 683d21d6→9f8a5b1b | — | C01: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C02: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C03: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C04: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C05: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C06: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado | E6 |
 
 ## 5. Critérios retirados
 
