@@ -116,6 +116,25 @@ import Testing
         #expect(m.warning?.conflicts.map(\.name) == ["Iogurte natural integral"] && m.warning?.total == 2)
     }
 
+    /// With "peanut" nothing conflicts, and the late answer would log the three without asking.
+    @Test("[RF-ALI-DIARIO-017] C03 \"Quanto?\" aberto enquanto as leituras chegam - o pedido é cancelado: não registra nem pergunta por cima",
+          arguments: ["milk", "peanut"], [false, true])
+    func amountOpenedMeanwhile(_ allergen: String, closedBefore: Bool) async throws {
+        let (w, m) = try await three { $0.restrictions["guilherme"] = DietaryRestrictions(diet: nil, restrictions: [], excludedAllergens: [allergen]) }
+        let chosen = m.current!.chosen, before = await w.state().entries.count
+        await w.gateway.holdReads(of: Curry.recipe)
+        let asked = Task { await m.logChosen() }
+        while await w.gateway.waitingReads(of: Curry.recipe) == 0 { await Task.yield() }
+        #expect(m.checkingChosen)
+        await m.openDetail(try #require(chosen.first))
+        #expect(!m.checkingChosen)
+        if closedBefore { m.closeDetail() }
+        await w.gateway.answerReads(of: Curry.recipe)
+        await asked.value
+        #expect(m.warning == nil && m.error == nil && !m.done && !m.checkingChosen)
+        #expect(await w.state().entries.count == before && m.current!.chosen == chosen)
+    }
+
     @Test("[RF-ALI-DIARIO-017] C03 item apagado do catálogo - quem responde é o serviço") func deletedMeanwhile() async throws {
         let (w, m) = try await three { $0.restrictions["guilherme"] = DietaryRestrictions(diet: nil, restrictions: ["peanut-allergy"], excludedAllergens: ["peanut"]) }
         await w.gateway.update { $0.recipes.removeAll { $0.recipeId == Curry.recipe } }
