@@ -48,7 +48,7 @@ export type StopReason = 'end' | 'tools' | 'max_tokens' | 'filtered' | 'invalid'
 
 export type ModelEvent =
   | { readonly type: 'text'; readonly delta: string }
-  | { readonly type: 'end'; readonly stop: StopReason; readonly blocks: readonly ModelBlock[]; readonly usage: TokenUsage };
+  | { readonly type: 'end'; readonly stop: StopReason; readonly blocks: readonly ModelBlock[]; readonly usage: TokenUsage; /** Why it is `invalid`, as a code for the record. */ readonly problem?: string };
 
 /** The provider did not answer. `temporary`: worth one more attempt. */
 export class ModelError extends Error {

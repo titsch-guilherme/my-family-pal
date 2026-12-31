@@ -212,6 +212,7 @@ export class ClaudeLanguageModel implements LanguageModel {
     const answer = new Answer();
     const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
     let stop: StopReason | undefined;
+    let reason = '';
     try {
       for await (const event of await this.#client.stream(inputOf(this.#config, request), signal)) {
         const delta = answer.add(event);
@@ -223,7 +224,8 @@ export class ClaudeLanguageModel implements LanguageModel {
           usage.cacheWrite = counted.cache_creation_input_tokens ?? 0;
         }
         if (event.type === 'message_delta') {
-          stop = STOPS[event.delta.stop_reason ?? ''] ?? 'invalid';
+          reason = event.delta.stop_reason ?? 'none';
+          stop = STOPS[reason] ?? 'invalid';
           usage.output = event.usage.output_tokens;
         }
       }
@@ -233,6 +235,7 @@ export class ClaudeLanguageModel implements LanguageModel {
     // The reason to stop and the count come last: without them, the answer was cut.
     if (!stop) throw new ModelError(true);
     const blocks = answer.blocks();
-    yield { type: 'end', stop: blocks ? stop : 'invalid', blocks: blocks ?? [], usage };
+    const problem = blocks ? (stop === 'invalid' ? `stop_${reason}` : undefined) : `arguments_${reason}`;
+    yield { type: 'end', stop: blocks ? stop : 'invalid', blocks: blocks ?? [], usage, ...(problem ? { problem } : {}) };
   }
 }
