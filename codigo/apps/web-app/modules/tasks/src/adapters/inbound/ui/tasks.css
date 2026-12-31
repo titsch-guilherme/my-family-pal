@@ -11,6 +11,7 @@ body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
 @media (min-width: 600px) { body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; } }
 /* The internal screens have no navigation bar. */
 body:has(.tk-form):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
+body:has(.tk-template) .mfp-snackbar-host { bottom: 24px; }
 body:has(.tk-page, .tk-form) .mfp-snackbar__text:last-child { padding-right: 10px; }
 .tk-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
 .tk-scroll > * { flex: none; }
@@ -113,3 +114,6 @@ body:has(.tk-page, .tk-form) .mfp-snackbar__text:last-child { padding-right: 10p
 .tk-weekdays button { display: grid; place-items: center; height: 44px; padding: 0; border: 1.5px solid var(--mfp-border-control); border-radius: var(--mfp-radius-full); background: none; font: 500 13px/1 var(--mfp-font-sans); color: var(--mfp-text-primary); cursor: pointer; }
 .tk-weekdays button[aria-pressed="true"] { background: var(--mfp-action-secondary-bg); color: var(--mfp-action-secondary-fg); border-color: var(--mfp-action-secondary-fg); font-weight: 700; }
 .tk-error { display: flex; margin-top: 6px; }
+.tk-template__open { display: flex; flex: 1; align-items: center; gap: inherit; min-width: 0; min-height: 48px; color: inherit; text-decoration: none; border-radius: var(--mfp-radius-sm); }
+.tk-template__open:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.tk-template .mfp-list-item__title { white-space: normal; }

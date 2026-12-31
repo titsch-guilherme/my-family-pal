@@ -7,6 +7,7 @@ import { findOccurrence, isCorrectable, marked, unmarked, withOccurrence } from 
 import type { FoundTask } from '../../domain/search.ts';
 import { emptyForm, firstDates, formOf } from '../../domain/task-form.ts';
 import { WEEKDAYS, type NewChore, type Recurrence, type TaskDetail } from '../../domain/task.ts';
+import { isSameTemplate, type TaskTemplate, type TemplateContent } from '../../domain/template.ts';
 import { TaskRefusedError, type TasksGateway } from '../../domain/tasks-gateway.ts';
 
 export const FAKE_TODAY = '2026-12-08';
@@ -15,10 +16,10 @@ const TOMORROW = '2026-12-09';
 
 /**
  * Cases of the sample data: `today`, nothing yet, Guilherme one task away from a complete day, somebody who takes a task
- * first, a first load that goes on, the Friday of the same week (a new cycle of the rubbish), what Marina does while the
- * form is open (deletes or changes the task), a routine of two people, and Theo's own account.
+ * first, a first load that goes on, the Friday of the same week (a new cycle of the rubbish), what Marina does while the form is open (deletes or changes the task), a routine of two people, a box that
+ * already has the task or no room, and Theo's own account.
  */
-export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'taken' | 'loading' | 'newCycle' | 'deleted' | 'changed' | 'shared' | 'dependent';
+export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'taken' | 'loading' | 'newCycle' | 'deleted' | 'changed' | 'shared' | 'inBox' | 'fullBox' | 'dependent';
 const isTheo = (which: FakeCase) => which === 'dependent';
 
 const MEMBERS: ReadonlyArray<Member> = [
@@ -135,6 +136,19 @@ const FOUND: ReadonlyArray<FoundTask> = [
 ];
 const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
+const chore: TemplateContent = { type: 'chore', title: '', icon: null, description: null, recurrence: null, dayParts: [], localTime: null };
+const routine: TemplateContent = { ...chore, type: 'routine', recurrence: { mode: 'scheduled', frequency: 'daily', interval: 1 } };
+/** The task box of the prototype CaixaTarefas. */
+const BOX: ReadonlyArray<TemplateContent> = [
+  { ...chore, title: 'Preparar a mala da escola', icon: 'shopping', description: 'Conferir a agenda e a garrafa de água.', recurrence: { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['SU', 'MO', 'TU', 'WE', 'TH'] }, localTime: '20:00' },
+  { ...chore, title: 'Faxina de verão', icon: 'cleaning' },
+  { ...routine, title: 'Escovar os dentes', icon: 'tooth', dayParts: ['morning', 'evening'] },
+  { ...chore, title: 'Dar banho no cachorro', icon: 'pet', recurrence: { mode: 'afterCompletion', delay: { unit: 'day', interval: 30 } } },
+  { ...routine, title: 'Ler antes de dormir', icon: 'moon', dayParts: ['evening'] },
+];
+const TEMPLATES: ReadonlyArray<TaskTemplate> = BOX.map((template, i) => ({ ...template, templateId: `m-${i + 1}`, version: 1 }));
+const MAX_TEMPLATES = 100;
+
 const DONE: Extra = { state: 'done' };
 /** The routines of a day like any other. */
 const routines = (extra: Extra = {}): ReadonlyArray<Row> => [
@@ -219,14 +233,23 @@ export interface FakeTasksState {
   readonly edits: Array<(day: BoardDay) => BoardDay>;
   /** Version of each task that was changed; the others are at 1. */
   readonly versions: Map<string, number>;
+  readonly templates: Map<string, TaskTemplate>;
   readonly which: FakeCase;
 }
+
+const boxOf = (which: FakeCase): ReadonlyArray<TaskTemplate> => {
+  if (which === 'empty') return [];
+  if (which === 'inBox') return [...TEMPLATES, { ...chore, title: 'Levar o lixo', icon: 'trash', templateId: 'm-lixo', version: 1 }];
+  if (which === 'fullBox') return Array.from({ length: MAX_TEMPLATES }, (_, i) => ({ ...chore, title: `Modelo ${i + 1}`, icon: 'cleaning', templateId: `m-${i + 1}`, version: 1 }));
+  return TEMPLATES;
+};
 
 export const createFakeTasksState = (which: FakeCase = 'today'): FakeTasksState => ({
   context: { familyId: 'familia-guilherme', familyName: 'Família de Guilherme', memberId: isTheo(which) ? 'theo' : 'guilherme', isAdult: !isTheo(which), members: MEMBERS },
   days: new Map(),
   edits: [],
   versions: new Map(),
+  templates: new Map(boxOf(which).map((template) => [template.templateId, template])),
   which,
 });
 
@@ -417,6 +440,34 @@ export function createFakeTasksGateway(state: FakeTasksState = createFakeTasksSt
       }
       if (state.which !== 'empty') for (const task of FOUND) found.set(task.seriesId, task);
       return [...found.values()].filter((task) => plain(task.title).includes(plain(text.trim())));
+    },
+    async listTemplates() {
+      await wait();
+      return [...state.templates.values()];
+    },
+    async saveTemplate({ template, replaceTemplateId, allowDuplicate }) {
+      await wait();
+      const all = [...state.templates.values()];
+      if (!replaceTemplateId && !allowDuplicate && all.some((other) => isSameTemplate(other, template))) throw new TaskRefusedError('templateExists');
+      if (!replaceTemplateId && all.length >= MAX_TEMPLATES) throw new TaskRefusedError('boxFull');
+      const templateId = replaceTemplateId ?? `m-new-${all.length + 1}`;
+      const saved = { ...template, templateId, version: (state.templates.get(templateId)?.version ?? 0) + 1 };
+      state.templates.set(templateId, saved);
+      if (replaceTemplateId) return;
+      // The newest comes first.
+      state.templates.clear();
+      for (const each of [saved, ...all]) state.templates.set(each.templateId, each);
+    },
+    async updateTemplate({ templateId, changes, expectedVersion }) {
+      await wait();
+      const template = state.templates.get(templateId);
+      if (!template) throw new TaskRefusedError('gone');
+      if (template.version !== expectedVersion) throw new TaskRefusedError('changed');
+      state.templates.set(templateId, { ...template, ...changes, version: template.version + 1 });
+    },
+    async deleteTemplate({ templateId }) {
+      await wait();
+      if (!state.templates.delete(templateId)) throw new TaskRefusedError('gone');
     },
     async complete({ occurrenceKey, date, completedBy }) {
       await wait();
