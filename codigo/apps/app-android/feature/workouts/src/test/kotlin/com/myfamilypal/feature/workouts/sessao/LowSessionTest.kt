@@ -1,14 +1,9 @@
 package com.myfamilypal.feature.workouts.sessao
 
-import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -21,7 +16,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -39,10 +33,6 @@ class LowSessionTest {
         it.boundsInWindow
     }
 
-    private fun shot(name: String) = System.getenv("LOW_SHOTS")?.let { dir ->
-        File(dir, "$name.png").outputStream().use { compose.onAllNodes(isRoot()).onFirst().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
-
     private fun rest(done: Int = 1) = x.session(x.prepare { (0 until done).fold(sessions.goTo(start(PULL1), 3)) { s, i -> sessions.log(s, 3, i) }.also { drafts.put(it) } })
 
     private fun clock() {
@@ -55,7 +45,6 @@ class LowSessionTest {
     @Test
     fun `(RF-SAU-EXECUCAO-004) C13 Celular deitado com o descanso correndo, a serie atual aparece inteira sem rolar`() {
         rest()
-        shot("descanso-1")
         val load = compose.onNodeWithContentDescription("Carga da série 2", substring = true).whole()
         val reps = compose.onNodeWithContentDescription("Repetições da série 2", substring = true).whole()
         val rest = compose.onNodeWithContentDescription("Menos 15 segundos").whole()
@@ -73,14 +62,12 @@ class LowSessionTest {
     @Test
     fun `(RF-SAU-EXECUCAO-004) C13 Celular deitado, a ultima serie atual rola sozinha para a vista`() {
         rest(done = 2)
-        shot("descanso-3a")
         val load = compose.onNodeWithContentDescription("Carga da série 3", substring = true).whole()
         assertTrue(load.bottom <= compose.onNodeWithContentDescription("Menos 15 segundos").whole().top)
     }
 
-    private fun largeRest(name: String) {
+    private fun largeRest() {
         rest()
-        shot(name)
         compose.onNodeWithContentDescription("Carga da série 2", substring = true).whole()
         compose.onNodeWithText("Pular descanso").whole()
         compose.onNodeWithContentDescription("Mais 15 segundos").performClick()
@@ -95,21 +82,20 @@ class LowSessionTest {
 
     @Test
     @Config(fontScale = 1.3f)
-    fun `(RF-SAU-EXECUCAO-004) C13 Celular deitado com letra maior, a serie e Pular descanso aparecem inteiros`() = largeRest("descanso-13")
+    fun `(RF-SAU-EXECUCAO-004) C13 Celular deitado com letra maior, a serie e Pular descanso aparecem inteiros`() = largeRest()
 
     @Test
     @Config(fontScale = 2f)
-    fun `(RF-SAU-EXECUCAO-004) C13 Celular deitado com letra em dobro, a serie e Pular descanso aparecem inteiros`() = largeRest("descanso-2")
+    fun `(RF-SAU-EXECUCAO-004) C13 Celular deitado com letra em dobro, a serie e Pular descanso aparecem inteiros`() = largeRest()
 
     @Test
     @Config(qualifiers = "pt-rBR-w640dp-h360dp-land-xhdpi", fontScale = 2f)
-    fun `(RF-SAU-EXECUCAO-004) C13 Celular pequeno deitado com letra em dobro, a serie e Pular descanso aparecem inteiros`() = largeRest("descanso-2-640")
+    fun `(RF-SAU-EXECUCAO-004) C13 Celular pequeno deitado com letra em dobro, a serie e Pular descanso aparecem inteiros`() = largeRest()
 
     @Test
     @Config(qualifiers = "pt-rBR-w640dp-h290dp-land-xhdpi", fontScale = 2f)
     fun `(RF-SAU-EXECUCAO-004) C13 Sem lugar para a serie e a faixa, a faixa vem logo depois da serie e rola com ela`() {
         rest()
-        shot("descanso-2-290")
         val load = compose.onNodeWithContentDescription("Carga da série 2", substring = true).whole()
         compose.onNodeWithText("Pular descanso").whole()
         fun top(node: SemanticsNodeInteraction) = node.fetchSemanticsNode().positionInRoot.y
@@ -126,7 +112,6 @@ class LowSessionTest {
     @Test
     fun `(RF-SAU-EXECUCAO-016) Celular deitado com a contagem correndo, a serie atual e as acoes aparecem sem rolar`() {
         clock()
-        shot("contagem-1")
         val stop = compose.onNodeWithText("Parar e registrar").whole()
         val pause = compose.onNodeWithText("Pausar").whole()
         assertTrue(pause.bottom <= stop.top)
@@ -137,7 +122,6 @@ class LowSessionTest {
     @Config(fontScale = 2f)
     fun `(RF-SAU-EXECUCAO-016) Celular deitado com letra em dobro, a contagem se pausa e se registra`() {
         clock()
-        shot("contagem-2")
         compose.onNodeWithText("Parar e registrar").whole()
     }
 }
