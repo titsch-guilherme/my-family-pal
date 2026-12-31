@@ -6,7 +6,7 @@ import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { FAMILY_RESULTS } from './family.ts';
 import { createCompositeFood, updateCompositeFood } from './composite-foods.ts';
-import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
+import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe, withMeasureIds, type Ingredient } from './foods.ts';
 import { logFood } from './food-log.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
@@ -127,12 +127,17 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
 };
 
 /** Only of a channel without proposal cards (RN-IA-MCP-005): the assistant proposes it. */
-const createRecipe: DescribeDirect = ({ name }) => ({
-  title: 'recipes.newRecipeTitle',
-  value: String(name),
-  result: { title: String(name), link: { destination: 'nutrition.recipe' } },
-  createdId: (made) => (made as { recipeId: string }).recipeId,
-});
+const createRecipe: DescribeDirect = async ({ name, ingredients: asked }, context, read) => {
+  const ingredients = await withMeasureIds(read, asked as readonly Ingredient[], [], context);
+  if (isRefusal(ingredients)) return ingredients;
+  return {
+    title: 'recipes.newRecipeTitle',
+    value: String(name),
+    result: { title: String(name), link: { destination: 'nutrition.recipe' } },
+    createdId: (made) => (made as { recipeId: string }).recipeId,
+    added: { ingredients },
+  };
+};
 
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */
 export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
