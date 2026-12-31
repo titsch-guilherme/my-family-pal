@@ -2952,9 +2952,14 @@ def portao_de_codigo(a) -> None:
     avisos += avisos_das_jornadas([(COMP_DA_JORNADA[p][0], m) for p in ("and", "ios") for m in mods])
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
     # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
+    # DEC-2661: com código no PR, só bloqueia o que falta nos componentes que ele muda
+    do_pr = val.componentes_do_pr(base)
     for rid in sorted(val.rfs_mudados(base)):
-        if (o_que := val.a_revalidar(rid)):
-            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {o_que} (`validacao.py revalidar {rid}`, DEC-933)")
+        dele, outros = val.a_revalidar(rid, do_pr)
+        if dele:
+            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {dele} (`validacao.py revalidar {rid}`, DEC-933)")
+        if outros:
+            avisos.append(f"{rid}: validação a revalidar só em componentes que este PR não muda — {outros} (DEC-2661)")
 
     resumo_caps = []
     cat_base = None

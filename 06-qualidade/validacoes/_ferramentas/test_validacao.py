@@ -177,5 +177,40 @@ class RfsMudadosNoPrTest(unittest.TestCase):
         self.assertEqual(self.mudados(diff), set())
 
 
+class PlataformaDoPrTest(unittest.TestCase):
+    """DEC-2661: com código no PR, só o que falta nos componentes que ele muda é erro; o resto é aviso."""
+
+    REG = {"criterios": [{"componente": c} for c in ("web", "and", "ios", "sau")]}
+    FALTA_NOS_APPS = {"artefato": "RN-X", "componentes": ["and", "ios"]}
+    FALTA_EM_TODOS = {"artefato": "RN-Y", "componentes": ["and", "ios", "sau", "web"]}
+
+    def do_pr(self, *arquivos):
+        saida = SimpleNamespace(stdout="\n".join(arquivos))
+        with mock.patch.object(val.subprocess, "run", return_value=saida):
+            return val.componentes_do_pr("origin/main")
+
+    def separar(self, do_pr):
+        dele, outros = val.separar_do_pr(self.REG, [self.FALTA_NOS_APPS, self.FALTA_EM_TODOS], do_pr)
+        return [d["artefato"] for d in dele], [d["artefato"] for d in outros]
+
+    def test_o_caminho_diz_o_componente(self):
+        self.assertEqual(self.do_pr("codigo/apps/web-app/modules/goals/a.ts", "codigo/servicos/servicos-cqrs/servico-saude/b.ts",
+                                    "codigo/servicos/api-agente/c.ts", "codigo/contratos/health/d.json", "11-especificacoes/e.md"),
+                         {"web", "sau", "agente"})
+        self.assertEqual(self.do_pr("codigo/apps/app-ios/x.swift"), {"ios"})
+
+    def test_pacote_de_varios_componentes_cobra_tudo(self):
+        self.assertIn("web", self.do_pr("codigo/pacotes/ui-web/a.tsx"))
+        self.assertIsNone(self.do_pr("codigo/apps/web-app/a.ts", "codigo/pacotes/service-kit/b.ts"))
+
+    def test_so_cobra_o_que_falta_no_componente_do_pr(self):
+        self.assertEqual(self.separar({"web"}), (["RN-Y"], ["RN-X"]))
+        self.assertEqual(self.separar({"ios"}), (["RN-X", "RN-Y"], []))
+
+    def test_sem_codigo_ou_com_codigo_alheio_ao_rf_cobra_tudo(self):
+        for do_pr in (set(), None, {"land"}):
+            self.assertEqual(self.separar(do_pr), (["RN-X", "RN-Y"], []))
+
+
 if __name__ == "__main__":
     unittest.main()

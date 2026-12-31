@@ -62,6 +62,9 @@ COMPONENTES = {"and": "app-android", "ios": "app-ios", "web": "web-app", "admin"
                "land": "landing-page", "agente": "api-agente", "mcp-mem": "mcp-membros", "mcp": "mcp-backoffice", "id-fam": "servico-identidade-familia",
                "ali": "servico-alimentacao", "sau": "servico-saude", "bko": "servico-backoffice",
                "tar": "servico-tarefas-e-calendario", "notif": "servico-notificacoes"}
+# Pacotes só do web; mudar outro pacote (serviços, tokens) alcança componentes que o caminho não diz
+PACOTES_WEB = {"ui-web": {"web", "admin", "land"}, **{f"web-{n}": {"web", "admin", "land"} for n in (
+    "auth", "config", "consent", "navigation", "networking", "onboarding", "runtime", "telemetry")}}
 COMPONENTES_UI = {"and", "ios", "web", "admin", "land", "apps"}
 # Ordem dos tipos na base validada e alcance de uma mudança em cada um
 TIPOS_BASE = ["RF", "Cenário", "RN", "Contrato", "Tela", "Componente", "Fluxo", "RNF"]
@@ -690,8 +693,8 @@ def cmd_revalidar(a) -> None:
           + (f" Ainda a revalidar em {', '.join(sorted(set().union(*falta.values())))}." if any(falta.values()) else ""))
 
 
-def checar_registro(p: str, estrito: bool = False) -> tuple[list[str], list[str], dict]:
-    """Devolve (erros, avisos, resumo)."""
+def checar_registro(p: str, estrito: bool = False, do_pr: set[str] | None = None) -> tuple[list[str], list[str], dict]:
+    """Devolve (erros, avisos, resumo). Com `do_pr`, o estrito só cobra esses componentes (DEC-2661)."""
     erros: list[str] = []
     avisos: list[str] = []
     reg = ler_registro(p)
@@ -730,11 +733,13 @@ def checar_registro(p: str, estrito: bool = False) -> tuple[list[str], list[str]
             erros.append(f"status_teste '{st}' com base não fechada: rode `revalidar {rid} --execucao E<n>`")
         if fechada:
             difs = diferencas(reg, base_atual(rid))
-            if difs:
-                alvo, ret = criterios_impactados(reg, difs)
-                msg = ("a revalidar: " + "; ".join(descrever_dif(d) for d in difs)
-                       + f" → critérios {', '.join(sorted(alvo)) or '—'}" + (f"; retirar {len(ret)}" if ret else ""))
-                (erros if estrito else avisos).append(msg)
+            dele, outros = separar_do_pr(reg, difs, do_pr)
+            for ds, destino, nota in ((dele, erros if estrito else avisos, ""),
+                                      (outros, avisos, " (falta só em componentes que este PR não muda, DEC-2661)")):
+                if ds:
+                    alvo, ret = criterios_impactados(reg, ds)
+                    destino.append("a revalidar: " + "; ".join(descrever_dif(d) for d in ds)
+                                   + f" → critérios {', '.join(sorted(alvo)) or '—'}" + (f"; retirar {len(ret)}" if ret else "") + nota)
 
     cobertos = 0
     for c in crit:
@@ -837,30 +842,66 @@ def rfs_mudados(base: str) -> set[str]:
     return out
 
 
-def a_revalidar(rid: str) -> str | None:
-    """Descrição do que mudou desde a base validada do RF, ou None (sem registro, base aberta ou nada mudou)."""
+def componentes_do_pr(base: str) -> set[str] | None:
+    """Componentes cujo código o PR muda desde o merge-base com `base` (DEC-2661); None quando não dá para saber
+    (pacote usado por vários componentes). Contrato não conta: quem o muda é o código que o acompanha."""
+    git = lambda *a: subprocess.run(["git", "-C", R, *a], capture_output=True, text=True, check=True).stdout
+    mb = git("merge-base", base, "HEAD").strip() or base
+    sigla = {nome: s for s, nome in COMPONENTES.items()}
+    out: set[str] = set()
+    for arq in git("diff", "--name-only", "--no-renames", mb).splitlines():
+        if m := re.match(r"codigo/pacotes/([^/]+)/", arq):
+            if m.group(1) not in PACOTES_WEB:
+                return None
+            out |= PACOTES_WEB[m.group(1)]
+        elif m := re.match(r"codigo/(?:apps|servicos(?:/servicos-cqrs)?)/([^/]+)/", arq):
+            out.add(sigla.get(m.group(1), m.group(1)))
+    return out
+
+
+def separar_do_pr(reg: dict, difs: list[dict], do_pr: set[str] | None) -> tuple[list[dict], list[dict]]:
+    """(o que o PR deve revalidar, o que fica para o PR dos outros componentes) (DEC-2661).
+
+    Sem código de nenhum componente do registro no PR, tudo é dele: o PR só de documentos continua devendo tudo.
+    """
+    meus = (do_pr or set()) & {x for c in reg["criterios"] for x in separar_componentes(c["componente"])}
+    if not meus:
+        return difs, []
+    return [d for d in difs if meus & set(d["componentes"])], [d for d in difs if not meus & set(d["componentes"])]
+
+
+def a_revalidar(rid: str, do_pr: set[str] | None = None) -> tuple[str | None, str | None]:
+    """O que mudou desde a base validada do RF, em (o que o PR deve, o que fica para os outros componentes).
+
+    None sem registro, com a base aberta ou sem mudança.
+    """
     try:
         mod, rf = localizar_rf(rid)
     except SystemExit:
-        return None
+        return None, None
     p = caminho_registro_rf(mod, rf["capacidade"], rid)
     if not os.path.exists(os.path.join(R, p)):
-        return None
+        return None, None
     reg = ler_registro(p)
     if not reg["base"] or not base_fechada(reg):
-        return None
+        return None, None
     difs = diferencas(reg, base_atual(rid))
-    return "; ".join(descrever_dif(d) for d in difs) or None
+    dele, outros = separar_do_pr(reg, difs, do_pr)
+    return tuple("; ".join(descrever_dif(d) for d in ds) or None for ds in (dele, outros))
 
 
 def cmd_verificar(a) -> None:
     n_err = 0
     regs = todos_registros(a.modulo)
     mudados = rfs_mudados(a.estrito_no_pr) if a.estrito_no_pr else set()
+    do_pr = componentes_do_pr(a.estrito_no_pr) if a.estrito_no_pr and not a.estrito else None
     if a.estrito_no_pr:
         print(f"RFs que o PR muda (estrito, DEC-933): {', '.join(sorted(mudados)) or 'nenhum'}")
+        if do_pr:
+            print(f"Componentes que o PR muda (DEC-2661): {', '.join(sorted(do_pr))}")
     for p in regs:
-        erros, avisos, r = checar_registro(p, a.estrito or os.path.basename(p)[:-3] in mudados)
+        mudado = os.path.basename(p)[:-3] in mudados
+        erros, avisos, r = checar_registro(p, a.estrito or mudado, do_pr if mudado else None)
         marca = "ERRO" if erros else ("aviso" if avisos else "ok")
         print(f"[{marca}] {p} — {r['status']} — {r['cobertos']}/{r['total']} critérios")
         for e in erros:
