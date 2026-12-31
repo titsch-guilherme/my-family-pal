@@ -346,8 +346,8 @@ import UIKit
         return (m, training)
     }
 
-    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil, deitado: Bool = false) async throws {
-        try await Captura.gravar(id, deitado: deitado) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
+    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil) async throws {
+        try await Captura.gravar(id) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-TREINO-003] biblioteca-exercicios-lista")
@@ -365,13 +365,21 @@ import UIKit
         let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "remada") { m in
             m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
         }
-        // The picture has no keyboard: the app is told that one took the 200 points of the prototype.
+        // The picture has no keyboard: the app is told that one took 200 points, and the block of the prototype marks its place.
         #expect(!MfpKeyboard.shared.isOpen)
         NotificationCenter.default.post(name: UIResponder.keyboardWillChangeFrameNotification, object: nil,
                                         userInfo: [UIResponder.keyboardFrameEndUserInfoKey: CGRect(x: 0, y: 160, width: 800, height: 200)])
         defer { NotificationCenter.default.post(name: UIResponder.keyboardWillHideNotification, object: nil) }
         #expect(MfpKeyboard.shared.isOpen)
-        try await gravarBiblioteca("biblioteca-exercicios-busca-deitada", m, t, deitado: true)
+        try await Captura.gravar("biblioteca-exercicios-busca-deitada", deitado: true) {
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
+                .overlay(alignment: .bottom) {
+                    Text(verbatim: "Teclado do celular").font(MfpFont.sans(14, .subheadline, .medium))
+                        .foregroundStyle(Color(red: 0x55 / 255, green: 0x55 / 255, blue: 0x5C / 255))
+                        .frame(maxWidth: .infinity).frame(height: 200)
+                        .background(Color(red: 0xD9 / 255, green: 0xD9 / 255, blue: 0xDE / 255))
+                }
+        }
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
