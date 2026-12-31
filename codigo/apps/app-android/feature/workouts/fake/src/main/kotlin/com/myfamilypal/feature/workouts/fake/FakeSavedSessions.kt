@@ -40,7 +40,10 @@ class FakeSavedSessions(private val store: FakeHealthStore) : SavedSessions {
     companion object {
         /** A session as the service keeps it, from the one that ran on the device. */
         fun of(s: WorkoutSession, finishedAt: Instant): SavedSession {
-            val changes = SessionChanges.of(s).takeIf { !s.free && it.any }
+            // The service says only that there are other changes, not which ones (SAU-P-44).
+            val changes = SessionChanges.of(s).takeIf { !s.free && it.any }?.let {
+                it.copy(added = emptyList(), sets = emptyList(), undone = emptyList(), other = it.added.isNotEmpty() || it.sets.isNotEmpty() || it.undone.isNotEmpty())
+            }
             return SavedSession(
                 id = s.id, memberId = s.memberId, workoutName = s.workoutName.ifEmpty { null }, performedAt = finishedAt,
                 summary = SessionRules.summary(s, finishedAt), exercises = s.exercises.filter { it.doneSets > 0 },

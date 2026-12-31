@@ -31,6 +31,7 @@ class RfSauObjetivo005ScreenTest {
         app.tap("Nadar 2 km contínuos")
         app.tap("Concluir objetivo")
         assertEquals(GoalStatus.Completed, app.world.goal("g-swim-2k").status)
+        app.sees("Objetivo concluído.")
     }
 
     @Test
@@ -42,6 +43,7 @@ class RfSauObjetivo005ScreenTest {
         app.tap("Arquivar")
         assertEquals(GoalStatus.Archived, app.world.goal("g-weight").status)
         assertEquals(entries, app.state.entries.toList())
+        app.sees("Objetivo arquivado.")
         app.goals()
         app.doesNotSee("Chegar a 78 kg")
         app.tap("Arquivados")
@@ -56,6 +58,7 @@ class RfSauObjetivo005ScreenTest {
             app.tap("Mais ações")
             app.tap("Reativar")
             assertEquals(GoalStatus.Active, app.world.goal(id).status)
+            app.sees("Objetivo reativado.")
         }
         app.goals()
         app.sees("Chegar a 82 kg", "Supino com 80 kg")

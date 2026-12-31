@@ -422,6 +422,8 @@
     <string name="summary_note_placeholder">E.g., slept badly, shoulder felt off</string>
     <string name="summary_update_workout">Update the workout with these changes</string>
     <string name="summary_update_workout_help">%1$s becomes %2$s in “%3$s”</string>
+    <string name="summary_change_added">%1$s is added to “%2$s”</string>
+    <string name="summary_change_superset_undone">Superset undone · %1$s</string>
     <string name="summary_use_today_weights">Use today\'s weights as targets</string>
     <string name="summary_save_or_discard">Save or discard</string>
     <string name="summary_discard_workout">Discard workout</string>

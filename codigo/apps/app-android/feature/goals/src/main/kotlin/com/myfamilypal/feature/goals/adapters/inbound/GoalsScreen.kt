@@ -86,23 +86,31 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
     val recorded = stringResource(R.string.progress_recorded, "%s")
     val recordedNoGoal = stringResource(R.string.progress_recorded_no_goal)
     val goalUpdated = stringResource(R.string.goals_updated)
+    val goalCompleted = stringResource(R.string.goals_completed_notice)
+    val goalArchived = stringResource(R.string.goals_archived_notice)
+    val goalReactivated = stringResource(R.string.goals_reactivated_notice)
+    val goalDeleted = stringResource(R.string.goals_deleted_notice)
     val entryDeleted = stringResource(R.string.progress_entry_deleted)
     val notSaved = stringResource(R.string.common_network)
+    fun text(m: HealthMessage): String = when (m) {
+        is HealthMessage.GoalCreated -> created.replace("%s", m.title)
+        is HealthMessage.Recorded -> if (m.remaining != null && m.remaining > 0) recorded.replace("%s", formatValue(m.metric, m.remaining, loc, measured = false)) else recordedNoGoal
+        HealthMessage.GoalUpdated -> goalUpdated
+        HealthMessage.GoalCompleted -> goalCompleted
+        HealthMessage.GoalArchived -> goalArchived
+        HealthMessage.GoalReactivated -> goalReactivated
+        HealthMessage.GoalDeleted -> goalDeleted
+        HealthMessage.EntryDeleted -> entryDeleted
+        HealthMessage.NotSaved -> notSaved
+    }
+    LaunchedEffect(Unit) { NoticeForNextScreen.take()?.let { snackbar.showSnackbar(text(it)) } }
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
                 is HealthEffect.Navigate -> navigator.navigate(effect.route)
                 is HealthEffect.Replace -> navigator.replace(effect.route)
                 HealthEffect.Back -> navigator.back()
-                is HealthEffect.Snackbar -> snackbar.showSnackbar(
-                    when (val m = effect.message) {
-                        is HealthMessage.GoalCreated -> created.replace("%s", m.title)
-                        is HealthMessage.Recorded -> if (m.remaining != null && m.remaining > 0) recorded.replace("%s", formatValue(m.metric, m.remaining, loc, measured = false)) else recordedNoGoal
-                        HealthMessage.GoalUpdated -> goalUpdated
-                        HealthMessage.EntryDeleted -> entryDeleted
-                        HealthMessage.NotSaved -> notSaved
-                    },
-                )
+                is HealthEffect.Snackbar -> snackbar.showSnackbar(text(effect.message))
             }
         }
     }

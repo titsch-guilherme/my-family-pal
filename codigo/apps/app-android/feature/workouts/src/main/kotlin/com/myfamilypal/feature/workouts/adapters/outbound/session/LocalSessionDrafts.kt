@@ -73,19 +73,20 @@ private data class DraftDto(
     val pausedMs: Long = 0, val pausedAt: Long? = null, val regrouped: Boolean = false,
     val timer: TimerDto? = null,
     val workoutVersion: Int? = null,
+    val supersetsBefore: List<List<String>>? = null,
 ) {
     constructor(s: WorkoutSession) : this(
         s.id, s.memberId, s.loggedBy, s.workoutId, s.workoutName, s.startedAt.toEpochMilli(), s.lastActivityAt.toEpochMilli(),
         s.exercises.map(::ExerciseDto), s.current, s.rest?.let(::RestDto), s.restDone?.let(::RestDto), s.note,
         s.member?.let { MemberDto(it.name, it.tone, it.dependent) },
-        s.pausedMillis, s.pausedAt?.toEpochMilli(), s.regrouped, s.timer?.let(::TimerDto), s.workoutVersion,
+        s.pausedMillis, s.pausedAt?.toEpochMilli(), s.regrouped, s.timer?.let(::TimerDto), s.workoutVersion, s.supersetsBefore,
     )
 
     fun toDomain() = WorkoutSession(
         id, memberId, loggedBy, workoutId, workoutName, Instant.ofEpochMilli(startedAt), Instant.ofEpochMilli(lastActivityAt),
         exercises.map { it.toDomain() }, current, rest?.toDomain(), restDone?.toDomain(), timer?.toDomain(), note,
         member?.let { SessionMember(it.name, it.tone, it.dependent) },
-        pausedMs, pausedAt?.let(Instant::ofEpochMilli), regrouped, workoutVersion,
+        pausedMs, pausedAt?.let(Instant::ofEpochMilli), regrouped, workoutVersion, supersetsBefore,
     )
 }
 

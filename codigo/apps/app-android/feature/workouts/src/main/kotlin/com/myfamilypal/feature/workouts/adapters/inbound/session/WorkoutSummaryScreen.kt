@@ -267,12 +267,15 @@ internal fun SummaryNumbers(sum: SessionSummary, compact: Boolean, wide: Boolean
     }
 }
 
-/** What the workout would take: each swap, each new rest and the supersets, one per line. */
+/** What the workout would take, one line for each change (RN-SAU-EXECUCAO-006). */
 @Composable
 internal fun changeLines(changes: SessionChanges, workoutName: String): List<String> =
     changes.swaps.map { stringResource(R.string.summary_update_workout_help, it.from, it.to, workoutName) } +
+        changes.added.map { stringResource(R.string.summary_change_added, it, workoutName) } +
+        changes.sets.map { stringResource(R.string.health_join_dot, it.exercise, if (it.count == 1) stringResource(R.string.health_count_sets_one, it.count) else stringResource(R.string.health_count_sets, it.count)) } +
         changes.rests.map { stringResource(R.string.health_join_dot, it.exercise, stringResource(R.string.session_rest_chip, clock(it.seconds))) } +
-        changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) }
+        changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) } +
+        changes.undone.map { stringResource(R.string.summary_change_superset_undone, joinedList(it)) }
 
 @Composable
 private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.summary_count_records_one, n) else stringResource(R.string.summary_count_records, n)

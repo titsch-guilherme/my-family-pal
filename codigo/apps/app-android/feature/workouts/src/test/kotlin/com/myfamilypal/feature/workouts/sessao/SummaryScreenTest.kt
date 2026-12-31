@@ -306,4 +306,18 @@ class SummaryScreenTest {
         x.tap("Pronto")
         assertEquals(1, x.backs)
     }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C08 Uma linha para cada mudança`() {
+        x.summary(x.prepare {
+            var s = sessions.addSet(start(PULL1), pullover)
+            sessions.addAfter(s, pullover, store.exercise("plank")!!)
+            s = reload(s)
+            s = sessions.removeSet(sessions.removeSet(s, 0, 2), 0, 1)
+            logAll(s, pullover)
+        })
+        val first = x.summary.ui!!.session.exercises[0].item.name
+        val plank = x.w.store.exercise("plank")!!.name
+        x.seesPart("$plank entra em “Puxar 1”\n$first · 1 série\n$name · 4 séries")
+    }
 }

@@ -110,6 +110,10 @@
     <string name="goals_create">Create goal</string>
     <string name="goals_created">Goal created: %1$s.</string>
     <string name="goals_updated">Goal updated.</string>
+    <string name="goals_completed_notice">Goal completed.</string>
+    <string name="goals_archived_notice">Goal archived.</string>
+    <string name="goals_reactivated_notice">Goal reactivated.</string>
+    <string name="goals_deleted_notice">Goal deleted.</string>
     <string name="goals_edit_title">Edit goal</string>
     <string name="goals_action_edit">Edit name, target or deadline</string>
     <string name="goals_complete">Complete</string>

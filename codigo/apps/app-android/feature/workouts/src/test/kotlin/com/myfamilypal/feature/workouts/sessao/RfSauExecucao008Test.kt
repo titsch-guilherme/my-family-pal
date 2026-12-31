@@ -7,6 +7,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.session.SummaryEffect
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.domain.session.SessionChanges
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
@@ -185,5 +186,50 @@ class RfSauExecucao008Test {
         assertTrue(w.sessions.offer(s).open)
         w.version(4, s.startedAt.plusSeconds(60))
         assertFalse(w.sessions.offer(s).open)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C08 Uma linha para cada mudança - exercício acrescentado e séries`() = runTest {
+        val w = SessionWorld()
+        val plank = w.store.exercise("plank")!!
+        var s = w.sessions.addSet(w.start(PULL1), pullover)
+        w.sessions.addAfter(s, pullover, plank)
+        s = w.reload(s)
+        val name = s.exercises[pullover].item.name
+        val c = SessionChanges.of(s)
+        assertEquals(listOf(plank.name) to listOf(SessionChanges.Sets(name, 4)), c.added to c.sets)
+        assertFalse(c.other)
+        // Skipped, it stays as it was in the workout, and the one added today does not enter.
+        s = w.sessions.skip(w.sessions.skip(s, pullover), pullover + 1)
+        assertFalse(SessionChanges.of(s).any)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C08 Uma linha para cada mudança - série acrescentada e removida não é mudança`() = runTest {
+        val w = SessionWorld()
+        val more = w.sessions.addSet(w.start(PULL1), pullover)
+        val same = w.sessions.removeSet(more, pullover, 3)
+        assertTrue(same.exercises[pullover].setsChanged)
+        assertFalse(SessionChanges.of(same).any)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C08 Uma linha para cada mudança - superset feito e desfeito`() = runTest {
+        val w = SessionWorld()
+        val linked = w.sessions.toggleSuperset(w.start(PULL1), 1)
+        val names = linked.exercises.slice(1..2).map { it.item.name }
+        assertEquals(listOf(names), SessionChanges.of(linked).supersets)
+        assertFalse(SessionChanges.of(w.sessions.toggleSuperset(linked, 1)).any, "made and undone today: as the workout is")
+
+        // A superset of the workout, undone today; the device keeps what it was.
+        w.sessions.discard(linked.id)
+        val apart = w.reload(w.sessions.toggleSuperset(w.start(PULL1), 5))
+        val c = SessionChanges.of(apart)
+        assertEquals(listOf(apart.exercises.slice(5..6).map { it.item.name }) to emptyList(), c.undone to c.supersets)
+        assertTrue(c.any)
+        // The exercise before joins one of them: both lines.
+        val moved = SessionChanges.of(w.sessions.toggleSuperset(apart, 4))
+        assertEquals(1 to 1, moved.undone.size to moved.supersets.size)
+        assertFalse(SessionChanges.of(w.sessions.toggleSuperset(apart, 5)).any, "together again: as the workout is")
     }
 }

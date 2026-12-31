@@ -22127,6 +22127,27 @@
         "web:workouts"
       ]
     },
+    "summary.changeAdded": {
+      "en-US": "{exercise} is added to “{workout}”",
+      "pt-BR": "{exercise} entra em “{workout}”",
+      "parametros": [
+        "exercise",
+        "workout"
+      ],
+      "destinos": [
+        "android:workouts"
+      ]
+    },
+    "summary.changeSupersetUndone": {
+      "en-US": "Superset undone · {exercises}",
+      "pt-BR": "Superset desfeito · {exercises}",
+      "parametros": [
+        "exercises"
+      ],
+      "destinos": [
+        "android:workouts"
+      ]
+    },
     "summary.useTodayWeights": {
       "en-US": "Use today's weights as targets",
       "pt-BR": "Usar as cargas de hoje como alvo",
@@ -23024,6 +23045,34 @@
         "android:goals",
         "ios:goals",
         "web:goals"
+      ]
+    },
+    "goals.completedNotice": {
+      "en-US": "Goal completed.",
+      "pt-BR": "Objetivo concluído.",
+      "destinos": [
+        "android:goals"
+      ]
+    },
+    "goals.archivedNotice": {
+      "en-US": "Goal archived.",
+      "pt-BR": "Objetivo arquivado.",
+      "destinos": [
+        "android:goals"
+      ]
+    },
+    "goals.reactivatedNotice": {
+      "en-US": "Goal reactivated.",
+      "pt-BR": "Objetivo reativado.",
+      "destinos": [
+        "android:goals"
+      ]
+    },
+    "goals.deletedNotice": {
+      "en-US": "Goal deleted.",
+      "pt-BR": "Objetivo excluído.",
+      "destinos": [
+        "android:goals"
       ]
     },
     "goals.editTitle": {
