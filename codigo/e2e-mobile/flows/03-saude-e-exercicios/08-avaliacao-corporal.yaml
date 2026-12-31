@@ -310,6 +310,11 @@ onFlowComplete:
     file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Abdominal, mm"
 - inputText: "20"
+# No iPhone a Coxa fica atrás do teclado: fecha antes de tocar nela.
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Coxa, mm"
     direction: DOWN
@@ -377,6 +382,11 @@ onFlowComplete:
     file: ../../subflows/esperar-teclado.yaml
 - tapOn: "Abdominal, mm"
 - inputText: "20"
+# No iPhone a Coxa fica atrás do teclado: fecha antes de tocar nela.
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Coxa, mm"
     direction: DOWN

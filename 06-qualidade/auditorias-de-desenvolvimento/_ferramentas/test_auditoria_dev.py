@@ -1622,6 +1622,22 @@ class TestesExecutarTest(unittest.TestCase):
             self.assertEqual([c["nome"] for c in ad.casos_junit(str(resultado))], ["a"])
             self.assertEqual(json.loads(Path(f"{resultado}.meta.json").read_text(encoding="utf-8"))["sha"], "new")
 
+    def test_the_simulator_keyboard_is_adjusted_once_before_the_journeys_and_only_with_a_device(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "sha_atual", return_value="new"), mock.patch("builtins.print"):
+            Path(pasta, ad.JORNADAS_MOBILE).mkdir(parents=True)
+            rodou, ajustes = Path(pasta, "ran"), []
+            suite = {"componente": "app-ios", "nome": "e2e", "pasta": ad.JORNADAS_MOBILE, "comando": f"touch {rodou}"}
+            for udid, esperado in (("UDID", [("UDID", False)]), ("", [])):
+                rodou.unlink(missing_ok=True)
+                ajustes.clear()
+                with mock.patch.dict(os.environ, {"MFP_IOS_DEVICE": udid}), mock.patch.object(ad, "config", return_value={"suites": [suite]}), \
+                        mock.patch.object(ad, "ajustar_teclado", side_effect=lambda u: ajustes.append((u, rodou.exists())) or []):
+                    ad.rodar_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None))
+                self.assertTrue(rodou.exists())
+                self.assertEqual(ajustes, esperado)
+
     def lose_the_device(self, falhas: list[str], reinicia=True, jornadas="01-a,02-b,03-c", antes=""):
         """Runs `testes` over a fake Maestro: each run writes the next XML of `falhas`. Returns (journeys of each run, result, log)."""
         with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \

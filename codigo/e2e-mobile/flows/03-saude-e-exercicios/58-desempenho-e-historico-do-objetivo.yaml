@@ -144,13 +144,13 @@ onFlowComplete:
 - assertVisible: "Salvar registro"
 - tapOn: "Peso, kg"
 - inputText: "0"
+- extendedWaitUntil:
+    visible: "Informe um valor maior que 0\\."
+    timeout: 5000
 - runFlow:
     when:
       platform: iOS
     file: ../../subflows/esperar-teclado.yaml
-- extendedWaitUntil:
-    visible: "Informe um valor maior que 0\\."
-    timeout: 5000
 - tapOn: "Salvar registro"
 - waitForAnimationToEnd
 - assertVisible: "Salvar registro"
