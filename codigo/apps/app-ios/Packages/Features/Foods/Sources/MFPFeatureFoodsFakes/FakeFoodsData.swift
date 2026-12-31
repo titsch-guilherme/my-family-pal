@@ -25,6 +25,7 @@ public struct FakeEntry: Equatable, Sendable {
 
 public struct FakeRecipe: Equatable, Sendable {
     public let recipeId: String, name: String, perServing: Macros, allergens: [String], servings: Int
+    public var notForDiets: [String] = []
 }
 
 public struct FakeTargets: Equatable, Sendable {

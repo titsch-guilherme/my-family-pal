@@ -581,8 +581,9 @@ fun MfpFieldRow(fields: List<@Composable () -> Unit>, modifier: Modifier = Modif
  * largura da tela menos 2×24 até 560 dp, sobre o véu `scrim` do design system. Simples = título em pergunta e uma frase;
  * reforçada = ícone de 28 dp (triângulo de alerta em `danger-fg`, ou `icon`), lista do que muda (14/1,5 `text-primary`,
  * marcadores com recuo de 20) e botão de perigo com o verbo. Ações à direita (Text + confirmatória), 8 dp entre elas; a
- * ação destrutiva não fecha pelo véu. O que passa da altura da tela rola, e as ações ficam sempre à vista (RNF-USAB-005);
- * só com um campo e pouca altura (celular deitado com o teclado) elas vão para o fim da rolagem.
+ * ação destrutiva não fecha pelo véu, mas fecha pelo voltar do sistema enquanto não está sendo enviada. O que passa da
+ * altura da tela rola, e as ações ficam sempre à vista (RNF-USAB-005); só com um campo e pouca altura (celular deitado
+ * com o teclado) elas vão para o fim da rolagem.
  */
 @Composable
 fun MfpDialog(
@@ -598,15 +599,19 @@ fun MfpDialog(
     icon: ImageVector? = if (items.isNotEmpty()) MfpGlyphs.Warning else null,
     iconTint: Color? = null,
     confirmEnabled: Boolean = true,
-    /** False when the dismiss button is itself a choice ("Descartar"): the scrim and back then do nothing. */
+    /** False when the dismiss button is itself a choice ("Descartar"): the scrim then does nothing, and back needs [onBack]. */
     dismissOnScrim: Boolean = true,
+    /** The system back: gives up without choosing anything, also on a destructive Dialog, except while it is being sent. */
+    onBack: (() -> Unit)? = if (dismissOnScrim) onDismiss else null,
     content: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
     val dismissible = !busy && !danger && dismissOnScrim
     Dialog(
-        onDismissRequest = { if (dismissible) onDismiss() },
-        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false),
+        // Only the system back gets here: a tap outside is on the scrim below.
+        onDismissRequest = { if (!busy) onBack?.invoke() },
+        // The window has the title from its first event, for the screen reader to say it before the text it goes to.
+        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false, windowTitle = title),
     ) {
         // The platform dim is replaced by the design-system scrim, drawn edge to edge.
         (LocalView.current.parent as? DialogWindowProvider)?.window?.let { window ->

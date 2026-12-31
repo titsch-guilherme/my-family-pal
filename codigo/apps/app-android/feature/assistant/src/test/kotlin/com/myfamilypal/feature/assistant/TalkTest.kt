@@ -1,0 +1,158 @@
+package com.myfamilypal.feature.assistant
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.assistant.application.Talk
+import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantRequest
+import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Message
+import com.myfamilypal.feature.assistant.domain.MessagePart
+import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.Role
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** One request at a time, and what becomes of it when it is stopped, cut or refused. */
+class TalkTest {
+    private val gateway = ScriptedGateway()
+    private val gone = MfpError.NotFound("conversation-not-found")
+
+    private fun request(id: String, text: String = "oi") = AssistantRequest(text, id, "pt-BR")
+    private fun TestScope.ask(talk: Talk, id: String, text: String = "oi") {
+        talk.ask(request(id, text))
+        runCurrent()
+    }
+    private fun TestScope.answer(call: ScriptedGateway.Asked, id: String, text: String) {
+        call.says(AnswerEvent.Started("c1", id), AnswerEvent.TextDelta(id, 0, text), AnswerEvent.Completed(id))
+        call.ends()
+        runCurrent()
+    }
+    private val Talk.now get() = conversation.value
+
+    @Test
+    fun `goes on in the conversation the service opened`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        assertNull(gateway.asked.single().conversationId)
+        answer(gateway.asked[0], "a1", "Olá")
+        ask(talk, "r2")
+        assertEquals("c1", gateway.asked[1].conversationId)
+        assertEquals(listOf("r1", "a1", "r2"), talk.now.messages.map { it.messageId })
+    }
+
+    @Test
+    fun `a second request while an answer arrives is ignored`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        ask(talk, "r2")
+        assertEquals(listOf("r1"), gateway.asked.map { it.request.clientMessageId })
+    }
+
+    @Test
+    fun `stopping a known answer closes it here and tells the service`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        gateway.asked[0].says(AnswerEvent.Started("c1", "a1"), AnswerEvent.TextDelta("a1", 0, "Par"))
+        runCurrent()
+        talk.stop()
+        gateway.asked[0].says(AnswerEvent.TextDelta("a1", 0, "aqui"))
+        runCurrent()
+        assertEquals(listOf("c1" to "a1"), gateway.stopped)
+        assertEquals("Par" to MessageState.Interrupted, talk.now.messages.last().let { it.text to it.state })
+        assertFalse(talk.now.isAnswering)
+    }
+
+    @Test
+    fun `stopping before the service says which answer it is stops it there as soon as it does`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        talk.stop()
+        assertEquals(emptyList(), gateway.stopped)
+        gateway.asked[0].says(AnswerEvent.Started("c1", "a1"), AnswerEvent.TextDelta("a1", 0, "Par"))
+        runCurrent()
+        assertEquals(listOf("c1" to "a1"), gateway.stopped)
+        // The conversation can now be read, and nothing of the answer shows.
+        assertEquals("c1", talk.now.conversationId)
+        assertEquals(listOf("r1", "r1:cut"), talk.now.messages.map { it.messageId })
+        assertTrue(talk.now.outdated)
+    }
+
+    @Test
+    fun `an answer stopped late does not touch the next one`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        talk.stop()
+        ask(talk, "r2", "outra")
+        gateway.asked[0].says(AnswerEvent.Started("c-old", "a1"))
+        runCurrent()
+        assertEquals(listOf("c-old" to "a1"), gateway.stopped)
+        assertNull(talk.now.conversationId)
+        answer(gateway.asked[1], "a2", "Olá")
+        assertEquals("Olá", talk.now.messages.last().text)
+    }
+
+    @Test
+    fun `with no event at all, the request was not sent and keeps its id for another try`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        gateway.asked[0].ends(MfpError.Network())
+        runCurrent()
+        assertEquals(MessageState.NotSent, talk.now.messages.single().state)
+        assertFalse(talk.now.isAnswering)
+        ask(talk, "r1")
+        assertEquals(listOf("r1", "r1"), gateway.asked.map { it.request.clientMessageId })
+        assertEquals(MessageState.Complete, talk.now.messages.single().state)
+    }
+
+    @Test
+    fun `a conversation deleted elsewhere - the request stays, to be sent in a new one`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        answer(gateway.asked[0], "a1", "Olá")
+        ask(talk, "r2", "outra")
+        gateway.asked[1].ends(gone)
+        runCurrent()
+        assertNull(talk.now.conversationId)
+        assertEquals(listOf("r2" to MessageState.NotSent), talk.now.messages.map { it.messageId to it.state })
+        // Refused even so: the service had taken it before the conversation was deleted.
+        ask(talk, "r2", "outra")
+        gateway.asked[2].ends(gone)
+        runCurrent()
+        assertEquals(Conversation(), talk.now)
+    }
+
+    @Test
+    fun `starting over hangs up, and what comes late is not heard`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        gateway.asked[0].says(AnswerEvent.Started("c1", "a1"))
+        runCurrent()
+        talk.restart()
+        gateway.asked[0].says(AnswerEvent.TextDelta("a1", 0, "Olá"))
+        runCurrent()
+        assertEquals(Conversation(), talk.now)
+        assertEquals(emptyList(), gateway.stopped)
+    }
+
+    @Test
+    fun `reading again shows what the service kept, and nothing when it no longer has it`() = runTest {
+        val cut = Conversation("c1", listOf(Message("a1", Role.Assistant, MessageState.Interrupted, emptyList())), outdated = true)
+        val whole = Conversation("c1", listOf(Message("a1", Role.Assistant, MessageState.Complete, listOf(MessagePart.Text("Olá")))))
+        val talk = Talk(gateway, backgroundScope, cut)
+        assertEquals(MfpError.Network(), talk.reload())
+        assertEquals(cut, talk.now)
+        gateway.stored = MfpResult.Success(whole)
+        assertNull(talk.reload())
+        assertEquals(whole, talk.now)
+        gateway.stored = MfpResult.Failure(gone)
+        assertNull(talk.reload())
+        assertEquals(Conversation(), talk.now)
+    }
+}

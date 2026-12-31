@@ -11,7 +11,7 @@ export default defineConfig({
   timeout: 240_000,
   expect: { timeout: 20_000 },
   outputDir: process.env.MFP_E2E_OUTPUT_DIR ?? 'test-results',
-  reporter: [['list'], ['junit', { outputFile: process.env.MFP_E2E_JUNIT ?? 'test-results/junit.xml' }]],
+  reporter: [['@mfp/e2e-web/support/hide-passwords-reporter.mjs'], ['list'], ['junit', { outputFile: process.env.MFP_E2E_JUNIT ?? 'test-results/junit.xml' }]],
   // No picture of any kind: the only page is the one where the password is typed.
   use: { screenshot: 'off', video: 'off', trace: 'off' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chromium' } }],

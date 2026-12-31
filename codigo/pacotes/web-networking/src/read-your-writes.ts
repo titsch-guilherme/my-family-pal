@@ -156,14 +156,17 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
   };
 }
 
-const perClient = new WeakMap<HttpClient, ReadYourWrites>();
+const perClient = new WeakMap<HttpClient, Map<string, ReadYourWrites>>();
 
-/** The versions of one API client: every module that talks to it through the same client shares them. */
-export const readYourWritesOf = (client: HttpClient): ReadYourWrites => {
-  let tracker = perClient.get(client);
-  if (!tracker) {
-    tracker = createReadYourWrites();
-    perClient.set(client, tracker);
-  }
+/**
+ * The versions of one API client: every module that talks to it through the same client shares them. Nutrition keeps its
+ * own (`'nutrition'`): `entry/` names a diary record there and a progress record in health, and a read that sends the
+ * version of the other service's document waits for one that never comes (DIV-2112).
+ */
+export const readYourWritesOf = (client: HttpClient, of: 'nutrition' | 'others' = 'others'): ReadYourWrites => {
+  const trackers = perClient.get(client) ?? new Map<string, ReadYourWrites>();
+  perClient.set(client, trackers);
+  const tracker = trackers.get(of) ?? createReadYourWrites();
+  trackers.set(of, tracker);
   return tracker;
 };

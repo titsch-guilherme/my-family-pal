@@ -50,6 +50,7 @@ internal val MfpTypography = Typography(
     headlineSmall = style(Display, 20, 1.25, 600),
     titleLarge = style(Sans, 17, 1.3, 700),
     titleMedium = style(Sans, 17, 1.3, 700),
+    titleSmall = style(Sans, 15, 1.4, 700),
     bodyLarge = style(Sans, 16, 1.5, 400),
     bodyMedium = style(Sans, 14, 1.45, 400),
     bodySmall = style(Sans, 12, 1.3, 500),

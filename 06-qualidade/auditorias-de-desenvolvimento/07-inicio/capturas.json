@@ -5509,7 +5509,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -5536,15 +5537,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:27",
       "origem": "playwright"
     },
     {
@@ -5570,7 +5572,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -5597,15 +5600,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:35",
       "origem": "playwright"
     },
     {
@@ -5631,7 +5635,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -5658,15 +5663,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:38",
       "origem": "playwright"
     },
     {
@@ -5692,7 +5698,8 @@
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
         "RF-INI-RESUMO-006",
-        "RF-INI-ATALHO-003"
+        "RF-INI-ATALHO-003",
+        "RF-INI-ATALHO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -5719,15 +5726,16 @@
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
         "RF-INI-ATALHO-003:C02",
-        "RF-INI-RESUMO-006:C01"
+        "RF-INI-RESUMO-006:C01",
+        "RF-INI-ATALHO-001:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:31",
       "origem": "playwright"
     },
     {
@@ -6280,9 +6288,9 @@
       "tema": "claro",
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:14",
       "origem": "playwright"
     },
     {
@@ -6317,9 +6325,9 @@
       "tema": "claro",
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:21",
       "origem": "playwright"
     },
     {
@@ -6354,9 +6362,9 @@
       "tema": "claro",
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:24",
       "origem": "playwright"
     },
     {
@@ -6391,9 +6399,9 @@
       "tema": "claro",
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 11605)",
-      "sha": "44f0eda42",
-      "capturado_em": "2026-12-24T19:37:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21455)",
+      "sha": "df6fa5d04b",
+      "capturado_em": "2026-12-31T13:57:17",
       "origem": "playwright"
     },
     {
