@@ -4471,7 +4471,8 @@
       "cenario": "C07",
       "titulo": "Alimento que não combina com a dieta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "38-avisos-ao-registrar-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -4797,7 +4798,8 @@
       "cenario": "C08",
       "titulo": "Prato que saiu do catálogo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "38-avisos-ao-registrar-no-diario"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
