@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // The workout conducted by the assistant (RF-IA-TREINO-001 to -008): the panel over a health service with one session.
+import { QueryClient } from '@tanstack/react-query';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { guide, workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
@@ -76,6 +77,20 @@ describe('entering and leaving', () => {
     workouts.session = { ...PULL, revision: 1 };
     await gateway.say(STARTED, { type: 'tool.started', messageId: 'a1', statusKey: 'assistant.status.saving' }, says('Puxar 1 começou.'), DONE, 'end');
     expect(panel()).toBeTruthy();
+  });
+
+  it('[RF-IA-TREINO-002] C06 Mesma sessão da tela de execução: the other screens read again after each change of the panel', async () => {
+    const readAgain = vi.spyOn(QueryClient.prototype, 'invalidateQueries');
+    const others = () => readAgain.mock.calls.filter(([filters]) => filters?.predicate?.({ queryKey: ['workouts', 'session', 'guilherme'] } as never)).length;
+    const { workouts } = await train(null, { entered: false });
+    expect(others()).toBe(0);
+    workouts.session = PULL;
+    await act(async () => void document.dispatchEvent(new Event('visibilitychange')));
+    expect(others()).toBe(1);
+    await touch('Continuar com o assistente');
+    await touch('Registrar série');
+    expect(others()).toBe(2);
+    readAgain.mockRestore();
   });
 
   it('shows nothing without a workout', async () => {
