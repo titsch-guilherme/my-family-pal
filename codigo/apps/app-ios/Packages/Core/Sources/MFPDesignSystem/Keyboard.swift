@@ -63,6 +63,20 @@ public enum MfpActionPlace: Sendable {
     static let minimumHeight: CGFloat = 278
 }
 
+/// The main action of a screen, in one of its two places (RF-APP-TELA-001 C05 and C07). A screen writes it twice, at the end of
+/// what scrolls (`.scrolls`) and in the bottom safe area inset (`.fixed`); only one of them shows.
+public struct MfpAction<Dock: View>: View {
+    let place: MfpActionPlace
+    let dock: Dock
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
+
+    public init(_ place: MfpActionPlace, @ViewBuilder dock: () -> Dock) { self.place = place; self.dock = dock() }
+
+    public var body: some View {
+        if MfpActionPlace.with(spaceAboveKeyboard: MfpKeyboard.shared.top, textScale: textScale) == place { dock }
+    }
+}
+
 public extension EnvironmentValues {
     /// Fixes the panel, for the capture tests, which have no keyboard.
     @Entry var mfpFooterPanel: MfpFooterPanel? = nil

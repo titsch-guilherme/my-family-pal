@@ -190,7 +190,7 @@ import Testing
     }
 
     @Test("[RF-SAU-OBJETIVO-005] ListGoals traz createdAt e statusChangedAt: \"arquivado em 2 out\" sai do statusChangedAt")
-    func goalInstants() async throws {
+    @MainActor func goalInstants() async throws {
         let (gw, t) = gateway(["/ListGoals": """
             {"items":[
               {"goalId":"g-1","memberId":"m-1","type":"performance","measureId":null,"performanceName":"Supino","unit":"kg","title":"Supino com 80 kg",
@@ -212,7 +212,7 @@ import Testing
     }
 
     @Test("[RF-SAU-PROGRESSO-003] GetProgressHistory traz createdAt e editedAt: \"Registrado por Marina em 1 dez, 7:42\"")
-    func entryInstants() async throws {
+    @MainActor func entryInstants() async throws {
         let (gw, _) = gateway(["/GetProgressHistory": """
             {"items":[
               {"entryId":"e-2","measureId":"body-weight","performanceName":null,"value":81.6,"unit":"kg","date":"2026-12-01","source":"manual",

@@ -2,7 +2,8 @@ import Testing
 @testable import MFPFeatureAssistant
 import MFPFeatureAssistantFakes
 
-@Suite struct LoadAssistantOverviewTests {
+// On the main actor: `T.portuguese` is one value for the whole process, and other suites read it there (DIV-2444).
+@MainActor @Suite struct LoadAssistantOverviewTests {
     // The title comes from the texts of the app, which follow the language of the Mac.
     init() { T.portuguese = true }
 
