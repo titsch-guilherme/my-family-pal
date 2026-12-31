@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Prato que saiu do catálogo | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C08 Prato que saiu do catálogo | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C08 Prato que saiu do catálogo | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E22 | passou |
+| C08 Prato que saiu do catálogo | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/21-receita-em-uso.spec.mjs` | dev | E23 | passou |
 
 ## 2. Execuções
 
@@ -119,6 +120,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; aviso de restrição em "Registrar tudo" (DIV-2472); pacote `Foods` do app-ios 340 de 340 |
 | E21 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornadas 02/07, 02/28 e 02/34 passaram inteiras |
 | E22 | 2026-12-31 | `8d71f5478f` | Local (Vitest e Chromium, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: foods 366, sem falha; o prato que saiu do catálogo pede confirmação (r37) |
+| E23 | 2026-12-31 | `9e3fa1a7b3` | dev | passou | [PR 1116](https://github.com/titsch-guilherme/my-family-pal/pull/1116); site e API de dev (entrega `be40f0c5ab`): jornada web `21-receita-em-uso` passou inteira; o prato sem receita nem ingrediente no catálogo pede confirmação e registra com os valores do cardápio |
 
 ## 3. RNF verificados junto
 
