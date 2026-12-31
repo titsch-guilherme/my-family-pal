@@ -71,7 +71,7 @@ export const dev: EnvConfig = {
   assistant: {
     throttle: { rate: 5, burst: 10 },
     dependentPhotos: true,
-    // The cheapest Claude of today. Its reasoning would come out of the 1,000 tokens of an answer.
+    // The cheapest Claude of today. Its reasoning would come out of the 4,000 tokens of an answer.
     model: {
       provider: 'anthropic',
       id: 'claude-haiku-5-5',

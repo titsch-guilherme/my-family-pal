@@ -11,12 +11,14 @@ describe('RF-IA-CONVERSA-002 Pedido em linguagem natural', () => {
   it('[RF-IA-CONVERSA-002] C04 Idioma do app', async () => {
     const chat = await makeChat(new ScriptedModel(call('search_exercises', { text: 'squat' }), say('You have one.')));
     await chat.send({ text: 'Which squats are there?', locale: 'en-US' });
-    expect(JSON.parse(chat.model.requests[0]?.context ?? '')).toMatchObject({ answerLanguage: 'US English' });
+    expect(JSON.parse(chat.model.requests[0]?.context.split('\n\n')[0] ?? '')).toMatchObject({ answerLanguage: 'US English' });
+    expect(chat.model.requests[0]?.context).toContain('Write everything in US English');
     expect(chat.calls[0]?.params).toMatchObject({ locale: 'en-US' });
 
     chat.model.add(say('Oi!'));
     await chat.send('Oi');
-    expect(JSON.parse(chat.model.requests[2]?.context ?? '')).toMatchObject({ answerLanguage: 'Brazilian Portuguese' });
+    expect(JSON.parse(chat.model.requests[2]?.context.split('\n\n')[0] ?? '')).toMatchObject({ answerLanguage: 'Brazilian Portuguese' });
+    expect(chat.model.requests[2]?.context).toContain('Escreva tudo em português do Brasil');
   });
 
   it('a suggestion asks for what its button says, in the language of the app', async () => {
@@ -38,7 +40,7 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
     const marina = { familyId: 'fam-1', familyName: 'Família de Guilherme', memberId: 'marina', displayName: 'Marina', role: 'member' } as const;
     const chat = await makeChat(new ScriptedModel(call('get_member_macro_targets'), say('100 g de proteína.')), { members: { read: () => Promise.resolve(marina) } });
     await chat.send('mostra minhas metas de macros', 'marina', { 'x-time-zone': 'America/New_York' });
-    expect(JSON.parse(chat.model.requests[0]?.context ?? '')).toEqual({
+    expect(JSON.parse(chat.model.requests[0]?.context.split('\n\n')[0] ?? '')).toEqual({
       person: { name: 'Marina', memberId: 'marina', role: 'member' },
       answerLanguage: 'Brazilian Portuguese',
       today: '2026-12-08',
