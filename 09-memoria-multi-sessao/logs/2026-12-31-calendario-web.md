@@ -17,4 +17,4 @@ pedido: 98-prompt/2026-12-31-finalizar-tarefas.md
 ## O que falta
 
 - Repetição mensal pelo dia da semana (TAR-P-27) no formulário do evento, depois da rodada r09.
-- Registros de validação de `RF-TAR-LEMBRETE-*` no web, depois do serviço de lembretes na main.
+- "Para todos os adultos" na linha do lembrete de uma tarefa livre (`RN-TAR-LEMBRETE-006`): o texto ainda não está no catálogo; vai na próxima rodada do 08. Hoje o formulário já diz isso na explicação de "Livre".
