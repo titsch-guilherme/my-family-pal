@@ -33,9 +33,13 @@ Em 2026-12-31 o responsável aceitou a `INI-P-27`. Suíte Core no simulador: 70 
 
 No iPad, com o mesmo dia: em 200%, o iPad mini em pé e o iPad Pro de 13 polegadas em pé e deitado; na letra máxima, parte do painel no iPad mini em pé. Cada widget ocupa a linha inteira, nada corta texto e o selo não cobre o ícone na navegação lateral.
 
-Com erro o circular não tem cabeçalho; pelo código, o anel fica ao lado da mensagem e de "Tentar de novo", como o protótipo mostra desde a revisão do PR 1089. O teste `theRingStaysWholeBesideAShortText` cobre o cartão sem cabeçalho.
+Os outros estados, no iPhone 18 Pro Max em pé, com um build temporário do Mock que recebia o estado do painel (a linha não entrou no código):
 
-Falta ver com letra grande: widgets vazios, dia completo, erro e carregando.
+- Em 200%: vazio, dia completo, erro da Saúde e carregando. Nenhum texto cortado. Com erro o circular não tem cabeçalho, e o anel fica ao lado da mensagem e de "Tentar de novo". Carregando, cada bloco ocupa a linha inteira.
+- Na letra máxima: os mesmos estados, passando pelo painel sem parar em cada widget. Os botões quebram em duas linhas dentro da própria forma.
+- Defeito achado na letra máxima, no dia completo: o selo de feito cobria a última letra de "Treino de hoje". Com letra de acessibilidade, o título do widget feito agora para antes do selo. Teste: `theTitleOfADoneWidgetStopsBeforeTheTick`.
+
+Falta: compilar a correção do selo, rodar a suíte Core e ver o dia completo no app; ver os quatro estados no iPhone 18 Pro, que é mais estreito.
 
 ## Só num iPhone de verdade
 

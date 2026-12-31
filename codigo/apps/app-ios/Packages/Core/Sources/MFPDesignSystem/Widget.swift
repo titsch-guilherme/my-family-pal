@@ -33,7 +33,8 @@ private func sans(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font { M
 private func textStyle(_ size: CGFloat) -> Font.TextStyle { size >= 15 ? .subheadline : size >= 13 ? .footnote : size >= 12 ? .caption : .caption2 }
 
 /// What the pieces inside a widget need to know of it (the CSS descendants of `.mfp-widget--*`).
-private struct WidgetLook { var circle = false, empty = false, module: MfpModule?, streak: MfpWidgetStreak? }
+/// `marked`: the done tick is in the corner of the card, where a title with accessibility text can reach.
+private struct WidgetLook { var circle = false, empty = false, marked = false, module: MfpModule?, streak: MfpWidgetStreak? }
 private struct WidgetLookKey: EnvironmentKey { static let defaultValue = WidgetLook() }
 private extension EnvironmentValues {
     var widgetLook: WidgetLook { get { self[WidgetLookKey.self] } set { self[WidgetLookKey.self] = newValue } }
@@ -85,7 +86,7 @@ public struct MfpWidget<Content: View, Foot: View>: View {
 
     @ViewBuilder private var face: some View {
         let pieces = Group { if round { circle } else { block } }
-            .environment(\.widgetLook, WidgetLook(circle: round, empty: empty && !largeText, module: module, streak: streak))
+            .environment(\.widgetLook, WidgetLook(circle: round, empty: empty && !largeText, marked: done && largeText, module: module, streak: streak))
         if round { pieces.clipShape(.circle).contentShape(.circle) } else { pieces.clipShape(shape).contentShape(shape) }
     }
 
@@ -281,7 +282,8 @@ public struct MfpWidgetHead<Face: View, End: View>: View {
     }
 
     public var body: some View {
-        head.layoutValue(key: WidgetHeadPart.self, value: true)
+        // The tick takes 20 pt of the content's width, and the title stops 4 pt before it (DIV-2393).
+        head.padding(.trailing, look.marked ? 24 : 0).layoutValue(key: WidgetHeadPart.self, value: true)
     }
 
     @ViewBuilder private var head: some View {

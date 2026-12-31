@@ -87,6 +87,17 @@ struct LargeTextLayoutTests {
         #expect(card(.accessibility1, false) == 200)
     }
 
+    @Test func theTitleOfADoneWidgetStopsBeforeTheTick() {
+        func card(_ width: CGFloat, _ size: DynamicTypeSize, done: Bool) -> CGFloat {
+            height(MfpWidget(.rect, done: done) { MfpWidgetHead("Treino de hoje", icon: .stroke("M0 0")) }, width: width, size)
+        }
+        let size = DynamicTypeSize.accessibility5, widths = Array(stride(from: CGFloat(200), through: 440, by: 8))
+        #expect(widths.allSatisfy { card($0, size, done: true) == card($0 - 24, size, done: false) })
+        // At some of them the tick is what breaks the title.
+        #expect(widths.contains { card($0, size, done: true) > card($0, size, done: false) + 10 })
+        #expect(widths.allSatisfy { card($0, .large, done: true) == card($0, .large, done: false) })
+    }
+
     @Test func theMealsGoOneBelowTheOtherWithTheirWholeName() {
         func meals(_ dish: String, _ count: Int) -> some View { MfpWidgetMeals(Array(repeating: MfpWidgetMeal(meal: "Almoço", dish: dish, state: .later), count: count)) }
         let size = DynamicTypeSize.accessibility3, long = "Escondidinho de abóbora com carne seca"
