@@ -359,7 +359,8 @@ private struct MacroTrack: View {
 /// Day summary of the diary (EnergySummary, 3-aprovado): the calorie ring (148 pt, 112 in a box up to 360 pt) between
 /// "Consumido" and "Meta", one bar per macro of the target, and the hint and action. Without a target there are no
 /// sides and no bars, and the center shows "Consumido". Past the target the ring is full, with no error color
-/// (RN-ALI-DIARIO-003).
+/// (RN-ALI-DIARIO-003). With a font over the usual size, the ring grows with its text, and what does not fit goes down: the
+/// sides below the ring and the macros one under the other (RNF-USAB-005, DIV-2394).
 public struct MfpEnergySummary<Action: View>: View {
     let label: String
     let progress: Double
@@ -371,6 +372,7 @@ public struct MfpEnergySummary<Action: View>: View {
     let hint: String?
     let action: Action
     @State private var width: CGFloat = 400
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     public init(label: String, progress: Double, centerLabel: String, centerValue: String, centerUnit: String, ringLabel: String? = nil,
                 sides: (left: (String, String), right: (String, String))? = nil, over: Bool = false, macros: [MfpEnergyMacro] = [], hint: String? = nil,
@@ -381,43 +383,33 @@ public struct MfpEnergySummary<Action: View>: View {
 
     public var body: some View {
         let narrow = width <= 360
-        let value = sides == nil ? 0 : over ? 1 : min(max(progress, 0), 1)
-        let ring: CGFloat = narrow ? 112 : 148
+        let large = typeSize > .large
         VStack(spacing: MfpSpace.s4) {
-            HStack(spacing: MfpSpace.s3) {
-                side(sides?.left, narrow)
-                ZStack {
-                    EnergyRing(value: value, stroke: 12)
-                    VStack(spacing: 0) {
-                        Text(centerLabel.uppercased()).font(sans(12, .semibold)).tracking(0.72).foregroundStyle(MfpColor.moduleAlimentacaoFg)
-                        Text(centerValue).font(MfpFont.serif(narrow ? 26 : 34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        Text(centerUnit).font(sans(12, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).padding(.top, 2)
+            if large {
+                ViewThatFits(in: .horizontal) {
+                    ringRow(narrow)
+                    VStack(spacing: MfpSpace.s3) {
+                        ring(narrow)
+                        if let sides {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(alignment: .top, spacing: MfpSpace.s3) { side(sides.left, narrow); side(sides.right, narrow) }
+                                VStack(spacing: MfpSpace.s2) { side(sides.left, narrow); side(sides.right, narrow) }
+                            }
+                        }
                     }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(centerLabel) \(centerValue) \(centerUnit)")
                 }
-                .frame(width: ring, height: ring)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel(ringLabel ?? "")
-                side(sides?.right, narrow)
+            } else {
+                ringRow(narrow)
             }
             if !macros.isEmpty {
-                HStack(alignment: .top, spacing: narrow ? 6 : 8) {
-                    ForEach(macros, id: \.self) { m in
-                        VStack(alignment: .leading, spacing: 0) {
-                            // One line, as the prototype ("Carboidrato" in the 300 pt column of the wide layout).
-                            Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary).lineLimit(1).fixedSize()
-                            Text(m.text).font(sans(narrow ? 13 : 14, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                                .padding(.top, 2).padding(.bottom, 8)
-                            Spacer(minLength: 0)
-                            MacroTrack(percent: m.percent, color: m.kind.tint, height: 6, description: m.description)
-                        }
-                        .padding(narrow ? 8 : 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                if large {
+                    ViewThatFits(in: .horizontal) {
+                        macroRow(narrow)
+                        VStack(spacing: narrow ? 6 : 8) { macroTiles(narrow) }.fixedSize(horizontal: false, vertical: true)
                     }
+                } else {
+                    macroRow(narrow)
                 }
-                .fixedSize(horizontal: false, vertical: true)
             }
             if let hint {
                 Text(hint).font(sans(14)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center).frame(maxWidth: .infinity)
@@ -432,15 +424,79 @@ public struct MfpEnergySummary<Action: View>: View {
         .accessibilityLabel(label)
     }
 
+    private func ringRow(_ narrow: Bool) -> some View {
+        HStack(spacing: MfpSpace.s3) {
+            side(sides?.left, narrow)
+            ring(narrow)
+            side(sides?.right, narrow)
+        }
+    }
+
+    private func ring(_ narrow: Bool) -> some View {
+        MfpRingLayout(side: narrow ? 112 : 148, stroke: 12, grows: typeSize > .large) {
+            EnergyRing(value: sides == nil ? 0 : over ? 1 : min(max(progress, 0), 1), stroke: 12)
+            VStack(spacing: 0) {
+                Text(centerLabel.uppercased()).font(sans(12, .semibold)).tracking(0.72).foregroundStyle(MfpColor.moduleAlimentacaoFg)
+                Text(centerValue).font(MfpFont.serif(narrow ? 26 : 34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                Text(centerUnit).font(sans(12, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).padding(.top, 2)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(centerLabel) \(centerValue) \(centerUnit)")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(ringLabel ?? "")
+    }
+
+    private func macroRow(_ narrow: Bool) -> some View {
+        HStack(alignment: .top, spacing: narrow ? 6 : 8) { macroTiles(narrow) }.fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func macroTiles(_ narrow: Bool) -> some View {
+        ForEach(macros, id: \.self) { m in
+            VStack(alignment: .leading, spacing: 0) {
+                // One line, as the prototype ("Carboidrato" in the 300 pt column of the wide layout).
+                Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary).lineLimit(1).fixedSize()
+                Text(m.text).font(sans(narrow ? 13 : 14, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    .padding(.top, 2).padding(.bottom, 8)
+                Spacer(minLength: 0)
+                MacroTrack(percent: m.percent, color: m.kind.tint, height: 6, description: m.description)
+            }
+            .padding(narrow ? 8 : 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+        }
+    }
+
     @ViewBuilder private func side(_ s: (String, String)?, _ narrow: Bool) -> some View {
         VStack(spacing: 0) {
             if let s {
                 Text(s.0).font(sans(13, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center).lineLimit(1).fixedSize()
                 Text(s.1).font(MfpFont.serif(narrow ? 18 : 22, .title2)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    .fixedSize(horizontal: typeSize > .large, vertical: false)
             }
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The ring and the text in its middle: a square of `side`, or, when it `grows`, as wide as the text needs inside the stroke,
+/// up to the width there is.
+struct MfpRingLayout: Layout {
+    let side: CGFloat, stroke: CGFloat
+    let grows: Bool
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard grows else { return CGSize(width: side, height: side) }
+        let text = subviews[1].sizeThatFits(.unspecified)
+        let needed = max(side, (hypot(text.width, text.height) + 2 * stroke + 8).rounded(.up))
+        let square = min(needed, max(side, proposal.width ?? .infinity))
+        return CGSize(width: square, height: square)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+        subviews[1].place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: grows ? .unspecified : ProposedViewSize(bounds.size))
     }
 }
 

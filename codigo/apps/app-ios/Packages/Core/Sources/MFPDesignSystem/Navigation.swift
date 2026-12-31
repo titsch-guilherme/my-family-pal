@@ -335,7 +335,8 @@ extension View {
 
 /// SegmentedControl, variante navegação (`mfp-segmented`): seções de um destino no topo da tela raiz. Trilha
 /// `bg-subtle` em pílula com 4 pt de respiro; segmento de 40 pt (alvo de 48), 14 pt 500; selecionado em
-/// `action-secondary`, 700.
+/// `action-secondary`, 700. Labels that do not fit (large font, narrow window) scroll sideways, whole, from the selected
+/// one: the README asks not to cut nor shrink them (RNF-USAB-005, DIV-2394).
 public struct MfpSectionNav: View {
     let label: String
     let sections: [(label: String, selected: Bool)]
@@ -346,6 +347,25 @@ public struct MfpSectionNav: View {
     }
 
     public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            row
+            ScrollViewReader { scroll in
+                ScrollView(.horizontal, showsIndicators: false) { row }
+                    .onAppear { show(scroll) }
+                    .onChange(of: sections.firstIndex { $0.selected }) { show(scroll) }
+            }
+        }
+        .background(MfpColor.bgSubtle, in: .capsule)
+        .clipShape(.capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+
+    private func show(_ scroll: ScrollViewProxy) {
+        if let selected = sections.firstIndex(where: { $0.selected }) { scroll.scrollTo(selected, anchor: .center) }
+    }
+
+    private var row: some View {
         SegmentRow(spacing: 4) {
             ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
                 Button { onSelect(index) } label: {
@@ -360,12 +380,10 @@ public struct MfpSectionNav: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(section.selected ? [.isSelected, .isButton] : .isButton)
+                .id(index)
             }
         }
         .padding(4)
-        .background(MfpColor.bgSubtle, in: .capsule)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(label)
     }
 }
 
