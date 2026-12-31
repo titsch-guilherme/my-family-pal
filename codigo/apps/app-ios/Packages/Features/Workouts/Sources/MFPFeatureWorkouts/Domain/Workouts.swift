@@ -40,14 +40,26 @@ public struct Workout: Sendable, Equatable, Identifiable {
     public var copiedFrom: String?
     /// The last edit, by anyone; nil when the service did not say.
     public var updatedAt: Date?
+    /// Grows with each edit (DIV-2349); nil when the service did not say, and while a change made here has no answer yet:
+    /// the version before it never goes with the new content.
+    public var version: Int?
     public init(id: String, memberId: String, name: String, manualMinutes: Int? = nil, items: [WorkoutItem], lastSessionAt: Date? = nil,
-                createdBy: String? = nil, copiedFrom: String? = nil, updatedAt: Date? = nil) {
+                createdBy: String? = nil, copiedFrom: String? = nil, updatedAt: Date? = nil, version: Int? = nil) {
         self.id = id; self.memberId = memberId; self.name = name; self.manualMinutes = manualMinutes; self.items = items
         self.lastSessionAt = lastSessionAt; self.createdBy = createdBy; self.copiedFrom = copiedFrom; self.updatedAt = updatedAt
+        self.version = version
     }
 
     public var estimatedMinutes: Int { manualMinutes ?? WorkoutRules.estimatedMinutes(items) }
     public var exerciseCount: Int { items.count }
+}
+
+/// What the service answered to a workout sent whole: `version` is the one of that content (DIV-2349); nil when it did not say, or
+/// when it is a service that does not compare versions yet.
+public struct SavedWorkout: Sendable, Equatable {
+    public let id: String
+    public let version: Int?
+    public init(id: String, version: Int? = nil) { self.id = id; self.version = version }
 }
 
 /// Bloco de exibição: um exercício sozinho ou um superset.
