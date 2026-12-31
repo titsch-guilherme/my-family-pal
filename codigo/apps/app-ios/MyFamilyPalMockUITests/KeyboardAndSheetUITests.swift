@@ -258,6 +258,23 @@ import XCTest
         keep("tela-treino-deitado")
     }
 
+    /// With the text at 200% the set and the strip do not fit together: the strip comes after the set, and scrolling shows
+    /// "Pular descanso" whole (SAU-P-47).
+    func test_RF_SAU_EXECUCAO_004_C13_largeTextOnItsSide() {
+        restInTheWorkout(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        settle()
+        XCTAssertTrue(hittable(currentSet))
+        keep("tela-treino-deitado-letra-grande")
+        let skip = app.buttons["Pular descanso"].firstMatch
+        scroll(to: skip, above: 1)
+        settle()
+        XCTAssertTrue(hittable(skip))
+        XCTAssertTrue(app.frame.contains(skip.frame), "a ação inteira na tela: \(skip.frame)")
+        keep("tela-treino-deitado-letra-grande-rolada")
+    }
+
     /// The first result is right under the field, over the keyboard, and everything comes back when it closes (SAU-P-48).
     func test_RF_SAU_EXERCICIO_001_C08_searchOnItsSide() {
         openLibrary()
@@ -268,7 +285,7 @@ import XCTest
         search.tap()
         search.typeText("remada")
         settle()
-        XCTAssertFalse(app.buttons["Filtros"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["Filtros"].firstMatch.waitForNonExistence(timeout: 4))
         XCTAssertTrue(app.buttons["Voltar"].firstMatch.exists)
         let first = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'remada'")).firstMatch
         XCTAssertTrue(first.waitForExistence(timeout: 4))
@@ -279,8 +296,8 @@ import XCTest
     }
 
     /// The first set logged, with its rest going on.
-    private func restInTheWorkout() {
-        launch()
+    private func restInTheWorkout(_ arguments: [String] = []) {
+        launch(arguments)
         tab("Saúde")
         let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 10))
