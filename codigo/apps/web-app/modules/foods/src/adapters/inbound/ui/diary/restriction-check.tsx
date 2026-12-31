@@ -137,7 +137,7 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
     <Dialog
       open
       alert
-      title={only ? only.reasons.join(' ') : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
+      title={only ? only.reasons.join('. ') : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
       body={
         only ? (
           only.allergens.length > 0 ? t.addFood.restrictionConfirm(only.name, lower(joinNames(only.allergens.map(allergenName)))) : undefined

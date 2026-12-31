@@ -13,7 +13,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -101,13 +100,13 @@ fun MfpButton(
     val disabledColors: @Composable (ButtonColors) -> ButtonColors = { it.copy(disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled) }
     val dashed = if (disabled && !(textOnly && onBrand)) Modifier.dashedPill(c.borderStrong) else Modifier
     when (style) {
-        MfpButtonStyle.Primary -> Button(
+        // The same button in the two styles: one that changes from one to the other keeps the focus of the screen reader (DIV-2414).
+        MfpButtonStyle.Primary, MfpButtonStyle.Secondary -> Button(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
-            colors = disabledColors(ButtonDefaults.buttonColors(containerColor = c.actionPrimaryBg, contentColor = c.actionPrimaryFg)),
-        ) { content() }
-        MfpButtonStyle.Secondary -> FilledTonalButton(
-            action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
-            colors = disabledColors(ButtonDefaults.filledTonalButtonColors(containerColor = if (onBrand) c.bgSurface else c.actionSecondaryBg, contentColor = if (onBrand) c.textPrimary else c.actionSecondaryFg)),
+            colors = disabledColors(
+                if (style == MfpButtonStyle.Primary) ButtonDefaults.buttonColors(containerColor = c.actionPrimaryBg, contentColor = c.actionPrimaryFg)
+                else ButtonDefaults.filledTonalButtonColors(containerColor = if (onBrand) c.bgSurface else c.actionSecondaryBg, contentColor = if (onBrand) c.textPrimary else c.actionSecondaryFg),
+            ),
         ) { content() }
         MfpButtonStyle.Danger -> Button(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
