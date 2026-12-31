@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-SAU-OBJETIVO-006 Excluir objetivo
@@ -60,11 +60,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Objetivo sem registros além do inicial | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006ScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
 | C02 Objetivo com histórico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006ScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
 | C02 Objetivo com histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E22 | passou |
-| C01 Objetivo sem registros além do inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E23 | passou |
-| C01 Objetivo sem registros além do inicial | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C01 Objetivo sem registros além do inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C01 Objetivo sem registros além do inicial | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006ScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
 | C01 Objetivo sem registros além do inicial | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E25 | passou |
-| C02 Objetivo com histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E23 | passou |
-| C02 Objetivo com histórico | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
+| C02 Objetivo com histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C02 Objetivo com histórico | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006ScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
 
 ## 2. Execuções
 
@@ -97,6 +97,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
 | E24 | 2026-12-28 | `bfd18e1b2f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#988: app-android unit-jvm 1206; capturas de objetivos e progresso refeitas e comparadas com o protótipo |
 | E25 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
+| E26 | 2026-12-31 | `ba10a8394a` | Local (swift test, macOS e Xcode, simulador de iPhone 18 Pro) | passou | [PR 1097](https://github.com/titsch-guilherme/my-family-pal/pull/1097); Goals 209, Core 207, capturas do 03 138, sem falha. Arrastar para baixo fecha "Excluir objetivo" (DIV-2615) |
+| E27 | 2026-12-31 | `ba10a8394a` | Dev (Maestro, simulador de iPhone 18 Pro) | passou | [PR 1097](https://github.com/titsch-guilherme/my-family-pal/pull/1097); jornada 03/05 contra dev, de primeira |
 
 ## 3. RNF verificados junto
 

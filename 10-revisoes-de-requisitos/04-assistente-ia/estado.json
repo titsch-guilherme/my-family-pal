@@ -275,6 +275,34 @@
           "hash": "e632310079360f68",
           "hash_anterior": "e169564aa306aaf3",
           "feedback": "correção mecânica (DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone); DIV-2472, DIV-2475, DIV-2449"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "2f6873f291ace6d2",
+          "hash_anterior": "6d2d737e92d963e9",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "fd21715d813ca483",
+          "hash_anterior": "e632310079360f68",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
         }
       ],
       "decisao": "aprovado",
@@ -282,7 +310,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e632310079360f68"
+      "hash": "fd21715d813ca483"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

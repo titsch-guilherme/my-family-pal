@@ -58,25 +58,32 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Pausado com data para voltar | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Pausado com data para voltar | agente | mockado | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Pausado com data para voltar | and, ios |  |  |  |  |  |
+| C01 Pausado com data para voltar | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/AssistantScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Pausado com data para voltar | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C01 Pausado com data para voltar | ios |  |  |  |  |  |
 | C01 Pausado com data para voltar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Pausado com data para voltar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 Pausado sem data | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Pausado sem data | agente | mockado | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Pausado sem data | and, ios |  |  |  |  |  |
+| C02 Pausado sem data | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/AssistantScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Pausado sem data | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C02 Pausado sem data | ios |  |  |  |  |  |
 | C02 Pausado sem data | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Pausado sem data | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Pausa só de uma pessoa | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Pausa só de uma pessoa | agente | mockado | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Pausa só de uma pessoa | and, ios | — | N/A — a pausa de uma pessoa é decidida no serviço, sem diferença na tela | — | — | — |
+| C03 Pausa só de uma pessoa | and | — | N/A — a pausa de uma pessoa é decidida no serviço, sem diferença na tela | — | — | — |
+| C03 Pausa só de uma pessoa | ios | — | N/A — a pausa de uma pessoa é decidida no serviço, sem diferença na tela | — | — | — |
 | C03 Pausa só de uma pessoa | web | — | N/A — a pausa de uma pessoa é decidida no serviço, sem diferença na tela | — | — | — |
 | C04 Pausa no meio de uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Pausa no meio de uma conversa | agente | mockado | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Pausa no meio de uma conversa | and, ios |  |  |  |  |  |
+| C04 Pausa no meio de uma conversa | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/AssistantScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Pausa no meio de uma conversa | ios |  |  |  |  |  |
 | C04 Pausa no meio de uma conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Fim da pausa | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Fim da pausa | agente | mockado | `codigo/servicos/api-agente/tests/admin/rf-ia-conversa-018.test.ts` | Local (Vitest) | E2 | passou |
-| C05 Fim da pausa | and, ios |  |  |  |  |  |
+| C05 Fim da pausa | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/AssistantScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Fim da pausa | ios |  |  |  |  |  |
 | C05 Fim da pausa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
@@ -87,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-25 | `453da5a1e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#648 |
+| E3 | 2026-12-31 | `2d31d4e4e1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.448 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1087; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
