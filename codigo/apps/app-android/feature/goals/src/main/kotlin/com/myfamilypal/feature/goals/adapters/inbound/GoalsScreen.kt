@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -173,6 +174,8 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
     when {
         form != null -> {
             val metric = vm.metricOf(form)
+            // The system back does what the arrow does: one step, and what was typed stays (RN-SAU-OBJETIVO-010, DIV-2656).
+            BackHandler(onBack = vm::back)
             val title = if (form.titleEdited) form.title else defaultTitle(form.type, metric, form.initial, form.target, loc)
             HealthFrame(
                 title = stringResource(R.string.goals_new),
