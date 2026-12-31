@@ -500,7 +500,7 @@ private fun QuickItemDto.toDomain() = QuickItem(
     nutrients = nutrients.orEmpty(),
 )
 
-private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty(), ingredients.orEmpty().mapNotNull { it.toDomain() })
+private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty(), notForDiets.orEmpty(), ingredients.orEmpty().mapNotNull { it.toDomain() })
 
 /** An ingredient without its measure or amount in g or mL (from before they were kept) has nothing to adjust. */
 private fun RecipeIngredientDto.toDomain(): FoodIngredient? {
