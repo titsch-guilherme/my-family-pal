@@ -739,34 +739,37 @@ public struct SessionView: View {
     }
 
     private func history(_ e: SessionExercise) -> some View {
-        // As 6 últimas vezes, da mais antiga para a mais recente (a última à direita).
-        let recent = Array(e.history.sorted { $0.date < $1.date }.suffix(6))
-        let values = recent.compactMap(\.bestOneRepMax)
+        let times = e.history.sorted { $0.date < $1.date }
+        // As 6 últimas vezes com 1RM, da mais antiga para a mais recente (a última à direita). Body weight has none.
+        let points = times.compactMap { h in h.bestOneRepMax.map { (date: h.date, value: $0) } }.suffix(6)
+        let values = points.map(\.value)
         let lo = values.min() ?? 0, hi = values.max() ?? 1
         let owner = model.session.map { guardian($0) ? memberName($0) ?? "" : T.healthYouLower } ?? T.healthYouLower
         return MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), owner), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             // .mfp-sheet: 16 entre os blocos (o cabeçalho deixa 8; os outros 8 vêm aqui).
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                if let last = recent.last {
-                    Text(T.sessionHistoryLast(Fmt.dayMonth(last.date), lastSets(last, e.exercise), Fmt.kg(last.bestOneRepMax ?? 0)))
+                if let last = times.last {
+                    Text(T.sessionHistoryLast(Fmt.dayMonth(last.date), lastSets(last, e.exercise), last.bestOneRepMax.map { Fmt.kg($0) } ?? "–"))
                         .font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 15)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                VStack(spacing: 0) {
-                    HStack(alignment: .bottom, spacing: 10) {
-                        ForEach(Array(values.enumerated()), id: \.offset) { _, v in
-                            UnevenRoundedRectangle(topLeadingRadius: 6, topTrailingRadius: 6).fill(MfpColor.moduleSaudeFg.opacity(0.85))
-                                .frame(height: 104 * (hi > lo ? 0.55 + (v - lo) / (hi - lo) * 0.31 : 0.86))
+                if !points.isEmpty {
+                    VStack(spacing: 0) {
+                        HStack(alignment: .bottom, spacing: 10) {
+                            ForEach(Array(values.enumerated()), id: \.offset) { _, v in
+                                UnevenRoundedRectangle(topLeadingRadius: 6, topTrailingRadius: 6).fill(MfpColor.moduleSaudeFg.opacity(0.85))
+                                    .frame(height: 104 * (hi > lo ? 0.55 + (v - lo) / (hi - lo) * 0.31 : 0.86))
+                            }
                         }
+                        .frame(height: 104, alignment: .bottom).padding(.vertical, 8)  // .ex-chart: 120 com o respiro (border-box)
+                        .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+                        .accessibilityElement()
+                        .accessibilityLabel(T.sessionHistoryChart(values.count, Fmt.list(values.map(Fmt.load)) + " " + Fmt.loadUnit))
+                        HStack(spacing: 10) {
+                            ForEach(Array(points.enumerated()), id: \.offset) { _, h in Text(Fmt.shortDate(h.date)).frame(maxWidth: .infinity) }
+                        }
+                        .font(MfpFont.sans(11, .caption2)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.2, size: 11)
                     }
-                    .frame(height: 104, alignment: .bottom).padding(.vertical, 8)  // .ex-chart: 120 com o respiro (border-box)
-                    .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
-                    .accessibilityElement()
-                    .accessibilityLabel(T.sessionHistoryChart(values.count, Fmt.list(values.map(Fmt.load)) + " " + Fmt.loadUnit))
-                    HStack(spacing: 10) {
-                        ForEach(Array(recent.enumerated()), id: \.offset) { _, h in Text(Fmt.shortDate(h.date)).frame(maxWidth: .infinity) }
-                    }
-                    .font(MfpFont.sans(11, .caption2)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.2, size: 11)
                 }
                 MfpButton(T.sessionViewFullHistory, variant: .outline) { model.sheet = nil; onHistory(e.exercise.id) }
             }
