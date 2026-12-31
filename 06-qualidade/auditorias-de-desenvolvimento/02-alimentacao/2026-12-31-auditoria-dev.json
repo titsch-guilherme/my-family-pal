@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-31T09:30:23",
-  "sha": "761eaab8ce",
+  "gerado_em": "2026-12-31T09:33:41",
+  "sha": "d3fbcf5986",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -93562,8 +93562,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:17",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -93588,8 +93588,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:17",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -93614,8 +93614,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:17",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -93640,8 +93640,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:17",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94182,8 +94182,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94208,8 +94208,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94813,8 +94813,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94836,8 +94836,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94859,8 +94859,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94882,8 +94882,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94905,8 +94905,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -94928,8 +94928,8 @@
       "descricao": "Trocar a receita: porções que mantêm as calorias",
       "roteiro": "cardapio-trocar-receita",
       "dados": "app com adaptadores simulados",
-      "sha": "6169cce6d0",
-      "capturado_em": "2026-12-31T06:25:19",
+      "sha": "35705e72c5",
+      "capturado_em": "2026-12-31T11:51:19",
       "origem": "roborazzi"
     },
     {
@@ -167035,8 +167035,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:04"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:22"
       },
       {
         "arquivo": "and-cardapio-refeicao-compact-nativo.png",
@@ -167058,8 +167058,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:05"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:24"
       },
       {
         "arquivo": "and-cardapio-refeicao-expanded-escuro-nativo.png",
@@ -167081,8 +167081,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:07"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:25"
       },
       {
         "arquivo": "and-cardapio-refeicao-expanded-nativo.png",
@@ -167104,8 +167104,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:08"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:27"
       },
       {
         "arquivo": "and-cardapio-refeicao-flexivel-ajustada-compact-escuro-nativo.png",
@@ -167679,8 +167679,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:18"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:28"
       },
       {
         "arquivo": "and-cardapio-refeicao-medium-nativo.png",
@@ -167702,8 +167702,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:20"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:29"
       },
       {
         "arquivo": "and-cardapio-semana-atendida-compact-escuro-nativo.png",
@@ -168277,8 +168277,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:48"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:31"
       },
       {
         "arquivo": "and-cardapio-trocar-receita-compact-nativo.png",
@@ -168300,8 +168300,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:50"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:32"
       },
       {
         "arquivo": "and-cardapio-trocar-receita-expanded-escuro-nativo.png",
@@ -168323,8 +168323,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:51"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:34"
       },
       {
         "arquivo": "and-cardapio-trocar-receita-expanded-nativo.png",
@@ -168346,8 +168346,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:53"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:35"
       },
       {
         "arquivo": "and-cardapio-trocar-receita-medium-escuro-nativo.png",
@@ -168369,8 +168369,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:54"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:37"
       },
       {
         "arquivo": "and-cardapio-trocar-receita-medium-nativo.png",
@@ -168392,8 +168392,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "6169cce6d0",
-        "comparado_em": "2026-12-31T06:26:56"
+        "sha": "35705e72c5",
+        "comparado_em": "2026-12-31T11:51:38"
       },
       {
         "arquivo": "and-cardapio-vazio-compact-escuro-nativo.png",
