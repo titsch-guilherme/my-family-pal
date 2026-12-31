@@ -192,13 +192,18 @@ const NARROWED: Readonly<Record<string, object>> = {
     description: FOOD_VALUES,
   },
 };
-/** A category inside of an option: the contract only mentions the catalog. */
+/** A category inside of an option: the contract only mentions the catalog. And what is hidden of a command is hidden of its items. */
 const withinLists = (schema: object): object =>
-  JSON.parse(JSON.stringify(schema), (key, value) => (key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
+  JSON.parse(JSON.stringify(schema), (key, value) => {
+    if (key === 'categoryId') return { enum: idsOf(categories) };
+    return key === 'replacement' ? undefined : value;
+  }) as object;
 const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
   CreateCompositeFood: { ingredients: { description: 'Foods of the family or of the base catalog, or other composite foods: search each one first, and use only ids that search_foods returned. Each food once. Amounts as the person says: ask for what is missing.' } },
   CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
   GenerateWeeklyMenu: { options: { description: 'constraints: what the person asked for this week, for this time only. They leave out a category or a food, fix a recipe in a meal, or limit the preparation time. Anything else (lighter, cheaper, seasonal) cannot be applied: say so, and offer these.' } },
+  LogPlannedMeal: { items: { description: 'Of a meal with several items, the ones the person ate, as get_food_diary shows them in plannedMeals. Leave out when they ate all of it, as planned.' } },
+  UpdateMenuMeal: { items: { description: 'The whole meal, in the place of recipeId: look up the menu and repeat the items that stay, with their measureId and quantity. Foods and recipes, found with search_foods and search_recipes. The quantities are of one serving of the plate: the app calculates how much each person eats.' } },
   CreateWorkout: { exercises: { description: 'Only exercises of the library, with the sets, amounts and loads the person says: ask for what is missing. When the person asks you to put a plan together, use propose_workout_plan.' } },
   SetShoppingItemsChecked: { itemIds: { description: 'As get_shopping_list returned them.' } },
   UpdateCompositeFood: { ingredients: { description: 'The whole list is replaced: look up the food with get_food and repeat the ones that stay, with their measureId and quantity.' } },

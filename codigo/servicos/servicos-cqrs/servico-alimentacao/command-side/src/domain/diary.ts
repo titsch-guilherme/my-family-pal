@@ -162,14 +162,17 @@ const scale = (m: Macros, k: number): Macros => ({
 const scaleAll = (n: Readonly<Record<string, number>>, k: number): Record<string, number> =>
   Object.fromEntries(Object.entries(n).map(([id, v]) => [id, round2(v * k)]));
 
+/** The measures every food of the unit has, grams or milliliters first. */
+export const universalMeasures = (unit: 'g' | 'mL') =>
+  Object.entries(UNIVERSAL_MEASURES)
+    .filter(([, m]) => m.unit === unit)
+    .map(([measureId, m]) => ({ measureId, name: measureId, baseAmount: m.baseAmount }));
+
 /** Measures a food can be recorded in: its own, plus the universal ones of its unit (grams or milliliters first). */
 export const foodBasis = (food: Pick<FoodValues, 'state' | 'per100' | 'nutrientsPer100' | 'measures'>): Extract<EntryBasis, { kind: 'food' }> => {
   const unit = unitOf(food.state);
-  const universal = Object.entries(UNIVERSAL_MEASURES)
-    .filter(([, m]) => m.unit === unit)
-    .map(([measureId, m]) => ({ measureId, name: measureId, baseAmount: m.baseAmount }));
   const own = food.measures.map((m) => ({ measureId: m.measureId, name: m.name ?? m.kind, baseAmount: m.baseAmount }));
-  return { kind: 'food', unit, per100: food.per100, nutrientsPer100: food.nutrientsPer100, measures: [...own, ...universal] };
+  return { kind: 'food', unit, per100: food.per100, nutrientsPer100: food.nutrientsPer100, measures: [...own, ...universalMeasures(unit)] };
 };
 
 const unitOf = (state: FoodState): 'g' | 'mL' => (state === 'liquid' ? 'mL' : 'g');

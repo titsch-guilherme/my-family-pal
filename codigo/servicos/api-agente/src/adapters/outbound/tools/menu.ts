@@ -1,7 +1,9 @@
 import type { ToolContext } from '../../../ports/tools.ts';
 import { TO_CONFIRM, card, type Args, type Card } from './confirmation-card.ts';
-import { dateLabel, dayLabel, foodAmountLabel, joined, mealLabel, portionLabel, textOf, type FoodBase, type Meal } from './labels.ts';
+import { MAX_VALUE, dateLabel, dayLabel, fitted, foodAmountLabel, joined, mealLabel, portionLabel, textOf, type FoodBase, type Meal } from './labels.ts';
 import { dishConflicts } from './menu-conflicts.ts';
+import { NOT_IN_MEAL, itemAmount, itemsOf, plateChange, type AskedItem, type PlanItem } from './menu-items.ts';
+import { MAX_TITLE } from './portions.ts';
 import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import type { Conflict } from './restriction-conflicts.ts';
 import type { DescribeDirect, DirectCommand } from './results.ts';
@@ -11,23 +13,30 @@ interface Slot {
   readonly meal: Meal;
 }
 
-interface MenuMeal extends Slot {
+export interface FlexibleIngredient {
+  readonly foodId: string;
+  readonly name: string;
+  readonly unit: FoodBase;
+  readonly members: ReadonlyArray<{ readonly memberId: string; readonly amount: number }>;
+}
+
+/** With `items`, the recipe is the whole plate: its name is of all of them, and its id of the first one. */
+export interface MenuMeal extends Slot {
   readonly recipeId: string;
   readonly recipeName?: string;
   readonly itemKind?: 'recipe' | 'food';
+  readonly serving?: PlanItem['serving'];
   /** What each member eats of the ingredients that the menu may change (RN-ALI-CARDAPIO-018). */
-  readonly flexibleIngredients?: ReadonlyArray<{
-    readonly foodId: string;
-    readonly name: string;
-    readonly unit: FoodBase;
-    readonly members: ReadonlyArray<{ readonly memberId: string; readonly amount: number }>;
-  }>;
+  readonly flexibleIngredients?: readonly FlexibleIngredient[];
+  readonly items?: readonly PlanItem[];
 }
 
 interface MealChanges {
   readonly recipeId?: string;
+  readonly items?: readonly AskedItem[];
   readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
-  readonly ingredientAmounts?: ReadonlyArray<{ readonly memberId: string; readonly foodId: string; readonly amount: number }>;
+  readonly itemAmounts?: ReadonlyArray<{ readonly memberId: string; readonly itemId: string; readonly quantity: number }>;
+  readonly ingredientAmounts?: ReadonlyArray<{ readonly memberId: string; readonly itemId?: string; readonly foodId: string; readonly amount: number }>;
 }
 
 interface WeeklyMenu {
@@ -80,35 +89,59 @@ export const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
     : textOf('menu.rangeTwoMonths', locale, { start: dayOf(weekStart), startMonth: monthOf(weekStart), end: dayOf(end), endMonth: monthOf(end) });
 };
 
+/** The changes of a meal, in as many lines as they need: each line of a card has a limit. */
+const linesOf = (slot: string, pieces: readonly string[]): string[] =>
+  pieces.reduce<string[]>((lines, piece) => {
+    const last = lines.at(-1);
+    const longer = last === undefined ? undefined : joined(last, piece);
+    return longer !== undefined && longer.length <= MAX_VALUE ? [...lines.slice(0, -1), longer] : [...lines, fitted(`${slot}: ${piece}`)];
+  }, []);
+
 const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<Change | Refusal> => {
-  const { locale } = context;
   const slot = args as unknown as Slot;
-  const { recipeId, servings = [], ingredientAmounts = [] } = args as MealChanges;
+  const { recipeId, items = [], servings = [], itemAmounts = [], ingredientAmounts = [] } = args as MealChanges;
   // An empty list is nothing too: the service would take the meal out of the menu.
-  if (!recipeId && !servings.length && !ingredientAmounts.length) return invalid('Nothing to change was given.');
+  if (!recipeId && ![items, servings, itemAmounts, ingredientAmounts].some((list) => list.length)) return invalid('Nothing to change was given.');
+  if (recipeId && items.length) return invalid('Give the whole meal in items, or one recipe in recipeId: not both.');
   const menu = await menuWith(read, args.menuId, slot.date);
   if (isRefusal(menu)) return menu;
   const before = mealIn(menu, slot);
-  if (!before && !recipeId) return invalid('There is nothing in this meal: a recipe is needed.');
-  const isSame = !recipeId || recipeId === before?.recipeId;
+  if (!before && !recipeId && !items.length) return invalid('There is nothing in this meal: a recipe is needed.');
+  const present = itemsOf(before);
+  // A recipe in the place of a plate takes all of it out, also when it is one of its items.
+  const isSame = !recipeId || (recipeId === before?.recipeId && !before.items);
   // A food can only be moved around in the menu it is already in; everything else is a recipe of the family.
-  const known = isSame ? before : menu.meals.find((each) => each.recipeId === recipeId);
+  const known = isSame ? undefined : menu.meals.flatMap(itemsOf).find((each) => each.itemId === recipeId);
   const dish = isSame ? undefined : await dishConflicts(read, { id: recipeId, isFood: known?.itemKind === 'food' }, slot.meal, context);
-  const name = known?.recipeName ?? dish?.name ?? '';
-  const members = servings.length || ingredientAmounts.length ? (await read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers')).items : [];
+  const plate = items.length ? await plateChange(read, present, items, slot.meal, context) : undefined;
+  if (plate && isRefusal(plate)) return plate;
+  const members = [servings, itemAmounts, ingredientAmounts].some((list) => list.length) ? (await read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers')).items : [];
   const nameOf = (id: string): string | undefined => members.find(({ memberId }) => memberId === id)?.displayName;
-  if ([...servings, ...ingredientAmounts].some(({ memberId }) => !nameOf(memberId))) return invalid('One of these people is not in the family.');
+  if ([...servings, ...itemAmounts, ...ingredientAmounts].some(({ memberId }) => !nameOf(memberId))) return invalid('One of these people is not in the family.');
   const portions = servings.map((each) => `${nameOf(each.memberId)} ${portionLabel(each.servings, 'serving', context)}`);
-  for (const { memberId, foodId, amount } of ingredientAmounts) {
-    // The amounts of another recipe only exist after the menu has it.
-    const ingredient = isSame ? before?.flexibleIngredients?.find((each) => each.foodId === foodId) : undefined;
+  const change = (name: string, memberId: string, from: string | undefined, to: string): string => `${name} (${nameOf(memberId)}) ${from && from !== to ? `${from} → ` : ''}${to}`;
+  const isChanged = !isSame || plate;
+  for (const { memberId, itemId, quantity } of itemAmounts) {
+    // The amounts of what is not there yet only exist after the menu has it.
+    const item = isChanged ? undefined : present.find((each) => each.itemId === itemId);
+    if (!item) return isChanged ? invalid('Change the items first: how much each person eats of them is only known after.') : NOT_IN_MEAL;
+    const old = item.members?.find((each) => each.memberId === memberId)?.quantity;
+    portions.push(change(item.name, memberId, old === undefined ? undefined : itemAmount(item, old, context), itemAmount(item, quantity, context)));
+  }
+  for (const { memberId, itemId, foodId, amount } of ingredientAmounts) {
+    const owners = isChanged ? [] : present.filter((each) => (!itemId || each.itemId === itemId) && each.flexibleIngredients?.some((flexible) => flexible.foodId === foodId));
+    if (owners.length > 1) return invalid('More than one item of this meal has this ingredient: say in itemId which one it is.');
+    const ingredient = owners[0]?.flexibleIngredients?.find((each) => each.foodId === foodId);
     if (!ingredient) return invalid('Only the flexible ingredients that get_weekly_menu shows in this meal can have another amount, and not while the recipe is swapped.');
     const old = ingredient.members.find((each) => each.memberId === memberId)?.amount;
-    const [from, to] = [old, amount].map((each) => (each === undefined ? undefined : foodAmountLabel(each, ingredient.unit, context)));
-    portions.push(`${ingredient.name} (${nameOf(memberId)}) ${from && from !== to ? `${from} → ` : ''}${to}`);
+    portions.push(change(ingredient.name, memberId, old === undefined ? undefined : foodAmountLabel(old, ingredient.unit, context), foodAmountLabel(amount, ingredient.unit, context)));
   }
+  const name = known?.name ?? dish?.name ?? before?.recipeName ?? fitted(plate?.entered.join(', ') ?? '', MAX_TITLE);
   const swap = before?.recipeName && !isSame ? `${before.recipeName} → ${name}` : name;
-  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, conflicts: dish?.conflicts ?? [], ...(dish ? { mentions: dish.mentions } : {}), lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
+  const pieces = plate ? [...plate.pieces, ...portions] : [swap, ...portions];
+  if (!pieces.length) return invalid('The meal already has these items, in these amounts.');
+  const { conflicts, mentions } = dish ?? plate ?? {};
+  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, conflicts: conflicts ?? [], ...(mentions ? { mentions } : {}), lines: (label) => linesOf(slotLabel(slot, context, label), pieces) };
 };
 
 const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Change | Refusal> => {

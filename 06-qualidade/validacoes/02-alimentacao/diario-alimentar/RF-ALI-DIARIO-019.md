@@ -17,56 +17,56 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-ALI-DIARIO-019` | `b7e67c5cf5120d1f` | E1 |
-| Cenário | `Comi o planejado, com ajuste` | `46a55988243256b5` | E1 |
-| Cenário | `Registrar uma receita com flexíveis` | `b02e5fafca75b7be` | E1 |
-| Cenário | `Mudar a porção depois do ajuste` | `9ac52c20bdb95df1` | E1 |
-| Cenário | `Não comeu o ingrediente` | `fc262783c33223e5` | E1 |
-| Cenário | `Receita sem flexíveis` | `600ae6f74870ca3f` | E1 |
-| Cenário | `Alterar depois de registrar` | `80841703cb13604f` | E1 |
-| Cenário | `O ajuste é só meu` | `be70a6f51c2cbf71` | E1 |
-| Cenário | `Registro rápido` | `16516566d0f64be5` | E1 |
-| Cenário | `Tirar um ingrediente que não usei` | `764c51a83ef2ce10` | E1 |
-| Cenário | `Mudar a quantidade de um ingrediente não flexível` | `558a1e9d4b85e2c3` | E1 |
-| Cenário | `Tirar um ingrediente do alimento composto` | `885b77f1984bb9dc` | E1 |
-| Cenário | `Pôr de volta ao alterar` | `5ba54a9d8790068a` | E1 |
-| Cenário | `Tirar todos os ingredientes` | `358501b869f72957` | E1 |
-| RN | `RN-ALI-DIARIO-022` | `84bcf6d523db66aa` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E7 |
-| Tela | `alimentacao/AdicionarAlimento` | `617ea22a64726e37` | E6 |
-| Tela | `alimentacao/Diario` | `db6d6e6a5c0e8f76` | E7 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
-| Componente | `EnergySummary` | `78a26a322201cfa5` | E1 |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
-| Componente | `Fab` | `721c3d9673ee8979` | E1 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `MacroSplit` | `86205948271f3231` | E1 |
-| Componente | `MealLog` | `79c4e265749b3e59` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Slider` | `6680928fe2752492` | E1 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `fc01a89d981d57d8` | E6 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-ALI-DIARIO-019` | `b7e67c5cf5120d1f` | E1 | — |
+| Cenário | `Comi o planejado, com ajuste` | `46a55988243256b5` | E1 | — |
+| Cenário | `Registrar uma receita com flexíveis` | `b02e5fafca75b7be` | E1 | — |
+| Cenário | `Mudar a porção depois do ajuste` | `9ac52c20bdb95df1` | E1 | — |
+| Cenário | `Não comeu o ingrediente` | `fc262783c33223e5` | E1 | — |
+| Cenário | `Receita sem flexíveis` | `600ae6f74870ca3f` | E1 | — |
+| Cenário | `Alterar depois de registrar` | `80841703cb13604f` | E1 | — |
+| Cenário | `O ajuste é só meu` | `be70a6f51c2cbf71` | E1 | — |
+| Cenário | `Registro rápido` | `16516566d0f64be5` | E1 | — |
+| Cenário | `Tirar um ingrediente que não usei` | `764c51a83ef2ce10` | E1 | — |
+| Cenário | `Mudar a quantidade de um ingrediente não flexível` | `558a1e9d4b85e2c3` | E1 | — |
+| Cenário | `Tirar um ingrediente do alimento composto` | `885b77f1984bb9dc` | E1 | — |
+| Cenário | `Pôr de volta ao alterar` | `5ba54a9d8790068a` | E1 | — |
+| Cenário | `Tirar todos os ingredientes` | `358501b869f72957` | E1 | — |
+| RN | `RN-ALI-DIARIO-022` | `84bcf6d523db66aa` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 | — |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E8 | and, ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E7 | — |
+| Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` | E6 | and, ios, web |
+| Tela | `alimentacao/Diario` | `db6d6e6a5c0e8f76` | E7 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
+| Componente | `EnergySummary` | `78a26a322201cfa5` | E1 | — |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 | — |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 | — |
+| Componente | `MealLog` | `79c4e265749b3e59` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Slider` | `6680928fe2752492` | E1 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `fc01a89d981d57d8` | E6 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -74,31 +74,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Comi o planejado, com ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C01 Comi o planejado, com ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C01 Comi o planejado, com ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 Registrar uma receita com flexíveis | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C02 Registrar uma receita com flexíveis | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C02 Registrar uma receita com flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C03 Mudar a porção depois do ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C03 Mudar a porção depois do ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C03 Mudar a porção depois do ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C04 Não comeu o ingrediente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C04 Não comeu o ingrediente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C04 Não comeu o ingrediente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
 | C05 Receita sem flexíveis | ali | N/A | N/A — quais barras aparecem é da tela | — | — | — |
 | C05 Receita sem flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C06 Alterar depois de registrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C06 Alterar depois de registrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C06 Alterar depois de registrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C07 O ajuste é só meu | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C07 O ajuste é só meu | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C07 O ajuste é só meu | web | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
 | C08 Registro rápido | ali | N/A | N/A — o registro rápido envia o mesmo comando, sem quantidades | — | — | — |
 | C08 Registro rápido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C09 Tirar um ingrediente que não usei | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C09 Tirar um ingrediente que não usei | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C09 Tirar um ingrediente que não usei | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C10 Mudar a quantidade de um ingrediente não flexível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C10 Mudar a quantidade de um ingrediente não flexível | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C11 Tirar um ingrediente do alimento composto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C11 Tirar um ingrediente do alimento composto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C11 Tirar um ingrediente do alimento composto | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C12 Pôr de volta ao alterar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C12 Pôr de volta ao alterar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C12 Pôr de volta ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C13 Tirar todos os ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E7 | passou |
+| C13 Tirar todos os ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C13 Tirar todos os ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Comi o planejado, com ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Registrar uma receita com flexíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -140,6 +140,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; tela e fluxo com o aviso único de restrição, que não muda o ajuste dos ingredientes (DIV-2472); suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E6 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; suíte `foods` do web-app 356 de 356, que inclui `rf-ali-diario-019`, com o aviso único de restrição (DIV-2472) |
 | E7 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103; suíte do serviço de alimentação, 505 de 505 na escrita, com `rf-ali-diario-019`; o contrato só ganhou campos opcionais de calorias rápidas |
+| E8 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 
@@ -159,6 +160,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2026-12-30 | só ios: Tela `alimentacao/AdicionarAlimento` falta em ios; Tela `alimentacao/Diario` falta em ios; Fluxo `alimentacao/01-registrar-no-diario` falta em ios | — | C01: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C02: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C03: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C04: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C05: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C06: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C07: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C08: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C09: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C10: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C11: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C12: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa; C13: a tela só ganhou o aviso de restrição de vários itens e a ordem dos macros, que este critério não usa | E6 |
 | V6 | 2026-12-31 | só ali: Contrato `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` 64643183→1eb1fb67; Tela `alimentacao/Diario` aebc955c→db6d6e6a | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E7 |
 | V7 | 2026-12-31 | só and, ios, web: Contrato `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` falta em and, ios, web; Tela `alimentacao/Diario` falta em and, ios, web | — | C01: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C02: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C03: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C04: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C05: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C06: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C07: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C08: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C09: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C10: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C11: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C12: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C13: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa | E7 |
+| V8 | 2026-12-31 | só ali: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` 415ce96b→98b39ccb; Tela `alimentacao/AdicionarAlimento` 617ea22a→5b8e8dd6 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E8 |
 
 ## 5. Critérios retirados
 
