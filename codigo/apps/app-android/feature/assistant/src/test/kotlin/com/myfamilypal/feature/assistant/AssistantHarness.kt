@@ -55,6 +55,7 @@ class AssistantHarness(
     val createdFood: CreatedFood = CreatedFood(),
     reducePhoto: ReducePhoto = ReducePhoto { ReducedPhoto.Ready(Photo(it.toByteArray())) },
     val dictation: ScriptedDictation = ScriptedDictation(),
+    val workout: ScriptedWorkout = ScriptedWorkout(),
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -66,6 +67,7 @@ class AssistantHarness(
         createdFood,
         reducePhoto,
         dictation,
+        workout,
         SequentialIdGenerator("r"),
         initial,
     )

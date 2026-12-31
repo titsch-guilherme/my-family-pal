@@ -79,6 +79,9 @@ sealed interface MessagePart {
     /** A button to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
     data class OpenScreen(val link: CardLink) : MessagePart
 
+    /** "Abrir treino completo": what the panel does not do is on the workout screen (RF-IA-TREINO-006). */
+    data object OpenWorkout : MessagePart
+
     /**
      * The data of a query, drawn as on the screens of the app (RF-IA-CONVERSA-016). Every value on it comes from the
      * service, already written in the language of the app.

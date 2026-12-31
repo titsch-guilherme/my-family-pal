@@ -78,6 +78,7 @@ internal sealed interface Block {
     data object Scanner : Block
     data object PickPhoto : Block
     data class Screen(val route: MfpRoute) : Block
+    data object FullWorkout : Block
 }
 
 internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = emptyMap()): List<Block> {
@@ -145,6 +146,10 @@ internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = e
             close()
             blocks += Block.Screen(it)
         }
+        MessagePart.OpenWorkout -> {
+            close()
+            blocks += Block.FullWorkout
+        }
         MessagePart.Unknown -> Unit
     }
     // An answer cut before it said anything still shows that it was cut.
@@ -167,10 +172,6 @@ internal fun ConversationView(
     onAdjust: (() -> Unit)?,
     onOpen: (MfpRoute) -> Unit,
     onShareInvite: ((inviteId: String) -> Unit)?,
-    onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)?,
-    /** What became of each request to the workout of this device, and "Desfazer" of a set. */
-    outcomes: Map<String, ActionOutcome>,
-    onUndo: (key: String) -> Unit,
     /** `null` where no photo can be sent: its button is not there. */
     onPickPhoto: (() -> Unit)?,
     /** Why the photo just chosen cannot be sent. */
@@ -178,6 +179,12 @@ internal fun ConversationView(
     banner: (@Composable () -> Unit)?,
     /** Invite whose link is on its way. */
     sharingInviteId: String? = null,
+    onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)? = null,
+    /** What became of each request to the workout of this device, and "Desfazer" of a set. */
+    outcomes: Map<String, ActionOutcome> = emptyMap(),
+    onUndo: (key: String) -> Unit = {},
+    /** `null` with no workout in progress: its button is not there. */
+    onOpenWorkout: (() -> Unit)? = null,
     list: LazyListState = rememberLazyListState(),
 ) {
     val shown = remember(conversation.messages, outcomes) { conversation.messages.map { it to blocksOf(it, outcomes) }.filter { (message, blocks) -> blocks.isNotEmpty() || message.hasPhoto } }
@@ -199,7 +206,7 @@ internal fun ConversationView(
                     onRetry = retry,
                     // An older question was answered by what was asked after it.
                     onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
-                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto, onStartWorkout, outcomes, onUndo,
+                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto, onStartWorkout, outcomes, onUndo, onOpenWorkout,
                 )
             }
         }
@@ -263,6 +270,7 @@ private fun AssistantMessage(
     onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)?,
     outcomes: Map<String, ActionOutcome>,
     onUndo: (key: String) -> Unit,
+    onOpenWorkout: (() -> Unit)?,
 ) {
     /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
     fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
@@ -302,6 +310,7 @@ private fun AssistantMessage(
         Block.Scanner -> MfpButton(stringResource(R.string.assistant_card_open_scanner), { onOpen(MfpRoute.AssistantBarcode) }, style = MfpButtonStyle.Secondary, enabled = canAsk)
         Block.PickPhoto -> if (onPickPhoto != null) MfpButton(stringResource(R.string.assistant_card_pick_photo), onPickPhoto, style = MfpButtonStyle.Secondary)
         is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
+        Block.FullWorkout -> if (onOpenWorkout != null) MfpButton(stringResource(R.string.assistant_workout_open_full), onOpenWorkout, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,
             authorLabel = stringResource(R.string.assistant_said_assistant),

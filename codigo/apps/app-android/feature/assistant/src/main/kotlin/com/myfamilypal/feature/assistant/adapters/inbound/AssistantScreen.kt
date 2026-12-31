@@ -215,6 +215,7 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                     onStartWorkout = actions.workout.start,
                     outcomes = state.coach.outcomes,
                     onUndo = actions.workout.undo,
+                    onOpenWorkout = state.coach.workout?.let { { actions.workout.openFull(it.target?.memberId) } },
                 )
                 MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))
             }

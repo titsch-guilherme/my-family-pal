@@ -48,7 +48,7 @@ object PrototypeConversations {
     private fun workout(actionId: String, title: String, workoutId: String) =
         MessagePart.ResultCard(actionId, ActionDomain.Health, title, "Criado", link = CardLink("health.workout", workoutId))
 
-    val byState: Map<String, Conversation> = PrototypeDecisions.byState + PrototypeViews.byState + PrototypePhotos.byState + mapOf(
+    val byState: Map<String, Conversation> = PrototypeDecisions.byState + PrototypeViews.byState + PrototypePhotos.byState + PrototypeWorkouts.conversations + mapOf(
         "pensando" to exchange("pensando", WEIGHT, MessageState.Streaming, MessagePart.ToolStatus("assistant.status.thinking", ToolState.Running)),
         "respondendo" to exchange("respondendo", CHICKEN, MessageState.Streaming, MessagePart.ToolStatus("assistant.status.reading", ToolState.Running), text(CHICKEN_PART)),
         "interrompida" to exchange("interrompida", CHICKEN, MessageState.Interrupted, text(CHICKEN_PART)),

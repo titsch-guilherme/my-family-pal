@@ -126,7 +126,7 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
     )
     "session_action" -> toSessionAction()
     "device_action" -> when (text("action")) {
-        "open_screen" -> link()?.let { MessagePart.OpenScreen(it) }
+        "open_screen" -> if (textOrNull("labelKey") == "assistant.workout.openFull") MessagePart.OpenWorkout else link()?.let { MessagePart.OpenScreen(it) }
         "share_invite" -> textOrNull("payloadRef")?.let { MessagePart.ShareInvite(it) }
         "pick_photo" -> MessagePart.PickPhoto
         "open_barcode_scanner" -> MessagePart.OpenScanner
