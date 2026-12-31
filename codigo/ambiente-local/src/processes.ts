@@ -86,6 +86,17 @@ export const processesFor = (
         health: undefined,
       });
     }
+    if (full && service.worker) {
+      specs.push({
+        name: `${service.name}-worker`,
+        component: service.name,
+        cwd: LOCAL_ROOT,
+        command: process.execPath,
+        args: [path.join(LOCAL_ROOT, 'src/projector-runner.ts'), service.name, 'worker'],
+        env: serviceEnv(service, 'command', env),
+        health: undefined,
+      });
+    }
   }
 
   const vite = (dir: string, targetPort: number, name: string): ProcessSpec => ({

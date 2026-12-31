@@ -1,5 +1,5 @@
 {
-  "$comment": "CQRS services started by the full profile. Ports are the base ports (before MFP_LOCAL_PORT_OFFSET). Tables mirror ADR-0020 (PK/SK; the write table has Streams for the outbox). Subscriptions: event type -> consumer queue, as EventBridge rules do in AWS (ADR-0019).",
+  "$comment": "CQRS services started by the full profile. Ports are the base ports (before MFP_LOCAL_PORT_OFFSET). Tables mirror ADR-0020 (PK/SK; the write table has Streams for the outbox). Subscriptions: event type -> consumer queue, as EventBridge rules do in AWS (ADR-0019). Worker: a function of the command side with its own queue, also called every `everySeconds` as the AWS schedule does; `queueVariable` and `keyVariable` name the variables with its queue and its local key.",
   "services": [
     {
       "name": "servico-identidade-familia",
@@ -36,8 +36,13 @@
       "queryPort": 4141,
       "subscriptions": [
         { "eventTypePrefix": "mfp.planner.", "consumer": "servico-tarefas-e-calendario" },
-        { "eventTypePrefix": "mfp.family.", "consumer": "servico-tarefas-e-calendario" }
-      ]
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-tarefas-e-calendario" },
+        { "eventTypePrefix": "mfp.planner.ExternalCalendar", "consumer": "servico-tarefas-e-calendario-calendar-sync" },
+        { "eventTypePrefix": "mfp.planner.CalendarAccountDisconnected.", "consumer": "servico-tarefas-e-calendario-calendar-sync" },
+        { "eventTypePrefix": "mfp.family.Member", "consumer": "servico-tarefas-e-calendario-calendar-sync" },
+        { "eventTypePrefix": "mfp.family.FamilyDeleted.", "consumer": "servico-tarefas-e-calendario-calendar-sync" }
+      ],
+      "worker": { "consumer": "servico-tarefas-e-calendario-calendar-sync", "entry": "src/main/calendar-sync-local.ts", "everySeconds": 60, "queueVariable": "CALENDAR_SYNC_QUEUE_URL", "keyVariable": "CALENDAR_LOCAL_KEY" }
     }
   ]
 }

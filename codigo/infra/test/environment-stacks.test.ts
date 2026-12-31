@@ -105,7 +105,8 @@ const PUBLIC_ROUTES = {
 // BrandedCatalogLoad: the branded products, on their own table (RF-ALI-ALIMENTO-020).
 // McpGate: puts an AI client in the list of the person, or ends an access that is over (ADR-0084 §3).
 // AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions', 'McpGate'];
+// CalendarSync: when a calendar was last read, and the end of the ones whose owner left (ADR-0088).
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions', 'McpGate', 'CalendarSync'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -440,6 +441,27 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const [[, amplify]] = ofType(stacks.find((s) => s.name === `mfp-${env}-preview`)!, 'AWS::Amplify::App') as [[string, Resource]];
     const sources = (amplify.Properties?.['CustomRules'] as Array<{ Source: string; Status: string }>).map(({ Source, Status }) => `${Source} ${Status}`);
     expect(sources.slice(0, 4)).toEqual(['/api/<*> 200', '/mcp 200', '/.well-known/oauth-protected-resource/mcp 200', '/invite/<*> 200']);
+  });
+
+  it('svc-tarefas-e-calendario: only the calendar sync opens the links and tokens, with a key of their own (RNF-SEG-021)', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-tarefas-e-calendario`)!;
+    const key = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('CalendarKey'));
+    expect(key.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s).sort()]).sort()).toEqual([
+      ['CalendarSync', ['kms:Decrypt']],
+      ['Command', ['kms:Encrypt', 'kms:GenerateDataKey*', 'kms:ReEncrypt*']],
+    ]);
+  });
+
+  it('svc-tarefas-e-calendario: the calendar sync gets only the events that change a connected calendar, few at a time', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-tarefas-e-calendario`)!;
+    const rules = ofType(stack, 'AWS::Events::Rule').map(([, r]) => r.Properties as Record<string, any>).filter((r) => /calendar-s/.test(r['Name']));
+    expect(Object.fromEntries(rules.map((r) => [r['Name'].replace(`mfp-${env}-tarefas-e-calendario-`, ''), r['ScheduleExpression'] ?? r['EventPattern']['detail-type'].map(({ prefix }: { prefix: string }) => prefix)]))).toEqual({
+      'calendar-sync': ['mfp.planner.ExternalCalendarAdded.', 'mfp.planner.ExternalCalendarUpdated.', 'mfp.planner.ExternalCalendarRemoved.', 'mfp.planner.CalendarAccountDisconnected.'],
+      'calendar-sync-family': ['mfp.family.MemberLeft.', 'mfp.family.MemberRemoved.', 'mfp.family.FamilyDeleted.'],
+      'calendar-sweep': 'rate(1 minute)',
+    });
+    const mappings = ofType(stack, 'AWS::Lambda::EventSourceMapping').map(([, m]) => m.Properties as Record<string, unknown>).filter((m) => JSON.stringify(m['EventSourceArn']).includes('CalendarSyncQueue'));
+    expect(mappings).toMatchObject([{ BatchSize: 1, ScalingConfig: { MaximumConcurrency: 5 }, FunctionResponseTypes: ['ReportBatchItemFailures'] }]);
   });
 
   it('the web origin lets the web-app call the API of the assistant', () => {

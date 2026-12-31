@@ -8,11 +8,11 @@ atualizado: 2026-12-24
 
 # command-side (`@mfp/servico-tarefas-e-calendario-command`)
 
-Lado de escrita: `CreateRoutine`, `CreateChore`, `UpdateTask`, `DeleteTask`, `SaveTaskTemplate`, `UpdateTaskTemplate`, `DeleteTaskTemplate`, `AdjustStars`, `SaveReward`, `DeleteReward`, `RedeemReward`, `DecideRewardRequest`, `CompleteTaskOccurrence`, `ReopenTaskOccurrence`, `SkipTaskOccurrence`, `UnskipTaskOccurrence` e `ClaimTaskOccurrence`, de `codigo/contratos/planner/commands`. Uma função Lambda (`main/lambda.ts`) com escrita na tabela `-write` e leitura do item `DIRECTORY` da `-read`.
+Lado de escrita: `CreateRoutine`, `CreateChore`, `UpdateTask`, `DeleteTask`, `SaveTaskTemplate`, `UpdateTaskTemplate`, `DeleteTaskTemplate`, `AdjustStars`, `SaveReward`, `DeleteReward`, `RedeemReward`, `DecideRewardRequest`, `CompleteTaskOccurrence`, `ReopenTaskOccurrence`, `SkipTaskOccurrence`, `UnskipTaskOccurrence`, `ClaimTaskOccurrence`, `CreateEvent`, `UpdateEvent` e `DeleteEvent`, de `codigo/contratos/planner/commands`. Uma função Lambda (`main/lambda.ts`) com escrita na tabela `-write` e leitura do item `DIRECTORY` da `-read`.
 
 ```
 src/
-├── domain/        tasks.ts (criar), changes.ts (editar, excluir), marks.ts (marcar, desmarcar, pular, pegar), work.ts (unidade de trabalho), events.ts, versions.ts
+├── domain/        tasks.ts (criar), changes.ts (editar, excluir), marks.ts (marcar, desmarcar, pular, pegar), calendar.ts (eventos), work.ts (unidade de trabalho), events.ts, versions.ts
 ├── application/   commands.ts: autoriza, lê o necessário, aplica a regra e grava
 ├── ports/         task-repository.ts: TaskRepository, MemberDirectory, Clock, IdGenerator
 ├── adapters/      inbound/http, outbound/dynamodb, outbound/memory (só local e testes), outbound/outbox
@@ -21,6 +21,7 @@ src/
 
 - **Uma transação por command**: documentos, outbox (`EVENT#<ulid>`, TTL de 90 dias) e idempotência. Um conflito de versão refaz o command sobre o estado novo, até 3 tentativas. Assim, dois aparelhos que marcam a mesma tarefa contam uma vez só, e o segundo recebe `alreadyDone: true`.
 - **"Hoje" vem do aparelho** (DEC-1244): o serviço aceita um `today` até um dia antes ou depois do dia em UTC. Fora disso, responde `invalid-today`.
+- **Calendário**: "este e os próximos" termina a repetição na véspera (`until`) e cria outro evento, com um `CalendarEventCreated` próprio. Quando o evento muda de dia e ninguém mandou uma regra nova, os dias da semana, o dia do mês e a data final acompanham. Conflito de horário não é recusado (RN-TAR-CALENDARIO-006). Os lembretes são só guardados: o agendamento vem com `RF-TAR-LEMBRETE`.
 - **Eventos** (`mfp.planner.<Evento>.v1`): sem título, descrição nem hora da tarefa.
 
 | Código | Quando |
@@ -36,6 +37,8 @@ src/
 | `not-recurring`, `not-open` | Pular uma tarefa única; pegar uma tarefa que tem dono |
 | `time-not-on-date`, `recurrence-without-dates` | Hora que não cai na data; repetição que termina antes do primeiro dia |
 | `too-many-tasks` | A família já tem 500 tarefas ativas |
+| `event-ends-before-start`, `event-too-long` | O fim vem antes do início; um evento que se repete dura mais de um ano |
+| `event-not-found` | O evento foi excluído (404) |
 | `adult-required`, `dependent-own-tasks-only` | O dependente só marca as próprias e as livres (403) |
 
 ## Configuração
