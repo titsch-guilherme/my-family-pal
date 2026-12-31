@@ -223,7 +223,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0093](0093-mcp-de-membros-aberto-a-qualquer-cliente.md) | MCP para membros aberto a qualquer cliente de IA, com permissão por cliente no app. Substitui a lista fechada do ADR-0084 (item 4) | aprovado (`DEC-2461`; na falta do parâmetro dos apps, `DEC-2462`) |
 | [ADR-0094](0094-copia-rapida-dos-eventos-publicada-pelo-comando.md) | Cópia rápida dos eventos, publicada pelo próprio comando; o Pipe continua como garantia | aprovado pelo Guilherme em 2026-12-30 18:25 UTC ("ADR 94 aprovado"), com a `DEC-2345` |
 | [ADR-0095](0095-modelo-do-assistente-pela-api-da-anthropic.md) | Modelo do assistente pela API da Anthropic, com a identidade da função e o filtro do Bedrock à parte. Substitui, em `dev`, o provedor do ADR-0024 | aprovado (`DEC-2531`) |
-| [ADR-0096](0096-refeicao-do-cardapio-com-varios-itens.md) | Refeição do cardápio com vários itens: uma entrada por dia e refeição, com os itens dentro; uma porção para o prato inteiro | proposto |
+| [ADR-0096](0096-refeicao-do-cardapio-com-varios-itens.md) | Refeição do cardápio com vários itens: uma entrada por dia e refeição, com os itens dentro; uma porção para o prato inteiro | aprovado (`DEC-2700`) |
 
 ## Relações importantes entre ADRs
 
