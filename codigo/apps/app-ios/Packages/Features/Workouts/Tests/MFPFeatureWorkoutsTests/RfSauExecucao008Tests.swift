@@ -123,9 +123,10 @@ import Testing
         SessionRules.addExercise(&s, ex("plank"), id: "new", history: [])
         c = SessionRules.changes(s, original: original, language: .ptBR)
         #expect(c.undone == [arms] && c.added.count == 1)
-        s = try await w.start("w-legs1")
+        let other = await World()
+        s = try await other.start("w-legs1")
         s.exercises.swapAt(0, 1)
-        c = SessionRules.changes(s, original: await w.workout("w-legs1"), language: .ptBR)
+        c = SessionRules.changes(s, original: await other.workout("w-legs1"), language: .ptBR)
         #expect(c.reordered && c == SavedChanges(reordered: true))
     }
 
