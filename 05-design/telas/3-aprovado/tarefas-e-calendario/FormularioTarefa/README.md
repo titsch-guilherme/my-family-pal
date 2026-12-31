@@ -15,7 +15,7 @@ Protótipo: [`FormularioTarefa.dc.html`](FormularioTarefa.dc.html) (abrir por um
 
 | | |
 |---|---|
-| Estados (`?state=`) | `rotina`, `rotinaPreenchida`, `rotinaErros`, `icone`, `mais`, `domestica`, `semData`, `repetirData`, `repetirConclusao`, `livre`, `cadaUm`, `revezar`, `domesticaErros`, `doModelo`, `modeloRepetido`, `editar`, `alcance`, `alcanceRepeticao`, `alcanceMembros`, `excluidaPorOutro`, `mudadaPorOutro`, `descartar`, `salvarErro` |
+| Estados (`?state=`) | `rotina`, `rotinaPreenchida`, `rotinaErros`, `icone`, `mais`, `domestica`, `semData`, `repetirData`, `repetirMes`, `repetirMesDia`, `repetirConclusao`, `livre`, `cadaUm`, `revezar`, `domesticaErros`, `doModelo`, `modeloRepetido`, `editar`, `alcance`, `alcanceRepeticao`, `alcanceMembros`, `excluidaPorOutro`, `mudadaPorOutro`, `descartar`, `salvarErro` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`). Largura de leitura (até 720 px) em todos; folha e diálogo por cima; rail a partir de `medium` e gaveta em `large` |
 | Requisitos | RF-TAR-CHORE-001, -004, -005, -006, -007; RF-TAR-ESTRELA-001; RF-TAR-HABITO-003; RF-TAR-MODELO-001, -002; RF-TAR-QUADRO-007; RF-TAR-ROTINA-001, -003 |
 | Componentes do design system | [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [DatePicker](../../../../design-system/componentes/3-aprovado/DatePicker/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md) |
@@ -36,6 +36,8 @@ O que é menos usado fica em "Mais opções" (descrição, estrelas e duração)
 | `domestica` | Nova tarefa doméstica, com data e hora | RF-TAR-CHORE-001 |
 | `semData` | Sem data | RF-TAR-CHORE-001 (C03) |
 | `repetirData` | Repetir pela data, com fim | RF-TAR-CHORE-001 (C04) |
+| `repetirMes` | Repetir todo mês, pela semana | RF-TAR-CHORE-001 (C07) |
+| `repetirMesDia` | Repetir todo mês, pelo número do dia | RF-TAR-CHORE-001 (C08) |
 | `repetirConclusao` | Repetir depois de feita | RF-TAR-CHORE-004 |
 | `livre` | Livre para qualquer um | RF-TAR-CHORE-005 |
 | `cadaUm` | Vários membros, uma para cada | RF-TAR-CHORE-006 |
