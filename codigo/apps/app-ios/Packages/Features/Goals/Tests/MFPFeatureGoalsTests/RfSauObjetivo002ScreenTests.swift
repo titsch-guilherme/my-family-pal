@@ -120,10 +120,10 @@ import ViewInspector
         await m.refresh()
         m.type = .bodyMeasure
         m.next()
-        m.measureId = "waist"
+        m.measureId = "circumference-waist"
         m.next()
         m.initialText = "91"; m.targetText = "86"
-        #expect(m.back() && m.step == .measure && m.measureId == "waist")
+        #expect(m.back() && m.step == .measure && m.measureId == "circumference-waist")
         m.next()
         #expect(m.initialText == "91" && m.targetText == "86")
         #expect(m.back() && m.back() && m.step == .type)
