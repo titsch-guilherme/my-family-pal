@@ -18,7 +18,8 @@ export interface ToolAnswer {
 export type ModelMessage =
   | { readonly role: 'user'; readonly text: string; readonly photo?: Photo }
   | { readonly role: 'assistant'; readonly blocks: readonly ModelBlock[] }
-  | { readonly role: 'tools'; readonly answers: readonly ToolAnswer[] };
+  /** `note`: from the app, not from a tool. */
+  | { readonly role: 'tools'; readonly answers: readonly ToolAnswer[]; readonly note?: string };
 
 export interface ToolSpec {
   readonly name: string;

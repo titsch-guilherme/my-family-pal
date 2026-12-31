@@ -13,6 +13,8 @@ describe('RF-IA-CONVERSA-002 Pedido em linguagem natural', () => {
     await chat.send({ text: 'Which squats are there?', locale: 'en-US' });
     expect(JSON.parse(chat.model.requests[0]?.context.split('\n\n')[0] ?? '')).toMatchObject({ answerLanguage: 'US English' });
     expect(chat.model.requests[0]?.context).toContain('Write everything in US English');
+    // Again after the tools: what they return pulls the model to another language.
+    expect(chat.model.requests[1]?.messages.at(-1)).toMatchObject({ role: 'tools', note: expect.stringContaining('Write everything in US English') });
     expect(chat.calls[0]?.params).toMatchObject({ locale: 'en-US' });
 
     chat.model.add(say('Oi!'));
