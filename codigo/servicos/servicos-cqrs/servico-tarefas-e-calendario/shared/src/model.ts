@@ -313,6 +313,23 @@ export interface PendingConnection extends Doc {
   readonly expiresAt: number;
 }
 
+/** A reminder asked for and not cancelled, and what was asked, to know when it has to be asked again. */
+export interface PlannedReminder {
+  readonly reminderId: string;
+  readonly fireAt: string;
+  readonly fingerprint: string;
+}
+
+/** Reminders of a task or of an event that are waiting (ADR-0089, item 4). It stays in the write table. Id: `task~<id>` or `event~<id>`. */
+export interface ReminderPlan extends Doc {
+  readonly kind: 'REMINDERS';
+  readonly waiting: ReadonlyArray<PlannedReminder>;
+  /** When the first one goes off and the next one has to be asked for; `null`: nothing is waiting. */
+  readonly nextAt: string | null;
+  /** In seconds, for the TTL of the table: only in a plan with nothing waiting. */
+  readonly expiresAt?: number;
+}
+
 export type Platform = 'web' | 'android' | 'ios';
 
 export interface DocMap {
@@ -328,6 +345,7 @@ export interface DocMap {
   readonly CONNECTION: CalendarConnection;
   readonly CREDENTIAL: ConnectionCredential;
   readonly PENDING: PendingConnection;
+  readonly REMINDERS: ReminderPlan;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];

@@ -23,6 +23,8 @@ export const testConfig: Config = {
   readTableName: undefined,
   calendarKeyId: undefined,
   syncQueueUrl: undefined,
+  reminderKeyId: undefined,
+  reminderQueueUrl: undefined,
   google: undefined,
 };
 
