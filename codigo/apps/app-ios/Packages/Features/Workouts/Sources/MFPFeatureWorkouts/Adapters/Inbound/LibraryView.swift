@@ -55,11 +55,11 @@ public struct LibraryView: View {
                 .healthPageTop(sizeClass) }
             ScrollView {
                 VStack(spacing: 0) {
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    VStack(alignment: .leading, spacing: searching ? MfpSpace.s1 : MfpSpace.s4) {
                         if model.creating { ExerciseForm(draft: $model.draft) } else { list }
                     }
                     .frame(maxWidth: HealthPage.content, alignment: .leading)
-                    .padding(.horizontal, HealthPage.margin(sizeClass))
+                    .padding(.horizontal, heightClass == .compact ? MfpSpace.s6 : HealthPage.margin(sizeClass))
                     .padding(.top, MfpSpace.s2)
                     .padding(.bottom, 96)
                     .frame(maxWidth: .infinity)
@@ -79,8 +79,12 @@ public struct LibraryView: View {
 
     @ViewBuilder private var list: some View {
         // Always in the row, or the field would be another one, without the focus, when "Voltar" comes in.
-        HStack(spacing: MfpSpace.s2) {
-            if searching { Button(action: onBack) { MfpChevron(back: true) }.buttonStyle(.mfpIcon()).accessibilityLabel(T.commonBack) }
+        HStack(spacing: MfpSpace.s5) {
+            if searching {
+                // At the 16 pt margin of the top bar it stands for, 8 pt before the results.
+                Button(action: onBack) { MfpChevron(back: true) }.buttonStyle(.mfpIconOutline).accessibilityLabel(T.commonBack)
+                    .padding(.leading, -MfpSpace.s2)
+            }
             MfpSearchField(T.exercisesSearchLabel, text: $model.query, placeholder: T.exercisesSearchPlaceholder)
                 .onChange(of: model.query) { Task { await model.refresh() } }
         }

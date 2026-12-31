@@ -641,8 +641,10 @@ public struct SessionView: View {
     }
 
     private func dock(_ s: WorkoutSession, regular: Bool, room: MfpTypingRoom) -> some View {
-        HStack(spacing: 10) {
-            if regular { Spacer(minLength: 0) }
+        // From 600 pt of width the button has 280 and stays at the end: iPad, and the phone on its side. Large text needs the whole line.
+        let fixed = regular || (low && !largeText)
+        return HStack(spacing: 10) {
+            if fixed { Spacer(minLength: 0) }
             if low, room.panel == .full, s.rest != nil, model.clock == nil, let keep = model.restToKeep {
                 let t = Fmt.clock(keep, pad: false)
                 MfpButton(T.sessionKeepRest(t), variant: .text, fullWidth: false) { model.keepRest() }.mfpReader($reader, at: .rest)
@@ -667,7 +669,7 @@ public struct SessionView: View {
                 }
             }
             .mfpReader($reader, at: .action)
-            .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
+            .frame(minWidth: fixed ? 280 : nil, maxWidth: fixed ? 280 : .infinity)
         }
         .padding(.horizontal, MfpSpace.s4).padding(.top, low ? 6 : 12).padding(.bottom, low ? 6 : 16)
         .background(MfpColor.bgApp)
