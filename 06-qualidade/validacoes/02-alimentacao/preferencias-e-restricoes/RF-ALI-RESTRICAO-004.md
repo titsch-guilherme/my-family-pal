@@ -72,6 +72,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Troca manual de receita | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Troca manual de receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C04 Troca manual de receita | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Restrições de alguém não lidas na página da refeição | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Restrições de alguém não lidas na página da refeição | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Restrições de alguém não lidas na página da refeição | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C06 Trocar a receita sem ler as restrições de alguém | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C06 Trocar a receita sem ler as restrições de alguém | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C06 Trocar a receita sem ler as restrições de alguém | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 
