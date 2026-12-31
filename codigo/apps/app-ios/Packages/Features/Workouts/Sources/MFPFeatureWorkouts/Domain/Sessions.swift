@@ -593,7 +593,13 @@ public enum SessionRules {
         return zip(entering, original.items).contains { i, item in
             let e = s.exercises[i]
             return !(i > 0 && s.exercises[i - 1].isReplaced) && !(e.skipped && e.swappedFrom != nil) && e.sets.count != item.sets.count
+                && !keepsTheOtherSets(e, of: item)
         }
+    }
+
+    /// Skipped with every set left done: the service reads the ones missing as not done today, and the workout keeps them (DEC-566).
+    private static func keepsTheOtherSets(_ e: SessionExercise, of item: WorkoutItem) -> Bool {
+        e.skipped && e.isComplete && e.sets.count < item.sets.count
     }
 
     /// What "Atualizar o treino" would take, as the summary lists it (RN-SAU-EXECUCAO-006): one line for each swap, exercise
@@ -658,6 +664,7 @@ public enum SessionRules {
                 let item = original.items.first { $0.exercise.id == (ex.swappedFrom ?? ex.exercise).id }
                 if ex.skipped, ex.swappedFrom != nil, var it = item { it.supersetId = ex.supersetId; return it }
                 var sets = ex.sets.map(\.target)
+                if let item, keepsTheOtherSets(ex, of: item) { sets += item.sets.dropFirst(sets.count) }
                 if i > 0, s.exercises[i - 1].isReplaced, let last = sets.last {
                     // Tomou o lugar de outro no meio: hoje fez só as que faltavam, e o treino mantém o número que tinha.
                     var before = 0, k = i - 1

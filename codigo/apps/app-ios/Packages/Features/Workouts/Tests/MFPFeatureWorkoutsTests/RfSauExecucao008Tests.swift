@@ -107,6 +107,34 @@ import Testing
         #expect(lines(s) == [T.healthJoinDot(pullover, T.healthCountSetsOne(1))])
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C08 O exercício pulado só muda de séries no treino quando o serviço muda (SAU-P-43, DEC-566)")
+    func skippedExerciseAndItsSets() async throws {
+        let w = await World()
+        let original = await w.workout("w-pull1"), count = original.items[0].sets.count
+        let name = original.items[0].exercise.name(.ptBR)
+        func check(_ s: WorkoutSession, sets: Int?) {
+            #expect(SessionRules.changes(s, original: original, language: .ptBR).sets == (sets.map { [SavedChanges.Sets(exercise: name, count: $0)] } ?? []))
+            #expect(SessionRules.structureChanged(s, original: original) == (sets != nil))
+            #expect(SessionRules.updatedWorkout(original, from: s, applyChanges: true, useLoads: false).items[0].sets.count == sets ?? count)
+        }
+        // The last set removed, the others done and the exercise skipped: the workout keeps its sets.
+        var s = try await w.start("w-pull1")
+        _ = SessionRules.removeSet(&s, exercise: 0, set: count - 1)
+        check(s, sets: count - 1)
+        for i in s.exercises[0].sets.indices { s.exercises[0].sets[i].done = true }
+        s.exercises[0].skipped = true
+        check(s, sets: nil)
+        // With one still to do, the list is whole and the workout follows it.
+        s.exercises[0].sets[0].done = false
+        check(s, sets: count - 1)
+        // More sets done than the workout has go to it.
+        s = try await w.start("w-pull1")
+        SessionRules.addSet(&s, exercise: 0)
+        for i in s.exercises[0].sets.indices { s.exercises[0].sets[i].done = true }
+        s.exercises[0].skipped = true
+        check(s, sets: count + 1)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C08 O superset desfeito e a nova ordem também têm a sua linha (SAU-P-43)")
     @MainActor func undoneSupersetAndOrder() async throws {
         let w = await World()

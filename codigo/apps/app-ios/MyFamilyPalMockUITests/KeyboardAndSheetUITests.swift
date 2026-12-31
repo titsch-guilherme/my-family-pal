@@ -295,6 +295,22 @@ import XCTest
         XCTAssertTrue(app.buttons["Filtros"].firstMatch.waitForExistence(timeout: 4))
     }
 
+    /// The notice covers only its card: the list under it opens a goal while it shows.
+    func test_RF_SAU_OBJETIVO_005_C01_theListAnswersUnderTheNotice() {
+        launch()
+        tab("Saúde")
+        tap("Objetivos")
+        let goal = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Chegar a 78 kg'")).firstMatch
+        // The dialog that offers to close the goal that reached its target comes first.
+        tap("Concluir objetivo")
+        let notice = app.staticTexts["Objetivo concluído."].firstMatch
+        XCTAssertTrue(notice.waitForExistence(timeout: 5))
+        XCTAssertTrue(goal.exists)
+        // By its place, so that XCTest does not wait for the notice to leave.
+        goal.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Registrar'")).firstMatch.waitForExistence(timeout: 2))
+    }
+
     /// The first set logged, with its rest going on.
     private func restInTheWorkout(_ arguments: [String] = []) {
         launch(arguments)

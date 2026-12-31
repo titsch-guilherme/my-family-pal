@@ -665,6 +665,8 @@ private struct MfpSnackbarSlot: View {
         Color.clear
             .background { MfpWindowProbe { if place != $0 { place = $0 } } }
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { safeBottom = $0 }
+            // It covers the screen only to measure it: the touches go to the screen, except on the card.
+            .allowsHitTesting(false)
             .overlay(alignment: .bottom) {
                 // As wide as the window, so it wraps as `proto-snackbar` (`left: 16px; right: 16px` of the window) and
                 // not at the pane beside the rail.
