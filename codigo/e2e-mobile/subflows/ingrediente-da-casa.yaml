@@ -3,7 +3,21 @@ name: "adicionar à receita um alimento da família"
 ---
 # Do formulário da receita. O nome digitado é o do próprio alimento: o resultado é o segundo texto igual da tela.
 # env: ALIMENTO (o nome) e GRAMAS.
-- runFlow: abrir-escolha-do-ingrediente.yaml
+- scrollUntilVisible:
+    element: "Adicionar ingrediente"
+    direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: centralizar-no-iphone.yaml
+          env:
+            ALVO: "Adicionar ingrediente"
+- tapOn: "Adicionar ingrediente"
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000
 - tapOn: "Buscar alimento"
 - inputText: ${ALIMENTO}
 - runFlow: fechar-teclado.yaml
