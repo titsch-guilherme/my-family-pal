@@ -1,3 +1,10 @@
+---
+status: ativo
+data: 2026-12-31
+resumo: "A pergunta da troca de receita no web diz o que o prato tem, sem nomes, quando falta a restrição de alguém (DIV-2582)"
+pedido: 98-prompt/2026-12-31-troca-de-receita-sem-nomear-parte-web.md
+---
+
 # 2026-12-31: a pergunta da troca de receita no web não nomeia só parte das pessoas (DIV-2582)
 
 - `MealPage.tsx`: sem as restrições de todos, a pergunta diz o que o prato tem ("Vegetariana. Leite."), sem nomes, com os textos já aprovados, como o Android (PR 1060) e o passo a passo do web. O que só as restrições lidas mostram também entra.
