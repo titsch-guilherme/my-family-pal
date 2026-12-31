@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
 import { dayWith, isManual, portionOf, samePortion, valuesOf, type Portion } from '../../../domain/adjust.ts';
-import { isDate, isPastWeek, MEALS, mondayOf, servesMeal, weekDays, type DayTotal, type Dish, type Macros, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
+import { isDate, isPastWeek, MEALS, mondayOf, servesMeal, weekDays, type DayTotal, type Dish, type Macros, type Meal, type Member, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
 import { DishSheet } from './dish-sheet.tsx';
@@ -201,7 +201,14 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   const [edits, setEdits] = useState<Readonly<Record<string, Portion>>>({});
   const [selected, setSelected] = useState(context.memberId);
   const [sheet, setSheet] = useState<'swap' | 'repeat' | null>(null);
-  const member = context.members.find((m) => m.memberId === selected) ?? context.members[0]!;
+  // Without the list (only its read failed), the last one read here stands; without any, the person adjusts their own
+  // amounts (DIV-2583). What is said of restrictions keeps to `context`: nobody was read there.
+  const [lastRead, setLastRead] = useState(context.members);
+  if (context.members.length > 0 && context.members !== lastRead) setLastRead(context.members);
+  const me: Member = { memberId: context.memberId, displayName: '', kind: 'adult' };
+  const people = [context.members, lastRead, [me]].find((list) => list.length > 0)!;
+  const table = { ...context, members: people };
+  const member = people.find((m) => m.memberId === selected) ?? people[0]!;
   const shown = recalculated?.meal ?? meal;
   const swapped = shown.recipeId !== meal.recipeId;
 
@@ -233,13 +240,13 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
 
   /** RF-ALI-CARDAPIO-015 C06: what is not saved yet is undone here; what is saved, the service calculates again. */
   const backToCalculated = () => {
-    const others = context.members.map((m) => m.memberId).filter((id) => id !== member.memberId);
+    const others = people.map((m) => m.memberId).filter((id) => id !== member.memberId);
     if (isManual(shown, member.memberId)) void ask({ recipeId: recalculated?.recipeId, recalculate: [...(recalculated?.recalculate ?? []), member.memberId] }, others);
     else setEdits((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== member.memberId)));
   };
 
   const save = async () => {
-    const edited = context.members.map((m) => m.memberId).filter(isEdited);
+    const edited = people.map((m) => m.memberId).filter(isEdited);
     const servings = edited.filter((id) => portionFor(id).servings !== calculated(id).servings).map((id) => ({ memberId: id, servings: portionFor(id).servings }));
     // With another serving, the flexible ingredients go as they are on screen: the service does not choose others for them.
     const ingredientAmounts = edited.flatMap((id) =>
@@ -322,11 +329,11 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
             {w}
           </Banner>
         ))}
-        <PeopleChips context={context} selected={member.memberId} onSelect={setSelected} />
+        <PeopleChips context={table} selected={member.memberId} onSelect={setSelected} />
         <DayImpact key={member.memberId} date={meal.date} member={member} me={context.memberId} before={before} now={now} targets={targets.data ?? null} swapped={swapped} />
         <section className="mfp-nutri-panel mfp-menu-bars" aria-label={t.diary.quantity}>
           <h3>{t.diary.quantity}</h3>
-          <AmountBars context={context} meal={shown} portion={portion} portionFor={portionFor} servingNote={servingNote} onChange={(next) => setEdits((all) => ({ ...all, [member.memberId]: next }))} />
+          <AmountBars context={table} meal={shown} portion={portion} portionFor={portionFor} servingNote={servingNote} onChange={(next) => setEdits((all) => ({ ...all, [member.memberId]: next }))} />
           {isEdited(member.memberId) || isManual(shown, member.memberId) ? (
             <Button variant="text" size="sm" busy={preview.busy} onClick={backToCalculated}>
               {t.menu.backToCalculated}

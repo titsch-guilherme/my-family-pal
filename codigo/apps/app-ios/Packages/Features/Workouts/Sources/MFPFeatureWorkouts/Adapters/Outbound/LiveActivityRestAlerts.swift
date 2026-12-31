@@ -59,7 +59,7 @@ public actor LiveActivityRestAlerts: RestAlerts {
         let rest = SessionGlance(await scheduleSetTimer(local, language: language), language: language)
         if let rest, let ends = rest.restEndsAt, ends.timeIntervalSinceNow > Self.lead {
             await notifier.schedule(LocalAlert(id: Self.restAlertId, title: rest.workoutName,
-                                               body: Self.restDoneText(rest, language: language),
+                                               body: await Self.restDoneText(rest, language: language),
                                                fireAt: ends.addingTimeInterval(-Self.lead), sound: await soundOn() ? Self.sound : Self.silent))
         } else {
             await notifier.cancel(id: Self.restAlertId)
@@ -75,13 +75,13 @@ public actor LiveActivityRestAlerts: RestAlerts {
         let name = s.exercises[t.exercise].exercise.name(language)
         var alert: (at: Date, body: String)?
         if let end = SetTimerRules.endsAt(t) {
-            alert = (end, Self.text(language) { T.sessionSetTimeUpNotification(t.set + 1, name) })
+            alert = (end, await Self.text(language) { T.sessionSetTimeUpNotification(t.set + 1, name) })
             after = s
             SetTimerRules.log(&after, seconds: t.targetSeconds ?? 1, at: end)
             if after.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { after.rest = nil }
         } else if t.stopwatch, !t.isPaused, let target = t.targetSeconds {
             alert = (t.startedAt.addingTimeInterval(Double(target)),
-                     Self.text(language) { T.healthJoinDot(name, T.sessionSetTargetReached(Fmt.setTime(target))) })
+                     await Self.text(language) { T.healthJoinDot(name, T.sessionSetTargetReached(Fmt.setTime(target))) })
         }
         if let alert, alert.at.timeIntervalSinceNow > 0 {
             await notifier.schedule(LocalAlert(id: Self.setTimerAlertId, title: s.workoutName, body: alert.body, fireAt: alert.at,
@@ -99,11 +99,12 @@ public actor LiveActivityRestAlerts: RestAlerts {
     }
 
     /// "Descanso acabou: série 3 de Pullover com halter" (a série que vem depois do descanso).
-    static func restDoneText(_ g: SessionGlance, language: AppLanguage) -> String {
+    @MainActor static func restDoneText(_ g: SessionGlance, language: AppLanguage) -> String {
         text(language) { T.sessionRestDoneNotification(g.setNumber, g.exerciseName) }
     }
 
-    private static func text(_ language: AppLanguage, _ make: () -> String) -> String {
+    /// On the main actor, where the screens read `T.portuguese`: it is one value for the whole app (DIV-2444).
+    @MainActor private static func text(_ language: AppLanguage, _ make: @MainActor () -> String) -> String {
         let pt = T.portuguese
         T.portuguese = language == .ptBR
         defer { T.portuguese = pt }

@@ -29,16 +29,20 @@ public struct SummaryView: View {
                               onBack: { model.backToWorkout() })
                         .healthPageTop(sizeClass)
                     ScrollView {
-                        VStack(alignment: .leading, spacing: MfpSpace.s4) { content(s, sum, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
-                            .frame(maxWidth: HealthPage.content, alignment: .leading)
-                            .padding(.horizontal, HealthPage.margin(sizeClass))
-                            .padding(.top, MfpSpace.s2)
-                            .padding(.bottom, 96)
-                            .frame(maxWidth: .infinity)
+                        VStack(spacing: 0) {
+                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(s, sum, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
+                                .frame(maxWidth: HealthPage.content, alignment: .leading)
+                                .padding(.horizontal, HealthPage.margin(sizeClass))
+                                .padding(.top, MfpSpace.s2)
+                                .padding(.bottom, 96)
+                                .frame(maxWidth: .infinity)
+                            MfpAction(.scrolls) { dock(s, regular: sizeClass == .regular) }
+                        }
                     }
-                    .safeAreaInset(edge: .bottom, spacing: 0) { dock(s, regular: sizeClass == .regular) }
+                    .mfpScrollsWithKeyboard()
+                    .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { dock(s, regular: sizeClass == .regular) } }
                     // Deslizar para a direita volta ao último exercício, sem perder nada (RF-SAU-EXECUCAO-007 C05).
-                    .onSidewaysSwipe { side in if side == .right { model.backToWorkout() } }
+                    .mfpSwipePages(.workout, onPrevious: { model.backToWorkout() }, onNext: nil)
                 }
                 .background(MfpColor.bgApp)
             }
