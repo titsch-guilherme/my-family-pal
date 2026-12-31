@@ -402,7 +402,8 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
                 if (AndroidRestAlerts.canNotify(ctx)) {
                     val reader = AndroidRestAlerts.readerOn(ctx)
                     val content = if (reader) AndroidRestAlerts.contentForReader(o, now) else null
-                    if (content == null || content != readerSaw) nm.notify(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, o, now, reader))
+                    // Swiped away (Android 14) or cleared with the permission, it comes back, as it does without a reader.
+                    if (content == null || content != readerSaw || nm.activeNotifications.none { it.id == AndroidRestAlerts.ONGOING_ID }) nm.notify(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, o, now, reader))
                     readerSaw = content
                 }
                 val end = o.restEndsAt
