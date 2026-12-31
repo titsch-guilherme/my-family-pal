@@ -4097,6 +4097,20 @@
           "hash": "e4125c52cb3dabb8",
           "hash_anterior": "25a36195e6617776",
           "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1256"
+        },
+        {
+          "rodada": "2026-12-31-r08",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1263: 365 dias em prod",
+          "divergencias": [
+            "DIV-1256"
+          ],
+          "hash": "3c3e90a08601ba3a",
+          "hash_anterior": "e4125c52cb3dabb8",
+          "feedback": "correção mecânica (DEC-1263: 365 dias em prod); DIV-1256"
         }
       ],
       "decisao": "aprovado",
@@ -4104,7 +4118,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e4125c52cb3dabb8"
+      "hash": "3c3e90a08601ba3a"
     },
     "PQ:TAR-P-31": {
       "tipo": "PQ",
