@@ -11,7 +11,7 @@ import { addDays, isPastWeek, isTargetMet, MEALS, type Coverage, type Meal, type
 import { choiceOf, choicesToSend, choose, FIRST_MEALS, isDayReady, missingCount, nextDay, planDays, reopen, withCatalog, type PlanDraft } from '../../../domain/plan.ts';
 import { planStore } from '../../outbound/browser-plan-store.ts';
 import { commandErrorText } from './error-text.ts';
-import { dayInText, dayLong, listText, mealName, tableRestrictionsText, weekRange, weekRangeShort, weekTitle } from './format.ts';
+import { dayInText, dayLong, listText, mealName, restrictionsOfAll, tableRestrictionsText, weekRange, weekRangeShort, weekTitle } from './format.ts';
 import { GeneratingPanel } from './generating.tsx';
 import { BackIcon, NextIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
@@ -253,8 +253,9 @@ function PlanStart(props: { readonly context: MenuContext; readonly weekStart: s
     queries: context.members.map((m) => ({ queryKey: menuKeys.targets(context.familyId, m.memberId), queryFn: ({ signal }: { signal: AbortSignal }) => gateway.getTargets(context.familyId, m.memberId, { signal }), staleTime: 60_000 })),
   });
   const withTarget = context.members.filter((_, i) => targets[i]?.data);
-  const restricted = (restrictions.data ?? []).some((r) => r.diet || r.excludedAllergens.length > 0);
-  const respected = tableRestrictionsText(context.members, restrictions.data ?? []);
+  const known = restrictionsOfAll(context.members, restrictions.data) ?? [];
+  const restricted = known.some((r) => r.diet || r.excludedAllergens.length > 0);
+  const respected = tableRestrictionsText(context.members, known);
   const considered = [...(withTarget.length > 0 ? [t.menu.plan.targetsOf(listText(withTarget.map((m) => m.displayName)))] : []), ...(restricted ? [`${respected.charAt(0).toLocaleUpperCase()}${respected.slice(1)}.`] : [])];
   const before = addDays(weekStart, -7);
   const navigate = useNavigate();
