@@ -5,19 +5,27 @@ import {
   assertDate,
   daysBetween,
   daysOf,
+  enabledCalendars,
   eventOn,
   eventsIn,
   loadWindow,
   localDateOf,
   maySeeEvent,
   occurrencesIn,
+  placeOf,
+  problemOf,
   showOn,
   walk,
+  type CalendarConnection,
   type CalendarEvent,
+  type CalendarInConnection,
+  type CalendarProblem,
   type DirectoryMember,
   type EventOccurrence,
   type EventReminder,
   type EventWhen,
+  type ExternalCopyReader,
+  type ExternalEvent,
   type FamilyDirectory,
   type OccurrenceState,
   type ScheduledRecurrence,
@@ -44,8 +52,14 @@ export interface CalendarEntry {
 
 export interface CalendarEntries {
   readonly entries: ReadonlyArray<CalendarEntry>;
-  /** Connected calendars with a problem: none until they exist (RF-TAR-AGENDA). */
-  readonly problems: ReadonlyArray<never>;
+  /** Of what the person who asks connected (RN-TAR-AGENDA-011). */
+  readonly problems: ReadonlyArray<ConnectionProblem>;
+}
+
+export interface ConnectionProblem {
+  readonly connectionId: string | null;
+  readonly calendarId: string | null;
+  readonly problem: CalendarProblem;
 }
 
 export interface EventDetails {
@@ -60,7 +74,7 @@ export interface EventDetails {
   readonly recurrence: ScheduledRecurrence | null;
   readonly reminders: ReadonlyArray<EventReminder>;
   readonly timeZone: string | null;
-  readonly calendar: null;
+  readonly calendar: { readonly calendarId: string; readonly name: string } | null;
   readonly createdBy: string | null;
   readonly canEdit: boolean;
   readonly version: number | null;
@@ -94,6 +108,13 @@ const entryOf = ({ event, date, title, when, memberIds, location }: EventOccurre
   state: null,
 });
 
+/** With a day to spare on both ends when there is a time, as the day belongs to the device. */
+const showsIn = (when: EventWhen, from: string, to: string): boolean => {
+  const [first, last] = daysOf(when);
+  const spare = when.allDay ? 0 : 1;
+  return daysBetween(first, to) >= -spare && daysBetween(from, last) >= -spare;
+};
+
 const startOf = (when: EventWhen): string => (when.allDay ? when.startDate : when.start);
 /** By day, all-day ones first, then by time (RN-TAR-CALENDARIO-002). */
 const orderOf = ({ when, title, eventId, occurrenceKey }: CalendarEntry): string => [daysOf(when)[0], when.allDay ? 0 : 1, startOf(when), title ?? '', eventId, occurrenceKey ?? ''].join('\n');
@@ -103,6 +124,42 @@ const sorted = (entries: ReadonlyArray<CalendarEntry>): CalendarEntry[] =>
     .map((entry) => ({ entry, order: orderOf(entry) }))
     .sort((a, b) => (a.order < b.order ? -1 : 1))
     .map(({ entry }) => entry);
+
+/** An event of a connected calendar is of the owner of the calendar, and "Busy only" shows no text (RN-TAR-AGENDA-006, -007). */
+const shownAs = ({ calendar }: CalendarInConnection, event: ExternalEvent): ExternalEvent & { readonly memberIds: ReadonlyArray<string> } => ({
+  ...event,
+  // The copy may still have the text for a moment after the choice changes.
+  ...(calendar.detail === 'busyOnly' ? { title: null, location: null, notes: null } : {}),
+  memberIds: calendar.ownerMemberId === null ? [] : [calendar.ownerMemberId],
+});
+
+const externalEntry = (found: CalendarInConnection, event: ExternalEvent): CalendarEntry => {
+  const { id, title, when, memberIds, location, recurring } = shownAs(found, event);
+  return { kind: 'external', eventId: id, occurrenceDate: null, occurrenceKey: null, title, when, memberIds, location, recurring, calendarId: found.calendar.calendarId, state: null };
+};
+
+/** Events of the connected calendars that are on. */
+const externalIn = async (connections: ReadonlyArray<CalendarConnection>, copy: ExternalCopyReader, familyId: string, member: DirectoryMember, from: string, to: string): Promise<Array<readonly [CalendarInConnection, ExternalEvent]>> => {
+  const seen = enabledCalendars(connections).filter((found) => maySeeEvent({ memberIds: found.calendar.ownerMemberId === null ? [] : [found.calendar.ownerMemberId] }, member));
+  const copies = await Promise.all(seen.map(async (found) => (await copy.events(familyId, found.calendar.calendarId, from, to)).map((event) => [found, event] as const)));
+  return copies.flat().filter(([, { when }]) => showsIn(when, from, to));
+};
+
+const problemsOf = async (connections: ReadonlyArray<CalendarConnection>, copy: ExternalCopyReader, familyId: string, member: DirectoryMember, now: Date): Promise<ConnectionProblem[]> => {
+  const mine = connections.filter((c) => c.connectedBy === member.memberId);
+  if (mine.length === 0) return [];
+  const statuses = new Map((await copy.statuses(familyId)).map((s) => [s.calendarId, s]));
+  return mine.flatMap((connection): ConnectionProblem[] => {
+    const problems = enabledCalendars([connection]).flatMap(({ calendar }) => {
+      const problem = problemOf(statuses.get(calendar.calendarId), now);
+      return problem ? [{ calendarId: calendar.calendarId, problem }] : [];
+    });
+    const [first] = problems;
+    if (!first) return [];
+    if (connection.provider === 'link') return [{ connectionId: null, ...first }];
+    return [{ connectionId: connection.id, calendarId: null, problem: problems.find((p) => p.problem === 'reauthRequired')?.problem ?? first.problem }];
+  });
+};
 
 interface Period {
   readonly from: string;
@@ -140,6 +197,8 @@ const choresOf = async (read: ReadModelRepository, directory: FamilyDirectory, m
 /** RF-TAR-CALENDARIO-001, -006, -007. */
 export const entriesOf = async (
   read: ReadModelRepository,
+  copy: ExternalCopyReader,
+  now: Date,
   directory: FamilyDirectory,
   member: DirectoryMember,
   { includeChores, ...period }: Period & { readonly includeChores?: boolean },
@@ -151,19 +210,42 @@ export const entriesOf = async (
   if (days < 1 || days > MAX_DAYS || from < addMonths(today, -REACH_MONTHS) || to > addMonths(today, REACH_MONTHS)) {
     throw new DomainError('period-out-of-range', `O calendário mostra até ${MAX_DAYS} dias de uma vez.`, 422, [{ pointer: '/to', detail: `1 to ${MAX_DAYS} days` }]);
   }
-  const [events, chores] = await Promise.all([read.events(directory.familyId, from, to), includeChores ? choresOf(read, directory, member, period) : []]);
+  const { familyId } = directory;
+  const connections = await read.connections(familyId);
+  const [events, chores, external, problems] = await Promise.all([
+    read.events(familyId, from, to),
+    includeChores ? choresOf(read, directory, member, period) : [],
+    externalIn(connections, copy, familyId, member, from, to),
+    problemsOf(connections, copy, familyId, member, now),
+  ]);
   const own = events.flatMap((event) => eventsIn(event, from, to).filter((o) => maySeeEvent(o, member)).map(entryOf));
-  return { entries: sorted([...own, ...chores]).slice(0, MAX_ENTRIES), problems: [] };
+  return { entries: sorted([...own, ...chores, ...external.map(([found, event]) => externalEntry(found, event))]).slice(0, MAX_ENTRIES), problems };
+};
+
+const noEvent = (): NotFoundError => new NotFoundError('Este evento não existe mais.', 'event-not-found');
+const notYours = (): ForbiddenError => new ForbiddenError('O dependente só vê os próprios eventos e os da família toda.', 'dependent-own-events-only');
+
+/** Only to look at: it changes in the calendar it came from (RN-TAR-CALENDARIO-007). */
+const externalOf = async (read: ReadModelRepository, copy: ExternalCopyReader, familyId: string, member: DirectoryMember, eventId: string, calendarId: string): Promise<EventDetails> => {
+  const found = enabledCalendars(await read.connections(familyId)).find(({ calendar }) => calendar.calendarId === calendarId);
+  const event = found && (await copy.event(familyId, eventId));
+  if (!event) throw noEvent();
+  const { title, when, memberIds, location, notes } = shownAs(found, event);
+  if (!maySeeEvent({ memberIds }, member)) throw notYours();
+  const { name } = found.calendar;
+  return { kind: 'external', eventId, occurrenceDate: null, title, when, memberIds, location, notes, recurrence: null, reminders: [], timeZone: null, calendar: { calendarId, name }, createdBy: null, canEdit: false, version: null };
 };
 
 /** An event, or one day of it, with everything there is to see and edit. */
-export const eventOf = async (read: ReadModelRepository, familyId: string, member: DirectoryMember, eventId: string, occurrenceDate: string | undefined): Promise<EventDetails> => {
+export const eventOf = async (read: ReadModelRepository, copy: ExternalCopyReader, familyId: string, member: DirectoryMember, eventId: string, occurrenceDate: string | undefined): Promise<EventDetails> => {
   if (occurrenceDate !== undefined) assertDate(occurrenceDate, '/occurrenceDate');
+  const place = placeOf(eventId);
+  if (place) return externalOf(read, copy, familyId, member, eventId, place.calendarId);
   const event = await read.get(familyId, 'CALEVENT', eventId);
   const asked = event?.recurrence && occurrenceDate !== undefined;
   const o = event && !event.deleted ? (asked ? eventOn(event, occurrenceDate) : { ...event, date: null }) : undefined;
-  if (!event || !o) throw new NotFoundError('Este evento não existe mais.', 'event-not-found');
-  if (!maySeeEvent(o, member)) throw new ForbiddenError('O dependente só vê os próprios eventos e os da família toda.', 'dependent-own-events-only');
+  if (!event || !o) throw noEvent();
+  if (!maySeeEvent(o, member)) throw notYours();
   const { title, when, memberIds, location, notes, reminders, timeZone } = o;
   return {
     kind: 'event',
@@ -212,6 +294,7 @@ const lastDayOf = ({ when, event }: EventOccurrence): string => {
 /** RF-TAR-CALENDARIO-005: an event that repeats comes once, on its next day or, when it is over, on the last one. */
 export const searchEvents = async (
   read: ReadModelRepository,
+  copy: ExternalCopyReader,
   familyId: string,
   member: DirectoryMember,
   { text, today, nextToken }: { readonly text: string; readonly today: string; readonly nextToken: string | undefined },
@@ -236,13 +319,21 @@ export const searchEvents = async (
     return undefined;
   };
 
-  const found = (await read.events(familyId, from, to))
-    .flatMap((event) => {
-      const o = nearest(event);
-      return o ? [{ o, place: { past: lastDayOf(o) < today, start: startOf(o.when), id: event.id } }] : [];
-    })
+  const [events, external] = await Promise.all([read.events(familyId, from, to), externalIn(await read.connections(familyId), copy, familyId, member, from, to)]);
+  const own = events.flatMap((event) => {
+    const o = nearest(event);
+    return o ? [{ entry: entryOf(o), place: { past: lastDayOf(o) < today, start: startOf(o.when), id: event.id } }] : [];
+  });
+  // Each day of an event that repeats outside is an event here: the copy has no repetition (RN-TAR-CALENDARIO-009).
+  const outside = external.flatMap(([calendar, event]) => {
+    const { title, location, notes, when } = shownAs(calendar, event);
+    if (title === null || !textOf({ title, location, notes }).includes(wanted)) return [];
+    return [{ entry: externalEntry(calendar, event), place: { past: daysOf(when)[1] < today, start: startOf(when), id: event.id } }];
+  });
+
+  const found = [...own, ...outside]
     .filter(({ place }) => !after || compare(place, after) > 0)
     .sort((a, b) => compare(a.place, b.place));
   const page = found.slice(0, PAGE_SIZE);
-  return { entries: page.map(({ o }) => entryOf(o)), nextToken: found.length > page.length ? encode((page.at(-1) as (typeof page)[number]).place) : null };
+  return { entries: page.map(({ entry }) => entry), nextToken: found.length > page.length ? encode((page.at(-1) as (typeof page)[number]).place) : null };
 };

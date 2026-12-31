@@ -1,8 +1,10 @@
-import { actingMember, assertToday, loadWindow, occurrencesOf, parseKey, type AnyDoc, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
+import { actingMember, assertToday, connectionIdOf, loadWindow, occurrencesOf, parseKey, type AnyDoc, type CalendarConnection, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
-import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
+import type { FieldCipher } from '@mfp/service-kit/crypto';
+import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import * as calendar from '../domain/calendar.ts';
 import * as changes from '../domain/changes.ts';
+import * as connections from '../domain/connections.ts';
 import * as marks from '../domain/marks.ts';
 import * as rewards from '../domain/rewards.ts';
 import * as stars from '../domain/stars.ts';
@@ -10,6 +12,7 @@ import * as tasks from '../domain/tasks.ts';
 import * as templates from '../domain/templates.ts';
 import { versionsOf } from '../domain/versions.ts';
 import { Work } from '../domain/work.ts';
+import { SourceError, type CalendarLinks, type SourceProblem, type SyncRequests } from '../ports/calendar-source.ts';
 import { ConcurrentUpdateError, type Clock, type IdGenerator, type MemberDirectory, type TaskRepository } from '../ports/task-repository.ts';
 
 export interface CommandDeps {
@@ -17,6 +20,10 @@ export interface CommandDeps {
   readonly directory: MemberDirectory;
   readonly clock: Clock;
   readonly ids: IdGenerator;
+  /** Encrypts links and tokens with the key of the service (ADR-0041, ADR-0088). */
+  readonly cipher: FieldCipher;
+  readonly links: CalendarLinks;
+  readonly sync: SyncRequests;
 }
 
 /** What every command receives from the HTTP adapter. */
@@ -37,7 +44,19 @@ interface Outcome {
 
 type Fam = { readonly familyId: string };
 type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string; readonly changes?: changes.TaskChanges; readonly memberScope?: 'all' | 'one' };
+type OnCalendar = Fam & { readonly calendarId: string };
 type OnOccurrence = Fam & { readonly occurrenceKey: string; readonly today: string };
+
+const LINK_PROBLEMS: Readonly<Record<SourceProblem, readonly [string, string]>> = {
+  'not-allowed': ['link-not-allowed', 'Só aceitamos links públicos que começam com https:// ou webcal://.'],
+  'not-a-calendar': ['link-not-a-calendar', 'Este endereço não é de uma agenda. Procure por um link que termina em .ics.'],
+  'too-large': ['link-too-large', 'Esta agenda é grande demais para trazer.'],
+  unreachable: ['link-unreachable', 'O link não respondeu. Confira o endereço e tente de novo.'],
+  'access-removed': ['link-unreachable', 'O link não respondeu. Confira o endereço e tente de novo.'],
+};
+
+/** What encrypts a credential is bound to its connection: copied to another one, it does not open. */
+export const cipherContext = (familyId: string, connectionId: string) => ({ family_id: familyId, connection_id: connectionId });
 
 /**
  * Runs one command: authorizes the member on the service's own family projection, reads, applies the rule and commits
@@ -201,7 +220,67 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       },
     );
 
+  type OnConnections = ReadonlyArray<CalendarConnection>;
+  /** A command about the connected calendars: reads them all, at most 25 documents, for the limits of the family. */
+  const onConnections = (env: CommandEnvelope, familyId: string, credentialOf: string | undefined, apply: (work: Work, all: OnConnections) => Outcome) =>
+    run(
+      deps,
+      env,
+      familyId,
+      async () => {
+        const [all, credential] = await Promise.all([repo.connections(familyId), credentialOf ? repo.get(familyId, 'CREDENTIAL', credentialOf) : undefined]);
+        return { docs: [...all, ...(credential ? [credential] : [])], read: all };
+      },
+      apply,
+    );
+
+  /** The link is opened only after everything else is right, so that this is not a way to open addresses. */
+  const subscribeCalendarLink = async (env: CommandEnvelope, { familyId, url, ...input }: Fam & connections.LinkInput & { readonly url: string }): Promise<CommandOutput> => {
+    const connectionId = input.calendarId === undefined ? deps.ids.next() : connectionIdOf(input.calendarId);
+    const directory = await deps.directory.get(familyId);
+    const work = new Work({ now: clock.now(), newId: () => '-' }, directory as Work['directory'], actingMember(directory, env.actor.userId), []);
+    connections.subscribeLink(work, await repo.connections(familyId), input, connectionId, '');
+    try {
+      await deps.links.check(url);
+    } catch (error) {
+      if (!(error instanceof SourceError)) throw error;
+      const [code, message] = LINK_PROBLEMS[error.problem];
+      throw new DomainError(code, message, 422, [{ pointer: '/url', detail: error.problem }]);
+    }
+    const cipher = await deps.cipher.encrypt(url, cipherContext(familyId, connectionId));
+    return onConnections(env, familyId, connectionId, (fresh, all) => {
+      const calendarId = connections.subscribeLink(fresh, all, input, connectionId, cipher);
+      return { aggregateId: calendarId, result: { calendarId } };
+    });
+  };
+
   return {
+    subscribeCalendarLink,
+    updateExternalCalendar: (env: CommandEnvelope, body: Fam & connections.UpdateCalendarInput) =>
+      onConnections(env, body.familyId, undefined, (work, all) => {
+        connections.updateCalendar(work, all, body);
+        return { aggregateId: body.calendarId };
+      }),
+    removeExternalCalendar: (env: CommandEnvelope, body: OnCalendar) =>
+      onConnections(env, body.familyId, undefined, (work, all) => {
+        connections.removeLink(work, all, body.calendarId);
+        return { aggregateId: body.calendarId };
+      }),
+    disconnectCalendarAccount: (env: CommandEnvelope, body: Fam & { readonly connectionId: string }) =>
+      onConnections(env, body.familyId, undefined, (work, all) => {
+        connections.disconnectAccount(work, all, body.connectionId);
+        return { aggregateId: body.connectionId };
+      }),
+    /** Accepted: the calendars are read later. One that was read less than a minute ago is not read again. */
+    refreshExternalCalendar: async (env: CommandEnvelope, body: Fam & { readonly calendarId?: string }): Promise<CommandOutput> => {
+      let calendarIds: ReadonlyArray<string> = [];
+      const output = await onConnections(env, body.familyId, undefined, (work, all) => {
+        calendarIds = connections.calendarsToRefresh(work, all, body.calendarId);
+        return { aggregateId: body.calendarId ?? body.familyId };
+      });
+      await deps.sync.request(body.familyId, calendarIds, 'asked');
+      return output;
+    },
     createEvent: (env: CommandEnvelope, body: Fam & calendar.CreateEventInput) =>
       run(
         deps,

@@ -70,7 +70,7 @@ export const isTimeZone = (timeZone: string): boolean => {
 };
 
 /** What the clock on the wall shows at an instant, written as if it were UTC. */
-const wallClock = (instant: number, timeZone: string): number => {
+export const wallClock = (instant: number, timeZone: string): number => {
   const p = Object.fromEntries(formatterOf(timeZone).formatToParts(new Date(instant)).map((part) => [part.type, Number(part.value)]));
   return Date.UTC(p.year as number, (p.month as number) - 1, p.day as number, p.hour as number, p.minute as number, p.second as number);
 };
@@ -81,7 +81,13 @@ export const localDateOf = (instant: string, timeZone: string): string => dateOf
 /** What the clock shows at an instant in a time zone, `HH:MM`. */
 export const localTimeOf = (instant: string, timeZone: string): string => new Date(wallClock(Date.parse(instant), timeZone)).toISOString().slice(11, 16);
 
-const iso = (ms: number): string => new Date(ms).toISOString().replace('.000Z', 'Z');
+/** The instant when the clock on the wall of a zone shows a time. In the hour a clock skips, the one right after it. */
+export const instantOf = (wall: number, timeZone: string): number => {
+  const firstGuess = wall - (wallClock(wall, timeZone) - wall);
+  return wall - (wallClock(firstGuess, timeZone) - firstGuess);
+};
+
+export const iso = (ms: number): string => new Date(ms).toISOString().replace('.000Z', 'Z');
 
 /**
  * The instant of a time some days later. With a zone, the wall clock stays the same across daylight saving changes
@@ -91,7 +97,5 @@ export const shiftTime = (instant: string, days: number, timeZone: string | unde
   const base = Date.parse(instant);
   if (days === 0) return iso(base);
   if (!timeZone) return iso(base + days * DAY_MS);
-  const wall = wallClock(base, timeZone) + days * DAY_MS;
-  const firstGuess = wall - (wallClock(wall, timeZone) - wall);
-  return iso(wall - (wallClock(firstGuess, timeZone) - firstGuess));
+  return iso(instantOf(wallClock(base, timeZone) + days * DAY_MS, timeZone));
 };

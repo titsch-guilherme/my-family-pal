@@ -1,4 +1,5 @@
 // Single source of ports, names and registries of the local environment (ADR-0035).
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -49,8 +50,19 @@ export const OIDC_ISSUER_ID = 'mfp-local';
 export interface Subscription {
   /** Events whose `type` starts with this prefix are delivered to the consumer queue. */
   readonly eventTypePrefix: string;
-  /** Service whose projector consumes the queue. */
+  /** Service whose projector consumes the queue, or the consumer of its worker. */
   readonly consumer: string;
+}
+
+/** Function of the command side with a queue of its own. */
+export interface WorkerDefinition {
+  readonly consumer: string;
+  /** File of the command side that exports `handler`. */
+  readonly entry: string;
+  /** The handler is also called with an empty event at this interval, as the schedule does in AWS. */
+  readonly everySeconds: number;
+  readonly queueVariable: string;
+  readonly keyVariable: string;
 }
 
 export interface ServiceDefinition {
@@ -59,6 +71,7 @@ export interface ServiceDefinition {
   readonly commandPort: number;
   readonly queryPort: number;
   readonly subscriptions: readonly Subscription[];
+  readonly worker?: WorkerDefinition;
 }
 
 export const loadServices = (file = path.join(LOCAL_ROOT, 'config/services.json')): ServiceDefinition[] =>
@@ -115,6 +128,7 @@ export const serviceEnv = (
   env: NodeJS.ProcessEnv = process.env,
 ): Record<string, string> => {
   const endpoints = awsEndpoints(env);
+  const { worker } = service;
   return {
     ...FAKE_AWS_ENV,
     SERVICE_ENV: 'local',
@@ -123,5 +137,12 @@ export const serviceEnv = (
     PORT: String((side === 'command' ? service.commandPort : service.queryPort) + portOffset(env)),
     AWS_ENDPOINT_URL_DYNAMODB: endpoints.dynamodb,
     AWS_ENDPOINT_URL_SQS: endpoints.sqs,
+    ...(worker && side === 'command'
+      ? {
+          [worker.queueVariable]: `${endpoints.sqs}/000000000000/${queueName(worker.consumer)}`,
+          // In place of KMS: the same in every process and every run, and it protects nothing.
+          [worker.keyVariable]: createHash('sha256').update(worker.consumer).digest('base64'),
+        }
+      : {}),
   };
 };

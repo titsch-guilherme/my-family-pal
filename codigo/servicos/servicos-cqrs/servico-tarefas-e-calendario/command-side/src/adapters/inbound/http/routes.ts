@@ -10,13 +10,18 @@ import DeleteEvent from '@mfp/contracts/planner/commands/DeleteEvent.v1.json' wi
 import DeleteReward from '@mfp/contracts/planner/commands/DeleteReward.v1.json' with { type: 'json' };
 import DeleteTask from '@mfp/contracts/planner/commands/DeleteTask.v1.json' with { type: 'json' };
 import DeleteTaskTemplate from '@mfp/contracts/planner/commands/DeleteTaskTemplate.v1.json' with { type: 'json' };
+import DisconnectCalendarAccount from '@mfp/contracts/planner/commands/DisconnectCalendarAccount.v1.json' with { type: 'json' };
 import RedeemReward from '@mfp/contracts/planner/commands/RedeemReward.v1.json' with { type: 'json' };
+import RefreshExternalCalendar from '@mfp/contracts/planner/commands/RefreshExternalCalendar.v1.json' with { type: 'json' };
+import RemoveExternalCalendar from '@mfp/contracts/planner/commands/RemoveExternalCalendar.v1.json' with { type: 'json' };
 import ReopenTaskOccurrence from '@mfp/contracts/planner/commands/ReopenTaskOccurrence.v1.json' with { type: 'json' };
 import SaveReward from '@mfp/contracts/planner/commands/SaveReward.v1.json' with { type: 'json' };
 import SaveTaskTemplate from '@mfp/contracts/planner/commands/SaveTaskTemplate.v1.json' with { type: 'json' };
 import SkipTaskOccurrence from '@mfp/contracts/planner/commands/SkipTaskOccurrence.v1.json' with { type: 'json' };
+import SubscribeCalendarLink from '@mfp/contracts/planner/commands/SubscribeCalendarLink.v1.json' with { type: 'json' };
 import UnskipTaskOccurrence from '@mfp/contracts/planner/commands/UnskipTaskOccurrence.v1.json' with { type: 'json' };
 import UpdateEvent from '@mfp/contracts/planner/commands/UpdateEvent.v1.json' with { type: 'json' };
+import UpdateExternalCalendar from '@mfp/contracts/planner/commands/UpdateExternalCalendar.v1.json' with { type: 'json' };
 import UpdateTask from '@mfp/contracts/planner/commands/UpdateTask.v1.json' with { type: 'json' };
 import UpdateTaskTemplate from '@mfp/contracts/planner/commands/UpdateTaskTemplate.v1.json' with { type: 'json' };
 import { registerCommand, type CommandOutput, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
@@ -58,6 +63,11 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['CreateEvent', CreateEvent, handlers.createEvent],
     ['UpdateEvent', UpdateEvent, handlers.updateEvent],
     ['DeleteEvent', DeleteEvent, handlers.deleteEvent],
+    ['SubscribeCalendarLink', SubscribeCalendarLink, handlers.subscribeCalendarLink],
+    ['UpdateExternalCalendar', UpdateExternalCalendar, handlers.updateExternalCalendar],
+    ['RefreshExternalCalendar', RefreshExternalCalendar, handlers.refreshExternalCalendar],
+    ['RemoveExternalCalendar', RemoveExternalCalendar, handlers.removeExternalCalendar],
+    ['DisconnectCalendarAccount', DisconnectCalendarAccount, handlers.disconnectCalendarAccount],
     ['SaveTaskTemplate', SaveTaskTemplate, handlers.saveTaskTemplate],
     ['UpdateTaskTemplate', UpdateTaskTemplate, handlers.updateTaskTemplate],
     ['DeleteTaskTemplate', DeleteTaskTemplate, handlers.deleteTaskTemplate],

@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
-import { applyFamilyEvent, type DocKind } from '@mfp/servico-tarefas-e-calendario-shared';
+import { applyFamilyEvent, connectionIdOf, type DocKind } from '@mfp/servico-tarefas-e-calendario-shared';
 import { DirectoryConflictError, FamilyDeletedError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
@@ -39,9 +39,11 @@ const touchedByStars = (name: string, event: CloudEvent, data: Data): Array<read
 const touched = (event: CloudEvent, data: Data): Array<readonly [DocKind, string]> => {
   const stars = touchedByStars(nameOf(event.type), event, data);
   if (stars) return stars;
-  const { seriesId, occurrenceKey, newSeriesId, templateId, eventId } = data;
+  const { seriesId, occurrenceKey, newSeriesId, templateId, eventId, connectionId, calendarId } = data;
   // "This and the next ones" starts another event, which has an event of its own (CalendarEventCreated).
   if (typeof eventId === 'string') return [['CALEVENT', eventId]];
+  if (typeof connectionId === 'string') return [['CONNECTION', connectionId]];
+  if (typeof calendarId === 'string') return [['CONNECTION', connectionIdOf(calendarId)]];
   if (typeof templateId === 'string') return [['TEMPLATE', templateId]];
   if (typeof occurrenceKey === 'string') return [['TASK', event.aggregateid as string], ['MARK', occurrenceKey]];
   return typeof seriesId === 'string' ? [seriesId, newSeriesId].flatMap((id) => (typeof id === 'string' ? [['TASK', id] as const] : [])) : [];

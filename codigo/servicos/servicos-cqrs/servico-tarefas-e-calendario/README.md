@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # servico-tarefas-e-calendario
 
-Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão, a busca, a caixa de tarefas (modelos), as estrelas, as recompensas, os hábitos e o calendário da família (sem as agendas conectadas). Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
+Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão, a busca, a caixa de tarefas (modelos), as estrelas, as recompensas, os hábitos o calendário da família e as agendas conectadas por link. Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
 
 | Pasta | Pacote | O que é |
 |---|---|---|
@@ -20,6 +20,8 @@ Os dois lados calculam as mesmas ocorrências: o command para saber se a marca �
 
 **Estrelas (ADR-0090):** cada mudança é uma linha nova do extrato (`STAR#<membro>~<id do evento>`), gravada na mesma transação que o saldo (`BALANCE#<membro>`: `total` e `reserved`; o que dá para usar é a diferença). Que uma marca só credite uma vez vem da versão da marca e do saldo, conferidas nessa transação, e não de uma chave derivada da marca. A marca guarda quantas estrelas deu (`starsEarned`), para desmarcar tirar exatamente o que entrou. O pedido do dependente só mexe em `reserved`; a linha do extrato nasce quando um adulto aceita.
 
-**Ainda não tem:** lembretes, calendário, hábitos e cronômetro. Cada um entra com a sua capacidade. Com a caixa cheia (100 modelos), `saveAsTemplate` cria a tarefa e a resposta vem sem `templateId`. "Excluir tudo" apaga o conteúdo da série na hora; as marcas dela, que só têm ids e datas, deixam de aparecer e ainda precisam de uma limpeza em segundo plano.
+**Agendas conectadas (ADR-0088):** uma conexão (`CONNECTION`) é uma conta com as suas agendas, ou um link, que tem uma só. O link fica cifrado num item à parte (`CREDENTIAL`), que o projetor nunca copia. Os eventos de fora não são estado deste serviço: a função `calendar-sync`, do lado dos commands, lê cada agenda na hora certa e grava uma cópia deles direto na tabela de leitura (`EXTCAL#<família>#<agenda>`), com o estado de cada agenda ao lado. É a única escrita na tabela de leitura fora do projetor. A cópia vai de um mês atrás a um ano à frente (até 5.000 ocorrências) e "Só ocupado" tira o texto antes de gravar. O leitor de iCalendar é próprio, com limite de trabalho, porque o arquivo vem de qualquer lugar.
+
+**Ainda não tem:** a conta do Google e os lembretes. Cada um entra com a sua capacidade. Com a caixa cheia (100 modelos), `saveAsTemplate` cria a tarefa e a resposta vem sem `templateId`. "Excluir tudo" apaga o conteúdo da série na hora; as marcas dela, que só têm ids e datas, deixam de aparecer e ainda precisam de uma limpeza em segundo plano.
 
 Testes por cenário: `pnpm --filter "@mfp/servico-tarefas-e-calendario-*" run "/^(typecheck|test)$/"` (a partir de `codigo/`). No ambiente local, portas `4140` e `4141`. Estrutura e regras gerais: [`_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-tarefas-e-calendario`](../../../../04-componentes/servicos-cqrs/servico-tarefas-e-calendario/README.md).

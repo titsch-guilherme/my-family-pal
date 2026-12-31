@@ -260,6 +260,41 @@ export interface CalendarEvent extends Doc {
   readonly updatedAt: string;
 }
 
+export type CalendarDetail = 'full' | 'busyOnly';
+
+/** A calendar from outside the app and what the person who connected it chose to show (RN-TAR-AGENDA-006). */
+export interface ConnectedCalendar {
+  /** The id of the connection in a link; in an account, also the position of the calendar (`connections.ts`). */
+  readonly calendarId: string;
+  /** Id in the provider; `null` in a link. */
+  readonly providerId: string | null;
+  readonly name: string;
+  readonly enabled: boolean;
+  readonly detail: CalendarDetail;
+  /** `null`: the whole family. */
+  readonly ownerMemberId: string | null;
+}
+
+/** A Google account with its calendars, or a link, which is one calendar (ADR-0088). Never the token nor the link. */
+export interface CalendarConnection extends Doc {
+  readonly kind: 'CONNECTION';
+  readonly provider: 'google' | 'link';
+  readonly connectedBy: string;
+  /** E-mail of the account, only for who connected it; `null` in a link. */
+  readonly accountLabel: string | null;
+  readonly calendars: ReadonlyArray<ConnectedCalendar>;
+  readonly deleted: boolean;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** Token or link of a connection, encrypted. It stays in the write table: the projector never copies it (RNF-SEG-021). */
+export interface ConnectionCredential extends Doc {
+  readonly kind: 'CREDENTIAL';
+  /** `null`: erased. */
+  readonly cipher: string | null;
+}
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
@@ -270,6 +305,8 @@ export interface DocMap {
   readonly REWARD: Reward;
   readonly REQUEST: RewardRequest;
   readonly CALEVENT: CalendarEvent;
+  readonly CONNECTION: CalendarConnection;
+  readonly CREDENTIAL: ConnectionCredential;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];

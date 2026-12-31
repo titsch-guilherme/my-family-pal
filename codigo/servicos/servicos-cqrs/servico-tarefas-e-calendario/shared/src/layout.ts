@@ -10,6 +10,8 @@
 //                                                    ASKED#<day>#<id>      declined on that day
 //   CALEVENT#<id>             a calendar event       ONDAY#<day>#<id>     a short one, by its first day
 //                                                    LASTS#<day>#<id>     a long or repeating one, by its last day
+//   CONNECTION#<id>           a connected account or link
+//   CREDENTIAL#<id>           its token or link, encrypted, only in the write table
 // The board then reads its period with range queries, whatever the size of the history.
 import { addDays } from './dates.ts';
 import { daysOf, isLong, lastDayOf, NEVER_ENDS, SHORT_DAYS } from './calendar.ts';

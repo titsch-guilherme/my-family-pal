@@ -46,7 +46,7 @@ export class DynamoTaskRepository extends DynamoTaskReader implements TaskReposi
       ];
     });
     const events = change.events.map((event) => ({ Put: { TableName, Item: toOutboxItem(toCloudEvent(event, meta), now) } }));
-    const request = {
+    const request = idempotency && {
       Put: {
         TableName,
         Item: idempotencyItem(idempotency),
@@ -55,11 +55,11 @@ export class DynamoTaskRepository extends DynamoTaskReader implements TaskReposi
       },
     };
     try {
-      await this.client.send(new TransactWriteCommand({ TransactItems: [request, ...mains, ...checks, ...copies, ...events] }));
+      await this.client.send(new TransactWriteCommand({ TransactItems: [...(request ? [request] : []), ...mains, ...checks, ...copies, ...events] }));
     } catch (error) {
       if (isTransactionCanceled(error)) {
         const [first, ...rest] = error.CancellationReasons ?? [];
-        if (first?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
+        if (request && first?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
         // `TransactionConflict`: two transactions on the same item at the same moment, a concurrent change like any other.
         if ([first, ...rest].some((r) => r?.Code === 'ConditionalCheckFailed' || r?.Code === 'TransactionConflict')) throw new ConcurrentUpdateError();
       }
