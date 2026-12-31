@@ -66,6 +66,9 @@ export interface UpdateDiaryEntryBody {
   readonly meal?: string;
   readonly measureId?: string;
   readonly quantity?: number;
+  /** Quick calories only: the values that change, each on its own (RN-ALI-DIARIO-023). */
+  readonly quick?: Partial<Macros>;
+  readonly quickName?: string | null;
   /** In the new quantity, when it changes too (RN-ALI-DIARIO-022). */
   readonly ingredientAmounts?: ReadonlyArray<IngredientChange>;
 }
