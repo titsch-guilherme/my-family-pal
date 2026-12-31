@@ -117,7 +117,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/19 passou inteira |
 | E9 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; com o teclado aberto e pouca altura, o cartão do dia rola com a página e o campo fica à vista (DIV-2613), conferido também no iPad mini deitado; pacote `Menu` do app-ios 210 de 210 |
 | E10 | 2026-12-31 | `339b12f8cc` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1101; jornada 02/19 passou inteira |
-| E11 | 2026-12-31 | `11d447f52` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E11 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 

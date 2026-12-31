@@ -181,7 +181,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-30 | `61d04aecf7` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029, com a main em 27cfa6fa4f: pacote Menu inteiro, 198 testes; C02 passa a provar "Gerar direto", e C12 também cobre a receita apagada depois de calculada; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E6 | 2026-12-30 | `61d04aecf7` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/33 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E7 | 2026-12-30 | `600ab5ed7d` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/10 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E8 | 2026-12-31 | `11d447f52` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E8 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 

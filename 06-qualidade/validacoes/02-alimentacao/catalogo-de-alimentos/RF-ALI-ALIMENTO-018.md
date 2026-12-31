@@ -105,7 +105,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 | E13 | 2026-12-31 | `f1686e6b5` | Local (Vitest) | passou | branch `claude/project-thread-ugmvnh` (PR do alimento composto pelo MCP e pelo assistente, DEC-2710): os contratos do composto só mudaram o `x-assistant`; command-side (499) e query-side (365) do `servico-alimentacao`, `api-agente` (794) e `mcp-membros` (130), estes com os serviços reais em memória |
 | E14 | 2026-12-31 | `be40f0c5a` | dev | passou | o que foi publicado do PR titsch-guilherme/my-family-pal#1104: jornada `04-assistente-ia/02` do MCP às 19:17 UTC, com conta de teste. `create_composite_food` com 200 g e 100 g ou mL em 4 porções dá porção de 75, e `update_composite_food` para 2 porções e um ingrediente dá 100, conferidos na leitura do alimento |
-| E15 | 2026-12-31 | `11d447f52` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E15 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 
