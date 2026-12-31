@@ -8509,6 +8509,110 @@
     ]
    },
    "como_chegar": "AdicionarAlimento, estado `cardapioAviso` do protótipo: No cardápio: um aviso só, com a restrição de quem come"
+  },
+  {
+   "id": "adicionar-alimento-cardapio-nao-lida",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioAviso",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004",
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C06"
+   ],
+   "descricao": "Trocar a receita sem ler as restrições de alguém: a busca pergunta antes",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "foods/for-menu?date=2026-12-14&meal=lunch&room=10&swap=1&returnTo=%2Fmenu%2Fplan%3Fweek%3D2026-12-14&persona=sem-leitura",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "grão"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Salada de grão-de-bico"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": "Adicionar 1 item"
+     },
+     {
+      "esperar": "Não foi possível ler as restrições"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Busca do cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
+   "so_evidencia": [
+    "web"
+   ]
+  },
+  {
+   "id": "adicionar-alimento-cardapio-sem-lista",
+   "tela": "AdicionarAlimento",
+   "estado": "cardapioAviso",
+   "rfs": [
+    "RF-ALI-RESTRICAO-004",
+    "RF-ALI-CARDAPIO-021"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-004:C07"
+   ],
+   "descricao": "Trocar sem ler a lista de membros: a busca pergunta antes",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "foods/for-menu?date=2026-12-14&meal=lunch&room=10&swap=1&returnTo=%2Fmenu%2Fplan%3Fweek%3D2026-12-14&persona=sem-lista",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "grão"
+      }
+     },
+     {
+      "pausa": 700
+     },
+     {
+      "clicar": "Escolher Salada de grão-de-bico"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "clicar": "Adicionar 1 item"
+     },
+     {
+      "esperar": "Não foi possível ler as restrições"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Busca do cardápio sem a lista de membros (persona `sem-lista` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
+   "so_evidencia": [
+    "web"
+   ]
   }
  ]
 }

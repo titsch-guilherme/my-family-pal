@@ -62,7 +62,7 @@ export const FAKE_MEMBERS = [
  * `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target
  * (MetaNutricional, `sem`); `alreadyInFamily`: the family already copied "Arroz branco cozido" (RF-ALI-ALIMENTO-004 C02).
  */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch' | 'noFlexible' | 'twoPlanned' | 'plannedPlate' | 'planning';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch' | 'noFlexible' | 'twoPlanned' | 'plannedPlate' | 'planning' | 'unreadMember' | 'unreadMembers';
 
 /** The family's copy of a base item, as CMD-AddFoodToFamilyCatalog writes it. */
 const copyOfBase = (baseFoodId: string): FakeFood[] => {
@@ -77,7 +77,8 @@ export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsS
       memberId: persona === 'dependent' ? 'lia' : 'guilherme',
       canEdit: persona !== 'dependent',
       memberNames: { ...FAKE_MEMBER_NAMES },
-      members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS],
+      // `unreadMembers`: the list of members could not be read (RF-ALI-RESTRICAO-004 C07).
+      ...(persona === 'unreadMembers' ? {} : { members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS] }),
     },
     base: persona === 'planning' ? asPlanning(structuredClone(BASE_FOODS)) : structuredClone(BASE_FOODS),
     family: persona === 'emptyFamily' ? [] : [...structuredClone(FAMILY_FOODS), ...(persona === 'alreadyInFamily' ? copyOfBase('alimento-arroz-branco-cozido') : [])],
@@ -111,6 +112,8 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
   }
   // The dinner of the menu with two items (prototype Diario, state `avisoPlanejado`).
   // The recents of the search of the menu (prototype AdicionarAlimento, state `cardapioBusca`).
+  // The restrictions of Lia cannot be read (RF-ALI-RESTRICAO-004 C06).
+  if (persona === 'unreadMember') diary.unreadRestrictions = 'lia';
   if (persona === 'planning') diary.entries = structuredClone(PLANNING_RECENTS);
   if (persona === 'twoPlanned') diary.planned['guilherme']!['2026-12-12']!.push(structuredClone(PLANNED_SALAD));
   return diary;

@@ -164,6 +164,18 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: a bus
     expect(screen.queryByTestId('menu')).toBeNull();
   });
 
+  it('[RF-ALI-RESTRICAO-004] C07 Trocar sem ler a lista de membros: pede confirmação, e "Usar mesmo assim" faz a troca', async () => {
+    await renderFoods(address({ swap: true }), { state: createFakeFoodsState('unreadMembers') });
+    await screen.findByLabelText('Buscar alimento ou receita');
+    type('Buscar alimento ou receita', 'grão');
+    await choose('Salada de grão-de-bico');
+    await click('Adicionar 1 item');
+    expect(await screen.findByRole('alertdialog', { name: 'Não foi possível ler as restrições de todos.' })).toBeTruthy();
+    expect(screen.queryByTestId('menu')).toBeNull();
+    await click('Usar mesmo assim');
+    expect((await picked()).foods!.map((f) => f.itemId)).toEqual(['receita-salada-de-grao-de-bico']);
+  });
+
   it('[RF-ALI-CARDAPIO-021] C11 Limite de itens: não dá para escolher mais do que cabe na refeição', async () => {
     await renderFoods(address({ room: 1 }));
     await choose('Banana');

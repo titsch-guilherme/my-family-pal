@@ -60,6 +60,8 @@ export interface FakeDiaryState {
   lateSnack: boolean;
   /** Whether the recipes keep their flexible ingredients. */
   flexibleRecipes?: boolean;
+  /** Whose restrictions fail to be read. */
+  unreadRestrictions?: string;
   /** The health area's data the suggested target reads (DEC-744). */
   health: Record<string, FakeHealth>;
   nextId: number;
@@ -594,6 +596,7 @@ export function fakeDiaryMethods(
     async getDietaryRestrictions(_familyId, memberId) {
       await wait();
       access(memberId);
+      if (state.unreadRestrictions === memberId) throw new FoodsError('unavailable');
       return restrictionsOf(memberId);
     },
     async setDietaryRestrictions(_familyId, memberId, diet, restrictions) {
