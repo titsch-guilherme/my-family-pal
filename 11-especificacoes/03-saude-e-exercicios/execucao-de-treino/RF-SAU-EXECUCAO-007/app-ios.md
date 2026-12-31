@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-007-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-007
@@ -362,3 +362,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-30 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (3ad63a83→82987065); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (4bb5e470→db14dfc5); Tela `saude-e-exercicios/ExecucaoTreino` (bf699a3a→25a27224) |
 | 2026-12-30 | status a atualizar → implementada |  |
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (82987065→4c074622); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (db14dfc5→6bd0b116) |
+| 2026-12-31 | status a atualizar → implementada |  |

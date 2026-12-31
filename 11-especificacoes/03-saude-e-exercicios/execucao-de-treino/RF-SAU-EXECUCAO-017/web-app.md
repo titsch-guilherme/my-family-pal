@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-017-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude, thread Conduzir o treino pelo assistente
 rf: RF-SAU-EXECUCAO-017
@@ -309,3 +309,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-28 | base alterada | Cenário `O treino mudou depois` (d270f426→d875730c); Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` (ff07e123→6ffaf81b); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (4bb5e470→db14dfc5); RN `RN-SAU-EXECUCAO-018` (c8e2ee06→58e46de0) |
 | 2026-12-28 | status a atualizar → implementada |  |
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (db14dfc5→6bd0b116) |
+| 2026-12-31 | status a atualizar → implementada |  |

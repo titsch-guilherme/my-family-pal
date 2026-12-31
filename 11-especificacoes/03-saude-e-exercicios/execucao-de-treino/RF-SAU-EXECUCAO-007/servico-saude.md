@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-007-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-007
@@ -127,3 +127,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (82987065→4c074622) |
 | 2026-12-31 | status a atualizar → implementada |  |
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (db14dfc5→6bd0b116) |
+| 2026-12-31 | status a atualizar → implementada |  |
