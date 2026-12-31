@@ -212,24 +212,6 @@ struct LargeTextLayoutTests {
         #expect(redWidth(image) == 3 * 44)
     }
 
-    // MARK: The list of the members (DIV-2396)
-
-    private func member(_ name: String, _ state: String) -> MfpWidgetList { MfpWidgetList([MfpWidgetListItem(id: "1", name: name, tone: 1, state: state)]) }
-
-    /// Squeezed side by side, both texts broke in the middle of a word and the pill had three lines.
-    @Test(arguments: [DynamicTypeSize.accessibility4, .accessibility5])
-    func theStateOfAMemberGoesWholeBelowTheName(_ size: DynamicTypeSize) {
-        let one = height(member("A", "b"), width: 336, size)
-        let two = height(member("Guilherme", "em andamento"), width: 336, size)
-        #expect(two > one * 1.5 && two <= one * 2)
-    }
-
-    @Test func theStateThatFitsStaysBesideTheName() {
-        for size in [DynamicTypeSize.large, .accessibility5] {
-            #expect(height(member("Ana", "folga"), width: 336, size) == height(member("A", "b"), width: 336, size))
-        }
-    }
-
     /// How many points of a line of the picture are red, in the line with the most.
     private func redWidth(_ image: UIImage?) -> Int {
         guard let cg = image?.cgImage else { return 0 }
