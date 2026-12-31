@@ -1,5 +1,9 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import android.graphics.Insets
+import android.view.View
+import android.view.WindowInsets
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
@@ -33,18 +37,29 @@ class RfAppTela001Test {
     private val pullover = 3
     private val world = SessionWorld()
     private val harness = SessionVmHarness(world)
+    private lateinit var view: View
 
     private fun resting() = show(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), pullover), pullover, 0) })
 
     private fun show(session: WorkoutSession) {
         harness.open(session)
         compose.setContent {
+            view = LocalView.current
             MfpTheme {
                 MfpNavigationSuite(destinations = emptyList(), selected = null, onSelect = {}, showTabBar = false) { WorkoutSessionScreen(harness.vm) }
             }
         }
         compose.waitForIdle()
     }
+
+    /** The status bar takes from the same height as the keyboard. */
+    private fun phone(keyboardPx: Int) = view.rootView.dispatchApplyWindowInsets(
+        WindowInsets.Builder()
+            .setInsets(WindowInsets.Type.statusBars(), Insets.of(0, 63, 0, 0))
+            .setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, keyboardPx))
+            .setVisible(WindowInsets.Type.ime(), keyboardPx > 0)
+            .build(),
+    )
 
     private fun keyboard(heightPx: Int) {
         compose.runOnIdle { SimulatedKeyboard.show(heightPx) }
@@ -120,11 +135,11 @@ class RfAppTela001Test {
     private fun lowPhone(steps: Int) {
         val keyboard = 688
         resting()
-        compose.runOnIdle { SimulatedKeyboard.show(0, statusBarPx = 63) }
+        compose.runOnIdle { phone(0) }
         load().performScrollTo().performClick()
         compose.mainClock.autoAdvance = false
         (1..steps).forEach {
-            compose.runOnUiThread { SimulatedKeyboard.show(keyboard * it / steps, statusBarPx = 63) }
+            compose.runOnUiThread { phone(keyboard * it / steps) }
             compose.mainClock.advanceTimeByFrame()
         }
         compose.mainClock.autoAdvance = true
