@@ -71,7 +71,12 @@ export class CognitoTestAccountDirectory implements TestAccountDirectory {
   async delete(email: string): Promise<void> {
     const user = await this.findUser(email);
     if (!user) return;
-    await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.username }));
+    try {
+      await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.username }));
+    } catch (error) {
+      // Deleted in between: the pool still lists for a moment an account the person has just deleted (DIV-2389).
+      if (!(error instanceof Error && error.name === 'UserNotFoundException')) throw error;
+    }
   }
 
   private async findUser(email: string): Promise<PoolUser | undefined> {

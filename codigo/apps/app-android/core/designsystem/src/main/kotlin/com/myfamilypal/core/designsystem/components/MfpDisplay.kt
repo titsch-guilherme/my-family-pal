@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -141,6 +142,8 @@ fun MfpAvatar(
         Text(
             if (placeholder) placeholderText else avatarInitial(name),
             color = if (placeholder) c.textSecondary else fg,
+            // The line may be taller than the circle in a larger font: the initial stays in the middle, and whole.
+            modifier = Modifier.wrapContentSize(unbounded = true),
             fontSize = (diameter.value * 0.4f).sp,
             fontWeight = FontWeight.Bold,
         )

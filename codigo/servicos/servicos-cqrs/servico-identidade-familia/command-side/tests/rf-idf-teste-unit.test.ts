@@ -4,6 +4,7 @@
 import CreateTestAccount from '@mfp/contracts/family/commands/CreateTestAccount.v1.json' with { type: 'json' };
 import { TEST_ACCOUNT_EMAIL_DOMAIN, isTestAccountEmail } from '@mfp/contracts';
 import { describe, expect, it } from 'vitest';
+import { CognitoTestAccountDirectory } from '../src/adapters/outbound/cognito/cognito-test-account-directory.ts';
 import { MAX_TEST_ACCOUNTS, TEST_ACCOUNT_MAX_AGE_MS, createTestAccountHandlers } from '../src/application/test-accounts.ts';
 import type { NewTestAccount, TestAccountDirectory, TestAccountEntry } from '../src/ports/test-accounts.ts';
 
@@ -96,6 +97,23 @@ describe('RF-IDF-TESTE-004: apagar e expurgar contas de teste (casos de uso)', (
     expect(await s.handlers.delete({ email: account.email })).toEqual({ deleted: true });
     expect(s.dataDeleted).toEqual([account.userId]);
     expect([...s.entries.keys()]).toEqual([other.email]);
+  });
+
+  it('[RF-IDF-TESTE-004] C02 Apagar duas vezes: a conta que o Cognito ainda lista, mas já não existe, conta como apagada; outro erro aparece', async () => {
+    const email = `e2e-abc1234567@${TEST_ACCOUNT_EMAIL_DOMAIN}`;
+    let failure = 'UserNotFoundException';
+    const deleted: unknown[] = [];
+    const send = async (command: { constructor: { name: string }; input: { Username?: string } }) => {
+      if (command.constructor.name === 'ListUsersCommand')
+        return { Users: [{ Username: 'u-1', Attributes: [{ Name: 'sub', Value: 'u-1' }, { Name: 'email', Value: email }] }] };
+      deleted.push(command.input.Username);
+      throw Object.assign(new Error(failure), { name: failure });
+    };
+    const directory = new CognitoTestAccountDirectory('pool', { send } as never);
+    await expect(directory.delete(email)).resolves.toBeUndefined();
+    expect(deleted).toEqual(['u-1']);
+    failure = 'TooManyRequestsException';
+    await expect(directory.delete(email)).rejects.toThrow('TooManyRequestsException');
   });
 
   it('[RF-IDF-TESTE-004] C04 Expurgo diário: apaga só as contas com mais de 24 h, mesmo com o toggle desligado', async () => {

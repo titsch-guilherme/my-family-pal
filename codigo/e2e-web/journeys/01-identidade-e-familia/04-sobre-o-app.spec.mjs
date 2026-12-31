@@ -13,6 +13,7 @@
 // The dev web-app shows the Assistant (DEC-1651), so the FAQ has its five groups and "Pergunte ao assistente" opens it
 // (RF-IDF-SOBRE-006 C05).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+import { typeSecret } from '../../support/secret.mjs';
 
 const NAME = 'Bia Teste';
 const familyTab = (page) => page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Família' });
@@ -164,7 +165,7 @@ test('[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][R
     const english = await context.newPage();
     await english.goto(env.appUrl);
     await english.getByLabel('E-mail', { exact: true }).fill(account.email);
-    await english.getByLabel('Password', { exact: true }).fill(account.password);
+    await typeSecret(english.getByLabel('Password', { exact: true }), account.password);
     await english.getByRole('button', { name: 'Sign in with e-mail' }).click();
     await english.getByRole('navigation').getByRole('link', { name: 'Family' }).click();
     await english.getByRole('link', { name: /^About the app/ }).click();
