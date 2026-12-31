@@ -112,6 +112,6 @@ extension MenuMealModel {
     /// The bar of a flexible ingredient of who is being adjusted.
     func bar(_ foodId: String) -> AmountBarTexts? {
         guard let s = content, let a = s.adjustment, let i = a.shown.flexible.first(where: { $0.foodId == foodId }) else { return nil }
-        return AmountBarTexts(i, s.context, a.shown, a.portion(s.memberId), portionFor: a.portion)
+        return AmountBarTexts(i, s.table, a.shown, a.portion(s.memberId), portionFor: a.portion)
     }
 }
