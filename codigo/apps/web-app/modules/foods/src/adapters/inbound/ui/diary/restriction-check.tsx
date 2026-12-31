@@ -130,9 +130,6 @@ const column = (gap: number): CSSProperties => ({ display: 'flex', flexDirection
 const listStyle: CSSProperties = { ...column(12), maxHeight: '40vh', overflowY: 'auto', font: '400 14px/1.4 var(--mfp-font-sans)' };
 const nameStyle: CSSProperties = { font: '700 15px/1.35 var(--mfp-font-sans)', color: 'var(--mfp-text-primary)' };
 
-/** One reason as in the warning of "Quanto?"; more than one, each is a sentence with its period. */
-const reasonsText = (reasons: readonly string[]) => (reasons.length > 1 ? reasons.map((reason) => `${reason}.`).join(' ') : reasons.join(''));
-
 /** One item to log keeps the warning of "Quanto?": the reasons as the title. Several get a list of the ones in conflict. */
 export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { readonly conflicts: readonly Conflict[]; readonly total: number; readonly onCancel: () => void; readonly onLog: () => void }) {
   const only = total === 1 ? conflicts[0] : undefined;
@@ -140,7 +137,7 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
     <Dialog
       open
       alert
-      title={only ? reasonsText(only.reasons) : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
+      title={only ? only.reasons.join('. ') : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
       body={
         only ? (
           only.allergens.length > 0 ? t.addFood.restrictionConfirm(only.name, lower(joinNames(only.allergens.map(allergenName)))) : undefined
