@@ -116,6 +116,7 @@
     <string name="foods_fat_short">G %1$s g</string>
 
     <string name="add_food_quantity_invalid">Informe uma quantidade maior que 0.</string>
+    <string name="add_food_quantity_too_large">Informe uma quantidade menor.</string>
 
     <string name="recipes_minutes">%1$s min</string>
     <string name="recipes_hours">%1$s h</string>

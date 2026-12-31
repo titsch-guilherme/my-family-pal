@@ -40,6 +40,7 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
     private lateinit var reads: Reads
     override fun world() = FoodsWorld { real -> Reads(real).also { reads = it } }
 
+    private val unchecked = "Não foi possível conferir as restrições de Guilherme"
     private val reason = "Contém leite: atenção à intolerância à lactose de Guilherme"
     private val diary get() = s.world.state.diary
 
@@ -341,13 +342,79 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
 
     @Test
     fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012, RN-ALI-RECEITA-006) receita excluída e ingrediente que não se lê - nada é registrado`() {
+        dinner(omelette.copy(ingredients = listOf(part("alimento-cebola"))))
+        reads.recipes = MfpError.NotFound("recipe-not-found")
+        reads.foods = MfpError.Network()
+        val before = s.before
+        s.click("Registrar tudo")
+        s.absent(reason)
+        s.absent(unchecked)
+        s.exists("Registrar tudo")
+        assertEquals(before, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) C08 Prato que saiu do catálogo com os ingredientes - avisa que não conferiu e deixa registrar`() {
         dinner(omelette.copy(ingredients = listOf(part("alimento-excluido"))))
         reads.recipes = MfpError.NotFound("recipe-not-found")
         val before = s.before
         s.click("Registrar tudo")
-        s.absent(reason)
-        s.exists("Registrar tudo")
+        s.exists(unchecked)
+        s.exists("Omelete de legumes não está mais no catálogo. O aviso não impede: registrar mesmo assim?")
         assertEquals(before, s.before)
+        s.click("Cancelar")
+        assertEquals(before, s.before)
+        s.click("Registrar tudo")
+        s.clickLast("Registrar")
+        assertEquals(before + 1, s.before)
+        assertEquals("Omelete de legumes", s.logged().last().name)
+        // The values of the menu's copy.
+        assertEquals(80.0, s.logged().last().values.kcal, 0.01)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) C08 Prato que saiu do catálogo - o que ainda se lê dos ingredientes também é dito`() {
+        dinner(omelette.copy(ingredients = listOf(part("alimento-excluido"), part("alimento-leite-integral"))))
+        reads.recipes = MfpError.NotFound("recipe-not-found")
+        s.click("Registrar tudo")
+        s.exists("$reason. $unchecked")
+        s.exists("não está mais no catálogo", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006, RN-ALI-DIARIO-012) C08 Prato que saiu do catálogo entre outros - entra na lista do aviso`() {
+        dinner(omelette, PlannedMeal(Meal.Dinner, "alimento-iogurte-natural-integral", "Iogurte natural integral", 1.0, 104.0, FoodServing(1.0, "x", "pote", 170.0, false)))
+        reads.recipes = MfpError.NotFound("recipe-not-found")
+        val before = s.before
+        s.click("Registrar tudo")
+        s.exists("Atenção a 2 itens")
+        s.exists(unchecked)
+        s.exists(reason)
+        s.clickLast("Registrar")
+        assertEquals(before + 2, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-003, RN-ALI-DIARIO-012) C07 Alimento que não combina com a dieta - o aviso pergunta`() {
+        diary.restrictions["guilherme"] = DietaryRestrictions("vegan", emptyList(), emptyList())
+        diary.recipes = diary.recipes.map { if (it.recipeId == "receita-frango-ao-curry-com-arroz") it.copy(notForDiets = listOf("vegan")) else it }
+        s.add(meal = "lunch")
+        s.openFood("frango", "Frango ao curry com arroz")
+        val before = s.before
+        s.clickLast("Registrar")
+        s.exists("Não combina com a dieta vegana de Guilherme")
+        s.exists("O aviso não impede: registrar mesmo assim?")
+        assertEquals(before, s.before)
+        s.clickLast("Registrar")
+        assertEquals(before + 1, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-003) a receita que rende uma porção diz o singular (DIV-2473)`() {
+        diary.recipes = diary.recipes.map { if (it.recipeId == "receita-frango-ao-curry-com-arroz") it.copy(servings = 1) else it }
+        s.add(meal = "lunch")
+        s.openFood("frango", "Frango ao curry com arroz")
+        s.exists("Receita da família · rende 1 porção · contém leite: atenção à intolerância à lactose de Guilherme")
     }
 
     @Test
