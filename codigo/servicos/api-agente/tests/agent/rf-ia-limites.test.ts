@@ -138,6 +138,12 @@ describe('RF-IA-LIMITES-015 Limite de tentativas por pedido', () => {
     expect(chat.calls).toHaveLength(calls);
   });
 
+  it('the tools and instructions written to the cache do not count as input of the request (DEC-2532)', async () => {
+    const chat = await makeChat(new ScriptedModel({ ...call('get_family'), usage: { input: 250, cacheWrite: 41_637 } }, say('Pronto.')));
+    expect((await chat.send('oi')).events.at(-1)).toMatchObject({ type: 'message.completed' });
+    expect(chat.calls).toHaveLength(1);
+  });
+
   it('the same question in one request reaches the service once, with the answer given twice', async () => {
     const chat = await makeChat(new ScriptedModel({ calls: [['get_recipe', { recipeId: 'r' }]] }, { calls: [['get_recipe', { recipeId: 'r' }]] }, say('Pronto.')), { service: () => Response.json({ name: 'Bolo' }) });
     await chat.send('bolo');

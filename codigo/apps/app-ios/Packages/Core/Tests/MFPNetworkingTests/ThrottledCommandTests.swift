@@ -69,13 +69,6 @@ private final class Waits: @unchecked Sendable {
         #expect(t.requests.count == 1 && waits.values.isEmpty)
     }
 
-    @Test("uma consulta não vai de novo por aqui")
-    func queries() async {
-        let t = ThrottledTransport(1)
-        await #expect(throws: APIError.unexpectedStatus(429)) { _ = try await client(t).sendRaw(.query("/x")) }
-        #expect(t.requests.count == 1)
-    }
-
     @Test("outra falha de um comando não vai de novo: o serviço pode tê-lo recebido")
     func otherFailures() async {
         let t = ThrottledTransport(1, status: 503, body: "{}")
@@ -88,6 +81,48 @@ private final class Waits: @unchecked Sendable {
         let t = ThrottledTransport(1)
         let c = APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: t, wait: { _ in throw CancellationError() })
         await #expect(throws: APIError.self) { _ = try await c.sendRaw(command) }
+        #expect(t.requests.count == 1)
+    }
+}
+
+@Suite("DIV-2492 Leitura recusada pelo gateway por excesso de pedidos (PQ-2490)") struct ThrottledQueryTests {
+    private let waits = Waits()
+    private let query = APIRequest.query("/api/identity/v1/queries/GetMember", queryItems: [URLQueryItem(name: "memberId", value: "m-1")])
+
+    private func client(_ transport: any HTTPTransport) -> APIClient {
+        APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: transport, wait: { [waits] in waits.add($0) })
+    }
+
+    @Test("a mesma leitura vai de novo e termina bem", arguments: [1, 2])
+    func goesAgain(refusals: Int) async throws {
+        let t = ThrottledTransport(refusals)
+        _ = try await client(t).sendRaw(query)
+        #expect(t.requests.count == refusals + 1 && waits.values.count == refusals)
+        #expect(Set(t.requests.map(\.url)).count == 1)
+    }
+
+    @Test("desiste depois de mais duas tentativas, com esperas de 0,5 a 1 s e de 1 a 2 s")
+    func givesUp() async {
+        let t = ThrottledTransport(.max)
+        await #expect(throws: APIError.unexpectedStatus(429)) { _ = try await client(t).sendRaw(query) }
+        #expect(t.requests.count == 3)
+        let longest: [Duration] = [.seconds(1), .seconds(2)]
+        #expect(waits.values.count == 2 && zip(waits.values, longest).allSatisfy { $0 >= $1 / 2 && $0 <= $1 })
+    }
+
+    @Test("o 429 do serviço, com code, e um 5xx são respostas: um pedido só",
+          arguments: [(429, #"{"code":"too-many-attempts"}"#), (500, "{}"), (503, "{}")])
+    func answers(status: Int, body: String) async {
+        let t = ThrottledTransport(1, status: status, body: body)
+        await #expect(throws: APIError.unexpectedStatus(status)) { _ = try await client(t).sendRaw(query) }
+        #expect(t.requests.count == 1 && waits.values.isEmpty)
+    }
+
+    @Test("quem sai da tela durante a espera não pede outra vez")
+    func cancelled() async {
+        let t = ThrottledTransport(1)
+        let c = APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: t, wait: { _ in throw CancellationError() })
+        await #expect(throws: APIError.self) { _ = try await c.sendRaw(query) }
         #expect(t.requests.count == 1)
     }
 }

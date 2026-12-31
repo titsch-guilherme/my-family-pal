@@ -546,6 +546,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Meta diária"
     timeout: 20000
+# No iPhone o app espera até 15 s pela projeção da meta, mais o tempo das leituras.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: ".*Proteína 160 g.*"
+          timeout: 25000
 - extendedWaitUntil:
     visible: ".*Proteína 160 g.*"
     timeout: 15000

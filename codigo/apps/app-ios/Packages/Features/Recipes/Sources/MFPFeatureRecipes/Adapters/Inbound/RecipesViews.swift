@@ -9,7 +9,7 @@ let recipeChips: [MealGroup] = [.lunchAndDinner, .breakfast, .snacks]
 
 /// "4 porções · 40 min · 620 kcal por porção".
 func summaryNote(_ r: RecipeSummary) -> String {
-    [r.servings.map { T.recipesServingsCount(String($0)) }, r.prepMinutes.map(RFmt.prepText), T.nutritionKcalPerServing(RFmt.kcal(r.perServing.kcal))]
+    [r.servings.map(RFmt.servingsText), r.prepMinutes.map(RFmt.prepText), T.nutritionKcalPerServing(RFmt.kcal(r.perServing.kcal))]
         .compactMap { $0 }.joined(separator: " · ")
 }
 
@@ -22,7 +22,7 @@ func mealsAndMacros(_ r: RecipeSummary) -> String {
 
 /// "4 porções · 40 min · Para Almoço e jantar".
 func detailFacts(_ r: RecipeDetail) -> String {
-    [T.recipesServingsCount(String(r.servings)), r.prepMinutes.map(RFmt.prepText), r.meals.isEmpty ? nil : T.recipesMealsLine(RFmt.mealsText(r.meals))]
+    [RFmt.servingsText(r.servings), r.prepMinutes.map(RFmt.prepText), r.meals.isEmpty ? nil : T.recipesMealsLine(RFmt.mealsText(r.meals))]
         .compactMap { $0 }.joined(separator: " · ")
 }
 

@@ -11,9 +11,9 @@ public final class MenuModule: Sendable {
     public let changes = MenuChanges()
     public let flow = MenuFlow()
 
-    /// `cache`: where the last shopping list stays on the device, to be read without a connection.
+    /// `cache`: where the last shopping list and the menu being made step by step stay on the device.
     public init(gateway: any MenuGateway & ShoppingGateway, clock: any MenuClock = SystemMenuClock(), cache: any CacheStore = InMemoryCacheStore()) {
-        useCases = MenuUseCases(gateway: gateway, clock: clock)
+        useCases = MenuUseCases(gateway: gateway, plans: MenuPlanStore(cache: cache), clock: clock)
         shopping = ShoppingUseCases(gateway: gateway, snapshots: ShoppingSnapshotStore(cache: cache))
     }
 
