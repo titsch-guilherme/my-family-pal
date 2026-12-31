@@ -61,28 +61,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Registro com a medida do alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-003.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Registro com a medida do alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario003Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Registro com a medida do alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Registro com a medida do alimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Registro com a medida do alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Trocar a medida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-003.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Trocar a medida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario003Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Trocar a medida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Trocar a medida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Trocar a medida | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Escolher outra refeição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-003.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Escolher outra refeição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario003Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Escolher outra refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Escolher outra refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Escolher outra refeição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Cadastrar a partir da busca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-003.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Cadastrar a partir da busca | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario003Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C04 Cadastrar a partir da busca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Cadastrar a partir da busca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C04 Cadastrar a partir da busca | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Quantidade inválida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-003.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Quantidade inválida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario003Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C05 Quantidade inválida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C05 Quantidade inválida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C05 Quantidade inválida | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Alimento com restrição do membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-003.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Alimento com restrição do membro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario003Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RestrictionBeforeLoggingTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RestrictionBeforeLoggingTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C06 Alimento com restrição do membro | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
@@ -97,6 +97,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `c832f59f2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; milhar no campo (DEC-2011) e o dia que não espera os favoritos; pacote `Foods` do app-ios 192 de 192 |
 | E5 | 2026-12-25 | `e373f1814` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; com a main depois dos PRs 752 e 756; pacote `Foods` do app-ios 198 de 198 |
 | E6 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; "Registrar" espera as restrições e os detalhes e lê de novo o que falhou, e a receita de "Recentes" avisa; pacote `Foods` do app-ios 321 de 321 |
+| E7 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; "Quanto?" avisa também da dieta (DIV-2472); pacote `Foods` do app-ios 340 de 340 |
+| E8 | 2026-12-31 | `2d7034bc0f` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/03 passou inteira; em `02e226940e`, ela tinha falhado por um passo do roteiro, que rolou a lista antes de a busca responder, e a 02/11 e a 02/14 passaram |
 
 ## 3. RNF verificados junto
 

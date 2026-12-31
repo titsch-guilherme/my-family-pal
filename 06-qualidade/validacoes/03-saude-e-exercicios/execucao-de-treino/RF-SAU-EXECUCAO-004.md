@@ -180,8 +180,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E31 | 2026-12-28 | `ffd3225ee2` | Local (swift test, macOS e simulador) | passou | PR titsch-guilherme/my-family-pal#933, com a r41 do PR 955: Core 176, Workouts 608 e Goals 201; no simulador, 138 testes de tela do 03 e 35 do Core. Nenhuma falha |
 | E32 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 | E33 | 2026-12-31 | `a55c371c92` | Local (swift test, macOS e Xcode, simulador de iPhone 18 Pro) | passou | [PR 1081](https://github.com/titsch-guilherme/my-family-pal/pull/1081); Workouts 635, Core 207 e 52 no simulador, capturas do 03 138, sem falha. O descanso em uma linha com o teclado aberto (DIV-2449) |
-| E34 | 2026-12-31 | `ba10a8394a` | Local (swift test, macOS e Xcode, simulador de iPhone 18 Pro) | passou | PR_DESTA_BRANCH; Workouts 637, Core 207 e 64 no simulador, capturas do 03 138, sem falha. Para onde vai o leitor de tela no fim do descanso (DIV-2414); não ouvido num iPhone de verdade |
-| E35 | 2026-12-31 | `ba10a8394a` | Dev (Maestro, simulador de iPhone 18 Pro) | passou | PR_DESTA_BRANCH; jornada 03/07 contra dev, de primeira |
+| E34 | 2026-12-31 | `ba10a8394a` | Local (swift test, macOS e Xcode, simulador de iPhone 18 Pro) | passou | [PR 1097](https://github.com/titsch-guilherme/my-family-pal/pull/1097); Workouts 637, Core 207 e 64 no simulador, capturas do 03 138, sem falha. Para onde vai o leitor de tela no fim do descanso (DIV-2414); não ouvido num iPhone de verdade |
+| E35 | 2026-12-31 | `ba10a8394a` | Dev (Maestro, simulador de iPhone 18 Pro) | passou | [PR 1097](https://github.com/titsch-guilherme/my-family-pal/pull/1097); jornada 03/07 contra dev, de primeira |
 
 ## 3. RNF verificados junto
 

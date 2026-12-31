@@ -243,10 +243,21 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
 # ------------------------------------------------------------------ testes (JUnit)
 
 def cmd_testes(a) -> None:
+    """Termina com 1 se alguma suíte desta execução falhou, pelo critério do portão: teste falhando ou comando com erro.
+
+    Só no fim, com todos os resultados gravados. Suíte pulada por falta de ferramenta só é falha com `--jornadas`; o portão a cobra.
+    """
+    if falharam := rodar_testes(a):
+        sys.exit(f"\nFalhou: {', '.join(falharam)}")
+
+
+def rodar_testes(a) -> list[str]:
+    """Roda as suítes pedidas, guarda e mostra os resultados; devolve as que falharam nesta execução."""
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
     destino = os.path.join(R, pasta_mod(mod), LOCAL, "testes")
     os.makedirs(destino, exist_ok=True)
+    falharam = []
     pedidas = [j.strip() for j in (a.jornadas or "").split(",") if j.strip()]
     if pedidas and not a.executar:
         sys.exit("`--jornadas` pede `--executar`.")
@@ -265,6 +276,8 @@ def cmd_testes(a) -> None:
             req = [req] if isinstance(req, str) else req
             if req and not any(disponivel(x, os.path.join(R, s["pasta"])) for x in req):
                 print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
+                if pedidas:   # pediu estas jornadas e nenhuma rodou: não pode parecer que passaram
+                    falharam.append(f"{s['componente']}/{s['nome']}")
                 continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
             antes = None
@@ -293,6 +306,7 @@ def cmd_testes(a) -> None:
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
                     "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
+            faltam = []
             if titulos and na_pasta(s["pasta"], JORNADAS_MOBILE):   # antes da junção: só o que rodou agora
                 for x in marcar_avisos(saida, pasta_saida):
                     print(f"  AVISO: {x}")
@@ -304,7 +318,11 @@ def cmd_testes(a) -> None:
                 except (OSError, ValueError) as e:   # o registro é só histórico: sem ele, o resultado da rodada ainda é guardado
                     print(f"  AVISO: tentativas não registradas ({e})")
                 if s["componente"] == "app-ios" and (faltam := jornadas_a_retomar(saida, r.stdout + r.stderr, {j: titulos[j] for j in pedidas or titulos})):
-                    retomar.append((f"{s['componente']}/{s['nome']}", faltam))
+                    terminadas = {c["nome"] for c in casos_junit(saida) if c["status"] != "falhou"}
+                    # Se sobra jornada que não passou nem volta a rodar, a suíte falhou, seja qual for a retomada.
+                    retomar.append((f"{s['componente']}/{s['nome']}", faltam, all(j in faltam or titulos[j] in terminadas for j in pedidas or titulos)))
+            if (r.returncode or resumo_junit([saida])["falhou"]) and not faltam:   # antes da junção: a falha de uma jornada não pedida não conta
+                falharam.append(f"{s['componente']}/{s['nome']}")
             if pedidas:
                 meta = juntar_rodada_parcial(antes, saida, meta, {titulos[j] for j in pedidas})
                 os.replace(saida, arq)
@@ -322,14 +340,17 @@ def cmd_testes(a) -> None:
                 n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
                                            cap.get("dados", "app com adaptadores simulados"))
                 print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
-        for suite, faltam in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
+        for suite, faltam, resto_passou in retomar:   # depois de guardar o que rodou: a retomada é uma rodada parcial, junta ao resultado
+            recuperou = False
             if getattr(a, "retomada", False):
                 print(f"  AVISO: o Maestro perdeu o simulador de novo; faltam: {', '.join(faltam)}")
             elif reiniciar_simulador(os.environ.get("MFP_IOS_DEVICE", "")):
                 print(f"↻ {suite}: o Maestro perdeu o simulador; reiniciado, roda uma vez o que faltou: {', '.join(faltam)}")
-                cmd_testes(argparse.Namespace(**{**vars(a), "componentes": suite, "jornadas": ",".join(faltam), "retomada": True}))
+                recuperou = not rodar_testes(argparse.Namespace(**{**vars(a), "componentes": suite, "jornadas": ",".join(faltam), "retomada": True}))
             else:
                 print(f"  AVISO: o Maestro perdeu o simulador, que não foi reiniciado (MFP_IOS_DEVICE com o UDID?); faltam: {', '.join(faltam)}")
+            if not (recuperou and resto_passou):
+                falharam.append(suite)
         if pedidas and not rodou:
             sys.exit(f"Nenhuma suíte de jornadas de {mod}, nos componentes pedidos, tem todas estas: {', '.join(pedidas)}. "
                      "Jornada que só roda numa plataforma pede `--componentes`.")
@@ -338,6 +359,7 @@ def cmd_testes(a) -> None:
     for x in xs:
         t = resumo_junit([x])
         print(f"  {os.path.basename(x)}: {t['passou']} passou / {t['falhou']} falhou / {t['pulou']} pulou")
+    return falharam
 
 
 APARELHO_PERDIDO = re.compile(r"DeviceUnreachable|Device (?:became )?unreachable", re.I)   # o Maestro, e não a jornada

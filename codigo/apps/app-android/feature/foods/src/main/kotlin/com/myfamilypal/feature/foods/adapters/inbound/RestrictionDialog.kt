@@ -49,7 +49,7 @@ internal fun RestrictionDialog(warning: RestrictionWarning, memberName: String, 
     if (warning.total == 1) {
         val only = conflicts.single()
         MfpDialog(
-            title = RestrictionFormat.reasons(res, warning.avoids, only, memberName).joinToString(" "),
+            title = RestrictionFormat.reasons(res, warning.avoids, only, memberName).joinToString(". "),
             body = only.allergens.takeIf { it.isNotEmpty() }
                 ?.let { stringResource(R.string.add_food_restriction_confirm, only.name, FoodsFormat.lower(FoodsFormat.joinNames(it.map(FoodsFormat::allergenName)))) },
             confirm = stringResource(R.string.nutrition_log),

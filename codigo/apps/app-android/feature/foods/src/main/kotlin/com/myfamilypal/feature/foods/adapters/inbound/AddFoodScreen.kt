@@ -286,9 +286,9 @@ private fun AddFoodContent(
     MfpField(label = placeholder, value = s.text, onValueChange = vm::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
     FlowRow(Modifier.chipRows(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
-        MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode)
-        MfpFilterChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick, icon = FoodIcons.Flash)
-        if (s.context.canEdit) MfpFilterChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate, icon = MfpGlyphs.Add)
+        MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode, action = true)
+        MfpFilterChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick, icon = FoodIcons.Flash, action = true)
+        if (s.context.canEdit) MfpFilterChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate, icon = MfpGlyphs.Add, action = true)
     }
     if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     val tabs = listOf(

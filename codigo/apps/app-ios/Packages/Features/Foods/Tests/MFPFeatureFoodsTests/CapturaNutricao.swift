@@ -6,9 +6,16 @@ import SwiftUI
 import Testing
 import UIKit
 
+/// The host keeps one layer: what opens over a sheet (the warning of "Comi o planejado") goes to a host of its own, or it
+/// would take the place of the sheet, which in the app stays behind it.
 struct CamadaDeDialogo: View {
     let host: MfpDialogHost
-    var body: some View { if let content = host.content { content } }
+    @State private var over = MfpDialogHost()
+    var body: some View {
+        if let content = host.content {
+            content.environment(\.mfpDialogHost, over).overlay { if let top = over.content { top } }
+        }
+    }
 }
 
 /// Renderiza uma tela (numa `NavigationStack`, como no app) com swift-snapshot-testing em cada tamanho e tema. Cópia do

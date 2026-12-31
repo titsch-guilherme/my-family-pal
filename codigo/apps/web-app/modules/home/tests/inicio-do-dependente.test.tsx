@@ -134,7 +134,8 @@ describe('RF-IDF-MEMBRO-005 HTTP reads', () => {
         return { status: 200, headers: new Headers(), data: { items: FAKE_OWN_GOALS } as T, correlationId: 'c' };
       },
     };
-    readYourWritesOf(http).record([{ aggregateId: 'targets/M', version: 3 }, { aggregateId: 'goal/G', version: 2 }]);
+    readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'targets/M', version: 3 }]);
+    readYourWritesOf(http).record([{ aggregateId: 'goal/G', version: 2 }]);
     const gateway = createHttpHomeGateway(http);
     await gateway.ownTargets('F', 'M');
     expect(await gateway.ownGoals('F', 'M')).toEqual(FAKE_OWN_GOALS);

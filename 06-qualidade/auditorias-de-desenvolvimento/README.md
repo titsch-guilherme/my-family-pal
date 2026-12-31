@@ -79,6 +79,7 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes 01 --executar [--componentes app-android,app-ios]
    ```
+   O comando termina com erro (saída 1) se alguma suíte desta execução falhou, com teste falhando ou com o comando dela saindo com erro. Ele roda e grava todas antes, então os resultados estão lá mesmo assim. Suíte pulada por falta de ferramenta na máquina não conta como falha: quem a cobra é o portão. Com `--jornadas`, conta, e a lista com jornada que não roda na plataforma pedida é recusada inteira, também com saída 1.
    Suítes com `capturas` na `config.json` têm as imagens e vídeos importados pelo nome `<plataforma>-<id do roteiro>-<tamanho>[-escuro]` (testes nativos ganham o sufixo `-nativo`). XML e capturas de outra máquina entram copiando para `_local/testes/` e com `importar-capturas 01 --pasta <dir> --plataforma and|ios --origem maestro`.
    **Só as jornadas do que mudou (`DEC-2020`).** `jornadas_do_pr.py` lê o diff e lista, por plataforma, as jornadas do Maestro ligadas aos RFs que o PR toca, as que ele muda e uma jornada curta para cada subflow mudado, com o tempo estimado e o comando pronto:
    ```sh
