@@ -31,8 +31,8 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     await click('Trocar a receita');
     fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Frango ao curry com arroz/ }));
     const confirm = await screen.findByRole('alertdialog', { name: 'Usar “Frango ao curry com arroz” no jantar?' });
-    expect(confirm.textContent).toContain('Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme');
-    expect(confirm.textContent).toContain('Não combina com a dieta vegetariana de Marina');
+    // Each reason is a sentence, with its period (DIV-2587).
+    expect(confirm.textContent).toMatch(/Contém leite \(creme de leite\): atenção à intolerância à lactose de Guilherme\. (?:.*\. )?Não combina com a dieta vegetariana de Marina\./);
     expect(dishName()).toBe('Omelete de legumes');
     fireEvent.click(within(confirm).getByRole('button', { name: 'Usar mesmo assim' }));
     await waitFor(() => expect(dishName()).toBe('Frango ao curry com arroz'));

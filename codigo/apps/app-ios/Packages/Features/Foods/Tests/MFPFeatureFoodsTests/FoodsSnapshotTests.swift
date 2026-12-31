@@ -199,7 +199,9 @@ import UIKit
         let salad = PlannedMeal(meal: .dinner, recipeId: "receita-salada-de-grao-de-bico", recipeName: "Salada de grão-de-bico", portion: 1, kcal: 350)
         let log = PlannedLog(diary: m, meal: .dinner, plans: m.d.plannedMeals.filter { $0.meal == .dinner } + [salad])
         await w.gateway.update { $0.recipes.append(FakeRecipe(recipeId: salad.recipeId, name: salad.recipeName, perServing: Macros(350, 14, 45, 12), allergens: [], servings: 4)) }
-        await log.pickRecipe(0, try #require(try await m.useCases.searchRecipes(try #require(m.day).context, text: "strogonoff").first))
+        let context = try #require(m.day).context
+        let found = try await m.useCases.searchRecipes(context, text: "strogonoff")
+        await log.pickRecipe(0, try #require(found.first))
         #expect(await log.askToLogAll() == false && log.warning?.conflicts.count == 1 && log.warning?.total == 2)
         try await dia("diario-aviso-planejado", m, sheet: .planned(log))
     }

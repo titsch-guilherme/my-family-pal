@@ -552,8 +552,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1da24c16f",
-      "comparado_em": "2026-12-25T12:03:16"
+      "sha": "ded46e0241",
+      "comparado_em": "2026-12-31T09:10:12"
     },
     {
       "arquivo": "and-tela-folha-compact-nativo.png",
@@ -575,8 +575,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1da24c16f",
-      "comparado_em": "2026-12-25T12:03:17"
+      "sha": "ded46e0241",
+      "comparado_em": "2026-12-31T09:10:13"
     },
     {
       "arquivo": "and-tela-formulario-compact-nativo.png",

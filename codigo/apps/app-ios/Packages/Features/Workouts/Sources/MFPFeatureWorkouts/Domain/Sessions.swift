@@ -596,6 +596,24 @@ public enum SessionRules {
         }
     }
 
+    /// What "Atualizar o treino" would take, as the summary lists it (RN-SAU-EXECUCAO-006): every swap, every new rest and the
+    /// supersets made today. What was swapped or added and then skipped does not go (DEC-566).
+    public static func changes(_ s: WorkoutSession, language: AppLanguage) -> SavedChanges {
+        let enters = s.exercises.filter { !$0.isReplaced && !($0.skipped && ($0.addedToday || $0.swappedFrom != nil)) }
+        func name(_ e: SessionExercise) -> String? {
+            e.isReplaced || e.skipped && e.addedToday ? nil : (e.skipped ? e.swappedFrom ?? e.exercise : e.exercise).name(language)
+        }
+        let swaps = enters.compactMap { e in e.swappedFrom.map { SavedChanges.Swap(from: $0.name(language), to: e.exercise.name(language)) } }
+        let rests = enters.filter { $0.restChanged == true }.map { SavedChanges.Rest(exercise: $0.exercise.name(language), seconds: $0.restSeconds) }
+        let supersets = s.regrouped != true ? [] : s.exercises.indices.compactMap { i -> [String]? in
+            let block = group(of: i, in: s)
+            guard block.first == i else { return nil }
+            let names = block.compactMap { name(s.exercises[$0]) }
+            return names.count > 1 ? names : nil
+        }
+        return SavedChanges(swaps: swaps, rests: rests, supersets: supersets)
+    }
+
     /// A troca que "Atualizar o treino" leva: não a que foi pulada depois, que devolve o lugar ao do treino.
     public static func swapToKeep(_ s: WorkoutSession) -> SessionExercise? {
         s.exercises.first { $0.swappedFrom != nil && !$0.isReplaced && !$0.skipped }

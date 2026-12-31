@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -118,7 +119,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
         val allergens = MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor).filterIsInstance<MenuRules.Conflict.Allergen>()
         conflictTexts(allergens, s.context).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
-        PeopleChips(s.context, s.member.memberId, vm::select)
+        PeopleChips(s.context.copy(members = s.people), s.member.memberId, vm::select)
         // Another person starts over: what was being typed, or announced, was about the one before.
         key(s.member.memberId) {
             DayImpact(s, Modifier.stayInSight(scroll))
@@ -211,9 +212,9 @@ private fun conflictTexts(conflicts: List<MenuRules.Conflict>, context: MenuCont
 @Composable
 private fun RepeatMealSheet(s: MenuMealViewModel.State, busy: Boolean, onClose: () -> Unit, onRepeat: (List<LocalDate>, Meal) -> Unit) {
     val res = LocalContext.current.resources
-    var target by remember { mutableStateOf(s.meal.meal) }
+    var target by retain { mutableStateOf(s.meal.meal) }
     val days = MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { it != s.meal.date || target != s.meal.meal }
-    var marked by remember { mutableStateOf(listOf<LocalDate>()) }
+    var marked by retain { mutableStateOf(listOf<LocalDate>()) }
     val picked = marked.filter { it in days }
     MfpSheet(
         onDismiss = onClose,

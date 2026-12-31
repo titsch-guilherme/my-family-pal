@@ -300,7 +300,7 @@ public struct MfpSetRow: View {
 
     public var body: some View {
         HStack(spacing: 8) {
-            Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
+            Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).mfpSetColumn()
             HStack(spacing: 8) {
                 if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
                 cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
@@ -367,6 +367,19 @@ public struct MfpSetRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+}
+
+/// The column of the number of the set, headed "Série": it grows with the text, or the word breaks at 200% (DIV-2416).
+private struct SetColumn: ViewModifier {
+    let width: CGFloat
+    /// The 12 pt of the header; the word takes 2.55 times it.
+    @ScaledMetric(relativeTo: .caption) private var header: CGFloat = 12
+    func body(content: Content) -> some View { content.frame(width: max(width, header * 2.6), alignment: .leading) }
+}
+
+extension View {
+    /// For the header and for the number of every row, so that they stay in line.
+    public func mfpSetColumn(_ width: CGFloat = 44) -> some View { modifier(SetColumn(width: width)) }
 }
 
 /// The fields of the current set row.

@@ -363,7 +363,8 @@ private fun OngoingBanner(title: String, body: String, action: String, onAction:
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(WorkoutGlyphs.Clock, contentDescription = null, tint = c.successFg, modifier = Modifier.size(20.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // Read as one, before the button (DIV-2634).
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold), color = c.successFg)
             Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.textPrimary)
         }

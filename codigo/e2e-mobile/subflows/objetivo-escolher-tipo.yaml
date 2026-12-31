@@ -2,7 +2,7 @@ appId: ${APP_ID}
 name: "escolher o tipo do objetivo"
 ---
 # No passo 1 de "Novo objetivo": marca TIPO e continua. No iPhone o primeiro toque logo depois da tela abrir às vezes não
-# marca a opção, e o peso também passa pelo passo 2.
+# marca a opção. O peso vai direto ao passo 3: ele já é a medida.
 # env: TIPO ("Peso corporal", "Medida corporal" ou "Desempenho").
 - extendedWaitUntil:
     visible: "PASSO 1 DE 3.*"
@@ -27,12 +27,3 @@ name: "escolher o tipo do objetivo"
             - tapOn: "${TIPO}.*"
             - waitForAnimationToEnd
 - tapOn: "Continuar"
-- runFlow:
-    when:
-      platform: iOS
-      true: ${TIPO == 'Peso corporal'}
-    commands:
-      - extendedWaitUntil:
-          visible: "PASSO 2 DE 3.*"
-          timeout: 5000
-      - tapOn: "Continuar"

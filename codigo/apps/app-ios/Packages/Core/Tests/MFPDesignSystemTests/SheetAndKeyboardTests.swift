@@ -126,14 +126,26 @@ import Testing
 
     @Test("[RF-APP-TELA-001] Série do treino durante o descanso")
     func restPanelShrinksWithTheKeyboard() {
-        #expect(MfpFooterPanel.with(spaceAboveKeyboard: nil) == .full)
-        #expect(MfpFooterPanel.with(spaceAboveKeyboard: 530) == .oneLine)
+        #expect(MfpTypingRoom(space: nil, textScale: 3) == MfpTypingRoom(panel: .full))
+        // An upright iPhone 18 Pro: the keyboard with its bar at 524, the top of the workout ends at 208.
+        #expect(MfpTypingRoom(space: 316) == MfpTypingRoom(panel: .oneLine))
     }
 
     @Test("[RF-APP-TELA-001] Fonte grande e tela baixa")
     func restPanelLeavesBeforeTheFieldAndTheAction() {
-        #expect(MfpFooterPanel.with(spaceAboveKeyboard: 330) == .hidden)
-        #expect(MfpFooterPanel.with(spaceAboveKeyboard: 530, textScale: 2) == .hidden)
+        for room in [MfpTypingRoom(space: 230), MfpTypingRoom(space: 316, textScale: 2)] {
+            #expect(room == MfpTypingRoom(panel: .hidden))
+        }
+        // Then the action goes to the end of what scrolls, and the top of the screen stays.
+        let low = MfpTypingRoom(space: 150)
+        #expect(low.panel == .hidden && low.actionScrolls && !low.topScrolls)
+    }
+
+    @Test("[RF-APP-TELA-001] C07 Celular deitado: na execução do treino, o topo também rola para o campo caber")
+    func topScrollsOnItsSide() {
+        // An iPhone 18 Pro on its side: 183 pt over the keyboard, 146 of them of the top of the workout.
+        let room = MfpTypingRoom(space: 37)
+        #expect(room.panel == .hidden && room.actionScrolls && room.topScrolls)
     }
 
     @Test("[RF-APP-TELA-001] C05 Fonte grande e tela baixa: a ação rola com o conteúdo quando o campo não cabe")

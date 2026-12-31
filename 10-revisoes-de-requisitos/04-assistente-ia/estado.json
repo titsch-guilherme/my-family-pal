@@ -259,6 +259,22 @@
           "hash": "e169564aa306aaf3",
           "hash_anterior": "6d2d737e92d963e9",
           "feedback": "correção mecânica (DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone); DIV-2472, DIV-2475"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone",
+          "divergencias": [
+            "DIV-2472",
+            "DIV-2475",
+            "DIV-2449"
+          ],
+          "hash": "e632310079360f68",
+          "hash_anterior": "e169564aa306aaf3",
+          "feedback": "correção mecânica (DEC-054: ajuste mecânico do catálogo; o texto aprovado não muda, só ganha o destino do iPhone); DIV-2472, DIV-2475, DIV-2449"
         }
       ],
       "decisao": "aprovado",
@@ -266,7 +282,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e169564aa306aaf3"
+      "hash": "e632310079360f68"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

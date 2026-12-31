@@ -15,6 +15,10 @@ public struct SessionView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var field: MfpSetField?
+    @Environment(\.mfpFooterPanel) private var fixedPanel
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
+    /// Height of the top of the workout, wherever it stands.
+    @State private var topHeight: CGFloat = 0
     /// "Série N removida." com "Desfazer" (RF-SAU-EXECUCAO-003 C02).
     @State private var snackbar = MfpSnackbarCenter()
 
@@ -29,7 +33,7 @@ public struct SessionView: View {
         // because nothing in it depends on the timer, and the clocks stop on the screen (DIV-527).
         GeometryReader { geo in
             TimelineView(.periodic(from: .now, by: 1)) { _ in
-                if let s = model.session { content(s, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
+                if let s = model.session { content(s, wide: geo.size.width >= 840, regular: sizeClass == .regular, room: room(from: geo.frame(in: .global).minY)) }
             }
         }
         .background(MfpColor.bgApp)
@@ -62,7 +66,14 @@ public struct SessionView: View {
 
     // MARK: Conteúdo
 
-    private func content(_ s: WorkoutSession, wide: Bool, regular: Bool) -> some View {
+    /// Only while a set is being typed: the keyboard of a sheet over the workout changes nothing here.
+    private func room(from top: CGFloat) -> MfpTypingRoom {
+        if let fixedPanel { return MfpTypingRoom(panel: fixedPanel) }
+        guard field != nil, let keyboard = MfpKeyboard.shared.top else { return MfpTypingRoom(space: nil) }
+        return MfpTypingRoom(space: keyboard - top - topHeight, textScale: textScale)
+    }
+
+    private func header(_ s: WorkoutSession) -> some View {
         VStack(spacing: 0) {
             if guardian(s), let name = memberName(s) {
                 HStack(spacing: MfpSpace.s2) {
@@ -85,7 +96,15 @@ public struct SessionView: View {
             } else {
                 progress(s).padding(.horizontal, MfpSpace.s4).padding(.top, 4)
             }
-            ScrollView {
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { topHeight = $0 }
+    }
+
+    private func content(_ s: WorkoutSession, wide: Bool, regular: Bool, room: MfpTypingRoom) -> some View {
+        VStack(spacing: 0) {
+            if !room.topScrolls { header(s) }
+            ScrollView { VStack(spacing: 0) {
+                if room.topScrolls { header(s) }
                 if wide {
                     // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino fica a 24 pt da borda
                     // direita (DIV-071, r12), na largura toda da área de conteúdo.
@@ -98,19 +117,30 @@ public struct SessionView: View {
                 } else {
                     main(s)
                 }
-            }
+                if room.actionScrolls { dock(s, regular: regular, room: room) }
+            } }
             .frame(maxWidth: wide ? .infinity : 720)
             .frame(maxWidth: .infinity)
             // O teclado numérico do iPhone não tem tecla de fechar: arrastar a tela o fecha, e a série é registrada
             // (RF-SAU-EXECUCAO-002 C08).
-            .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsWithKeyboard()
             .scrollBounceBehavior(.always)
             // Deslizar para a esquerda vai ao próximo exercício (do último, ao resumo, RF-SAU-EXECUCAO-007 C05); para a direita,
             // ao anterior (RF-SAU-EXECUCAO-005 C05).
             .mfpSwipePages(.workout, onPrevious: s.exercises.isEmpty ? nil : { model.goPrevious() },
                            onNext: s.exercises.isEmpty ? nil : { model.goNext() })
             // On a short screen the page scrolls and the clock keeps its size: it would split the height with the page and shrink.
-            bottom(s, regular: regular).layoutPriority(1)
+            VStack(spacing: 0) {
+                panel(s, room: room)
+                if !room.actionScrolls { dock(s, regular: regular, room: room) }
+            }
+            .layoutPriority(1)
+        }
+        // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som). Here, and not in
+        // the panel, which leaves the screen while there is no room for it.
+        .onChange(of: model.restShown) { old, v in
+            if let v, old != nil, RestCues.plays(remaining: v, soundOn: model.restSound) { RestSoundPlayer.play() }
+            if model.restChanged(from: old, to: v) { RestSoundPlayer.vibrate() }
         }
     }
 
@@ -327,7 +357,7 @@ public struct SessionView: View {
         let clock = model.session?.timer.flatMap { $0.exercise == index ? $0 : nil }
         return VStack(spacing: 0) {
             HStack(spacing: 8) {
-                Text(T.healthColSet).frame(width: 44, alignment: .leading)
+                Text(T.healthColSet).mfpSetColumn()
                 if load { Text(Fmt.loadUnit).frame(maxWidth: .infinity, alignment: .leading) }
                 Text(!timed ? T.healthColReps : Self.perSide(e) ? T.sessionTimePerSideColumn : T.sessionTimeColumn).frame(maxWidth: .infinity, alignment: .leading)
                 Color.clear.frame(width: 48, height: 1)
@@ -457,60 +487,59 @@ public struct SessionView: View {
         return out
     }
 
-    @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
-        VStack(spacing: 0) {
-            if model.clock != nil, let e = s.current {
-                clockPanel(e)
-            } else if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
-                let target = setTarget(e.sets[i].value, e)
-                let remaining = r.remaining(at: model.now)
-                let held = r.isPaused && remaining > 0
-                MfpRestTimer(title: remaining == 0 ? T.sessionRestDone : held ? T.sessionRestPaused : T.sessionRest, time: Fmt.clock(remaining, pad: true),
-                             next: remaining > 0 ? T.sessionRestNext(i + 1, target) : T.healthJoinDot(T.healthSetN(i + 1), target),
-                             progress: Double(remaining) / Double(max(r.totalSeconds, 1)), done: remaining == 0,
-                             minus: .init(text: T.sessionMinusSeconds(15), label: T.sessionMinusSecondsLabel(15)) { model.adjustRest(by: -15) },
-                             plus: .init(text: T.sessionPlusSeconds(15), label: T.sessionPlusSecondsLabel(15)) { model.adjustRest(by: 15) },
-                             accessibilityText: remaining == 0 ? T.sessionRestDone : held ? T.sessionRestPausedAt(remaining) : T.sessionRestTimer(remaining),
-                             paused: held, actions: restActions(held))
-                    // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
-                    .onChange(of: remaining) { old, v in
-                        if RestCues.plays(remaining: v, soundOn: model.restSound) { RestSoundPlayer.play() }
-                        if RestCues.finished(from: old, to: v) { RestSoundPlayer.vibrate() }
-                    }
-            }
-            HStack(spacing: 10) {
-                if regular { Spacer(minLength: 0) }
-                Button { if s.current != nil { Task { await model.openSwap() } } } label: { MfpStrokeIcon(HealthGlyph.swap) }
-                    .buttonStyle(.mfpIcon(.outline, large: true))
-                    .disabled(model.isPreview)
-                    .accessibilityLabel(T.exercisesSwapTitle)
-                    .disabled(s.current?.isReplaced == true)
-                Group {
-                    if model.isPreview {
-                        MfpButton(T.sessionStartWorkout, large: true) { Task { await model.startWorkout() } }
-                    } else if let r = model.clock {
-                        MfpButton(SetClockText.action(r), large: true) { model.nextOfClock() }
-                    } else {
-                        switch model.mainAction {
-                        case .skipRest: MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
-                        case .addExercise: MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
-                        case .finish: MfpButton(T.sessionFinish, large: true) { model.finish() }
-                        case .nextExercise: MfpButton(T.sessionNextExercise, large: true) { model.goToPending() }
-                        case .logSet:
-                            if let e = s.current, e.exercise.logType.hasDuration, field == nil {
-                                MfpButton(e.exercise.usesStopwatch ? T.sessionStartStopwatch : T.sessionStartCountdown, large: true) { startClock() }
-                            } else {
-                                MfpButton(T.sessionLogSet, large: true) { logTyped() }
-                            }
+    @ViewBuilder private func panel(_ s: WorkoutSession, room: MfpTypingRoom) -> some View {
+        if model.clock != nil, let e = s.current {
+            clockPanel(e)
+        } else if room.panel != .hidden, let r = s.rest, let e = s.current, let i = e.currentSetIndex {
+            let target = setTarget(e.sets[i].value, e)
+            let remaining = r.remaining(at: model.now)
+            let held = r.isPaused && remaining > 0
+            MfpRestTimer(title: remaining == 0 ? T.sessionRestDone : held ? T.sessionRestPaused : T.sessionRest, time: Fmt.clock(remaining, pad: true),
+                         next: remaining > 0 ? T.sessionRestNext(i + 1, target) : T.healthJoinDot(T.healthSetN(i + 1), target),
+                         progress: Double(remaining) / Double(max(r.totalSeconds, 1)), done: remaining == 0,
+                         minus: .init(text: T.sessionMinusSeconds(15), label: T.sessionMinusSecondsLabel(15)) { model.adjustRest(by: -15) },
+                         plus: .init(text: T.sessionPlusSeconds(15), label: T.sessionPlusSecondsLabel(15)) { model.adjustRest(by: 15) },
+                         accessibilityText: remaining == 0 ? T.sessionRestDone : held ? T.sessionRestPausedAt(remaining) : T.sessionRestTimer(remaining),
+                         oneLine: room.panel == .oneLine,
+                         skip: .init(text: T.sessionSkipRestShort, label: T.sessionSkipRest) { model.skipRest() },
+                         paused: held, actions: restActions(held))
+        }
+    }
+
+    private func dock(_ s: WorkoutSession, regular: Bool, room: MfpTypingRoom) -> some View {
+        HStack(spacing: 10) {
+            if regular { Spacer(minLength: 0) }
+            Button { if s.current != nil { Task { await model.openSwap() } } } label: { MfpStrokeIcon(HealthGlyph.swap) }
+                .buttonStyle(.mfpIcon(.outline, large: true))
+                .disabled(model.isPreview)
+                .accessibilityLabel(T.exercisesSwapTitle)
+                .disabled(s.current?.isReplaced == true)
+            Group {
+                if model.isPreview {
+                    MfpButton(T.sessionStartWorkout, large: true) { Task { await model.startWorkout() } }
+                } else if let r = model.clock {
+                    MfpButton(SetClockText.action(r), large: true) { model.nextOfClock() }
+                } else {
+                    // While a set is typed the action is to log it; the rest is skipped in its line.
+                    switch room.panel != .full && model.mainAction == .skipRest ? .logSet : model.mainAction {
+                    case .skipRest: MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
+                    case .addExercise: MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                    case .finish: MfpButton(T.sessionFinish, large: true) { model.finish() }
+                    case .nextExercise: MfpButton(T.sessionNextExercise, large: true) { model.goToPending() }
+                    case .logSet:
+                        if let e = s.current, e.exercise.logType.hasDuration, field == nil, room.panel == .full {
+                            MfpButton(e.exercise.usesStopwatch ? T.sessionStartStopwatch : T.sessionStartCountdown, large: true) { startClock() }
+                        } else {
+                            MfpButton(T.sessionLogSet, large: true) { logTyped() }
                         }
                     }
                 }
-                .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
             }
-            .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 16)
-            .background(MfpColor.bgApp)
-            .overlay(alignment: .top) { if s.rest == nil, model.clock == nil { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+            .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
         }
+        .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 16)
+        .background(MfpColor.bgApp)
+        .overlay(alignment: .top) { if s.rest == nil || room.panel == .hidden, model.clock == nil { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
     }
 
     private func setTarget(_ v: LoggedSet, _ e: SessionExercise) -> String {
