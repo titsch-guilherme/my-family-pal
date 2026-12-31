@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; aviso de cópia no singular (DIV-2475); suíte `foods` do web-app 356 de 356 |
 | E4 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; aviso de cópia no singular (DIV-2475); pacote `Foods` do app-ios 340 de 340 |
+| E5 | 2026-12-31 | `2d7034bc0f` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/03 passou inteira; em `02e226940e`, ela tinha falhado por um passo do roteiro, que rolou a lista antes de a busca responder |
 
 ## 3. RNF verificados junto
 

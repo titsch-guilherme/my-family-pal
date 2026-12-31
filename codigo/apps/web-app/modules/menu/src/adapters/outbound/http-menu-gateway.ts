@@ -43,7 +43,8 @@ const refusal = (error: unknown): unknown => {
 export function createHttpMenuGateway(client: HttpClient): MenuGateway {
   const http = withTimeZone(client);
   /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
-  const versions = readYourWritesOf(client);
+  const versions = readYourWritesOf(client, 'nutrition');
+  const familyVersions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const plain = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
   /**
@@ -76,7 +77,7 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       const { familyId, memberId, kind, role } = me.family;
       let members: Member[] = [];
       try {
-        const page = await versions.read(
+        const page = await familyVersions.read(
           familyId,
           (minVersion) => get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
           call?.signal,
