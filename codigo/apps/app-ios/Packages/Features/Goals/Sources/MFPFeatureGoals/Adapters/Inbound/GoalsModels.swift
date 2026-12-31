@@ -404,7 +404,7 @@ public final class GoalFormModel: GoalsActionModel {
     private func startValues() {
         guard editing == nil, let m = measure else { return }
         if let was = valuesOf {
-            if was.unit != unit || !was.measure.same(as: m) {
+            if was.unit.lowercased() != unit.lowercased() || !was.measure.same(as: m) {
                 initialText = ""; targetText = ""
                 if !titleEdited { title = "" }
             } else if was.member != data?.member.memberId {
