@@ -307,7 +307,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
                 exercises: {
                   ...exercises,
                   maxItems: 12,
-                  items: { ...exercise, properties: { ...exercise.properties, note: { type: 'string', maxLength: 60, description: 'A short tip. It goes whole in the line of the card.' }, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
+                  items: { ...exercise, required: [...(exercise.required ?? []), 'name'], properties: { ...exercise.properties, name: { type: 'string', minLength: 1, maxLength: 120, description: 'As search_exercises returned it with this exerciseId: the app checks it.' }, note: { type: 'string', maxLength: 60, description: 'A short tip. It goes whole in the line of the card.' }, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
                 },
               },
               required: ['name', 'exercises'],

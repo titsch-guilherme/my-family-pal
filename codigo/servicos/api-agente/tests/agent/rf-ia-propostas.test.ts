@@ -7,7 +7,7 @@ const VALUES = { kcal: 130, proteinG: 2.5, carbsG: 28, fatG: 0.2 };
 const foodOf = (foodId: string) => ({ foodId, name: foodId === 'rice' ? 'Arroz' : 'Feijão', state: 'solid', per100: VALUES, allergens: [], notForDiets: [], measures: [] });
 const EXERCISE = { exerciseId: 'push-up', name: 'Flexão', origin: 'library', logType: 'reps', muscles: ['chest'], equipment: [] };
 const MEAL = { meal: 'lunch', items: [{ kind: 'food', foodId: 'rice', name: 'Arroz', measureId: 'gram', quantity: 150 }, { kind: 'food', foodId: 'beans', name: 'Feijão', measureId: 'gram', quantity: 100 }] };
-const PLAN = { name: 'Força', model: 'cycle', workouts: [{ name: 'A', exercises: [{ exerciseId: 'push-up', sets: [{ reps: 10 }] }] }], cycle: ['A', null] };
+const PLAN = { name: 'Força', model: 'cycle', workouts: [{ name: 'A', exercises: [{ exerciseId: 'push-up', name: 'Flexão', sets: [{ reps: 10 }] }] }], cycle: ['A', null] };
 
 /** The services as the contracts describe them; `down` refuses what has one of the foods. */
 const setup = async (tool: string, args: object) => {

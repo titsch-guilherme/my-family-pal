@@ -19,8 +19,8 @@ interface Doc {
 }
 
 const reps = (count: number, each: number) => Array.from({ length: count }, () => ({ reps: each }));
-const PUSH = { name: 'A · Empurrar', estimatedMinutes: 45, exercises: [{ exerciseId: 'barbell-bench-press', sets: reps(4, 10), restSeconds: 90 }, { exerciseId: 'push-up', sets: [{ reps: 12 }, { reps: 10 }] }] };
-const CORE = { name: 'B · Core', exercises: [{ exerciseId: 'plank', sets: [{ durationSeconds: 40 }, { durationSeconds: 40 }], restSeconds: 45 }] };
+const PUSH = { name: 'A · Empurrar', estimatedMinutes: 45, exercises: [{ exerciseId: 'barbell-bench-press', name: 'Supino', sets: reps(4, 10), restSeconds: 90 }, { exerciseId: 'push-up', name: 'Flexão', sets: [{ reps: 12 }, { reps: 10 }] }] };
+const CORE = { name: 'B · Core', exercises: [{ exerciseId: 'plank', name: 'Prancha', sets: [{ durationSeconds: 40 }, { durationSeconds: 40 }], restSeconds: 45 }] };
 const CYCLE = { name: 'Força', model: 'cycle', workouts: [PUSH, CORE], cycle: [PUSH.name, CORE.name, null] };
 
 const docsOf = ({ healthCommands }: World, kind: string) => ([...healthCommands.repo.docs.values()] as unknown as Doc[]).filter((doc) => doc.kind === kind);
@@ -64,13 +64,29 @@ describe('a workout plan put together on request, with the real services', () =>
 
   it('[RF-IA-PLANOS-001] C03 Só exercícios da biblioteca', async () => {
     const world = await setup();
-    const invented = { ...CORE, exercises: [{ exerciseId: 'flying-carpet', sets: reps(3, 10) }] };
+    const invented = { ...CORE, exercises: [{ exerciseId: 'flying-carpet', name: 'Tapete', sets: reps(3, 10) }] };
     expect(await refused(world, { ...CYCLE, workouts: [PUSH, invented] })).toContain('Not in the library');
+  });
+
+  it('refuses an id that is of another exercise, in the language of the app, and does not save the name', async () => {
+    const world = await setup();
+    const [bench, ...others] = PUSH.exercises;
+    const swapped = { ...PUSH, exercises: [{ ...bench, name: 'Supino com halteres' }, ...others] };
+    expect(await refused(world, { ...CYCLE, workouts: [swapped, CORE] })).toMatch(/barbell-bench-press.* is of .*Supino.*, not of .*Supino com halteres/);
+    const { card } = await propose(world, CYCLE);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    expect(JSON.stringify(docsOf(world, 'WORKOUT'))).not.toContain('"name":"Supino"');
+    world.model.add(call('search_exercises', { text: 'bench press' }), say('Found.'));
+    await world.send({ text: 'bench press', locale: 'en-US' }, guilherme);
+    const found = /"exerciseId\\?":\\?"(barbell-bench-press)\\?".*?"name\\?":\\?"([^"\\]+)/.exec(JSON.stringify(world.lastAnswers()))?.[2];
+    expect(found).toBe('Barbell bench press');
+    const inEnglish = { ...CYCLE, workouts: [{ ...PUSH, exercises: [{ ...bench, name: found }] }, { ...CORE, exercises: CORE.exercises.map((each) => ({ ...each, name: 'Plank' })) }] };
+    expect((await propose(world, inEnglish, { text: 'plan', locale: 'en-US' })).card.type).toBe('proposal');
   });
 
   it('shows the note of an exercise whole, or asks for a shorter one', async () => {
     const world = await setup();
-    const noted = (note: string, sets: readonly object[] = reps(3, 10)) => ({ ...CYCLE, workouts: [PUSH, { ...CORE, exercises: [{ exerciseId: 'barbell-bench-press', sets, note }] }] });
+    const noted = (note: string, sets: readonly object[] = reps(3, 10)) => ({ ...CYCLE, workouts: [PUSH, { ...CORE, exercises: [{ exerciseId: 'barbell-bench-press', name: 'Supino', sets, note }] }] });
     const { card } = await propose(world, noted('Desça devagar'));
     expect(card).toMatchObject({ items: [{}, { lines: [expect.stringMatching(/ · Desça devagar$/)] }] });
     expect(await refused(world, noted('a'.repeat(61)))).toContain('must NOT have more than 60');
@@ -220,7 +236,7 @@ describe('a workout plan put together on request, with the real services', () =>
     expect(docsOf(world, 'WORKOUT').filter(({ name }) => name === PUSH.name).at(-1)?.exercises[0]?.sets.map(({ loadKg }) => loadKg)).toEqual([undefined, 40, 50, 50]);
     await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'lb', food: 'metric' }, updatedAt: '2026-12-08T12:00:00.000Z' } });
     expect((await propose(world, CYCLE)).card).toMatchObject({ items: [{ lines: [expect.stringContaining('88,2 lb, 110,2 lb, 110,2 lb'), expect.anything()] }, {}] });
-    const withLoad = { ...PUSH, exercises: [{ exerciseId: 'push-up', sets: [{ reps: 10, loadKg: 20 }] }] };
+    const withLoad = { ...PUSH, exercises: [{ exerciseId: 'push-up', name: 'Flexão', sets: [{ reps: 10, loadKg: 20 }] }] };
     expect(await refused(world, { ...CYCLE, workouts: [withLoad, CORE] })).toContain('additional properties');
   });
 
@@ -250,7 +266,7 @@ describe('a workout plan put together on request, with the real services', () =>
       [{ ...CYCLE, cycle: [PUSH.name, CORE.name, 'C'] }, 'not the name of a workout'],
       [{ ...CYCLE, model: 'weekly' }, 'takes \\"days\\"'],
       [{ ...CYCLE, workouts: [superset, CORE] }, '2 to 4 exercises in a row'],
-      [{ ...CYCLE, workouts: [PUSH, { ...CORE, exercises: [{ exerciseId: 'plank', sets: reps(3, 10) }] }] }, 'needs durationSeconds'],
+      [{ ...CYCLE, workouts: [PUSH, { ...CORE, exercises: [{ exerciseId: 'plank', name: 'Prancha', sets: reps(3, 10) }] }] }, 'needs durationSeconds'],
     ];
     for (const [args, problem] of problems) expect(await refused(world, args)).toContain(problem);
   });
