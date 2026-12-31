@@ -120,10 +120,10 @@ class FoodRotationMockedTest {
     }
 
     @Test
-    fun `(RF-APP-NAV-002) C05 Girar com a quantidade digitada em Quanto - the food stays open with what was typed`() = keepsHowMuch(::turn)
+    fun `(RF-ALI-DIARIO-005) Girar com a quantidade digitada em Quanto - the food stays open with what was typed`() = keepsHowMuch(::turn)
 
     @Test
-    fun `(RF-APP-NAV-002) C05 Mudar a letra com a quantidade digitada em Quanto - the food stays open with what was typed`() = keepsHowMuch(::biggerFont)
+    fun `(RF-ALI-DIARIO-005) Mudar a letra com a quantidade digitada em Quanto - the food stays open with what was typed`() = keepsHowMuch(::biggerFont)
 
     private fun keepsHowMuch(change: () -> Unit) {
         openAdd()
@@ -136,7 +136,7 @@ class FoodRotationMockedTest {
     }
 
     @Test
-    fun `(RF-APP-NAV-002) C05 Girar com as calorias rápidas digitadas - they stay, also after an earlier log`() {
+    fun `(RF-ALI-DIARIO-007) Girar com as calorias rápidas digitadas - they stay, also after an earlier log`() {
         openAdd()
         tap("Calorias rápidas")
         type("Calorias", "89")
@@ -151,10 +151,10 @@ class FoodRotationMockedTest {
     }
 
     @Test
-    fun `(RF-APP-NAV-002) C05 Girar com Comi o planejado aberto - the sheet stays with the quantity typed`() = keepsPlanned(::turn)
+    fun `(RF-ALI-DIARIO-006) Girar com Comi o planejado aberto - the sheet stays with the quantity typed`() = keepsPlanned(::turn)
 
     @Test
-    fun `(RF-APP-NAV-002) C05 Mudar a letra com Comi o planejado aberto - the sheet stays with the quantity typed`() = keepsPlanned(::biggerFont)
+    fun `(RF-ALI-DIARIO-006) Mudar a letra com Comi o planejado aberto - the sheet stays with the quantity typed`() = keepsPlanned(::biggerFont)
 
     private fun openPlanned() {
         openDiary()
