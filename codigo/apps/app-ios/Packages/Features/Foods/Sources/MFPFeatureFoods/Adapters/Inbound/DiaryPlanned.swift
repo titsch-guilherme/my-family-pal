@@ -36,6 +36,8 @@ public final class PlannedLog {
     public var lines: [Line]
     /// The line whose "Trocar" search is open.
     public var swapping: Int?
+    /// The line whose measure is being chosen.
+    public var picking: Int?
     public private(set) var submitted = false
     public private(set) var text = ""
     public private(set) var foods: [FoodSummary] = []
@@ -161,7 +163,7 @@ public final class PlannedLog {
     private var asking: (id: Int, lines: [Line])?
     private var asks = 0
     /// "Registrar tudo" is waiting for the items and the restrictions of what is on screen now.
-    public var checking: Bool { asking?.lines == lines && swapping == nil }
+    public var checking: Bool { asking?.lines == lines && swapping == nil && picking == nil }
     /// What is checked conflicts with the member's restrictions: "Registrar tudo" asks first.
     public private(set) var warning: RestrictionWarning?
 
@@ -206,6 +208,13 @@ public final class PlannedLog {
         swapping = i
     }
 
+    /// The measure of what was swapped in: the same as "Trocar". A planned recipe is logged only in servings.
+    public func openMeasures(_ i: Int) {
+        guard lines[i].swap?.kind == .food else { return }
+        cancelLog()
+        picking = i
+    }
+
     /// "Cancelar" of the warning, the sheet was closed or a choice opened over it: nothing is logged and the lines stay as they are.
     public func cancelLog() { asking = nil; warning = nil }
 
@@ -247,14 +256,13 @@ public final class PlannedLog {
 struct PlannedMealSheet: View {
     @Bindable var log: PlannedLog
     let close: () -> Void
-    @State private var picking: Int?
 
     var body: some View {
         if let i = log.swapping, log.lines.indices.contains(i) {
             swapSearch(i)
-        } else if let i = picking, log.lines.indices.contains(i), log.lines[i].swap != nil {
+        } else if let i = log.picking, log.lines.indices.contains(i), log.lines[i].swap != nil {
             PickerSheet(label: T.nutritionMeasure, value: log.lines[i].measureId, options: log.measureOptions(log.lines[i]),
-                        pick: { log.setMeasure(i, $0) }, nested: true, close: { picking = nil })
+                        pick: { log.setMeasure(i, $0) }, nested: true, close: { log.picking = nil })
         } else {
             MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy,
                               onDismiss: { log.cancelLog(); close() }) {
@@ -290,9 +298,7 @@ struct PlannedMealSheet: View {
                     HStack(alignment: .top, spacing: MfpSpace.s3) {
                         MfpField(T.diaryQuantity, text: line.quantity, error: log.error(l), kind: .decimal)
                             .frame(width: 120)   // prototype `.sx-qty`: 120 pt, the measure takes the rest
-                        PickerField(label: T.nutritionMeasure, value: l.measureId, options: log.measureOptions(l), chevron: false) {
-                            if l.swap?.kind == .food { log.cancelLog(); picking = l.id }
-                        }
+                        PickerField(label: T.nutritionMeasure, value: l.measureId, options: log.measureOptions(l), chevron: false) { log.openMeasures(l.id) }
                     }
                     if l.swap != nil { Note(T.diarySwapSuggested) }
                     if let dish = log.dish(l) {
