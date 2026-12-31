@@ -80,7 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E2 | 2026-12-31 | `fb4495530` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#@@PR@@: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
+| E2 | 2026-12-31 | `fb4495530` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1117: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
 
 ## 3. RNF verificados junto
 
