@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { click, meal, renderFoods, type } from './harness.tsx';
 import { kcalOfMacrosAbove } from '../src/adapters/inbound/ui/diary/quick-values.tsx';
@@ -128,5 +128,18 @@ describe('RF-ALI-DIARIO-020 Alterar os valores de um registro de calorias rápid
     type('Refeição', 'dinner');
     await click('Salvar');
     expect(await sent(h)).toEqual({ meal: 'dinner' });
+  });
+
+  it('[RF-ALI-DIARIO-020] C02 o valor que mudou em outro aparelho, com a tela aberta, não volta atrás', async () => {
+    const { h, kept } = await open();
+    const other = { ...kept(), name: 'Café da esquina', values: { ...kept().values, kcal: 300 } };
+    h.state.diary.entries = h.state.diary.entries.map((e) => (e.entryId === ENTRY ? other : e));
+    // The diary is read again when the window has the focus back.
+    await act(() => h.client.invalidateQueries());
+    await screen.findByRole('heading', { name: 'Café da esquina' });
+    type(/^Proteína/, '12');
+    await click('Salvar');
+    expect(await sent(h)).toEqual({ quick: { proteinG: 12 } });
+    await waitFor(() => expect(kept().values).toEqual({ kcal: 300, proteinG: 12, carbsG: 30, fatG: 0 }));
   });
 });

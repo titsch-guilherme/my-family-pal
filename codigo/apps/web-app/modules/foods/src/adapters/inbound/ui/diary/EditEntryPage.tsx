@@ -99,7 +99,10 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
   const untouched = quantity === initialText && (measureId || entry.measureId) === entry.measureId;
   const q = typed === null ? null : untouched ? (entry.quantity ?? 1) : storedQuantity(typed, measureId || entry.measureId);
   const hasQuantity = entry.kind !== 'quick';
-  const quick = useQuickTexts(quickTexts(entry));
+  // As the screen opened: the diary is read again while it is open, and a field nobody touched must not undo a change made
+  // meanwhile elsewhere (RN-ALI-DIARIO-023).
+  const [opened] = useState(entry);
+  const quick = useQuickTexts(quickTexts(opened));
   const measures = food.data ? recordableMeasures(food.data) : [];
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
   const measure = measures.find((m) => m.measureId === measureId);
@@ -127,11 +130,11 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
     if (!hasQuantity && !quickValid(quick.texts)) return;
     const ingredientAmounts = dish && start ? changedAmounts(dish, start) : [];
     const changes = {
-      ...(meal !== entry.meal ? { meal } : {}),
+      ...(meal !== opened.meal ? { meal } : {}),
       ...(hasQuantity && q !== null && q !== entry.quantity ? { quantity: q } : {}),
       ...(measureId && measureId !== entry.measureId ? { measureId } : {}),
       ...(ingredientAmounts.length > 0 ? { ingredientAmounts } : {}),
-      ...(hasQuantity ? {} : quickChanges(entry, quick.texts)),
+      ...(hasQuantity ? {} : quickChanges(opened, quick.texts)),
     };
     if (Object.keys(changes).length === 0) return void navigate(back);
     const done = await action.run(async () => {
