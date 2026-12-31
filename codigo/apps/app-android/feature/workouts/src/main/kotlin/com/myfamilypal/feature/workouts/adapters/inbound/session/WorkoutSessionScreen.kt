@@ -497,10 +497,10 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
     val started = !ui.preview
     val chips: @Composable () -> Unit = {
         FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 11.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock, enabled = started, onClick = vm::openRest)
-            MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, onClick = vm::openHistory)
-            MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, enabled = started, onClick = vm::openNote)
-            if (started && !SessionRules.replaced(s.exercises, s.current)) MfpChip(stringResource(R.string.session_skip_exercise), icon = SessionGlyphs.Skip, onClick = vm::skipExercise)
+            MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock, enabled = started, action = true, onClick = vm::openRest)
+            MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, action = true, onClick = vm::openHistory)
+            MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, enabled = started, action = true, onClick = vm::openNote)
+            if (started && !SessionRules.replaced(s.exercises, s.current)) MfpChip(stringResource(R.string.session_skip_exercise), icon = SessionGlyphs.Skip, action = true, onClick = vm::skipExercise)
         }
         ui.suggestion?.let { LoadTip(it, usable = e.sets.any { set -> set.loadKg != it.loadKg }, onUse = vm::useSuggestion) }
         if (e.lastNote != null && !ui.context.guardian) {
