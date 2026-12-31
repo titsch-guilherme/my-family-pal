@@ -161,4 +161,48 @@ class ReadYourWritesTest {
         assertEquals(2, versions.minVersion("f-1"))
         assertEquals(0L, currentTime)
     }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a read that only knows its aggregate from the answer waits for the version, once`() = runTest {
+        val versions = ReadYourWrites()
+        val asked = mutableListOf<Int?>()
+        suspend fun account() = versions.readOwn<String>({ "u-1" }) { minVersion ->
+            asked += minVersion
+            if (minVersion != null && asked.size == 3) behind else MfpResult.Success("answer ${asked.size}")
+        }
+        assertEquals(MfpResult.Success("answer 1"), account())
+        versions.wrote("u-1", 2)
+        assertEquals(MfpResult.Success("answer 4"), account())
+        assertEquals(listOf(null, null, 2, 2), asked)
+        assertEquals(MfpResult.Success("answer 5"), account())
+        assertEquals(5, asked.size)
+        // Another person in the same run: nothing kept from the one who left.
+        versions.clear()
+        versions.wrote("u-1", 1)
+        assertEquals(MfpResult.Success("answer 7"), account())
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the first answer is old when another read waited for the version meanwhile (DIV-2051)`() = runTest {
+        val versions = ReadYourWrites()
+        versions.wrote("u-1", 2)
+        val travelling = CompletableDeferred<Unit>()
+        var reads = 0
+        val slow = async {
+            versions.readOwn<String>({ "u-1" }) {
+                if (++reads == 1) {
+                    travelling.await()
+                    MfpResult.Success("without family")
+                } else {
+                    MfpResult.Success("with family")
+                }
+            }
+        }
+        runCurrent()
+        assertEquals(MfpResult.Success("with family"), versions.readOwn<String>({ "u-1" }) { MfpResult.Success("with family") })
+        assertEquals(null, versions.minVersion("u-1"))
+        travelling.complete(Unit)
+        assertEquals(MfpResult.Success("with family"), slow.await())
+        assertEquals(2, reads)
+    }
 }
