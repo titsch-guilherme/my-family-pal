@@ -24,7 +24,7 @@ Conferido no iPhone 18 Pro Max simulado, com o app Mock:
 
 Falta conferir:
 
-- iPad mini e iPad de 13 polegadas em 200%: a ferramenta espera a permissão de uso desses simuladores no Mac.
+- iPad mini e iPad de 13 polegadas em 200%: conferidos depois, com o arranjo novo (abaixo).
 - O número do selo cobria parte do ícone de Família na barra em 200%. Agora ele não cresce, como o rótulo, e o visualizador de conteúdo grande mostra também o aviso ("Família, 1 convite falhou"). Compilado e visto no app.
 
 ## Arranjo da DEC-2388
@@ -32,6 +32,8 @@ Falta conferir:
 Em 2026-12-31 o responsável aceitou a `INI-P-27`. Suíte Core no simulador: 70 testes, nenhuma falha. No iPhone 18 Pro Max, dia em andamento: em 200% em pé e deitado, e na letra máxima em pé, os círculos viram cartão com o anel ao lado, as refeições mostram o nome inteiro e nenhum widget corta texto. Na letra comum, o topo do painel está como antes.
 
 No iPad, com o mesmo dia: em 200%, o iPad mini em pé e o iPad Pro de 13 polegadas em pé e deitado; na letra máxima, parte do painel no iPad mini em pé. Cada widget ocupa a linha inteira, nada corta texto e o selo não cobre o ícone na navegação lateral.
+
+Com erro o circular não tem cabeçalho; pelo código, o anel fica ao lado da mensagem e de "Tentar de novo", como o protótipo mostra desde a revisão do PR 1089. O teste `theRingStaysWholeBesideAShortText` cobre o cartão sem cabeçalho.
 
 Falta ver com letra grande: widgets vazios, dia completo, erro e carregando.
 
