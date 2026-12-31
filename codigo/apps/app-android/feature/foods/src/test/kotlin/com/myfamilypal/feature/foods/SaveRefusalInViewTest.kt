@@ -51,7 +51,7 @@ class SaveRefusalInViewTest : FoodsScreenTest() {
     fun `(RF-ALI-RESTRICAO-002) alergias - a recusa ao salvar vem para a vista, a cada tentativa (DIV-2651)`() {
         s.allergies()
         s.click("Amendoim")
-        refusedFrom("lactose")
+        refusedFrom("Leite")
     }
 
     @Test
