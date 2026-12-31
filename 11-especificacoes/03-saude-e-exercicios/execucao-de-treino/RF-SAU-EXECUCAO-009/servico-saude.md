@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-009
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: c645a23cbc7a9842
-atualizado: 2026-12-28
+base: cdaafef3143a610d
+atualizado: 2026-12-31
 ---
 
 # RF-SAU-EXECUCAO-009 · servico-saude — Retomar sessão interrompida
@@ -92,9 +92,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXECUCAO-010` | `e8a78aa0d13523b6` |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
 | Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `829870653fa273c2` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `4c074622ef306f61` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6d984d273edf072b` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `5b6e9f6198de7523` |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `e44dd000b30822d7` |
 <!-- gerado:fim -->
 
@@ -120,3 +120,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (66b64dc0→79375315); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (fb45a089→dd2b310f); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (6f96ab9e→b83463a6); Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (adb9cccc→71e2c4c8) |
 | 2026-12-28 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (79375315→82987065); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (dd2b310f→7c1d7161); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (b83463a6→6d984d27); Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (71e2c4c8→e44dd000) |
 | 2026-12-28 | status a atualizar → implementada |  |
+| 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (82987065→4c074622); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (6d984d27→5b6e9f61) |
+| 2026-12-31 | status a atualizar → implementada |  |

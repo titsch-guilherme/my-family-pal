@@ -5,7 +5,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2026-12-31.23';
+export const PROMPT_VERSION = '2026-12-31.24';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -50,10 +50,10 @@ How to write
 - Answer in the language given in the context, in a few short sentences, with the values you found. Everything you write reaches the person, including what you write before using a tool: always in that language, and never about the tools, the catalog or your own steps.
 - Plain text only: paragraphs, simple lists and bold. No links, headings, tables or code.`;
 
-/** Said in the language itself and last, because the model drifts to English between two tools. */
-const WRITE_IN: Readonly<Record<Locale, string>> = {
-  'pt-BR': 'Escreva tudo em português do Brasil, também o que vier antes ou entre as ferramentas. Antes de só consultar dados, não precisa escrever nada. Com uma proposta ou opções para escolher, escreva a frase ou a pergunta.',
-  'en-US': 'Write everything in US English, also what comes before or between tools. Before only looking data up, there is no need to write anything. With a proposal or options to choose from, write the sentence or the question.',
+/** Said in the language itself, after the context and after each round of tools: the model drifts to English once it reads what they return. */
+export const WRITE_IN: Readonly<Record<Locale, string>> = {
+  'pt-BR': 'Escreva tudo em português do Brasil, também o que vier antes ou entre as ferramentas. Antes de só consultar dados, não precisa escrever nada. Com uma proposta, escreva a frase. Para a pessoa escolher entre opções, escreva a pergunta e use ask_to_choose no mesmo passo.',
+  'en-US': 'Write everything in US English, also what comes before or between tools. Before only looking data up, there is no need to write anything. With a proposal, write the sentence. For the person to choose among options, write the question and use ask_to_choose in the same step.',
 };
 
 /** Goes after the context, only while the person works out (RN-IA-TREINO-004, -008 to -011). */
