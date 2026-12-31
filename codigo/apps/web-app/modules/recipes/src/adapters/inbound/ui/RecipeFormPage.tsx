@@ -26,7 +26,7 @@ import {
 import { commandErrorText } from './error-text.ts';
 import { SaveError } from './SaveError.tsx';
 import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, fieldQuantity, num, weeksText } from './format.ts';
-import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from './food-units.ts';
+import { plainMeasureBase, quantityError, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from './food-units.ts';
 import { BarcodeIcon, PlusIcon, SearchIcon } from './icons.tsx';
 import { IngredientBarcode } from './IngredientBarcode.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
@@ -426,7 +426,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
       />
       {props.duplicate ? <Banner tone="danger" role="alert">{t.recipes.duplicateIngredient}</Banner> : null}
       <div className="mfp-nutri-qty">
-        <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} error={tried && q === null ? t.addFood.quantityInvalid : undefined} onChange={(e) => setQuantity(e.target.value)} />
+        <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} error={tried && q === null ? quantityError(quantity) : undefined} onChange={(e) => setQuantity(e.target.value)} />
         <SelectField label={t.nutrition.measure} value={measureId} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} onChange={(e) => setMeasureId(e.target.value)} />
       </div>
       {computed ? (

@@ -56,11 +56,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-002.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Detalhe | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita002Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Detalhe | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C01 Detalhe | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-002.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Detalhe | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-002.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Dependente com conta vinculada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-002.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita002Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita002Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-002.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-002.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -70,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-31 | `8d71f5478f` | Local (Vitest e Chromium, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: recipes 84, sem falha; "rende 1 porção" no singular (r37) |
 
 ## 3. RNF verificados junto
 

@@ -14,7 +14,7 @@ import { commandErrorText } from '../error-text.ts';
 import { foodMeta } from '../FoodsListPage.tsx';
 import { SearchIcon } from '../icons.tsx';
 import { amount, lower, fieldQuantity, num } from '../format.ts';
-import { MAX_QUANTITY, plainMeasureBase, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
+import { MAX_QUANTITY, plainMeasureBase, quantityError, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, plannedPortion, plannedUnit, servingsText } from './diary-format.ts';
@@ -215,7 +215,7 @@ export function PlannedMealSheet(props: {
             const dish = dishOf(line);
             const total = kcal(lineKcal(line));
             const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [{ value: SERVING, label: line.swap ? t.nutrition.serving : plannedUnit(line.plan) }];
-            const error = submitted && line.checked && invalid(line) ? (line.swap ? t.addFood.quantityInvalid : t.diary.servingsInvalid) : undefined;
+            const error = submitted && line.checked && invalid(line) ? (line.swap ? quantityError(line.quantity) : t.diary.servingsInvalid) : undefined;
             return (
               <div key={`${line.plan.recipeId}-${i}`} className="mfp-nutri-stack">
                 <Checkbox

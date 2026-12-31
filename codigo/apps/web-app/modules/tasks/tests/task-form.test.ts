@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { changesOf, changesRepetition, choreOf, emptyForm, firstDates, formOf, nextAfterDone, validate, withRepetition, type TaskForm } from '../src/domain/task-form.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { changesOf, changesRepetition, choreOf, dateChange, emptyForm, firstDates, formOf, nextAfterDone, validate, withRepetition, type TaskForm } from '../src/domain/task-form.ts';
 import type { TaskDetail } from '../src/domain/task.ts';
 
 const chore = (changes: Partial<TaskForm> = {}): TaskForm => ({ ...emptyForm('chore', '2026-12-08', 'g'), title: 'X', repeats: true, ...changes });
@@ -56,6 +56,19 @@ describe('RF-TAR-QUADRO-007 only what changed is sent', () => {
     expect(changesRepetition(before, after)).toBe(false);
     expect(changesOf(before, after, 'this', 'UTC')).toEqual({ date: '2027-02-25' });
     expect(changesOf(before, after, 'thisAndFollowing', 'UTC')).toEqual({ date: '2027-02-25', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 25 } });
+  });
+  it('a task that does not repeat keeps the hour of the clock across daylight saving time', () => {
+    vi.stubEnv('TZ', 'America/New_York');
+    try {
+      const single: TaskDetail = { ...task, recurrence: null, date: '2027-03-12', time: '2027-03-12T14:00:00Z', occurrence: { state: 'todo', date: '2027-03-12', time: '2027-03-12T14:00:00Z', memberId: 'g' } };
+      const moved = { date: '2027-03-15', time: '2027-03-15T13:00:00.000Z' };
+      expect(dateChange(single, '2027-03-15')).toEqual(moved);
+      expect(dateChange(single, '')).toEqual({ date: null });
+      const form = formOf(single, '2027-03-12');
+      expect(changesOf(form, { ...form, date: '2027-03-15' }, 'this', 'America/New_York')).toEqual(moved);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
   it('the zone goes with the hour of a repetition', () => {
     expect(changesOf(before, { ...before, time: '09:00' }, 'thisAndFollowing', 'America/Sao_Paulo')).toEqual({
