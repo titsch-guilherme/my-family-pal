@@ -130,12 +130,12 @@ class HttpAssistantGatewayTest {
     }
 
     @Test
-    fun `reads the cards that wait for the person as the screens draw them`() = runTest {
-        val waiting = PrototypeConversations.byState.filterValues { talk ->
-            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen } }
+    fun `reads the cards as the screens draw them`() = runTest {
+        val withCards = PrototypeConversations.byState.filterValues { talk ->
+            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen || it is MessagePart.View } }
         }
-        assertEquals(22, waiting.size)
-        for ((state, talk) in waiting) {
+        assertEquals(28, withCards.size)
+        for ((state, talk) in withCards) {
             val read = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", state)).conversation("c1"), state).value
             assertEquals(shownIn(talk), shownIn(read), state)
         }

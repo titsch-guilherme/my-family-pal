@@ -35,6 +35,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -159,23 +160,23 @@ internal fun cardStyle(size: Float, line: Float, weight: FontWeight = FontWeight
 
 /** Up to 88 % of the width at the start, as the bubbles of the assistant. Resolved, it steps back: dashed over the subtle background. */
 @Composable
-internal fun AssistantCard(border: Color, resolved: Boolean, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun AssistantCard(border: Color, resolved: Boolean, modifier: Modifier, stroke: Dp = 1.5.dp, content: @Composable ColumnScope.() -> Unit) {
     val c = MfpTheme.colors
     Column(
         modifier
             .fillMaxWidth(.88f)
             .background(if (resolved) c.bgSubtle else c.bgSurface, CARD)
-            .then(if (resolved) Modifier.dashedRounded(c.borderStrong, 16.dp) else Modifier.border(1.5.dp, border, CARD))
+            .then(if (resolved) Modifier.dashedRounded(c.borderStrong, 16.dp) else Modifier.border(stroke, border, CARD))
             .semantics { isTraversalGroup = true }
             // CSS border-box: the border takes room, and a Compose border does not.
-            .padding(17.5.dp),
+            .padding(16.dp + stroke),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content,
     )
 }
 
 @Composable
-internal fun AssistantCardHeader(header: String, icon: ImageVector, color: Color, title: String, subtitle: String? = null, announce: Boolean = false) {
+internal fun AssistantCardHeader(header: String, icon: ImageVector, color: Color, title: String, subtitle: String? = null, announce: Boolean = false, badge: String? = null) {
     val c = MfpTheme.colors
     val locale = LocalConfiguration.current.locales[0]
     Column(
@@ -188,8 +189,11 @@ internal fun AssistantCardHeader(header: String, icon: ImageVector, color: Color
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
             // Read as written: capitals may be spelled out.
-            Text(header.uppercase(locale), Modifier.semantics { contentDescription = header }, color = color, style = cardStyle(12f, 1.3f, FontWeight.Bold).copy(letterSpacing = .06.em))
+            val beside = badge != null && !isStacked()
+            Text(header.uppercase(locale), Modifier.semantics { contentDescription = header }.then(if (beside) Modifier.weight(1f) else Modifier), color = color, style = cardStyle(12f, 1.3f, FontWeight.Bold).copy(letterSpacing = .06.em))
+            if (beside) MfpBadge(badge, tone = MfpTone.Warning)
         }
+        if (badge != null && isStacked()) MfpBadge(badge, tone = MfpTone.Warning)
         Column {
             Text(title, color = c.textPrimary, style = cardStyle(17f, 1.3f, FontWeight.Bold))
             if (subtitle != null) Text(subtitle, Modifier.padding(top = 2.dp), color = c.textSecondary, style = cardStyle(13f, 1.4f))

@@ -75,6 +75,19 @@ internal fun cardText(key: String, params: Map<String, String> = emptyMap()): St
         CHANGE -> R.string.assistant_confirm_label_change
         "assistant.proposal.notice" -> R.string.assistant_proposal_notice
         "assistant.proposal.restrictionNotice" -> R.string.assistant_proposal_restriction_notice
+        "assistant.view.empty.day" -> R.string.assistant_view_empty_day
+        "assistant.view.stat.energy" -> R.string.assistant_view_stat_energy
+        "assistant.view.stat.protein" -> R.string.assistant_view_stat_protein
+        "assistant.view.stat.carbs" -> R.string.assistant_view_stat_carbs
+        "assistant.view.stat.fat" -> R.string.assistant_view_stat_fat
+        "assistant.view.stat.duration" -> R.string.assistant_view_stat_duration
+        "assistant.view.stat.volume" -> R.string.assistant_view_stat_volume
+        "assistant.view.stat.sets" -> R.string.assistant_view_stat_sets
+        "assistant.view.stat.records" -> R.string.assistant_view_stat_records
+        "assistant.view.stat.latest" -> R.string.assistant_view_stat_latest
+        "assistant.view.stat.change" -> R.string.assistant_view_stat_change
+        "assistant.view.stat.exercises" -> R.string.assistant_view_stat_exercises
+        "assistant.view.stat.estimated" -> R.string.assistant_view_stat_estimated
         else -> return null
     }
     return stringResource(text, params.values.firstOrNull().orEmpty())
@@ -116,8 +129,11 @@ private fun dateOf(text: String): LocalDate? = try {
     null
 }
 
-/** Screen of a destination of the catalog, or `null` when the app has none for it: the card then has no "Abrir". */
-internal fun routeOf(link: CardLink): MfpRoute? {
+/**
+ * Screen of a destination of the catalog, or `null` when the app has none for it: the card then has no "Abrir". The service
+ * may say whose data it is even when they are the person's own: [isOwn] is what tells.
+ */
+internal fun routeOf(link: CardLink, isOwn: Boolean = false): MfpRoute? {
     val id = link.entityId
     return when (link.destination) {
         "family", "family.members", "family.settings" -> MfpRoute.Family
@@ -137,7 +153,7 @@ internal fun routeOf(link: CardLink): MfpRoute? {
         "health.goal" -> if (id != null) MfpRoute.GoalDetail(id) else MfpRoute.Goals
         "health.plan" -> if (id != null) MfpRoute.WorkoutPlans(id) else MfpRoute.Workouts
         // Whose they are is chosen on the screen itself: of another person, there is no way straight to them yet.
-        "health.progress" -> MfpRoute.Measurements.takeIf { id == null }
+        "health.progress" -> MfpRoute.Measurements.takeIf { isOwn || id == null }
         else -> null
     }
 }

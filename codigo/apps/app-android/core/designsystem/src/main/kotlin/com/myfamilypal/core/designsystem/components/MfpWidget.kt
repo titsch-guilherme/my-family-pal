@@ -275,7 +275,7 @@ fun MfpWidgetSkeleton(format: MfpWidgetFormat?, still: Boolean, modifier: Modifi
 }
 
 /** Track, arc from the top and the disc that leaves only the ring, as the `conic-gradient` of the prototype. */
-private fun DrawScope.conicRing(value: Float, color: Color, disc: Color, stroke: Float) {
+internal fun DrawScope.conicRing(value: Float, color: Color, disc: Color, stroke: Float) {
     val sweep = 360f * (value.coerceIn(0f, 1f) * 100).roundToInt() / 100f
     if (sweep > 0f) drawArc(color, -90f, sweep, useCenter = true)
     drawCircle(disc, radius = size.minDimension / 2 - stroke)

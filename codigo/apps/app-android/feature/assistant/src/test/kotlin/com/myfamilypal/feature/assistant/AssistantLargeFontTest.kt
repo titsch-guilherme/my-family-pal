@@ -17,6 +17,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationView
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import com.myfamilypal.feature.assistant.fake.PrototypeViews
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,7 +58,7 @@ class AssistantLargeFontTest {
         compose.setContent {
             MfpTheme { key(shown.value) { ConversationView(PrototypeConversations.byState.getValue(shown.value), PaddingValues(16.dp), {}, { _, _ -> }, { _, _ -> }, {}, {}, null) } }
         }
-        for (state in listOf("reforcada", "lote", "refeicao-marcas", "refeicao-dependente", "plano", "escolha")) {
+        for (state in listOf("reforcada", "lote", "refeicao-marcas", "refeicao-dependente", "plano", "escolha") + PrototypeViews.byState.keys) {
             shown.value = state
             compose.waitForIdle()
             assertEveryTextIsWhole(state)

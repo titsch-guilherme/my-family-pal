@@ -79,6 +79,31 @@ sealed interface MessagePart {
     /** A button to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
     data class OpenScreen(val link: CardLink) : MessagePart
 
+    /**
+     * The data of a query, drawn as on the screens of the app (RF-IA-CONVERSA-016). Every value on it comes from the
+     * service, already written in the language of the app.
+     */
+    data class View(
+        val kind: ViewKind,
+        val title: String,
+        val subtitle: String? = null,
+        /** Whose data it is, when not the person's. */
+        val target: ViewTarget? = null,
+        val stats: List<ViewStat> = emptyList(),
+        val rows: List<ViewRow> = emptyList(),
+        val tags: List<String> = emptyList(),
+        val steps: List<String> = emptyList(),
+        /** The line of a measure, from the oldest value. */
+        val series: List<Double> = emptyList(),
+        /** A workout finished without a connection (RN-IA-TREINO-013). */
+        val isNotSynced: Boolean = false,
+        /** Text in place of the data when there is none. */
+        val emptyKey: String? = null,
+        val link: CardLink? = null,
+        /** The workout that "Começar treino" starts. */
+        val startsWorkoutId: String? = null,
+    ) : MessagePart
+
     /** What waits for a touch of the person: a [Confirmation] or a [Proposal]. */
     sealed interface Card : MessagePart {
         val pendingActionId: String
@@ -102,6 +127,18 @@ enum class ProposalKind { WorkoutPlan, MealLog, Recipe }
 data class ProposalItem(val title: String, val detail: String? = null, val flag: ProposalFlag? = null, val lines: List<String> = emptyList())
 
 enum class ProposalFlag { DefaultMeasure, NotFound, NoQuantity, Restriction }
+
+enum class ViewKind { DaySummary, WeekMenu, TodaysWorkout, ExerciseGuide, WorkoutSummary, MeasureTrend }
+
+data class ViewTarget(val memberId: String, val name: String)
+
+data class ViewStat(val labelKey: String, val value: String, val goal: String? = null, val ratio: Float = 0f, val tone: ViewTone? = null)
+
+enum class ViewTone { Energy, Carbs, Protein, Fat, Record }
+
+data class ViewRow(val title: String, val detail: String? = null, val trailing: String? = null, val state: ViewRowState? = null)
+
+enum class ViewRowState { Done, Pending, Skipped, Record }
 
 enum class Decision { Confirm, Reject }
 

@@ -68,6 +68,7 @@ internal sealed interface Block {
     data class Notice(val part: MessagePart.Notice) : Block
     data class Card(val part: MessagePart.Card) : Block
     data class Choice(val part: MessagePart.Choice) : Block
+    data class View(val part: MessagePart.View) : Block
     data class Screen(val route: MfpRoute) : Block
 }
 
@@ -96,6 +97,10 @@ internal fun blocksOf(message: Message): List<Block> {
         is MessagePart.Choice -> {
             close()
             blocks += Block.Choice(part)
+        }
+        is MessagePart.View -> {
+            close()
+            blocks += Block.View(part)
         }
         is MessagePart.OpenScreen -> routeOf(part.link)?.let {
             close()
@@ -224,6 +229,7 @@ private fun AssistantMessage(
             }
         }
         is Block.Choice -> Choices(block.part, onChoose)
+        is Block.View -> ViewCard(block.part, announce, onOpen)
         is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,
@@ -245,7 +251,7 @@ private fun AssistantMessage(
 
 @Composable
 private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen: (MfpRoute) -> Unit) {
-    val route = part.link?.let(::routeOf)
+    val route = part.link?.let { routeOf(it, isOwn = part.targetName == null) }
     MfpChatResult(
         title = if (part.targetName != null) "${part.title} · ${part.targetName}" else part.title,
         icon = when (part.domain) {
