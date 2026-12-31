@@ -1,18 +1,19 @@
 package com.myfamilypal.feature.workouts.sessao
 
 import androidx.compose.ui.semantics.Role
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -22,7 +23,6 @@ import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
-import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
