@@ -68,6 +68,11 @@ interface WireSavedSession {
     readonly swaps: ReadonlyArray<{ readonly from: string; readonly to: string }>;
     readonly rests: ReadonlyArray<{ readonly exerciseName: string; readonly restSeconds: number }>;
     readonly supersets: ReadonlyArray<ReadonlyArray<string>>;
+    /** Absent in answers of a service from before them (SAU-P-44). */
+    readonly added?: ReadonlyArray<string>;
+    readonly setCounts?: ReadonlyArray<{ readonly exerciseName: string; readonly setCount: number }>;
+    readonly supersetsUndone?: ReadonlyArray<ReadonlyArray<string>>;
+    readonly reordered?: boolean;
     readonly other: boolean;
     readonly loadsDiffer: boolean;
   };
@@ -105,8 +110,9 @@ interface DeviceState {
   readonly timer?: ActiveSession['timer'];
   readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
   /** What changed in each exercise during the session, offered to the workout when saving (RN-SAU-EXECUCAO-006). */
-  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged' | 'extraSet'>>;
+  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged' | 'extraSet' | 'workoutSets'>>;
   readonly regrouped?: boolean;
+  readonly workoutSupersets?: ActiveSession['workoutSupersets'];
 }
 
 function readDevice(sessionId: string): DeviceState {
@@ -253,6 +259,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       pausedSeconds: w.pausedSeconds ?? 0,
       pausedAt: w.pausedAt ?? null,
       ...(device.regrouped ? { regrouped: true } : {}),
+      ...(device.workoutSupersets ? { workoutSupersets: device.workoutSupersets } : {}),
     };
   }
 
@@ -324,8 +331,9 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
     writeDevice(s.sessionId, {
       revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, ...(s.timer ? { timer: s.timer } : {}), swapped: s.exercises.map((e) => e.swappedFrom ?? null),
-      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.extraSet ? { extraSet: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
+      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.workoutSets !== undefined ? { workoutSets: e.workoutSets } : {}), ...(e.extraSet ? { extraSet: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
       ...(s.regrouped ? { regrouped: true } : {}),
+      ...(s.workoutSupersets ? { workoutSupersets: s.workoutSupersets } : {}),
       ...extra,
     });
 
@@ -454,7 +462,19 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
           musclesSecondary: w.musclesSecondary,
           exercises: exercises.filter((e) => doneSets(e) > 0),
         },
-        changes: changes ? { ...changes, rests: changes.rests.map((r) => ({ name: r.exerciseName, seconds: r.restSeconds })) } : null,
+        changes: changes
+          ? {
+              swaps: changes.swaps,
+              added: changes.added ?? [],
+              setCounts: (changes.setCounts ?? []).map((x) => ({ name: x.exerciseName, count: x.setCount })),
+              rests: changes.rests.map((r) => ({ name: r.exerciseName, seconds: r.restSeconds })),
+              supersets: changes.supersets,
+              supersetsUndone: changes.supersetsUndone ?? [],
+              reordered: changes.reordered ?? false,
+              other: changes.other,
+              loadsDiffer: changes.loadsDiffer,
+            }
+          : null,
         canSaveAsWorkout: w.canSaveAsWorkout ?? false,
       };
     },

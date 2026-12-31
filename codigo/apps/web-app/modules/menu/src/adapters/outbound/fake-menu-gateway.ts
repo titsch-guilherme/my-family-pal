@@ -11,7 +11,7 @@ import { MAX_TO_BUY, withAdded, withChecked, withMoved, withText, without, type 
 /** `planning`: the recipes of the prototype's step by step and the menu of the week before (RF-ALI-CARDAPIO-016).
  * `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). `flexible`: the
  * bread, the rice and the chicken are flexible, as in `semanaFlexivel` (RF-ALI-CARDAPIO-014). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet' | 'planning';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu' | 'flexible' | 'targetMet' | 'planning' | 'unreadMember';
 
 export const FAKE_TODAY = '2026-12-12';
 const FAMILY = 'familia-exemplo';
@@ -69,6 +69,9 @@ const RESTRICTIONS: Record<string, MemberRestrictions> = {
   marina: { memberId: 'marina', diet: 'vegetarian', restrictions: [], excludedAllergens: [] },
   lia: { memberId: 'lia', diet: null, restrictions: ['allergy-peanut'], excludedAllergens: ['peanut'] },
 };
+
+/** The swap of the prototype with somebody's restrictions unread (Cardapio, `trocarNaoLida`). */
+const STROGONOFF = recipe('receita-strogonoff-leve-de-frango', 'Strogonoff leve de frango', ['lunch', 'dinner'], 520, [38, 48, 19], { allergens: ['milk'], allergenSources: { milk: ['creme de leite'] } });
 
 /** The dishes of the prototype's step by step (Cardapio, `montarDia` to `montarResumo`). */
 export const FAKE_PLAN_RECIPES: ReadonlyArray<FakeRecipe> = [
@@ -380,7 +383,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
   const firstRecipes = ['receita-pao-com-ovos-mexidos', 'receita-frango-ao-curry-com-arroz', 'receita-arroz-com-frango-grelhado', 'receita-salada-de-grao-de-bico'];
   return {
     persona,
-    recipes: persona === 'planning' ? FAKE_PLAN_RECIPES : empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
+    recipes: persona === 'planning' ? FAKE_PLAN_RECIPES : persona === 'unreadMember' ? [...FAKE_MENU_RECIPES, STROGONOFF] : empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
     foods: [],
     dismissedWarnings: {},
     withTargets: first ? ['guilherme'] : ['guilherme', 'marina'],
@@ -652,6 +655,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
     },
     async getRestrictions(_familyId, memberId) {
       await wait(latency);
+      if (state.persona === 'unreadMember' && memberId === 'lia') throw new Error('restrictions unavailable');
       return RESTRICTIONS[memberId] ?? { memberId, diet: null, restrictions: [], excludedAllergens: [] };
     },
     // RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts).

@@ -721,6 +721,12 @@ describe('Linha do tempo', () => {
     await expectAccessible();
   });
 
+  it('[RF-BKO-VISAO-006] C01 says when somebody discarded the menu of the week (BKO-P-27)', async () => {
+    await openRecord('/families/fam_7Q2K', { timeline: () => page([event('WeeklyMenuDiscarded', '2026-12-13T12:00:00Z', { type: 'nutrition' })]) });
+    await giveReason();
+    expect(await items()).toEqual([['Cardápio descartado', `${when('13')} · Guilherme`]]);
+  });
+
   it('[RF-BKO-VISAO-006] C02 marks the actions of the team in the record of a user, with the reason and the channel', async () => {
     const asked: string[] = [];
     await openRecord('/families/users/usr_M4R1', { timeline: (params) => (asked.push(params.toString()), page(EVENTS.slice(0, 2))) });
