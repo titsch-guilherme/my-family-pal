@@ -5,7 +5,7 @@
   "itens": {
     "TELA:AdicionarAlimento": "1fa0e0864918bec6",
     "TELA:Alimentos": "b1a25b5eb2768f37",
-    "TELA:Cardapio": "fe2cd69d1c95735e",
+    "TELA:Cardapio": "cc4bf204d8ec3c39",
     "TELA:Diario": "ebfcd19549e7b9ee",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "ddfe0cb13628b140",
@@ -16769,6 +16769,15 @@
       "sha": "aa655aab5f",
       "de": "a7359fac236a713a",
       "para": "642befa25e3bd4e4"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "mecanica",
+      "ref": "DIV-2582",
+      "em": "2026-12-31T15:58:43",
+      "sha": "9f5b2121c2",
+      "de": "fe2cd69d1c95735e",
+      "para": "cc4bf204d8ec3c39"
     }
   ]
 }

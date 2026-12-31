@@ -79,9 +79,43 @@
 .ex-os__card--android .ex-os__actions a { border-radius: 8px; background: transparent; color: var(--mfp-color-abeto-700); text-align: left; padding-inline: 0; }
 .ex-os__note { margin: 4px 0 0; font: 400 13px/1.4 var(--mfp-font-sans); color: rgba(255,255,255,.75); }
 
+/* Celular deitado (estado `deitado`, SAU-P-47): 800 x 360. Topo numa linha só, nome numa linha, séries antes dos atalhos,
+   e o descanso na faixa baixa da DEC-2413. O zoom só encolhe a moldura para caber na página da revisão. */
+.proto--adaptive[data-tilt="true"] { --proto-w: 800px; --proto-h: 360px; }
+[data-tilt="true"] .proto-shell__main { position: relative; }
+[data-tilt="true"] .mfp-nav-rail { justify-content: center; gap: 0; padding-block: 0; }
+[data-tilt="true"] .ex-top { padding-top: 2px; }
+[data-tilt="true"] .ex-top__title { display: flex; align-items: center; gap: 4px; text-align: left; }
+[data-tilt="true"] .ex-top__title strong { display: inline; }
+[data-tilt="true"] .ex-progress { padding-block: 0 4px; }
+[data-tilt="true"] .mfp-screen__body { padding-top: 4px; }
+[data-tilt="true"] .ex-nav { position: absolute; top: 2px; right: 72px; width: 250px; }
+[data-tilt="true"] .ex-wrap { display: block; padding-inline-end: 0; }
+[data-tilt="true"] .ex-side { display: none !important; }
+[data-tilt="true"] .ex-col { display: flex; flex-direction: column; }
+[data-tilt="true"] .ex-col sc-if, [data-tilt="true"] .ex-col > sc-if { display: contents; }
+[data-tilt="true"] .ex-art { display: none; }
+[data-tilt="true"] .ex-head { display: block; padding-block: 0; }
+[data-tilt="true"] .ex-head > div { display: flex; align-items: baseline; gap: 12px; }
+[data-tilt="true"] .ex-name { flex: none; font-size: 20px; }
+[data-tilt="true"] .ex-meta { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-tilt="true"] .ex-chips { order: 2; }
+[data-tilt="true"] .ex-note { order: 3; }
+[data-tilt="true"] .mfp-set-table__head { min-height: 24px; }
+[data-tilt="true"] .mfp-rest-timer { display: flex; align-items: center; gap: 10px; padding: 6px var(--mfp-space-4); }
+[data-tilt="true"] .mfp-rest-timer__center { order: 4; display: flex; align-items: baseline; gap: 12px; margin-left: 96px; }
+[data-tilt="true"] .mfp-rest-timer__actions { order: 3; margin: 0; }
+[data-tilt="true"] .mfp-rest-timer__time { font-size: 28px; line-height: 1; margin: 0; }
+[data-tilt="true"] .mfp-rest-timer__label { margin: 0; }
+[data-tilt="true"] .mfp-rest-timer__adjust { min-width: 64px; width: auto; height: 44px; padding-inline: 12px; }
+[data-tilt="true"] .mfp-rest-timer :is(.mfp-rest-timer__next, .mfp-rest-timer__track) { display: none; }
+[data-tilt="true"] .mfp-set-row--done { min-height: 44px; padding-block: 0; }
+[data-tilt="true"] .mfp-set-row--done .mfp-set-row__value { flex-direction: row; align-items: center; gap: 10px; }
+[data-tilt="true"] .ex-dock { padding-block: 6px; }
+
 </style>
 </helmet>
-<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}" data-tilt="{{tilt}}" style="{{tiltStyle}}">
   <div class="mfp-app proto-screen">
    <div class="proto-shell">
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
@@ -120,7 +154,7 @@
       </div>
       <main class="mfp-screen__body proto-shell__body proto-center" style="padding-inline:0;gap:0">
        <div class="ex-wrap">
-        <div>
+        <div class="ex-col">
         <sc-if value="{{isSs}}"><div class="ex-ss">Superset · 1 de 2: <strong>Rosca direta</strong> → Tríceps corda. O descanso começa depois de Tríceps corda e soma os dois: 2:30.</div></sc-if>
         <sc-if value="{{isFree}}">
           <section class="mfp-empty-state" aria-labelledby="fr-t">
@@ -364,6 +398,7 @@ class Component extends DCLogic {
       ['serie', 'Registrar série: valores sugeridos (RF-SAU-EXECUCAO-002)'],
       ['permissao', 'Antes do 1º descanso: pedir aviso de notificação (SAU-P-20)'],
       ['descanso', 'Descanso automático com ±15 s e recorde (RF-SAU-EXECUCAO-004, EXERCICIO-006)'],
+      ['deitado', 'Celular deitado, com o descanso correndo: a série atual à vista (SAU-P-47)'],
       ['primeiraVez', 'Primeira vez do exercício: nenhuma série recebe "Recorde" (RF-SAU-EXERCICIO-006 C03)'],
       ['descansoFim', 'Fim do descanso (aviso no app)'],
       ['pesoCorporal', 'Exercício só de repetições: barra fixa'],
@@ -443,7 +478,8 @@ class Component extends DCLogic {
     const pull = !last && !bw && !ss && !free && !guardian && !timed;
     const notStarted = state === 'naoIniciado', paused = state === 'pausado', tip = state === 'sugestaoCarga';
     const restPaused = paused || state === 'descansoPausado', adjusted = state === 'descansoAjustado';
-    const rest = restPaused || adjusted || state === 'descanso' || state === 'primeiraVez' || state === 'historico' || state === 'segundoPlano' || timedDone;
+    const tilt = state === 'deitado';
+    const rest = restPaused || adjusted || tilt || state === 'descanso' || state === 'primeiraVez' || state === 'historico' || state === 'segundoPlano' || timedDone;
     const restDone = state === 'descansoFim';
     const restLike = rest || restDone || state === 'permissao' || state === 'menu' || state === 'historico' || state === 'trocarNaHora' || state === 'adicionarNaHora' || state === 'trocarBusca';
     const info = timed ? [timedName, (run ? 'Cardio, quadríceps · outro · última vez: 21:10' : side ? 'Abdômen, ombros · peso corporal · por lado · última vez: 25 s' : 'Abdômen, lombar · peso corporal · última vez: 30 s'), '1:00', 'Exercício ' + (timedIdx + 1) + ' de 3', '']
@@ -466,7 +502,7 @@ class Component extends DCLogic {
     const sideItems = timed ? timedNames.map((name, i) => ({ name, prog: i < timedIdx ? ['1 de 1', '3 de 3'][i] : (i === timedIdx && timedDone ? 1 : 0) + ' de ' + [1, 3, 2][i], cur: i === timedIdx ? 'step' : 'false' }))
       : sideNames.map((name, i) => ({ name, prog: sideProg[i], cur: i === sideCur ? 'step' : 'false' }));
     return {
-      ...common, railTabs,
+      ...common, railTabs, tilt: String(tilt), tiltStyle: tilt ? { zoom: String(Math.min(1, window.innerWidth / 800)) } : {},
       tbc: 'SAU-P-16 (execução guiada), SAU-P-20 (aviso e som), envio pelo teclado (r01), DEC-024 e DEC-025 (r07)' + (timed ? ', SAU-P-32 a SAU-P-36 (r35)' : ''),
       isGuardian: guardian,
       workoutName: guardian ? 'Corpo todo A · Theo' : (free ? 'Treino livre' : timed ? 'Cardio e core' : 'Puxar 1'), elapsed: paused ? 'Em pausa · 32:14' : (free ? '0:12 de treino' : (guardian ? '14:05 de treino' : run ? ({ cronometroCorrendo: '12:54', cronometroAlvo: '23:49' }[state] || '0:08') + ' de treino' : '32:14 de treino')),
