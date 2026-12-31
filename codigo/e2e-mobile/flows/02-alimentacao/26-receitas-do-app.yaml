@@ -68,7 +68,11 @@ onFlowComplete:
 - assertVisible: "7 porções · \\d+ kcal por porção"
 - assertVisible: "Para Almoço e jantar · P \\d+ g · C \\d+ g · G \\d+ g"
 
-# O detalhe: ingredientes e valores por porção, sem edição (C02).
+# O detalhe: ingredientes e valores por porção, sem edição (C02). No iPhone o item pode parar atrás da barra do app.
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Feijão caseiro"
 - tapOn: "Feijão caseiro"
 - extendedWaitUntil:
     visible: "7 porções · Para Almoço e jantar"
