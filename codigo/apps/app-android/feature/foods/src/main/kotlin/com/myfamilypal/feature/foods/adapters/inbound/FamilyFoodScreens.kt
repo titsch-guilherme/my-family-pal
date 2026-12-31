@@ -13,6 +13,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
@@ -80,7 +82,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
     // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
     var equals by rememberSaveable(FoodUnits.us) { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
-    var submitted by remember { mutableStateOf(false) }
+    var submitted by retain { mutableStateOf(false) }
     val amountFocus = remember { FocusRequester() }
     val nameFocus = remember { FocusRequester() }
     // Typed in the unit of the preferences, kept in g or mL (RN-ALI-ALIMENTO-011).
@@ -121,18 +123,15 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         Panel {
             PanelHeading(stringResource(R.string.foods_new_measure))
             // .mfp-nutri-qty: the measure 120 dp wide, the amount takes the rest.
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.width(120.dp)) {
-                    PickerField(
-                        label = stringResource(R.string.nutrition_measure),
-                        value = kind,
-                        options = NutritionNames.measureKinds.map { it.id to FoodsFormat.measureKindName(res, it.id) },
-                        onPick = { kind = it },
-                    )
-                }
-                Box(Modifier.weight(1f)) {
+            val measureLabel = stringResource(R.string.nutrition_measure)
+            val equalsLabel = stringResource(R.string.foods_equals_to)
+            val kinds = NutritionNames.measureKinds.map { it.id to FoodsFormat.measureKindName(res, it.id) }
+            MfpShortFieldRow(measureLabel to kinds.firstOrNull { it.first == kind }?.second, equalsLabel to null, narrow = { short ->
+                PickerField(measureLabel, kind, kinds, onPick = { kind = it }, short)
+            }, wide = { rest ->
+                Box(rest) {
                     MfpField(
-                        stringResource(R.string.foods_equals_to),
+                        equalsLabel,
                         equals,
                         { equals = it },
                         Modifier.focusRequester(amountFocus),
@@ -141,7 +140,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
                         error = if (submitted && amountInvalid) stringResource(R.string.foods_error_positive) else null,
                     )
                 }
-            }
+            })
             MfpField(
                 stringResource(R.string.nutrition_name),
                 name,
@@ -161,8 +160,8 @@ fun FoodAllergensRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
     val state by viewModel.state.collectAsStateWithLifecycle()
     val food = (state as? Load.Ready)?.value?.food
     // Starts from what the family marked once the food arrives.
-    var allergens by remember(food?.foodId) { mutableStateOf(food?.allergens?.toSet() ?: emptySet()) }
-    var fits by remember(food?.foodId) { mutableStateOf(food?.let { FamilyFoodViewModel.fitsDiets(it) } ?: emptySet()) }
+    var allergens by retain(food?.foodId) { mutableStateOf(food?.allergens?.toSet() ?: emptySet()) }
+    var fits by retain(food?.foodId) { mutableStateOf(food?.let { FamilyFoodViewModel.fitsDiets(it) } ?: emptySet()) }
     FamilyFoodFrame(
         title = stringResource(R.string.foods_allergens_and_diets),
         viewModel = viewModel,
@@ -209,7 +208,7 @@ fun FoodMenuMealsRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
     val snackbar = remember { SnackbarHostState() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val food = (state as? Load.Ready)?.value?.food
-    var groups by remember(food?.foodId) { mutableStateOf(food?.menuGroups ?: emptySet()) }
+    var groups by retain(food?.foodId) { mutableStateOf(food?.menuGroups ?: emptySet()) }
     val res = LocalContext.current.resources
     FamilyFoodFrame(
         title = stringResource(R.string.foods_menu_meals_title),

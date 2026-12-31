@@ -2,7 +2,7 @@
 // In the web-app it is the contract of each remote (Module Federation, `./Module`); in the web-admin-app it can be
 // used to compose internal modules statically, with the same shape.
 
-import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import { Link, Navigate, Outlet, useLocation, useRoutes, type RouteObject } from 'react-router';
 import type { DestinationId } from '../destinations.ts';
 import type { NavItem } from '../nav-item.ts';
@@ -134,9 +134,22 @@ export function useDestinationSections(): DestinationSectionsValue | null {
  */
 export function DestinationSectionNav(props: { readonly className?: string }) {
   const value = useDestinationSections();
+  const track = useRef<HTMLElement>(null);
+  const current = value?.sections.find((s) => s.current)?.id;
+  // Where the sections do not fit, the track scrolls: the current one starts in view (RNF-USAB-005).
+  useLayoutEffect(() => {
+    const nav = track.current;
+    const item = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !item) return;
+    const [box, at] = [nav.getBoundingClientRect(), item.getBoundingClientRect()];
+    // Only as much as it takes, with the 4 px of the track around it.
+    const [before, after] = [at.left - box.left - 4, at.right - box.right + 4];
+    if (after > 0) nav.scrollLeft += after;
+    else if (before < 0) nav.scrollLeft += before;
+  }, [current]);
   if (!value) return null;
   return (
-    <nav className={props.className ? `mfp-segmented ${props.className}` : 'mfp-segmented'} aria-label={value.label}>
+    <nav ref={track} className={props.className ? `mfp-segmented ${props.className}` : 'mfp-segmented'} aria-label={value.label}>
       {value.sections.map((s) => (
         <Link key={s.id} to={s.to} className="mfp-segmented__item" aria-current={s.current ? 'page' : undefined}>
           {s.label}

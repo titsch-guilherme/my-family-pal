@@ -285,3 +285,7 @@ html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 .lp-invite .mfp-empty-state { padding: var(--mfp-space-8) 0; }
 .lp-invite .mfp-store-badge { display: flex; justify-content: center; min-height: 54px; }
 .lp-invite__legal { text-align: center; line-height: 1.5; margin: auto 0 0; }
+/* The rows drawn here are samples in narrow cards, so the large-text rule of the app's rows (`@mfp/ui`, DIV-2586), which goes
+   by the width of the row, would also catch the normal text. */
+body .mfp-list-item { container-type: normal; }
+body .mfp-list-item:has(> .mfp-list-item__trailing) { flex-wrap: nowrap; }

@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -234,7 +235,7 @@ private fun changesText(res: Resources, ingredients: List<DishIngredient>): Stri
 private fun OtherIngredients(title: String, ingredients: List<DishIngredient>, refusal: @Composable () -> Unit, onAmount: (String, Double) -> Unit, onZero: (String, Boolean) -> Unit, onReset: () -> Unit) {
     val res = LocalContext.current.resources
     val c = MfpTheme.colors
-    var open by remember { mutableStateOf(false) }
+    var open by retain { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     // Closing leaves the field, so the closed line counts the zero typed in it.
     val show = { next: Boolean ->

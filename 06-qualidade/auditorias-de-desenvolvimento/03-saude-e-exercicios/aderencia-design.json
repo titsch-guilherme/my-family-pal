@@ -34950,8 +34950,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2cde7b2646",
-      "comparado_em": "2026-12-28T08:00:06"
+      "sha": "a3233d89bf",
+      "comparado_em": "2026-12-31T10:19:15"
     },
     {
       "arquivo": "web-progresso-medidas-expanded-escuro.png",
@@ -34996,8 +34996,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2cde7b2646",
-      "comparado_em": "2026-12-28T08:00:07"
+      "sha": "a3233d89bf",
+      "comparado_em": "2026-12-31T10:19:17"
     },
     {
       "arquivo": "web-progresso-medidas-large-escuro.png",
@@ -35042,8 +35042,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2cde7b2646",
-      "comparado_em": "2026-12-28T08:00:08"
+      "sha": "a3233d89bf",
+      "comparado_em": "2026-12-31T10:19:18"
     },
     {
       "arquivo": "web-progresso-medidas-medium-escuro.png",
@@ -35082,14 +35082,14 @@
       "ssim": 0.9941,
       "layout": 1,
       "cor": 0.9992,
-      "conteudo": 0.4805,
+      "conteudo": 0.4804,
       "aderencia": 0.9969,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2cde7b2646",
-      "comparado_em": "2026-12-28T08:00:10"
+      "sha": "a3233d89bf",
+      "comparado_em": "2026-12-31T10:19:20"
     },
     {
       "arquivo": "web-progresso-objetivo-compact-escuro.png",
