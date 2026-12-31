@@ -71,6 +71,7 @@ internal sealed interface Block {
     data class View(val part: MessagePart.View) : Block
     data class ShareInvite(val inviteId: String) : Block
     data object Scanner : Block
+    data object PickPhoto : Block
     data class Screen(val route: MfpRoute) : Block
 }
 
@@ -108,6 +109,12 @@ internal fun blocksOf(message: Message): List<Block> {
             close()
             blocks += Block.ShareInvite(part.inviteId)
         }
+        MessagePart.PickPhoto -> {
+            close()
+            blocks += Block.PickPhoto
+        }
+        // Shown by the request itself, as its photo or its mark.
+        MessagePart.Attachment -> Unit
         MessagePart.OpenScanner -> {
             close()
             blocks += Block.Scanner
@@ -138,12 +145,16 @@ internal fun ConversationView(
     onAdjust: (() -> Unit)?,
     onOpen: (MfpRoute) -> Unit,
     onShareInvite: ((inviteId: String) -> Unit)?,
+    /** `null` where no photo can be sent: its button is not there. */
+    onPickPhoto: (() -> Unit)?,
+    /** Why the photo just chosen cannot be sent. */
+    photoProblem: String?,
     banner: (@Composable () -> Unit)?,
     /** Invite whose link is on its way. */
     sharingInviteId: String? = null,
     list: LazyListState = rememberLazyListState(),
 ) {
-    val shown = remember(conversation.messages) { conversation.messages.map { it to blocksOf(it) }.filter { it.second.isNotEmpty() } }
+    val shown = remember(conversation.messages) { conversation.messages.map { it to blocksOf(it) }.filter { (message, blocks) -> blocks.isNotEmpty() || message.hasPhoto } }
     // An answer seen arriving is read aloud when it ends. What was already there when the screen opened is not.
     var arriving by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(conversation.answerInProgress?.messageId) { conversation.answerInProgress?.let { arriving = it.messageId } }
@@ -153,7 +164,7 @@ internal fun ConversationView(
         if (banner != null) item("banner") { Column(Modifier.padding(bottom = 4.dp)) { banner() } }
         items(shown, key = { (message) -> message.messageId }) { (message, blocks) ->
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(MfpChatGap)) {
-                val retry = onRetry?.let { ask -> { ask(message) } }
+                val retry = onRetry?.takeIf { conversation.toAskAgain(message) != null }?.let { ask -> { ask(message) } }
                 if (message.role == Role.User) UserMessage(message, retry)
                 else AssistantMessage(
                     message, blocks,
@@ -162,10 +173,11 @@ internal fun ConversationView(
                     onRetry = retry,
                     // An older question was answered by what was asked after it.
                     onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
-                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null,
+                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto,
                 )
             }
         }
+        if (photoProblem != null) item("photo-problem") { ProblemBubble(photoProblem) }
         conversation.activity?.let { key -> item("activity") { MfpChatStatus(stringResource(statusText(key))) } }
     }
 }
@@ -199,9 +211,10 @@ private fun FollowTheEnd(list: LazyListState, lastRequest: String?) {
 @Composable
 private fun UserMessage(message: Message, onRetry: (() -> Unit)?) {
     val notSent = message.state == MessageState.NotSent
-    MfpChatBubble(MfpChatFrom.User, authorLabel = stringResource(R.string.assistant_said_you), meta = if (notSent) stringResource(R.string.assistant_not_sent) else null, announce = notSent) {
+    MfpChatBubble(MfpChatFrom.User, authorLabel = stringResource(R.string.assistant_said_you), meta = if (notSent) stringResource(R.string.assistant_not_sent) else if (message.hasPhoto) stringResource(R.string.assistant_photo_sent) else null, announce = notSent) {
+        message.photo?.let { SentPhoto(it) }
         // What the person wrote is shown as written: no Markdown.
-        MfpChatText(message.text, plain = true)
+        if (message.text.isNotEmpty()) MfpChatText(message.text, plain = true)
     }
     if (notSent && onRetry != null) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { RetryButton(onRetry) }
 }
@@ -220,6 +233,7 @@ private fun AssistantMessage(
     onShareInvite: ((inviteId: String) -> Unit)?,
     sharingInviteId: String?,
     canAsk: Boolean,
+    onPickPhoto: (() -> Unit)?,
 ) {
     /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
     fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
@@ -255,6 +269,7 @@ private fun AssistantMessage(
         )
         // The code read is asked right away, so it is offered only while something can be asked.
         Block.Scanner -> MfpButton(stringResource(R.string.assistant_card_open_scanner), { onOpen(MfpRoute.AssistantBarcode) }, style = MfpButtonStyle.Secondary, enabled = canAsk)
+        Block.PickPhoto -> if (onPickPhoto != null) MfpButton(stringResource(R.string.assistant_card_pick_photo), onPickPhoto, style = MfpButtonStyle.Secondary)
         is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,
@@ -273,6 +288,9 @@ private fun AssistantMessage(
         }
     }
 }
+
+@Composable
+internal fun ProblemBubble(text: String) = MfpChatBubble(MfpChatFrom.Error, announce = true) { MfpChatText(text, plain = true) }
 
 @Composable
 private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen: (MfpRoute) -> Unit) {

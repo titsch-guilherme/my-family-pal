@@ -57,6 +57,7 @@ internal fun JsonObject.toAssistantStart(): AssistantStart {
         pausedUntil = textOrNull("pausedUntil")?.let(LocalDate::parse),
         actingAs = ActingAs(actor.text("memberId"), actor.text("displayName")),
         suggestions = getValue("suggestions").jsonArray.map { it.jsonPrimitive.content },
+        takesPhotos = getValue("photoInput").jsonPrimitive.boolean,
     )
 }
 
@@ -80,6 +81,7 @@ private fun JsonObject.toMessage() = Message(
 
 private fun JsonObject.toPart(): MessagePart = when (text("type")) {
     "text" -> MessagePart.Text(text("text"))
+    "attachment" -> MessagePart.Attachment
     "tool_status" -> MessagePart.ToolStatus(
         statusKey = text("statusKey"),
         state = when (text("state")) {
@@ -123,6 +125,7 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
     "device_action" -> when (text("action")) {
         "open_screen" -> link()?.let { MessagePart.OpenScreen(it) }
         "share_invite" -> textOrNull("payloadRef")?.let { MessagePart.ShareInvite(it) }
+        "pick_photo" -> MessagePart.PickPhoto
         "open_barcode_scanner" -> MessagePart.OpenScanner
         // The other actions of the device are not on this version yet.
         else -> null
@@ -281,5 +284,5 @@ private fun JsonObject.link(): CardLink? = get("link")?.jsonObject?.let { CardLi
 private fun <T> JsonObject.list(key: String, read: (JsonElement) -> T): List<T> = get(key)?.jsonArray?.map(read).orEmpty()
 private fun JsonObject.params(key: String): Map<String, String> = get(key)?.jsonObject?.mapValues { it.value.jsonPrimitive.content }.orEmpty()
 private fun JsonObject.index(): Int = getValue("partIndex").jsonPrimitive.int
-private fun JsonObject.text(key: String): String = getValue(key).jsonPrimitive.content
+internal fun JsonObject.text(key: String): String = getValue(key).jsonPrimitive.content
 private fun JsonObject.textOrNull(key: String): String? = (get(key) as? JsonPrimitive)?.contentOrNull

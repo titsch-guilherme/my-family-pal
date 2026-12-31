@@ -22,7 +22,9 @@ import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessageState
-import com.myfamilypal.feature.assistant.domain.Role
+import com.myfamilypal.feature.assistant.domain.Photo
+import com.myfamilypal.feature.assistant.domain.ReducePhoto
+import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -71,14 +73,27 @@ data class AssistantUiState(
     val sharingInviteId: String? = null,
     /** Its link could not be read. */
     val isInviteLinkUnknown: Boolean = false,
+    val photo: PhotoDraft = PhotoDraft(),
     /** The person has no family: the entry of the app knows where to take them. */
     val hasNoFamily: Boolean = false,
 ) {
     val actorName: String? get() = start?.actingAs?.displayName ?: sessionName?.trim()?.substringBefore(' ')?.ifEmpty { null }
     val isFieldEnabled: Boolean get() = start?.isBlocked != true && !isLockedOffline
+    val takesPhotos: Boolean get() = start?.takesPhotos == true
 }
 
-/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -010, -011, -012, -013 and -018). */
+/** The photo of the next message (RF-IA-CONVERSA-014). */
+data class PhotoDraft(
+    val photo: Photo? = null,
+    /** Being reduced: the message waits for it. */
+    val isPreparing: Boolean = false,
+    /** Why the last one chosen did not come. */
+    val problem: PhotoProblem? = null,
+)
+
+enum class PhotoProblem { NotAccepted, Unreadable }
+
+/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -010, -011, -012, -013, -014 and -018). */
 @HiltViewModel
 class AssistantViewModel(
     private val gateway: AssistantGateway,
@@ -86,19 +101,21 @@ class AssistantViewModel(
     private val session: SessionProvider,
     private val preferences: MemberPreferencesStore,
     private val createdFood: CreatedFood,
+    private val reducePhoto: ReducePhoto,
     private val ids: IdGenerator,
     initial: Conversation = Conversation(),
 ) : ViewModel() {
-    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood) :
-        this(gateway, connectivity, session, preferences, createdFood, RandomUuidGenerator)
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto) :
+        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, RandomUuidGenerator)
 
-    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false)
+    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft())
 
     private val talk = Talk(gateway, viewModelScope, initial)
     private val own = MutableStateFlow(Own(isLockedOffline = !connectivity.online.value && !isWaitingToSend()))
     private val isVisible = MutableStateFlow(false)
     private val toShare = Channel<SharedInvite>(Channel.BUFFERED)
     private var startJob: Job? = null
+    private var photoJob: Job? = null
 
     /** Invites whose link was read, for the share sheet of the device. */
     val shares: Flow<SharedInvite> = toShare.receiveAsFlow()
@@ -113,7 +130,7 @@ class AssistantViewModel(
     init {
         viewModelScope.launch {
             connectivity.online.drop(1).collect { online ->
-                own.value = own.value.copy(isLockedOffline = !online && text.isBlank() && !isWaitingToSend())
+                own.value = own.value.copy(isLockedOffline = !online && text.isBlank() && own.value.photo.photo == null && !isWaitingToSend())
                 if (online) readStart()
             }
         }
@@ -150,7 +167,7 @@ class AssistantViewModel(
     }
 
     private fun stateOf(conversation: Conversation, own: Own, online: Boolean) =
-        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.hasNoFamily)
+        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.hasNoFamily)
 
     private fun isWaitingToSend() = talk.conversation.value.messages.lastOrNull()?.state == MessageState.NotSent
 
@@ -194,10 +211,32 @@ class AssistantViewModel(
         text = value
     }
 
-    /** Sends what is in the field, and empties it. */
+    /** The photo chosen on the device, by its address there. The last one chosen is the one that counts. */
+    fun pickPhoto(address: String) {
+        photoJob?.cancel()
+        own.value = own.value.copy(photo = PhotoDraft(isPreparing = true))
+        photoJob = viewModelScope.launch {
+            val draft = when (val reduced = reducePhoto(address)) {
+                is ReducedPhoto.Ready -> PhotoDraft(reduced.photo)
+                ReducedPhoto.NotAccepted -> PhotoDraft(problem = PhotoProblem.NotAccepted)
+                ReducedPhoto.Unreadable -> PhotoDraft(problem = PhotoProblem.Unreadable)
+            }
+            own.value = own.value.copy(photo = draft)
+        }
+    }
+
+    fun removePhoto() {
+        photoJob?.cancel()
+        own.value = own.value.copy(photo = PhotoDraft())
+    }
+
+    /** Sends what is in the field, with its photo, and empties it. */
     fun send(request: String) {
-        if (talk.conversation.value.isBusy || !uiState.value.isFieldEnabled || lengthOf(request) !in 1..MAX_MESSAGE_LENGTH) return
-        ask(request)
+        val draft = own.value.photo
+        val shortest = if (draft.photo != null) 0 else 1
+        if (draft.isPreparing || talk.conversation.value.isBusy || !uiState.value.isFieldEnabled || lengthOf(request) !in shortest..MAX_MESSAGE_LENGTH) return
+        ask(request, photo = draft.photo)
+        removePhoto()
         text = ""
     }
 
@@ -210,14 +249,11 @@ class AssistantViewModel(
 
     /** Asks again what [message] says, or answers. */
     fun retry(message: Message) {
-        val request = requestOf(message) ?: return
+        val request = talk.conversation.value.toAskAgain(message) ?: return
         // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
         val isSame = request.state == MessageState.NotSent || message.refuses != null
-        ask(request.text, if (isSame) request.messageId else ids.newId(), choice = request.choice.takeIf { isSame })
+        ask(request.text, if (isSame) request.messageId else ids.newId(), choice = request.choice.takeIf { isSame }, photo = request.photo)
     }
-
-    private fun requestOf(message: Message): Message? =
-        (if (message.role == Role.User) message else talk.conversation.value.requestOf(message))?.takeIf { it.text.isNotBlank() }
 
     /** The touch on "Compartilhar convite" (RF-IA-CONVERSA-010): only now is the link read. */
     fun shareInvite(inviteId: String) {
@@ -242,11 +278,20 @@ class AssistantViewModel(
     fun stop() = talk.stop()
 
     /** "Nova conversa". What is in the field stays: it was not sent. */
-    fun restart() = talk.restart()
+    fun restart() {
+        talk.restart()
+        forgetPhotoProblem()
+    }
 
-    private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null, choice: Chosen? = null) {
+    /** Another request was made: why the last photo did not come is no longer of now. */
+    private fun forgetPhotoProblem() {
+        own.value = own.value.copy(photo = own.value.photo.copy(problem = null))
+    }
+
+    private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null, choice: Chosen? = null, photo: Photo? = null) {
+        forgetPhotoProblem()
         val locale = if (Locale.getDefault().language == "pt") "pt-BR" else "en-US"
-        talk.ask(AssistantRequest(text, clientMessageId, locale, suggestionId, choice))
+        talk.ask(AssistantRequest(text, clientMessageId, locale, suggestionId, choice, photo))
     }
 }
 

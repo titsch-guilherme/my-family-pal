@@ -10,6 +10,7 @@ import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.InviteShareLinkDto
 import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.SignedUploads
 import com.myfamilypal.core.networking.stream
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
@@ -17,7 +18,9 @@ import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.Resolution
+import com.myfamilypal.feature.assistant.domain.SENT_PHOTO_TYPE
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -28,20 +31,28 @@ import javax.inject.Inject
 /** HTTP adapter of [AssistantGateway]: the api-agente service (`codigo/contratos/agent`, `/agent/v1`). */
 class HttpAssistantGateway(
     private val api: ApiClient,
+    private val uploads: SignedUploads,
     private val ids: IdGenerator = RandomUuidGenerator,
 ) : AssistantGateway {
-    @Inject constructor(api: ApiClient) : this(api, RandomUuidGenerator)
+    @Inject constructor(api: ApiClient, uploads: SignedUploads) : this(api, uploads, RandomUuidGenerator)
 
     override suspend fun start(): MfpResult<AssistantStart> = read("GetAssistantStart") { it.toAssistantStart() }
 
     override suspend fun conversation(conversationId: String): MfpResult<Conversation> =
         read("GetConversation", mapOf("conversationId" to conversationId)) { it.toConversation() }
 
-    override suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+    override suspend fun send(request: AssistantRequest, conversationId: String?, onAsked: () -> Unit, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+        val attachmentId = when (val sent = request.photo?.let { upload(it) }) {
+            null -> null
+            is MfpResult.Failure -> return sent
+            is MfpResult.Success -> sent.value
+        }
+        onAsked()
         val body = buildJsonObject {
             conversationId?.let { put("conversationId", it) }
             put("clientMessageId", request.clientMessageId)
-            put("text", request.text)
+            if (request.text.isNotEmpty()) put("text", request.text)
+            attachmentId?.let { put("attachmentId", it) }
             request.suggestionId?.let { put("suggestionId", it) }
             request.choice?.let {
                 putJsonObject("choice") {
@@ -55,6 +66,20 @@ class HttpAssistantGateway(
         return api.stream(ApiPaths.agentCommand(1, "SendMessage"), body, request.clientMessageId) { data ->
             answerEventOf(data)?.let { onEvent(it) }
         }
+    }
+
+    /** The photo goes straight to the store, where it stays only until it is read (ADR-0055). */
+    private suspend fun upload(photo: Photo): MfpResult<String> {
+        val body = buildJsonObject {
+            put("contentType", SENT_PHOTO_TYPE)
+            put("sizeBytes", photo.jpeg.size)
+        }
+        val place = parsed(api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "CreateAttachmentUpload"), body, ids.newId())) { it.text("attachmentId") to it.text("uploadUrl") }
+        val (attachmentId, url) = when (place) {
+            is MfpResult.Failure -> return place
+            is MfpResult.Success -> place.value
+        }
+        return uploads.put(url, SENT_PHOTO_TYPE, photo.jpeg).map { attachmentId }
     }
 
     override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {

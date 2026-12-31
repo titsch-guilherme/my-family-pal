@@ -30,6 +30,9 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
     }
 
     val asked = mutableListOf<Asked>()
+
+    /** Holds the photo on its way: what it completes with is the failure of the upload, or `null`. */
+    var upload: CompletableDeferred<MfpResult.Failure?>? = null
     val stopped = mutableListOf<Pair<String, String>>()
     var starts = 0
     var reads = 0
@@ -45,8 +48,10 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
         return stored
     }
 
-    override suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+    override suspend fun send(request: AssistantRequest, conversationId: String?, onAsked: () -> Unit, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
         val call = Asked(request, conversationId).also { asked += it }
+        if (request.photo != null) upload?.await()?.let { return it }
+        onAsked()
         for (event in call.line) onEvent(event)
         return call.end
     }

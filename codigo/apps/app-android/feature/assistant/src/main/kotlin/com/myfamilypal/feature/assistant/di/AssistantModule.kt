@@ -3,6 +3,8 @@ package com.myfamilypal.feature.assistant.di
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
+import com.myfamilypal.feature.assistant.adapters.outbound.DevicePhotoReducer
+import com.myfamilypal.feature.assistant.domain.ReducePhoto
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -13,6 +15,9 @@ import dagger.multibindings.IntoSet
 @InstallIn(SingletonComponent::class)
 object AssistantModule {
     // The outbound port is bound by :app (ADR-0051): simulated only in the mock variant, HTTP in dev and prod.
+
+    @Provides
+    fun provideReducePhoto(reducer: DevicePhotoReducer): ReducePhoto = reducer
 
     @Provides
     @IntoSet

@@ -78,6 +78,8 @@ data class AssistantActions(
     val open: (MfpRoute) -> Unit = {},
     val shareInvite: (inviteId: String) -> Unit = {},
     val dismissUnknownLink: () -> Unit = {},
+    val pickPhoto: (address: String) -> Unit = {},
+    val removePhoto: () -> Unit = {},
 )
 
 @Composable
@@ -92,7 +94,7 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
     val context = LocalContext.current
     LaunchedEffect(viewModel) { viewModel.shares.collect { context.share(it) } }
     val actions = remember(viewModel, navigator) {
-        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink)
+        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink, viewModel::pickPhoto, viewModel::removePhoto)
     }
     AssistantScreen(state, viewModel.text, actions)
 }
@@ -112,6 +114,15 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
     val adjust: () -> Unit = {
         isAdjusting = true
         field.requestFocus()
+    }
+    /** "Tirar foto" or "Escolher da galeria" is being chosen. */
+    var isChoosingPhoto by rememberSaveable { mutableStateOf(false) }
+    PhotoChooser(isChoosingPhoto, onClose = { isChoosingPhoto = false }, onPicked = actions.pickPhoto)
+    val pickPhoto = { isChoosingPhoto = true }.takeIf { state.takesPhotos && state.isFieldEnabled }
+    val photoProblem = when (state.photo.problem) {
+        PhotoProblem.NotAccepted -> stringResource(R.string.assistant_attachment_invalid)
+        PhotoProblem.Unreadable -> stringResource(R.string.assistant_photo_unreadable)
+        null -> null
     }
     BoxWithConstraints(modifier.fillMaxSize().background(MfpTheme.colors.bgApp)) {
         if (state.isInviteLinkUnknown) {
@@ -140,7 +151,7 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                 },
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                if (state.conversation.messages.isEmpty()) Greeting(state, side)
+                if (state.conversation.messages.isEmpty()) Greeting(state, side, photoProblem)
                 else ConversationView(
                     conversation = state.conversation,
                     contentPadding = PaddingValues(start = side, end = side, top = 8.dp, bottom = 24.dp),
@@ -151,6 +162,8 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                     onAdjust = adjust.takeIf { state.isFieldEnabled },
                     onOpen = actions.open,
                     onShareInvite = actions.shareInvite.takeIf { state.online },
+                    onPickPhoto = pickPhoto,
+                    photoProblem = photoProblem,
                     sharingInviteId = state.sharingInviteId,
                     banner = stateBanner(state),
                 )
@@ -162,13 +175,14 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                     isAdjusting = false
                 }),
                 isAdjusting = isAdjusting,
+                onPickPhoto = pickPhoto,
             )
         }
     }
 }
 
 @Composable
-private fun Greeting(state: AssistantUiState, side: Dp) {
+private fun Greeting(state: AssistantUiState, side: Dp, photoProblem: String?) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = side, end = side, top = 8.dp, bottom = 24.dp)) {
         stateBanner(state)?.let { banner -> Box(Modifier.padding(bottom = 16.dp)) { banner() } }
         // The greeting stays in the middle of what the banner leaves, and scrolls when that is less than its height.
@@ -177,6 +191,7 @@ private fun Greeting(state: AssistantUiState, side: Dp) {
             MfpEmptyState(stringResource(R.string.assistant_greeting), icon = SPARK, module = MfpModule.Assistente, heading = true)
         }
         Spacer(Modifier.weight(1f))
+        if (photoProblem != null) ProblemBubble(photoProblem)
     }
 }
 
@@ -195,10 +210,10 @@ private fun stateBanner(state: AssistantUiState): (@Composable () -> Unit)? {
 }
 
 @Composable
-private fun Field(state: AssistantUiState, text: String, field: FocusRequester, side: Dp, actions: AssistantActions, isAdjusting: Boolean) {
+private fun Field(state: AssistantUiState, text: String, field: FocusRequester, side: Dp, actions: AssistantActions, isAdjusting: Boolean, onPickPhoto: (() -> Unit)?) {
     val length = lengthOf(text)
     val name = state.actorName
-    val suggestions = if (state.conversation.messages.isEmpty() && text.isEmpty() && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
+    val suggestions = if (state.conversation.messages.isEmpty() && text.isEmpty() && state.photo.photo == null && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
     val label = stringResource(R.string.assistant_input_label)
     MfpComposer(
         value = text,
@@ -219,6 +234,11 @@ private fun Field(state: AssistantUiState, text: String, field: FocusRequester, 
                 }
             }
         },
+        leading = if (!state.takesPhotos) null else {
+            { MfpIconButton(CAMERA, stringResource(R.string.assistant_photo_attach), { onPickPhoto?.invoke() }, enabled = onPickPhoto != null) }
+        },
+        attachment = state.photo.photo?.let { photo -> { AttachedPhoto(photo, actions.removePhoto) } },
+        waiting = state.photo.isPreparing,
         focus = field,
         contentPadding = PaddingValues(horizontal = side),
     )

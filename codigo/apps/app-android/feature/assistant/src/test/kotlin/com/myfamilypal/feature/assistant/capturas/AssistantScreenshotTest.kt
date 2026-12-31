@@ -26,6 +26,7 @@ import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.SequentialIdGenerator
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
+import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
@@ -94,6 +95,7 @@ class AssistantScreenshotTest(private val v: Variante) {
             FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme")),
             MemberPreferencesStore(),
             CreatedFood(),
+            { ReducedPhoto.Unreadable },
             SequentialIdGenerator(),
             PrototypeConversations.byState[estado] ?: Conversation(),
         )

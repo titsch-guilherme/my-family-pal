@@ -55,7 +55,7 @@ data class MfpComposerLabels(val input: String, val placeholder: String, val sen
 /**
  * Message box of the assistant (Composer): suggestions, a field that grows up to 144 dp, and one button that sends or, while
  * an answer arrives ([responding]), stops it, with the field free for the next message. [onSend] receives the text without
- * the spaces around it, and is not called while there is nothing to send, over the limit or [enabled] is off.
+ * the spaces around it, empty only with an [attachment], and is not called while there is nothing to send, over the limit or [enabled] is off.
  */
 @Composable
 fun MfpComposer(
@@ -75,13 +75,19 @@ fun MfpComposer(
     overLimit: String? = null,
     /** Suggestion chips, in a row that scrolls to the edges of the screen. */
     suggestions: (@Composable () -> Unit)? = null,
+    /** Before the text, inside the bar: the button that adds something to the message. */
+    leading: (@Composable () -> Unit)? = null,
+    /** What goes with the message, over the bar. With it, the text may be empty. */
+    attachment: (@Composable () -> Unit)? = null,
+    /** Something of the message is still being prepared: it cannot go yet. */
+    waiting: Boolean = false,
     focus: FocusRequester = remember { FocusRequester() },
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
 ) {
     val c = MfpTheme.colors
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
-    val canSend = enabled && value.isNotBlank() && overLimit == null
+    val canSend = enabled && !waiting && (value.isNotBlank() || attachment != null) && overLimit == null
     val send = { if (canSend && !responding) onSend(value.trim()) }
     val small = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)
     val fieldStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 22.4.sp, color = if (enabled) c.textPrimary else c.textDisabled)
@@ -89,6 +95,7 @@ fun MfpComposer(
         if (suggestions != null) {
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(contentPadding).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { suggestions() }
         }
+        if (attachment != null) Box(Modifier.padding(contentPadding)) { attachment() }
         val bar = RoundedCornerShape(26.dp)
         Row(
             Modifier.padding(contentPadding).fillMaxWidth().heightIn(min = 54.dp)
@@ -99,6 +106,7 @@ fun MfpComposer(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
+            leading?.invoke()
             BasicTextField(
                 value = value,
                 onValueChange = onValueChange,

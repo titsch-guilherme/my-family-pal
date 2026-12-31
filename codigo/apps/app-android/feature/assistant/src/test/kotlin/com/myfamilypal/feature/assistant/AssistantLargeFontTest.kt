@@ -56,7 +56,7 @@ class AssistantLargeFontTest {
     fun `(RNF-USAB-005) nos cartões, nenhum texto é cortado e os botões cabem na largura`() {
         val shown = mutableStateOf("reforcada")
         compose.setContent {
-            MfpTheme { key(shown.value) { ConversationView(PrototypeConversations.byState.getValue(shown.value), PaddingValues(16.dp), {}, { _, _ -> }, { _, _ -> }, {}, {}, {}, null) } }
+            MfpTheme { key(shown.value) { ConversationView(PrototypeConversations.byState.getValue(shown.value), PaddingValues(16.dp), {}, { _, _ -> }, { _, _ -> }, {}, {}, {}, onPickPhoto = {}, photoProblem = null, banner = null) } }
         }
         for (state in listOf("reforcada", "lote", "refeicao-marcas", "refeicao-dependente", "plano", "escolha") + PrototypeViews.byState.keys) {
             shown.value = state

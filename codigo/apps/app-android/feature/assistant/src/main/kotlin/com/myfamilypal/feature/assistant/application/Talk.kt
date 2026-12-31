@@ -29,6 +29,9 @@ class Talk(
 ) {
     private class Call(val request: AssistantRequest, val conversationId: String?) {
         var job: Job? = null
+
+        /** Only the photo is on its way: the service has not heard of the request. */
+        var isUploading = request.photo != null
     }
 
     private val state = MutableStateFlow(initial)
@@ -45,13 +48,13 @@ class Talk(
         if (state.value.isBusy) return
         val call = Call(request, state.value.conversationId)
         live = call
-        state.value = state.value.asked(request.clientMessageId, request.text, request.choice)
+        state.value = state.value.asked(request.clientMessageId, request.text, request.choice, request.photo)
         call.job = scope.launch { listen(call) }
     }
 
     private suspend fun listen(call: Call) {
         var answered = false
-        val result = gateway.send(call.request, call.conversationId) { event ->
+        val result = gateway.send(call.request, call.conversationId, onAsked = { call.isUploading = false }) { event ->
             if (stopping === call && event is AnswerEvent.Started) stopLate(call, event)
             if (live === call) {
                 answered = true
@@ -86,6 +89,12 @@ class Talk(
     fun stop() {
         val now = state.value
         if (!now.isAnswering) return
+        // Nothing was asked yet: the message stays, to be sent again.
+        live?.takeIf { it.isUploading }?.let {
+            hangUp()
+            state.value = now.notSent(it.request.clientMessageId)
+            return
+        }
         val answer = now.answerInProgress
         if (answer != null) hangUp() else {
             stopping = live

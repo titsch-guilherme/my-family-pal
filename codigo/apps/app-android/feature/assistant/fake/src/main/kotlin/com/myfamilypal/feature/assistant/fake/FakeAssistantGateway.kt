@@ -32,12 +32,13 @@ class FakeAssistantGateway(
     override suspend fun conversation(conversationId: String): MfpResult<Conversation> =
         stored[conversationId]?.let { MfpResult.Success(it) } ?: MfpResult.Failure(MfpError.NotFound("conversation-not-found"))
 
-    override suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+    override suspend fun send(request: AssistantRequest, conversationId: String?, onAsked: () -> Unit, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+        onAsked()
         val number = ++answers
         val id = conversationId ?: "conv-local-$number"
         val messageId = "answer-$number"
         val before = stored[id]?.messages.orEmpty()
-        val question = Message(request.clientMessageId, Role.User, MessageState.Complete, listOf(MessagePart.Text(request.text)))
+        val question = Message(request.clientMessageId, Role.User, MessageState.Complete, listOfNotNull(MessagePart.Attachment.takeIf { request.photo != null }, MessagePart.Text(request.text)))
         fun keep(text: String, state: MessageState) {
             stored[id] = Conversation(id, before + question + Message(messageId, Role.Assistant, state, listOf(MessagePart.Text(text))))
         }

@@ -107,6 +107,12 @@ sealed interface MessagePart {
     /** A button for what only the person does: nothing leaves the device before the touch (RF-IA-CONVERSA-010). */
     data class ShareInvite(val inviteId: String) : MessagePart
 
+    /** A photo went with the request. The service reads it once and deletes it: only this mark stays (RF-IA-CONVERSA-014). */
+    data object Attachment : MessagePart
+
+    /** Asks for a photo, by the same way of the button of the field (RF-IA-RECEITA-001). */
+    data object PickPhoto : MessagePart
+
     /** Opens the reader of barcodes; the code read is the next request (RF-IA-CONVERSA-010). */
     data object OpenScanner : MessagePart
 
@@ -173,7 +179,11 @@ data class Message(
     val refuses: String? = null,
     /** This request was a touch on a button: sent again, it still is. */
     val choice: Chosen? = null,
+    /** The photo of this request, while this screen is open: what is shown, and what is sent again. */
+    val photo: Photo? = null,
 ) {
+    val hasPhoto: Boolean get() = MessagePart.Attachment in parts
+
     val text: String get() = parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
 
     /** The proposal that was not saved, there for another touch: the notice of the same message says so (ADR-0054). */
@@ -218,12 +228,17 @@ data class Conversation(
     fun requestOf(answer: Message): Message? =
         messages.takeWhile { it.messageId != answer.messageId }.lastOrNull { it.role == Role.User }
 
+    /** What [message] says, or answers, when it can be asked again. A photo sent from elsewhere is not here, nor on the service. */
+    fun toAskAgain(message: Message): Message? =
+        (if (message.role == Role.User) message else requestOf(message))?.takeIf { it.text.isNotBlank() || it.photo != null }
+
     /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
-    fun asked(clientMessageId: String, text: String, choice: Chosen? = null): Conversation {
+    fun asked(clientMessageId: String, text: String, choice: Chosen? = null, photo: Photo? = null): Conversation {
         // Another request takes the place of a change still to be confirmed.
         val others = (if (choice == null) this else chosen(choice)).withCards(CardState.Superseded).messages.filter { it.messageId != clientMessageId && it.refuses != clientMessageId }
-        val request = Message(clientMessageId, Role.User, MessageState.Complete, listOf(MessagePart.Text(text)), choice = choice)
-        return copy(messages = withoutFailedAttempt(others, text) + request, activity = THINKING)
+        val parts = listOfNotNull(MessagePart.Attachment.takeIf { photo != null }, MessagePart.Text(text).takeIf { text.isNotEmpty() })
+        val request = Message(clientMessageId, Role.User, MessageState.Complete, parts, choice = choice, photo = photo)
+        return copy(messages = (if (photo != null) others else withoutFailedAttempt(others, text)) + request, activity = THINKING)
     }
 
     private fun chosen(choice: Chosen): Conversation = changeParts { part ->
@@ -291,7 +306,23 @@ data class Conversation(
         if (stored.messages.any { it.state == MessageState.Streaming }) return this
         val refused = messages.mapNotNull { it.refuses }.toSet()
         val onlyHere = messages.filter { it.state == MessageState.NotSent || it.refuses != null || it.messageId in refused }
-        return stored.copy(messages = stored.messages + onlyHere)
+        return stored.copy(messages = stored.messages.withPhotos(messages - onlyHere.toSet()) + onlyHere)
+    }
+
+    /**
+     * The service has no photo to give, and its own ids for the requests: the photos still here go back by the answer that
+     * follows them. An answer cut before it had an id can only be the last one, and one this screen did not know.
+     */
+    private fun List<Message>.withPhotos(shown: List<Message>): List<Message> {
+        val photos = shown.zipWithNext().mapNotNull { (request, answer) -> request.photo?.let { answer.messageId to it } }.toMap()
+        if (photos.isEmpty()) return this
+        val known = shown.map { it.messageId }.toSet()
+        val cutPhoto = shown.lastOrNull { it.role == Role.User }?.let { photos[cutId(it.messageId)] }
+        return mapIndexed { index, message ->
+            val answer = getOrNull(index + 1)
+            if (!message.hasPhoto || answer == null) return@mapIndexed message
+            message.copy(photo = photos[answer.messageId] ?: cutPhoto.takeIf { index + 2 == size && answer.messageId !in known })
+        }
     }
 
     fun received(event: AnswerEvent): Conversation = when (event) {

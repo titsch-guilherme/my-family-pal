@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Where the camera of the device writes the photo of a request (RF-IA-CONVERSA-014, ADR-0055): deleted once read. -->
+        <provider
+            android:name=".adapters.outbound.PhotoFileProvider"
+            android:authorities="${applicationId}.assistant.photos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/assistant_photo_paths" />
+        </provider>
+    </application>
+</manifest>

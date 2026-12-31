@@ -31,8 +31,14 @@ import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.SequentialIdGenerator
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
+import com.myfamilypal.feature.assistant.adapters.inbound.LocalPhotoSource
+import com.myfamilypal.feature.assistant.adapters.inbound.PhotoSource
+import com.myfamilypal.feature.assistant.adapters.inbound.PhotoWays
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Photo
+import com.myfamilypal.feature.assistant.domain.ReducePhoto
+import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import org.robolectric.shadows.ShadowLooper
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
@@ -45,6 +51,7 @@ class AssistantHarness(
     online: Boolean = true,
     preferences: MemberPreferencesStore = MemberPreferencesStore(),
     val createdFood: CreatedFood = CreatedFood(),
+    reducePhoto: ReducePhoto = ReducePhoto { ReducedPhoto.Ready(Photo(it.toByteArray())) },
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -54,6 +61,7 @@ class AssistantHarness(
         FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme Castro")),
         preferences,
         createdFood,
+        reducePhoto,
         SequentialIdGenerator("r"),
         initial,
     )
@@ -64,9 +72,18 @@ class AssistantHarness(
         override fun back() = Unit
     }
 
+    /** The next photo of the camera or of the gallery. The address says which one gave it. */
+    private val photos = PhotoSource { onLeave, onPicked ->
+        fun from(way: String): () -> Unit = {
+            onLeave()
+            onPicked(way)
+        }
+        PhotoWays(from("camera"), from("galeria"))
+    }
+
     init {
         compose.setContent {
-            CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { AssistantRoute(viewModel) } }
+            CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalPhotoSource provides photos) { MfpTheme { AssistantRoute(viewModel) } }
         }
         settle()
     }

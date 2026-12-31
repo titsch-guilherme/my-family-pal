@@ -7,6 +7,7 @@ import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.contracts.MfpHeaders
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.SignedUploads
 import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.assistant.adapters.outbound.HttpAssistantGateway
@@ -22,6 +23,7 @@ import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
+import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
@@ -49,6 +51,8 @@ import kotlin.test.assertTrue
 /** The HTTP adapter against the contracts of `codigo/contratos/agent` and the recorded answers of the example data. */
 class HttpAssistantGatewayTest {
     private val requests = mutableListOf<HttpRequestData>()
+    private val uploads = mutableListOf<HttpRequestData>()
+    private var uploadStatus = HttpStatusCode.OK
 
     private fun gateway(body: String, status: HttpStatusCode = HttpStatusCode.OK, type: String = "application/json") = HttpAssistantGateway(
         ApiClient(
@@ -61,6 +65,10 @@ class HttpAssistantGatewayTest {
                 },
             ),
         ),
+        SignedUploads(MockEngine { request ->
+            uploads += request
+            respond("", uploadStatus)
+        }),
     )
 
     private fun examples(query: String): JsonArray {
@@ -223,5 +231,33 @@ class HttpAssistantGatewayTest {
         val (result, heard) = hear("""{"type":"message.started","conversationId":"c1","messageId":"a1"}""", """{"type":"text.delta"}""")
         assertIs<MfpResult.Failure>(result)
         assertEquals(1, heard.size)
+    }
+
+    private val place = """{"attachmentId":"at-1","uploadUrl":"https://store.example/at-1?sig=abc","expiresAt":"2026-01-01T00:00:00Z"}"""
+    private val HttpRequestData.json get() = Json.parseToJsonElement((body as OutgoingContent.ByteArrayContent).bytes().decodeToString()).jsonObject
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) the photo goes straight to the store, with nothing of the person, and the request says which it is`() = runTest {
+        var asked = 0
+        gateway(place).send(AssistantRequest("", "r1", "pt-BR", photo = Photo(byteArrayOf(1, 2, 3))), "c1", onAsked = { asked = requests.size }) {}
+        val upload = uploads.single()
+        assertEquals("PUT https://store.example/at-1?sig=abc", "${upload.method.value} ${upload.url}")
+        assertEquals("image/jpeg" to 3L, upload.body.contentType.toString() to upload.body.contentLength)
+        assertEquals(emptySet(), upload.headers.names().filter { it.startsWith("X-", ignoreCase = true) || it == HttpHeaders.Authorization }.toSet())
+        val (ask, send) = requests
+        assertEquals(emptyList(), ContractSchemas.commandErrors("agent", "CreateAttachmentUpload", ask.json))
+        assertEquals(emptyList(), ContractSchemas.commandErrors("agent", "SendMessage", send.json))
+        assertEquals("at-1", send.json.getValue("attachmentId").jsonPrimitive.content)
+        assertEquals(false, "text" in send.json)
+        assertEquals(1, asked)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) a photo that did not go up - nothing is asked`() = runTest {
+        uploadStatus = HttpStatusCode.Forbidden
+        var asked = false
+        val result = gateway(place).send(AssistantRequest("oi", "r1", "pt-BR", photo = Photo(byteArrayOf(1))), null, onAsked = { asked = true }) {}
+        assertIs<MfpResult.Failure>(result)
+        assertEquals(1 to false, requests.size to asked)
     }
 }
