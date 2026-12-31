@@ -1,4 +1,4 @@
-import type { Weekday } from './dates.ts';
+import type { MonthWeek, Weekday } from './dates.ts';
 
 // Documents of the tasks part of servico-tarefas-e-calendario (ADR-0086, ADR-0087). What is stored is the series and what
 // somebody did with an occurrence; the days in between are calculated on every read.
@@ -18,7 +18,8 @@ interface ScheduledBase {
 export type ScheduledRecurrence =
   | (ScheduledBase & { readonly frequency: 'daily' | 'yearly' })
   | (ScheduledBase & { readonly frequency: 'weekly'; readonly weekdays: ReadonlyArray<Weekday> })
-  | (ScheduledBase & { readonly frequency: 'monthly'; readonly monthDay: number });
+  | (ScheduledBase & { readonly frequency: 'monthly'; readonly monthDay: number })
+  | (ScheduledBase & { readonly frequency: 'monthly'; readonly week: MonthWeek; readonly weekday: Weekday });
 
 export interface Delay {
   readonly unit: 'day' | 'week' | 'month' | 'year';
