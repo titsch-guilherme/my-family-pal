@@ -151,6 +151,24 @@ class FoodRotationMockedTest {
     }
 
     @Test
+    fun `(DIV-2477) Girar com Cadastrar aberto em Adicionar alimento - the window stays`() {
+        openAdd()
+        tap("Cadastrar")
+        see("Novo alimento")
+        turn()
+        see("Novo alimento")
+    }
+
+    @Test
+    fun `(DIV-2477) Girar com as ações de um item do Diário abertas - the window stays`() {
+        openDiary()
+        app.onAllNodes(hasText("Pão italiano")).onFirst().performScrollTo().performClick()
+        see("Remover")
+        turn()
+        see("Remover")
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-006) Girar com Comi o planejado aberto - the sheet stays with the quantity typed`() = keepsPlanned(::turn)
 
     @Test
