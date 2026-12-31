@@ -3,7 +3,7 @@ id: UA-ALI-CARDAPIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 ---
 
 # uso-via-assistente — cardapio-semanal
@@ -24,3 +24,9 @@ As ferramentas do cardápio já existem no catálogo do módulo 04, geradas dos 
 | RF-ALI-CARDAPIO-018 | Nada a pedir: a animação é só da tela. A conversa segue com o andamento que o assistente já mostra. |
 | RF-ALI-CARDAPIO-019 | "Limpa o sábado do cardápio": uma ferramenta nova (`clear_menu_day`), que diz o dia e quantas refeições saem e pede a confirmação antes. |
 | RF-ALI-CARDAPIO-020 | "Descarta o cardápio desta semana": uma ferramenta nova (`discard_weekly_menu`), sempre com confirmação, porque não dá para desfazer. |
+
+## Proposta de 2026-12-31
+
+| Requisito | Pelo assistente |
+|---|---|
+| RF-ALI-CARDAPIO-021 | "No almoço de sábado põe arroz, feijão e frango grelhado": o assistente procura cada item (`search_foods`, `search_recipes`) e usa `update_menu_meal` com a lista de itens. "Tira o arroz do almoço de sábado" e "junta uma salada" usam a mesma ferramenta, que recebe a refeição como ela deve ficar. `generate_weekly_menu` aceita a lista de itens nas escolhas da pessoa. O cartão de confirmação mostra todos os itens e o aviso de restrição de quem come. `log_planned_meal` registra a refeição inteira, ou só os itens que a pessoa disser. Nenhuma ferramenta nova. |

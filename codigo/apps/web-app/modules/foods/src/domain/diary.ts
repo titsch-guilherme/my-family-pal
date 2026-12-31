@@ -234,6 +234,17 @@ export interface LogItem {
   readonly ingredientAmounts?: readonly IngredientAmount[];
 }
 
+/** UpdateDiaryEntry: only what changes. `quick` and `quickName` are of quick calories alone (RN-ALI-DIARIO-023). */
+export interface DiaryChanges {
+  readonly meal?: Meal;
+  readonly measureId?: string;
+  readonly quantity?: number;
+  readonly ingredientAmounts?: readonly IngredientAmount[];
+  readonly quick?: Partial<Macros>;
+  /** Null goes back to the default description. */
+  readonly quickName?: string | null;
+}
+
 /** SetMemberMacroTargets `targets`: grams are stored; percent is only the editing mode (RN-ALI-MACRO-011). */
 export interface TargetsInput {
   readonly mode: 'grams' | 'percent';

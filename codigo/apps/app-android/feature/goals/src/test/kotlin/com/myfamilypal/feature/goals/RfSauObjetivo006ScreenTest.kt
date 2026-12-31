@@ -35,6 +35,12 @@ class RfSauObjetivo006ScreenTest {
         app.tap("Excluir")
         assertTrue(app.state.goals.none { it.id == "g-waist" })
         assertTrue(app.state.entries.none { it.id == "e-waist-start" })
+        // The goal's screen closed: the one the person goes back to says it, once.
+        assertEquals(1, app.backs)
+        app.goals()
+        app.sees("Objetivo excluído.")
+        app.measures()
+        app.doesNotSee("Objetivo excluído.")
     }
 
     @Test
@@ -63,5 +69,17 @@ class RfSauObjetivo006ScreenTest {
         compose.waitForIdle()
         app.doesNotSee("Excluir “Chegar a 78 kg”?")
         assertEquals(GoalStatus.Active, app.state.goals.single { it.id == "g-weight" }.status)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) C01 Objetivo sem registros além do inicial - deleted from the list, the list says it`() {
+        val app = HealthScreens(compose, World { entries.removeAll { it.metric == FakeState.WAIST && it.id != "e-waist-start" } })
+        app.goals()
+        app.control("Reduzir a cintura para 86 cm").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.CustomActions].first().action()
+        app.settle()
+        app.tap("Excluir")
+        app.tap("Excluir")
+        assertTrue(app.state.goals.none { it.id == "g-waist" })
+        app.sees("Objetivo excluído.")
     }
 }

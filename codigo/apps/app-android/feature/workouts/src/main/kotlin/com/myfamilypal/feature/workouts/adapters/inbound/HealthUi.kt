@@ -401,6 +401,8 @@ internal fun HealthFrame(
     scrim: Boolean = false,
     /** TreinosPlano: the snackbar sits above the dock instead of over it (copiado, removido). */
     snackbarAboveDock: Boolean = false,
+    /** false: the content has its own "Voltar", when there is no height for the title ([ExerciseLibraryRoute]). */
+    titled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -409,7 +411,7 @@ internal fun HealthFrame(
         modifier = Modifier.fillMaxSize(),
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
-            Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
+            if (titled) Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
                 MfpTopBar(
                     title = title,
                     overline = overline,
