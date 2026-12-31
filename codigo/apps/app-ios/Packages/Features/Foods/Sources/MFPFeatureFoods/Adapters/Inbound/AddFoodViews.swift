@@ -55,11 +55,11 @@ struct AddFoodView: View {
         }
         .mfpDialog(isPresented: $discardOpen) {
             // A plain question with "Descartar" filled (prototype AdicionarAlimento `descartar`).
-            MfpDialog(T.addFoodDiscardTitle(String(chosenCount)), actions: [
+            MfpDialog(DiaryFmt.discardTitle(chosenCount), actions: [
                 MfpDialogAction(T.addFoodKeepChoosing) { discardOpen = false },
                 MfpDialogAction(T.addFoodDiscard, variant: .primary) { discardOpen = false; onBack() },
             ], onDismiss: { discardOpen = false }) {
-                MfpDialogBody(T.addFoodDiscardBody(Fmt.joinNames(s?.chosen.map(\.name) ?? [])))
+                MfpDialogBody(DiaryFmt.discardBody(s?.chosen.map(\.name) ?? []))
             }
         }
         .task { await model.load() }
@@ -95,7 +95,7 @@ struct AddFoodView: View {
             if case .typing = scan {
                 FoodsDock(title: T.addFoodSearch, busy: model.busy) { Task { await model.searchTyped() } }
             } else if scan == nil, chosenCount > 0, let s {
-                FoodsDock(title: T.addFoodLogCount(String(chosenCount)), busy: model.busy) { Task { await model.log(s.chosen) } }
+                FoodsDock(title: DiaryFmt.logChosen(chosenCount), busy: model.busy) { Task { await model.log(s.chosen) } }
             }
         }
         .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : nil) { sheet($0) }
@@ -248,7 +248,7 @@ private struct AddFoodContent: View {
                     }
                 }
                 // The summary under the list, 4 pt further than the rows' gap (prototype AdicionarAlimento `escolhidos`).
-                Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
+                Note(DiaryFmt.chosenSummary(s.chosen.count, kcal: s.chosen.reduce(0) { $0 + $1.values.kcal }))
                     .padding(.top, MfpSpace.s1)
             } else {
                 let recent = s.tab == .recent
