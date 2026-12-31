@@ -76,12 +76,16 @@ enum T {
     static var addFoodChooseOne: String { pick("Escolher", "Select") }
     static func addFoodUnchoose(_ name: String) -> String { pick("Tirar \(name) dos escolhidos", "Remove \(name) from selected") }
     static func addFoodChosenSummary(_ count: String, _ kcal: String) -> String { pick("Escolhidos: \(count) itens · \(kcal) kcal. Quantidade e medida de cada um podem ser ajustadas antes de registrar.", "Selected: \(count) items · \(kcal) kcal. You can adjust each one's amount and measure before logging.") }
+    static func addFoodChosenSummaryOne(_ kcal: String) -> String { pick("Escolhido: 1 item · \(kcal) kcal. A quantidade e a medida podem ser ajustadas antes de registrar.", "Selected: 1 item · \(kcal) kcal. You can adjust its amount and measure before logging.") }
     static func addFoodDiscardTitle(_ count: String) -> String { pick("Descartar \(count) itens escolhidos?", "Discard \(count) selected items?") }
+    static var addFoodDiscardTitleOne: String { pick("Descartar 1 item escolhido?", "Discard 1 selected item?") }
     static func addFoodDiscardBody(_ names: String) -> String { pick("\(names) ainda não foram registrados.", "\(names) have not been logged yet.") }
+    static func addFoodDiscardBodyOne(_ name: String) -> String { pick("\(name) ainda não foi registrado.", "\(name) has not been logged yet.") }
     static var addFoodKeepChoosing: String { pick("Continuar escolhendo", "Keep selecting") }
     static var addFoodDiscard: String { pick("Descartar", "Discard") }
     static func addFoodOverline(_ meal: String) -> String { pick("Diário · \(meal)", "Diary · \(meal)") }
     static func addFoodLogCount(_ count: String) -> String { pick("Registrar \(count) itens", "Log \(count) items") }
+    static var addFoodLogCountOne: String { pick("Registrar 1 item", "Log 1 item") }
     static func addFoodLoggedCount(_ count: String, _ meal: String) -> String { pick("\(count) itens registrados no \(meal).", "\(count) items logged to \(meal).") }
     static var addFoodViewDiary: String { pick("Ver diário", "View diary") }
     static var addFoodCreateWhat: String { pick("Cadastrar o quê?", "What do you want to create?") }
@@ -95,6 +99,9 @@ enum T {
     static var addFoodHowMuch: String { pick("Quanto?", "How much?") }
     static func addFoodRecipeSubtitle(_ count: String, _ allergen: String, _ restriction: String, _ member: String) -> String { pick("Receita da família · rende \(count) porções · contém \(allergen): atenção à \(restriction) de \(member)", "Family recipe · makes \(count) servings · contains \(allergen): mind \(member)'s \(restriction)") }
     static func addFoodRestrictionConfirm(_ name: String, _ allergen: String) -> String { pick("\(name) está marcado com \(allergen). O aviso não impede: registrar mesmo assim?", "\(name) is marked as containing \(allergen). The warning doesn't stop you: log it anyway?") }
+    static func addFoodRestrictionListTitle(_ count: String) -> String { pick("Atenção a \(count) itens", "Check \(count) items") }
+    static var addFoodRestrictionListTitleOne: String { pick("Atenção a 1 item", "Check 1 item") }
+    static func addFoodRestrictionListConfirm(_ total: String) -> String { pick("O aviso não impede: registrar os \(total) itens mesmo assim?", "The warning doesn't stop you: log the \(total) items anyway?") }
     static var addFoodScanTitle: String { pick("Ler código de barras", "Scan barcode") }
     static var addFoodScanHint: String { pick("Aponte para o código de barras", "Point at the barcode") }
     static var addFoodFlashlight: String { pick("Lanterna", "Flashlight") }
@@ -217,6 +224,7 @@ enum T {
     static var diaryCopyHint: String { pick("Escolha o dia e a refeição de origem. Os itens são somados aos que já existem.", "Choose the source day and meal. The items are added to the ones already there.") }
     static var diaryPickAnotherDate: String { pick("Escolher outra data", "Choose another date") }
     static func diaryCopiedCount(_ count: String, _ meal: String) -> String { pick("\(count) itens copiados para o \(meal).", "\(count) items copied to \(meal).") }
+    static func diaryCopiedCountOne(_ meal: String) -> String { pick("1 item copiado para o \(meal).", "1 item copied to \(meal).") }
     static var diaryEstimated: String { pick("Estimado", "Estimated") }
     static var diaryPlannedBanner: String { pick("Planejado no cardápio. Consumo estimado se seguir o planejado.", "Planned on the menu. Estimated intake if you follow the plan.") }
     static var diaryNoMenuForDay: String { pick("Ainda não há cardápio para este dia.", "There's no menu for this day yet.") }

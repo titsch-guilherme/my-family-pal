@@ -741,7 +741,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         try check()
         guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
         return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens,
-                         ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible))
+                         notForDiets: r.notForDiets, ingredients: FakeDishes.ingredients(of: r.recipeId, servings: r.servings, flexible: !state.nothingFlexible))
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {

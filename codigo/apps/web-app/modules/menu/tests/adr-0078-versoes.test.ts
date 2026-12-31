@@ -6,7 +6,7 @@ import { createHttpMenuGateway } from '../src/adapters/outbound/http-menu-gatewa
 
 const versions = [{ aggregateId: 'menu/c-1', version: 2 }];
 const answering = (body: object): HttpClient => ({ request: async <T>() => ({ status: 200, headers: new Headers(), data: body as T, correlationId: 'c' }) });
-const recorded = (http: HttpClient) => readYourWritesOf(http).readMany(() => true, async (pending) => pending);
+const recorded = (http: HttpClient) => readYourWritesOf(http, 'nutrition').readMany(() => true, async (pending) => pending);
 
 describe('[RF-APP-DADOS-006] ADR-0078 nos comandos do módulo menu no web', () => {
   it('[RF-APP-DADOS-006] guarda no cliente da API a versão que o comando devolveu', async () => {

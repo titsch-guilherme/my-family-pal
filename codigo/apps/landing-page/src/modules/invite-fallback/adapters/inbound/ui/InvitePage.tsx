@@ -1,12 +1,12 @@
 import { Avatar, Banner, BrandLogo, Button, EmptyState, ProgressBar, StoreBadge, avatarToneFor } from '@mfp/ui';
-import { legalHref, localizePath, type SiteLocale } from '@mfp/web-navigation';
+import { legalHref, localizePath } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import type { InvitePreviewResult } from '../../../application/get-invite-preview.ts';
 import { detectInvitePlatform, planInvite, type InvitePlatform } from '../../../domain/invite-plan.ts';
 import { parseInviteToken, type InviteToken } from '../../../domain/invite-token.ts';
-import { useInviteFallback } from '../../../di/invite-context.tsx';
+import { useInviteFallback, useInviteLocale } from '../../../di/invite-context.tsx';
 import { webAcceptPath } from './store-links.ts';
 import { INVITE_TEXTS, type InviteTexts } from './texts.ts';
 
@@ -19,21 +19,22 @@ type ViewState = { readonly state: 'loading' } | InvitePreviewResult;
  */
 export function InvitePage() {
   const { token: rawToken } = useParams();
-  const { getPreview, storeListings, resolveLocale } = useInviteFallback();
+  const { getPreview, storeListings } = useInviteFallback();
   const telemetry = useTelemetry();
   const [view, setView] = useState<ViewState>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const [locale, setLocale] = useState<SiteLocale>('en-US');
+  const locale = useInviteLocale();
   const [platform, setPlatform] = useState<InvitePlatform>('other');
   const token = parseInviteToken(rawToken);
   const t = INVITE_TEXTS[locale];
 
   useEffect(() => {
-    const chosen = resolveLocale();
-    setLocale(chosen);
     setPlatform(detectInvitePlatform(globalThis.navigator?.userAgent));
-    document.documentElement.lang = chosen;
-  }, [resolveLocale]);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   useEffect(() => {
     const controller = new AbortController();

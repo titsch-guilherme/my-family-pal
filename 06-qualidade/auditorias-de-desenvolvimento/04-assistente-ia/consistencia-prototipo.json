@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "13b3ae331",
-  "base": "origin/main",
-  "gerado_em": "2026-12-24T12:52:11",
+  "sha": "256601a802",
+  "base": "bed130e13645240258f9ac7627688060c8af8f1c",
+  "gerado_em": "2026-12-25T03:39:03",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Assistente": {
-      "hash": "d1d49c22e9f5b604",
+      "hash": "afb94092ac12c430",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -70,14 +70,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "microfone-negado": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "ConexaoMcp": {
       "hash": "1c5cb5f06d829b4f",
@@ -148,66 +141,13 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "Assistente": {
-      "rfs": [
-        "RF-IA-TREINO-001",
-        "RF-IA-TREINO-002",
-        "RF-IA-TREINO-003",
-        "RF-IA-TREINO-004",
-        "RF-IA-TREINO-005",
-        "RF-IA-TREINO-006",
-        "RF-IA-TREINO-007",
-        "RF-IA-TREINO-008",
-        "RF-IA-CARDAPIO-001",
-        "RF-IA-LIMITES-001",
-        "RF-IA-LIMITES-004",
-        "RF-IA-LIMITES-005",
-        "RF-IA-LIMITES-010",
-        "RF-IA-LIMITES-011",
-        "RF-IA-LIMITES-013",
-        "RF-IA-LIMITES-014",
-        "RF-IA-LIMITES-015",
-        "RF-IA-CONVERSA-001",
-        "RF-IA-CONVERSA-004",
-        "RF-IA-CONVERSA-005",
-        "RF-IA-CONVERSA-006",
-        "RF-IA-CONVERSA-008",
-        "RF-IA-CONVERSA-009",
-        "RF-IA-CONVERSA-010",
-        "RF-IA-CONVERSA-011",
-        "RF-IA-CONVERSA-012",
-        "RF-IA-CONVERSA-013",
-        "RF-IA-CONVERSA-014",
-        "RF-IA-CONVERSA-015",
-        "RF-IA-CONVERSA-016",
-        "RF-IA-CONVERSA-017",
-        "RF-IA-CONVERSA-018",
-        "RF-IA-PLANOS-001",
-        "RF-IA-RECEITA-001",
-        "RF-IA-REGISTRO-001"
-      ],
-      "capacidades": [
-        "acompanhamento-de-treino",
-        "cardapio-por-pedido",
-        "confirmacoes-e-limites",
-        "conversacao",
-        "planos-de-treino",
-        "receita-por-foto-ou-texto",
-        "registro-alimentar"
-      ],
-      "telas_sem_mudanca": [
-        "AcoesDoAssistente",
-        "HistoricoConversas"
-      ]
-    }
-  },
+  "escopo": {},
   "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 4,
     "celulas": 476,
-    "telas_mudadas": 1,
+    "telas_mudadas": 0,
     "bloqueios": 0,
     "conferir": 0,
     "aceitos": 0

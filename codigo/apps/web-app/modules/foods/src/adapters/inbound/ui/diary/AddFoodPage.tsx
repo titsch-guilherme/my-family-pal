@@ -39,6 +39,7 @@ import { allergenName, amount, restrictionName, categoryName, grams, joinNames, 
 import { barcodeLink } from '../BarcodePage.tsx';
 import { BarcodeIcon, BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
+import { useFoodFormsOver } from '../food-draft.ts';
 import { errorCode, searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { baseAmountText, kcal, mealName, measureLabel, quantityText } from './diary-format.ts';
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
@@ -175,6 +176,7 @@ const macrosOf = (m: Macros, fiber?: number): FoodItemMacro[] => [
 ];
 
 export function AddFoodPage() {
+  useFoodFormsOver();
   const params = useDiaryParams();
   const { context, memberId, date, meal: initialMeal } = params;
   const navigate = useNavigate();

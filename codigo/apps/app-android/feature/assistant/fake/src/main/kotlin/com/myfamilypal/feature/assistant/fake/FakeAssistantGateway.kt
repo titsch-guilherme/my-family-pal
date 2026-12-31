@@ -1,16 +1,64 @@
 package com.myfamilypal.feature.assistant.fake
 
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.assistant.domain.AssistantMessage
+import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
+import com.myfamilypal.feature.assistant.domain.AssistantRequest
+import com.myfamilypal.feature.assistant.domain.AssistantStart
+import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Message
+import com.myfamilypal.feature.assistant.domain.MessagePart
+import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.Role
+import kotlinx.coroutines.delay
 
-/** Adaptador em memória da variante `mock` e dos testes (ADR-0051). Em dev e prod a porta é ligada pelo :app. */
-class FakeAssistantGateway : AssistantGateway {
-    override suspend fun list(): MfpResult<List<AssistantMessage>> = MfpResult.Success(sample)
+/**
+ * The assistant of the mock variant, the captures and the tests (ADR-0051), without a model: it answers any request with a
+ * recorded text, arriving in parts. In dev and prod the port is bound by :app to the service.
+ */
+class FakeAssistantGateway(
+    private val start: AssistantStart = PrototypeConversations.start("inicio"),
+    private val stepMs: Long = 180,
+) : AssistantGateway {
+    private val stored = PrototypeConversations.byState.values.mapNotNull { talk -> talk.conversationId?.let { it to talk } }.toMap().toMutableMap()
+    private var answers = 0
+
+    override suspend fun start(): MfpResult<AssistantStart> = MfpResult.Success(start)
+
+    override suspend fun conversation(conversationId: String): MfpResult<Conversation> =
+        stored[conversationId]?.let { MfpResult.Success(it) } ?: MfpResult.Failure(MfpError.NotFound("conversation-not-found"))
+
+    override suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+        val number = ++answers
+        val id = conversationId ?: "conv-local-$number"
+        val messageId = "answer-$number"
+        val before = stored[id]?.messages.orEmpty()
+        val question = Message(request.clientMessageId, Role.User, MessageState.Complete, listOf(MessagePart.Text(request.text)))
+        fun keep(text: String, state: MessageState) {
+            stored[id] = Conversation(id, before + question + Message(messageId, Role.Assistant, state, listOf(MessagePart.Text(text))))
+        }
+        keep("", MessageState.Interrupted)
+        onEvent(AnswerEvent.Started(id, messageId))
+        delay(stepMs)
+        onEvent(AnswerEvent.ToolStarted(messageId, "assistant.status.reading"))
+        delay(stepMs)
+        onEvent(AnswerEvent.ToolFinished(messageId))
+        var answer = ""
+        for (delta in Regex("""\S+\s*""").findAll(ANSWER).map { it.value }) {
+            delay(stepMs)
+            answer += delta
+            keep(answer, MessageState.Interrupted)
+            onEvent(AnswerEvent.TextDelta(messageId, 0, delta))
+        }
+        keep(answer, MessageState.Complete)
+        onEvent(AnswerEvent.Completed(messageId))
+        return MfpResult.Success(Unit)
+    }
+
+    override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> = MfpResult.Success(Unit)
 
     companion object {
-        val sample = listOf(
-            AssistantMessage("1", "Assistente", "Olá! Como posso ajudar a família hoje? (exemplo)"),
-        )
+        const val ANSWER = "Este é o assistente de teste do ambiente local. **Nada foi alterado.**"
     }
 }

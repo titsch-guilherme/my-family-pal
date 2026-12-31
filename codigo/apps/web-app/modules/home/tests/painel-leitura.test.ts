@@ -30,9 +30,19 @@ describe('[RF-INI-PAINEL-011] leitura do painel', () => {
 
   it('[RF-INI-PAINEL-002] a refeição recém-registrada vai na leitura de Alimentação, e só nela', async () => {
     const { http, calls, gateway } = service();
-    readYourWritesOf(http).record([{ aggregateId: 'entry/e-1', version: 1 }, { aggregateId: 'menu/m-1', version: 4 }]);
+    readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'entry/e-1', version: 1 }, { aggregateId: 'menu/m-1', version: 4 }]);
     await gateway.nutritionSummary('f-1', period);
     expect(calls[0]?.query?.versions).toBe('entry/e-1:1,menu/m-1:4');
+  });
+
+  it('[RF-INI-PAINEL-005] a refeição recém-registrada não segura a leitura de Saúde, que também tem `entry` (DIV-2112)', async () => {
+    const { http, calls, gateway } = service();
+    readYourWritesOf(http, 'nutrition').record([{ aggregateId: 'entry/e-1', version: 1 }]);
+    await gateway.healthSummary('f-1', period);
+    expect(calls[0]?.query?.versions).toBeUndefined();
+    readYourWritesOf(http).record([{ aggregateId: 'entry/progress-1', version: 1 }]);
+    await gateway.nutritionSummary('f-1', period);
+    expect(calls[1]?.query?.versions).toBe('entry/e-1:1');
   });
 
   it('[RF-INI-PAINEL-005] o treino recém-salvo vai na leitura de Saúde', async () => {

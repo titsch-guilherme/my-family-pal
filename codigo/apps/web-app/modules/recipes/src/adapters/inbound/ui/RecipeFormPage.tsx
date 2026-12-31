@@ -24,6 +24,7 @@ import {
   type RecipeIngredient,
 } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
+import { SaveError } from './SaveError.tsx';
 import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, fieldQuantity, num, weeksText } from './format.ts';
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from './food-units.ts';
 import { BarcodeIcon, PlusIcon, SearchIcon } from './icons.tsx';
@@ -119,9 +120,23 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
   const errors = validateForm(form);
   const shown = (field: FormField) => (showErrors && errors[field] ? FIELD_TEXT[field]() : undefined);
 
+  /** Each save the form refused: the first field in error comes into view (DIV-1163). */
+  const [refused, setRefused] = useState(0);
+  useEffect(() => {
+    if (refused === 0) return;
+    const wrong = document.querySelector('#recipe-form [aria-invalid="true"], #recipe-form [role="alert"]');
+    const control = wrong?.matches('input') ? wrong : wrong?.querySelector('input');
+    if (control instanceof HTMLElement) control.focus();
+    else wrong?.scrollIntoView?.({ block: 'center' });
+  }, [refused]);
+
   const save = async () => {
     setShowErrors(true);
-    if (Object.keys(errors).length > 0) return;
+    if (Object.keys(errors).length > 0) {
+      // The refusal of the service was about what was sent: left there, it would take the place of the field to correct.
+      action.setError(undefined);
+      return setRefused((n) => n + 1);
+    }
     const input = formInput(form);
     const done = await action.run(async () => (recipeId ? (await gateway.updateRecipe(ctx.familyId, recipeId, input), recipeId) : (await gateway.createRecipe(ctx.familyId, input)).recipeId));
     if (!done.ok) return;
@@ -197,7 +212,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
         </ActionDock>
       }
     >
-      {error ? <Banner tone="danger" role="alert">{error}</Banner> : null}
+      {error ? <SaveError>{error}</SaveError> : null}
       {/* RF-ALI-RECEITA-004 C02 (RN-ALI-RECEITA-006): the menus that use it keep the values; generating again uses the new version. */}
       {props.menuWeeks.length > 0 ? <Banner tone="info">{t.recipes.inMenuEditNote(weeksText(props.menuWeeks))}</Banner> : null}
       {/* The form itself is a 12 dp stack (prototype `sx-stack`); the notices above it keep the body's 16 dp. */}

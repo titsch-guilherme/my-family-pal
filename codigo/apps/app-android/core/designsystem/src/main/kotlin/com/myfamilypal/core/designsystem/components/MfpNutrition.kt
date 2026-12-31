@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -991,18 +992,23 @@ internal fun MfpTabsWhenCut(label: String, options: List<String>, selected: Int,
         if (if (equal) widths.all { it <= room / options.size } else widths.fold(0.dp, Dp::plus) <= room) return@BoxWithConstraints segmented(Modifier)
         val scroll = rememberScrollState()
         var place by remember { mutableStateOf<IntRange?>(null) }
+        val peek = with(LocalDensity.current) { 40.dp.roundToPx() }
         LaunchedEffect(place, scroll.viewportSize) {
             val p = place ?: return@LaunchedEffect
             if (scroll.viewportSize == 0) return@LaunchedEffect
-            if (p.first < scroll.value) scroll.scrollTo(p.first) else if (p.last > scroll.value + scroll.viewportSize) scroll.scrollTo(p.last - scroll.viewportSize)
+            // A piece of the next tab stays in sight, so that the row shows there is more (DIV-2674).
+            val first = p.first - peek
+            val last = p.last + peek
+            if (last > scroll.value + scroll.viewportSize) scroll.scrollTo(last - scroll.viewportSize)
+            if (first < scroll.value) scroll.scrollTo(first)
         }
         Tabs(label, options, selected, onSelect, Modifier, scroll) { at -> at.positionInParent().x.toInt().let { place = it..it + at.size.width } }
     }
 }
 
-/** 22 dp avatar inside a member chip (`.mfp-nutri-members .mfp-avatar`), in the tone of [MfpAvatar]. */
+/** 22 dp avatar inside a member chip (`.mfp-nutri-members .mfp-avatar`), in the tone of [MfpAvatar]; 20 dp under the Composer. */
 @Composable
-fun MfpMiniAvatar(name: String, tone: Int) {
+fun MfpMiniAvatar(name: String, tone: Int, size: Dp = 22.dp, initialSize: Float = 11f) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
         2 -> c.avatar2Bg to c.avatar2Fg
@@ -1010,8 +1016,9 @@ fun MfpMiniAvatar(name: String, tone: Int) {
         4 -> c.avatar4Bg to c.avatar4Fg
         else -> c.avatar1Bg to c.avatar1Fg
     }
-    Box(Modifier.size(22.dp).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-        Text(avatarInitial(name), color = fg, style = sans(11f, 1f, FontWeight.Bold))
+    Box(Modifier.size(size).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        val letter = mfpInitialSize(initialSize, size)
+        Text(avatarInitial(name), color = fg, modifier = Modifier.wrapContentSize(unbounded = true), style = sans(initialSize, 1f, FontWeight.Bold).copy(fontSize = letter, lineHeight = letter))
     }
 }
 

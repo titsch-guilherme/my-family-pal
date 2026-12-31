@@ -1,8 +1,58 @@
 package com.myfamilypal.feature.assistant.domain
 
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
+import java.time.LocalDate
 
-/** Outbound port of the `assistant` module (the HTTP/cache implementation comes with the matching service). */
-interface AssistantGateway {
-    suspend fun list(): MfpResult<List<AssistantMessage>>
+/** What the screen of the assistant needs to begin (QRY-GetAssistantStart). */
+data class AssistantStart(
+    val availability: Availability,
+    /** Day the monthly limit comes back, with [Availability.LimitReached]. */
+    val limitResetsOn: LocalDate? = null,
+    /** Day the assistant comes back, with [Availability.Paused] for a time. */
+    val pausedUntil: LocalDate? = null,
+    val actingAs: ActingAs,
+    /** Ids of the suggestions the role allows, in the order to show them (RN-IA-CONVERSA-007). */
+    val suggestions: List<String> = emptyList(),
+) {
+    /** The field is closed: what is asked now would only be refused. */
+    val isBlocked: Boolean get() = availability == Availability.Paused || availability == Availability.LimitReached
 }
+
+enum class Availability { Available, LimitReached, Paused, Unavailable }
+
+/** In whose name the assistant acts: always who is talking to it. */
+data class ActingAs(val memberId: String, val displayName: String)
+
+data class AssistantRequest(
+    val text: String,
+    /** Same id when sending again: the service answers the same request once. */
+    val clientMessageId: String,
+    /** `pt-BR` or `en-US`. */
+    val locale: String,
+    val suggestionId: String? = null,
+)
+
+/** Outbound port of the assistant: the api-agente service. */
+interface AssistantGateway {
+    /** Fails with [isNotInFamily] for who is in no family. */
+    suspend fun start(): MfpResult<AssistantStart>
+
+    /** Fails with [isConversationGone] when the service no longer keeps it. */
+    suspend fun conversation(conversationId: String): MfpResult<Conversation>
+
+    /**
+     * Asks, and gives [onEvent] the answer as it arrives, in the context of the caller. Fails when the request is not
+     * accepted or the connection falls. Cancelling it closes the connection, and the service goes on: [stop] stops it.
+     */
+    suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit>
+
+    suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit>
+}
+
+/** The person has no family, or was removed from it: the assistant is not for them (RF-IA-CONVERSA-001). */
+val MfpError.isNotInFamily: Boolean get() = code == "not-a-family-member"
+
+/** The person deleted the conversation, here or on another device, or its 90 days are over. */
+val MfpError.isConversationGone: Boolean get() = code == "conversation-not-found"

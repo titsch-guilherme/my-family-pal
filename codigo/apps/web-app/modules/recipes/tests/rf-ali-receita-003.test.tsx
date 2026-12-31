@@ -63,7 +63,24 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     await click('Salvar receita');
     // The design system hides `mfp-field__error` outside a field in error.
     expect((await screen.findByText('Marque ao menos uma refeição')).style.display).toBe('flex');
+    // The button is at the bottom of a long form: the person is taken to what is missing (DIV-1163).
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('checkbox', { name: 'Café da manhã' })));
     expect(h.calls.createRecipe).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-RECEITA-003] C01 Criar receita: recusada pelo serviço e depois pelo formulário, a pessoa vai ao campo, e não ao aviso antigo (DIV-1163)', async () => {
+    const h = await renderRecipes('/recipes/new', { gateway: { createRecipe: () => Promise.reject(new RecipesError('adult-required')) } });
+    await screen.findByRole('button', { name: 'Adicionar ingrediente' });
+    type('Nome', 'Omelete');
+    type('Rende (porções)', '2');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Café da manhã' }));
+    await addIngredient('ovo', 'Ovo', '2', 'medida-ovo');
+    await click('Salvar receita');
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    type('Nome', '');
+    await click('Salvar receita');
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Nome' })));
+    expect(h.location()).toBe('/recipes/new');
   });
 
   it('[RF-ALI-RECEITA-003] C05 Ingrediente inexistente: o app oferece "Cadastrar alimento" sem perder a receita em edição', async () => {
