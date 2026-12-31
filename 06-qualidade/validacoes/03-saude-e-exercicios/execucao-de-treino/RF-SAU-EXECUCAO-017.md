@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, web-app]
 rf: RF-SAU-EXECUCAO-017
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-30
 ---
 
@@ -106,6 +106,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Levar as mudanças para o treino | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C04 Nenhuma opção marcada | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E15 | passou |
 | C07 Treino livre | ios | screenshot (simulador de iPhone) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Xcode, simulador de iPhone) | E15 | passou |
+| C09 Linhas do que muda no treino salvo | sau | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C09 Linhas do que muda no treino salvo | and | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C09 Linhas do que muda no treino salvo | ios | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
+| C09 Linhas do que muda no treino salvo | web | mockado | N/A — ainda não implementado neste componente | — | — | pendente |
 
 ## 2. Execuções
 
