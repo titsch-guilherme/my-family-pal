@@ -91,15 +91,17 @@ function Adjust({ context, memberId, onClose, onDone }: { readonly context: Boar
   const [amount, setAmount] = useState(1);
   const [reason, setReason] = useState('');
   const [tried, setTried] = useState(false);
-  const { run, isPending } = useStarsCommand(context);
+  const { run, attemptOf, isPending } = useStarsCommand(context);
   const name = nameOf(context, memberId);
   const give = way === 'give';
   const confirm = give ? (amount === 1 ? t.stars.giveConfirmOne : t.stars.giveConfirm(amount)) : amount === 1 ? t.stars.takeConfirmOne : t.stars.takeConfirm(amount);
   const save = () => {
     setTried(true);
     if (!reason.trim()) return;
+    const change = { memberId, amount: give ? amount : -amount, reason: reason.trim() };
+    const attempt = attemptOf(change.amount, change.reason);
     run({
-      command: (gateway, familyId) => gateway.adjustStars({ familyId, memberId, amount: give ? amount : -amount, reason: reason.trim() }),
+      command: (gateway, familyId) => gateway.adjustStars({ familyId, attempt, ...change }),
       onDone: () => onDone(give ? (amount === 1 ? t.stars.gaveToastOne(name) : t.stars.gaveToast(name, amount)) : amount === 1 ? t.stars.tookToastOne(name) : t.stars.tookToast(name, amount)),
     });
   };

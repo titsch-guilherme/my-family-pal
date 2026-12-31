@@ -185,7 +185,7 @@ describe('RF-TAR-ESTRELA-006 Dar ou tirar estrelas', () => {
     type('Motivo', ' Ajudou a avó ');
     press('Dar 5 estrelas');
     await screen.findByText('Theo ganhou 5 estrelas.');
-    expect(calls.adjustStars).toHaveBeenCalledExactlyOnceWith({ familyId, memberId: 'theo', amount: 5, reason: 'Ajudou a avó' });
+    expect(calls.adjustStars).toHaveBeenCalledExactlyOnceWith({ familyId, attempt: expect.any(String), memberId: 'theo', amount: 5, reason: 'Ajudou a avó' });
     await waitFor(async () => expect((await history())[0]).toBe('Ajudou a avó | Agora · ajuste de Guilherme | +5'));
     expect(await balance()).toBe('20estrelas de Theo');
   });
@@ -197,6 +197,37 @@ describe('RF-TAR-ESTRELA-006 Dar ou tirar estrelas', () => {
     press('Tirar 1 estrela');
     await screen.findByText('Theo perdeu 1 estrela.');
     await waitFor(async () => expect(await history()).toHaveLength(4));
+  });
+
+  it('trying again after an answer that did not arrive does not give them twice; another amount is another wish', async () => {
+    const { calls } = await renderTasks('/tasks/stars?member=theo', { gateway: { adjustStars: async () => { throw new Error('lost'); } } });
+    await balance();
+    press('Ajustar');
+    await screen.findByRole('dialog', { name: 'Ajustar estrelas de Theo' });
+    type('Motivo', 'Ajudou');
+    const send = async (button: string, times: number) => {
+      await waitFor(() => expect(screen.getByRole('button', { name: button }).getAttribute('aria-busy')).not.toBe('true'));
+      press(button);
+      await waitFor(() => expect(calls.adjustStars).toHaveBeenCalledTimes(times));
+      return calls.adjustStars.mock.calls.at(-1)![0].attempt as string;
+    };
+    const first = await send('Dar 1 estrela', 1);
+    expect(await send('Dar 1 estrela', 2)).toBe(first);
+    press('Mais uma');
+    expect(await send('Dar 2 estrelas', 3)).not.toBe(first);
+  });
+
+  it('a double click gives them once', async () => {
+    const { calls } = await open();
+    type('Motivo', 'Ajudou');
+    const button = screen.getByRole('button', { name: 'Dar 1 estrela' });
+    act(() => {
+      button.click();
+      button.click();
+    });
+    await screen.findByText('Theo ganhou 1 estrela.');
+    expect(calls.adjustStars).toHaveBeenCalledOnce();
+    expect(await balance()).toBe('16estrelas de Theo');
   });
 
   it('without a connection nothing is sent, and what was written stays', async () => {
@@ -258,6 +289,42 @@ describe('RF-TAR-ESTRELA-004 Criar e editar recompensas', () => {
     expect(calls.saveReward).toHaveBeenLastCalledWith({ familyId, reward: expect.objectContaining({ title: 'Sorvete na praça', cost: 12 }), existing: { rewardId: 'r-sorvete', expectedVersion: 2 } });
   });
 
+  it('[RF-TAR-ESTRELA-004] C03 what somebody else changed stays also when the list was read again with the form open', async () => {
+    const state = createFakeTasksState();
+    const { calls, location, queryClient } = await renderTasks('/tasks/rewards/r-sorvete/edit', { state });
+    await screen.findByLabelText('Título');
+    state.stars.rewards.set('r-sorvete', { ...state.stars.rewards.get('r-sorvete')!, title: 'Sorvete na praça', version: 2 });
+    await act(() => queryClient.invalidateQueries());
+    type('Custo em estrelas', '12');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/rewards'));
+    expect(calls.saveReward).toHaveBeenLastCalledWith({ familyId, reward: expect.objectContaining({ title: 'Sorvete na praça', cost: 12 }), existing: { rewardId: 'r-sorvete', expectedVersion: 2 } });
+  });
+
+  it('[RF-TAR-ESTRELA-004] deleted by somebody else with the form open: it says so when saving', async () => {
+    const state = createFakeTasksState();
+    const { location, queryClient } = await renderTasks('/tasks/rewards/r-sorvete/edit', { state });
+    await screen.findByLabelText('Título');
+    type('Custo em estrelas', '12');
+    state.stars.rewards.delete('r-sorvete');
+    await act(() => queryClient.invalidateQueries());
+    expect((screen.getByLabelText('Custo em estrelas') as HTMLInputElement).value).toBe('12');
+    press('Salvar');
+    await screen.findByText('Esta recompensa não existe mais.');
+    expect(location()).toBe('/tasks/rewards');
+  });
+
+  it('[RF-TAR-ESTRELA-004] one that was only for whoever left asks for whom it is now', async () => {
+    const state = createFakeTasksState();
+    state.stars.rewards.set('r-sorvete', { ...state.stars.rewards.get('r-sorvete')!, memberIds: ['saiu'] });
+    const { calls } = await renderTasks('/tasks/rewards/r-sorvete/edit', { state });
+    await screen.findByLabelText('Título');
+    type('Custo em estrelas', '12');
+    press('Salvar');
+    expect(document.querySelector('.tk-error')).not.toBeNull();
+    expect(calls.saveReward).not.toHaveBeenCalled();
+  });
+
   it('[RF-TAR-ESTRELA-004] C04 says what deleting does before it', async () => {
     const { calls } = await renderTasks('/tasks/rewards');
     await card('Sorvete no parque');
@@ -304,7 +371,7 @@ describe('RF-TAR-ESTRELA-005 Resgatar uma recompensa', () => {
     await screen.findByText('“Sorvete no parque” custa 10 estrelas. Lia tem 12 e fica com 2.');
     await inDialog('Resgatar para Lia?', 'Resgatar');
     await screen.findByText('Resgate feito. Lia ficou com 2 estrelas.');
-    expect(calls.redeemReward).toHaveBeenCalledExactlyOnceWith({ familyId, rewardId: 'r-sorvete', memberId: 'lia', expectedCost: 10 });
+    expect(calls.redeemReward).toHaveBeenCalledExactlyOnceWith({ familyId, attempt: expect.any(String), rewardId: 'r-sorvete', memberId: 'lia', expectedCost: 10 });
     await waitFor(async () => expect(await foot('Sorvete no parque')).toBe('Faltam 8 estrelasResgatar'));
   });
 
@@ -353,6 +420,33 @@ describe('RF-TAR-ESTRELA-005 Resgatar uma recompensa', () => {
     await waitFor(() => expect(calls.listRewards.mock.calls.length).toBeGreaterThan(1));
   });
 
+  it.each(['Aceitar', 'Recusar'])('[RF-TAR-ESTRELA-005] C03 a double click on "%s" answers once', async (name) => {
+    const { calls } = await renderTasks('/tasks/rewards?requests=1', { which: 'request' });
+    const button = await screen.findByRole('button', { name });
+    act(() => {
+      button.click();
+      button.click();
+    });
+    await screen.findByText(/^Pedido (aceito|recusado)/);
+    expect(calls.decideRequest).toHaveBeenCalledOnce();
+    expect(screen.queryByText('Este pedido já teve resposta.')).toBeNull();
+  });
+
+  it('[RF-TAR-ESTRELA-005] C01 a double click redeems once', async () => {
+    const state = createFakeTasksState();
+    state.stars.accounts.set('lia', { ...state.stars.accounts.get('lia')!, total: 30 });
+    const { calls } = await renderTasks('/tasks/rewards?member=lia', { state });
+    await use('Sorvete no parque', 'Resgatar');
+    const button = within(await dialog('Resgatar para Lia?')).getByRole('button', { name: 'Resgatar' });
+    act(() => {
+      button.click();
+      button.click();
+    });
+    await screen.findByText('Resgate feito. Lia ficou com 20 estrelas.');
+    expect(calls.redeemReward).toHaveBeenCalledOnce();
+    expect(state.stars.accounts.get('lia')?.total).toBe(20);
+  });
+
   it('[RF-TAR-ESTRELA-005] C04 says how many are missing, and does not offer it', async () => {
     await renderTasks('/tasks/rewards?member=lia');
     expect(await foot('Passeio no zoológico')).toBe('Faltam 48 estrelasResgatar');
@@ -368,6 +462,27 @@ describe('RF-TAR-ESTRELA-005 Resgatar uma recompensa', () => {
     await screen.findByText('Lia usou estrelas em outro aparelho e agora tem 2. Faltam 8 para “Sorvete no parque”. Nada foi descontado.');
     await inDialog('As estrelas não dão mais', 'Entendi');
     expect(await foot('Sorvete no parque')).toBe('Faltam 8 estrelasResgatar');
+  });
+
+  it('[RF-TAR-ESTRELA-005] C05 says the balance of the refusal, even with the reading still behind', async () => {
+    const { calls } = await renderTasks('/tasks/rewards?member=lia', { gateway: { redeemReward: async () => { throw new TaskRefusedError('notEnoughStars', undefined, 2); } } });
+    await use('Sorvete no parque', 'Resgatar');
+    await inDialog('Resgatar para Lia?', 'Resgatar');
+    await screen.findByText('Lia usou estrelas em outro aparelho e agora tem 2. Faltam 8 para “Sorvete no parque”. Nada foi descontado.');
+    expect(calls.redeemReward).toHaveBeenCalledOnce();
+  });
+
+  it('[RF-TAR-ESTRELA-005] C01 the redemption is for whom it was opened, also when somebody else answers the request meanwhile', async () => {
+    const state = createFakeTasksState('request');
+    state.stars.accounts.set('theo', { ...state.stars.accounts.get('theo')!, total: 30 });
+    const { calls, queryClient } = await renderTasks('/tasks/rewards?requests=1', { state });
+    await use('Sorvete no parque', 'Resgatar');
+    await dialog('Resgatar para Theo?');
+    state.stars.requests.clear();
+    await act(() => queryClient.invalidateQueries());
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Pedidos', hidden: true })).toBeNull());
+    await inDialog('Resgatar para Theo?', 'Resgatar');
+    await waitFor(() => expect(calls.redeemReward).toHaveBeenCalledWith(expect.objectContaining({ memberId: 'theo' })));
   });
 
   it('[RF-TAR-ESTRELA-005] C05 the cost changed meanwhile: shows the new one instead of spending more', async () => {

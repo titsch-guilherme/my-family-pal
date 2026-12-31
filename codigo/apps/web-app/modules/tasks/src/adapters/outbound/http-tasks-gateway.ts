@@ -1,7 +1,7 @@
 // HTTP adapter of TasksGateway: servico-tarefas-e-calendario (slug planner); the family and its members come from the
 // identity service. The board waits for what this session wrote (ADR-0078).
 
-import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
+import { command, createCreationKeys, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { BoardDay, Member, Occurrence } from '../../domain/board.ts';
 import type { HabitProgress } from '../../domain/habit.ts';
 import type { FoundTask } from '../../domain/search.ts';
@@ -17,6 +17,14 @@ interface MembersPage {
   readonly items: ReadonlyArray<Member & { readonly status?: string }>;
   readonly nextToken?: string | null;
 }
+
+/** What each creation makes, and the commands that change it afterwards (DIV-2084). */
+const UNDONE_BY = {
+  CreateRoutine: ['UpdateTask', 'DeleteTask'],
+  CreateChore: ['UpdateTask', 'DeleteTask'],
+  SaveTaskTemplate: ['UpdateTaskTemplate', 'DeleteTaskTemplate'],
+  SaveReward: ['SaveReward', 'DeleteReward'],
+} as const;
 
 /** Kinds of document GetTaskBoard, GetTask and GetHabitProgress read. */
 const BOARD_KINDS = ['task/', 'mark/'];
@@ -38,13 +46,19 @@ const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'already-requested': 'alreadyAsked',
   'request-decided': 'alreadyAnswered',
 };
+/** `insufficient-stars` says the balance it was checked against (RF-TAR-ESTRELA-005 C05). */
+const balanceIn = (error: unknown): number | undefined => {
+  const found = isHttpError(error) && error.problem?.errors?.map(({ detail }) => /^balance (-?\d+)$/.exec(detail)?.[1]).find((n) => n !== undefined);
+  return found ? Number(found) : undefined;
+};
 const refusalOf = (error: unknown): unknown => {
   const reason = isHttpError(error) && REFUSALS[String(error.problem?.code)];
-  return reason ? new TaskRefusedError(reason, error) : error;
+  return reason ? new TaskRefusedError(reason, error, balanceIn(error)) : error;
 };
 
 export function createHttpTasksGateway(http: HttpClient): TasksGateway {
   const written = readYourWritesOf(http);
+  const keys = createCreationKeys<keyof typeof UNDONE_BY>(UNDONE_BY);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const getFamily = <T>(aggregateId: string | undefined, name: string, params: QueryParams, call?: Call) =>
     written.read(
@@ -52,18 +66,21 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
       (minVersion) => query<T>(http, { service: 'family', name, params: { ...params, ...(minVersion === undefined ? {} : { minVersion }) }, ...signal(call) }),
       call?.signal,
     );
-  const send = async <T>(name: string, body: object): Promise<T> => {
-    const accepted = await command<T>(http, { service: 'planner', name, body });
+  const send = async <T>(name: string, body: object, idempotencyKey?: string): Promise<T> => {
+    const accepted = await command<T>(http, { service: 'planner', name, body, ...(idempotencyKey ? { idempotencyKey } : {}) });
     written.record(accepted.versions);
+    keys.answered(name);
     return accepted.result as T;
   };
-  const change = async <T = void>(name: string, body: object): Promise<T> => {
+  const change = async <T = void>(name: string, body: object, idempotencyKey?: string): Promise<T> => {
     try {
-      return await send<T>(name, body);
+      return await send<T>(name, body, idempotencyKey);
     } catch (error) {
       throw refusalOf(error);
     }
   };
+  /** Trying again after a lost answer does not make a second one (DIV-2084). */
+  const create = <T = void>(name: keyof typeof UNDONE_BY, body: object): Promise<T> => keys.creating(name, body, (key) => change<T>(name, body, key));
   /** A planner query that waits for what this session wrote of the kinds of document it reads. */
   const read = <T>(name: string, params: object, kinds: ReadonlyArray<string>, call?: Call): Promise<T> =>
     written.readMany(
@@ -104,8 +121,8 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
         throw refusalOf(error);
       }
     },
-    createRoutine: (input) => change('CreateRoutine', input),
-    createChore: (input) => change('CreateChore', input),
+    createRoutine: (input) => create('CreateRoutine', input),
+    createChore: (input) => create('CreateChore', input),
     updateTask: (input) => change('UpdateTask', input),
     deleteTask: (input) => change('DeleteTask', input),
     async search(input, call) {
@@ -122,16 +139,19 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
       const { templates } = await read<{ readonly templates: ReadonlyArray<TaskTemplate> }>('ListTaskTemplates', input, ['template/'], call);
       return templates;
     },
-    saveTemplate: (input) => change('SaveTaskTemplate', input),
+    saveTemplate: (input) => create('SaveTaskTemplate', input),
     updateTemplate: (input) => change('UpdateTaskTemplate', input),
     deleteTemplate: (input) => change('DeleteTaskTemplate', input),
-    getStars: (input, call) => read<Stars>('GetStars', input, ['balance/'], call),
-    adjustStars: async (input) => void (await change('AdjustStars', input)),
+    // The line of the history too: another event can bring the same balance before it.
+    getStars: (input, call) => read<Stars>('GetStars', input, ['balance/', 'star/'], call),
+    adjustStars: async ({ attempt, ...input }) => void (await change('AdjustStars', input, attempt)),
     listRewards: (input, call) => read<Rewards>('ListRewards', input, ['reward/', 'request/'], call),
-    saveReward: async ({ familyId, reward: { icon, description, memberIds, ...reward }, existing }) =>
-      void (await change('SaveReward', { familyId, ...existing, ...reward, ...(icon ? { icon } : {}), ...(description ? { description } : {}), ...(memberIds ? { memberIds } : {}) })),
+    saveReward: async ({ familyId, reward: { icon, description, memberIds, ...reward }, existing }) => {
+      const body = { familyId, ...existing, ...reward, ...(icon ? { icon } : {}), ...(description ? { description } : {}), ...(memberIds ? { memberIds } : {}) };
+      await (existing ? change('SaveReward', body) : create('SaveReward', body));
+    },
     deleteReward: (input) => change('DeleteReward', input),
-    redeemReward: (input) => change('RedeemReward', input),
+    redeemReward: ({ attempt, ...input }) => change('RedeemReward', input, attempt),
     decideRequest: (input) => change('DecideRewardRequest', input),
     complete: (input) => send('CompleteTaskOccurrence', input),
     reopen: (input) => send('ReopenTaskOccurrence', input),

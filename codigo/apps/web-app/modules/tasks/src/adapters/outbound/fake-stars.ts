@@ -129,7 +129,7 @@ export const createFakeStars = (state: FakeStarsState, { memberId: me, isAdult, 
         state.spentElsewhere = false;
         move(memberId, 'redeemed', -10, 'Sorvete no parque');
       }
-      if (availableOf(memberId) < cost) throw new TaskRefusedError('notEnoughStars');
+      if (availableOf(memberId) < cost) throw new TaskRefusedError('notEnoughStars', undefined, availableOf(memberId));
       if (isAdult) move(memberId, 'redeemed', -cost, title);
       else {
         reserve(memberId, cost);
@@ -143,7 +143,7 @@ export const createFakeStars = (state: FakeStarsState, { memberId: me, isAdult, 
       const request = requests.get(requestId);
       if (request?.status !== 'waiting') throw new TaskRefusedError('alreadyAnswered');
       const { memberId, cost, title } = request;
-      if (decision === 'accept' && accountOf(memberId).total < cost) throw new TaskRefusedError('notEnoughStars');
+      if (decision === 'accept' && accountOf(memberId).total < cost) throw new TaskRefusedError('notEnoughStars', undefined, availableOf(memberId));
       reserve(memberId, -cost);
       if (decision === 'accept') {
         requests.delete(requestId);

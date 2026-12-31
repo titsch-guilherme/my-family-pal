@@ -154,3 +154,6 @@ body:has(.tk-page, .tk-form) .mfp-snackbar__text:last-child { padding-right: 10p
 .tk-dial__time span { font: 500 14px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .tk-dial--plain { height: auto; }
 .tk-dial--plain .tk-dial__time { position: static; padding: 40px 0; }
+
+/* Out of a dialog the actions do not stick, so they do not come out of the card. */
+.tk-reward .mfp-dialog__actions { position: static; margin-bottom: 0; padding-bottom: 0; background: none; }

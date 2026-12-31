@@ -98,10 +98,12 @@ function Confirm({ title, body, confirm, danger = false, busy, onConfirm, onClos
 
 /** Redeems it or, for a dependent, asks for it. The stars that changed on another device are said, and nothing is spent. */
 function Redeem({ context, reward, stars, onClose }: AskProps & { readonly stars: MemberStars }) {
-  const { run, isPending } = useStarsCommand(context);
+  const { run, attemptOf, isPending } = useStarsCommand(context);
   const snackbar = useSnackbar();
-  const [short, setShort] = useState(false);
-  const { memberId, balance } = stars;
+  // What the service said there is, because the reading that follows the refusal can still be behind.
+  const [short, setShort] = useState<{ readonly balance: number | undefined } | null>(null);
+  const { memberId } = stars;
+  const balance = short?.balance ?? stars.balance;
   const { rewardId, title, cost } = reward;
   const name = nameOf(context, memberId);
   const missing = cost - balance;
@@ -109,15 +111,16 @@ function Redeem({ context, reward, stars, onClose }: AskProps & { readonly stars
     onClose();
     snackbar({ text });
   };
-  const redeem = () =>
-    run({
-      command: (gateway, familyId) => gateway.redeemReward({ familyId, rewardId, memberId, expectedCost: cost }),
+  const redeem = () => {
+    const attempt = attemptOf(cost);
+    return run({
+      command: (gateway, familyId) => gateway.redeemReward({ familyId, attempt, rewardId, memberId, expectedCost: cost }),
       onDone: ({ balance: left }) => {
         if (!context.isAdult) return onClose();
         return say(left === 1 ? t.rewards.redeemedToastOne(name) : t.rewards.redeemedToast(name, left));
       },
-      onRefused: (reason) => {
-        if (reason === 'notEnoughStars') setShort(true);
+      onRefused: ({ reason, balance: left }) => {
+        if (reason === 'notEnoughStars') setShort({ balance: left });
         else if (reason === 'costChanged') say(t.rewards.costChanged);
         else if (reason === 'gone') say(t.rewards.gone);
         // Asked for on another device: the card says that it waits.
@@ -126,7 +129,7 @@ function Redeem({ context, reward, stars, onClose }: AskProps & { readonly stars
         return true;
       },
     });
-  // The new balance comes with the reading that follows the refusal.
+  };
   if (short && missing > 0) {
     return (
       <Dialog
@@ -160,7 +163,7 @@ function DeleteReward({ context, reward, onClose }: AskProps) {
       command: (gateway, familyId) => gateway.deleteReward({ familyId, rewardId: reward.rewardId }),
       onDone: onClose,
       // Somebody deleted it first: it is out of the list all the same.
-      onRefused: (reason) => {
+      onRefused: ({ reason }) => {
         if (reason === 'gone') onClose();
         return reason === 'gone';
       },
@@ -214,10 +217,10 @@ function Requests({ context, today, requests, members, onAnswered }: { readonly 
             decision === 'accept' ? (balance === 1 ? t.rewards.acceptedToastOne(name) : t.rewards.acceptedToast(name, balance)) : cost === 1 ? t.rewards.declinedToastOne(name) : t.rewards.declinedToast(cost, name),
         });
       },
-      onRefused: (reason) => {
+      onRefused: ({ reason, balance: left = balance }) => {
         if (reason === 'alreadyAnswered') snackbar({ text: t.rewards.answered });
         // A task undone after the request took the stars it counted on.
-        else if (reason === 'notEnoughStars') snackbar({ text: `${t.rewards.notEnoughTitle}. ${missingText(Math.max(1, cost - balance - reserved))}.` });
+        else if (reason === 'notEnoughStars') snackbar({ text: `${t.rewards.notEnoughTitle}. ${missingText(Math.max(1, cost - left - reserved))}.` });
         else return false;
         return true;
       },
@@ -257,7 +260,8 @@ function Requests({ context, today, requests, members, onAnswered }: { readonly 
   );
 }
 
-type Asking = { readonly kind: 'options' | 'delete' | 'redeem'; readonly rewardId: string };
+/** `memberId`: whose stars. The member on screen can follow the first request, which somebody else may answer meanwhile. */
+type Asking = { readonly kind: 'options' | 'delete' | 'redeem'; readonly rewardId: string; readonly memberId: string };
 
 export function RewardsPage() {
   const today = useToday();
@@ -292,7 +296,7 @@ export function RewardsPage() {
       ) : asking.kind === 'delete' ? (
         <DeleteReward context={family} reward={chosen} onClose={close} />
       ) : (
-        <Redeem context={family} reward={chosen} stars={stars} onClose={close} />
+        <Redeem context={family} reward={chosen} stars={balanceOf(balances.data?.members ?? [], asking.memberId)} onClose={close} />
       )
     ) : undefined;
 
@@ -349,8 +353,8 @@ export function RewardsPage() {
                     reward={reward}
                     stars={stars}
                     waiting={isWaiting(reward)}
-                    onOptions={() => setAsking({ kind: 'options', rewardId: reward.rewardId })}
-                    onRedeem={() => setAsking({ kind: 'redeem', rewardId: reward.rewardId })}
+                    onOptions={() => setAsking({ kind: 'options', rewardId: reward.rewardId, memberId })}
+                    onRedeem={() => setAsking({ kind: 'redeem', rewardId: reward.rewardId, memberId })}
                   />
                 ))}
               </div>

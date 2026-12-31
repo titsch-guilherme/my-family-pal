@@ -58,19 +58,51 @@ describe('HTTP gateway of the tasks', () => {
 
   it('stars and rewards go as the contract has them, and wait for what this session wrote', async () => {
     const { http, sent } = client({
-      RedeemReward: { data: { commandId: 'c1', aggregateId: 'r1', versions: [{ aggregateId: 'balance/lia', version: 4 }, { aggregateId: 'request/p1', version: 1 }], result: { outcome: 'redeemed', requestId: null, balance: 2 } } },
+      RedeemReward: { data: { commandId: 'c1', aggregateId: 'r1', versions: [{ aggregateId: 'balance/lia', version: 4 }, { aggregateId: 'star/lia~e1', version: 1 }, { aggregateId: 'request/p1', version: 1 }], result: { outcome: 'redeemed', requestId: null, balance: 2 } } },
       SaveReward: { data: { commandId: 'c2', aggregateId: 'r1', versions: [{ aggregateId: 'reward/r1', version: 2 }], result: { rewardId: 'r1' } } },
       GetStars: { data: { members: [], history: null, nextToken: null } },
       ListRewards: { data: { rewards: [], requests: [] } },
     });
     const gateway = createHttpTasksGateway(http);
-    expect(await gateway.redeemReward({ familyId: 'f1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 })).toMatchObject({ balance: 2 });
+    expect(await gateway.redeemReward({ familyId: 'f1', attempt: 'k1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 })).toMatchObject({ balance: 2 });
+    expect(sent.at(-1)).toMatchObject({ idempotencyKey: 'k1', body: { familyId: 'f1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 } });
+    expect(sent.at(-1)?.body).not.toHaveProperty('attempt');
     await gateway.saveReward({ familyId: 'f1', reward: { title: 'Filme', icon: null, description: null, cost: 10, memberIds: null }, existing: { rewardId: 'r1', expectedVersion: 1 } });
     expect(sent.at(-1)?.body).toEqual({ familyId: 'f1', rewardId: 'r1', expectedVersion: 1, title: 'Filme', cost: 10 });
     await gateway.getStars({ familyId: 'f1' });
     expect(JSON.stringify(sent.at(-1))).toContain('balance/lia:4');
+    // Another event can bring the balance before the line of the history.
+    expect(JSON.stringify(sent.at(-1))).toContain('star/lia~e1:1');
     await gateway.listRewards({ familyId: 'f1' });
     expect(JSON.stringify(sent.at(-1))).toMatch(/request\/p1:1.*reward\/r1:2/);
+  });
+
+  it('creating again after a lost answer goes with the same key, so nothing is made twice (DIV-2084)', async () => {
+    const sent: HttpRequest[] = [];
+    let lost = true;
+    const http: HttpClient = {
+      request: async <T>(r: HttpRequest) => {
+        sent.push(r);
+        if (lost) throw new Error('network');
+        return { data: { commandId: 'c', aggregateId: 'x', versions: [], result: {} } } as T;
+      },
+    };
+    const gateway = createHttpTasksGateway(http);
+    const reward = { familyId: 'f1', reward: { title: 'Filme', icon: null, description: null, cost: 10, memberIds: null } };
+    const template = { familyId: 'f1', template: { type: 'chore', title: 'Faxina', icon: null, description: null, recurrence: null, dayParts: [], localTime: null } } as const;
+    const task = { familyId: 'f1', title: 'Lavar' } as never;
+    for (const make of [() => gateway.saveReward(reward), () => gateway.saveTemplate(template), () => gateway.createChore(task), () => gateway.createRoutine(task)]) {
+      sent.length = 0;
+      lost = true;
+      await expect(make()).rejects.toThrow('network');
+      lost = false;
+      await make();
+      await make();
+      const [first, again, another] = sent.map((r) => r.idempotencyKey);
+      expect(first).toBeTruthy();
+      expect(again).toBe(first);
+      expect(another).not.toBe(first);
+    }
   });
 
   it('the search reads every page', async () => {
@@ -85,6 +117,13 @@ describe('HTTP gateway of the tasks', () => {
     expect(await createHttpTasksGateway(http).search({ familyId: 'f1', text: 'lavar', today: '2026-12-08' })).toEqual([{ seriesId: 's-1' }, { seriesId: 's-2' }]);
     expect(JSON.stringify(sent[0])).not.toContain('p2');
     expect(JSON.stringify(sent[1])).toContain('p2');
+  });
+
+  it('the refusal for lack of stars brings the balance the service has', async () => {
+    const problem = { code: 'insufficient-stars', errors: [{ pointer: '/memberId', detail: 'balance -2' }] };
+    const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status: 422, correlationId: 'c', problem } as never)) };
+    const refused = await createHttpTasksGateway(http).redeemReward({ familyId: 'f1', attempt: 'k1', rewardId: 'r1', memberId: 'lia', expectedCost: 10 }).catch((e: unknown) => e);
+    expect(refused).toMatchObject({ reason: 'notEnoughStars', balance: -2 });
   });
 
   it.each([
