@@ -90,17 +90,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ícone nas quatro seções | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
 | C02 Abrir a lista pelo Diário | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
 | C03 Voltar para a seção de origem | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/14-lista-de-compras.spec.mjs` | dev | E3 | passou |
-| C01 Ícone nas quatro seções | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C01 Ícone nas quatro seções | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C01 Ícone nas quatro seções | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Ícone nas quatro seções | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Ícone nas quatro seções | ios | mockado | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Ícone nas quatro seções | ios | mockado | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C01 Ícone nas quatro seções | ios | screenshot (simulador) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (simulador iPhone 18 Pro Max, iOS 27.2) | E4 | passou |
-| C02 Abrir a lista pelo Diário | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Voltar para a seção de origem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Voltar para a seção de origem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Voltar para a seção de origem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Tela interna não mostra o ícone | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Tela interna não mostra o ícone | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Tela interna não mostra o ícone | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Abrir a lista pelo Diário | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Voltar para a seção de origem | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Voltar para a seção de origem | ios | mockado | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Voltar para a seção de origem | ios | mockado | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Tela interna não mostra o ícone | ios | mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Tela interna não mostra o ícone | ios | mockado | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Tela interna não mostra o ícone | ios | mockado | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras008Tests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
