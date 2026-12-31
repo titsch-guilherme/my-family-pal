@@ -2,6 +2,7 @@
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { click, meal, renderFoods, type } from './harness.tsx';
+import { kcalOfMacrosAbove } from '../src/adapters/inbound/ui/diary/quick-values.tsx';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 
 afterEach(cleanup);
@@ -72,6 +73,39 @@ describe('RF-ALI-DIARIO-020 Alterar os valores de um registro de calorias rápid
     await click('Salvar');
     expect(await sent(h)).toEqual({ quickName: null });
     expect((await meal('Lanche da tarde')).textContent).toContain('Calorias rápidas');
+  });
+
+  it('[RF-ALI-DIARIO-020] C05 Macros acima das calorias', async () => {
+    const { h, kept } = await open();
+    expect(screen.getByLabelText(/^Calorias/)).toBeTruthy();
+    expect(screen.queryByText(/^Pelos macros/)).toBeNull();
+    type(/^Proteína/, '12');
+    type(/^Gordura/, '20');
+    expect(screen.getByText('Pelos macros, seriam cerca de 350 kcal. Vale o que você informou.')).toBeTruthy();
+    expect(value(/^Calorias/)).toBe('250');
+    await click('Salvar');
+    expect(await sent(h)).toEqual({ quick: { proteinG: 12, fatG: 20 } });
+    await waitFor(() => expect(kept().values.kcal).toBe(250));
+  });
+
+  it('[RF-ALI-DIARIO-020] C05 o aviso só vem acima de 10% e de 10 kcal, e nunca quando os macros dão menos', () => {
+    const above = (kcal: string, carbsG: string) => kcalOfMacrosAbove({ name: '', kcal, carbsG, proteinG: '', fatG: '' });
+    expect(above('200', '55')).toBeNull();
+    expect(above('200', '55,1')).toBe(220);
+    expect(above('20', '7,5')).toBeNull();
+    expect(above('20', '7,6')).toBe(30);
+    expect(above('500', '10')).toBeNull();
+    expect(above('', '100')).toBeNull();
+  });
+
+  it('[RF-ALI-DIARIO-020] C05 o mesmo aviso ao registrar, sem impedir', async () => {
+    const h = await renderFoods('/diary/quick');
+    await screen.findByLabelText(/^Calorias/);
+    type(/^Calorias/, '250');
+    type(/^Carboidrato/, '100');
+    expect(screen.getByText('Pelos macros, seriam cerca de 400 kcal. Vale o que você informou.')).toBeTruthy();
+    await click('Registrar');
+    await waitFor(() => expect(h.calls.logFood.mock.calls[0]?.[1].items[0].quick).toEqual({ kcal: 250, carbsG: 100, proteinG: 0, fatG: 0 }));
   });
 
   it('[RF-ALI-DIARIO-020] C06 Valor fora do limite ao alterar', async () => {

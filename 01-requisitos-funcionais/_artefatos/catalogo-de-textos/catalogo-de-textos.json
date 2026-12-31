@@ -10687,6 +10687,17 @@
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
+    "addFood.macrosAbove": {
+      "en-US": "From the macros, it would be about {n} kcal. Your number counts.",
+      "pt-BR": "Pelos macros, seriam cerca de {n} kcal. Vale o que você informou.",
+      "parametros": [
+        "n"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
+    },
     "addFood.quantityInvalid": {
       "en-US": "Enter a quantity greater than 0.",
       "pt-BR": "Informe uma quantidade maior que 0.",

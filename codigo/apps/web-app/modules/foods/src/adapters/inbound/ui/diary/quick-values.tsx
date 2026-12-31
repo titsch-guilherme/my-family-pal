@@ -8,6 +8,7 @@ import type { DiaryChanges, DiaryEntry } from '../../../../domain/diary.ts';
 import type { Macros } from '../../../../domain/food.ts';
 import { fieldQuantity } from '../format.ts';
 import { t } from '../texts.ts';
+import { kcal } from './diary-format.ts';
 
 export type QuickTexts = Record<'name' | keyof Macros, string>;
 
@@ -42,6 +43,16 @@ export const quickValues = (texts: QuickTexts): Macros => ({
   fatG: macroValue(texts.fatG),
 });
 
+/** What the macros would give (4, 4 and 9 kcal per gram), rounded to 10, only when it is more than the calories typed by over 10% and over 10 kcal; else null. */
+export function kcalOfMacrosAbove(texts: QuickTexts): number | null {
+  if (!quickValid(texts)) return null;
+  const { kcal: typed, carbsG, proteinG, fatG } = quickValues(texts);
+  // In tenths of a gram, so that 0.1 g steps add up exactly at the limit.
+  const macros = (Math.round(carbsG * 10) * 4 + Math.round(proteinG * 10) * 4 + Math.round(fatG * 10) * 9) / 10;
+  const over = macros - typed;
+  return over > 10 && over > typed / 10 ? Math.round(macros / 10) * 10 : null;
+}
+
 /** The recorded values in the fields; a macro kept as 0 shows blank (RN-ALI-DIARIO-023). */
 export const quickTexts = ({ name, values }: Pick<DiaryEntry, 'name' | 'values'>): QuickTexts => {
   const macro = (v: number) => (v === 0 ? '' : fieldQuantity(v));
@@ -67,6 +78,7 @@ export function QuickFields({ texts, set, showErrors }: ReturnType<typeof useQui
   const macro = (key: (typeof MACROS)[number], label: string) => (
     <Field label={label} optionalLabel={t.nutrition.optional} unit="g" inputMode="decimal" value={texts[key]} onChange={(e) => set(key, e.target.value)} error={showErrors && !macroOk(texts[key]) ? t.addFood.macroLimit : undefined} />
   );
+  const above = kcalOfMacrosAbove(texts);
   return (
     <>
       <Field label={t.nutrition.calories} unit="kcal" inputMode="numeric" value={texts.kcal} onChange={(e) => set('kcal', e.target.value)} error={showErrors && !kcalOk(texts.kcal) ? t.addFood.quickLimit : undefined} />
@@ -76,6 +88,10 @@ export function QuickFields({ texts, set, showErrors }: ReturnType<typeof useQui
         {macro('proteinG', t.nutrition.protein)}
         {macro('fatG', t.nutrition.fat)}
       </div>
+      {/* It only tells: the calories typed count, and nothing stops saving (RN-ALI-DIARIO-023). */}
+      <p className="mfp-nutri-note" role="status" hidden={above === null}>
+        {above === null ? '' : t.addFood.macrosAbove(kcal(above))}
+      </p>
     </>
   );
 }
