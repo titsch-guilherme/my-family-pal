@@ -323,6 +323,36 @@
           "hash": "68232780cbc5cceb",
           "hash_anterior": "fd21715d813ca483",
           "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2582, DIV-2472, DIV-2473, DIV-2661, DIV-2610, DIV-2187, DIV-2363"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)",
+          "divergencias": [
+            "DIV-2473",
+            "DIV-2582"
+          ],
+          "hash": "8dd0c647279103c2",
+          "hash_anterior": "fd21715d813ca483",
+          "feedback": "correção mecânica (DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)); DIV-2473, DIV-2582"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)",
+          "divergencias": [
+            "DIV-2473",
+            "DIV-2582"
+          ],
+          "hash": "61587aaa0a2c99c8",
+          "hash_anterior": "68232780cbc5cceb",
+          "feedback": "correção mecânica (DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)); DIV-2473, DIV-2582"
         }
       ],
       "decisao": "aprovado",
@@ -330,7 +360,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "68232780cbc5cceb"
+      "hash": "61587aaa0a2c99c8"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

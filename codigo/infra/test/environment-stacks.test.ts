@@ -106,7 +106,8 @@ const PUBLIC_ROUTES = {
 // McpGate: puts an AI client in the list of the person, or ends an access that is over (ADR-0084 §3).
 // AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
 // CalendarSync: when a calendar was last read, and the end of the ones whose owner left (ADR-0088).
-const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions', 'McpGate', 'CalendarSync'];
+// Reminders: what was last asked for of each chore and event. Intake and Delivery: the workers of the notifications (ADR-0089).
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand', 'CalendarSync', 'Reminders', 'Intake', 'Delivery', 'CatalogBatch', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'FoodSuggestions', 'McpGate'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -119,6 +120,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       'svc-alimentacao',
       'svc-identidade-familia',
       'svc-lista-de-espera',
+      'svc-notificacoes',
       'svc-saude',
       'svc-tarefas-e-calendario',
     ]);
@@ -320,7 +322,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(rules.map(([, rule]) => rule.Properties?.['EventPattern'])).toEqual([{ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }, { prefix: 'mfp.family.FamilyDeleted.' }] }]);
   });
 
-  it.each(['svc-alimentacao', 'svc-saude', 'svc-tarefas-e-calendario', 'svc-agente'])('[RF-BKO-ACAO-007] %s: writes its part of an export, and only reads its own tables', (service) => {
+  it.each(['svc-alimentacao', 'svc-saude', 'svc-tarefas-e-calendario', 'svc-notificacoes', 'svc-agente'])('[RF-BKO-ACAO-007] %s: writes its part of an export, and only reads its own tables', (service) => {
     const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
     const [[, rule]] = ofType(stack, 'AWS::Events::Rule').filter(([id]) => id.startsWith('DataExport')) as [[string, Resource]];
     expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserDataExportRequested.' }] });
@@ -464,6 +466,51 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(mappings).toMatchObject([{ BatchSize: 1, ScalingConfig: { MaximumConcurrency: 5 }, FunctionResponseTypes: ['ReportBatchItemFailures'] }]);
   });
 
+  it('svc-tarefas-e-calendario: the reminders take one message in each call, so that a big family has the whole time of the function', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-tarefas-e-calendario`)!;
+    const mappings = ofType(stack, 'AWS::Lambda::EventSourceMapping').map(([, m]) => m.Properties as Record<string, unknown>).filter((m) => JSON.stringify(m['EventSourceArn']).includes('RemindersQueue'));
+    expect(mappings).toMatchObject([{ BatchSize: 1, ScalingConfig: { MaximumConcurrency: 5 }, FunctionResponseTypes: ['ReportBatchItemFailures'] }]);
+  });
+
+  it('svc-notificacoes: the titles are encrypted by who asks and opened only by the delivery (RNF-PRIV-019)', () => {
+    const users = services.flatMap((stack) =>
+      statements(stack)
+        .filter((s) => JSON.stringify(s.Resource).includes('ReminderKey'))
+        .map((s) => [stack.name.replace(`mfp-${env}-`, ''), s.id.replace(/ServiceRole.*/, ''), actions(s).sort()]),
+    );
+    expect(users.sort()).toEqual([
+      ['svc-notificacoes', 'Delivery', ['kms:Decrypt']],
+      ['svc-tarefas-e-calendario', 'Reminders', ['kms:Encrypt', 'kms:GenerateDataKey*', 'kms:ReEncrypt*']],
+    ]);
+  });
+
+  it('svc-notificacoes: the intake gets every event it handles, and no other', () => {
+    const source = readFileSync(join(INFRA, '../servicos/servicos-cqrs/servico-notificacoes/command-side/src/application/intake.ts'), 'utf8');
+    const handled = [...source.matchAll(/case '(\w+\.\w+)':/g)].map(([, name]) => `mfp.${name}.`).sort();
+    const rules = ofType(services.find((s) => s.name === `mfp-${env}-svc-notificacoes`)!, 'AWS::Events::Rule').filter(([, r]) => /-intake(-family)?$/.test(String(r.Properties?.['Name'])));
+    const asked = rules.flatMap(([, r]) => (r.Properties?.['EventPattern'] as { 'detail-type': { prefix: string }[] })['detail-type'].map(({ prefix }) => prefix));
+    expect(rules).toHaveLength(2);
+    expect(asked.filter((prefix) => !prefix.startsWith('direct.')).sort()).toEqual(handled);
+  });
+
+  it('svc-notificacoes is there before the planner asks it for a reminder', () => {
+    const { artifacts } = JSON.parse(readFileSync(join(outdirs.find((dir) => dir.includes(`-${env}-`))!, 'manifest.json'), 'utf8')) as { artifacts: Record<string, { dependencies?: string[] }> };
+    expect(artifacts[`mfp-${env}-svc-tarefas-e-calendario`]?.dependencies).toContain(`mfp-${env}-svc-notificacoes`);
+  });
+
+  it('svc-notificacoes: only the intake makes schedules, in the group of the service, and they reach only the deliveries', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-notificacoes`)!;
+    const schedules = statements(stack).filter((s) => actions(s).some((a) => a.startsWith('scheduler:') || a === 'iam:PassRole'));
+    expect(schedules.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s)])).toEqual([
+      ['Intake', ['scheduler:CreateSchedule', 'scheduler:DeleteSchedule']],
+      ['Intake', ['iam:PassRole']],
+    ]);
+    expect(JSON.stringify(schedules[0]!.Resource)).toContain(`:schedule/mfp-${env}-notificacoes/*`);
+    const role = statements(stack).filter((s) => s.id.startsWith('SchedulerRole'));
+    expect(role).toHaveLength(1);
+    expect(JSON.stringify(role[0]!.Resource)).toContain('DeliveryQueue');
+  });
+
   it('the web origin lets the web-app call the API of the assistant', () => {
     const preview = stacks.find((s) => s.name === `mfp-${env}-preview`)!;
     const [[, amplify]] = ofType(preview, 'AWS::Amplify::App') as [[string, Resource]];
@@ -472,7 +519,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     );
   });
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-notificacoes', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: only the functions that own the writes can write the write table',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
@@ -519,7 +566,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(routes.filter((key) => key.includes('/Admin') && key.includes('/nutrition/')).sort()).toEqual(expected.sort());
   });
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-notificacoes', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;

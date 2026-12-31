@@ -605,7 +605,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "e21946758dad88ba",
+    "ROTEIRO": "308eb34fe26c5c03",
     "TEXTO:session.skipRestShort": "8b48a1ccf75753cb",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "2d3181208cde3a98",
@@ -757,13 +757,13 @@
     "TEXTO:goals.updated": "3092f49c7e5db718",
     "TEXTO:progress.entryDeleted": "4527244d0e32e76d",
     "TEXTO:summary.workoutEdited": "a7bf13bcc5bfeaeb",
-    "TEXTO:goals.archivedNotice": "19acab3cd6d9aa6f",
-    "TEXTO:goals.completedNotice": "2ca699528c1ebe33",
-    "TEXTO:goals.deletedNotice": "a89034967e2070b1",
-    "TEXTO:goals.reactivatedNotice": "1879b8ffda2b2b7e",
-    "TEXTO:summary.changeAdded": "b3b1cf2d3ff78a09",
-    "TEXTO:summary.changeOrder": "41ba2890a744cd42",
-    "TEXTO:summary.changeSupersetUndone": "89204025f2fdc256"
+    "TEXTO:goals.archivedNotice": "a2a7f25b0d9be45d",
+    "TEXTO:goals.completedNotice": "9d6ab33206576899",
+    "TEXTO:goals.deletedNotice": "e1890d88b5bef0d3",
+    "TEXTO:goals.reactivatedNotice": "5611d8ac1c550c70",
+    "TEXTO:summary.changeAdded": "63473fc8cde189dc",
+    "TEXTO:summary.changeOrder": "77ebc98b199f1b87",
+    "TEXTO:summary.changeSupersetUndone": "86014415975bda60"
   },
   "mudancas": [
     {
@@ -10280,76 +10280,76 @@
       "para": "504ac55a0a9f737a"
     },
     {
-      "item": "ROTEIRO",
-      "classe": "mecanica",
-      "ref": "DIV-2417",
-      "em": "2026-12-31T17:13:03",
-      "sha": "b989212c0c",
-      "de": "a36118c871d34918",
-      "para": "e21946758dad88ba"
-    },
-    {
       "item": "TEXTO:goals.archivedNotice",
       "classe": "mecanica",
       "ref": "DIV-2187",
-      "em": "2026-12-31T17:13:05",
-      "sha": "b989212c0c",
+      "em": "2026-12-31T18:36:06",
+      "sha": "d05de2a294",
       "de": "916ac5183eb38d4e",
-      "para": "19acab3cd6d9aa6f"
+      "para": "a2a7f25b0d9be45d"
     },
     {
       "item": "TEXTO:goals.completedNotice",
       "classe": "mecanica",
       "ref": "DIV-2187",
-      "em": "2026-12-31T17:13:06",
-      "sha": "b989212c0c",
+      "em": "2026-12-31T18:36:08",
+      "sha": "d05de2a294",
       "de": "c397579cc4461b10",
-      "para": "2ca699528c1ebe33"
+      "para": "9d6ab33206576899"
     },
     {
       "item": "TEXTO:goals.deletedNotice",
       "classe": "mecanica",
       "ref": "DIV-2187",
-      "em": "2026-12-31T17:13:08",
-      "sha": "b989212c0c",
+      "em": "2026-12-31T18:36:11",
+      "sha": "d05de2a294",
       "de": "076018fccf7fd07b",
-      "para": "a89034967e2070b1"
+      "para": "e1890d88b5bef0d3"
     },
     {
       "item": "TEXTO:goals.reactivatedNotice",
       "classe": "mecanica",
       "ref": "DIV-2187",
-      "em": "2026-12-31T17:13:09",
-      "sha": "b989212c0c",
+      "em": "2026-12-31T18:36:13",
+      "sha": "d05de2a294",
       "de": "4c2c484a81129321",
-      "para": "1879b8ffda2b2b7e"
+      "para": "5611d8ac1c550c70"
     },
     {
       "item": "TEXTO:summary.changeAdded",
       "classe": "mecanica",
       "ref": "DIV-2610",
-      "em": "2026-12-31T17:13:10",
-      "sha": "b989212c0c",
+      "em": "2026-12-31T18:36:15",
+      "sha": "d05de2a294",
       "de": "398fc584bfc2f237",
-      "para": "b3b1cf2d3ff78a09"
-    },
-    {
-      "item": "TEXTO:summary.changeOrder",
-      "classe": "mecanica",
-      "ref": "DIV-2610",
-      "em": "2026-12-31T17:13:14",
-      "sha": "b989212c0c",
-      "de": "59d76c55f246b4c4",
-      "para": "41ba2890a744cd42"
+      "para": "63473fc8cde189dc"
     },
     {
       "item": "TEXTO:summary.changeSupersetUndone",
       "classe": "mecanica",
       "ref": "DIV-2610",
-      "em": "2026-12-31T17:13:18",
-      "sha": "b989212c0c",
+      "em": "2026-12-31T18:36:17",
+      "sha": "d05de2a294",
       "de": "504ac55a0a9f737a",
-      "para": "89204025f2fdc256"
+      "para": "86014415975bda60"
+    },
+    {
+      "item": "TEXTO:summary.changeOrder",
+      "classe": "mecanica",
+      "ref": "DIV-2610",
+      "em": "2026-12-31T18:36:19",
+      "sha": "d05de2a294",
+      "de": "59d76c55f246b4c4",
+      "para": "77ebc98b199f1b87"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2417",
+      "em": "2026-12-31T18:36:21",
+      "sha": "d05de2a294",
+      "de": "a36118c871d34918",
+      "para": "308eb34fe26c5c03"
     }
   ]
 }

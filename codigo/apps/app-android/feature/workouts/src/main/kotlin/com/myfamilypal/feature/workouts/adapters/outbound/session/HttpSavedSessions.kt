@@ -104,8 +104,12 @@ class HttpSavedSessions(private val store: HttpHealthStore) : SavedSessions {
         swaps = swaps.map { SessionChanges.Swap(it.from, it.to) },
         rests = rests.map { SessionChanges.Rest(it.exerciseName, it.restSeconds) },
         supersets = supersets,
-        regrouped = supersets.isNotEmpty(),
+        regrouped = supersets.isNotEmpty() || supersetsUndone.isNotEmpty(),
         other = other,
+        added = added,
+        sets = setCounts.map { SessionChanges.Sets(it.exerciseName, it.setCount) },
+        undone = supersetsUndone,
+        reordered = reordered,
     )
 
     private companion object {
@@ -144,12 +148,20 @@ internal data class WorkoutChangesDto(
     val swaps: List<SwapDto> = emptyList(),
     val rests: List<RestChangeDto> = emptyList(),
     val supersets: List<List<String>> = emptyList(),
+    // Absent in an answer from before these fields (SAU-P-44): then only `other` says that there is more.
+    val added: List<String> = emptyList(),
+    val setCounts: List<SetCountChangeDto> = emptyList(),
+    val supersetsUndone: List<List<String>> = emptyList(),
+    val reordered: Boolean = false,
     val other: Boolean = false,
     val loadsDiffer: Boolean = false,
 )
 
 @Serializable
 internal data class SwapDto(val from: String, val to: String)
+
+@Serializable
+internal data class SetCountChangeDto(val exerciseName: String, val setCount: Int)
 
 @Serializable
 internal data class RestChangeDto(val exerciseName: String, val restSeconds: Int)

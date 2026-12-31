@@ -1,13 +1,22 @@
 package com.myfamilypal.feature.foods
 
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.feature.foods.domain.FieldError
 import com.myfamilypal.feature.foods.domain.FoodForm
+import com.myfamilypal.feature.foods.domain.FoodInput
+import com.myfamilypal.feature.foods.domain.FoodsGateway
 import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.validate
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -19,6 +28,45 @@ internal fun FoodsScreens.fill(compose: androidx.compose.ui.test.junit4.ComposeC
 }
 
 class RfAliAlimento005Test : FoodsScreenTest() {
+    private var refused = true
+    override fun world() = FoodsWorld { real ->
+        object : FoodsGateway by real {
+            override suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String> =
+                if (refused) MfpResult.Failure(MfpError.Network()) else real.createFood(familyId, input)
+        }
+    }
+
+    @BeforeTest
+    fun accepts() {
+        refused = false
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-005) com a tela rolada até o fim, a recusa ao salvar vem para a vista, a cada tentativa (DIV-1163)`() {
+        s.form()
+        s.fill(compose, "Nome", "Pão integral da feira")
+        s.fill(compose, "Carboidrato, g", "43")
+        s.fill(compose, "Proteína, g", "12")
+        s.fill(compose, "Gordura, g", "4")
+        refused = true
+        repeat(2) {
+            compose.onNodeWithContentDescription("Sódio", substring = true).performScrollTo()
+            compose.onNodeWithText("Pão integral da feira").assertIsNotDisplayed()
+            s.click("Salvar")
+            s.idle(1_000)
+            compose.onNodeWithText("conexão", substring = true).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-008, RN-ALI-ALIMENTO-024) aberto pelo código de barras a partir de uma receita, o cadastro não oferece Pelos ingredientes`() {
+        s.form(barcode = "7891234567895", ingredientFor = IngredientFor.Recipe)
+        s.exists("Por porção do rótulo")
+        s.absent("Pelos ingredientes")
+        s.form(ingredientFor = IngredientFor.Recipe)
+        s.exists("Pelos ingredientes")
+    }
+
     @Test
     fun `(RF-ALI-ALIMENTO-005) C01 Cadastro válido`() {
         s.form()

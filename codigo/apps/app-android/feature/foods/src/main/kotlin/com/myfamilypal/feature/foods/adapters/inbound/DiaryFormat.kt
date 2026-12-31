@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import android.content.res.Resources
+import androidx.annotation.StringRes
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.core.designsystem.components.MfpMacro
@@ -184,9 +185,21 @@ internal object DiaryFormat {
         return "${measureLabel(res, m.name ?: m.kind, 1.0)} (${FoodsFormat.amount(res, m.baseAmount, liquid)})"
     }
 
-    /** A quantity typed with comma or point, above 0 and up to 9999, with two decimals at most; else null. */
-    fun parseQuantity(text: String): Double? {
-        val n = typedNumber(text).toDoubleOrNull() ?: return null
-        return if (n > 0 && n <= 9999) (n * 100).roundToLong() / 100.0 else null
-    }
+    /**
+     * A quantity typed with comma or point, as it is kept: grams and milliliters even when typed in ounces. Null unless above 0
+     * and up to [MAX_QUANTITY].
+     */
+    fun parseQuantity(text: String, measureId: String? = null): Double? =
+        typedQuantity(text)?.let { FoodUnits.storedQuantity(it, measureId) }?.takeIf { it > 0 && it <= MAX_QUANTITY }
+
+    /** With two decimals at most. */
+    private fun typedQuantity(text: String) = typedNumber(text).toDoubleOrNull()?.takeIf { it > 0 }?.let { (it * 100).roundToLong() / 100.0 }
+
+    /** Why [parseQuantity] refuses the text: past the limit, a greater number would not help (RF-ALI-DIARIO-003 C05). */
+    @StringRes
+    fun quantityError(text: String): Int =
+        if ((typedQuantity(text) ?: 0.0) > 0) R.string.add_food_quantity_too_large else R.string.add_food_quantity_invalid
+
+    /** The most the service takes of one item, as kept (CMD-LogFood, CMD-LogPlannedMeal). */
+    const val MAX_QUANTITY = 9_999.0
 }

@@ -7,7 +7,13 @@ package com.myfamilypal.feature.foods.domain
 data class ItemSource(val kind: ItemKind, val id: String, val name: String, val menuParts: List<String>? = null)
 
 /** What an item has that the member avoids: allergens, or the diet it does not fit (RN-ALI-DIARIO-012, RN-ALI-RESTRICAO-003). */
-data class RestrictionConflict(val name: String, val allergens: List<String>, val diet: String? = null)
+data class RestrictionConflict(
+    val name: String,
+    val allergens: List<String>,
+    val diet: String? = null,
+    /** Planned dish that left the catalog with its ingredients: what it has cannot be checked, now or later (RF-ALI-DIARIO-006 C08). */
+    val gone: Boolean = false,
+)
 
 /** Nothing the member avoids: there is no need to read what each item has. */
 val DietaryRestrictions.none get() = excludedAllergens.isEmpty() && diet == null
