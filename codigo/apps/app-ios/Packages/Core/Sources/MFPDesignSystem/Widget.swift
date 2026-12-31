@@ -503,8 +503,9 @@ public struct MfpWidgetListItem: Identifiable, Equatable, Sendable {
     }
 }
 
-/// Short list, one pill per member.
+/// Short list, one pill per member. With an accessibility font a state that does not fit beside the name goes below it.
 public struct MfpWidgetList: View {
+    @Environment(\.dynamicTypeSize.isAccessibilitySize) private var largeText
     let items: [MfpWidgetListItem]
     public init(_ items: [MfpWidgetListItem]) { self.items = items }
     public var body: some View {
@@ -515,13 +516,24 @@ public struct MfpWidgetList: View {
                     Text(MfpAvatar.initial(item.name)).font(sans(10, .bold)).foregroundStyle(fg)
                         .dynamicTypeSize(...DynamicTypeSize.accessibility1)  // as in MfpAvatar
                         .frame(width: 22, height: 22).background(bg, in: .circle).accessibilityHidden(true)
-                    Text(item.name).font(sans(12)).foregroundStyle(MfpColor.textPrimary)
-                    Text(item.state).font(sans(12, item.done ? .medium : .regular)).foregroundStyle(item.done ? MfpColor.successFg : MfpColor.textSecondary)
+                    if largeText {
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: MfpSpace.s1) { texts(item) }
+                            VStack(alignment: .leading, spacing: 0) { texts(item) }
+                        }
+                    } else {
+                        texts(item)
+                    }
                 }
                 .padding(EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 8))
-                .background(MfpColor.bgSubtle, in: .capsule)
+                .background(MfpColor.bgSubtle, in: largeText ? AnyShape(.rect(cornerRadius: 18)) : AnyShape(.capsule))
             }
         }
+    }
+
+    @ViewBuilder private func texts(_ item: MfpWidgetListItem) -> some View {
+        Text(item.name).font(sans(12)).foregroundStyle(MfpColor.textPrimary)
+        Text(item.state).font(sans(12, item.done ? .medium : .regular)).foregroundStyle(item.done ? MfpColor.successFg : MfpColor.textSecondary)
     }
 }
 
