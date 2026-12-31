@@ -51,8 +51,18 @@ export const MAX_COPIED = 5000;
 /** Limits of the contract (GetEvent). */
 const LIMITS = { title: 500, location: 500, notes: 8000 } as const;
 
+/** The state of a calendar that was never read. */
+const NEVER = ({ calendarId }: CopyRef): SyncState => ({ calendarId, lastSyncedAt: null, failingSince: null, reauthRequired: false, cursor: {}, madeFrom: '', readAllAt: null, triedAt: '', nextAt: '', failures: 0, quiet: 0, announced: false });
+
 /** Nobody of the family asked for it. */
 const SYSTEM: DirectoryMember = { memberId: 'system', kind: 'adult', role: null, userId: null, status: 'active', updatedAt: '' };
+
+/** After a reading that did not work. */
+const retryAt = (now: Date, failures: number): string => new Date(now.getTime() + Math.min(FIRST_RETRY * 2 ** (failures - 1), EVERY.link.first) * MINUTE).toISOString();
+
+/** What the copy was made from: the detail and the version of the credential. */
+const madeOf = (detail: string, credential: number): string => `${detail}:${credential}`;
+const credentialOf = (madeFrom: string | undefined): string | undefined => madeFrom?.split(':')[1];
 
 const hash = (text: string, length: number): string => createHash('sha256').update(text).digest('base64url').slice(0, length);
 
@@ -137,31 +147,54 @@ export const createCalendarSync = ({ repo, copy, sources, cipher, clock, ids, sy
     return { added, updated: puts.filter(({ sk, digest }) => known.has(hashOf(sk)) && before.get(sk) !== digest).length, removed: deletes.filter((sk) => !gone.has(hashOf(sk))).length };
   };
 
-  const failed = async (ref: CopyRef, connection: CalendarConnection, madeFrom: string, before: SyncState | undefined, error: SourceError): Promise<void> => {
+  /** Says it once for the whole account, even when all its calendars fail at the same moment. */
+  const announce = (ref: CopyRef, { id, provider }: CalendarConnection, reason: 'reauthRequired' | 'notUpdating', credential: number): Promise<void> =>
+    commit(
+      ref.familyId,
+      async () => [await repo.get(ref.familyId, 'CONNECTION', id)].filter((c) => c !== undefined),
+      (work, [stored]) => {
+        if (!stored || stored.deleted || (stored.broken?.reason === reason && stored.broken.credential === credential)) return;
+        work.put({ ...stored, broken: { reason, credential } });
+        work.emit('CalendarConnectionBroken', { ...(provider === 'google' ? { connectionId: id } : { calendarId: ref.calendarId }), reason }, id);
+      },
+    );
+
+  const failed = async (ref: CopyRef, connection: CalendarConnection, credential: number, before: SyncState | undefined, error: SourceError): Promise<void> => {
     const now = clock.now();
     const at = now.toISOString();
     const failures = (before?.failures ?? 0) + 1;
-    const reauthRequired = error.problem === 'access-removed';
+    // Only another credential brings the access back: until then, an address that does not answer does not hide it.
+    const same = credentialOf(before?.madeFrom) === String(credential);
+    const reauthRequired = error.problem === 'access-removed' || (same && before?.reauthRequired === true);
     const failingSince = before?.failingSince ?? at;
     const problem = reauthRequired ? 'reauthRequired' : isStale(failingSince, now) ? 'notUpdating' : null;
-    if (problem && !before?.announced) {
-      const who = connection.provider === 'google' ? { connectionId: connection.id } : { calendarId: ref.calendarId };
-      await commit(ref.familyId, nothing, (work) => void work.emit('CalendarConnectionBroken', { ...who, reason: problem }, connection.id));
-    }
-    const wait = Math.min(FIRST_RETRY * 2 ** (failures - 1), EVERY.link.first) * MINUTE;
+    if (problem && !(same && before?.announced)) await announce(ref, connection, problem, credential);
     await copy.putState(ref, {
-      ...(before ?? { calendarId: ref.calendarId, lastSyncedAt: null, cursor: {}, madeFrom, readAllAt: null, quiet: 0 }),
+      ...(before ?? NEVER(ref)),
+      // Without the detail, the next reading writes everything again.
+      madeFrom: same && before ? before.madeFrom : madeOf('', credential),
       failingSince,
       reauthRequired,
       failures,
       announced: problem !== null,
+      reading: false,
       triedAt: at,
-      nextAt: new Date(now.getTime() + wait).toISOString(),
+      nextAt: retryAt(now, failures),
     });
   };
 
+  const worksAgain = (ref: CopyRef, connectionId: string): Promise<void> =>
+    commit(
+      ref.familyId,
+      async () => [await repo.get(ref.familyId, 'CONNECTION', connectionId)].filter((c) => c !== undefined),
+      (work, [stored]) => {
+        if (stored?.broken) work.put({ ...stored, broken: null });
+      },
+    );
+
   /** Reads one calendar. Running twice at the same time, or again, leaves the same copy. */
   const synchronize = async (ref: CopyRef, asked = false): Promise<SyncOutcome> => {
+    let before: SyncState | undefined;
     for (let round = 1; ; round += 1) {
       const found = await find(ref);
       if (!found) {
@@ -170,17 +203,25 @@ export const createCalendarSync = ({ repo, copy, sources, cipher, clock, ids, sy
       }
       const { connection, calendar, credentialVersion, secret } = found;
       const now = clock.now();
-      const before = await copy.state(ref);
-      if (asked && before && now.getTime() - Date.parse(before.triedAt) < ASKED_AGAIN) return 'too-soon';
-      const madeFrom = `${calendar.detail}:${credentialVersion}`;
-      const goesOn = before?.madeFrom === madeFrom && before.readAllAt !== null && now.getTime() - Date.parse(before.readAllAt) < DAY;
+      const at = now.toISOString();
+      const madeFrom = madeOf(calendar.detail, credentialVersion);
+      if (round === 1) {
+        before = await copy.state(ref);
+        if (asked && before && now.getTime() - Date.parse(before.triedAt) < ASKED_AGAIN) return 'too-soon';
+        // Another reading is going on, or died: a message that comes again does not take the place of other families.
+        if (before?.reading && before.nextAt > at && [madeFrom, madeOf('', credentialVersion)].includes(before.madeFrom)) return 'too-soon';
+        const failures = (before?.failures ?? 0) + 1;
+        await copy.putState(ref, { ...(before ?? { ...NEVER(ref), madeFrom: madeOf('', credentialVersion) }), failingSince: before?.failingSince ?? at, failures, reading: true, triedAt: at, nextAt: retryAt(now, failures) });
+      }
+      const last = before;
+      const goesOn = last?.madeFrom === madeFrom && last.readAllAt !== null && now.getTime() - Date.parse(last.readAllAt) < DAY;
       const [from, to] = copiedDays(now);
       let answer: SourceAnswer;
       try {
-        answer = await sources[connection.provider].read({ secret, providerId: calendar.providerId, cursor: goesOn ? before.cursor : {}, from, to });
+        answer = await sources[connection.provider].read({ secret, providerId: calendar.providerId, cursor: goesOn ? last.cursor : {}, from, to });
       } catch (error) {
         if (!(error instanceof SourceError)) throw error;
-        await failed(ref, connection, madeFrom, before, error);
+        await failed(ref, connection, credentialVersion, before, error);
         return 'failed';
       }
       const changes = await write(ref, answer, calendar.detail, before?.madeFrom !== madeFrom);
@@ -188,7 +229,6 @@ export const createCalendarSync = ({ repo, copy, sources, cipher, clock, ids, sy
       const after = await repo.get(ref.familyId, 'CONNECTION', connection.id);
       if (after?.version !== connection.version && round < MAX_ROUNDS) continue;
       const changed = changes.added + changes.updated + changes.removed > 0;
-      const at = now.toISOString();
       const quiet = changed ? 0 : (before?.quiet ?? 0) + 1;
       const { first, most } = EVERY[connection.provider];
       await copy.putState(ref, {
@@ -202,9 +242,11 @@ export const createCalendarSync = ({ repo, copy, sources, cipher, clock, ids, sy
         triedAt: at,
         nextAt: new Date(now.getTime() + Math.min(first + quiet * 10, most) * MINUTE).toISOString(),
         failures: 0,
+        reading: false,
         quiet,
         announced: false,
       });
+      if (before?.announced) await worksAgain(ref, connection.id);
       if (changed) await commit(ref.familyId, nothing, (work) => void work.emit('ExternalCalendarSynced', { calendarId: ref.calendarId, ...changes }, ref.calendarId));
       return changed ? 'synced' : 'unchanged';
     }

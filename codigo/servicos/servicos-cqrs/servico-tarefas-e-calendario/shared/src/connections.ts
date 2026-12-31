@@ -100,6 +100,8 @@ export interface SyncState extends CopyStatus {
   readonly triedAt: string;
   readonly nextAt: string;
   readonly failures: number;
+  /** A reading began and has not ended: one that dies in the middle waits for its next time like any other failure. */
+  readonly reading?: boolean;
   /** Runs in a row without a change. */
   readonly quiet: number;
   /** The problem was already announced. */

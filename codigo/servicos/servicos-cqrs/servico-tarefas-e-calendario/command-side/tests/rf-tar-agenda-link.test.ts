@@ -211,6 +211,52 @@ describe('[RF-TAR-AGENDA-004] Manter as agendas atualizadas', () => {
     expect([await next(), await next(), await next(), await next(), await next()]).toEqual([70, 80, 90, 100, 100]);
   });
 
+  it('a reading that dies in the middle counts as an attempt, and does not fill the queue', async () => {
+    const t = await setup();
+    const id = await t.id();
+    const state = () => t.copyOf.state({ familyId: FAMILY, calendarId: id });
+    t.after({ minutes: 60 });
+    // The function stops: nothing after the reading runs, not even the error.
+    const digests = t.copyOf.digests;
+    t.copyOf.digests = () => new Promise(() => {});
+    t.pages[SCHOOL] = { body: calendar(event('2', 'Festa')) };
+    void t.sync(id);
+    await expect.poll(async () => (await state())?.reading).toBe(true);
+    const sweeps = async (minutes: number) => {
+      let due = 0;
+      for (let i = 0; i < minutes; i += 1) {
+        t.after({ minutes: 1 });
+        due += await t.calendars.sweep();
+      }
+      return due;
+    };
+    expect(await sweeps(4)).toBe(0);
+    expect(await t.sync(id)).toBe('too-soon');
+    expect(await sweeps(1)).toBe(1);
+    void t.sync(id);
+    await expect.poll(async () => (await state())?.failures).toBe(2);
+    expect(await sweeps(9)).toBe(0);
+    expect(await sweeps(1)).toBe(1);
+    t.copyOf.digests = digests;
+    expect(await t.sync(id)).toBe('synced');
+    expect(await state()).toMatchObject({ failures: 0, reading: false, failingSince: null });
+  });
+
+  it('a first reading that dies is tried again by the sweep', async () => {
+    const t = await setup();
+    const digests = t.copyOf.digests;
+    t.copyOf.digests = () => new Promise(() => {});
+    const { calendarId } = (await t.send<{ calendarId: string }>('jessica', 'SubscribeCalendarLink', { url: SCHOOL, name: 'Escola', ownerMemberId: null, detail: 'full' })).body.result;
+    const added = t.events('ExternalCalendarAdded')[0] as never;
+    void t.handle(added);
+    await expect.poll(async () => (await t.copyOf.state({ familyId: FAMILY, calendarId }))?.reading).toBe(true);
+    t.copyOf.digests = digests;
+    expect(await t.handle(added)).toBe('too-soon');
+    t.after({ minutes: 5 });
+    expect(await t.calendars.sweep()).toBe(1);
+    expect(await t.sync(calendarId)).toBe('synced');
+  });
+
   it('the period moves on: after a day everything is read again, even without a change', async () => {
     const t = await setup();
     const weekly = calendar(event('1', 'Aula', '20261202', ['RRULE:FREQ=DAILY']));
