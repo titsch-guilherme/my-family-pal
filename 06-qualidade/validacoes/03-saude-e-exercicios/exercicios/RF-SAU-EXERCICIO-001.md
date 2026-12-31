@@ -144,7 +144,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E25 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957; web e serviço depois da r41 (DIV-2117, DIV-2187): workouts 505, goals 176, ui-web 135; captura da folha de filtros refeita no Chromium (100%). Rodada depois da mudança da tela; registrada aqui no PR 960 |
 | E26 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 | E27 | 2026-12-31 | `97b618a2f` | Local Linux (nuvem): Vitest | passou | PR do filtro `curated` (DEC-2537), branch `claude/project-thread-cfag2e`; serviço de saúde 332 e 188, api-agente 793, web-app workouts 507, contratos 638, sem falha |
-| E28 | 2026-12-31 | `e3cdf71850` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1498, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
+| E28 | 2026-12-31 | `9e28e20984` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1507, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
 
 ## 3. RNF verificados junto
 

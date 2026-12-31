@@ -179,7 +179,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-27 | `b02424cd9d` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | app-ios sobre a junção do [PR 908](https://github.com/titsch-guilherme/my-family-pal/pull/908): Core 151, Workouts 435, Goals 169 e capturas do 03 126 |
 | E12 | 2026-12-27 | `240fb0ba80` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 912](https://github.com/titsch-guilherme/my-family-pal/pull/912), com as correções da revisão: Core 152, Workouts 452, Goals 169, capturas do 03 130 e 3 fluxos simulados |
 | E13 | 2026-12-28 | `3eb90341c9` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#950: app-android unit-jvm 1182 |
-| E14 | 2026-12-31 | `e3cdf71850` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1498, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
+| E14 | 2026-12-31 | `9e28e20984` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1507, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
 
 ## 3. RNF verificados junto
 

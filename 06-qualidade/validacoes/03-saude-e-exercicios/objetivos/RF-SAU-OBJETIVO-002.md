@@ -152,7 +152,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E33 | 2026-12-31 | `a55c371c92` | Local (swift test, macOS e Xcode, simulador de iPhone 18 Pro) | passou | [PR 1081](https://github.com/titsch-guilherme/my-family-pal/pull/1081); Goals 208 e capturas do 03 138, sem falha; jornadas 03/03, 05 e 58 contra dev em `fadafb0699`, mesmo código do app (DIV-2415, DIV-2447) |
 | E34 | 2026-12-31 | `8d71f5478f` | Local (Vitest e Chromium, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); web-app: workouts 516, goals 189, ui-web 139; sem falha; "Voltar" recua um passo e a medida trocada apaga o alvo (r42) |
 | E35 | 2026-12-31 | `93373951d0` | Local (Vitest, nuvem) | passou | [PR 1096](https://github.com/titsch-guilherme/my-family-pal/pull/1096); servico-saude: command-side 332 e query-side 193, sem falha |
-| E36 | 2026-12-31 | `e3cdf71850` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1498, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
+| E36 | 2026-12-31 | `9e28e20984` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1507, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
 
 ## 3. RNF verificados junto
 
