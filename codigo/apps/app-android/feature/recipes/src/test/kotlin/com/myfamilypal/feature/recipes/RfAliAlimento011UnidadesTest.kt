@@ -84,4 +84,20 @@ class RfAliAlimento011UnidadesTest : RecipesScreenTest() {
         s.clickLast("Salvar")
         assertEquals(2.0, s.world.recipe(CURRY)!!.ingredients.first { it.foodId == before.foodId }.quantity)
     }
+
+    /** 400 oz is 11.340 g, and the service takes up to 10.000 of an ingredient. */
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - o limite da quantidade vale em gramas`() {
+        s.form()
+        s.click("Adicionar ingrediente")
+        s.type("Buscar alimento", "aveia")
+        s.click("Aveia em flocos")
+        s.type("Quanto?", "400")
+        s.clickLast("Adicionar")
+        s.exists("Informe uma quantidade menor.")
+        s.type("Quanto?", "0")
+        s.exists("Informe uma quantidade maior que 0.")
+        s.type("Quanto?", "350")
+        s.absent("Informe uma quantidade", substring = true)
+    }
 }

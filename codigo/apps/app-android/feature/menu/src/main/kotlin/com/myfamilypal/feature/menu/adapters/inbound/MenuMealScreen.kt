@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
@@ -40,6 +41,7 @@ import com.myfamilypal.core.designsystem.components.MfpPickerField
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.menu.R
@@ -114,11 +116,17 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
             Text(s.shown.recipeName, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, style = MaterialTheme.typography.headlineSmall)
             Note("${MenuFormat.dayLong(res, s.meal.date)} · ${MenuFormat.mealName(res, s.meal.meal)} · ${perServingText(s.shown)}")
         }
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
         // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
         // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
         val allergens = MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor).filterIsInstance<MenuRules.Conflict.Allergen>()
         conflictTexts(allergens, s.context).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
+        if (s.unread.isNotEmpty()) {
+            MfpBanner(
+                MenuFormat.unreadText(res, s.unread), tone = MfpTone.Warning, icon = MenuIcons.Warning,
+                actions = { MfpButton(stringResource(R.string.common_retry), vm::retryRestrictions, style = MfpButtonStyle.Text, busy = s.readingRestrictions) },
+            )
+        }
         PeopleChips(s.context.copy(members = s.people), s.member.memberId, vm::select)
         // Another person starts over: what was being typed, or announced, was about the one before.
         key(s.member.memberId) {
@@ -158,7 +166,7 @@ private fun EmptyMeal(s: MenuMealViewModel.Empty, vm: MenuMealViewModel, snackba
     val choose = stringResource(R.string.menu_choose_recipe)
     MenuFrame(stringResource(R.string.menu_adjust_meal), snackbar, gap = 12.dp) {
         Note("${MenuFormat.dayLong(res, s.slot.date)} · ${MenuFormat.mealName(res, s.slot.meal)}")
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
+        error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
         MfpEmptyState(title = stringResource(R.string.menu_no_meal), module = MfpModule.Alimentacao, actions = { MfpButton(choose, { vm.loadDishes(); open = true }, busy = busy) })
     }
     if (open) {
@@ -176,11 +184,12 @@ private fun ConfirmDish(c: MenuMealViewModel.Confirm, meal: Meal, context: MenuC
     val res = LocalContext.current.resources
     val reasons = listOfNotNull(
         c.otherMeals?.let { stringResource(R.string.menu_incompatible_meal, it.joinToString(", ") { m -> MenuFormat.mealInText(res, m) }, MenuFormat.mealInText(res, meal)) },
-    ) + conflictTexts(c.conflicts, context)
+    ) + conflictTexts(c.conflicts, context) + listOfNotNull(c.unread.takeIf { it.isNotEmpty() }?.let { MenuFormat.unreadText(res, it) })
     MfpDialog(
         title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, meal)),
         // Each reason is a sentence: the catalog ends some with a period and some without it.
-        body = reasons.joinToString(" ") { if (it.endsWith(".")) it else "$it." },
+        // Without the family's list there is nobody to name, and the question goes alone.
+        body = reasons.takeIf { it.isNotEmpty() }?.joinToString(" ") { if (it.endsWith(".")) it else "$it." },
         confirm = stringResource(R.string.menu_use_anyway),
         dismiss = stringResource(R.string.common_cancel),
         onConfirm = vm::confirmPick,

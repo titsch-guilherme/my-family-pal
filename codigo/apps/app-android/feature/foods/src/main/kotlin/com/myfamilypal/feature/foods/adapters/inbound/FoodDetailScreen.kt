@@ -59,6 +59,7 @@ import com.myfamilypal.core.designsystem.components.MfpNutritionLevel
 import com.myfamilypal.core.designsystem.components.MfpNutritionRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -207,7 +208,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
         } else {
             MfpBanner(stringResource(R.string.foods_base_read_only), tone = MfpTone.Info)
         }
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
     }
     CaloriePanel(f, c.shownMeasure)
     if (!c.family) {
