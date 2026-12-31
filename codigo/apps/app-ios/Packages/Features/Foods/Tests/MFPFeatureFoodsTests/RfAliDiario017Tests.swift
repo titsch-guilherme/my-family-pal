@@ -116,6 +116,21 @@ import Testing
         #expect(m.warning?.conflicts.map(\.name) == ["Iogurte natural integral"] && m.warning?.total == 2)
     }
 
+    @Test("[RF-ALI-DIARIO-017] C03 item desmarcado e remarcado depois da resposta - o botão volta a perguntar") func changedAndBack() async throws {
+        let (w, m) = try await three()
+        let chosen = m.current!.chosen, last = try #require(chosen.last)
+        await w.gateway.holdReads(of: Curry.recipe)
+        let asked = Task { await m.logChosen() }
+        while await w.gateway.waitingReads(of: Curry.recipe) == 0 { await Task.yield() }
+        m.toggle(last)
+        await w.gateway.answerReads(of: Curry.recipe)
+        await asked.value
+        m.toggle(last)
+        #expect(m.current!.chosen == chosen && !m.checkingChosen && m.warning == nil)
+        await m.logChosen()
+        #expect(m.warning?.conflicts.count == 2)
+    }
+
     /// With "peanut" nothing conflicts, and the late answer would log the three without asking.
     @Test("[RF-ALI-DIARIO-017] C03 \"Quanto?\" aberto enquanto as leituras chegam - o pedido é cancelado: não registra nem pergunta por cima",
           arguments: ["milk", "peanut"], [false, true])

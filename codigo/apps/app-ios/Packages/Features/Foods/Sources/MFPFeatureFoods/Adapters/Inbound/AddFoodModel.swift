@@ -453,8 +453,10 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         } catch {
             answer = .failure(error)
         }
-        guard asking == mine, let now = current, asked(now) == mine else { return }
+        guard asking == mine else { return }
+        // Answered, also when it is late: what was chosen may come back to what was asked, and nobody would answer again.
         asking = nil
+        guard let now = current, asked(now) == mine else { return }
         switch answer {
         case .failure(let error): self.error = ActionError(error)
         case .success(let found?): warning = found
