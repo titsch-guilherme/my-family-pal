@@ -68034,8 +68034,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0c7ec57228",
-      "comparado_em": "2026-12-31T10:34:19"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:16"
     },
     {
       "arquivo": "web-diario-sem-conexao-expanded-escuro.png",
@@ -68080,8 +68080,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0c7ec57228",
-      "comparado_em": "2026-12-31T10:34:20"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:17"
     },
     {
       "arquivo": "web-diario-sem-conexao-large-escuro.png",
@@ -68126,8 +68126,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0c7ec57228",
-      "comparado_em": "2026-12-31T10:34:22"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:19"
     },
     {
       "arquivo": "web-diario-sem-conexao-medium-escuro.png",
@@ -68172,8 +68172,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0c7ec57228",
-      "comparado_em": "2026-12-31T10:34:23"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:20"
     },
     {
       "arquivo": "web-diario-trocar-item-compact-escuro.png",
@@ -70035,8 +70035,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a3233d89bf",
-      "comparado_em": "2026-12-31T10:18:53"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:22"
     },
     {
       "arquivo": "web-receitas-detalhe-expanded.png",
@@ -70058,8 +70058,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a3233d89bf",
-      "comparado_em": "2026-12-31T10:18:54"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:23"
     },
     {
       "arquivo": "web-receitas-detalhe-flexivel-compact.png",
@@ -70173,8 +70173,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a3233d89bf",
-      "comparado_em": "2026-12-31T10:18:56"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:24"
     },
     {
       "arquivo": "web-receitas-detalhe-medium.png",
@@ -70196,8 +70196,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a3233d89bf",
-      "comparado_em": "2026-12-31T10:18:57"
+      "sha": "e576589425",
+      "comparado_em": "2026-12-31T16:14:26"
     },
     {
       "arquivo": "web-receitas-do-app-compact.png",
