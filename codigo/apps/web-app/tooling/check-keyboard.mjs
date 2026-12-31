@@ -57,6 +57,15 @@ const type = async (page, field, keyboard) => {
   await page.evaluate((px) => window.showKeyboard(px), keyboard);
   await page.waitForTimeout(300);
 };
+/** The system's larger font: every text twice its size, the layout in the same pixels. */
+const doubleFont = (page, selector) =>
+  page.evaluate((all) => {
+    const sizes = [...document.querySelectorAll(all)].map((el) => [el, parseFloat(getComputedStyle(el).fontSize), parseFloat(getComputedStyle(el).lineHeight)]);
+    for (const [el, size, line] of sizes) {
+      el.style.fontSize = `${size * 2}px`;
+      if (line) el.style.lineHeight = `${line * 2}px`;
+    }
+  }, selector);
 const picture = (page, name) => (images ? page.screenshot({ path: path.join(images, `${name}.png`) }) : undefined);
 const between = (from, to, steps = 12) => Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps);
 const drag = async (page, ys, stepMs, sheet) => {
@@ -84,14 +93,7 @@ const drag = async (page, ys, stepMs, sheet) => {
 }
 {
   const page = await open('foods/new', { width: 320, height: 568 });
-  // The system's larger font: every text twice its size, the layout in the same pixels.
-  await page.evaluate(() => {
-    const sizes = [...document.querySelectorAll('#root *')].map((el) => [el, parseFloat(getComputedStyle(el).fontSize), parseFloat(getComputedStyle(el).lineHeight)]);
-    for (const [el, size, line] of sizes) {
-      el.style.fontSize = `${size * 2}px`;
-      if (line) el.style.lineHeight = `${line * 2}px`;
-    }
-  });
+  await doubleFont(page, '#root *');
   const input = page.getByRole('textbox').last();
   await type(page, input, 260);
   const f = await box(input);
@@ -213,6 +215,36 @@ for (const [width, height] of [[700, 480], [1000, 420], [700, 1200]]) {
   check(`Entry screen on ${width} x ${height}: the top of the content is in reach`, above >= 0, seen);
   // The drawing of the window it fits in does not change.
   if (height === 1200) check(`Entry screen on ${width} x ${height}: the content is centered`, Math.abs(above - seen.left) <= 2, seen);
+  await page.context().close();
+}
+
+// --- A long question with a larger font on a small phone, upright and on its side (RNF-USAB-005, DIV-2584): the text
+// scrolls and the actions stay in view. 180 x 320 is the browser's zoom at 200% on the same phone.
+for (const [width, height, font] of [[360, 640, 2], [640, 360, 2], [180, 320, 1], [360, 640, 1]]) {
+  const page = await open('diary/add?meal=afternoon_snack', { width, height });
+  await page.getByText('Favoritos', { exact: true }).first().click();
+  const choose = (name) => page.getByRole('button', { name: `Escolher ${name}` }).first().click();
+  await choose('Iogurte natural integral');
+  await choose('Granola');
+  await page.getByLabel('Buscar alimento ou receita').fill('curry');
+  await choose('Frango ao curry com arroz');
+  await page.getByRole('button', { name: 'Escolhidos (3)' }).click();
+  await page.getByRole('button', { name: 'Registrar 3 itens' }).click();
+  const dialog = page.locator('.mfp-dialog');
+  await dialog.waitFor();
+  if (font === 2) await doubleFont(page, '.mfp-dialog, .mfp-dialog *');
+  await page.waitForTimeout(100);
+  await picture(page, `dialog-${width}x${height}-${font}`);
+  const buttons = await Promise.all((await dialog.getByRole('button').all()).map(box));
+  const reach = async (end) => {
+    await dialog.evaluate((el, last) => (el.scrollTop = last ? el.scrollHeight : 0), end);
+    await page.waitForTimeout(50);
+    return { title: await box(dialog.locator('.mfp-dialog__title')), body: await box(dialog.locator('.mfp-dialog__body')), actions: await box(dialog.locator('.mfp-dialog__actions')) };
+  };
+  const [whole, top, bottom] = [await box(dialog), await reach(false), await reach(true)];
+  const ok = whole.top >= 0 && whole.bottom <= height && buttons.length === 2 && buttons.every((b) => b.top >= 0 && b.bottom <= height) && top.title.top >= 0 && bottom.body.bottom <= bottom.actions.top;
+  check(`Dialog on ${width} x ${height}, text at ${font * 100}%: the actions are in view and all the text is in reach`, ok, { whole, buttons, top, bottom });
+  await picture(page, `dialog-${width}x${height}-${font}-end`);
   await page.context().close();
 }
 
