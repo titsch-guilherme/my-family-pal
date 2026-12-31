@@ -22127,6 +22127,40 @@
         "web:workouts"
       ]
     },
+    "summary.changeAdded": {
+      "en-US": "{exercise} is added to “{workout}”",
+      "pt-BR": "{exercise} entra em “{workout}”",
+      "parametros": [
+        "exercise",
+        "workout"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.changeSupersetUndone": {
+      "en-US": "Superset undone · {exercises}",
+      "pt-BR": "Superset desfeito · {exercises}",
+      "parametros": [
+        "exercises"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.changeOrder": {
+      "en-US": "New exercise order",
+      "pt-BR": "Nova ordem dos exercícios",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
     "summary.useTodayWeights": {
       "en-US": "Use today's weights as targets",
       "pt-BR": "Usar as cargas de hoje como alvo",
@@ -23020,6 +23054,42 @@
     "goals.updated": {
       "en-US": "Goal updated.",
       "pt-BR": "Objetivo atualizado.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.completedNotice": {
+      "en-US": "Goal completed.",
+      "pt-BR": "Objetivo concluído.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.archivedNotice": {
+      "en-US": "Goal archived.",
+      "pt-BR": "Objetivo arquivado.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.reactivatedNotice": {
+      "en-US": "Goal reactivated.",
+      "pt-BR": "Objetivo reativado.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.deletedNotice": {
+      "en-US": "Goal deleted.",
+      "pt-BR": "Objetivo excluído.",
       "destinos": [
         "android:goals",
         "ios:goals",

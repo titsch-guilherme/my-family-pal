@@ -101,11 +101,15 @@ public struct SavedSummaryView: View {
         .disabled(model.busy)
     }
 
-    /// Uma linha por mudança com nome: trocas, descansos e supersets.
+    /// One line for each change (RN-SAU-EXECUCAO-006).
     static func lines(_ c: SavedChanges, workoutName: String?) -> String? {
         let all = c.swaps.map { T.summaryUpdateWorkoutHelp($0.from, $0.to, workoutName ?? "") }
+            + c.added.map { T.summaryChangeAdded($0, workoutName ?? "") }
+            + c.sets.map { T.healthJoinDot($0.exercise, Fmt.sets($0.count)) }
             + c.rests.map { T.healthJoinDot($0.exercise, T.sessionRestChip(Fmt.clock($0.seconds))) }
             + c.supersets.map { T.healthJoinDot(T.workoutsSuperset, Fmt.list($0)) }
+            + c.undone.map { T.summaryChangeSupersetUndone(Fmt.list($0)) }
+            + (c.reordered ? [T.summaryChangeOrder] : [])
         return all.isEmpty ? nil : all.joined(separator: "\n")
     }
 

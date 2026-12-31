@@ -64,6 +64,7 @@ import Testing
     @Test("[RF-SAU-EXECUCAO-008] C02 A opção cita todas as trocas, os descansos e os supersets de hoje (RN-SAU-EXECUCAO-006)")
     @MainActor func everyChangeIsListed() async throws {
         let w = await World()
+        let original = await w.workout("w-pull1")
         var s = try await w.start("w-pull1")
         let first = s.exercises[0].exercise, second = s.exercises[1].exercise
         let one = ex("one-arm-dumbbell-row"), two = ex("plank")
@@ -75,11 +76,57 @@ import Testing
         s.exercises[2].restSeconds = 75
         SessionRules.unlinkSuperset(&s, exercise: 0, at: w.clock.now)
         SessionRules.linkSuperset(&s, exercise: 0, at: w.clock.now)
-        let c = SessionRules.changes(s, language: .ptBR)
+        let c = SessionRules.changes(s, original: original, language: .ptBR)
         #expect(c.swaps == [.init(from: first.name(.ptBR), to: one.name(.ptBR)), .init(from: second.name(.ptBR), to: two.name(.ptBR))])
         #expect(c.rests == [.init(exercise: s.exercises[2].exercise.name(.ptBR), seconds: 75)])
-        #expect(c.supersets.first?.prefix(2) == [one.name(.ptBR), two.name(.ptBR)])
-        #expect(SavedSummaryView.lines(c, workoutName: "Puxar 1")?.split(separator: "\n").count == 3 + c.supersets.count)
+        // The superset of the arms is already in the workout, so it is not a change.
+        #expect(c.supersets == [[one.name(.ptBR), two.name(.ptBR)]] && c.undone.isEmpty)
+        #expect(SavedSummaryView.lines(c, workoutName: "Puxar 1")?.split(separator: "\n").count == 4)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C08 Uma linha para cada mudança (SAU-P-43)")
+    @MainActor func oneLineForEachChange() async throws {
+        let w = await World()
+        let original = await w.workout("w-pull1")
+        let plank = ex("plank").name(.ptBR), pullover = original.items[3].exercise.name(.ptBR)
+        func lines(_ s: WorkoutSession) -> [String] {
+            (SavedSummaryView.lines(SessionRules.changes(s, original: original, language: .ptBR), workoutName: "Puxar 1") ?? "").split(separator: "\n").map(String.init)
+        }
+        var s = try await w.start("w-pull1")
+        #expect(lines(s).isEmpty)
+        SessionRules.go(&s, to: 3)
+        SessionRules.addSet(&s, exercise: 3)
+        SessionRules.addSet(&s, exercise: 3)
+        SessionRules.addExercise(&s, ex("plank"), id: "new", history: [])
+        #expect(lines(s) == [T.summaryChangeAdded(plank, "Puxar 1"), T.healthJoinDot(pullover, T.healthCountSets(5))])
+        // One set left is singular.
+        for _ in 0..<4 { _ = SessionRules.removeSet(&s, exercise: 3, set: 0) }
+        #expect(lines(s).last == T.healthJoinDot(pullover, T.healthCountSetsOne(1)))
+        // Added and then skipped, it does not enter the workout.
+        SessionRules.skip(&s)
+        #expect(lines(s) == [T.healthJoinDot(pullover, T.healthCountSetsOne(1))])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C08 O superset desfeito e a nova ordem também têm a sua linha (SAU-P-43)")
+    @MainActor func undoneSupersetAndOrder() async throws {
+        let w = await World()
+        let original = await w.workout("w-pull1")
+        let arms = [original.items[5].exercise.name(.ptBR), original.items[6].exercise.name(.ptBR)]
+        var s = try await w.start("w-pull1")
+        SessionRules.unlinkSuperset(&s, exercise: 5, at: w.clock.now)
+        var c = SessionRules.changes(s, original: original, language: .ptBR)
+        #expect(c.undone == [arms] && c.supersets.isEmpty && !c.reordered)
+        SessionRules.linkSuperset(&s, exercise: 5, at: w.clock.now)
+        #expect(!SessionRules.changes(s, original: original, language: .ptBR).structure)
+        // An exercise added between the two undoes it.
+        SessionRules.go(&s, to: 5)
+        SessionRules.addExercise(&s, ex("plank"), id: "new", history: [])
+        c = SessionRules.changes(s, original: original, language: .ptBR)
+        #expect(c.undone == [arms] && c.added.count == 1)
+        s = try await w.start("w-legs1")
+        s.exercises.swapAt(0, 1)
+        c = SessionRules.changes(s, original: await w.workout("w-legs1"), language: .ptBR)
+        #expect(c.reordered && c == SavedChanges(reordered: true))
     }
 
     @Test("[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo")

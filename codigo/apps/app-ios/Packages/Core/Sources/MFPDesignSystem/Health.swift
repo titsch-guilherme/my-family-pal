@@ -258,7 +258,8 @@ public struct MfpStepProgress: View {
 public struct MfpSetRow: View {
     public enum State: Sendable { case done, current, pending }
     /// The fields of the current row, typed by the person (RF-SAU-EXECUCAO-002). The number pads have no return key, so
-    /// `submitLabel` stands on the keyboard and runs `onSubmit`, the main action of the row (Field, "Envio pelo teclado").
+    /// "Próximo" stands on the keyboard over the load and goes to the repetitions, the last field, which has no bar
+    /// (RN-SAU-EXECUCAO-004). `onSubmit`, the main action of the row, answers a return key.
     public struct Editor {
         let load: Binding<String>?
         let reps: Binding<String>
@@ -266,14 +267,13 @@ public struct MfpSetRow: View {
         let decimalReps: Bool
         /// The value is a time ("1:30"): the keyboard has the colon and a return key.
         let time: Bool
-        let submitLabel: String
         let reader: MfpReaderSpot.Focus?
         let onSubmit: () -> Void
         public init(load: Binding<String>?, reps: Binding<String>, focus: FocusState<MfpSetField?>.Binding, decimalReps: Bool = false, time: Bool = false,
-                    submitLabel: String, reader: MfpReaderSpot.Focus? = nil, onSubmit: @escaping () -> Void) {
+                    reader: MfpReaderSpot.Focus? = nil, onSubmit: @escaping () -> Void) {
             self.reader = reader
             self.load = load; self.reps = reps; self.focus = focus; self.decimalReps = decimalReps; self.time = time
-            self.submitLabel = submitLabel; self.onSubmit = onSubmit
+            self.onSubmit = onSubmit
         }
     }
     let index: Int
@@ -348,7 +348,7 @@ public struct MfpSetRow: View {
         VStack(alignment: .leading, spacing: 2) {
             if state == .current, let editor, let text = field == .load ? editor.load : editor.reps {
                 SetInput(text: text, field: field, focus: editor.focus, decimal: field == .load || editor.decimalReps, time: field == .reps && editor.time, label: label,
-                         submitLabel: editor.submitLabel, onSubmit: editor.onSubmit)
+                         onSubmit: editor.onSubmit)
                     .mfpReader(editor.reader, at: .field)
             } else if state == .current, onCheck != nil {
                 Text(value).font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
@@ -388,7 +388,7 @@ extension View {
 /// The fields of the current set row.
 public enum MfpSetField: Hashable, Sendable { case load, reps }
 
-/// A value of the current set, typed with the number pad; the bar over it sends the set.
+/// A value of the current set, typed with the number pad; the bar over the load goes to the repetitions.
 private struct SetInput: View {
     @Binding var text: String
     let field: MfpSetField
@@ -396,7 +396,6 @@ private struct SetInput: View {
     let decimal: Bool
     let time: Bool
     let label: String
-    let submitLabel: String
     let onSubmit: () -> Void
 
     var body: some View {
@@ -414,7 +413,7 @@ private struct SetInput: View {
                 .strokeBorder(focus.wrappedValue == field ? MfpColor.borderFocus : MfpColor.borderControl, lineWidth: focus.wrappedValue == field ? 2 : 1.5))
             .accessibilityLabel(label)
             .mfpKeptInView(focus.wrappedValue == field)
-            .mfpNumberPadAction(submitLabel, on: focus.wrappedValue == field && !time, action: onSubmit)
+            .mfpNumberPadNext(on: focus.wrappedValue == .load && field == .load) { focus.wrappedValue = .reps }
     }
 }
 

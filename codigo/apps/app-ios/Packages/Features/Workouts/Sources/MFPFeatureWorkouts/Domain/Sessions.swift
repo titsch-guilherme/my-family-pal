@@ -596,22 +596,50 @@ public enum SessionRules {
         }
     }
 
-    /// What "Atualizar o treino" would take, as the summary lists it (RN-SAU-EXECUCAO-006): every swap, every new rest and the
-    /// supersets made today. What was swapped or added and then skipped does not go (DEC-566).
-    public static func changes(_ s: WorkoutSession, language: AppLanguage) -> SavedChanges {
-        let enters = s.exercises.filter { !$0.isReplaced && !($0.skipped && ($0.addedToday || $0.swappedFrom != nil)) }
-        func name(_ e: SessionExercise) -> String? {
-            e.isReplaced || e.skipped && e.addedToday ? nil : (e.skipped ? e.swappedFrom ?? e.exercise : e.exercise).name(language)
+    /// What "Atualizar o treino" would take, as the summary lists it (RN-SAU-EXECUCAO-006): one line for each swap, exercise
+    /// added, number of sets, rest and superset made or undone, and one for the order. It compares the workout with what saving
+    /// would write, so the list never says less than what changes. What was added and then skipped does not go (DEC-566).
+    public static func changes(_ s: WorkoutSession, original: Workout, language: AppLanguage) -> SavedChanges {
+        let updated = updatedWorkout(original, from: s, applyChanges: true, useLoads: false).items
+        let entering = s.exercises.filter { !$0.isReplaced && !($0.skipped && $0.addedToday) }
+        // The place in the workout of each exercise that enters; nil for the ones added today.
+        var left = Array(original.items.indices)
+        let places: [Int?] = entering.map { e in
+            guard !e.addedToday, let k = left.firstIndex(where: { original.items[$0].exercise.id == (e.swappedFrom ?? e.exercise).id }) else { return nil }
+            return left.remove(at: k)
         }
-        let swaps = enters.compactMap { e in e.swappedFrom.map { SavedChanges.Swap(from: $0.name(language), to: e.exercise.name(language)) } }
-        let rests = enters.filter { $0.restChanged == true }.map { SavedChanges.Rest(exercise: $0.exercise.name(language), seconds: $0.restSeconds) }
-        let supersets = s.regrouped != true ? [] : s.exercises.indices.compactMap { i -> [String]? in
-            let block = group(of: i, in: s)
-            guard block.first == i else { return nil }
-            let names = block.compactMap { name(s.exercises[$0]) }
-            return names.count > 1 ? names : nil
+        var swaps: [SavedChanges.Swap] = [], added: [String] = [], sets: [SavedChanges.Sets] = [], rests: [SavedChanges.Rest] = []
+        for (i, e) in entering.enumerated() {
+            let item = updated[i], name = item.exercise.name(language)
+            guard let place = places[i] else { added.append(name); continue }
+            let was = original.items[place]
+            if was.exercise.id != item.exercise.id { swaps.append(.init(from: was.exercise.name(language), to: name)) }
+            if was.sets.count != item.sets.count { sets.append(.init(exercise: name, count: item.sets.count)) }
+            if e.restChanged == true, !(e.skipped && e.swappedFrom != nil) { rests.append(.init(exercise: name, seconds: item.restSeconds)) }
         }
-        return SavedChanges(swaps: swaps, rests: rests, supersets: supersets)
+        let known = places.compactMap(\.self)
+        // Only the supersets that are not the ones of the workout: the others did not change. An exercise added in the middle
+        // of one undoes it too.
+        let before = supersets(original.items), after = supersets(updated)
+        let made = after.filter { block in
+            let was = block.compactMap { places[$0] }
+            return was.count != block.count || !before.contains(was)
+        }
+        let undone = before.filter { block in
+            !after.contains { $0.filter { places[$0].map(block.contains) == true }.count > 1 }
+        }
+        func names(_ block: [Int]) -> [String] { block.map { updated[$0].exercise.name(language) } }
+        return SavedChanges(swaps: swaps, added: added, sets: sets, rests: rests, supersets: made.map(names),
+                            undone: undone.map { block in names(block.compactMap { places.firstIndex(of: $0) }) }, reordered: known != known.sorted())
+    }
+
+    /// The places of the exercises of each superset, in a row with the same group.
+    private static func supersets(_ items: [WorkoutItem]) -> [[Int]] {
+        var out: [[Int]] = []
+        for i in items.indices {
+            if let g = items[i].supersetId, i > 0, items[i - 1].supersetId == g { out[out.count - 1].append(i) } else { out.append([i]) }
+        }
+        return out.filter { $0.count > 1 }
     }
 
     /// A troca que "Atualizar o treino" leva: não a que foi pulada depois, que devolve o lugar ao do treino.

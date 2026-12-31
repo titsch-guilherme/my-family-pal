@@ -428,7 +428,7 @@ public struct SessionView: View {
                          loadLabel: T.healthWeightOfSet(i + 1), repsLabel: timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1),
                          editor: state == .current && !counting && index == model.session?.currentIndex
                             ? .init(load: load ? $model.loadText : nil, reps: $model.repsText, focus: $field, time: timed,
-                                    submitLabel: T.sessionLogSet, reader: $reader, onSubmit: logTyped)
+                                    reader: $reader, onSubmit: logTyped)
                             : nil,
                          editLabel: T.sessionEditSetN(i + 1), onEdit: model.isPreview ? nil : { model.openSet(i) },
                          onCheck: counting ? nil : { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })

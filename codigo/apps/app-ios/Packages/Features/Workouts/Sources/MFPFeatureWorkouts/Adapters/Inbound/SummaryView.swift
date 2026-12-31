@@ -131,7 +131,7 @@ public struct SummaryView: View {
     }
 
     private func updateHelp(_ s: WorkoutSession) -> String? {
-        SavedSummaryView.lines(SessionRules.changes(s, language: Fmt.language), workoutName: s.workoutName)
+        model.flow.sessionWorkout.flatMap { SavedSummaryView.lines(SessionRules.changes(s, original: $0, language: Fmt.language), workoutName: s.workoutName) }
     }
 
     private func dock(_ s: WorkoutSession, regular: Bool) -> some View {
