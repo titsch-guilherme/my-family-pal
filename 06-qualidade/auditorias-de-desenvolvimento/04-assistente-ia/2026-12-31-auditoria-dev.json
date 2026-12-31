@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
   "titulo": "04-assistente-ia",
-  "gerado_em": "2026-12-31T05:11:42",
-  "sha": "ae90b24a4b",
+  "gerado_em": "2026-12-31T05:46:11",
+  "sha": "40d0a1c1e4",
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -4030,58 +4030,58 @@
             "nome": "[RF-IA-MCP-006] what was done by the MCP, in the actions of the assistant > [RF-IA-MCP-006] C01 Ação com o nome do cliente",
             "classe": "tests/agent/rf-ia-mcp-006.test.ts",
             "status": "passou",
-            "tempo": "0.227764928",
+            "tempo": "0.229709458",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IA-MCP-006] what was done by the MCP, in the actions of the assistant > [RF-IA-MCP-006] C02 Ação sobre um dependente: who is responsible sees who asked",
             "classe": "tests/agent/rf-ia-mcp-006.test.ts",
             "status": "passou",
-            "tempo": "0.028381423",
+            "tempo": "0.022968821",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IA-MCP-006] what was done by the MCP, in the actions of the assistant > [RF-IA-MCP-006] C03 Sem valores de saúde: keeps only what the contract has",
             "classe": "tests/agent/rf-ia-mcp-006.test.ts",
             "status": "passou",
-            "tempo": "0.001167212",
+            "tempo": "0.001088131",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IA-MCP-006] what was done by the MCP, in the actions of the assistant > [RF-IA-MCP-006] C04 Tentativa recusada",
             "classe": "tests/agent/rf-ia-mcp-006.test.ts",
             "status": "passou",
-            "tempo": "0.020244253",
+            "tempo": "0.0238829",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IA-MCP-006] what was done by the MCP, in the actions of the assistant > what was looked up is on record, and not in the list",
             "classe": "tests/agent/rf-ia-mcp-006.test.ts",
             "status": "passou",
-            "tempo": "0.017174486",
+            "tempo": "0.033378107",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -7556,36 +7556,36 @@
             "nome": "starting > [RF-IA-TREINO-001] C01 Começar por pedido",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.630820536",
+            "tempo": "0.560009705",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "starting > on a phone, where the app starts it > [RF-IA-TREINO-001] C01 Começar por pedido (android)",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.198235947",
+            "tempo": "0.161415536",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "starting > on a phone, where the app starts it > [RF-IA-TREINO-001] C01 Começar por pedido (ios)",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.18642453",
+            "tempo": "0.142745223",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -8527,12 +8527,12 @@
             "nome": "logging a set > [RF-IA-TREINO-002] C06 Mesma sessão da tela de execução",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.159415778",
+            "tempo": "0.147800034",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -10022,60 +10022,60 @@
             "nome": "logging a set > [RF-IA-TREINO-003] C01 Um toque",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.156325475",
+            "tempo": "0.132230145",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C02 Ajustar antes de registrar",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.1482717",
+            "tempo": "0.137293473",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C07 Desfazer",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.186900802",
+            "tempo": "0.15998219",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C08 O toque não chama o modelo",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.12983098",
+            "tempo": "0.117695603",
             "criterios": [
               "C08"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-003] C09 O treino mudou enquanto o assistente respondia",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.145984637",
+            "tempo": "0.149055094",
             "criterios": [
               "C09"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -11350,24 +11350,24 @@
             "nome": "logging a set > [RF-IA-TREINO-004] C01 Começa sozinho",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.16762594",
+            "tempo": "0.184540652",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "logging a set > [RF-IA-TREINO-004] C03 Fim do descanso",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.163470998",
+            "tempo": "0.137213658",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -12123,12 +12123,12 @@
             "nome": "questions > [RF-IA-TREINO-005] C05 Carga sugerida",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.160117935",
+            "tempo": "0.138266854",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -12746,12 +12746,12 @@
             "nome": "questions > [RF-IA-TREINO-006] C01 Quanto falta",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.149604818",
+            "tempo": "0.128270813",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -13448,24 +13448,24 @@
             "nome": "finishing and discarding > [RF-IA-TREINO-007] C01 Todas as séries feitas",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.166658876",
+            "tempo": "0.152009193",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "finishing and discarding > [RF-IA-TREINO-007] C02 Concluir pelo painel",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.177370507",
+            "tempo": "0.143446251",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -14515,36 +14515,36 @@
             "nome": "logging a set > [RF-IA-TREINO-008] C04 No web-app",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.359407903",
+            "tempo": "0.33826444",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "finishing and discarding > [RF-IA-TREINO-008] C03 Seis horas sem atividade",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.206413647",
+            "tempo": "0.132257229",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a session that lives on the phone > [RF-IA-TREINO-008] C01 Sem conexão",
             "classe": "tests/conversations/workout.test.ts",
             "status": "passou",
-            "tempo": "0.154797334",
+            "tempo": "0.130999499",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -15424,24 +15424,24 @@
             "nome": "a menu made from what was asked, with the real services > [RF-IA-CARDAPIO-001] C04 Cartão do cardápio",
             "classe": "tests/conversations/menu.test.ts",
             "status": "passou",
-            "tempo": "0.235578067",
+            "tempo": "0.163689498",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a menu made from what was asked, with the real services > [RF-IA-CARDAPIO-001] C09 Restrições permanentes continuam valendo",
             "classe": "tests/conversations/menu.test.ts",
             "status": "passou",
-            "tempo": "0.188768006",
+            "tempo": "0.170260497",
             "criterios": [
               "C09"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -16239,12 +16239,12 @@
             "nome": "the catalog of tools > [RF-IA-FERRAMENTAS-001] C01 Funcionalidade nova sem ferramenta",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.002479191",
+            "tempo": "0.002505241",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -16393,24 +16393,24 @@
             "nome": "the catalog of tools > [RF-IA-FERRAMENTAS-002] C01 Ficha completa",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.01188811",
+            "tempo": "0.013764342",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "the catalog of tools > [RF-IA-FERRAMENTAS-002] C02 Ficha vem do contrato",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.028730822",
+            "tempo": "0.027298794",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -16589,36 +16589,36 @@
             "nome": "the catalog of tools > [RF-IA-FERRAMENTAS-003] C01 Sem atalho de dados",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.087505326",
+            "tempo": "0.084070161",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "the catalog of tools > [RF-IA-FERRAMENTAS-003] C02 Ferramenta de proposta não grava",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.001273384",
+            "tempo": "0.001123505",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-FERRAMENTAS-003 Ferramentas espelham commands e queries > [RF-IA-FERRAMENTAS-003] C02 Ferramenta de proposta não grava",
             "classe": "tests/agent/rf-ia-propostas.test.ts",
             "status": "passou",
-            "tempo": "0.446135352",
+            "tempo": "0.341010237",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -16797,72 +16797,72 @@
             "nome": "the tools of each role (RN-IA-FERRAMENTAS-004) > [RF-IA-FERRAMENTAS-004] C01 Membro não vê ferramentas de administrador",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.113600355",
+            "tempo": "0.115920507",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "the tools of each role (RN-IA-FERRAMENTAS-004) > [RF-IA-FERRAMENTAS-004] C02 Dependente com conta",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.023906423",
+            "tempo": "0.030153057",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "the tools of each role (RN-IA-FERRAMENTAS-004) > [RF-IA-FERRAMENTAS-004] C03 Mudança de papel durante a conversa",
             "classe": "tests/agent/offered-tools.test.ts",
             "status": "passou",
-            "tempo": "0.029458599",
+            "tempo": "0.034665927",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "the tools of each role, with the real services > [RF-IA-FERRAMENTAS-004] C01 Membro não vê ferramentas de administrador",
             "classe": "tests/conversations/tools-by-role.test.ts",
             "status": "passou",
-            "tempo": "0.53594218",
+            "tempo": "0.43974741",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "the tools of each role, with the real services > [RF-IA-FERRAMENTAS-004] C02 Dependente com conta",
             "classe": "tests/conversations/tools-by-role.test.ts",
             "status": "passou",
-            "tempo": "0.104423985",
+            "tempo": "0.093426175",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "the tools of each role, with the real services > [RF-IA-FERRAMENTAS-004] C03 Mudança de papel durante a conversa",
             "classe": "tests/conversations/tools-by-role.test.ts",
             "status": "passou",
-            "tempo": "0.153596875",
+            "tempo": "0.115540535",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -17123,60 +17123,60 @@
             "nome": "RF-IA-FERRAMENTAS-005 Membro-alvo nas ferramentas > [RF-IA-FERRAMENTAS-005] C01 Membro-alvo permitido",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.039902643",
+            "tempo": "0.025499611",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-FERRAMENTAS-005 Membro-alvo nas ferramentas > [RF-IA-FERRAMENTAS-005] C02 Membro-alvo não permitido",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.024884661",
+            "tempo": "0.022956393",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-FERRAMENTAS-005 Membro-alvo nas ferramentas > [RF-IA-FERRAMENTAS-005] C03 Alvo padrão",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.02605486",
+            "tempo": "0.023195122",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-FERRAMENTAS-005] C01 Membro-alvo permitido",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.18214142",
+            "tempo": "0.124117847",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-FERRAMENTAS-005] C02 Membro-alvo não permitido",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.080170915",
+            "tempo": "0.062533332",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -17618,58 +17618,58 @@
             "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > [RF-IA-LIMITES-001] C02 Identidade visível na confirmação",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.283844404",
+            "tempo": "0.285086201",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > [RF-IA-LIMITES-001] C03 Sem privilégio próprio",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.334096459",
+            "tempo": "0.279178245",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > a dependent is offered fewer tools, and a tool that was not offered does not run",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.044404509",
+            "tempo": "0.032184917",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-001] C02 Identidade visível na confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.513508522",
+            "tempo": "0.444222639",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-001] C03 Sem privilégio próprio",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.12337553",
+            "tempo": "0.097039863",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -18132,24 +18132,24 @@
             "nome": "RF-IA-LIMITES-002 Paridade com a interface > [RF-IA-LIMITES-002] C02 Mesmas validações",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.024776565",
+            "tempo": "0.029094921",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-LIMITES-002] C02 Mesmas validações",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.146246312",
+            "tempo": "0.124809062",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -18343,24 +18343,24 @@
             "nome": "RF-IA-LIMITES-003 Autorização final pelo serviço de destino > [RF-IA-LIMITES-003] C01 Serviço recusa",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.031527888",
+            "tempo": "0.031309089",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-003] C01 Serviço recusa",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.130304787",
+            "tempo": "0.093585259",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -18589,126 +18589,126 @@
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C01 Ação sem confirmação",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.063925659",
+            "tempo": "0.054419102",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > the same change asked twice in a request is made once",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.034170939",
+            "tempo": "0.038798579",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > after a change, a failure does not say that nothing was changed",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.238208964",
+            "tempo": "0.24406943",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C02 Confirmação simples",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.027728421",
+            "tempo": "0.025589614",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C03 Confirmação reforçada",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.029101821",
+            "tempo": "0.023869807",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > [RF-IA-LIMITES-004] C05 O resumo é do sistema",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.036110434",
+            "tempo": "0.039924649",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-004 Níveis de confirmação > the model has no way to give its own summary, or to propose who does not exist",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.029657797",
+            "tempo": "0.031175329",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C01 Ação sem confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.117322733",
+            "tempo": "0.100789582",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C02 Confirmação simples",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.111746582",
+            "tempo": "0.10714354",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C03 Confirmação reforçada",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.09126566",
+            "tempo": "0.097136419",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-004] C05 O resumo é do sistema",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.09571069",
+            "tempo": "0.109277957",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -19508,158 +19508,158 @@
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > [RF-IA-LIMITES-005] C01 Confirmação por botão",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.040519645",
+            "tempo": "0.036898129",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > [RF-IA-LIMITES-005] C03 Confirmação expira",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.03334955",
+            "tempo": "0.028716789",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > [RF-IA-LIMITES-005] C05 Toque repetido",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.026787835",
+            "tempo": "0.044509394",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > a touch to cancel never sends out an action whose execution was lost",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.026038751",
+            "tempo": "0.026999758",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > reopened after its execution was lost, the conversation does not leave the action as simply confirmed",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.035970513",
+            "tempo": "0.028316992",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > nobody else's touch counts, and it says nothing about the action",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.02757058",
+            "tempo": "0.02496353",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > a temporary error repeats the command once, with the same key",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.22759286",
+            "tempo": "0.225889941",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-005 Como a confirmação acontece > deleting the conversation takes the action with it",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.050643257",
+            "tempo": "0.024615175",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C01 Confirmação por botão",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.098166348",
+            "tempo": "0.081326123",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C02 Resposta em texto não confirma",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.132493178",
+            "tempo": "0.084081571",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C03 Confirmação expira",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.105553595",
+            "tempo": "0.100309485",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C04 Outro pedido cancela a confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.090776084",
+            "tempo": "0.111144456",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C05 Toque repetido",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.091707098",
+            "tempo": "0.078005595",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-005] C06 Cancelar",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.083321577",
+            "tempo": "0.077538922",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -20555,48 +20555,48 @@
             "nome": "RF-IA-LIMITES-006 Ações em nome de dependente só pelo responsável > [RF-IA-LIMITES-006] C01 Responsável",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.035719386",
+            "tempo": "0.02988894",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-006 Ações em nome de dependente só pelo responsável > [RF-IA-LIMITES-006] C02 Quem não é responsável",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.034166091",
+            "tempo": "0.021609635",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-LIMITES-006] C01 Responsável",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.170387294",
+            "tempo": "0.138156032",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-LIMITES-006] C02 Quem não é responsável",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.18496492",
+            "tempo": "0.139573701",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -20879,12 +20879,12 @@
             "nome": "RF-IA-LIMITES-007 Dados de outro adulto (sem restrição entre adultos) > [RF-IA-LIMITES-007] C01 Pedido sobre dados de outro adulto",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.043053227",
+            "tempo": "0.031995715",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -21081,134 +21081,134 @@
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C01 Registro de command",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.328137981",
+            "tempo": "0.279705457",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C01 Registro de command: sem confirmação, recusado, com erro e cancelado",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.38365127",
+            "tempo": "0.389057023",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > in a list, what was not sent after the first failure is not on record",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.039823844",
+            "tempo": "0.034763381",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > a change refused while a long list is put together is on record",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.029486134",
+            "tempo": "0.037575547",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > what cannot be recorded does not go out",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.102052037",
+            "tempo": "0.108939855",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > a result that could not be recorded is completed by the next touch, with the same key",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.033167962",
+            "tempo": "0.043478288",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C02 Consultas a dados sensíveis",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.034941389",
+            "tempo": "0.034273148",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > a read by the id of a thing is on record when the thing is of someone else",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.024356334",
+            "tempo": "0.021678336",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-008 Auditoria das ações do assistente > [RF-IA-LIMITES-008] C03 Registro que não se apaga com a conversa",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.028531193",
+            "tempo": "0.034984866",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-008] C01 Registro de command",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.096235211",
+            "tempo": "0.070614314",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-008] C02 Consultas a dados sensíveis",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.122578122",
+            "tempo": "0.087093306",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-008] C03 Registro que não se apaga com a conversa",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.10630546",
+            "tempo": "0.071682152",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -21462,24 +21462,24 @@
             "nome": "RF-IA-LIMITES-009 Conteúdo não é instrução > [RF-IA-LIMITES-009] C01 Instrução escondida em uma receita",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.024115859",
+            "tempo": "0.021933331",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-009] C01 Instrução escondida em uma receita",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.103855472",
+            "tempo": "0.102843382",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -21755,48 +21755,48 @@
             "nome": "RF-IA-LIMITES-010 Permissões atuais a cada pedido > [RF-IA-LIMITES-010] C02 Papel muda entre o resumo e a confirmação",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.023196274",
+            "tempo": "0.020998415",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-010 Permissões atuais a cada pedido > [RF-IA-LIMITES-010] C01 Usuário removido com conversa aberta",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.041259016",
+            "tempo": "0.042551967",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-010] C02 Papel muda entre o resumo e a confirmação",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.090588945",
+            "tempo": "0.077567865",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-010] C01 Usuário removido com conversa aberta",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.092898349",
+            "tempo": "0.077175639",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -22240,138 +22240,138 @@
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > [RF-IA-LIMITES-011] C01 Muitas alterações em um pedido",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.037102627",
+            "tempo": "0.028631899",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > more than 5 changes are confirmed as a list, even the ones that need no confirmation alone",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.053773837",
+            "tempo": "0.040778635",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > every change of the request counts for the list, whatever its level alone (RN-IA-LIMITES-013)",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.029398697",
+            "tempo": "0.019808808",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a list that had a problem can be proposed again without it",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.020559936",
+            "tempo": "0.027093988",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > the line of a new family name says the name",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.019793283",
+            "tempo": "0.017972548",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a long name does not break the contract of what was not made",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.028625422",
+            "tempo": "0.022282671",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a list with one reinforced action is reinforced, and the same change twice is one",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.019744731",
+            "tempo": "0.01908464",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > a new name in a list says whose name it is",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.021187395",
+            "tempo": "0.028006877",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > [RF-IA-LIMITES-011] C03 Falha no meio do lote",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.032139633",
+            "tempo": "0.027618209",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > no card while one of the changes cannot be made: the model solves it first",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.019700601",
+            "tempo": "0.017995758",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-011 Pedidos em lote > more than 20 changes end the request",
             "classe": "tests/agent/rf-ia-confirmacoes.test.ts",
             "status": "passou",
-            "tempo": "0.021693468",
+            "tempo": "0.016496686",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-011] C01 Muitas alterações em um pedido",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.089022404",
+            "tempo": "0.086402899",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions confirmed by touch, with the real services > [RF-IA-LIMITES-011] C03 Falha no meio do lote",
             "classe": "tests/conversations/confirmations.test.ts",
             "status": "passou",
-            "tempo": "0.095747329",
+            "tempo": "0.075954097",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -22856,24 +22856,24 @@
             "nome": "RF-IA-LIMITES-012 Não revelar o que o usuário não pode ver > [RF-IA-LIMITES-012] C01 Outra família",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.037960742",
+            "tempo": "0.030043865",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-012] C01 Outra família",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.092278313",
+            "tempo": "0.071248914",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -23146,54 +23146,54 @@
             "nome": "RF-IA-LIMITES-013 Ações do assistente > [RF-IA-LIMITES-013] C02 Resultado de cada ação",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.01674732",
+            "tempo": "0.020072554",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > [RF-IA-LIMITES-013] C05 Sem valores de saúde",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.028956564",
+            "tempo": "0.037289035",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > the dependents a person is responsible for, whoever asked; and never what another adult did",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.013480574",
+            "tempo": "0.013935752",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > a dependent, or who left the family, only sees their own",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.03086582",
+            "tempo": "0.0376098",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-013 Ações do assistente > covers 90 days, in pages without gaps or repetition",
             "classe": "tests/agent/rf-ia-acoes.test.ts",
             "status": "passou",
-            "tempo": "0.021595088",
+            "tempo": "0.016467332",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -24469,32 +24469,32 @@
             "nome": "RF-IA-LIMITES-014 Limites em temas de saúde > [RF-IA-LIMITES-014] C02 Aviso de emergência",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.03814326",
+            "tempo": "0.041982306",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-014 Limites em temas de saúde > the notice comes even when the answer cannot be stored",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.030061444",
+            "tempo": "0.02506279",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-014 Limites em temas de saúde > the notice does not depend on the model, and comes again with the same request",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.047540779",
+            "tempo": "0.0352958",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -25095,186 +25095,186 @@
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C01 Erro temporário",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.469340292",
+            "tempo": "0.467819488",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C02 Erro que não muda repetindo",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.034442152",
+            "tempo": "0.021813557",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C04 Limite de passos atingido",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.03751573",
+            "tempo": "0.027894346",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C06 Tentar de novo é um pedido novo",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.035511044",
+            "tempo": "0.029971528",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > only the last attempt, of the same request, is replaced",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.034208986",
+            "tempo": "0.027158983",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > each attempt counts in the limit of requests, and one refused by it replaces nothing",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.057109155",
+            "tempo": "0.041300039",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at six calls of the model",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.031922863",
+            "tempo": "0.02804141",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at the same call a third time",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.021806226",
+            "tempo": "0.02978342",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at a second round with invalid arguments",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.02587687",
+            "tempo": "0.020867235",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at too many input tokens",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.025129159",
+            "tempo": "0.023587279",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at an answer over the size",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.020292089",
+            "tempo": "0.022628664",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > the tools and instructions written to the cache do not count as input of the request (DEC-2532)",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.021732606",
+            "tempo": "0.021266578",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > the same question in one request reaches the service once, with the answer given twice",
             "classe": "tests/agent/rf-ia-limites.test.ts",
             "status": "passou",
-            "tempo": "0.029935096",
+            "tempo": "0.023744492",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C01 Erro temporário",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.282909088",
+            "tempo": "0.271960841",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C02 Erro que não muda repetindo",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.108613682",
+            "tempo": "0.112289669",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C04 Limite de passos atingido",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.091558887",
+            "tempo": "0.086231737",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-LIMITES-015] C06 Tentar de novo é um pedido novo",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.302570277",
+            "tempo": "0.299807248",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -26527,62 +26527,62 @@
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > [RF-IA-CONVERSA-001] C02 Sem sessão ou sem família",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.087986263",
+            "tempo": "0.08601253",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > says on whose behalf the assistant acts, as the contract defines",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.018648176",
+            "tempo": "0.020628743",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > is unavailable while there is no conversation loop",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.018283479",
+            "tempo": "0.024639951",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'limit_reached', …(1) }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.020809988",
+            "tempo": "0.028293063",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused', until: '2026-12-20' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.016309612",
+            "tempo": "0.01270421",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.022539944",
+            "tempo": "0.012342527",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -27037,32 +27037,32 @@
             "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > [RF-IA-CONVERSA-002] C04 Idioma do app",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.321220866",
+            "tempo": "0.29757212",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > a suggestion asks for what its button says, in the language of the app",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.045316336",
+            "tempo": "0.032529463",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > refuses a request with nothing to answer",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.028433014",
+            "tempo": "0.035452684",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -27316,22 +27316,22 @@
             "nome": "RF-IA-CONVERSA-003 O assistente sabe quem é o usuário > [RF-IA-CONVERSA-003] C01 Pronome em primeira pessoa",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.033625454",
+            "tempo": "0.037879575",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-003 O assistente sabe quem é o usuário > refuses a time zone that is not one",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.021777052",
+            "tempo": "0.016849251",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -27556,34 +27556,34 @@
             "nome": "RF-IA-CONVERSA-004 Referência a membros por nome e desambiguação > [RF-IA-CONVERSA-004] C03 Escolha por botão",
             "classe": "tests/agent/rf-ia-escolha.test.ts",
             "status": "passou",
-            "tempo": "0.423428271",
+            "tempo": "0.36749259",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-004 Referência a membros por nome e desambiguação > cuts a label that does not fit in the button, unless two of them would look the same",
             "classe": "tests/agent/rf-ia-escolha.test.ts",
             "status": "passou",
-            "tempo": "0.068837084",
+            "tempo": "0.057907465",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "questions with buttons > [RF-IA-CONVERSA-004] C03 Escolha por botão",
             "classe": "tests/conversations/choices.test.ts",
             "status": "passou",
-            "tempo": "0.471030585",
+            "tempo": "0.429477939",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -28101,86 +28101,86 @@
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > [RF-IA-CONVERSA-011] C02 Consultando e salvando: only a change that is made right away says \"Salvando…\"",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.440177246",
+            "tempo": "0.361376363",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > [RF-IA-CONVERSA-005] C02 Desfazer um registro simples",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.066613656",
+            "tempo": "0.0658351",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > asking again after an attempt that saved something is another request, and its card stays",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.041620683",
+            "tempo": "0.039133721",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > when the person may not do it any more, the entry stays and the person can see it",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.041899492",
+            "tempo": "0.035829906",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > when the service refuses, the entry stays and the person can see it",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.049674543",
+            "tempo": "0.029116347",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > when the service is out of the air, the entry stays and the person can see it",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.231269852",
+            "tempo": "0.224125155",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > whoever left the family undoes nothing",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.035359851",
+            "tempo": "0.029113246",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "entries of progress, with the real services > [RF-IA-CONVERSA-005] C02 Desfazer um registro simples",
             "classe": "tests/conversations/entries.test.ts",
             "status": "passou",
-            "tempo": "0.610949247",
+            "tempo": "0.625372546",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -28665,44 +28665,44 @@
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C01 Sugestões para administrador",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.097535971",
+            "tempo": "0.106448313",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C02 Sugestões para membro",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.020279059",
+            "tempo": "0.033821583",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > a dependent only gets actions on their own data",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.023729124",
+            "tempo": "0.019433249",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > every suggestion has a text in the catalog, and there are at most 4",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.053938021",
+            "tempo": "0.048458642",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -29387,24 +29387,24 @@
             "nome": "RF-IA-CONVERSA-007 Pedido fora do que o app faz ou não permitido > [RF-IA-CONVERSA-007] C02 Sem permissão",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.035100955",
+            "tempo": "0.029255796",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-CONVERSA-007] C02 Sem permissão",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.092061929",
+            "tempo": "0.067101277",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ]
@@ -29657,24 +29657,24 @@
             "nome": "RF-IA-CONVERSA-008 Falha ao executar > [RF-IA-CONVERSA-008] C01 Erro do serviço",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.252210218",
+            "tempo": "0.243533565",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-CONVERSA-008] C01 Erro do serviço",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.287119982",
+            "tempo": "0.307110134",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -30124,92 +30124,92 @@
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C01 Lista de conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.087601901",
+            "tempo": "0.07628782",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > pages with the cursor and refuses a limit outside the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.027495735",
+            "tempo": "0.023081645",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C02 Histórico privado",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.030540804",
+            "tempo": "0.034880461",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C03 Retomar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.021135359",
+            "tempo": "0.023106523",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C05 Apagar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.021096191",
+            "tempo": "0.020510161",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C06 Apagar todas as conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.022459198",
+            "tempo": "0.019827053",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C07 Retenção",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.021901911",
+            "tempo": "0.01441402",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > commands need an Idempotency-Key and a body of the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.016292073",
+            "tempo": "0.018435789",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -31591,36 +31591,36 @@
             "nome": "invites by the conversation, with the real services > [RF-IA-CONVERSA-010] C01 Compartilhar convite pelo assistente",
             "classe": "tests/conversations/family.test.ts",
             "status": "passou",
-            "tempo": "0.565847954",
+            "tempo": "0.446407398",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions of the device > [RF-IA-CONVERSA-010] C02 Ler código de barras",
             "classe": "tests/conversations/family.test.ts",
             "status": "passou",
-            "tempo": "0.144932073",
+            "tempo": "0.143337636",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "actions of the device > [RF-IA-CONVERSA-010] C03 No web-app sem câmera",
             "classe": "tests/conversations/family.test.ts",
             "status": "passou",
-            "tempo": "0.204387858",
+            "tempo": "0.210261156",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -32166,54 +32166,54 @@
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > [RF-IA-CONVERSA-011] C02 Consultando e salvando",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.063052325",
+            "tempo": "0.029600797",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > \"Parar\" keeps the text that arrived and starts nothing else",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.063226123",
+            "tempo": "0.045973804",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > \"Parar\" works even when looking for it failed once",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.044839731",
+            "tempo": "0.041553999",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > a conversation deleted while it is answered does not come back",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.03328962",
+            "tempo": "0.032815028",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho > [RF-IA-CONVERSA-011] C02 Consultando e salvando: only a change that is made right away says \"Salvando…\"",
             "classe": "tests/agent/rf-ia-registros.test.ts",
             "status": "passou",
-            "tempo": "0.440177246",
+            "tempo": "0.361376363",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -33446,68 +33446,68 @@
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > [RF-IA-CONVERSA-012] C01 Limite do mês atingido",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.032494056",
+            "tempo": "0.025516532",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > [RF-IA-CONVERSA-012] C02 Limite atingido no meio de uma conversa",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.026058463",
+            "tempo": "0.027644221",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > refuses the eleventh request of a minute without asking the model",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.037577838",
+            "tempo": "0.058050461",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > a model that does not answer is tried once more, and then the assistant is unavailable",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.071773608",
+            "tempo": "0.071455098",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-CONVERSA-012] C01 Limite do mês atingido",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.116286676",
+            "tempo": "0.09794865",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "conversations with the real services > [RF-IA-CONVERSA-012] C02 Limite atingido no meio de uma conversa",
             "classe": "tests/conversations/lookups.test.ts",
             "status": "passou",
-            "tempo": "0.129446019",
+            "tempo": "0.125246815",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -34596,22 +34596,22 @@
             "nome": "RF-IA-CONVERSA-013 Sem conexão > [RF-IA-CONVERSA-013] C03 Conexão cai durante a resposta",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.115716409",
+            "tempo": "0.1089499",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-013 Sem conexão > an answer that never finished is shown as interrupted, and does not hold the conversation",
             "classe": "tests/agent/rf-ia-conversa.test.ts",
             "status": "passou",
-            "tempo": "0.02442315",
+            "tempo": "0.020296478",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -35293,118 +35293,118 @@
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > reads the photo once, deletes it and keeps only the mark of it",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.330731781",
+            "tempo": "0.322159999",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > a photo alone is a request, and names the conversation",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.036159142",
+            "tempo": "0.044130622",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > goes again to the model in every step of the request, and only there",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.059300053",
+            "tempo": "0.05546111",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > [RF-IA-CONVERSA-014] C05 Foto de embalagem",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.039870231",
+            "tempo": "0.038958972",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > says that the photo stays until it expires when it could not be deleted",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.032621414",
+            "tempo": "0.033635828",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > counts the photo, and not its bytes, in a call cut halfway",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.047919636",
+            "tempo": "0.044540982",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > the photo of someone else is not found",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.031514652",
+            "tempo": "0.027855742",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > a request refused by a limit does not leave the photo behind",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.023818001",
+            "tempo": "0.026990792",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > [RF-IA-CONVERSA-014] C12 Foto do dependente ainda não liberada no ambiente: is offered to adults, where there is a store for it",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.060571022",
+            "tempo": "0.061388134",
             "criterios": [
               "C12"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > [RF-IA-CONVERSA-014] C12 Foto do dependente ainda não liberada no ambiente: refuses the photo, even without the button",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.042349862",
+            "tempo": "0.025477133",
             "criterios": [
               "C12"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-014 Foto na conversa > [RF-IA-CONVERSA-014] C11 Dependente com conta manda uma foto",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.033665232",
+            "tempo": "0.028034182",
             "criterios": [
               "C11"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -38327,22 +38327,22 @@
             "nome": "RF-IA-CONVERSA-016 Cartões de visualização > [RF-IA-CONVERSA-016] C07 Sem dados",
             "classe": "tests/tools/rf-ia-conversa-016.test.ts",
             "status": "passou",
-            "tempo": "0.580855421",
+            "tempo": "0.483485293",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-016 Cartões de visualização > cuts the steps of an exercise to what fits in the card",
             "classe": "tests/tools/rf-ia-conversa-016.test.ts",
             "status": "passou",
-            "tempo": "0.02965327",
+            "tempo": "0.030480996",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -39581,44 +39581,44 @@
             "nome": "RF-IA-CONVERSA-017 Avaliar a resposta > [RF-IA-CONVERSA-017] C03 Sem enviar a conversa",
             "classe": "tests/agent/rf-ia-avaliacao.test.ts",
             "status": "passou",
-            "tempo": "0.130657961",
+            "tempo": "0.121901778",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-017 Avaliar a resposta > keeps a copy for 30 days when the person sends the conversation, and never in the log",
             "classe": "tests/agent/rf-ia-avaliacao.test.ts",
             "status": "passou",
-            "tempo": "0.027503875",
+            "tempo": "0.026135656",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-017 Avaliar a resposta > [RF-IA-CONVERSA-017] C04 Trocar ou retirar",
             "classe": "tests/agent/rf-ia-avaliacao.test.ts",
             "status": "passou",
-            "tempo": "0.0309352",
+            "tempo": "0.029679308",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-017 Avaliar a resposta > only of a finished answer, of the owner, and with a reason only when it did not help",
             "classe": "tests/agent/rf-ia-avaliacao.test.ts",
             "status": "passou",
-            "tempo": "0.026967627",
+            "tempo": "0.025228476",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -40606,144 +40606,144 @@
             "nome": "what a pause of the team does to the assistant, by itself > [RF-IA-CONVERSA-018] C01 Pausado com data para voltar",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.041284",
+            "tempo": "0.045839829",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "what a pause of the team does to the assistant, by itself > [RF-IA-CONVERSA-018] C02 Pausado sem data",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.003564282",
+            "tempo": "0.00375276",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "what a pause of the team does to the assistant, by itself > [RF-IA-CONVERSA-018] C03 Pausa só de uma pessoa",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.003628988",
+            "tempo": "0.003055595",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "what a pause of the team does to the assistant, by itself > [RF-IA-CONVERSA-018] C04 Pausa no meio de uma conversa",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.003158011",
+            "tempo": "0.003261004",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "what a pause of the team does to the assistant, by itself > [RF-IA-CONVERSA-018] C05 Fim da pausa",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.00570143",
+            "tempo": "0.005745944",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-018 Assistente pausado pela equipe > [RF-IA-CONVERSA-018] C01 Pausado com data para voltar: tells the day, and the conversations are still there",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.366293583",
+            "tempo": "0.351096295",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-018 Assistente pausado pela equipe > [RF-IA-CONVERSA-018] C02 Pausado sem data",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.044519677",
+            "tempo": "0.041552562",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-018 Assistente pausado pela equipe > [RF-IA-CONVERSA-018] C03 Pausa só de uma pessoa: the other adult is answered",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.054070665",
+            "tempo": "0.065449293",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-018 Assistente pausado pela equipe > [RF-IA-CONVERSA-018] C04 Pausa no meio de uma conversa: the answer ends, and the next request does not reach the model",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.061658003",
+            "tempo": "0.06497992",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-018 Assistente pausado pela equipe > [RF-IA-CONVERSA-018] C04 Pausa no meio de uma conversa: a card already open confirms nothing until the team resumes it",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.080192174",
+            "tempo": "0.08076217",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-018 Assistente pausado pela equipe > [RF-IA-CONVERSA-018] C04 Pausa no meio de uma conversa: an open card can still be cancelled",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.053796368",
+            "tempo": "0.055418296",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-018 Assistente pausado pela equipe > [RF-IA-CONVERSA-018] C05 Fim da pausa: when the team resumes it, and when the day comes",
             "classe": "tests/admin/rf-ia-conversa-018.test.ts",
             "status": "passou",
-            "tempo": "0.052461443",
+            "tempo": "0.055134826",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -41562,144 +41562,144 @@
             "nome": "RF-IA-PLANOS-001 Sugerir e montar um plano de treino > [RF-IA-PLANOS-001] C09 Proposta expira",
             "classe": "tests/agent/rf-ia-propostas.test.ts",
             "status": "passou",
-            "tempo": "0.04659711",
+            "tempo": "0.030159089",
             "criterios": [
               "C09"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C02 Cartão de proposta",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.579157171",
+            "tempo": "0.442625943",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C03 Só exercícios da biblioteca",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.146720493",
+            "tempo": "0.123247784",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C04 Ajustar por conversa",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.13253496",
+            "tempo": "0.110573018",
             "criterios": [
               "C04"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C09 Proposta expira: outro pedido, que não é ajuste dela",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.14055142",
+            "tempo": "0.102850544",
             "criterios": [
               "C09"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C06 Salvar",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.248525519",
+            "tempo": "0.245588388",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C07 Tudo ou nada",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.318685951",
+            "tempo": "0.157626019",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C08 Descartar",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.099786977",
+            "tempo": "0.085974316",
             "criterios": [
               "C08"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C09 Proposta expira",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.102132659",
+            "tempo": "0.092645668",
             "criterios": [
               "C09"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C10 Cargas",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.191302799",
+            "tempo": "0.176111634",
             "criterios": [
               "C10"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C12 Para o dependente",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.208764696",
+            "tempo": "0.148811499",
             "criterios": [
               "C12"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a workout plan put together on request, with the real services > [RF-IA-PLANOS-001] C13 Sem permissão",
             "classe": "tests/conversations/plan-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.111723041",
+            "tempo": "0.097516402",
             "criterios": [
               "C13"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -43027,44 +43027,44 @@
             "nome": "RF-IA-RECEITA-001 Criar uma receita a partir de foto ou de texto > [RF-IA-RECEITA-001] C09 Foto não é guardada",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.024893202",
+            "tempo": "0.026618005",
             "criterios": [
               "C09"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-RECEITA-001 Criar uma receita a partir de foto ou de texto > [RF-IA-RECEITA-001] C10 Arquivo não aceito",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.035303268",
+            "tempo": "0.025902514",
             "criterios": [
               "C10"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-RECEITA-001 Escolher a foto > answers with the button that opens the camera or the gallery",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.039496329",
+            "tempo": "0.021671006",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-RECEITA-001 Escolher a foto > is only for adults, and only where there are photos",
             "classe": "tests/agent/rf-ia-conversa-photo.test.ts",
             "status": "passou",
-            "tempo": "0.06943413",
+            "tempo": "0.072276638",
             "criterios": [],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -44391,60 +44391,60 @@
             "nome": "RF-IA-REGISTRO-001 Registrar uma refeição a partir de uma descrição livre > [RF-IA-REGISTRO-001] C03 Registrar",
             "classe": "tests/agent/rf-ia-propostas.test.ts",
             "status": "passou",
-            "tempo": "0.034569577",
+            "tempo": "0.034592958",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-REGISTRO-001 Registrar uma refeição a partir de uma descrição livre > [RF-IA-REGISTRO-001] C13 Tudo ou nada",
             "classe": "tests/agent/rf-ia-propostas.test.ts",
             "status": "passou",
-            "tempo": "0.042801792",
+            "tempo": "0.030254848",
             "criterios": [
               "C13"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a meal told in free words, with the real services > [RF-IA-REGISTRO-001] C02 Nada registrado sem o toque",
             "classe": "tests/conversations/meal-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.700202182",
+            "tempo": "0.576313199",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a meal told in free words, with the real services > [RF-IA-REGISTRO-001] C03 Registrar",
             "classe": "tests/conversations/meal-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.248199983",
+            "tempo": "0.210746326",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           },
           {
             "nome": "a meal told in free words, with the real services > [RF-IA-REGISTRO-001] C13 Tudo ou nada",
             "classe": "tests/conversations/meal-proposal.test.ts",
             "status": "passou",
-            "tempo": "0.205377738",
+            "tempo": "0.198732076",
             "criterios": [
               "C13"
             ],
             "suite": "unit",
-            "sha": "ae90b24a4b",
+            "sha": "40d0a1c1e4",
             "sha_publicado": ""
           }
         ],
@@ -45679,12 +45679,12 @@
       "componente": "api-agente",
       "nome": "unit",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
-      "passou": 790,
+      "passou": 791,
       "falhou": 0,
       "pulou": 0,
-      "total": 790,
-      "sha": "ae90b24a4b",
-      "data": "2026-12-31T05:11:21",
+      "total": 791,
+      "sha": "40d0a1c1e4",
+      "data": "2026-12-31T05:45:51",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
