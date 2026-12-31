@@ -100,6 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `911109f01` | Local (Vitest) e dev | passou | PR do plural das medidas no web (DIV-2032): módulos `foods` (256) e `menu` (127) do web-app, capturas dos alimentos e do diário refeitas e jornada E2E web 02/25 contra dev, com o web do PR titsch-guilherme/my-family-pal#784 |
 | E5 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 | E6 | 2026-12-31 | `f1686e6b5` | Local (Vitest) | passou | branch `claude/project-thread-ugmvnh` (PR do alimento composto pelo MCP e pelo assistente, DEC-2710): os contratos do composto só mudaram o `x-assistant`; command-side (499) e query-side (365) do `servico-alimentacao`, `api-agente` (794) e `mcp-membros` (130), estes com os serviços reais em memória |
+| E7 | 2026-12-31 | `be40f0c5a` | dev | passou | o que foi publicado do PR titsch-guilherme/my-family-pal#1104: jornada `04-assistente-ia/02` do MCP às 19:17 UTC, com conta de teste. `create_composite_food` com 200 g e 100 g ou mL em 4 porções dá porção de 75, e `update_composite_food` para 2 porções e um ingrediente dá 100, conferidos na leitura do alimento |
 
 ## 3. RNF verificados junto
 

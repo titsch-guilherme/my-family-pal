@@ -507,7 +507,8 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
                 // A product nobody has is registered by its label, as an ingredient (RN-ALI-ALIMENTO-024).
                 val label = barcode != null && ingredientFor != null
                 val form = FoodForm(barcode = barcode.orEmpty(), basis = if (label) FormBasis.PerServing else FormBasis.Per100)
-                return@launch run { _state.value = Load.Ready(Content(context, null, form, form, byIngredients = ingredientFor != IngredientFor.CompositeFood)) }
+                // Who read the code has the label at hand, and a food made of ingredients keeps no code (RN-ALI-ALIMENTO-024).
+                return@launch run { _state.value = Load.Ready(Content(context, null, form, form, byIngredients = ingredientFor != IngredientFor.CompositeFood && !label)) }
             }
             when (val r = useCases.food(context, foodId)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
@@ -544,7 +545,11 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     fun save(): FormField? {
         val c = (state.value as? Load.Ready)?.value ?: return null
         _state.value = Load.Ready(c.copy(submitted = true))
-        if (!c.canSave || c.errors.isNotEmpty()) return c.errors.keys.firstOrNull()
+        if (!c.canSave || c.errors.isNotEmpty()) {
+            // The fields say what is wrong now; the last answer of the service is old.
+            clearError()
+            return c.errors.keys.firstOrNull()
+        }
         run({ useCases.save(c.context, c.toSave, c.foodId) }) { id ->
             val code = barcode
             ingredientFor?.let { createdFood.give(id, it) }

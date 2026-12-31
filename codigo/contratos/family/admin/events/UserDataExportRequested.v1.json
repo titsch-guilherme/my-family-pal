@@ -12,6 +12,7 @@
       "servico-alimentacao",
       "servico-saude",
       "servico-tarefas-e-calendario",
+      "servico-notificacoes",
       "api-agente"
     ],
     "requirements": [

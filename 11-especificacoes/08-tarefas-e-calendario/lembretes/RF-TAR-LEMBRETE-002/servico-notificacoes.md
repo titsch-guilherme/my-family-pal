@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-TAR-LEMBRETE-002-servico-notificacoes
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Finalizar os RFs de Tarefas
 rf: RF-TAR-LEMBRETE-002
 componente: servico-notificacoes
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-notificacoes]
 base: 8e7f6e280d792779
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # RF-TAR-LEMBRETE-002 · servico-notificacoes — Lembrar de uma tarefa doméstica com hora
@@ -32,7 +32,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Serviço:** `codigo/servicos/servicos-cqrs/servico-notificacoes/` (ainda não gerado: `node scripts/new-service.ts servico-notificacoes notifications` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/notifications`.
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-notificacoes/` (gerado); rota base `/api/notifications`.
 - **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
 - **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-notificacoes](../../../../04-componentes/servicos-cqrs/servico-notificacoes/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-31 | status a fazer → em implementação | Finalizar os RFs de Tarefas |

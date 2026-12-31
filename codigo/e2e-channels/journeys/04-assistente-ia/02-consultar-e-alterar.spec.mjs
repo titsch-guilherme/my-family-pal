@@ -6,6 +6,7 @@
 //   família; C06 Ferramentas de proposta ficam de fora; C07 Ação que depende do aparelho
 //   RF-IA-MCP-005 · C01 Prévia primeiro; C02 Confirmar; C03 Confirmação que não vale; C04 Só no app; C05 Sem confirmação;
 //   C07 Muitas alterações seguidas
+//   RF-ALI-ALIMENTO-018 e RF-ALI-ALIMENTO-021 · criar e editar o alimento composto pelo MCP
 //   RF-IA-MCP-006 · C01 Ação com o nome do cliente; C03 Sem valores de saúde; C04 Tentativa recusada
 //   RF-IA-MCP-008 · C01 Regra do app; C02 Limite de chamadas; C03 Texto dos dados não é instrução; C04 Resposta longa
 import { setMcpAccess } from '@mfp/e2e-web/support/test-accounts.mjs';
@@ -102,6 +103,27 @@ test('[RF-IA-MCP-004] [RF-IA-MCP-005] [RF-IA-MCP-006] [RF-IA-MCP-008] 02 consult
     expect(await ofAna.confirmed('delete_recipe', { recipeId })).toMatchObject({ kind: 'done' });
     expect(await ofAna.call('delete_recipe', { recipeId, confirmation_id: confirmationId })).toMatchObject({ isError: true });
     expect(await ofAna.call('get_recipe', { recipeId })).toMatchObject({ code: 'not_found' });
+  });
+
+  await test.step('um alimento feito pelos ingredientes é criado e editado, com os valores calculados pelo serviço (RF-ALI-ALIMENTO-018 e RF-ALI-ALIMENTO-021)', async () => {
+    // After 5 changes in 5 minutes there is a preview first, so either answer goes.
+    const made = async (tool, args) => {
+      const first = await ofAna.call(tool, args);
+      return first.kind === 'preview' ? ofAna.call(tool, { ...args, confirmation_id: first.data.confirmation_id }) : first;
+    };
+    const other = (await ofAna.call('search_foods', { text: 'leite' })).data.items[0].foodId;
+    // The first result of a search may be solid or liquid, and each has only its own plain measure.
+    const line = async (id, quantity) => {
+      const { state } = await ana.app.query('nutrition', 'GetFood', { familyId, foodId: id });
+      return { foodId: id, measureId: state === 'liquid' ? 'milliliter' : 'gram', quantity };
+    };
+    const created = await made('create_composite_food', { name: 'Omelete da casa', servingName: '1 fatia', servings: 4, ingredients: [await line(foodId, 200), await line(other, 100)] });
+    expect(created).toMatchObject({ kind: 'done', data: { item: { title: 'Omelete da casa' } } });
+    const compositeId = created.data.item.id;
+    const compositionIs = (servings, servingAmount) => ana.app.query('nutrition', 'GetFood', { familyId, foodId: compositeId }, ({ composition }) => composition.servings === servings && composition.servingAmount === servingAmount);
+    await compositionIs(4, 75);
+    expect(await made('update_composite_food', { foodId: compositeId, servings: 2, ingredients: [await line(foodId, 200)] })).toMatchObject({ kind: 'done' });
+    await compositionIs(2, 100);
   });
 
   await test.step('depois de 5 alterações em 5 minutos, até a que não pede confirmação mostra a prévia (RF-IA-MCP-005 C07)', async () => {

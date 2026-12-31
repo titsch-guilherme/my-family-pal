@@ -6,7 +6,7 @@
 //   node scripts/replay-to-subscriber.ts --profile mfp-dev --env dev --rule mfp-dev-saude-projector-family
 //   node scripts/replay-to-subscriber.ts ... --from 2026-12-09T00:00:00Z --to 2026-12-13T18:45:00Z --dry-run
 //
-// Defaults: --from is the archive's creation time, --to is now. The archive keeps 30 days (`RetentionDays` of
+// Defaults: --from is the archive's creation time, --to is now. The archive keeps 30 days in dev and 365 in prod (`RetentionDays` of
 // `mfp-<env>-bus-archive`): a service subscribing later than that needs its own backfill from the owner's read model.
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
