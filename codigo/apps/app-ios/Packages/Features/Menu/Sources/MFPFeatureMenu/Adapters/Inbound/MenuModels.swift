@@ -398,9 +398,11 @@ public final class MenuMealModel: MenuCommandModel {
         /// Of the dish on screen.
         public var info: RecipeInfo?
         public var restrictions: [MemberRestrictions] = []
-        /// The last reading brought everyone at the table. Without it nobody is named, also when an older one is known: the names of
-        /// some would leave somebody out (DIV-2582).
-        public var everyoneRead = false
+        /// Who the last reading of the restrictions brought; nil while they are read for the first time: nobody is missing yet.
+        public var lastRead: Set<String>?
+        /// Whose restrictions the last reading missed: not the same as having none (RN-ALI-RESTRICAO-006). What an older one brought
+        /// still warns.
+        public var unread: [Member] { lastRead.map { read in context.members.filter { !read.contains($0.memberId) } } ?? [] }
 
         public var shown: MenuMeal? { adjustment?.shown }
         /// Who can be adjusted. When only the reading of the members failed, the person adjusts their own amounts (DIV-2583).
@@ -419,8 +421,10 @@ public final class MenuMealModel: MenuCommandModel {
         public let dish: Dish
         public let otherMeals: [Meal]?
         public let conflicts: [Conflict]
-        /// What the list already says of the dish, when its details or the restrictions could not be read.
+        /// What the list already says of the dish, when its details could not be read.
         public var notice: String?
+        /// Whose restrictions could not be read (ALI-P-69).
+        public var unread: [Member] = []
     }
 
     public let date: MenuDay
@@ -428,6 +432,7 @@ public final class MenuMealModel: MenuCommandModel {
     /// `.ready(nil)`: the week has no menu, is past or the user cannot edit.
     public private(set) var state: Load<State?> = .loading
     public private(set) var dishes: Load<[Dish]> = .loading
+    public private(set) var readingAgain = false
     @ObservationIgnored private var restrictionsReading: Task<Void, Never>?
     /// The service is calculating how the meal would be; nothing is saved yet.
     public private(set) var previewing = false
@@ -531,11 +536,19 @@ public final class MenuMealModel: MenuCommandModel {
             let fresh = await useCases.restrictions(context)
             update { s in
                 s.restrictions = fresh + s.restrictions.filter { old in !fresh.contains { $0.memberId == old.memberId } }
-                s.everyoneRead = !context.members.isEmpty && context.members.allSatisfy { m in fresh.contains { $0.memberId == m.memberId } }
+                s.lastRead = Set(fresh.map(\.memberId))
             }
         }
         restrictionsReading = reading
         return reading
+    }
+
+    /// "Tentar de novo" of the warning that says whose restrictions could not be read (RF-ALI-RESTRICAO-004 C05).
+    public func retryRestrictions() async {
+        guard let s = current, !readingAgain else { return }
+        readingAgain = true
+        defer { readingAgain = false }
+        await readRestrictions(s.context).value
     }
 
     public func loadDishes() async {
@@ -550,9 +563,9 @@ public final class MenuMealModel: MenuCommandModel {
         await restrictionsReading?.value
         // Someone whose restrictions failed to load is not someone without any: they are read again and, if they fail again, the
         // list of now says what the dish has, whoever it matters to (DIV-2582).
-        if let s = current, !s.everyoneRead { await readRestrictions(s.context).value }
+        if let s = current, !s.unread.isEmpty { await readRestrictions(s.context).value }
         var dish = picked
-        if let s = current, !s.everyoneRead, let list = try? await useCases.dishes(s.context) {
+        if let s = current, !s.unread.isEmpty, let list = try? await useCases.dishes(s.context) {
             dishes = .ready(list)
             dish = list.first { $0.recipeId == picked.recipeId } ?? picked
         }
@@ -563,12 +576,11 @@ public final class MenuMealModel: MenuCommandModel {
         let info = dish.warnings.isEmpty && !restricted ? nil : try? await useCases.info(s.context, dish.recipeId, food: dish.food)
         let other = !dish.meals.isEmpty && !dish.serves(mealSlot) ? dish.meals : nil
         let found = MenuRules.conflicts(info, s.restrictions, restrictionOf: MFmt.restrictionFor)
-        // A known restriction always asks, also when the details or someone's restrictions did not load (DIV-2136).
-        let conflicts = s.everyoneRead ? found : []
-        let notice = s.everyoneRead ? MFmt.dishNotice(MenuRules.unexplained(dish, found), nil, s.context.members, s.restrictions)
-            : MFmt.dishNotice(MenuRules.unnamed(dish, found), nil, [], [])
-        if other == nil, conflicts.isEmpty, notice == nil { return await use(dish) }
-        confirm = Confirm(dish: dish, otherMeals: other, conflicts: conflicts, notice: notice)
+        // A known restriction always asks, also when the details did not load (DIV-2136), and so does one that was not read
+        // (RF-ALI-RESTRICAO-004 C06).
+        let notice = MFmt.dishNotice(MenuRules.unexplained(dish, found), nil, s.context.members, s.restrictions)
+        if other == nil, found.isEmpty, notice == nil, s.unread.isEmpty { return await use(dish) }
+        confirm = Confirm(dish: dish, otherMeals: other, conflicts: found, notice: notice, unread: s.unread)
         return false
     }
 

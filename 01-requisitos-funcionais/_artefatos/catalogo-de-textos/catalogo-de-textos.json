@@ -6635,6 +6635,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-74)."
@@ -6657,6 +6658,7 @@
       "pt-BR": "O aviso não impede: registrar mesmo assim?",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-71)."
@@ -9399,6 +9401,7 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
@@ -9411,6 +9414,7 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
@@ -10682,6 +10686,7 @@
         "n"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
@@ -10705,6 +10710,8 @@
       "destinos": [
         "android:foods",
         "android:recipes",
+        "ios:foods",
+        "ios:recipes",
         "web:foods",
         "web:recipes"
       ],
@@ -10718,6 +10725,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
@@ -10730,6 +10738,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."

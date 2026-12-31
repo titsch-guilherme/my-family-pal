@@ -3471,7 +3471,8 @@
    "descricao": "Ajustar uma refeição: não foi possível ler as restrições de alguém",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/meal?date=2026-12-08&meal=lunch&persona=sem-leitura",
@@ -3502,7 +3503,8 @@
    "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/meal?date=2026-12-08&meal=lunch&persona=sem-leitura",

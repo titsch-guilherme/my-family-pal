@@ -12,8 +12,17 @@ func mealNote(_ date: MenuDay, _ meal: Meal) -> String { "\(MFmt.dayLong(date)) 
 func confirmTexts(_ c: MenuMealModel.Confirm, _ meal: Meal, _ context: MenuContext) -> (title: String, body: String) {
     let slot = MFmt.mealInText(meal)
     let reasons = (c.otherMeals.map { [T.menuIncompatibleMeal($0.map(MFmt.mealInText).joined(separator: ", "), slot)] } ?? []) + conflictTexts(c.conflicts, context).map { "\($0)." }   // a sentence each, as the others (DIV-2587)
-        + (c.notice.map { [$0] } ?? [])
+        + (c.notice.map { [$0] } ?? []) + (unreadText(c.unread).map { [$0] } ?? [])
     return (T.menuIncompatibleTitle(c.dish.name, slot), reasons.joined(separator: " "))
+}
+
+/// "Não foi possível ler as restrições de Lia.": who was left out of the warnings; nil when everyone was read (ALI-P-68).
+func unreadText(_ members: [Member]) -> String? {
+    switch members.count {
+    case 0: nil
+    case 1: T.menuRestrictionsUnread(members[0].displayName)
+    default: T.menuRestrictionsUnreadMany(listText(members.map(\.displayName)))
+    }
 }
 
 /// "Repetir o jantar de segunda em".
@@ -81,6 +90,12 @@ struct MenuMealView: View {
         let allergens = MenuRules.conflicts(s.info, s.restrictions, restrictionOf: MFmt.restrictionFor).filter { if case .allergen = $0 { true } else { false } }
         ForEach(conflictTexts(allergens, s.context), id: \.self) {
             MfpBanner("\($0).", tone: .warning, glyph: MenuGlyph.warning)
+        }
+        if let text = unreadText(s.unread) {
+            // `onDismiss: nil`: without it, the block below would become the cross of the banner.
+            MfpBanner(text, tone: .warning, glyph: MenuGlyph.warning, onDismiss: nil) {
+                MfpButton(T.commonRetry, variant: .text, busy: model.readingAgain, fullWidth: false) { Task { await model.retryRestrictions() } }
+            }
         }
         PeopleChips(context: s.table, selected: s.memberId) { model.select($0) }
         DayImpact(impact: DayImpactTexts(s, a, date: model.date))

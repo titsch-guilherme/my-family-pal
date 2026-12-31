@@ -195,7 +195,7 @@ struct FoodPickerView: View {
             if let error { MfpBanner(commandErrorText(error), tone: .danger) }
             // `.sx-qty`: 120 pt for the amount, the measure takes the rest, 12 apart.
             MfpQuantityRow { width in
-                MfpField(T.addFoodHowMuch, text: $model.quantity, error: model.quantityInvalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: width)
+                MfpField(T.addFoodHowMuch, text: $model.quantity, error: model.quantityInvalid ? FoodUnits.quantityError(model.quantity) : nil, kind: .decimal).frame(width: width)
                 PickerField(label: T.nutritionMeasure, value: model.measureId, options: measures) { picking = true }.frame(maxWidth: .infinity)
             }
             if let i = model.ingredient {

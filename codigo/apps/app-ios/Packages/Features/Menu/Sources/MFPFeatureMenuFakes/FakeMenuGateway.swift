@@ -10,7 +10,7 @@ import MFPFeatureMenu
 /// `firstMenu`: the family that never planned a menu, with the guide's example (prototype Cardapio, `guia`).
 /// `flexible`: the bread, the rice and the chicken are flexible, as in the prototype's `semanaFlexivel` (RF-ALI-CARDAPIO-014).
 /// `planning`: the recipes of the prototype's step by step and the menu of the week before.
-public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily, firstMenu, flexible, planning }
+public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily, firstMenu, flexible, planning, unreadMember }
 
 // The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
 // lunch and dinner and none for a snack.
@@ -53,6 +53,10 @@ public let fakeMenuRecipes = [
     FakeMenuRecipe("receita-salada-de-grao-de-bico", "Salada de grão-de-bico", [.lunch, .dinner], 350, 16, 44, 12),
     FakeMenuRecipe("receita-mamao-com-aveia", "Mamão com aveia", [.breakfast, .afternoonSnack], 210, 7, 38, 4, allergens: ["gluten-cereals"]),
 ]
+
+/// The swap of the prototype's `trocarNaoLida`, only for the persona whose restrictions of Lia cannot be read.
+private let strogonoff = FakeMenuRecipe("receita-strogonoff-leve-de-frango", "Strogonoff leve de frango", [.lunch, .dinner], 520, 38, 48, 19, allergens: ["milk"],
+                                        allergenSources: ["milk": ["creme de leite"]])
 
 public let fakeMenuRestrictions: [String: MemberRestrictions] = [
     "guilherme": MemberRestrictions("guilherme", diet: nil, restrictions: ["lactose-intolerance", "allergy-peanut"], excludedAllergens: ["milk", "peanut"]),
@@ -188,11 +192,13 @@ public struct FakeMenuState: Sendable {
         case .emptyFamily: []
         case .planning: fakePlanRecipes
         case .firstMenu: fakeMenuRecipes.filter { firstMenuRecipes.contains($0.recipeId) }
+        case .unreadMember: fakeMenuRecipes + [strogonoff]
         default: fakeMenuRecipes
         }
         shopping = persona == .emptyFamily || persona == .firstMenu ? ShoppingList() : fakeShoppingList
         withTargets = persona == .firstMenu ? ["guilherme"] : ["guilherme", "marina"]
         guideDismissed = persona == .emptyFamily ? ["guilherme"] : []
+        failRestrictionsOf = persona == .unreadMember ? ["lia"] : []
         menus = persona == .emptyFamily || persona == .firstMenu ? [:] : Dictionary(uniqueKeysWithValues: [
             week(MenuDay(2026, 11, 16), "cardapio-2026-11-16", mealCount: 26),
             week(MenuDay(2026, 11, 23), "cardapio-2026-11-23"),
