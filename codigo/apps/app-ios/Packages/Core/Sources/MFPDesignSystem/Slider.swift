@@ -198,7 +198,8 @@ public struct MfpAmountInput: View {
                 #endif
                 .autocorrectionDisabled()
                 .accessibilityLabel(label)
-            Text(unit).accessibilityHidden(true)
+            // One line, as in Field: in a narrow box the unit shrinks and never breaks inside the word (DIV-2614).
+            Text(unit).lineLimit(1).minimumScaleFactor(0.5).accessibilityHidden(true)
         }
         .font(MfpFont.sans(15, .body, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
         .padding(.horizontal, 9)   // 8 and the border

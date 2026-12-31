@@ -1,7 +1,10 @@
 package com.myfamilypal.feature.goals
 
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.GoalStatus
 import com.myfamilypal.feature.goals.domain.GoalType
@@ -25,7 +28,7 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h2000dp")
 class RfSauObjetivo002ScreenTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
     fun `(RF-SAU-OBJETIVO-002) C01 Objetivo de peso - created as active, with the start as the first entry of today`() {
@@ -127,5 +130,83 @@ class RfSauObjetivo002ScreenTest {
         app.sees("81,0 kg")
         app.goal("g-weight")
         app.sees("81,0 kg", "63% concluído")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C07 Voltar um passo - goes back with what was given, and leaves only from the first`() {
+        val app = HealthScreens(compose, World(viewer = "marina"))
+        app.goals()
+        app.tap("Criar o primeiro objetivo")
+        app.tap("Medida corporal")
+        app.tap("Continuar")
+        app.tap("Cintura")
+        app.tap("Continuar")
+        app.type("Valor de partida", "96")
+        app.type("Alvo", "86")
+        app.tap("Voltar")
+        app.sees("Cintura")
+        app.tap("Continuar")
+        app.field("Valor de partida").assertTextContains("96")
+        app.field("Alvo").assertTextContains("86")
+        repeat(2) { app.tap("Voltar") }
+        app.sees("Medida corporal", "Desempenho")
+        app.tap("Voltar")
+        app.sees("Criar o primeiro objetivo")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C08 Trocar a medida - the start and the target of the other one go away`() {
+        val app = HealthScreens(compose, World(viewer = "marina"))
+        app.goals()
+        app.tap("Criar o primeiro objetivo")
+        app.tap("Desempenho")
+        app.tap("Continuar")
+        app.type("Nome do desempenho", "Correr")
+        app.type("Unidade", "min")
+        app.tap("Continuar")
+        app.type("Valor de partida", "36")
+        app.type("Alvo", "28")
+        app.tap("Voltar")
+        app.type("Nome do desempenho", " correr")
+        app.tap("Continuar")
+        app.field("Alvo").assertTextContains("28")
+        app.tap("Voltar")
+        app.type("Nome do desempenho", "Correr na rua")
+        app.tap("Continuar")
+        listOf("Valor de partida", "Alvo").forEach { app.field(it).assert(hasText("")) }
+        app.doesNotSee("36", "28")
+    }
+
+    /** The gesture or button of the phone, not the arrow (DIV-2656). */
+    private fun systemBack() {
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C07 Voltar um passo - the system back does it too, with what was typed`() {
+        val app = HealthScreens(compose, World(viewer = "marina"))
+        fun handled() = compose.runOnIdle { compose.activity.onBackPressedDispatcher.hasEnabledCallbacks() }
+        app.goals()
+        assertFalse(handled(), "the list leaves the back to the app")
+        app.tap("Criar o primeiro objetivo")
+        app.tap("Desempenho")
+        app.tap("Continuar")
+        app.type("Nome do desempenho", "Corrida 5 km")
+        app.type("Unidade", "min")
+        app.tap("Continuar")
+        app.type("Valor de partida", "36")
+        app.type("Alvo", "28")
+        systemBack()
+        app.field("Nome do desempenho").assertTextContains("Corrida 5 km")
+        systemBack()
+        app.sees("Desempenho")
+        app.tap("Continuar")
+        app.tap("Continuar")
+        app.field("Valor de partida").assertTextContains("36")
+        app.field("Alvo").assertTextContains("28")
+        repeat(3) { systemBack() }
+        app.sees("Criar o primeiro objetivo")
+        assertFalse(handled())
     }
 }

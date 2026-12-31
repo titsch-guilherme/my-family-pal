@@ -10,4 +10,6 @@ pedido: 98-prompt/2026-12-31-alimento-composto-pelo-mcp.md
 - Causa: os commands do composto são outros (`CMD-CreateCompositeFood` e `CMD-UpdateCompositeFood`) e tinham `x-assistant.exposed: false`. O serviço já fazia tudo.
 - Ferramenta nova do MCP também precisa entrar em `mcp-operations.ts` do serviço de identidade: sem isso, o token derivado não abre a rota.
 - Contrato exposto tem de ter ferramenta no assistente (teste do `RF-IA-FERRAMENTAS-001`), por isso as duas valem nos dois canais.
-- Falta: o PR seguinte, com o passo do alimento composto na jornada `04-assistente-ia/02` de `e2e-channels` e o resultado dela em dev (o passo só passa com as ferramentas publicadas). Prod só com o sim do Guilherme.
+- Em dev desde 2026-12-31 19:10 UTC (`be40f0c5a`, PR 1104). A jornada `04-assistente-ia/02` do MCP cria e edita um composto e passou às 19:17 UTC. A primeira tentativa supunha mL para um "leite" que o catálogo de dev guarda como sólido: o serviço recusou certo, e a jornada passou a ler o estado do alimento.
+- `update_composite_food` passa a aceitar a medida pelo nome, como `create_composite_food` (achado 2 da revisão do PR 1104).
+- Falta: a avaliação do assistente com modelo real, antes de prod. Prod só com o sim do Guilherme.

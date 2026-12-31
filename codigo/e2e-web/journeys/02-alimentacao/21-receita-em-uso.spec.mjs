@@ -1,17 +1,18 @@
 // Journey 21 — A recipe and its food already in use (module 02, nutrition). Black box against the real dev environment
 // (ADR-0066): an empty test account creates its family, tries to save a recipe without what it needs, measures an
-// ingredient in tablespoons, plans the week and then changes the food, changes the recipe and deletes it. The menu
-// already planned keeps its values. Nothing is mocked or intercepted.
+// ingredient in tablespoons, plans the week and then changes the food, changes the recipe and deletes both. The menu
+// already planned keeps its values, and the diary logs from it after a warning. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-ALI-ALIMENTO-006  · C01 Edição propaga para receitas
 //   RF-ALI-ALIMENTO-007  · C02 Alimento em uso
+//   RF-ALI-DIARIO-006    · C08 Prato que saiu do catálogo
 //   RF-ALI-RECEITA-003   · C02 Sem ingredientes; C03 Sem refeição marcada; C04 Receita em mais de uma refeição
 //   RF-ALI-RECEITA-004   · C02 Cardápios existentes
 //   RF-ALI-RECEITA-005   · C02 Receita em cardápio vigente
 //   RF-ALI-RECEITA-008   · C01 Ingrediente em colher de sopa
 import { expect, test } from '../../support/journey.mjs';
-import { addIngredient, escape, generateMenu, main, newFood, newRecipe, notice, openNewRecipe, openSection, saveRecipe, startFamily } from '../../support/nutrition.mjs';
+import { addIngredient, approveMenu, escape, generateMenu, main, newFood, newRecipe, notice, openNewRecipe, openSection, saveRecipe, startFamily } from '../../support/nutrition.mjs';
 
 const BREAD = 'Pão da padaria';
 const SAUCE = 'Molho inglês da casa';
@@ -43,7 +44,7 @@ const openFood = async (page, name) => {
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 };
 
-test('[RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008] 21 receita em uso', async ({ page, env, accounts }) => {
+test('[RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-DIARIO-006][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008] 21 receita em uso', async ({ page, env, accounts }) => {
   test.setTimeout(400_000);
   await test.step('pré-voo: conta de teste vazia; cria a família e cadastra o pão e o molho', async () => {
     await startFamily(page, env, await accounts.create('Marina Teste'));
@@ -158,5 +159,37 @@ test('[RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-RECEITA-003][RF-ALI-RECE
     await openSection(page, 'Cardápio');
     await expect(mealNamed(page, 'Café da manhã').getByRole('heading', { level: 3, name: TOAST })).toBeVisible();
     await expect(mealNamed(page, 'Café da manhã')).toContainText('259 kcal por porção');
+  });
+
+  await test.step('sem a receita e sem o pão no catálogo, com intolerância à lactose: "Registrar tudo" avisa que não deu para conferir, e "Registrar" registra com os valores do cardápio (DIARIO-006 C08)', async () => {
+    await approveMenu(page);
+    // The bread leaves the catalog only when no recipe uses it any more (RN-ALI-ALIMENTO-010).
+    await openRecipe(page, SANDWICH);
+    await moreActions(page, 'Excluir');
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Excluir' }).click();
+    await expect(card(page, CURRY)).toBeVisible();
+    await expect(card(page, SANDWICH)).toHaveCount(0);
+    await openFood(page, BREAD);
+    await moreActions(page, 'Excluir');
+    await page.getByRole('alertdialog', { name: `Excluir “${BREAD}”?` }).getByRole('button', { name: 'Excluir' }).click();
+    await expect(notice(page, 'Alimento excluído.')).toBeVisible();
+    await openSection(page, 'Diário');
+    await moreActions(page, 'Dieta e alergias');
+    await page.getByRole('region', { name: 'Alergias e intolerâncias' }).getByRole('link', { name: 'Alterar: Alergias e intolerâncias' }).click();
+    await page.getByRole('checkbox', { name: 'Intolerância à lactose' }).check();
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(notice(page, 'Restrições salvas.')).toBeVisible();
+    // Read again from the service, not from what the screens kept.
+    await page.reload();
+    await openSection(page, 'Diário');
+    const breakfast = main(page).getByRole('article', { name: 'Café da manhã' });
+    const logged = breakfast.getByRole('button', { name: new RegExp(`^${TOAST}, .*259 kcal$`) });
+    await breakfast.getByRole('button', { name: 'Comi o planejado' }).click();
+    await page.getByRole('dialog', { name: 'Registrar café da manhã' }).getByRole('button', { name: 'Registrar tudo' }).click();
+    const warning = page.getByRole('alertdialog', { name: 'Não foi possível conferir as restrições de Marina Teste' });
+    await expect(warning).toContainText(`${TOAST} não está mais no catálogo. O aviso não impede: registrar mesmo assim?`);
+    await expect(logged).toHaveCount(0);
+    await warning.getByRole('button', { name: 'Registrar' }).click();
+    await expect(logged).toBeVisible();
   });
 });

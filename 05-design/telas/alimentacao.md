@@ -3,7 +3,7 @@ id: TELAS-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/design-system, 05-design/design-system/componentes, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 ---
 
 # Telas de alimentação: cardápio, diário, receitas e alimentos
@@ -98,16 +98,17 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-CARDAPIO-001 a -012 | Cardapio (todos os estados) |
 | RF-ALI-CARDAPIO-014 Ajuste dos ingredientes flexíveis | Cardapio `semanaFlexivel`, `refeicaoFlexivel`, `hojeFlexivel` |
 | RF-ALI-CARDAPIO-015 Ajustar pela barra, com o impacto no dia | Cardapio `refeicao`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita` |
-| RF-ALI-CARDAPIO-016 Montar passo a passo | Cardapio `vazio`, `guia`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar` |
+| RF-ALI-CARDAPIO-016 Montar passo a passo | Cardapio `vazio`, `guia`, `montarInicio`, `montarDia`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarResumo`, `montarSubstituir`, `montarContinuar` |
 | RF-ALI-CARDAPIO-017 Flexíveis no lugar da porção | Cardapio `semanaFlexivel`, `hojeFlexivel` |
 | RF-ALI-CARDAPIO-018 Acompanhar a geração | Cardapio `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `montarCompletando` |
 | RF-ALI-CARDAPIO-019 Limpar o dia | Cardapio `maisAcoes`, `limparDia`, `diaLimpo` |
 | RF-ALI-CARDAPIO-020 Descartar o cardápio | Cardapio `maisAcoes`, `descartar`, `descartado` |
+| RF-ALI-CARDAPIO-021 Refeição com vários alimentos | AdicionarAlimento `cardapioBusca`, `cardapioResultados`, `cardapioDetalhe`, `cardapioEscolhidos`, `cardapioAviso`; Cardapio `montarDia`, `montarVarios`, `montarVariosPronto`, `semanaVarios`, `refeicaoVarios` |
 | RF-ALI-COMPRAS-001 a -007 | ListaDeCompras (todos os estados); Cardapio `semana`, `aprovado` (`-001`, `-002`) |
 | RF-ALI-COMPRAS-008 | Diario, Cardapio, Receitas e Alimentos (estados com o seletor de seção); ListaDeCompras `lista` |
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |
 | RF-ALI-RESTRICAO-001 a -003 | Restricoes |
-| RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao`, `refeicaoNaoLida`, `trocarNaoLida` |
+| RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao`, `refeicaoNaoLida`, `trocarNaoLida`, `trocarSemLista`; AdicionarAlimento `cardapioAviso` |
 | RF-ALI-RESTRICAO-005 | AdicionarAlimento `aviso`, `avisoVarios`; Diario `avisoPlanejado`; Diario `lia`; Receitas `lista`, `detalhe` |
 | RF-ALI-RESTRICAO-006 | Alimentos `alergenos`, `detalheFamilia` |
 

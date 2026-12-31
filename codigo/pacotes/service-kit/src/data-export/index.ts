@@ -4,7 +4,7 @@ import type { CloudEvent } from '@mfp/contracts';
 
 export const DATA_EXPORT_REQUESTED = 'mfp.family.UserDataExportRequested.v1';
 
-export const EXPORT_SERVICES = ['family', 'nutrition', 'health', 'planner', 'agent'] as const;
+export const EXPORT_SERVICES = ['family', 'nutrition', 'health', 'planner', 'notifications', 'agent'] as const;
 export type ExportService = (typeof EXPORT_SERVICES)[number];
 
 /** RN-BKO-ACAO-005: how long the file can be downloaded. */

@@ -31,6 +31,16 @@ test('a tab of the bar needs something besides its text', () => {
   assert.deepEqual(lines('- tapOn:\n    text: "Saúde"\n    below: "Início"', 'and'), []);
 });
 
+test('a tap or a handle drag at a place of the screen is flagged, and scrolling is not', () => {
+  assert.deepEqual(lines('- swipe: { start: "6%, 52%", end: "6%, 42%", duration: 1200 }', 'ios'), [3]);
+  assert.deepEqual(lines('- swipe:\n    start: "94%,52%"\n    end: "94%,42%"', 'and'), [3]);
+  assert.deepEqual(lines('- tapOn:\n    point: "50%, 84%"', 'ios'), [3]);
+  assert.deepEqual(lines('- tapOn: { point: "50%, 84%" }', 'ios'), [3]);
+  assert.deepEqual(lines('- tapOn:\n    text: "Quantidade"\n    point: "95%,50%"', 'ios'), []);
+  assert.deepEqual(lines('- swipe:\n    from:\n      text: "Folga"\n      point: "4%,50%"\n    direction: UP', 'ios'), []);
+  assert.deepEqual(lines('- swipe: { start: "50%, 45%", end: "50%, 80%" }\n- swipe: { start: "85%,60%", end: "15%,60%" }', 'ios'), []);
+});
+
 test('nested commands carry the platform around them, and the next command does not', () => {
   const commands = commandsOf(flow('- runFlow:\n    when:\n      platform: iOS\n    commands:\n      - tapOn: a\n- tapOn: b'));
   assert.deepEqual(commands.map((c) => [c.name, c.value, c.platform]), [['runFlow', '', 'ios'], ['tapOn', 'a', 'ios'], ['tapOn', 'b', undefined]]);
