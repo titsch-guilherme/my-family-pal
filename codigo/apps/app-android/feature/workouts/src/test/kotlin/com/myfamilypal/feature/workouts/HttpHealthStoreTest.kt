@@ -514,7 +514,9 @@ class HttpHealthStoreTest {
         val read = store.workoutRepository.get("w-1").ok()
         assertEquals(3, read.version)
         assertEquals(null, store.workoutRepository.save(read.copy(name = "Pull 1B")).ok().version, "the version read is not of the new content")
-        assertEquals(JsonPrimitive(3), HttpSessionArchive.body(fixtureSession.copy(workoutId = "w-1", workoutVersion = 3))["workoutVersion"])
+        val sent = HttpSessionArchive.body(fixtureSession.copy(workoutId = "w-1", workoutVersion = 3))
+        assertEquals(JsonPrimitive(3), sent["workoutVersion"])
+        assertEquals(emptyList(), ContractSchemas.commandErrors("health", "FinishWorkoutSession", sent).toList())
         assertTrue("workoutVersion" !in HttpSessionArchive.body(fixtureSession.copy(workoutVersion = 3)), "a free workout has none")
     }
 
