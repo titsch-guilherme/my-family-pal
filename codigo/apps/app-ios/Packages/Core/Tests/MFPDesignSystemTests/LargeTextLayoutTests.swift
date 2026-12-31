@@ -59,6 +59,43 @@ struct LargeTextLayoutTests {
         #expect(head(.large, end: true) < head(.large, end: false) + 20)
     }
 
+    // MARK: The widgets with accessibility text (DEC-2388)
+
+    private func circle(_ text: String = "Falta o jantar e o treino") -> some View {
+        MfpWidget(.circle, progress: 0.6) { MfpWidgetHead("Dia completo", icon: .stroke("M0 0")); MfpWidgetValue("3 de 5"); MfpWidgetMeta(text) }
+    }
+
+    @Test func twoCirclesShareARowOnlyAtUsualSizes() {
+        let grid = MfpWidgetGrid { circle(); circle() }
+        #expect(height(grid, .xxxLarge) == 179)
+        let size = DynamicTypeSize.accessibility1
+        #expect(abs(height(grid, size) - (2 * height(MfpWidgetGrid { circle() }, size) + 12)) <= 1)
+        // On a wide panel too: each one keeps its row.
+        #expect(abs(height(grid, width: 1040, size) - (2 * height(MfpWidgetGrid { circle() }, width: 1040, size) + 16)) <= 1)
+    }
+
+    @Test func aCircleBecomesACardThatGrowsWithItsText() {
+        let size = DynamicTypeSize.accessibility3
+        #expect(height(MfpWidgetGrid { circle("Falta o jantar, o lanche, o almoço e terminar o treino de hoje") }, size) > height(MfpWidgetGrid { circle("Completo") }, size) + 40)
+    }
+
+    @Test func theRingStaysWholeBesideAShortText() {
+        func card(_ size: DynamicTypeSize, _ ring: Bool) -> CGFloat {
+            height(RingCard { Color.red; if ring { EmptyView() } else { Color.blue.frame(width: 10, height: 200) } }, size)
+        }
+        #expect(card(.accessibility1, true) == RingCard.ring)
+        #expect(card(.accessibility1, false) == 200)
+    }
+
+    @Test func theMealsGoOneBelowTheOtherWithTheirWholeName() {
+        func meals(_ dish: String, _ count: Int) -> some View { MfpWidgetMeals(Array(repeating: MfpWidgetMeal(meal: "Almoço", dish: dish, state: .later), count: count)) }
+        let size = DynamicTypeSize.accessibility3, long = "Escondidinho de abóbora com carne seca"
+        #expect(height(meals("Sopa", 4), .xxxLarge) == height(meals("Sopa", 1), .xxxLarge))
+        #expect(height(meals("Sopa", 4), size) > 3 * height(meals("Sopa", 1), size))
+        #expect(height(meals(long, 1), size) > height(meals("Sopa", 1), size) + 20)
+        #expect(height(meals(long, 1), width: 90, .large) == height(meals("Sopa", 1), width: 90, .large))
+    }
+
     // MARK: "Dispensar" in the header of the guide
 
     private func guide(dismiss: Bool, action: String? = nil) -> some View {

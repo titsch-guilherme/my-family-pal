@@ -43,7 +43,8 @@ private extension EnvironmentValues {
 
 /// One widget. With `action` the whole widget is one target and `label` says its title and state in one sentence; without
 /// it, the pieces inside have their own (the rings of the family diary). `progress` (0 to 1) fills the ring of a circle.
-/// `foot` stays at the bottom.
+/// `foot` stays at the bottom. With accessibility text every widget takes the whole row, a circle becomes a card with its
+/// ring beside the text and the art goes away (DEC-2388).
 public struct MfpWidget<Content: View, Foot: View>: View {
     let format: MfpWidgetFormat
     let label: String?
@@ -57,6 +58,7 @@ public struct MfpWidget<Content: View, Foot: View>: View {
     let content: Content
     let foot: Foot
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize.isAccessibilitySize) private var largeText
 
     /// `art`: the brand's blocks in the corner; an empty widget has them, unless it says otherwise.
     public init(_ format: MfpWidgetFormat, label: String? = nil, module: MfpModule? = nil, empty: Bool = false, art: Bool? = nil, done: Bool = false,
@@ -76,13 +78,15 @@ public struct MfpWidget<Content: View, Foot: View>: View {
                 face
             }
         }
-        .mfpWidgetSlot(format)
+        .mfpWidgetSlot(largeText ? nil : format)
     }
 
+    private var round: Bool { format == .circle && !largeText }
+
     @ViewBuilder private var face: some View {
-        let pieces = Group { if format == .circle { circle } else { block } }
-            .environment(\.widgetLook, WidgetLook(circle: format == .circle, empty: empty, module: module, streak: streak))
-        if format == .circle { pieces.clipShape(.circle).contentShape(.circle) } else { pieces.clipShape(shape).contentShape(shape) }
+        let pieces = Group { if round { circle } else { block } }
+            .environment(\.widgetLook, WidgetLook(circle: round, empty: empty && !largeText, module: module, streak: streak))
+        if round { pieces.clipShape(.circle).contentShape(.circle) } else { pieces.clipShape(shape).contentShape(shape) }
     }
 
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: MfpRadius.xl, style: .circular) }
@@ -100,8 +104,16 @@ public struct MfpWidget<Content: View, Foot: View>: View {
     private var block: some View {
         VStack(alignment: .leading, spacing: 0) {
             // A title of two lines keeps both when the square leaves little room.
-            VStack(alignment: .leading, spacing: MfpSpace.s2) { content }.fixedSize(horizontal: false, vertical: true)
-            if Foot.self != EmptyView.self {
+            if format == .circle {
+                RingCard {
+                    WidgetRing(value: empty ? 0 : progress, color: ringColor, disc: empty ? MfpColor.bgApp : MfpColor.bgSurface, stroke: 9)
+                    content
+                    foot
+                }
+            } else {
+                VStack(alignment: .leading, spacing: MfpSpace.s2) { content }.fixedSize(horizontal: false, vertical: true)
+            }
+            if format != .circle && Foot.self != EmptyView.self {
                 Spacer(minLength: MfpSpace.s2)
                 foot
             }
@@ -110,7 +122,7 @@ public struct MfpWidget<Content: View, Foot: View>: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background {
             GeometryReader { geo in
-                if art {
+                if art && !largeText {
                     let side = min(geo.size.width * 0.34, 112)
                     WidgetBlocks(colors: WidgetPalette.art).frame(width: side, height: side).opacity(scheme == .dark ? 0.35 : 0.9)
                         .position(x: geo.size.width + 10 - side / 2, y: geo.size.height + 10 - side / 2)
@@ -139,17 +151,64 @@ extension MfpWidget where Foot == EmptyView {
     }
 }
 
+/// A circle with accessibility text: the head on top; below it the ring, its first child, at the middle of the texts.
+struct RingCard: Layout {
+    static let ring: CGFloat = 72
+    private static let gap = MfpSpace.s4, line: CGFloat = 2
+
+    /// Frames in a card of `width`, in the order of the children.
+    private func frames(_ width: CGFloat, _ subviews: Subviews) -> [CGRect] {
+        guard !subviews.isEmpty else { return [] }
+        let start = Self.ring + Self.gap
+        var top: CGFloat = 0, below: CGFloat = 0
+        var frames = [CGRect.zero]
+        for view in subviews.dropFirst() {
+            let head = view[WidgetHeadPart.self], x = head ? 0 : start
+            let size = view.sizeThatFits(ProposedViewSize(width: max(width - x, 0), height: nil))
+            if head {
+                frames.append(CGRect(x: 0, y: 0, width: width, height: size.height))
+                top = size.height + MfpSpace.s2
+            } else {
+                if below > 0 { below += Self.line }
+                frames.append(CGRect(x: x, y: below, width: min(size.width, width - x), height: size.height))
+                below += size.height
+            }
+        }
+        let body = max(below, Self.ring)
+        for i in frames.indices.dropFirst() where !subviews[i][WidgetHeadPart.self] { frames[i].origin.y += top + (body - below) / 2 }
+        frames[0] = CGRect(x: 0, y: top + (body - Self.ring) / 2, width: Self.ring, height: Self.ring)
+        return frames
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.replacingUnspecifiedDimensions(by: CGSize(width: 326, height: 0)).width
+        return CGSize(width: width, height: width.isFinite ? frames(width, subviews).map(\.maxY).max() ?? 0 : 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (view, frame) in zip(subviews, frames(bounds.width, subviews)) {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
+        }
+    }
+}
+
+/// Tells the head of a widget from its texts, inside a `RingCard`.
+private struct WidgetHeadPart: LayoutValueKey { static let defaultValue = false }
+
 /// Space of a widget still loading, in the size of its `format`; without one, the day summary at the top of the panel (72 pt).
 /// As approved in `InicioPainel?state=carregando`, a circle also waits as a square.
 public struct MfpWidgetSkeleton: View {
     let format: MfpWidgetFormat?
+    @Environment(\.dynamicTypeSize.isAccessibilitySize) private var largeText
     public init(_ format: MfpWidgetFormat?) { self.format = format }
 
     public var body: some View {
+        // With accessibility text each one takes the whole row, as the widget will.
+        let height: CGFloat? = format == nil ? 72 : largeText ? MfpWidgetGrid.minHeight : nil
         let place = MfpSkeleton(label: "") {
-            RoundedRectangle(cornerRadius: MfpRadius.xl, style: .circular).fill(MfpColor.bgSubtle).frame(height: format == nil ? 72 : nil)
+            RoundedRectangle(cornerRadius: MfpRadius.xl, style: .circular).fill(MfpColor.bgSubtle).frame(height: height)
         }
-        if let format { place.mfpWidgetSlot(format == .rect ? .rect : .square) } else { place }
+        if let format, !largeText { place.mfpWidgetSlot(format == .rect ? .rect : .square) } else { place }
     }
 }
 
@@ -222,6 +281,10 @@ public struct MfpWidgetHead<Face: View, End: View>: View {
     }
 
     public var body: some View {
+        head.layoutValue(key: WidgetHeadPart.self, value: true)
+    }
+
+    @ViewBuilder private var head: some View {
         if look.circle {
             VStack(spacing: 2) { badge; text }
         } else if typeSize > .large && End.self != EmptyView.self {
@@ -466,17 +529,20 @@ public struct MfpWidgetMeal: Equatable, Sendable {
     public init(meal: String, dish: String, state: State) { self.meal = meal; self.dish = dish; self.state = state }
 }
 
-/// Meals of the day side by side, in the order of the day.
+/// Meals of the day side by side, in the order of the day; one below the other, with the whole name, with accessibility text.
 public struct MfpWidgetMeals: View {
     let meals: [MfpWidgetMeal]
+    @Environment(\.dynamicTypeSize.isAccessibilitySize) private var largeText
     public init(_ meals: [MfpWidgetMeal]) { self.meals = meals }
     public var body: some View {
-        HStack(spacing: 6) {
+        let layout = largeText ? AnyLayout(VStackLayout(spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
+        let lines = largeText ? nil : 1
+        layout {
             ForEach(Array(meals.enumerated()), id: \.offset) { _, m in
                 let next = m.state == .next
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(m.meal).font(sans(12)).foregroundStyle(next ? MfpColor.moduleAlimentacaoFg : MfpColor.textSecondary).lineLimit(1)
-                    Text(m.dish).font(sans(12, .medium)).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
+                    Text(m.meal).font(sans(12)).foregroundStyle(next ? MfpColor.moduleAlimentacaoFg : MfpColor.textSecondary).lineLimit(lines)
+                    Text(m.dish).font(sans(12, .medium)).foregroundStyle(MfpColor.textPrimary).lineLimit(lines)
                 }
                 .padding(MfpSpace.s2)
                 .frame(maxWidth: .infinity, alignment: .leading)
