@@ -5,7 +5,7 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Badge, Avatar, Card, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, MealCard, SetupGuide, BannerStack, EnergySummaryCompact, StepProgress, Slider, ModuleScene]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 aprovado_em: 2026-12-19
 ---
 
@@ -15,7 +15,7 @@ Protótipo: [`Cardapio.dc.html`](Cardapio.dc.html) (abrir por um servidor local,
 
 | | |
 |---|---|
-| Estados (`?state=`) | `semana`, `semanaAtendida`, `semanaFlexivel`, `guia`, `vazio`, `montarContinuar`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarCompletando`, `montarResumo`, `montarSubstituir`, `gerar`, `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `maisAcoes`, `limparDia`, `diaLimpo`, `descartar`, `descartado`, `semanaPassada`, `hoje`, `hojeFlexivel` |
+| Estados (`?state=`) | `semana`, `semanaAtendida`, `semanaFlexivel`, `guia`, `vazio`, `montarContinuar`, `montarInicio`, `montarDia`, `montarTodas`, `montarDiaPronto`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarRepetir`, `montarCompletando`, `montarResumo`, `montarSubstituir`, `gerar`, `gerando`, `gerandoDemorado`, `gerandoMovimentoReduzido`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoNaoLida`, `trocarNaoLida`, `refeicaoFlexivel`, `refeicaoFlexivelAjustada`, `refeicaoFlexivelMarina`, `refeicaoFlexivelLia`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `maisAcoes`, `limparDia`, `diaLimpo`, `descartar`, `descartado`, `semanaPassada`, `hoje`, `hojeFlexivel` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, a cobertura das metas fica à esquerda e as refeições do dia à direita; NavigationRail a partir de `medium` |
 | Requisitos | RF-ALI-CARDAPIO-001 a -020; RF-ALI-COMPRAS-001, -002, -008; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007; decisões ALI-P-04, ALI-P-20, ALI-P-26, ALI-P-35 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md), [BannerStack](../../../../design-system/componentes/3-aprovado/BannerStack/README.md), [EnergySummaryCompact](../../../../design-system/componentes/3-aprovado/EnergySummaryCompact/README.md), [StepProgress](../../../../design-system/componentes/3-aprovado/StepProgress/README.md), [ModuleScene](../../../../design-system/componentes/3-aprovado/ModuleScene/README.md), [Slider](../../../../design-system/componentes/3-aprovado/Slider/README.md) (em revisão) |
@@ -83,6 +83,11 @@ Limpar o dia e descartar o cardápio (pedido do responsável em 2026-12-27, `RF-
 
 - "Mais ações" abre a folha `maisAcoes`, com "Gerar cardápio", "Repetir uma semana", "Limpar <dia>" e "Descartar o cardápio". As duas novas pedem confirmação (`limparDia`, `descartar`).
 - `diaLimpo` mostra cada refeição como "Sem refeição", com "Escolher"; `descartado` é a semana sem cardápio outra vez.
+
+Restrições que o app não conseguiu ler (proposta de 2026-12-31, `RF-ALI-RESTRICAO-004` C05 e C06, `ALI-P-68`, `ALI-P-69`):
+
+- `refeicaoNaoLida` é `refeicao` com o aviso "Não foi possível ler as restrições de Lia." e "Tentar de novo", abaixo do aviso do leite, que continua.
+- `trocarNaoLida` é a pergunta da troca, o diálogo que os apps já usam, com a frase sobre Lia no fim.
 
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
 

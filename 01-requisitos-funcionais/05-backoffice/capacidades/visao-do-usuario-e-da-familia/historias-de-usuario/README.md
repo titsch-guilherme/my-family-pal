@@ -3,7 +3,7 @@ id: HU-BKO-VISAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia]
 afeta: [web-admin-app, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-31
 ---
 
 # historias-de-usuario — visao-do-usuario-e-da-familia
@@ -186,7 +186,7 @@ Cenário: Prazo vencido
 ```gherkin
 Cenário: Eventos da família
   Quando "Bia" abre a "Linha do tempo" da "Família de Guilherme"
-  Então vê, do mais recente para o mais antigo, eventos como "Convite criado", "Membro entrou", "Cardápio aprovado" e "Dependente adicionado", com data, hora e quem fez
+  Então vê, do mais recente para o mais antigo, eventos como "Convite criado", "Membro entrou", "Cardápio aprovado", "Cardápio descartado" [sugestão BKO-P-27] e "Dependente adicionado", com data, hora e quem fez
 
 Cenário: Ações da equipe
   Então as ações de operadores aparecem marcadas como "Equipe My Family Pal", com o motivo

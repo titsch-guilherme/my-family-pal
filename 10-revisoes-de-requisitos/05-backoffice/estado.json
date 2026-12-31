@@ -8512,6 +8512,12 @@
         "em": "2026-12-28T12:03:06",
         "confirmado_por": "Guilherme, cartão da thread \"Fechar o MCP do backoffice\", 2026-12-28 12:01 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-31-r55",
+      "gerada_em": "2026-12-31T04:37:23",
+      "itens": 197,
+      "registrada_em": null
     }
   ],
   "auditorias": [

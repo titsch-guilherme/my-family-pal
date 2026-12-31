@@ -3,7 +3,7 @@ id: HU-ALI-DIARIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 ---
 
 # historias-de-usuario — diario-alimentar
@@ -134,11 +134,19 @@ Cenário: Cadastrar a partir da busca
 Cenário: Quantidade inválida
   Quando informa 0 ou deixa a quantidade em branco
   Então "Registrar" fica desativado
+  Quando informa mais que o limite de 10 kg ou 10 L [sugestão ALI-P-72]
+  Então o campo diz "Informe uma quantidade menor." e "Registrar" fica desativado
 
 Cenário: Alimento com restrição do membro
   Dado que "Lia" tem alergia a amendoim
   Quando o responsável registra para ela um alimento marcado com amendoim
-  Então o app mostra o aviso "Contém amendoim, que está nas alergias de Lia"
+  Então o app mostra o aviso "Contém amendoim: atenção à alergia a amendoim de Lia"
+  E deixa registrar mesmo assim (RN-ALI-DIARIO-012)
+
+Cenário: Alimento que não combina com a dieta [sugestão ALI-P-71]
+  Dado que "Marina" é vegetariana e não tem alergia
+  Quando toca em "Registrar" num alimento que não serve para a dieta vegetariana
+  Então o app mostra "Não combina com a dieta vegetariana de Marina" e pergunta "O aviso não impede: registrar mesmo assim?"
   E deixa registrar mesmo assim (RN-ALI-DIARIO-012)
 ```
 
@@ -152,6 +160,7 @@ Cenário: Alimento com restrição do membro
 | C04 Cadastrar a partir da busca | ali | — | and, ios, web | and, ios, web |
 | C05 Quantidade inválida | ali | — | — | and, ios, web |
 | C06 Alimento com restrição do membro | ali | — | and, ios, web | and, ios, web |
+| C07 Alimento que não combina com a dieta [sugestão ALI-P-71] | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-004 — Registrar pelo leitor de código de barras
 
@@ -281,6 +290,14 @@ Cenário: Item com restrição (decidido em 2026-12-28, DEC-2544)
   Quando toca em "Registrar"
   Então o jantar ganha os dois itens
   E o mesmo aviso aparece quando o item em conflito já veio do cardápio, sem troca
+
+Cenário: Prato que saiu do catálogo [sugestão ALI-P-70]
+  Dado que "Guilherme" é intolerante à lactose
+  E que "Omelete de legumes", planejada para o jantar, foi apagada do catálogo com os ingredientes
+  Quando ele toca em "Registrar tudo" na folha "Registrar jantar"
+  Então vê "Não foi possível conferir as restrições de Guilherme", e nada foi registrado ainda
+  Quando toca em "Registrar"
+  Então o jantar ganha a omelete, com os valores guardados no cardápio
 ```
 
 **Casos de teste**
@@ -294,6 +311,7 @@ Cenário: Item com restrição (decidido em 2026-12-28, DEC-2544)
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | — | and, ios, web | and, ios, web |
 | C06 Refeição que já tem registro (decidido em 2026-12-27, DEC-2363) | and, ios, web | — | — | and, ios, web |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | and, ios, web | — | and, ios, web | and, ios, web |
+| C08 Prato que saiu do catálogo [sugestão ALI-P-70] | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 
