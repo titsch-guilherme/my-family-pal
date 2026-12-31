@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
   "rodada": "2026-12-31-r42",
-  "gerado_em": "2026-12-31T07:43:56",
+  "gerado_em": "2026-12-31T07:46:47",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -559,7 +559,7 @@
       "tipo": "CAP",
       "id": "CAP-SAU-EXECUCAO",
       "titulo": "execucao-de-treino",
-      "hash": "de1baeaef53a912f",
+      "hash": "c1b9f830ba7f72ed",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1583,9 +1583,9 @@
       "tipo": "COMP",
       "id": "Field",
       "titulo": "Field",
-      "hash": "4d7a03f75162abe3",
+      "hash": "d52ff7b13a7cc200",
       "status_doc": "aprovado",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-09-r02"
     },
     "COMP:IconButton": {
       "tipo": "COMP",
