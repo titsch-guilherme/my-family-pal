@@ -555,6 +555,13 @@ fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
 @Composable
 fun mfpLowWindow(): Boolean = !mfpCompactWindow() && LocalConfiguration.current.screenHeightDp < 480
 
+/**
+ * A phone on its side with an accessibility font (1.5 on; the ordinary sizes end at 1.3): its columns are too narrow for
+ * the words, so the screens of two columns take one (SAU-P-49).
+ */
+@Composable
+fun mfpOneColumn(): Boolean = mfpLowWindow() && LocalDensity.current.fontScale >= 1.5f
+
 // ---------------------------------------------------------------------------------------------- ActionDock
 
 /**

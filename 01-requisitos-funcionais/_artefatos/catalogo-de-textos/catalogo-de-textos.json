@@ -22227,6 +22227,7 @@
         "workout"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
@@ -22237,6 +22238,7 @@
         "exercises"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
@@ -22244,6 +22246,7 @@
       "en-US": "New exercise order",
       "pt-BR": "Nova ordem dos exercícios",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
@@ -23150,6 +23153,7 @@
       "en-US": "Goal completed.",
       "pt-BR": "Objetivo concluído.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },
@@ -23157,6 +23161,7 @@
       "en-US": "Goal archived.",
       "pt-BR": "Objetivo arquivado.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },
@@ -23164,6 +23169,7 @@
       "en-US": "Goal reactivated.",
       "pt-BR": "Objetivo reativado.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },
@@ -23171,6 +23177,7 @@
       "en-US": "Goal deleted.",
       "pt-BR": "Objetivo excluído.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },

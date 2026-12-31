@@ -264,7 +264,10 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
 
     override val leavesWithGoal: Boolean get() = true
 
-    override fun onGoalDeleted(goal: Goal) = emit(HealthEffect.Back)
+    override fun onGoalDeleted(goal: Goal) {
+        NoticeForNextScreen.leave(HealthMessage.GoalDeleted)
+        emit(HealthEffect.Back)
+    }
 
     fun isRefused(error: MfpError?): Boolean = error is MfpError.Forbidden
 }
