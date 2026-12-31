@@ -62,7 +62,7 @@ import Testing
     }
 
     @Test("[RF-SAU-EXECUCAO-008] C02 A opção cita todas as trocas, os descansos e os supersets de hoje (RN-SAU-EXECUCAO-006)")
-    func everyChangeIsListed() async throws {
+    @MainActor func everyChangeIsListed() async throws {
         let w = await World()
         var s = try await w.start("w-pull1")
         let first = s.exercises[0].exercise, second = s.exercises[1].exercise
