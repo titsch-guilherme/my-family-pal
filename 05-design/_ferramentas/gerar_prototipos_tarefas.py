@@ -188,6 +188,18 @@ def passo(rotulo, valor, menos, mais, ajuda=""):
             f'<span class="tk-stepper__value">{valor}</span>{ib("plus", mais, "@.", "outline")}</div>{aj}</div>')
 
 
+VEZES = ("Primeira", "Segunda", "Terceira", "Penúltima", "Última")
+
+
+def por_mes(jeito, vez="Segunda", dia=2, numero="8"):
+    """Repetição por mês, dos dois jeitos (RN-TAR-CHORE-016): só o que vem depois de "A cada N meses"."""
+    h = seg("Em que dia do mês", [("Pela semana", "@.", jeito == "semana"), ("Pelo número do dia", "@.", jeito == "dia")])
+    if jeito == "dia":
+        return h + campo("Dia do mês", numero, ajuda="Num mês sem esse dia, vale o último.")
+    dias = "".join(f'<a href="@." aria-pressed="{"true" if i == dia else "false"}" aria-label="{SEMANA_LONGA[i]}">{SEMANA[i]}</a>' for i in range(7))
+    return h + chips("Qual vez no mês", *[chip(v, v == vez) for v in VEZES]) + f'<div class="tk-weekdays" role="group" aria-label="Dia da semana">{dias}</div>'
+
+
 def grupo(titulo, *corpo):
     return f'<section class="tk-block"><h2 class="tk-block__title">{titulo}</h2>{"".join(corpo)}</section>'
 
@@ -754,6 +766,8 @@ def formulario_tarefa():
     f("domestica", "Nova tarefa doméstica, com data e hora (RF-TAR-CHORE-001)", D1)
     f("semData", "Sem data (RF-TAR-CHORE-001 C03)", D1)
     f("repetirData", "Repetir pela data, com fim (RF-TAR-CHORE-001 C04)", D1)
+    f("repetirMes", "Repetir todo mês, pela semana (RF-TAR-CHORE-001 C07)", D1)
+    f("repetirMesDia", "Repetir todo mês, pelo número do dia (RF-TAR-CHORE-001 C08)", D1)
     f("repetirConclusao", "Repetir depois de feita (RF-TAR-CHORE-004)", D1)
     f("livre", "Livre para qualquer um (RF-TAR-CHORE-005)", D1)
     f("cadaUm", "Vários membros, uma para cada (RF-TAR-CHORE-006)", D1)
@@ -820,6 +834,9 @@ def formulario_tarefa():
     T.bloco("corpo", "semData", titulo("Consertar a porta", "wrench") + eu + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "Sem data", opcional=True, vazio=True)}</div>', '<p class="tk-note">Aparece todos os dias em “Sem data”, até alguém fazer.</p>', repetir(False)) + mais + guardar)
     T.bloco("corpo", "repetirData", titulo("Lavar o banheiro", "clean") + grupo("A quem cabe", quem_seg(False), membros("marina")) + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "8 de dez. de 2026", "Hoje", opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(True), cada(1, "semanas", un), semana_(2), fim("31 de mar. de 2027"),
             '<p class="tk-note">Se não for feita, fica pendente até a terça-feira seguinte, quando a nova começa.</p>') + mais + guardar)
+    mensal = lambda tit, ic, quando, regra_, nota: titulo(tit, ic) + eu + grupo("Quando", f'<div class="mfp-field-row">{data("Data", *quando, opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(True), cada(1, "meses", un), regra_, fim(), f'<p class="tk-note">{nota}</p>') + mais + guardar
+    T.bloco("corpo", "repetirMes", mensal("Limpar a geladeira", "clean", ("29 de dez. de 2026",), por_mes("semana", "Última"), "Toda última terça-feira do mês. Se não for feita, fica pendente até terça-feira, 26 de jan., quando a nova começa."))
+    T.bloco("corpo", "repetirMesDia", mensal("Pagar o aluguel", "tasks", ("10 de dez. de 2026",), por_mes("dia", numero="10"), "Todo mês, no dia 10. Se não for feita, fica pendente até domingo, 10 de jan., quando a nova começa."))
     T.bloco("corpo", "repetirConclusao", titulo("Trocar o filtro do ar", "wrench") + eu + grupo("Quando", f'<div class="mfp-field-row">{data("Data", "8 de dez. de 2026", "Hoje", opcional=False)}{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>', repetir(True), como(False),
             seg("Intervalo", [("Logo em seguida", "@.", False), ("Após um tempo", "@.", True)]), cada(3, "meses", un), '<p class="tk-note">Se for feita hoje, a próxima fica para 8 de mar. de 2027.</p>') + mais + guardar)
     T.bloco("corpo", "livre", titulo("Regar as plantas", "plant") + grupo("A quem cabe", quem_seg(True), '<p class="tk-note">Aparece em “Livres”, para quem puder fazer. O lembrete vai para todos os adultos.</p>') + grupo("Quando", dh(h="9h"), lem_livre, repetir(True), como(True), cada(3, "dias", un), fim()) + mais + guardar)
@@ -855,9 +872,10 @@ def caixa_tarefas():
     f("guardada", "Modelo guardado (RF-TAR-MODELO-001)", aviso="“Levar o lixo” está na caixa de tarefas.")
     f("acoes", "Opções do modelo (RF-TAR-MODELO-003)")
     f("editar", "Mudar o modelo (RF-TAR-MODELO-003)", titulo="Mudar modelo", volta="@lista", dock=("Salvar", "@lista"))
+    f("editarMes", "Mudar um modelo que se repete todo mês (RF-TAR-MODELO-003 C03)", titulo="Mudar modelo", volta="@lista", dock=("Salvar", "@lista"))
     f("excluir", "Excluir o modelo (RF-TAR-MODELO-003 C02)")
     f("excluido", "Modelo excluído", aviso="Modelo excluído. As tarefas criadas com ele continuam no quadro.")
-    md = [("Preparar a mala da escola", "Tarefa doméstica · domingo a quinta-feira, 20h", "bag"), ("Faxina de verão", "Tarefa doméstica · sem repetição", "clean"), ("Escovar os dentes", "Rotina · todo dia, manhã e noite", "tooth"), ("Dar banho no cachorro", "Tarefa doméstica · 30 dias depois de feita", "paw"), ("Ler antes de dormir", "Rotina · todo dia, à noite", "moon")]
+    md = [("Preparar a mala da escola", "Tarefa doméstica · domingo a quinta-feira, 20h", "bag"), ("Faxina de verão", "Tarefa doméstica · sem repetição", "clean"), ("Limpar a geladeira", "Tarefa doméstica · toda última terça-feira do mês", "clean"), ("Escovar os dentes", "Rotina · todo dia, manhã e noite", "tooth"), ("Dar banho no cachorro", "Tarefa doméstica · 30 dias depois de feita", "paw"), ("Ler antes de dormir", "Rotina · todo dia, à noite", "moon")]
     def linha(t, m, i):
         return (f'<li class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon">{svg(i)}</span></span><a class="mfp-list-item__content" href="@FormularioTarefa.doModelo" style="color:inherit;text-decoration:none;min-height:48px;justify-content:center"><span class="mfp-list-item__title" style="white-space:normal">{t}</span><span class="mfp-list-item__meta">{m}</span></a>'
                 f'<span class="mfp-list-item__trailing">{ib("more", f"Opções de {t}", "@acoes")}</span></li>')
@@ -871,6 +889,11 @@ def caixa_tarefas():
              + '<div class="tk-weekdays" role="group" aria-label="Dias da semana">' + "".join(f'<a href="@." aria-pressed="{"true" if i < 5 else "false"}" aria-label="{SEMANA_LONGA[i]}">{SEMANA[i]}</a>' for i in range(7)) + "</div>")
     T.bloco("corpo", "editar", f'<div class="tk-iconrow"><a class="tk-iconpick" href="@." aria-label="Escolher o ícone">{svg("bag")}</a>{campo("Título", "Preparar a mala da escola", idc="titulo")}</div>' + grupo("Tipo e repetição", '<p class="tk-note">Tarefa doméstica. O tipo de um modelo não muda.</p>', caixa("Repetir", True), regra, f'<div class="mfp-field-row">{data("Hora", "20h", opcional=True, icone="clock")}</div>') +
             grupo("Detalhes", campo("Descrição", "Conferir a agenda e a garrafa de água.", opcional=True, area=True)) + '<p class="tk-note">As tarefas que já existem não mudam.</p>')
+    regra_mes = (seg("Quando a próxima começa", [("Pela data", "@.", True), ("Depois de feita", "@.", False)])
+                 + passo("A cada", "1", "Diminuir o intervalo", "Aumentar o intervalo").replace("</div></div>", "</div>" + seg("Unidade", [(x, "@.", x == "meses") for x in ("dias", "semanas", "meses", "anos")]) + "</div>", 1)
+                 + por_mes("semana", "Última") + '<p class="tk-note">Toda última terça-feira do mês.</p>')
+    T.bloco("corpo", "editarMes", f'<div class="tk-iconrow"><a class="tk-iconpick" href="@." aria-label="Escolher o ícone">{svg("clean")}</a>{campo("Título", "Limpar a geladeira", idc="titulo")}</div>' + grupo("Tipo e repetição", '<p class="tk-note">Tarefa doméstica. O tipo de um modelo não muda.</p>', caixa("Repetir", True), regra_mes, f'<div class="mfp-field-row">{data("Hora", "Sem hora", opcional=True, vazio=True, icone="clock")}</div>') +
+            grupo("Detalhes", campo("Descrição", "", opcional=True, area=True)) + '<p class="tk-note">As tarefas que já existem não mudam.</p>')
     T.bloco("sobre", "acoes", folha("Preparar a mala da escola", lista(item("Criar tarefa", "", "@FormularioTarefa.doModelo", "plus"), item("Mudar modelo", "", "@editar", "edit"), item("Excluir modelo", "", "@excluir", "trash", perigo=True)), "@lista", idt="cm"))
     T.bloco("sobre", "excluir", dialogo("Excluir o modelo “Preparar a mala da escola”?", "Ele sai da caixa da família. As tarefas criadas com ele continuam no quadro.", botao("Cancelar", "@lista", "text") + botao("Excluir modelo", "@excluido", "danger"), idt="cx"))
 
@@ -1145,6 +1168,7 @@ def formulario_evento():
     f("preenchido", "Com participantes, local e lembrete (RF-TAR-CALENDARIO-002 C01)")
     f("diaInteiro", "Dia inteiro (RF-TAR-CALENDARIO-002 C02)")
     f("repetir", "Repete toda semana, até junho (RF-TAR-CALENDARIO-002 C03)")
+    f("repetirMes", "Repete todo mês, pela semana (RF-TAR-CALENDARIO-002 C06)")
     f("fimAntes", "O fim antes do início (RF-TAR-CALENDARIO-002 C04)")
     f("conflito", "Conflito de horário: avisa e deixa salvar (RF-TAR-CALENDARIO-002 C05)")
     f("lembretes", "Escolher os lembretes (RF-TAR-LEMBRETE-003)")
@@ -1166,6 +1190,8 @@ def formulario_evento():
     T.bloco("corpo", "diaInteiro", corpo("Aniversário da vovó", ("5 de dez. de 2027", "domingo"), todo=True, lem="Às 9h do dia anterior"))
     semanal = passo("A cada", "1", "Diminuir o intervalo", "Aumentar o intervalo") + seg("Unidade", [("dias", "@.", False), ("semanas", "@.", True), ("meses", "@.", False), ("anos", "@.", False)]) + '<div class="tk-weekdays" role="group" aria-label="Dias da semana">' + "".join(f'<a href="@." aria-pressed="{"true" if i == 2 else "false"}" aria-label="{SEMANA_LONGA[i]}">{SEMANA[i]}</a>' for i in range(7)) + "</div>" + data("Termina em", "29 de jun. de 2027", opcional=True)
     T.bloco("corpo", "repetir alcance", corpo("Natação", ini="18h", fim="19h", ms=("theo",), rep=semanal))
+    mensal = passo("A cada", "1", "Diminuir o intervalo", "Aumentar o intervalo") + seg("Unidade", [(x, "@.", x == "meses") for x in ("dias", "semanas", "meses", "anos")]) + por_mes("semana", "Primeira", 1) + data("Termina em", "Sem fim", opcional=True, vazio=True) + '<p class="tk-note">Toda primeira segunda-feira do mês.</p>'
+    T.bloco("corpo", "repetirMes", corpo("Reunião da escola", ("4 de jan. de 2027", "segunda-feira"), ini="19h", fim="20h", ms=("guilherme", "marina"), local="Escola", rep=mensal))
     T.bloco("corpo", "fimAntes", corpo("Consulta da Lia", ini="14h", fim="13h", ms=("lia", "marina"), erro="O fim precisa ser depois do início."))
     T.bloco("topo", "conflito", faixa("warning", "Marina já tem “Consulta da Lia”, das 14h às 15h. Você pode salvar mesmo assim.", "Horário ocupado", icone="warn"))
     T.bloco("corpo", "conflito", corpo("Reunião de condomínio", ini="14h30", fim="15h30", ms=("marina",), local="Salão de festas"))
