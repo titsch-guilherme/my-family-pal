@@ -365,6 +365,8 @@ export interface RestTimerProps {
   readonly skipText?: string;
   readonly skipLabel?: string;
   readonly onSkip?: () => void;
+  /** The screen says the end aloud in a live region of its own, there since before it: this one stays quiet. */
+  readonly announced?: boolean;
 }
 
 export const formatClock = (seconds: number): string => {
@@ -372,7 +374,7 @@ export const formatClock = (seconds: number): string => {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
 
-export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust, paused, pauseText, onTogglePause, keepText, onKeep, compact, skipText, skipLabel, onSkip }: RestTimerProps) {
+export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust, paused, pauseText, onTogglePause, keepText, onKeep, compact, skipText, skipLabel, onSkip, announced }: RestTimerProps) {
   const center = (
     <div className="mfp-rest-timer__center">
       <p className="mfp-rest-timer__label">{label}</p>
@@ -382,7 +384,7 @@ export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, a
   );
   if (done) {
     return (
-      <section className={compact ? 'mfp-rest-timer mfp-rest-timer--done mfp-rest-timer--compact' : 'mfp-rest-timer mfp-rest-timer--done'} role="status" aria-live="assertive">
+      <section className={compact ? 'mfp-rest-timer mfp-rest-timer--done mfp-rest-timer--compact' : 'mfp-rest-timer mfp-rest-timer--done'} tabIndex={-1} {...(announced ? {} : { role: 'status', 'aria-live': 'assertive' as const })}>
         {compact ? null : <span />}
         {center}
         {compact ? null : <span />}

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-014
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-SAU-TREINO-014 Trocar um exercício do treino por outro equivalente
@@ -23,7 +23,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sugestões de troca` | `07478a0f831c1053` | E3 |
 | Cenário | `Troca mantém as séries` | `710f66370e16950f` | E2 |
 | RN | `RN-SAU-TREINO-014` | `b12206f8652d9165` | E3 |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `544a27aede97781f` | E15 |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `dc3dfa5dbe9c081b` | E24 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` | E15 |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `055145cdb1055049` | E23 |
 | Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E23 |
@@ -55,10 +55,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sugestões de troca | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
+| C01 Sugestões de troca | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E24 | passou |
 | C01 Sugestões de troca | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014Test.kt` | Local (JVM, Gradle) | E22 | passou |
 | C01 Sugestões de troca | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` | Local (Vitest) | E21 | passou |
-| C02 Troca mantém as séries | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E15 | passou |
+| C02 Troca mantém as séries | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E24 | passou |
 | C02 Troca mantém as séries | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014Test.kt` | Local (JVM, Gradle) | E22 | passou |
 | C02 Troca mantém as séries | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` | Local (Vitest) | E21 | passou |
 | C01 Sugestões de troca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E23 | passou |
@@ -66,7 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Troca mantém as séries | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E23 | passou |
 | C02 Troca mantém as séries | ios | mockado (SwiftUI com ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014ScreenTests.swift` | Local (swift test, macOS) | E23 | passou |
 | C01 Sugestões de troca | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014ScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
-| C01 Sugestões de troca | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E20 | passou |
+| C01 Sugestões de troca | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E24 | passou |
 | C02 Troca mantém as séries | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014ScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
 | C02 Troca mantém as séries | and | mockado (view models do plano e da biblioteca, store em memória com leitura atrasada) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014ReopenTest.kt` | Local (JVM, Gradle) | E22 | passou |
 
@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E21 | 2026-12-30 | `610699a451` | Local (Vitest e capturas no Chromium) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: web-app: workouts 506, goals 180, ui-web 138, sem falha; capturas refeitas em `2cde7b2646` e, na tela `treinos-plano-visao-geral`, em `fc0be0b754`, em 97% ou mais; o código dessas telas não mudou até `610699a451` |
 | E22 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: 1.219 testes, sem falha; capturas refeitas no PR 1008 |
 | E23 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha; capturas refeitas neste PR |
+| E24 | 2026-12-31 | `97b618a2f` | Local Linux (nuvem): Vitest | passou | PR do filtro `curated` (DEC-2537), branch `claude/project-thread-cfag2e`; serviço de saúde 332 e 188, api-agente 793, web-app workouts 507, contratos 638, sem falha |
 
 ## 3. RNF verificados junto
 
@@ -124,6 +125,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V11 | 2026-12-30 | só web: Tela `saude-e-exercicios/BibliotecaExercicios` 74642d7f→055145cd; Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02 | — | E21 |
 | V12 | 2026-12-30 | só and: Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01, C02 | — | E22 |
 | V13 | 2026-12-30 | só ios: Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01, C02 | — | E23 |
+| V14 | 2026-12-31 | só agente, sau: Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` 544a27ae→dc3dfa5d | C01, C02 | — | E24 |
+| V15 | 2026-12-31 | só and: Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` falta em and, ios, web | — | C01: o contrato só ganha o filtro opcional curated, que este app não envia, e o código e a tela não mudaram; C02: o contrato só ganha o filtro opcional curated, que este app não envia, e o código e a tela não mudaram | E24 |
+| V16 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` falta em ios, web | — | C01: o contrato só ganha o filtro opcional curated, que este app não envia, e o código e a tela não mudaram; C02: o contrato só ganha o filtro opcional curated, que este app não envia, e o código e a tela não mudaram | E24 |
+| V17 | 2026-12-31 | só web: Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` falta em web | — | C01: o contrato só ganha o filtro opcional curated, que este app não envia, e o código e a tela não mudaram; C02: o contrato só ganha o filtro opcional curated, que este app não envia, e o código e a tela não mudaram | E24 |
 
 ## 5. Critérios retirados
 

@@ -91,6 +91,8 @@ export interface SearchInput {
   readonly text?: string;
   readonly muscle?: MuscleGroup;
   readonly equipment?: Equipment;
+  /** Only the essential exercises of the base catalog (ADR-0076). */
+  readonly curated?: boolean;
   readonly similarTo?: LibraryExercise;
   /** When the member last used each exercise (sessions), for the order. */
   readonly lastUsed: ReadonlyMap<string, string>;
@@ -111,6 +113,7 @@ export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput, 
     (e) =>
       (!input.muscle || e.primaryMuscles.includes(input.muscle) || e.secondaryMuscles.includes(input.muscle)) &&
       (!input.equipment || e.equipment === input.equipment) &&
+      (!input.curated || e.curated) &&
       e.exerciseId !== input.similarTo?.exerciseId,
   );
   const similarity = (e: LibraryExercise): number => {
