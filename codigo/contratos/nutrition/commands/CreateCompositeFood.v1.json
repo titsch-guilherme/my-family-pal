@@ -19,10 +19,10 @@
     ]
   },
   "x-assistant": {
-    "exposed": false,
-    "tool": null,
+    "exposed": true,
+    "tool": "create_composite_food",
     "confirmation": "none",
-    "description": "Cadastra um alimento composto da família, feito de outros alimentos; os valores, os alérgenos e as dietas vêm dos ingredientes, e a porção com nome vira a medida padrão."
+    "description": "Cadastra um alimento composto da família, feito pelos ingredientes: outros alimentos da família ou do catálogo base, cada um com a quantidade. Os valores, os alérgenos e as dietas vêm dos ingredientes e não são informados; `servings` diz quantas porções eles rendem, e a porção com nome vira a medida padrão. Para um alimento com valores próprios, como os do rótulo, use create_food."
   },
   "x-result": {
     "type": "object",
