@@ -5,7 +5,7 @@ import { calorieSplit, round2, scaleMacros, servingOf, servingToPer100, type Com
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
-import { ABOVE_TARGET_ENTRIES, PLANNED_LUNCH, STALE_WEIGHTS } from './fake-diary-data.ts';
+import { ABOVE_TARGET_ENTRIES, PLANNED_LUNCH, PLANNED_SALAD, STALE_WEIGHTS } from './fake-diary-data.ts';
 import { compositeCoffee } from './fake-dishes.ts';
 import { DIARY_FOODS } from './fake-diary-foods.ts';
 import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
@@ -62,7 +62,7 @@ export const FAKE_MEMBERS = [
  * `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target
  * (MetaNutricional, `sem`); `alreadyInFamily`: the family already copied "Arroz branco cozido" (RF-ALI-ALIMENTO-004 C02).
  */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch' | 'noFlexible';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch' | 'noFlexible' | 'twoPlanned';
 
 /** The family's copy of a base item, as CMD-AddFoodToFamilyCatalog writes it. */
 const copyOfBase = (baseFoodId: string): FakeFood[] => {
@@ -104,6 +104,8 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
     diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12' && e.meal !== 'breakfast')).map((e) => (e.entryId === 'registro-003' ? compositeCoffee(e) : e));
     diary.planned['guilherme']!['2026-12-12'] = [structuredClone(PLANNED_LUNCH), ...diary.planned['guilherme']!['2026-12-12']!];
   }
+  // The dinner of the menu with two items (prototype Diario, state `avisoPlanejado`).
+  if (persona === 'twoPlanned') diary.planned['guilherme']!['2026-12-12']!.push(structuredClone(PLANNED_SALAD));
   return diary;
 }
 

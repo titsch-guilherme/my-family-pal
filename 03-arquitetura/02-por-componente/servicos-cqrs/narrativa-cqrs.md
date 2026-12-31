@@ -100,7 +100,14 @@ Quem garante a publicação é a infraestrutura, a partir do que foi gravado ([A
 | **[14]** | Pipe → DLQ do outbox | Destino depois de 10 novas tentativas. Retém 14 dias |
 | **[15]** | Barramento → archive | Guarda todo evento com origem `mfp/`: 365 dias em prod, 30 em dev |
 
-**O atalho da família.** No serviço de identidade e família, a Lambda Command também publica os eventos no barramento logo depois da transação, com o `detail-type` prefixado por `direct.` ([`event-relay.ts`](../../../codigo/pacotes/service-kit/src/event-relay.ts)). É a cópia rápida: chega antes quando o Stream demora, e o Pipe entrega o mesmo evento de novo. Se ela falhar, o comando segue e a métrica `EventRelayFailed` conta. O archive não a guarda.
+**O atalho.** Nos serviços de identidade e família e de alimentação, a Lambda Command também publica os eventos no barramento logo depois da transação, com o `detail-type` prefixado por `direct.` ([`event-relay.ts`](../../../codigo/pacotes/service-kit/src/event-relay.ts)). É a cópia rápida: chega antes quando o Stream demora, e o Pipe entrega o mesmo evento de novo. Se ela falhar, o comando segue e a métrica `EventRelayFailed` conta. O archive não a guarda.
+
+Quem pede a cópia dos eventos da família está na [ADR-0094](../../01-sistema/02-decisoes-adr/0094-copia-rapida-dos-eventos-publicada-pelo-comando.md). Nos eventos da alimentação vale o mesmo critério:
+
+| Consumidor | O que pede | Por que é seguro |
+|---|---|---|
+| Projetor da alimentação | todos (`direct.mfp.nutrition.`) | Relê da tabela de escrita o que o evento aponta. A cópia só avança de versão, e o que foi excluído deixa uma marca |
+| Recálculo das receitas, sugestões de alimentos, exportação de dados e linha do tempo | nada | Agem uma vez por evento, e ninguém espera por eles na tela |
 
 O envelope é um CloudEvent 1.0 com estes campos:
 
@@ -125,7 +132,7 @@ O envelope é um CloudEvent 1.0 com estes campos:
 |---|---|---|
 | `identidade-familia-projector` | `mfp.family.`, `direct.mfp.family.` | projetor da identidade |
 | `identidade-familia-account-erasure` | `mfp.family.UserAccountDeleted.` | AccountErasure |
-| `alimentacao-projector` | `mfp.nutrition.`, `mfp.family.`, `mfp.health.`, `direct.mfp.family.MemberJoined.` | projetor da alimentação |
+| `alimentacao-projector` | `mfp.nutrition.`, `mfp.family.`, `mfp.health.`, `direct.mfp.nutrition.`, `direct.mfp.family.MemberJoined.` | projetor da alimentação |
 | `saude-projector` | `mfp.health.` | projetor da saúde |
 | `saude-projector-family` | `mfp.family.`, `direct.mfp.family.MemberJoined.` | projetor da saúde, na mesma fila |
 | `alimentacao-data-export`, `saude-data-export`, `tarefas-e-calendario-data-export` | `mfp.family.UserDataExportRequested.` | DataExport de cada serviço (só em ambiente com backoffice) |
