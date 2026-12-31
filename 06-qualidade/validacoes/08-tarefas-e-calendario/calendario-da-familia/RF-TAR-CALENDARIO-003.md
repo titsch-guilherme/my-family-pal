@@ -64,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Evento de agenda conectada |  |  |  |  |  |  |
 | C01 Mudar só uma vez | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Excluir os próximos | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-calendario.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Evento de agenda conectada | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-agenda.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `6665c64e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1107; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `14e761d046` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
