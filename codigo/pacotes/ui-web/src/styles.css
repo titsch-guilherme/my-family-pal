@@ -360,6 +360,7 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
   .mfp-set-table > * { grid-column: 1 / -1; }
   .mfp-set-table > :is(.mfp-set-table__head, .mfp-set-row) { grid-template-columns: subgrid; }
 }
+.mfp-set-table__actions { flex-wrap: wrap; }
 .mfp-rest-timer:not(.mfp-rest-timer--compact) { container-type: inline-size; }
 @container (max-width: 13em) {
   .mfp-rest-timer__center { grid-area: 1 / 1 / 2 / -1; }

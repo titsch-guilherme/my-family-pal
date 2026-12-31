@@ -332,6 +332,30 @@ for (const [width, height, font] of [[640, 360, 2], [320, 320, 1], [320, 256, 1]
   await page.context().close();
 }
 
+// --- The workout with a larger font, during the rest (RNF-USAB-005, DIV-2585): the names of the columns do not run over
+// each other, and every button of the rest and every field of the sets is inside the screen.
+for (const [width, height, font] of [[360, 640, 2], [320, 568, 2], [320, 568, 1], [360, 640, 1]]) {
+  const page = await open('workouts/session?state=descanso', { width, height });
+  if (font === 2) await doubleFont(page, '#root *');
+  await page.waitForTimeout(200);
+  const seen = await page.evaluate((screen) => {
+    // The text itself, not its cell: a name wider than its column overflows the cell.
+    const text = (el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const r = range.getBoundingClientRect();
+      return { left: Math.round(r.left), right: Math.round(r.right) };
+    };
+    const names = [...document.querySelector('.mfp-set-table__head').children].filter((el) => !el.querySelector('.mfp-visually-hidden')).map(text);
+    const controls = [...document.querySelectorAll('.mfp-rest-timer button, .mfp-set-table button, .mfp-set-table input')].map((el) => [el.getAttribute('aria-label') ?? el.textContent, el.getBoundingClientRect()]);
+    return { names, count: controls.length, out: controls.filter(([, r]) => r.left < 0 || r.right > screen + 0.5).map(([name]) => name) };
+  }, width);
+  const apart = seen.names.every((r, i) => r.right <= width && (i === 0 || r.left >= seen.names[i - 1].right));
+  check(`Workout on ${width} x ${height}, text at ${font * 100}%: the names of the columns are apart and the controls are inside the screen`, seen.names.length === 3 && apart && seen.count > 5 && seen.out.length === 0, seen);
+  await picture(page, `workout-rest-${width}-${font}`);
+  await page.context().close();
+}
+
 await browser.close();
 const failures = results.filter((r) => !r.ok);
 if (junit) {
