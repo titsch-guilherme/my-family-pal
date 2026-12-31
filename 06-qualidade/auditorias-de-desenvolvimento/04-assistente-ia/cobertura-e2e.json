@@ -1796,7 +1796,8 @@
       "cenario": "C01",
       "titulo": "Anexar uma foto",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-014",
@@ -1817,7 +1818,8 @@
       "cenario": "C02",
       "titulo": "Foto enviada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-foto-na-conversa"
     },
     {
       "rf": "RF-IA-CONVERSA-014",
