@@ -49,6 +49,9 @@ Quando a letra do sistema chega à faixa de acessibilidade (iPhone: `accessibili
 - As refeições de `mfp-widget-meals` ficam uma embaixo da outra, com o nome inteiro.
 - O widget vazio não mostra a arte do canto, e o texto usa a largura toda.
 - Título, valor e textos não têm limite de linhas.
+- Com erro, o circular não tem cabeçalho: o anel fica ao lado da mensagem e de "Tentar de novo".
+
+O responsável aceitou o arranjo, "só com letra de acessibilidade". Os limites de cada plataforma, a regra valer em qualquer largura e as medidas do anel são escolhas da implementação, a revisar por ele.
 
 Na letra comum nada muda, e o web não tem este arranjo. O nome acessível e a ordem de leitura são os mesmos. Desenho: `InicioPainel.dc.html?font=200`.
 

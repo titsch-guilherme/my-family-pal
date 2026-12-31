@@ -55,6 +55,8 @@
   -webkit-mask: radial-gradient(circle, transparent 27px, #000 27.5px); mask: radial-gradient(circle, transparent 27px, #000 27.5px);
 }
 .wdg-large .mfp-widget--circle.mfp-widget--empty::before { background: var(--mfp-progress-track); }
+/* Com erro o circular não tem cabeçalho: o anel começa na primeira linha, ao lado do texto. */
+.wdg-large .mfp-widget--circle:not(:has(> .mfp-widget__head))::before { grid-row: 1 / span 2; }
 .wdg-large .mfp-widget-meals { grid-auto-flow: row; }
 .wdg-large .mfp-widget-meal { font-size: 24px; }
 .wdg-large .mfp-widget-meal b { overflow: visible; white-space: normal; }

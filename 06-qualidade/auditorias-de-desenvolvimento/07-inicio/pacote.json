@@ -4,7 +4,7 @@
   "sha": "2ba3ac2a25",
   "itens": {
     "TELA:Inicio": "430bafc8f286538f",
-    "TELA:InicioPainel": "d06d2663adeeaf4f",
+    "TELA:InicioPainel": "0e7f551242d85281",
     "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
     "TEXTO:common.loading": "87cdea50552fc986",
@@ -293,6 +293,15 @@
       "sha": "68d2811a8f",
       "de": "0e5026bf8b371331",
       "para": "d06d2663adeeaf4f"
+    },
+    {
+      "item": "TELA:InicioPainel",
+      "classe": "decisao",
+      "ref": "DEC-2388",
+      "em": "2026-12-31T13:35:05",
+      "sha": "c50bc031ec",
+      "de": "d06d2663adeeaf4f",
+      "para": "0e7f551242d85281"
     }
   ]
 }

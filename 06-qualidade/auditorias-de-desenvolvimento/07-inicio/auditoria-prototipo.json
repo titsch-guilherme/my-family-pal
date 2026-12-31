@@ -1,7 +1,7 @@
 {
   "modulo": "07-inicio",
-  "sha": "68d2811a8f",
-  "gerado_em": "2026-12-31T13:26:30",
+  "sha": "c50bc031ec",
+  "gerado_em": "2026-12-31T13:35:05",
   "tamanhos": [
     "compact",
     "medium",
@@ -40,7 +40,7 @@
     "InicioPainel": {
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "etapa": "3-aprovado",
-      "hash": "d06d2663adeeaf4f",
+      "hash": "0e7f551242d85281",
       "estados": [
         "vazio",
         "guiaAlimentacao",
