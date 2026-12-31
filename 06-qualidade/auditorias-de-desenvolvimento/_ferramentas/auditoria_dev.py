@@ -94,8 +94,10 @@ mídias para uma pasta pronta para publicar ou anexar ao PR.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import datetime as dt
+import fcntl
 import functools
 import glob
 import hashlib
@@ -244,6 +246,27 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
 
 # ------------------------------------------------------------------ testes (JUnit)
 
+def trava_da_fila() -> str:
+    """O arquivo que a `fila_de_jornadas.py` prende enquanto roda nesta worktree."""
+    return os.path.join(R, PASTA, LOCAL, "fila", "fila.lock")
+
+
+@contextlib.contextmanager
+def fora_da_fila():
+    """Recusa a rodada de jornadas com a fila rodando nesta worktree, e segura a fila até ela acabar (DEC-2381).
+
+    As duas gravam o resultado no mesmo arquivo do módulo, e a última a terminar apagaria o que a outra juntou. A trava é
+    dividida: duas rodadas à mão, em módulos ou plataformas diferentes, continuam podendo rodar juntas.
+    """
+    os.makedirs(os.path.dirname(trava_da_fila()), exist_ok=True)
+    with open(trava_da_fila(), "a", encoding="utf-8") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            sys.exit("Há uma fila de jornadas rodando nesta worktree: espere o fim dela ou rode em outra worktree.")
+        yield
+
+
 def importar_capturas_da_suite(mod: str, s: dict, pasta_saida: str) -> None:
     """Registra no manifesto as capturas que a suíte deixou, se ela declara `capturas` (testes nativos e Maestro, ADR-0044)."""
     if not (cap := s.get("capturas")):
@@ -260,7 +283,13 @@ def cmd_testes(a) -> None:
 
     Só no fim, com todos os resultados gravados. Suíte pulada por falta de ferramenta só é falha com `--jornadas`; o portão a cobra.
     """
-    if falharam := rodar_testes(a):
+    mod = rr.resolver_modulo(a.modulo)
+    so = set(a.componentes.split(",")) if a.componentes else None
+    jornadas = a.executar and not getattr(a, "destino", None) and any(
+        roda_jornadas(mod, s) and (not so or so & {s["componente"], f"{s['componente']}/{s['nome']}"}) for s in config(mod)["suites"])
+    with fora_da_fila() if jornadas else contextlib.nullcontext():
+        falharam = rodar_testes(a)
+    if falharam:
         sys.exit(f"\nFalhou: {', '.join(falharam)}")
 
 
