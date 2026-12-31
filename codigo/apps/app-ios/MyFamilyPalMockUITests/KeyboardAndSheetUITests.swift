@@ -156,7 +156,7 @@ import XCTest
         let adjust = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Ajustar '")).firstMatch
         scroll(to: adjust)
         adjust.tap()
-        assertFieldAndActionOnItsSide("Você", action: "Salvar")
+        assertFieldAndActionOnItsSide("Porção", action: "Salvar")
     }
 
     func test_RF_APP_TELA_001_C07_workoutNoteOnItsSide() {
