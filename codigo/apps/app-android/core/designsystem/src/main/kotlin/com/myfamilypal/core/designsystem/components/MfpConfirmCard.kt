@@ -93,11 +93,25 @@ fun MfpConfirmCard(
     }
 }
 
-/** The labels share one column, as wide as the longest of them and up to half of the card. */
+/**
+ * The labels share one column, as wide as the longest of them and up to half of the card. When [isStacked], the value
+ * goes below its label.
+ */
 @Composable
 private fun Details(details: List<MfpConfirmDetail>) {
     val c = MfpTheme.colors
     val style = cardStyle(14f, 1.45f)
+    if (isStacked()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((label, value) in details) {
+                Column(Modifier.semantics(mergeDescendants = true) {}) {
+                    Text(label, color = c.textSecondary, style = style)
+                    Text(value, color = c.textPrimary, style = style)
+                }
+            }
+        }
+        return
+    }
     val measurer = rememberTextMeasurer()
     val widest = with(LocalDensity.current) { details.maxOf { measurer.measure(it.label, style).size.width }.toDp() + 1.dp }
     BoxWithConstraints {
@@ -128,6 +142,10 @@ private fun Changes(changes: List<String>) {
 }
 
 // ---------------------------------------------------------------------------------------------- Shared with MfpProposalCard
+
+/** In a much larger font, what stands side by side in a card goes one below the other: a word would be broken in the middle (RNF-USAB-005). */
+@Composable
+internal fun isStacked() = LocalDensity.current.fontScale >= 1.5f
 
 /**
  * The line goes down to a whole pixel: the text layout always rounds it up, and over the many lines of a card that

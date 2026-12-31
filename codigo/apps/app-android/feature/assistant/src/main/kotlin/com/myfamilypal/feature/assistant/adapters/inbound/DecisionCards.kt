@@ -229,6 +229,7 @@ internal fun Choices(part: MessagePart.Choice, onChoose: ((Chosen, label: String
                 selected = isSelected,
                 enabled = onChoose != null && part.selectedOptionId == null,
                 onClick = { onChoose?.invoke(Chosen(part.choiceId, id), label) },
+                wraps = true,
             )
         }
     }

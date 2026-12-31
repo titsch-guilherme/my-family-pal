@@ -113,6 +113,8 @@ fun MfpChip(
     suggestion: Boolean = false,
     /** Leading content (the 22 dp avatar of the member chips); a chip with it shows no check when selected. */
     leading: (@Composable () -> Unit)? = null,
+    /** For a text that no one can shorten, as an option of the assistant: the chip grows instead of cutting it. */
+    wraps: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val shape = CircleShape
@@ -144,7 +146,7 @@ fun MfpChip(
                 else Modifier.semantics { if (selected) stateDescription = "selecionado" },
             )
             // mfp-chip: 16 of padding inside the 1.5 border (border-box), so 17.5 from the outer edge.
-            .padding(horizontal = 17.5.dp),
+            .padding(horizontal = 17.5.dp, vertical = if (wraps) 8.dp else 0.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -154,7 +156,7 @@ fun MfpChip(
         Text(
             text,
             color = fg,
-            maxLines = 1,
+            maxLines = if (wraps) Int.MAX_VALUE else 1,
             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
         )
     }

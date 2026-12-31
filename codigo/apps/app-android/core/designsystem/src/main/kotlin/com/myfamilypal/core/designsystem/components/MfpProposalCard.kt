@@ -84,10 +84,15 @@ fun MfpProposalCard(
         if (total != null) {
             Column(Modifier.semantics(mergeDescendants = true) {}) {
                 Box(Modifier.fillMaxWidth().height(1.5.dp).background(c.borderStrong))
-                Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    val style = cardStyle(14f, 1.4f, FontWeight.Bold).copy(fontFeatureSettings = "tnum")
-                    Text(totalLabel.orEmpty(), Modifier.weight(1f), color = c.textPrimary, style = style)
+                val style = cardStyle(14f, 1.4f, FontWeight.Bold).copy(fontFeatureSettings = "tnum")
+                if (isStacked()) {
+                    if (totalLabel != null) Text(totalLabel, Modifier.padding(top = 10.dp), color = c.textPrimary, style = style)
                     Text(total, color = c.textPrimary, style = style)
+                } else {
+                    Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(totalLabel.orEmpty(), Modifier.weight(1f), color = c.textPrimary, style = style)
+                        Text(total, color = c.textPrimary, style = style)
+                    }
                 }
             }
         }
@@ -109,9 +114,16 @@ private fun Item(item: MfpProposalItem, isFirst: Boolean) {
     Column(Modifier.semantics(mergeDescendants = true) {}) {
         if (!isFirst) Box(Modifier.fillMaxWidth().height(1.dp).background(c.borderDefault))
         Column(Modifier.padding(top = if (isFirst) 0.dp else 10.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(item.title, Modifier.weight(1f).alignByBaseline(), color = if (item.attention) c.textSecondary else c.textPrimary, style = cardStyle(15f, 1.35f, FontWeight.Medium))
-                if (item.badge != null) MfpBadge(item.badge, Modifier.alignByBaseline(), tone = item.badgeTone)
+            val color = if (item.attention) c.textSecondary else c.textPrimary
+            val style = cardStyle(15f, 1.35f, FontWeight.Medium)
+            if (isStacked()) {
+                Text(item.title, color = color, style = style)
+                if (item.badge != null) MfpBadge(item.badge, tone = item.badgeTone)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(item.title, Modifier.weight(1f).alignByBaseline(), color = color, style = style)
+                    if (item.badge != null) MfpBadge(item.badge, Modifier.alignByBaseline(), tone = item.badgeTone)
+                }
             }
             val small = cardStyle(13f, 1.4f).copy(fontFeatureSettings = "tnum")
             if (item.detail != null) Text(item.detail, color = c.textSecondary, style = small)
