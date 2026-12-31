@@ -4,7 +4,9 @@
 import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { BoardDay, Member, Occurrence } from '../../domain/board.ts';
 import type { FoundTask } from '../../domain/search.ts';
+import type { Rewards, Stars } from '../../domain/stars.ts';
 import type { TaskDetail } from '../../domain/task.ts';
+import type { TaskTemplate } from '../../domain/template.ts';
 import { TaskRefusedError, type Call, type TaskRefusal, type TasksGateway } from '../../domain/tasks-gateway.ts';
 
 interface MyContext {
@@ -25,10 +27,24 @@ const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'version-conflict': 'changed',
   'date-outside-cycle': 'dateOutsideCycle',
   'too-many-tasks': 'tooMany',
+  'template-not-found': 'gone',
+  'template-exists': 'templateExists',
+  'too-many-templates': 'boxFull',
+  'reward-not-found': 'gone',
+  'too-many-rewards': 'tooManyRewards',
+  'reward-changed': 'costChanged',
+  'insufficient-stars': 'notEnoughStars',
+  'already-requested': 'alreadyAsked',
+  'request-decided': 'alreadyAnswered',
+};
+/** `insufficient-stars` says the balance it was checked against (RF-TAR-ESTRELA-005 C05). */
+const balanceIn = (error: unknown): number | undefined => {
+  const found = isHttpError(error) && error.problem?.errors?.map(({ detail }) => /^balance (-?\d+)$/.exec(detail)?.[1]).find((n) => n !== undefined);
+  return found ? Number(found) : undefined;
 };
 const refusalOf = (error: unknown): unknown => {
   const reason = isHttpError(error) && REFUSALS[String(error.problem?.code)];
-  return reason ? new TaskRefusedError(reason, error) : error;
+  return reason ? new TaskRefusedError(reason, error, balanceIn(error)) : error;
 };
 
 export function createHttpTasksGateway(http: HttpClient): TasksGateway {
@@ -40,14 +56,14 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
       (minVersion) => query<T>(http, { service: 'family', name, params: { ...params, ...(minVersion === undefined ? {} : { minVersion }) }, ...signal(call) }),
       call?.signal,
     );
-  const send = async <T>(name: string, body: object): Promise<T> => {
-    const accepted = await command<T>(http, { service: 'planner', name, body });
+  const send = async <T>(name: string, body: object, idempotencyKey?: string): Promise<T> => {
+    const accepted = await command<T>(http, { service: 'planner', name, body, ...(idempotencyKey ? { idempotencyKey } : {}) });
     written.record(accepted.versions);
     return accepted.result as T;
   };
-  const change = async <T = void>(name: string, body: object): Promise<T> => {
+  const change = async <T = void>(name: string, body: object, idempotencyKey?: string): Promise<T> => {
     try {
-      return await send<T>(name, body);
+      return await send<T>(name, body, idempotencyKey);
     } catch (error) {
       throw refusalOf(error);
     }
@@ -99,6 +115,22 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
       } while (nextToken);
       return found;
     },
+    async listTemplates(input, call) {
+      const { templates } = await read<{ readonly templates: ReadonlyArray<TaskTemplate> }>('ListTaskTemplates', input, ['template/'], call);
+      return templates;
+    },
+    saveTemplate: (input) => change('SaveTaskTemplate', input),
+    updateTemplate: (input) => change('UpdateTaskTemplate', input),
+    deleteTemplate: (input) => change('DeleteTaskTemplate', input),
+    // The line of the history too: another event can bring the same balance before it.
+    getStars: (input, call) => read<Stars>('GetStars', input, ['balance/', 'star/'], call),
+    adjustStars: async ({ attempt, ...input }) => void (await change('AdjustStars', input, attempt)),
+    listRewards: (input, call) => read<Rewards>('ListRewards', input, ['reward/', 'request/'], call),
+    saveReward: async ({ familyId, reward: { icon, description, memberIds, ...reward }, existing }) =>
+      void (await change('SaveReward', { familyId, ...existing, ...reward, ...(icon ? { icon } : {}), ...(description ? { description } : {}), ...(memberIds ? { memberIds } : {}) })),
+    deleteReward: (input) => change('DeleteReward', input),
+    redeemReward: ({ attempt, ...input }) => change('RedeemReward', input, attempt),
+    decideRequest: (input) => change('DecideRewardRequest', input),
     complete: (input) => send('CompleteTaskOccurrence', input),
     reopen: (input) => send('ReopenTaskOccurrence', input),
     skip: (input) => send('SkipTaskOccurrence', input),

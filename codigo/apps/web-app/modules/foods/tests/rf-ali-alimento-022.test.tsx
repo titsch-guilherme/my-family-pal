@@ -80,6 +80,8 @@ describe('RF-ALI-ALIMENTO-022 Escolher o ingrediente do alimento composto pelo c
     expect((screen.getByLabelText(/^Código de barras/) as HTMLInputElement).value).toBe(UNKNOWN);
     expect(screen.getByRole('radio', { name: 'Por porção do rótulo' }).getAttribute('aria-checked')).toBe('true');
     expect(screen.getByRole('link', { name: 'Voltar' }).getAttribute('href')).toBe('/recipes/new?picking=1');
+    // ALI-P-73: a food made of ingredients keeps no code.
+    expect(screen.queryByRole('radio', { name: 'Pelos ingredientes' })).toBeNull();
   });
 
   it('[RF-ALI-ALIMENTO-022] C04 Desistir do código: volta a "Escolha o ingrediente" e o alimento em edição fica como estava', async () => {
