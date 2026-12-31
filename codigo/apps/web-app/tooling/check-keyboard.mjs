@@ -42,7 +42,7 @@ const open = async (route, { width = 390, height = 844, scale = 1 } = {}) => {
       viewport.dispatchEvent(new Event('resize'));
     };
   });
-  await page.goto(base + route, { waitUntil: 'networkidle' });
+  await page.goto(new URL(route, base).href, { waitUntil: 'networkidle' });
   const decline = page.getByRole('button', { name: /^(Recusar|Decline)$/ });
   if (await decline.count()) await decline.first().click();
   await page.waitForTimeout(400);
@@ -392,7 +392,7 @@ for (const [width, font] of [[320, 2], [360, 2], [320, 1], [360, 1]]) {
 
 // --- Food with a larger text (RNF-USAB-005, DIV-2586): the summary of the day stays in its card, no name of a row loses its end,
 // the current section is in view and every destination of the bar is on the screen. 320 px at 100% is the 200% zoom.
-for (const [route, width, font] of [['diary', 390, 2], ['diary', 360, 2], ['diary', 320, 1], ['foods', 320, 1], ['menu/meal?date=2026-12-08&meal=lunch', 360, 2], ['menu/meal?date=2026-12-08&meal=lunch', 320, 1], ['family', 360, 2], ['settings/navigation?persona=semfalha', 360, 2]]) {
+for (const [route, width, font] of [['diary', 390, 2], ['diary', 360, 2], ['diary', 320, 1], ['foods', 320, 1], ['menu/meal?date=2026-12-08&meal=lunch', 360, 2], ['menu/meal?date=2026-12-08&meal=lunch', 320, 1], ['family', 360, 2], ['settings/navigation?persona=semfalha', 360, 2], ['measurements', 360, 2], ['family/preferences', 360, 2]]) {
   const page = await open(route, { width, height: 740 });
   if (font === 2) {
     await doubleFont(page, '#root *');
@@ -422,15 +422,44 @@ for (const [route, width, font] of [['diary', 390, 2], ['diary', 360, 2], ['diar
       rows: document.querySelectorAll('.mfp-list-item__title').length,
       // A badge or the buttons of a row are inside it, whole, and under the name with the large text.
       ends: [...document.querySelectorAll('.mfp-list-item__trailing .mfp-badge, .mfp-list-item__trailing button')].map((el) => [el.getBoundingClientRect(), el.closest('.mfp-list-item')]).filter(([r, row]) => r.width < 20 || r.right > row.getBoundingClientRect().right || r.top < row.querySelector('.mfp-list-item__title').getBoundingClientRect().bottom - 1).length,
+      // The track is placed when the screen opens, before this check doubles the text: only the normal text tells.
       section: !current || (current.left >= track.left - 1 && current.right <= track.right + 1),
       bar: [...document.querySelectorAll('.mfp-tab-bar__item')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5).length,
     };
   });
   const drawn = route === 'diary' ? seen.card : route === 'foods' ? true : seen.rows > 0;
-  check(`${route} on ${width}, text at ${font * 100}%: nothing leaves the screen, runs over or loses its end`, drawn && seen.page <= 0 && !seen.out.length && !seen.over.length && !seen.cut.length && (font === 1 || seen.ends === 0) && seen.section && seen.bar === 0, seen);
+  check(`${route} on ${width}, text at ${font * 100}%: nothing leaves the screen, runs over or loses its end`, drawn && seen.page <= 0 && !seen.out.length && !seen.over.length && !seen.cut.length && (font === 1 || seen.ends === 0) && (font === 2 || seen.section) && seen.bar === 0, seen);
   await picture(page, `food-${route.replace(/\W.*/, '')}-${width}-${font}`);
   await page.context().close();
 }
+
+// With the normal text the rows keep the approved drawing: the calories stay beside the name, even in a panel of a 360 px phone.
+for (const width of [360, 390]) {
+  const page = await open('recipes/receita-frango-ao-curry-com-arroz', { width, height: 740 });
+  await page.locator('.mfp-list-item__trailing').first().waitFor();
+  const rows = await page.locator('.mfp-list-item:has(> .mfp-list-item__trailing)').evaluateAll((all) =>
+    all.map((row) => {
+      const [name, end] = ['.mfp-list-item__content', '.mfp-list-item__trailing'].map((part) => row.querySelector(part).getBoundingClientRect());
+      return { height: Math.round(row.getBoundingClientRect().height), beside: end.left >= name.right && end.top < name.bottom };
+    }),
+  );
+  check(`Ingredients of a recipe on ${width}, text at 100%: the calories stay beside the name`, rows.length > 3 && rows.every((r) => r.beside && r.height === 64), rows);
+  await page.context().close();
+}
+
+// The landing draws the same rows in narrow cards. It is another server: run it with `pnpm local:up --only web-app,landing-page`.
+const landing = option('--landing') ?? process.env.MFP_LANDING_BASE ?? 'http://localhost:3300/';
+if (!(await fetch(landing).then((r) => r.ok, () => false))) console.log(`- rows of the landing not checked: nothing answers at ${landing}`);
+else
+  for (const [route, width] of [['pt-br/', 360], ['pt-br/', 840], ['pt-br/', 1280], ['pt-br/features/', 360], ['pt-br/features/', 840]]) {
+    const page = await open(new URL(route, landing).href, { width, height: 800 });
+    await page.locator('.mfp-list-item__trailing').first().waitFor({ state: 'attached' });
+    const rows = await page.locator('.mfp-list-item:has(> .mfp-list-item__trailing)').evaluateAll((all) =>
+      all.filter((row) => row.getClientRects().length).map((row) => row.querySelector('.mfp-list-item__trailing').getBoundingClientRect().left >= row.querySelector('.mfp-list-item__content').getBoundingClientRect().right),
+    );
+    check(`Landing ${route} on ${width}, text at 100%: the badges stay beside the names`, rows.length > 0 && rows.every(Boolean), rows);
+    await page.context().close();
+  }
 
 await browser.close();
 const failures = results.filter((r) => !r.ok);
