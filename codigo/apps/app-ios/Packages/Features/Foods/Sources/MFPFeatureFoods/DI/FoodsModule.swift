@@ -23,18 +23,18 @@ public final class FoodsModule: Sendable {
 
     /// Food → Alimentos (the catalog); `initial` opens screens over the list (Cadastrar alimento from a recipe), and
     /// `onCreateDone` goes back to who opened the form, with the food registered.
-    @MainActor public func makeRootView(sectionNav: AnyView? = nil, initial: [FoodsScreen] = [],
+    @MainActor public func makeRootView(sectionNav: AnyView? = nil, shoppingList: ShoppingListScreen? = nil, initial: [FoodsScreen] = [],
                                         onDepthChange: @escaping (Bool) -> Void = { _ in }, onCreateDone: ((String?) -> Void)? = nil) -> some View {
-        FoodsRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, onDepthChange: onDepthChange,
+        FoodsRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, shoppingList: shoppingList, onDepthChange: onDepthChange,
                       onCreateDone: onCreateDone)
     }
 
     /// Food → Diário (the day of a member).
     /// `connectivity` makes the diary read only offline (RN-ALI-DIARIO-019).
-    @MainActor public func makeDiaryView(sectionNav: AnyView? = nil, navigator: (any Navigator)? = nil, initial: [FoodsScreen] = [],
+    @MainActor public func makeDiaryView(sectionNav: AnyView? = nil, shoppingList: ShoppingListScreen? = nil, navigator: (any Navigator)? = nil, initial: [FoodsScreen] = [],
                                          connectivity: (any ConnectivityMonitor)? = nil,
                                          onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        DiaryRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, navigator: navigator,
+        DiaryRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, shoppingList: shoppingList, navigator: navigator,
                       connectivity: connectivity, onDepthChange: onDepthChange)
     }
 }

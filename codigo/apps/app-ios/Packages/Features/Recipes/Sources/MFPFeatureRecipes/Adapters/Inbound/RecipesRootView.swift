@@ -1,6 +1,9 @@
 import MFPDesignSystem
 import SwiftUI
 
+/// The family's shopping list drawn over a section; it receives how to go back to it. The app gives it, from the menu module.
+public typealias ShoppingListScreen = @MainActor (_ onBack: @escaping () -> Void) -> AnyView
+
 /// Root of Food → Receitas: the list with the section selector, and the detail and the form stacked over it.
 /// `onDepthChange` tells the app when it leaves the root (the TabBar hides on stacked screens, RN-APP-NAV-006).
 public struct RecipesRootView: View {
@@ -8,6 +11,8 @@ public struct RecipesRootView: View {
     let changes: RecipesChanges
     let flow: RecipesFlow
     let sectionNav: AnyView?
+    /// The shopping list over this section, with how to come back (RF-ALI-COMPRAS-008); nil hides its icon.
+    let shoppingList: ShoppingListScreen?
     let onLog: ((String) -> Void)?
     let onCreateFood: (() -> Void)?
     let onReadBarcode: (() -> Void)?
@@ -24,10 +29,10 @@ public struct RecipesRootView: View {
     ///   - onCreateFood: "Cadastrar alimento" while choosing an ingredient (nil hides it).
     ///   - onReadBarcode: "Código de barras" while choosing an ingredient (nil hides it).
     ///   - meal: the meal group the list opens on (`breakfast`, `lunchAndDinner`, `snacks`; the menu guide).
-    public init(useCases: RecipesUseCases, changes: RecipesChanges, flow: RecipesFlow = RecipesFlow(), sectionNav: AnyView? = nil,
+    public init(useCases: RecipesUseCases, changes: RecipesChanges, flow: RecipesFlow = RecipesFlow(), sectionNav: AnyView? = nil, shoppingList: ShoppingListScreen? = nil,
                 onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, onReadBarcode: (() -> Void)? = nil,
                 initial: [RecipesScreen] = [], meal: String? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
-        self.useCases = useCases; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav
+        self.useCases = useCases; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav; self.shoppingList = shoppingList
         self.onLog = onLog; self.onCreateFood = onCreateFood; self.onReadBarcode = onReadBarcode; self.initial = initial; self.onDepthChange = onDepthChange
         _list = State(initialValue: RecipesListModel(useCases: useCases, changes: changes, meal: meal))
     }
@@ -55,7 +60,9 @@ public struct RecipesRootView: View {
         switch flow.screen {
         case nil:
             RecipesListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) },
-                            onOpenApp: { flow.push(.app($0)) }, onCreate: { flow.push(.create) })
+                            onOpenApp: { flow.push(.app($0)) }, onCreate: { flow.push(.create) }, onList: shoppingList.map { _ in { flow.push(.shopping) } })
+        case .shopping:
+            shoppingList?({ flow.pop() })
         case .detail(let id):
             if let m = models.details[id] {
                 RecipeDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onEdit: { flow.push(.edit(id)) },
