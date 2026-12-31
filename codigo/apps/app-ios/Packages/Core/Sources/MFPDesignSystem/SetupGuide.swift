@@ -124,15 +124,21 @@ public struct MfpSetupGuide<Tabs: View, Footer: View>: View {
                 Text(step.meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.4, size: 13)
                     .accessibilityLabel(step.done ? doneText + step.meta : step.meta)
+                // Below the text with an accessibility font, for the same reason as `dismissButton` (DIV-2392).
+                if typeSize.isAccessibilitySize { actionButton(step).padding(.top, MfpSpace.s2) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if !step.done, let actionTitle = step.actionTitle, let action = step.action {
-                MfpButton(actionTitle, variant: .secondary, size: .small, fullWidth: false, action: action)
-                    .accessibilityLabel(step.actionLabel ?? actionTitle)
-            }
+            if !typeSize.isAccessibilitySize { actionButton(step) }
         }
         .padding(.vertical, MfpSpace.s3)
         .frame(minHeight: 48)
+    }
+
+    @ViewBuilder private func actionButton(_ step: MfpSetupGuideStep) -> some View {
+        if !step.done, let actionTitle = step.actionTitle, let action = step.action {
+            MfpButton(actionTitle, variant: .secondary, size: .small, fullWidth: false, action: action)
+                .accessibilityLabel(step.actionLabel ?? actionTitle)
+        }
     }
 }
 

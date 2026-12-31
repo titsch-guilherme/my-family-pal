@@ -11,4 +11,8 @@ atualizado: 2026-12-31
 - **"Dispensar":** no guia (`MfpSetupGuide`, usado também no Cardápio), vai para baixo do título com letra de acessibilidade. No cartão de avisos, passa para a linha seguinte quando não cabe.
 - **Desenho aprovado:** na letra padrão, a intenção é não mudar nada; as capturas do Início vão confirmar.
 - **Testes:** `LargeTextLayoutTests`, no Core, só no simulador (o macOS não aumenta o texto).
-- **Falta:** compilar, rodar os testes de Core, Home e Cardápio, as capturas do 07 e ver a tela em 200%.
+- **Botões dos passos do guia:** acima de 200%, "Adicionar", "Conversar" e "Registrar" quebravam no meio da palavra. Com letra de acessibilidade, vão para baixo do texto do passo.
+- **Visto no simulador:** o Início em 200% e um tamanho acima, com o painel cheio e com o guia (família nova e Saúde), na largura do iPhone 18 Pro.
+- **Rodado:** no simulador, Core 57 testes; no Mac, Core 206, Início 153, Cardápio 198 e Alimentos 321 (este antes do ajuste dos botões, que não o toca).
+- **Para a próxima rodada do 07 (`DIV-2393`):** abas do guia, títulos e círculos que ainda cortam texto em 200%; consertar muda o desenho.
+- **Falta:** as capturas do 07 e das telas do 02 que usam o resumo de energia.

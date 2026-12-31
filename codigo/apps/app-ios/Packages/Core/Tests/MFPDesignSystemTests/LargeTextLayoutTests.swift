@@ -31,9 +31,9 @@ struct LargeTextLayoutTests {
 
     // MARK: "Dispensar" in the header of the guide
 
-    private func guide(dismiss: Bool) -> some View {
+    private func guide(dismiss: Bool, action: String? = nil) -> some View {
         MfpSetupGuide(overline: "Primeiros passos", title: "Prepare a saúde",
-                      steps: [MfpSetupGuideStep("1", title: "Meta", meta: "0 de 1", done: false)],
+                      steps: [MfpSetupGuideStep("1", title: "Meta", meta: "0 de 1", done: false, actionTitle: action, action: action == nil ? nil : {})],
                       progressText: { "\($0) de \($1)" }, doneText: "Feito", dismissTitle: dismiss ? "Dispensar" : nil,
                       onDismiss: dismiss ? {} : nil, displayTitle: true, tabs: { EmptyView() }, footer: { EmptyView() })
     }
@@ -47,6 +47,16 @@ struct LargeTextLayoutTests {
         let oneLine = height(MfpButton("Dispensar", variant: .text, size: .small, fullWidth: false) {}.fixedSize(), width: 1000, size)
         let added = height(guide(dismiss: true), size) - height(guide(dismiss: false), size)
         #expect(abs(added - (MfpSpace.s3 + oneLine)) <= 1)
+    }
+
+    // MARK: The action of a step of the guide
+
+    @Test(arguments: [DynamicTypeSize.accessibility2, .accessibility3])
+    func theActionOfAStepGoesBelowItsTextOnOneLine(size: DynamicTypeSize) {
+        let oneLine = height(MfpButton("Registrar", variant: .secondary, size: .small, fullWidth: false) {}.fixedSize(), width: 1000, size)
+        // 2 is the gap between the lines of the step.
+        let added = height(guide(dismiss: false, action: "Registrar"), size) - height(guide(dismiss: false), size)
+        #expect(abs(added - (2 + MfpSpace.s2 + oneLine)) <= 1)
     }
 
     // MARK: "Dispensar" in the card of the notices
