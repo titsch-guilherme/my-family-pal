@@ -460,8 +460,33 @@ else
       all.filter((row) => row.getClientRects().length).map((row) => row.querySelector('.mfp-list-item__trailing').getBoundingClientRect().left >= row.querySelector('.mfp-list-item__content').getBoundingClientRect().right),
     );
     check(`Landing ${route} on ${width}, text at 100%: the badges stay beside the names`, rows.length > 0 && rows.every(Boolean), rows);
+    if (width === 360) {
+      await doubleFont(page, 'body *');
+      // Chromium keeps the answer of a query in `em` until the container changes width.
+      await page.setViewportSize({ width: width + 1, height: 800 });
+      await page.setViewportSize({ width, height: 800 });
+      const cut = await page.locator('.mfp-list-item__title').evaluateAll((all) => all.filter((t) => t.scrollWidth > t.clientWidth).map((t) => t.textContent));
+      check(`Landing ${route} on ${width}, text at 200%: no name of the samples is cut`, cut.length === 0, cut);
+    }
     await page.context().close();
   }
+
+// A track that scrolls and is not navigation: the option chosen comes into view (RNF-USAB-005).
+{
+  const page = await open('goals', { width: 360, height: 800 });
+  const track = page.locator('.mfp-segmented[role="tablist"]').first();
+  await track.waitFor();
+  await doubleFont(page, 'body *');
+  // Not Playwright's click, which would scroll the track itself.
+  await track.getByRole('tab').last().evaluate((el) => el.click());
+  await page.waitForTimeout(300);
+  const seen = await track.evaluate((el) => {
+    const [box, at] = [el.getBoundingClientRect(), el.querySelector('[aria-selected="true"]').getBoundingClientRect()];
+    return { scrolls: el.scrollWidth > el.clientWidth, last: el.lastElementChild.getAttribute('aria-selected'), view: at.left >= box.left && at.right <= box.right };
+  });
+  check('Status of the goals on 360, text at 200%: the current option is in view', seen.scrolls && seen.last === 'true' && seen.view, seen);
+  await page.context().close();
+}
 
 await browser.close();
 const failures = results.filter((r) => !r.ok);

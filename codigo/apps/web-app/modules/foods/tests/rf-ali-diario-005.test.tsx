@@ -72,6 +72,17 @@ describe('RF-ALI-DIARIO-005 Registrar uma receita da família', () => {
       await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
     });
 
+    it('[RF-ALI-DIARIO-005] C01 receita que não combina com a restrição nem com a dieta: há ponto entre os motivos da pergunta (DIV-2587)', async () => {
+      const h = await open({
+        getRecipe: async (...args) => ({ ...(await fake().getRecipe(...args)), allergens: ['milk'], notForDiets: ['vegetarian'] }),
+        getDietaryRestrictions: async () => ({ diet: 'vegetarian', restrictions: ['lactose-intolerance'], excludedAllergens: ['milk'] }),
+      });
+      await screen.findByText('Não combina com a dieta vegetariana de Guilherme');
+      log();
+      await screen.findByRole('alertdialog', { name: 'Contém leite: atenção à intolerância à lactose de Guilherme. Não combina com a dieta vegetariana de Guilherme' });
+      expect(h.calls.logFood).not.toHaveBeenCalled();
+    });
+
     it('[RF-ALI-DIARIO-005] C01 receita que não combina com a dieta: avisa na tela e pergunta antes (RN-ALI-DIARIO-012)', async () => {
       const h = await open({
         getRecipe: async (...args) => ({ ...(await fake().getRecipe(...args)), allergens: [], notForDiets: ['vegetarian'] }),
