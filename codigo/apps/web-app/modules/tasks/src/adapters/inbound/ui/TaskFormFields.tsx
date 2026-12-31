@@ -3,10 +3,10 @@
 import { Avatar, Checkbox, Chip, DateField, Field, IconButton, ListItem, ListItemIcon, SegmentedControl, type DateFieldProps } from '@mfp/ui';
 import { useState, type ReactNode } from 'react';
 import { toggled } from '../../../domain/filter.ts';
-import { DAY_PARTS, DESCRIPTION_MAX, firstDates, maxInterval, nextAfterDone, recurrenceOf, STARS_MAX, TITLE_MAX, withDate, withRepetition, type FormField, type TaskForm } from '../../../domain/task-form.ts';
-import { WEEKDAYS, type DelayUnit } from '../../../domain/task.ts';
+import { chosenWeek, DAY_PARTS, DESCRIPTION_MAX, firstDates, maxInterval, monthDayOf, nextAfterDone, recurrenceOf, STARS_MAX, TITLE_MAX, withDate, withRepetition, type FormField, type TaskForm } from '../../../domain/task-form.ts';
+import { MONTH_WEEKS, WEEKDAYS, type DelayUnit, type Weekday } from '../../../domain/task.ts';
 import type { BoardContext } from '../../../domain/board.ts';
-import { capital, dayText, fullDate, listText, partText, recurrenceText, weekdayName } from './format.ts';
+import { capital, dayText, fullDate, listText, monthWeekName, partText, recurrenceText, weekdayName } from './format.ts';
 import { FieldError, IconPicker, LongText, MemberChips, Stepper } from './form-parts.tsx';
 import { Glyph, ICON, taskIcon } from './icons.tsx';
 import { t } from './texts.ts';
@@ -158,7 +158,58 @@ const UNITS: ReadonlyArray<readonly [DelayUnit, () => string]> = [
   ['year', () => t.planner.unitYears],
 ];
 
-function Every({ form, errors, onChange }: FieldsProps) {
+/** Every month: a weekday of one of its weeks, or a day by its number (RN-TAR-CHORE-016). */
+function DayOfMonth({ today, form: { date, ...rest }, onChange }: FieldsProps) {
+  // A template has no date: the ways are the ones of today.
+  const form = { ...rest, date: date || today };
+  const chosen = chosenWeek(form);
+  const [typed, setTyped] = useState<string>();
+  return (
+    <>
+      <Either label={t.planner.monthWay} value={form.monthBy === 'day'} no={t.planner.monthByWeek} yes={t.planner.monthByDay} onChange={(byDay) => onChange({ monthBy: byDay ? 'day' : 'week' })} />
+      {form.monthBy === 'week' ? (
+        <>
+          <div className="tk-chips tk-chips--members" role="group" aria-label={t.planner.monthWeek}>
+            {MONTH_WEEKS.map((week) => (
+              <Chip key={week} selected={chosen.week === week} onClick={() => onChange({ monthWeek: { week, weekday: chosen.weekday } })}>
+                {monthWeekName(week)}
+              </Chip>
+            ))}
+          </div>
+          <Weekdays chosen={[chosen.weekday]} onToggle={(weekday) => onChange({ monthWeek: { week: chosen.week, weekday } })} />
+        </>
+      ) : (
+        <Field
+          label={t.planner.monthDay}
+          inputMode="numeric"
+          maxLength={2}
+          value={typed ?? String(monthDayOf(form))}
+          help={t.planner.monthDayHint}
+          onChange={(e) => {
+            const day = Number(e.target.value.trim());
+            setTyped(e.target.value);
+            if (Number.isInteger(day) && day >= 1 && day <= 31) onChange({ monthDay: day });
+          }}
+          // What is not a day goes back to the last one that was.
+          onBlur={() => setTyped(undefined)}
+        />
+      )}
+    </>
+  );
+}
+
+const Weekdays = ({ chosen, onToggle }: { readonly chosen: ReadonlyArray<Weekday>; readonly onToggle: (day: Weekday) => void }) => (
+  <div className="tk-weekdays" role="group" aria-label={t.planner.weekdays}>
+    {WEEKDAYS.map((day) => (
+      <button key={day} type="button" aria-pressed={chosen.includes(day)} aria-label={weekdayName(day, 'long')} onClick={() => onToggle(day)}>
+        {weekdayName(day, 'short')}
+      </button>
+    ))}
+  </div>
+);
+
+function Every(props: FieldsProps) {
+  const { form, errors, onChange } = props;
   const units = form.type === 'routine' ? UNITS.slice(0, 2) : UNITS;
   return (
     <>
@@ -174,16 +225,11 @@ function Every({ form, errors, onChange }: FieldsProps) {
       </div>
       {form.unit === 'week' && !form.afterDone ? (
         <div>
-          <div className="tk-weekdays" role="group" aria-label={t.planner.weekdays}>
-            {WEEKDAYS.map((day) => (
-              <button key={day} type="button" aria-pressed={form.weekdays.includes(day)} aria-label={weekdayName(day, 'long')} onClick={() => onChange({ weekdays: toggled(form.weekdays, day) })}>
-                {weekdayName(day, 'short')}
-              </button>
-            ))}
-          </div>
+          <Weekdays chosen={form.weekdays} onToggle={(day) => onChange({ weekdays: toggled(form.weekdays, day) })} />
           {errors.includes('weekdays') ? <FieldError>{t.taskForm.weekdayRequired}</FieldError> : null}
         </div>
       ) : null}
+      {form.unit === 'month' && !form.afterDone ? <DayOfMonth {...props} /> : null}
     </>
   );
 }

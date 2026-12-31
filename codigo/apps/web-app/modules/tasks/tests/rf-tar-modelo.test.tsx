@@ -250,6 +250,17 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     expect(state.templates.get('m-1')).toMatchObject({ title: 'Mala da escola', localTime: '19:00', version: 3 });
   });
 
+  it('[RF-TAR-MODELO-003] C03 a template of every month shows the way it was kept, and changes it', async () => {
+    const state = createFakeTasksState();
+    state.templates.set('m-1', { ...state.templates.get('m-1')!, recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'third', weekday: 'FR' } });
+    const { calls } = await edit('/tasks/box/m-1/edit', { state });
+    expect(screen.getByRole('button', { name: 'Terceira' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Sexta-feira' }).getAttribute('aria-pressed')).toBe('true');
+    press('Última');
+    press('Salvar');
+    await waitFor(() => expect(calls.updateTemplate).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ changes: { recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'last', weekday: 'FR' } } })));
+  });
+
   it('[RF-TAR-MODELO-003] C01 an end of the repetition, which the screen does not show, does not hold the change', async () => {
     const state = createFakeTasksState();
     state.templates.set('m-1', { ...state.templates.get('m-1')!, recurrence: { mode: 'scheduled', frequency: 'daily', interval: 1, until: '2026-12-01' } });

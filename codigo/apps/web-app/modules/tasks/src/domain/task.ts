@@ -4,6 +4,9 @@ import type { Assignment } from './search.ts';
 
 export const WEEKDAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'] as const;
 export type Weekday = (typeof WEEKDAYS)[number];
+export const MONTH_WEEKS = ['first', 'second', 'third', 'secondToLast', 'last'] as const;
+/** Which time of a weekday in its month (RN-TAR-CHORE-016). */
+export type MonthWeek = (typeof MONTH_WEEKS)[number];
 export type DelayUnit = 'day' | 'week' | 'month' | 'year';
 
 interface Scheduled {
@@ -16,7 +19,8 @@ interface Scheduled {
 export type ScheduledRecurrence =
   | (Scheduled & { readonly frequency: 'daily' | 'yearly' })
   | (Scheduled & { readonly frequency: 'weekly'; readonly weekdays: ReadonlyArray<Weekday> })
-  | (Scheduled & { readonly frequency: 'monthly'; readonly monthDay: number });
+  | (Scheduled & { readonly frequency: 'monthly'; readonly monthDay: number })
+  | (Scheduled & { readonly frequency: 'monthly'; readonly week: MonthWeek; readonly weekday: Weekday });
 export type Recurrence = ScheduledRecurrence | { readonly mode: 'afterCompletion'; readonly delay: { readonly unit: DelayUnit; readonly interval: number } | null };
 
 export interface TaskDetail {

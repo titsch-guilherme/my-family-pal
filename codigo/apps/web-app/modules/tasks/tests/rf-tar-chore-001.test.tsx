@@ -70,6 +70,41 @@ describe('RF-TAR-CHORE-001 Criar uma tarefa doméstica', () => {
     expect(calls.createChore).not.toHaveBeenCalled();
   });
 
+  const pressed = () => [...document.querySelectorAll('[aria-pressed="true"]')].map((e) => e.getAttribute('aria-label') ?? e.textContent);
+
+  it('[RF-TAR-CHORE-001] C07 every month on the last Tuesday, as the date says', async () => {
+    const harness = await renderNew('chore');
+    type('Título', 'Limpar a geladeira');
+    pickDate('Data', '2026-12-29');
+    tick(/^Repetir/);
+    press('meses');
+    expect(pressed()).toEqual(expect.arrayContaining(['Pela semana', 'Última', 'Terça-feira']));
+    expect(screen.getByText('Se não for feita, fica pendente até terça-feira, 26 de jan., quando a nova começa.')).toBeTruthy();
+    // Another week and another weekday: the start stays, and the first time is the next one that fits.
+    press('Primeira');
+    press('Segunda-feira');
+    press('Salvar');
+    expect(await created(harness)).toMatchObject({ date: '2026-12-29', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'first', weekday: 'MO' } });
+  });
+
+  it('[RF-TAR-CHORE-001] C08 every month on a day by its number', async () => {
+    const harness = await renderNew('chore');
+    type('Título', 'Pagar o aluguel');
+    tick(/^Repetir/);
+    press('meses');
+    press('Pelo número do dia');
+    const day = screen.getByLabelText('Dia do mês') as HTMLInputElement;
+    expect(day.value).toBe('8');
+    expect(screen.getByText('Num mês sem esse dia, vale o último.')).toBeTruthy();
+    fireEvent.change(day, { target: { value: '10' } });
+    // Not a day of any month: the last one that was stays.
+    for (const wrong of ['', '0', '32']) fireEvent.change(day, { target: { value: wrong } });
+    fireEvent.blur(day);
+    expect(day.value).toBe('10');
+    press('Salvar');
+    expect(await created(harness)).toMatchObject({ date: '2026-12-08', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 10 } });
+  });
+
   it('[RF-TAR-CHORE-001] C06 repeating fills the date with today and lets it change', async () => {
     await renderNew('chore');
     fireEvent.click(screen.getByLabelText(/^Data/));
