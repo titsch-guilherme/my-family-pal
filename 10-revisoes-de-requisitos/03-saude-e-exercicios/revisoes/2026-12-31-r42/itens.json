@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
   "rodada": "2026-12-31-r42",
-  "gerado_em": "2026-12-31T07:46:47",
+  "gerado_em": "2026-12-31T08:54:38",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -383,7 +383,7 @@
       "tipo": "PQ",
       "id": "SAU-P-47",
       "titulo": "Com o celular deitado e o descanso correndo, nenhuma série aparece no Android nem no iPhone. O que sai do topo? (DIV-2417)",
-      "hash": "6a78a68c6b31fa49",
+      "hash": "16449951dcdbd18d",
       "status_doc": "a confirmar",
       "resolvido": ""
     },
@@ -447,7 +447,7 @@
       "tipo": "RF",
       "id": "RF-SAU-EXECUCAO-004",
       "titulo": "Timer de descanso",
-      "hash": "88e56bee644ffb8c",
+      "hash": "8918a0d6e884b6b8",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -559,7 +559,7 @@
       "tipo": "CAP",
       "id": "CAP-SAU-EXECUCAO",
       "titulo": "execucao-de-treino",
-      "hash": "c1b9f830ba7f72ed",
+      "hash": "eb53a640244654ca",
       "status_doc": "aprovado",
       "resolvido": ""
     },

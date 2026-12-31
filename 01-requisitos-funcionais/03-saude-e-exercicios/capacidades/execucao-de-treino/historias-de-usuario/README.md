@@ -237,6 +237,7 @@ Cenário: Celular deitado [sugestão SAU-P-47]
   Quando o descanso está correndo
   Então a série atual aparece inteira, sem rolar, acima da faixa do descanso
   E os atalhos do exercício vêm depois das séries
+  E, com a letra em 200%, "Pular descanso" aparece inteiro ao rolar
 ```
 
 **Casos de teste**
