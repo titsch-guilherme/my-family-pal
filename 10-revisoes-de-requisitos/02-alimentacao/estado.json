@@ -11081,6 +11081,12 @@
       "aprovados": 21,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-31-r38",
+      "gerada_em": "2026-12-31T15:52:54",
+      "itens": 360,
+      "registrada_em": null
     }
   ],
   "auditorias": [

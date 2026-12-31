@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "a7383dd43",
-  "gerado_em": "2026-12-26T17:17:39",
+  "sha": "cb05760d0",
+  "gerado_em": "2026-12-31T15:51:47",
   "tamanhos": [
     "compact",
     "medium",
@@ -12,12 +12,13 @@
     "AdicionarAlimento": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "etapa": "3-aprovado",
-      "hash": "ebcc17faa91ec410",
+      "hash": "172c35bf089fc7ef",
       "estados": [
         "busca",
         "resultados",
         "favoritos",
         "escolhidos",
+        "avisoVarios",
         "descartar",
         "registrado",
         "cadastrar",
@@ -26,270 +27,100 @@
         "detalheMarca",
         "liquido",
         "receita",
+        "receitaFlexivel",
         "aviso",
         "leitor",
         "digitarCodigo",
         "codigoInvalido",
         "naoEncontrado",
-        "caloriasRapidas"
+        "caloriasRapidas",
+        "cardapioBusca",
+        "cardapioResultados",
+        "cardapioDetalhe",
+        "cardapioEscolhidos",
+        "cardapioAviso"
       ],
-      "renderizacoes": 72,
+      "renderizacoes": 100,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 154,
+        "catalogo": 223,
         "dado": 11,
         "fora": 0
-      },
-      "bloqueios": 0
-    },
-    "Alimentos": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "b1a25b5eb2768f37",
-      "estados": [
-        "lista",
-        "vazioFamilia",
-        "detalheBase",
-        "detalheMarca",
-        "adicionado",
-        "detalheFamilia",
-        "detalheSemAlergenos",
-        "detalheDependente",
-        "acoes",
-        "criar",
-        "criarErro",
-        "criarPorcao",
-        "criarComposto",
-        "criarCompostoPorcoes",
-        "criarCompostoErro",
-        "escolherIngrediente",
-        "leitorIngrediente",
-        "digitarCodigoIngrediente",
-        "naoEncontradoIngrediente",
-        "ingrediente",
-        "medidas",
-        "alergenos",
-        "refeicoes",
-        "excluir"
-      ],
-      "renderizacoes": 96,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Açúcar",
-          "estado": "criarComposto"
-        },
-        {
-          "texto": "Pimenta-do-reino",
-          "estado": "criarCompostoPorcoes"
-        },
-        {
-          "texto": "Páprica",
-          "estado": "criarCompostoPorcoes"
-        }
-      ],
-      "textos": {
-        "catalogo": 176,
-        "dado": 21,
-        "fora": 3
       },
       "bloqueios": 0
     },
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "9cd802da564338d8",
+      "hash": "d66813cb51b577d9",
       "estados": [
         "semana",
         "semanaAtendida",
         "semanaFlexivel",
+        "semanaVarios",
         "guia",
         "vazio",
+        "montarContinuar",
+        "montarInicio",
+        "montarDia",
+        "montarVarios",
+        "montarVariosPronto",
+        "montarDiaPronto",
+        "montarCopiar",
+        "montarCopiarPrimeiro",
+        "montarCopiado",
+        "montarRepetir",
+        "montarCompletando",
+        "montarResumo",
+        "montarSubstituir",
         "gerar",
         "gerando",
+        "gerandoDemorado",
+        "gerandoMovimentoReduzido",
         "rascunho",
         "avisos",
         "doisAvisos",
         "aprovar",
         "aprovado",
         "refeicao",
+        "refeicaoNaoLida",
+        "trocarNaoLida",
+        "trocarSemLista",
         "refeicaoFlexivel",
+        "refeicaoFlexivelAjustada",
+        "refeicaoFlexivelMarina",
+        "refeicaoFlexivelLia",
+        "refeicaoVarios",
         "trocarReceita",
         "duplicarRefeicao",
         "duplicarSemana",
+        "maisAcoes",
+        "limparDia",
+        "diaLimpo",
+        "descartar",
+        "descartado",
         "semanaPassada",
         "hoje",
         "hojeFlexivel"
       ],
-      "renderizacoes": 80,
+      "renderizacoes": 192,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 207,
-        "dado": 2,
-        "fora": 0
-      },
-      "bloqueios": 0
-    },
-    "Diario": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "586985585eccc725",
-      "estados": [
-        "hoje",
-        "menuAdd",
-        "refeicao",
-        "itemAcoes",
-        "editar",
-        "removido",
-        "registrarPlanejado",
-        "trocarItem",
-        "comiPlanejado",
-        "copiarRefeicao",
-        "copiado",
-        "ontem",
-        "futuro",
-        "acima",
-        "nutrientes",
-        "marina",
-        "lia",
-        "liaPropria",
-        "semConexao",
-        "maisAcoes",
-        "vazio"
-      ],
-      "renderizacoes": 84,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 230,
-        "dado": 13,
-        "fora": 0
-      },
-      "bloqueios": 0
-    },
-    "ListaDeCompras": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "390266441cad9a22",
-      "estados": [
-        "lista",
-        "adicionar",
-        "editar",
-        "removido",
-        "comprados",
-        "limpo",
-        "arrastar",
-        "mover",
-        "vazia",
-        "carregando",
-        "semConexao"
-      ],
-      "renderizacoes": 44,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 50,
-        "dado": 7,
-        "fora": 0
-      },
-      "bloqueios": 0
-    },
-    "MetaNutricional": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "1ec1fd1f9300bb04",
-      "estados": [
-        "ver",
-        "sem",
-        "gramas",
-        "percentual",
-        "sugerida",
-        "antiga",
-        "dependente",
-        "outroAdulto",
-        "historico",
-        "diaADia",
-        "remover"
-      ],
-      "renderizacoes": 44,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 97,
-        "dado": 2,
-        "fora": 0
-      },
-      "bloqueios": 0
-    },
-    "Receitas": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "ddfe0cb13628b140",
-      "estados": [
-        "lista",
-        "vazio",
-        "catalogoBase",
-        "detalheBase",
-        "detalhe",
-        "detalheFlexivel",
-        "acoes",
-        "criar",
-        "escolherIngrediente",
-        "leitorIngrediente",
-        "digitarCodigoIngrediente",
-        "naoEncontradoIngrediente",
-        "ingrediente",
-        "ingredienteFlexivel",
-        "editar",
-        "excluir",
-        "excluida"
-      ],
-      "renderizacoes": 68,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 153,
-        "dado": 7,
-        "fora": 0
-      },
-      "bloqueios": 0
-    },
-    "Restricoes": {
-      "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "291913cf9d8d80a7",
-      "estados": [
-        "ver",
-        "dieta",
-        "alergias",
-        "salvo",
-        "dependente"
-      ],
-      "renderizacoes": 20,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 35,
-        "dado": 13,
+        "catalogo": 478,
+        "dado": 4,
         "fora": 0
       },
       "bloqueios": 0
     }
   },
   "resumo": {
-    "telas": 8,
-    "estados": 127,
-    "renderizacoes": 508,
+    "telas": 2,
+    "estados": 73,
+    "renderizacoes": 292,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -300,9 +131,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1102,
-      "dado": 76,
-      "fora": 3
+      "catalogo": 701,
+      "dado": 15,
+      "fora": 0
     }
   }
 }

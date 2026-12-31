@@ -14,7 +14,7 @@ Todos os requisitos tratam **dado de saúde** (e de dependente): ver `02-requisi
 
 **Como** membro, **quero** ver o que comi hoje em cada refeição e quanto falta para a minha meta, **para** decidir o que comer no resto do dia.
 
-- Origem: referência Lifesum (diário); (decidido em 2026-12-12, ALI-P-21). Regras: `RN-ALI-DIARIO-001` a `-004`. Fluxo: `FL-ALI-DIARIO-01`.
+- Origem: referência Lifesum (diário); (decidido em 2026-12-12, ALI-P-21). Regras: `RN-ALI-DIARIO-001` a `-004`; `RN-ALI-CARDAPIO-028`. Fluxo: `FL-ALI-DIARIO-01`.
 
 ```gherkin
 Cenário: Dia com registros e meta completa
@@ -40,6 +40,12 @@ Cenário: Dia vazio
   Dado que "Marina" não registrou nada hoje
   Quando abre o diário
   Então cada refeição mostra "Adicionar" e o total do dia é 0 kcal
+
+Cenário: Virada do dia
+  Dado o diário de hoje aberto, sábado, 12
+  Quando passa da meia-noite, ou "Marina" volta para o app no domingo
+  Então o diário mostra o domingo, 13, como hoje (RN-ALI-CARDAPIO-028)
+  Mas, se ela estiver registrando um alimento, ele entra no sábado
 ```
 
 **Casos de teste**
@@ -50,6 +56,7 @@ Cenário: Dia vazio
 | C02 Acima da meta | ali | — | and, ios, web | and, ios, web |
 | C03 Membro sem meta | ali | — | and, ios, web | and, ios, web |
 | C04 Dia vazio | ali | — | and, ios, web | and, ios, web |
+| C05 Virada do dia | and, ios, web | — | — | — |
 
 ### RF-ALI-DIARIO-002 — Navegar entre dias
 
@@ -134,7 +141,7 @@ Cenário: Cadastrar a partir da busca
 Cenário: Quantidade inválida
   Quando informa 0 ou deixa a quantidade em branco
   Então "Registrar" fica desativado
-  Quando informa mais que o limite de 10 kg ou 10 L (decidido em 2026-12-31, ALI-P-72)
+  Quando informa mais que 9.999 na medida escolhida, ou o que passa de 9.999 g ou mL depois de converter (ALI-P-72, ALI-P-77)
   Então o campo diz "Informe uma quantidade menor." e "Registrar" fica desativado
 
 Cenário: Alimento com restrição do membro
