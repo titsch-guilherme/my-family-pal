@@ -56,6 +56,7 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val menu: Load<WeeklyMenu?> = Load.Loading,
         /** The meals of the week before, for the first day to copy from. */
         val before: List<MenuMeal> = emptyList(),
+        /** Empty until everyone's is read: the names of some would leave somebody out (DIV-2582). */
         val restrictions: List<MemberRestrictions> = emptyList(),
         val withTarget: List<Member> = emptyList(),
         /** Each day as the service last gave it; while it is calculated again, it stays as it was. */
@@ -181,7 +182,7 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
             launch { readDishes() }
-            launch { useCases.restrictions(ctx).let { r -> update { copy(restrictions = r) } } }
+            launch { useCases.tableRestrictions(ctx).orEmpty().let { r -> update { copy(restrictions = r) } } }
         }
     }
 

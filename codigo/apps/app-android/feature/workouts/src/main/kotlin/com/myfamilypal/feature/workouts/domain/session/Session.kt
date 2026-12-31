@@ -8,6 +8,7 @@ import com.myfamilypal.feature.workouts.domain.RecordKind
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Strength
 import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.Workouts
 import java.time.Duration
@@ -134,6 +135,8 @@ data class WorkoutSession(
     val pausedAt: Instant? = null,
     /** Supersets made or undone in this session: they no longer follow the workout's. */
     val regrouped: Boolean = false,
+    /** The [Workout.version] the exercises were copied from; null in a free workout, and in a draft or service of before (DIV-2349). */
+    val workoutVersion: Int? = null,
 ) {
     val paused: Boolean get() = pausedAt != null
     /** Nothing left to log: the summary is the next page (RF-SAU-EXECUCAO-007 C01). */
@@ -185,6 +188,8 @@ data class CompletedSession(
     val options: SaveOptions = SaveOptions(),
     /** Total time paused, out of the duration (FinishWorkoutSession `pausedSeconds`). */
     val pausedSeconds: Long = 0,
+    /** The version of the workout the session copied (FinishWorkoutSession `workoutVersion`). */
+    val workoutVersion: Int? = null,
 )
 
 /** RN-SAU-EXECUCAO-001 to -010: the rules of the guided session. Pure. */
@@ -209,11 +214,12 @@ object SessionRules {
         history: Map<String, List<ExerciseSession>>,
         now: Instant,
         member: SessionMember? = null,
+        workoutVersion: Int? = null,
     ): WorkoutSession = WorkoutSession(
         id = id, memberId = memberId, loggedBy = loggedBy, workoutId = workoutId, workoutName = workoutName,
         startedAt = now, lastActivityAt = now,
         exercises = exercises.map { snapshot(it, history[it.exerciseId].orEmpty()) },
-        member = member,
+        member = member, workoutVersion = workoutVersion,
     )
 
     fun snapshot(item: WorkoutExercise, history: List<ExerciseSession>, origin: SessionOrigin = SessionOrigin.Planned, swappedFrom: String? = null): SessionExercise {
@@ -574,7 +580,18 @@ object SessionRules {
             finishedAt = finishedAt,
             options = options,
             pausedSeconds = Math.round(SessionPause.pausedMillis(s, finishedAt) / 1000.0),
+            workoutVersion = s.workoutVersion,
         )
+    }
+
+    /**
+     * Someone edited the workout after the session copied it (RN-SAU-EXECUCAO-006). By the version, because the start is
+     * of the clock of the device and the edit of the clock of the service (DIV-2349); by the times only when a version is missing.
+     */
+    fun editedSince(workout: Workout, copied: Int?, startedAt: Instant?): Boolean {
+        val now = workout.version
+        if (now != null && copied != null) return now > copied
+        return startedAt != null && workout.updatedAt?.isAfter(startedAt) == true
     }
 
     /**

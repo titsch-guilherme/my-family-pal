@@ -141,6 +141,7 @@ class SessionUseCases(
             id = ids.newId(), memberId = memberId, loggedBy = viewer.memberId, workoutId = workout?.id,
             workoutName = workout?.name.orEmpty(), exercises = workout?.exercises.orEmpty(), history = emptyMap(), now = now(),
             member = viewer.member(memberId)?.let { SessionMember(it.name, it.tone, it.dependent) },
+            workoutVersion = workout?.version,
         )
         drafts.put(session)
         _changes.update { it + 1 }
@@ -267,7 +268,7 @@ class SessionUseCases(
         if (s.workoutId == null) return WorkoutOffer.Nothing
         val workout = (workouts.get(s.workoutId) as? MfpResult.Success)?.value ?: return WorkoutOffer(open = true, loadsDiffer = true)
         // An edit made during the session is not undone by it (RN-SAU-EXECUCAO-006).
-        if (workout.updatedAt?.isAfter(s.startedAt) == true) return WorkoutOffer.Nothing
+        if (SessionRules.editedSince(workout, s.workoutVersion, s.startedAt)) return WorkoutOffer.Nothing
         return WorkoutOffer(open = true, loadsDiffer = loadsDiffer(s, workout.exercises))
     }
 

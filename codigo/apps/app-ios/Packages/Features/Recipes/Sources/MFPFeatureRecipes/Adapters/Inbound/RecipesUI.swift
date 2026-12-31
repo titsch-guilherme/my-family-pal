@@ -78,15 +78,18 @@ struct RecipesPage<Content: View, Dock: View>: View {
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
             ScrollView {
-                VStack(alignment: .leading, spacing: spacing) {
-                    if let sectionNav { sectionNav }
-                    content()
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: spacing) {
+                        if let sectionNav { sectionNav }
+                        content()
+                    }
+                    .frame(maxWidth: 720, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
+                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { dock() }
                 }
-                .frame(maxWidth: 720, alignment: .leading)
-                .padding(.horizontal, margin)
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
-                .frame(maxWidth: .infinity)
             }
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
@@ -106,7 +109,7 @@ struct RecipesPage<Content: View, Dock: View>: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock, so the snackbar has a place at the bottom.
-                VStack(spacing: 0) { dock() }
+                VStack(spacing: 0) { MfpAction(.fixed) { dock() } }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
                         if Dock.self != EmptyView.self, let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }

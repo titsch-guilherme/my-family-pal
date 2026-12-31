@@ -25,6 +25,9 @@ class ReadYourWrites @Inject constructor() {
      */
     private val latest = mutableMapOf<String, Int>()
 
+    /** The version of each aggregate that [readOwn] has already read: from then on one plain read is enough. */
+    private val seen = mutableMapOf<String, Int>()
+
     /** Keeps the highest version of each aggregate; true when the reply had any. */
     fun record(versions: List<AggregateVersion>): Boolean = synchronized(written) {
         for ((aggregateId, version) in versions) {
@@ -41,6 +44,7 @@ class ReadYourWrites @Inject constructor() {
     fun clear() = synchronized(written) {
         written.clear()
         latest.clear()
+        seen.clear()
     }
 
     /** The version a read of the aggregate waits for, if a command of this run wrote it and no read has caught up. */
@@ -66,6 +70,21 @@ class ReadYourWrites @Inject constructor() {
             caughtUp = { asked?.let { forget(aggregateId, it) } },
             plain = { read(null) },
         )
+    }
+
+    /**
+     * The same for a read that does not know its aggregate before it answers (the account in GetMyContext): the first
+     * answer says which one it is, and when this run wrote a version of it that no such read has seen, it is read again
+     * waiting for that version. Another read may have waited and forgotten the version while the first answer, from before
+     * the write, was on its way, so what counts is the version seen before asking (DIV-1616, DIV-2051).
+     */
+    suspend fun <T> readOwn(aggregateId: (T) -> String, read: suspend (minVersion: Int?) -> MfpResult<T>): MfpResult<T> {
+        val before = synchronized(written) { seen.toMap() }
+        val first = read(null)
+        val id = (first as? MfpResult.Success)?.let { aggregateId(it.value) } ?: return first
+        val version = latestVersion(id)
+        if (version == null || version <= (before[id] ?: 0)) return first
+        return read(id, read).also { if (it is MfpResult.Success) synchronized(written) { seen[id] = maxOf(version, seen[id] ?: 0) } }
     }
 
     /**

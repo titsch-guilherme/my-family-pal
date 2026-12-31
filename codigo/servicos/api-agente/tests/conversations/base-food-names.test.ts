@@ -26,7 +26,7 @@ const outcomeOf = async (locale: string, tool: string, args: object, kind: 'entr
 
 describe('foods of the base catalog, with the real services: the name in the language of the app', () => {
   it.each(LANGUAGES)('%s: a proposed meal shows it, and the diary keeps it', async (locale, name) => {
-    const { card, recorded } = await outcomeOf(locale, 'propose_meal_log', { meal: 'breakfast', items: [{ kind: 'food', ...ITEM }] }, 'entry');
+    const { card, recorded } = await outcomeOf(locale, 'propose_meal_log', { meal: 'breakfast', items: [{ kind: 'food', name, ...ITEM }] }, 'entry');
     expect(card).toMatchObject({ type: 'proposal', items: [{ title: name }] });
     expect(recorded).toMatchObject([{ name }]);
   });

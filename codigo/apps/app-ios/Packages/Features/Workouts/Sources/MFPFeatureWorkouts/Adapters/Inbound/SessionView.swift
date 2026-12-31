@@ -107,10 +107,8 @@ public struct SessionView: View {
             .scrollBounceBehavior(.always)
             // Deslizar para a esquerda vai ao próximo exercício (do último, ao resumo, RF-SAU-EXECUCAO-007 C05); para a direita,
             // ao anterior (RF-SAU-EXECUCAO-005 C05).
-            .onSidewaysSwipe { side in
-                guard !s.exercises.isEmpty else { return }
-                if side == .left { model.goNext() } else { model.goPrevious() }
-            }
+            .mfpSwipePages(.workout, onPrevious: s.exercises.isEmpty ? nil : { model.goPrevious() },
+                           onNext: s.exercises.isEmpty ? nil : { model.goNext() })
             // On a short screen the page scrolls and the clock keeps its size: it would split the height with the page and shrink.
             bottom(s, regular: regular).layoutPriority(1)
         }
