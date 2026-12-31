@@ -1186,8 +1186,8 @@
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1207,8 +1207,8 @@
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1229,8 +1229,8 @@
       "descricao": "Contagem regressiva: Prancha pronta para iniciar",
       "roteiro": "execucao-treino-contagem",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1251,8 +1251,8 @@
       "descricao": "Contagem regressiva: Prancha pronta para iniciar",
       "roteiro": "execucao-treino-contagem",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1272,8 +1272,8 @@
       "descricao": "Contagem correndo",
       "roteiro": "execucao-treino-contagem-correndo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1293,8 +1293,8 @@
       "descricao": "Contagem correndo",
       "roteiro": "execucao-treino-contagem-correndo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1314,8 +1314,8 @@
       "descricao": "Contagem chegou a zero: série registrada e descanso",
       "roteiro": "execucao-treino-contagem-fim",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1335,8 +1335,8 @@
       "descricao": "Contagem chegou a zero: série registrada e descanso",
       "roteiro": "execucao-treino-contagem-fim",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1356,8 +1356,8 @@
       "descricao": "Por lado: trocar de lado na Prancha lateral",
       "roteiro": "execucao-treino-contagem-lado",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1377,8 +1377,8 @@
       "descricao": "Por lado: trocar de lado na Prancha lateral",
       "roteiro": "execucao-treino-contagem-lado",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1398,8 +1398,8 @@
       "descricao": "Contagem em pausa",
       "roteiro": "execucao-treino-contagem-pausada",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1419,8 +1419,8 @@
       "descricao": "Contagem em pausa",
       "roteiro": "execucao-treino-contagem-pausada",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1440,8 +1440,8 @@
       "descricao": "Contagem: 5 s para se posicionar",
       "roteiro": "execucao-treino-contagem-preparo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1461,8 +1461,8 @@
       "descricao": "Contagem: 5 s para se posicionar",
       "roteiro": "execucao-treino-contagem-preparo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1482,8 +1482,8 @@
       "descricao": "Cronômetro depois do alvo: continua contando",
       "roteiro": "execucao-treino-cronometro-alvo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1503,8 +1503,8 @@
       "descricao": "Cronômetro depois do alvo: continua contando",
       "roteiro": "execucao-treino-cronometro-alvo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1524,8 +1524,8 @@
       "descricao": "Cronômetro: Corrida pronta para iniciar",
       "roteiro": "execucao-treino-cronometro",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1545,8 +1545,8 @@
       "descricao": "Cronômetro: Corrida pronta para iniciar",
       "roteiro": "execucao-treino-cronometro",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1566,8 +1566,8 @@
       "descricao": "Cronômetro correndo",
       "roteiro": "execucao-treino-cronometro-correndo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1587,8 +1587,8 @@
       "descricao": "Cronômetro correndo",
       "roteiro": "execucao-treino-cronometro-correndo",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:10",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1650,8 +1650,8 @@
       "descricao": "Guardar o novo descanso",
       "roteiro": "execucao-treino-descanso-ajustado",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1671,8 +1671,8 @@
       "descricao": "Guardar o novo descanso",
       "roteiro": "execucao-treino-descanso-ajustado",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1697,8 +1697,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1723,8 +1723,8 @@
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1744,8 +1744,8 @@
       "descricao": "Fim do descanso",
       "roteiro": "execucao-treino-descanso-fim",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1765,8 +1765,8 @@
       "descricao": "Fim do descanso",
       "roteiro": "execucao-treino-descanso-fim",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1786,8 +1786,8 @@
       "descricao": "Só o descanso em pausa",
       "roteiro": "execucao-treino-descanso-pausado",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1807,8 +1807,8 @@
       "descricao": "Só o descanso em pausa",
       "roteiro": "execucao-treino-descanso-pausado",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:08",
       "origem": "roborazzi"
     },
     {
@@ -1912,8 +1912,8 @@
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -1933,8 +1933,8 @@
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2036,8 +2036,8 @@
       "descricao": "Antes do 1º descanso: pedir aviso de notificação",
       "roteiro": "execucao-treino-permissao",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2055,8 +2055,8 @@
       "descricao": "Antes do 1º descanso: pedir aviso de notificação",
       "roteiro": "execucao-treino-permissao",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2202,8 +2202,8 @@
       "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
       "roteiro": "execucao-treino-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2223,8 +2223,8 @@
       "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
       "roteiro": "execucao-treino-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2273,8 +2273,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "46f68f296d",
-      "capturado_em": "2026-12-31T04:23:13",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2302,8 +2302,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "46f68f296d",
-      "capturado_em": "2026-12-31T04:23:13",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2331,8 +2331,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "46f68f296d",
-      "capturado_em": "2026-12-31T04:23:13",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2360,8 +2360,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "46f68f296d",
-      "capturado_em": "2026-12-31T04:23:13",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2389,8 +2389,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "46f68f296d",
-      "capturado_em": "2026-12-31T04:23:13",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2418,8 +2418,8 @@
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
       "dados": "app com adaptadores simulados",
-      "sha": "46f68f296d",
-      "capturado_em": "2026-12-31T04:23:13",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2486,8 +2486,8 @@
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2512,8 +2512,8 @@
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
       "dados": "app com adaptadores simulados",
-      "sha": "c92820e5be",
-      "capturado_em": "2026-12-31T07:10:52",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2533,8 +2533,8 @@
       "descricao": "Fora do app: relógio da série",
       "roteiro": "execucao-treino-tempo-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2554,8 +2554,8 @@
       "descricao": "Fora do app: relógio da série",
       "roteiro": "execucao-treino-tempo-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2575,8 +2575,8 @@
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2596,8 +2596,8 @@
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2617,8 +2617,8 @@
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -2638,8 +2638,8 @@
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:11",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4727,8 +4727,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4756,8 +4756,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4785,8 +4785,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4814,8 +4814,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4843,8 +4843,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4872,8 +4872,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4896,8 +4896,8 @@
       "descricao": "Treino salvo",
       "roteiro": "resumo-treino-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -4920,8 +4920,8 @@
       "descricao": "Treino salvo",
       "roteiro": "resumo-treino-salvo",
       "dados": "app com adaptadores simulados",
-      "sha": "8366c6a90b",
-      "capturado_em": "2026-12-31T04:46:58",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -6095,8 +6095,8 @@
       "descricao": "Treino registrado, com o próximo dia no aviso",
       "roteiro": "treinos-plano-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:15",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -6116,8 +6116,8 @@
       "descricao": "Treino registrado, com o próximo dia no aviso",
       "roteiro": "treinos-plano-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:15",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -6137,8 +6137,8 @@
       "descricao": "Registrar como feito, sem a execução",
       "roteiro": "treinos-plano-registrar-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:15",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {
@@ -6158,8 +6158,8 @@
       "descricao": "Registrar como feito, sem a execução",
       "roteiro": "treinos-plano-registrar-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "610699a4",
-      "capturado_em": "2026-12-30T18:46:15",
+      "sha": "ded46e0241",
+      "capturado_em": "2026-12-31T09:10:09",
       "origem": "roborazzi"
     },
     {

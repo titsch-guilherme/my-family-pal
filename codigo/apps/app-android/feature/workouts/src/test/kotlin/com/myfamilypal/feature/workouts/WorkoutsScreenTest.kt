@@ -2,6 +2,7 @@ package com.myfamilypal.feature.workouts
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -156,6 +157,13 @@ class WorkoutsScreenTest {
         x.tapLabel("Ações do treino")
         x.sees("Editar treino")
         x.doesNotSee("Registrar como feito")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-007) C06 o leitor de tela le o aviso inteiro antes de Continuar (DIV-2634)`() {
+        world.store.openSession()
+        x.plan()
+        compose.onNode(hasText("Treino em andamento") and hasText("Puxar 1", substring = true)).assertIsDisplayed()
     }
 
     // ------------------------------------------------------------------------------------ RF-SAU-TREINO-003 to -005

@@ -43,6 +43,11 @@ class RfAliCardapio015Test : MenuScreenTest() {
         }
     }
 
+    /** As the gateway answers when only the read of the list fails. */
+    private class WithoutMembers(private val inner: MenuGateway) : MenuGateway by inner {
+        override suspend fun getContext() = inner.getContext().map { it?.copy(members = emptyList()) }
+    }
+
     private fun flexible() = screens(MenuWorld { Sent(it, sent) }.withFlexible())
 
     private fun bar(label: String) = compose.onNode(hasContentDescription(label) and SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
@@ -243,6 +248,20 @@ class RfAliCardapio015Test : MenuScreenTest() {
         s.exists("Arraste para ver o dia mudar.")
         s.click("Salvar")
         assertEquals(emptyList(), sent.toList())
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-015) sem a lista de membros, a pessoa ajusta a própria quantidade e a dos outros não muda (DIV-2583)`() {
+        val s = screens(MenuWorld { WithoutMembers(Sent(it, sent)) }.withFlexible())
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        s.exists("Sábado, seu dia")
+        s.exists("2.094 de 2.200 kcal")
+        s.drag("Arroz branco cru", 70.0)
+        // Who is not in the list still counts in what there is to prepare.
+        s.exists("Preparar 176 g no total: Você 70")
+        s.click("Salvar")
+        assertEquals(listOf(MealChange(lunch, amounts = listOf(AmountChange("guilherme", rice, 70.0)))), sent.toList())
+        assertEquals(1, s.world.navigator.backs)
     }
 
     @Test
