@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/commands/UpdateDiaryEntry.v1.json",
   "title": "UpdateDiaryEntry",
-  "description": "Muda quantidade, medida, refeição ou ingredientes de um registro do diário.",
+  "description": "Muda quantidade, medida, refeição ou ingredientes de um registro do diário; num registro de calorias rápidas, a descrição, as calorias e cada macro.",
   "x-contract": {
     "id": "CMD-UpdateDiaryEntry",
     "service": "nutrition",
@@ -13,14 +13,15 @@
     ],
     "requirements": [
       "RF-ALI-DIARIO-008",
-      "RF-ALI-DIARIO-019"
+      "RF-ALI-DIARIO-019",
+      "RF-ALI-DIARIO-020"
     ]
   },
   "x-assistant": {
     "exposed": true,
     "tool": "update_diary_entry",
     "confirmation": "none",
-    "description": "Muda quantidade, medida, refeição ou ingredientes de um registro do diário."
+    "description": "Muda quantidade, medida, refeição ou ingredientes de um registro do diário; num registro de calorias rápidas, a descrição, as calorias e cada macro."
   },
   "type": "object",
   "additionalProperties": false,
@@ -88,6 +89,51 @@
           "foodId",
           "amount"
         ]
+      }
+    },
+    "quickName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Só em calorias rápidas: a nova descrição, de 1 a 60 caracteres, sem espaços nas pontas. Nulo volta à descrição padrão."
+    },
+    "quick": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Só em calorias rápidas (RN-ALI-DIARIO-023): os valores que mudam. Cada um muda sozinho; o que não vier fica como está, e nada é recalculado.",
+      "properties": {
+        "kcal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000,
+          "description": "Calorias (kcal), inteiras."
+        },
+        "proteinG": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "multipleOf": 0.1,
+          "description": "Proteína, em gramas; 0 deixa o macro sem valor."
+        },
+        "carbsG": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "multipleOf": 0.1,
+          "description": "Carboidrato, em gramas; 0 deixa o macro sem valor."
+        },
+        "fatG": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "multipleOf": 0.1,
+          "description": "Gordura, em gramas; 0 deixa o macro sem valor."
+        }
       }
     }
   },

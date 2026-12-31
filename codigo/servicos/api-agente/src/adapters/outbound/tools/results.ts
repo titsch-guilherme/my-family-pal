@@ -13,6 +13,7 @@ import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { generateWeeklyMenu } from './menu-generation.ts';
 import { setTrainingDefaults } from './training-defaults.ts';
 import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.ts';
+import { macrosOf, type Values } from './portions.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 import { addShoppingItems, setShoppingItemsChecked, updateShoppingItem } from './shopping.ts';
@@ -115,9 +116,12 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
   if (isRefusal(change)) return change;
   const date = String(args.entryDate);
   const meal = mealLabel((args.meal as Meal | undefined) ?? entry.meal, context.locale);
-  const meta = joined(change.portion, meal, dateLabel(date, context));
-  const result = { title: entry.name, meta, link: { destination: 'nutrition.diary', entityId: memberId } };
-  const record = `${textOf('diary.editEntry', context.locale)}: ${joined(entry.name, meal, dayLabel(date, context))}`;
+  // Quick calories: the entry with its new values (RF-ALI-DIARIO-020). The record of actions never says a value.
+  const values = args.quick ? { ...entry.values, ...(args.quick as Partial<Values>) } : undefined;
+  const name = args.quickName === undefined ? entry.name : ((args.quickName as string | null) ?? textOf('addFood.quickCalories', context.locale));
+  const meta = joined(change.portion, values && `${numberLabel(values.kcal, context.locale)} kcal`, values && macrosOf(values, context.locale), meal, dateLabel(date, context));
+  const result = { title: name, meta, link: { destination: 'nutrition.diary', entityId: memberId } };
+  const record = `${textOf('diary.editEntry', context.locale)}: ${joined(name, meal, dayLabel(date, context))}`;
   return { title: 'diary.editEntry', value: lineOf(result), record, ...whose, result };
 };
 
