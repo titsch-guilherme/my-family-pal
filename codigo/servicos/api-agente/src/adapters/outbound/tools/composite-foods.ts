@@ -4,7 +4,7 @@ import { FOOD_TRAITS } from './card-lines.generated.ts';
 import { arrow, ingredientChanges, type Ingredient, type RecipeIngredient } from './foods.ts';
 import { foodAmountLabel, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
 import { NONE, macrosOf, measuredFood, type Values } from './portions.ts';
-import { invalid, isRefusal } from './reads.ts';
+import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import type { DescribeDirect } from './results.ts';
 
 interface AskedComposite {
@@ -27,6 +27,26 @@ interface Composite {
 const AT_ONCE = 10;
 
 const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
+
+/** The measures may be asked by their names, as the searches say them. What the food already uses is not read again: it may be of a food since deleted. */
+const withMeasureIds = async (read: Read, asked: readonly Ingredient[], before: readonly RecipeIngredient[], context: ToolContext): Promise<Ingredient[] | Refusal> => {
+  const saved: Ingredient[] = [];
+  for (let start = 0; start < asked.length; start += AT_ONCE) {
+    const found = await Promise.all(
+      asked.slice(start, start + AT_ONCE).map(async (ingredient) => {
+        const { foodId, measureId, quantity } = ingredient;
+        if (before.some((known) => known.foodId === foodId && known.measureId === measureId)) return ingredient;
+        const measured = await measuredFood(read, { foodId, measureId, quantity }, context);
+        return isRefusal(measured) ? measured : { foodId, ...measured.chosen };
+      }),
+    );
+    for (const each of found) {
+      if (isRefusal(each)) return each;
+      saved.push(each);
+    }
+  }
+  return saved;
+};
 
 const categoryLabel = (id: string, { locale }: ToolContext): string => FOOD_TRAITS.categories[id]?.[locale] ?? id;
 
@@ -72,7 +92,9 @@ export const updateCompositeFood: DescribeDirect = async (args, context, read) =
   const food = await read<Composite>('nutrition', 'GetFood', { foodId: String(args.foodId) });
   const { composition } = food;
   if (!composition) return invalid('This food is not made of other foods: its values are changed with update_food.');
-  const { name = food.name, category, servingName, servings, ingredients } = args as Partial<AskedComposite>;
+  const { name = food.name, category, servingName, servings, ingredients: asked } = args as Partial<AskedComposite>;
+  const ingredients = asked && (await withMeasureIds(read, asked, composition.ingredients, context));
+  if (ingredients && isRefusal(ingredients)) return ingredients;
   const ingredientLines = ingredients ? await ingredientChanges(read, composition.ingredients, ingredients, context) : [];
   if (isRefusal(ingredientLines)) return ingredientLines;
   const servingsNow = composition.servings ?? 1;
@@ -85,5 +107,5 @@ export const updateCompositeFood: DescribeDirect = async (args, context, read) =
   ];
   if (changes.length === 0) return invalid('Nothing changes: it is already like this.');
   const meta = joined(...changes);
-  return { title: 'foods.editFood', value: joined(name, meta), result: { title: name, meta, link: { destination: 'nutrition.food', entityId: food.foodId } } };
+  return { title: 'foods.editFood', value: joined(name, meta), result: { title: name, meta, link: { destination: 'nutrition.food', entityId: food.foodId } }, ...(ingredients && { added: { ingredients } }) };
 };

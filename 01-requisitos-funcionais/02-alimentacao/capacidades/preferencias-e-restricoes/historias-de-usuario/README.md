@@ -134,6 +134,12 @@ Cenário: Trocar a receita sem ler as restrições de alguém
   Quando o usuário escolhe "Strogonoff leve de frango" para o almoço
   Então o app pede confirmação, avisa do leite para "Guilherme" e diz que não leu as restrições de "Lia"
   E pede a confirmação também quando a receita não tem conflito com quem foi lido
+
+Cenário: Trocar sem ler a lista de membros
+  Dado que o app não conseguiu ler a lista de membros da família
+  Quando o usuário escolhe "Sopa de lentilha" para o almoço
+  Então o app pede confirmação e diz "Não foi possível ler as restrições de todos."
+  E "Usar mesmo assim" faz a troca
 ```
 
 **Casos de teste**
@@ -146,6 +152,7 @@ Cenário: Trocar a receita sem ler as restrições de alguém
 | C04 Troca manual de receita | ali | — | — | and, ios, web |
 | C05 Restrições de alguém não lidas na página da refeição | and, ios, web | — | and, ios, web | — |
 | C06 Trocar a receita sem ler as restrições de alguém | and, ios, web | — | and, ios, web | — |
+| C07 Trocar sem ler a lista de membros | and, ios, web | — | and, ios, web | — |
 
 ### RF-ALI-RESTRICAO-005 — Avisos de restrição no alimento, na receita e no diário
 

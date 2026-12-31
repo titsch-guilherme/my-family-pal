@@ -50,7 +50,7 @@ describe('[RF-BKO-ACAO-007] copy of the data of a person', () => {
     expect(await exports.find(EXPORT)).toMatchObject({ ready: [...EXPORT_SERVICES] });
     const file = await exports.link(EXPORT);
     const { body } = objects.get(`${EXPORT}/file.json`)!;
-    expect(JSON.parse(body)).toEqual({ family: { account: 'Guilherme' }, nutrition: { from: 'nutrition' }, health: { from: 'health' }, planner: { from: 'planner' }, agent: { from: 'agent' } });
+    expect(JSON.parse(body)).toEqual({ family: { account: 'Guilherme' }, nutrition: { from: 'nutrition' }, health: { from: 'health' }, planner: { from: 'planner' }, notifications: { from: 'notifications' }, agent: { from: 'agent' } });
     expect(file).toMatchObject({ fileName: `my-family-pal-${EXPORT}.json`, sizeBytes: Buffer.byteLength(body) });
     expect(new URL(file.url).searchParams.get('X-Amz-Expires')).toBe('300');
     expect(await exports.link(EXPORT)).toMatchObject({ sizeBytes: file.sizeBytes });
