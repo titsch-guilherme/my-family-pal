@@ -277,8 +277,8 @@ internal fun changeLines(changes: SessionChanges, workoutName: String): List<Str
         changes.sets.map { stringResource(R.string.health_join_dot, it.exercise, if (it.count == 1) stringResource(R.string.health_count_sets_one, it.count) else stringResource(R.string.health_count_sets, it.count)) } +
         changes.rests.map { stringResource(R.string.health_join_dot, it.exercise, stringResource(R.string.session_rest_chip, clock(it.seconds))) } +
         changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) } +
-        (if (changes.reordered) listOf(stringResource(R.string.summary_change_order)) else emptyList()) +
-        changes.undone.map { stringResource(R.string.summary_change_superset_undone, joinedList(it)) }
+        changes.undone.map { stringResource(R.string.summary_change_superset_undone, joinedList(it)) } +
+        if (changes.reordered) listOf(stringResource(R.string.summary_change_order)) else emptyList()
 
 @Composable
 private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.summary_count_records_one, n) else stringResource(R.string.summary_count_records, n)

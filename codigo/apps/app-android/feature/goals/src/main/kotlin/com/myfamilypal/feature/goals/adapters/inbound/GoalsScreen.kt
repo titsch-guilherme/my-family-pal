@@ -75,6 +75,7 @@ import com.myfamilypal.feature.goals.domain.Metric
 import com.myfamilypal.feature.goals.domain.PerformanceMetric
 import kotlin.math.abs
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import java.text.Normalizer
 import java.util.Locale
 
@@ -106,12 +107,17 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
     }
     LaunchedEffect(Unit) { NoticeForNextScreen.take()?.let { snackbar.showSnackbar(text(it)) } }
     LaunchedEffect(effects) {
+        // Not waited for: a tap on another goal opens it with the notice still on the screen.
+        fun say(message: HealthMessage) {
+            snackbar.currentSnackbarData?.dismiss()
+            launch { snackbar.showSnackbar(text(message)) }
+        }
         effects.collect { effect ->
             when (effect) {
                 is HealthEffect.Navigate -> navigator.navigate(effect.route)
                 is HealthEffect.Replace -> navigator.replace(effect.route)
                 HealthEffect.Back -> navigator.back()
-                is HealthEffect.Snackbar -> snackbar.showSnackbar(text(effect.message))
+                is HealthEffect.Snackbar -> say(effect.message)
             }
         }
     }

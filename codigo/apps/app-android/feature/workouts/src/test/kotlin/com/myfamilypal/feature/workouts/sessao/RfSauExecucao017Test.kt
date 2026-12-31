@@ -156,9 +156,9 @@ class RfSauExecucao017Test {
             sets = listOf(SessionChanges.Sets("Pullover com halter", 5)), undone = listOf(listOf("Rosca direta", "Rosca martelo")), reordered = true,
         )))
         option(UPDATE).assertIsOff()
-        listOf("Prancha entra em “Puxar 1”", "Pullover com halter · 5 séries", "Superset desfeito · Rosca direta e Rosca martelo", "Nova ordem dos exercícios").forEach {
-            compose.onNodeWithText(it, substring = true, useUnmergedTree = true).assertIsDisplayed()
-        }
+        val lines = listOf("Prancha entra em “Puxar 1”", "Pullover com halter · 5 séries", "Superset desfeito · Rosca direta e Rosca martelo", "Nova ordem dos exercícios")
+        // One line for each, in the order of RN-SAU-EXECUCAO-006.
+        compose.onNodeWithText(lines.joinToString("\n"), useUnmergedTree = true).assertIsDisplayed()
     }
 
     @Test

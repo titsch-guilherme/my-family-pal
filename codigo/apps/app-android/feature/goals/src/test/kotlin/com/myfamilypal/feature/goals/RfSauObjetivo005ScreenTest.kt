@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.goals
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.domain.GoalStatus
 import kotlin.test.assertEquals
 import org.junit.Rule
@@ -31,6 +32,18 @@ class RfSauObjetivo005ScreenTest {
         app.tap("Nadar 2 km contínuos")
         app.tap("Concluir objetivo")
         assertEquals(GoalStatus.Completed, app.world.goal("g-swim-2k").status)
+        app.sees("Objetivo concluído.")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-005) C01 Concluir - another goal opens with the notice still on the screen`() {
+        val app = HealthScreens(compose)
+        app.goals()
+        app.tap("Nadar 2 km contínuos")
+        app.tap("Concluir objetivo")
+        app.sees("Objetivo concluído.")
+        app.tap("Chegar a 78 kg")
+        assertEquals("g-weight", (app.navigated.last() as MfpRoute.GoalDetail).goalId)
         app.sees("Objetivo concluído.")
     }
 
