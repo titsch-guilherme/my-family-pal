@@ -135,6 +135,8 @@ describe('HTTP gateway of the tasks', () => {
     ['template-not-found', 404, 'gone'],
     ['template-exists', 409, 'templateExists'],
     ['too-many-templates', 422, 'boxFull'],
+    ['reward-changed', 409, 'costChanged'],
+    ['reward-not-for-member', 422, 'membersChanged'],
   ] as const)('%s is a refusal the form explains', async (code, status, reason) => {
     const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status, correlationId: 'c', method: 'POST', path: '/', problem: { code } } as never)) };
     const gateway = createHttpTasksGateway(http);

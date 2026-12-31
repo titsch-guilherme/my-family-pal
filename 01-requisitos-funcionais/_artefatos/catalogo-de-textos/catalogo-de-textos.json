@@ -38063,6 +38063,13 @@
         "web:tasks"
       ]
     },
+    "rewards.membersChanged": {
+      "en-US": "The members of this reward changed. Check it before you go on.",
+      "pt-BR": "Os membros desta recompensa mudaram. Confira antes de continuar.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.answered": {
       "en-US": "This request has already been answered.",
       "pt-BR": "Este pedido já teve resposta.",

@@ -42,6 +42,7 @@ const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'reward-not-found': 'gone',
   'too-many-rewards': 'tooManyRewards',
   'reward-changed': 'costChanged',
+  'reward-not-for-member': 'membersChanged',
   'insufficient-stars': 'notEnoughStars',
   'already-requested': 'alreadyAsked',
   'request-decided': 'alreadyAnswered',

@@ -35,7 +35,7 @@ interface Once {
   readonly attempt: string;
 }
 
-export type RewardRefusal = 'tooManyRewards' | 'costChanged' | 'notEnoughStars' | 'alreadyAsked' | 'alreadyAnswered';
+export type RewardRefusal = 'tooManyRewards' | 'costChanged' | 'membersChanged' | 'notEnoughStars' | 'alreadyAsked' | 'alreadyAnswered';
 
 /** Why the service refused a change to a task; the adapters translate their own errors to it. */
 export type TaskRefusal = 'gone' | 'changed' | 'dateOutsideCycle' | 'tooMany' | 'templateExists' | 'boxFull' | RewardRefusal;
