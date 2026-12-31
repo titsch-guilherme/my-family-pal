@@ -1,8 +1,8 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "sha": "d2bd1607b",
-  "base": "20b0fdcc1ea94723b3ffb7c8bacb665dd1724e7f",
-  "gerado_em": "2026-12-24T03:38:30",
+  "sha": "6a6b12ee99",
+  "base": "d716eebf99770c8e84b7146e40f393b515d14c58",
+  "gerado_em": "2026-12-31T16:53:15",
   "telas": {
     "AgendasConectadas": {
       "hash": "615b329bcd08e528",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "CaixaTarefas": {
-      "hash": "fab39ee69fcb8e59",
+      "hash": "2b3a9c7604858055",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -70,7 +70,14 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "editar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Calendario": {
       "hash": "5157780514eed2cf",
@@ -209,7 +216,7 @@
       "mudou": {}
     },
     "FormularioTarefa": {
-      "hash": "2a9f279da05da627",
+      "hash": "19c830ea5a349b05",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -240,7 +247,20 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "mais": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "livre": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Habito": {
       "hash": "8778a082059daf36",
@@ -311,7 +331,7 @@
       "mudou": {}
     },
     "QuadroTarefas": {
-      "hash": "97ae5a33d5fdb76e",
+      "hash": "b27c9dccfd5a9000",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -342,7 +362,38 @@
           "estados_diferentes": 12
         }
       },
-      "mudou": {}
+      "mudou": {
+        "acoesUnica": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acoesLivre": [
+          "compact",
+          "large",
+          "medium",
+          "expanded"
+        ],
+        "acoesPega": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluirTudo": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "marcarSemConexao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Recompensas": {
       "hash": "9cc12bc7f6f3f6ca",
@@ -379,15 +430,113 @@
       "mudou": {}
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "CaixaTarefas": {
+      "rfs": [
+        "RF-TAR-MODELO-001",
+        "RF-TAR-MODELO-002",
+        "RF-TAR-MODELO-003"
+      ],
+      "capacidades": [
+        "caixa-de-tarefas"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "FormularioTarefa": {
+      "rfs": [
+        "RF-TAR-MODELO-001",
+        "RF-TAR-MODELO-002",
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-HABITO-003",
+        "RF-TAR-QUADRO-007",
+        "RF-TAR-ROTINA-001",
+        "RF-TAR-ROTINA-003",
+        "RF-TAR-CHORE-001",
+        "RF-TAR-CHORE-004",
+        "RF-TAR-CHORE-005",
+        "RF-TAR-CHORE-006",
+        "RF-TAR-CHORE-007"
+      ],
+      "capacidades": [
+        "caixa-de-tarefas",
+        "estrelas-e-recompensas",
+        "habitos-e-cronometro",
+        "quadro-de-tarefas",
+        "rotinas",
+        "tarefas-domesticas"
+      ],
+      "telas_sem_mudanca": [
+        "Cronometro",
+        "Estrelas",
+        "Habito",
+        "Recompensas"
+      ]
+    },
+    "QuadroTarefas": {
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-LEMBRETE-004",
+        "RF-TAR-QUADRO-001",
+        "RF-TAR-QUADRO-002",
+        "RF-TAR-QUADRO-003",
+        "RF-TAR-QUADRO-004",
+        "RF-TAR-QUADRO-005",
+        "RF-TAR-QUADRO-006",
+        "RF-TAR-QUADRO-007",
+        "RF-TAR-QUADRO-008",
+        "RF-TAR-QUADRO-009",
+        "RF-TAR-QUADRO-010",
+        "RF-TAR-ROTINA-002",
+        "RF-TAR-CHORE-002",
+        "RF-TAR-CHORE-003",
+        "RF-TAR-CHORE-005"
+      ],
+      "capacidades": [
+        "habitos-e-cronometro",
+        "lembretes",
+        "quadro-de-tarefas",
+        "rotinas",
+        "tarefas-domesticas"
+      ],
+      "telas_sem_mudanca": [
+        "Calendario",
+        "Cronometro",
+        "FormularioEvento",
+        "Habito",
+        "Lembretes"
+      ]
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "FormularioTarefa",
+      "detalhe": "`mfp-checkbox` \"Lembrar na hora marcada Só para quem é responsável\": saiu em FormularioTarefa: livre@compact, livre@expanded, livre@large, livre@medium; continua como era em FormularioTarefa: alcance@compact, alcance@expanded, alcance@large, alcance@medium, alcanceRepeticao@compact, alcanceRepeticao@expanded (+42)",
+      "onde": [
+        "FormularioTarefa:alcance@compact",
+        "FormularioTarefa:alcance@expanded",
+        "FormularioTarefa:alcance@large",
+        "FormularioTarefa:alcance@medium",
+        "FormularioTarefa:alcanceRepeticao@compact",
+        "FormularioTarefa:alcanceRepeticao@expanded",
+        "FormularioTarefa:alcanceRepeticao@large",
+        "FormularioTarefa:alcanceRepeticao@medium",
+        "FormularioTarefa:cadaUm@compact",
+        "FormularioTarefa:cadaUm@expanded",
+        "FormularioTarefa:cadaUm@large",
+        "FormularioTarefa:cadaUm@medium"
+      ],
+      "ocorrencias": 48,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 11,
     "celulas": 708,
-    "telas_mudadas": 0,
+    "telas_mudadas": 3,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 1,
     "aceitos": 0
   }
 }
