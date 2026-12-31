@@ -44,6 +44,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import com.myfamilypal.feature.goals.R
@@ -285,7 +286,7 @@ private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel
         onValueChange = { d -> vm.update { it.copy(date = d) } },
         error = form.date?.takeIf { it.isAfter(s.today) }?.let { stringResource(R.string.progress_error_future_date) },
         dismissLabel = stringResource(R.string.common_cancel),
-        modifier = Modifier.then(if (windowWidth() >= 600) Modifier.fillMaxWidth(0.5f) else Modifier),
+        modifier = Modifier.then(if (windowWidth() >= 600 && !mfpOneColumn()) Modifier.fillMaxWidth(0.5f) else Modifier),
         today = s.today,
         todayLabel = stringResource(R.string.goals_date_today),
         yesterdayLabel = stringResource(R.string.goals_date_yesterday),
@@ -298,7 +299,7 @@ private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel
 /** Fields with the unit and how to measure, in 2 columns from 600 dp (.sx-fields). */
 @Composable
 private fun MeasureFields(ids: List<String>, form: AssessmentForm, errors: Map<String, String>, vm: AssessmentViewModel) {
-    val columns = if (windowWidth() >= 600) 2 else 1
+    val columns = if (windowWidth() >= 600 && !mfpOneColumn()) 2 else 1
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         ids.chunked(columns).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {

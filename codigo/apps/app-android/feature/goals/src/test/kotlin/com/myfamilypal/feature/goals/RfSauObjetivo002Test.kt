@@ -177,4 +177,55 @@ class RfSauObjetivo002Test {
         assertEquals(before, w.state.entries.toList())
         assertEquals(81.4, before.single { it.id == w.goal(other).initialEntryId }.value)
     }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C07 Voltar um passo guarda a medida, a partida e o alvo`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(World().useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.startCreate()
+        vm.updateCreate { it.copy(type = GoalType.BodyMeasure) }
+        vm.next()
+        vm.updateCreate { it.copy(measureId = "circumference-waist") }
+        vm.next()
+        assertTrue(vm.create.value!!.initial.isNotEmpty(), "sugere o último registro")
+        vm.updateCreate { it.copy(initial = "99", target = "86") }
+        vm.back()
+        assertEquals(2 to "circumference-waist", vm.create.value!!.run { step to measureId })
+        vm.next()
+        assertEquals("99" to "86", vm.create.value!!.run { initial to target }, "o que a pessoa digitou, e não a sugestão")
+        repeat(2) { vm.back() }
+        assertEquals(1, vm.create.value!!.step)
+        vm.back()
+        assertNull(vm.create.value, "só sai no primeiro passo")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C07 Voltar dos valores do peso vai direto ao tipo`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(World().useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.startCreate()
+        vm.next()
+        assertEquals(3, vm.create.value!!.step)
+        vm.back()
+        assertEquals(1, vm.create.value!!.step)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C08 Trocar a medida apaga a partida e o alvo`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(World().useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.startCreate()
+        vm.updateCreate { it.copy(type = GoalType.Performance) }
+        vm.next()
+        vm.updateCreate { it.copy(performanceName = "Correr", performanceUnit = "min") }
+        vm.next()
+        vm.updateCreate { it.copy(initial = "36", target = "28") }
+        vm.back()
+        vm.updateCreate { it.copy(performanceName = "Correr na rua") }
+        vm.next()
+        assertEquals("" to "", vm.create.value!!.run { initial to target })
+    }
 }

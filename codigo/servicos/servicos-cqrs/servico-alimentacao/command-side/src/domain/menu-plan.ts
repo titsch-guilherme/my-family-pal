@@ -4,7 +4,9 @@
 import { DomainError } from '@mfp/service-kit/errors';
 import { addDays, isDate } from './dates.ts';
 import { MEALS, restrictionWarnings, type Meal } from './diary.ts';
-import { KCAL_PER_GRAM, eatenOf, metDistance } from './flexible.ts';
+import type { Locale } from './food.ts';
+import { KCAL_PER_GRAM, metDistance } from './flexible.ts';
+import { eatenInMeal } from './menu-items.ts';
 import {
   LATE_SNACK,
   MEAL_SHARE,
@@ -13,28 +15,45 @@ import {
   SERVING_MIN,
   coverageOf,
   dailyTotal,
+  dishesIn,
   effectiveKcal,
   eligible,
   fitDays,
+  mealWith,
   mondayOf,
   planMeals,
-  servingsFor,
-  snapshotOf,
   type Coverage,
   type Dish,
+  type MealDish,
   type MenuMeal,
   type MenuMember,
 } from './menu.ts';
 
-/** What the family decided for one meal: a dish, or `null` for "Não planejar". */
+/** A food or recipe picked for a meal, with its quantity in one serving of the plate (RN-ALI-CARDAPIO-026 a). */
+export interface PickedItem {
+  readonly itemKind: 'food' | 'recipe';
+  readonly itemId: string;
+  /** Only in a food; without it, the food's default measure. */
+  readonly measureId?: string | undefined;
+  /** Of the measure; servings, in a recipe. */
+  readonly quantity: number;
+}
+
+/** What the family decided for one meal: a dish, several items, or `recipeId: null` for "Não planejar". */
 export interface MealChoice {
   readonly date: string;
   readonly meal: Meal;
-  readonly recipeId: string | null;
+  readonly recipeId?: string | null | undefined;
+  readonly items?: ReadonlyArray<PickedItem> | undefined;
 }
 
 /** The choices with their dishes, by `slotKey`; `null` is a meal nobody plans. */
-export type ChosenDishes = ReadonlyMap<string, Dish | null>;
+export type ChosenDishes = ReadonlyMap<string, MealDish | null>;
+
+/** The dish of a picked item; nothing when it left the catalog. */
+export type FindItem = (item: PickedItem) => Dish | undefined;
+
+const notPlanned = (c: MealChoice): boolean => !c.items && c.recipeId === null;
 
 export const slotKey = (date: string, meal: Meal): string => `${date}|${meal}`;
 
@@ -51,25 +70,41 @@ const fail = (code: string, message: string, status = 422): never => {
 
 /** The late-night snack is planned when it was asked for, or when someone chose a dish for it (RN-ALI-CARDAPIO-003). */
 export const plansLateSnack = (asked: boolean | undefined, choices: ReadonlyArray<MealChoice>, otherwise = false): boolean =>
-  asked ?? (choices.some((c) => c.meal === LATE_SNACK && c.recipeId !== null) || otherwise);
+  asked ?? (choices.some((c) => c.meal === LATE_SNACK && !notPlanned(c)) || otherwise);
 
 /**
- * The dish of each choice. A dish with a dietary restriction or made for another meal is accepted: the app warned and the
- * person decided. `missing` receives the choices whose dish left the catalog; without it, that is an error.
+ * The dishes of each choice. A dish with a dietary restriction or made for another meal is accepted: the app warned and the
+ * person decided. `missing` receives the choices with something that left the catalog, and what is left of the meal stays;
+ * without it, that is an error.
  */
-export function chosenDishes(choices: ReadonlyArray<MealChoice>, dishes: ReadonlyArray<Dish>, weekStart: string, missing?: (choice: MealChoice) => void): ChosenDishes {
+export function chosenDishes(
+  choices: ReadonlyArray<MealChoice>,
+  dishes: ReadonlyArray<Dish>,
+  weekStart: string,
+  { findItem, missing, locale }: { readonly findItem?: FindItem | undefined; readonly missing?: (choice: MealChoice, itemIds: ReadonlyArray<string>) => void; readonly locale?: Locale | undefined } = {},
+): ChosenDishes {
   const byId = new Map(dishes.map((d) => [d.recipeId, d]));
-  const chosen = new Map<string, Dish | null>();
+  const chosen = new Map<string, MealDish | null>();
+  const usable = (dish: Dish) => (dish.ingredients.length === 0 || dish.servings < 1 ? fail('recipe-not-eligible', 'The recipe has no ingredient or serving.') : dish);
+  const gone = (choice: MealChoice, itemIds: ReadonlyArray<string>) => (missing ? missing(choice, itemIds) : fail('recipe-not-found', 'Recipe or food not found in the family.', 404));
   for (const choice of choices) {
-    const { date, meal, recipeId } = choice;
+    const { date, meal, recipeId, items } = choice;
     if (!isDate(date) || date < weekStart || date > addDays(weekStart, 6)) fail('date-outside-week', 'The date is not in this menu week.');
     const key = slotKey(date, meal);
     if (chosen.has(key)) fail('repeated-choice', 'Each meal has one choice.');
-    const dish = recipeId === null ? null : byId.get(recipeId);
-    if (dish && (dish.ingredients.length === 0 || dish.servings < 1)) fail('recipe-not-eligible', 'The recipe has no ingredient or serving.');
-    if (dish !== undefined) chosen.set(key, dish);
-    else if (missing) missing(choice);
-    else fail('recipe-not-found', 'Recipe not found in the family.', 404);
+    if (items) {
+      const found = items.map((item) => ({ item, dish: findItem?.(item) }));
+      const plate = found.flatMap(({ item, dish }) => (dish ? [{ dish: usable(dish), quantity: item.quantity, measureId: item.measureId }] : []));
+      const left = found.filter(({ dish }) => !dish).map(({ item }) => item.itemId);
+      if (left.length > 0) gone(choice, left);
+      if (plate.length > 0) chosen.set(key, { plate, locale });
+      else if (left.length === 0) fail('item-required', 'Choose at least one item for this meal.');
+      continue;
+    }
+    if (recipeId === undefined) fail('choice-without-dish', 'Each choice has a dish, items or `null`.');
+    const dish = recipeId === null ? null : byId.get(recipeId!);
+    if (dish !== undefined) chosen.set(key, dish && usable(dish));
+    else gone(choice, [recipeId!]);
   }
   return chosen;
 }
@@ -93,8 +128,15 @@ export function completeWeek(input: {
     .filter((date) => date < from)
     .flatMap((date) => MEALS.map((meal) => [slotKey(date, meal), null] as const));
   const { meals } = planMeals({ weekStart, recipes: input.dishes, members: input.members, includeLateSnack, plan: { chosen: new Map([...over, ...chosen]), missing: 'complete' } });
-  const skipped = input.choices.filter((c) => c.recipeId === null && c.date >= from);
-  return [...skipped, ...meals.filter((m) => m.date >= from).map(({ date, meal, recipe }) => ({ date, meal, recipeId: recipe.recipeId }))].sort(
+  const decided = input.choices.flatMap((c): MealChoice[] => {
+    if (c.date < from || !(c.items || notPlanned(c))) return [];
+    const dishes = c.items && chosen.get(slotKey(c.date, c.meal));
+    if (!c.items) return [c];
+    // What left the catalog leaves the choice too.
+    return dishes ? [{ ...c, items: c.items.filter((i) => dishesIn(dishes).some((dish) => dish.recipeId === i.itemId)) }] : [];
+  });
+  const other = meals.filter((m) => m.date >= from && !m.items);
+  return [...decided, ...other.map(({ date, meal, recipe }) => ({ date, meal, recipeId: recipe.recipeId }))].sort(
     (a, b) => a.date.localeCompare(b.date) || MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal),
   );
 }
@@ -141,10 +183,7 @@ export function previewDay(input: {
   const shares = MEAL_SHARE[includeLateSnack ? 'withLateNightSnack' : 'withoutLateNightSnack'];
   const weekStart = mondayOf(date);
 
-  const planned = (meal: Meal, dish: Dish): MenuMeal => {
-    const recipe = snapshotOf(dish);
-    return { date, meal, recipe, servings: servingsFor(members, recipe, meal, includeLateSnack) };
-  };
+  const planned = (meal: Meal, choice: MealDish): MenuMeal => mealWith({ date, meal }, choice, members, includeLateSnack);
   const partOf = (meals: ReadonlyArray<Meal>) => meals.reduce((sum, meal) => sum + shares[meal], 0) / 100;
   const fitted = (meals: ReadonlyArray<MenuMeal>, decided: ReadonlyArray<Meal>) => {
     const part = partOf(decided);
@@ -168,7 +207,7 @@ export function previewDay(input: {
       const needs = scaled.flatMap((m) => {
         const target = key === 'kcal' ? effectiveKcal(m.targets) : m.targets?.[key];
         if (target === null || target === undefined) return [];
-        const eaten = others.reduce((sum, { recipe, servings }) => sum + eatenOf(recipe, servings.find((s) => s.memberId === m.memberId)!)[key], dailyTotal(m, key));
+        const eaten = others.reduce((sum, planned) => sum + eatenInMeal(planned, m.memberId)[key], dailyTotal(m, key));
         return [Math.max(0, target - eaten)];
       });
       return needs.length > 0 ? needs.reduce((a, b) => a + b, 0) / needs.length : null;
@@ -179,7 +218,7 @@ export function previewDay(input: {
 
   const suggest = (meal: Meal): Dish[] => {
     const uses = new Map<string, number>();
-    for (const [key, dish] of chosen) if (dish && key !== slotKey(date, meal)) uses.set(dish.recipeId, (uses.get(dish.recipeId) ?? 0) + 1);
+    for (const [key, choice] of chosen) if (choice && key !== slotKey(date, meal)) for (const { recipeId } of dishesIn(choice)) uses.set(recipeId, (uses.get(recipeId) ?? 0) + 1);
     const others = own.filter((m) => m.meal !== meal);
     const open = [...new Set([...decided, meal])];
     const missing = stillMissing(others, open);

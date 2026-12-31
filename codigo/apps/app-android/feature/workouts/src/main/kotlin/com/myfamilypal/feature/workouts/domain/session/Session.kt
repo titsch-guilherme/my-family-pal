@@ -54,6 +54,8 @@ data class SessionExercise(
     val placeId: String? = null,
     /** The exercise of the workout this one replaces today (`replacesExerciseId` of the service, DIV-166); null for one not swapped. */
     val swappedFromId: String? = null,
+    /** How many sets the workout has in this place, for one swapped today, whose own item has another list; null while it was not, and in a draft of before. */
+    val workoutSets: Int? = null,
 ) {
     /** The place in the workout: shared by an exercise swapped with sets done and the one that took over. */
     val place: String get() = placeId ?: item.id
@@ -137,6 +139,8 @@ data class WorkoutSession(
     val regrouped: Boolean = false,
     /** The [Workout.version] the exercises were copied from; null in a free workout, and in a draft or service of before (DIV-2349). */
     val workoutVersion: Int? = null,
+    /** The supersets before the session changed them (made, undone or cut by an exercise added), as places; null while none was, and in a draft of before. */
+    val supersetsBefore: List<List<String>>? = null,
 ) {
     val paused: Boolean get() = pausedAt != null
     /** Nothing left to log: the summary is the next page (RF-SAU-EXECUCAO-007 C01). */
@@ -319,8 +323,10 @@ object SessionRules {
         if (copied.toSet() != now.keys || copied.size != workout.size) return s
         val groups = s.exercises.map { e -> if (e.origin == SessionOrigin.Added) null else now.getValue(e.place).supersetGroup }
         val next = runs(groups)
-        if (next == s.exercises.map { it.item.supersetGroup }) return s
-        return s.copy(exercises = s.exercises.mapIndexed { i, e -> e.copy(item = e.item.copy(supersetGroup = next[i])) })
+        // What an exercise added today cut is compared with the workout as it is now.
+        val before = s.supersetsBefore?.let { workout.filter { it.supersetGroup != null }.groupBy { it.supersetGroup }.values.map { of -> of.map { it.id } }.filter { it.size > 1 } }
+        if (next == s.exercises.map { it.item.supersetGroup } && before == s.supersetsBefore) return s
+        return s.copy(supersetsBefore = before, exercises = s.exercises.mapIndexed { i, e -> e.copy(item = e.item.copy(supersetGroup = next[i])) })
     }
 
     /** Logs the set whose clock ran, with the time it held; [at] is when it ended (RN-SAU-EXECUCAO-017). */
@@ -390,6 +396,7 @@ object SessionRules {
         fun start(i: Int) = fresh.sets.getOrNull(i) ?: fresh.sets.lastOrNull() ?: SessionSet()
         val new = fresh.copy(
             setsChanged = old.setsChanged, restChanged = old.restChanged, placeId = old.placeId, swappedFromId = workoutId,
+            workoutSets = old.workoutSets ?: old.item.sets.size.takeIf { old.origin == SessionOrigin.Planned },
         )
         // With a stopwatch the exercise is one set.
         fun count(sets: Int) = if (old.timed != fresh.timed && fresh.item.timer == TimerMode.Stopwatch) 1 else sets
@@ -476,7 +483,8 @@ object SessionRules {
         val placed = s.exercises.toMutableList().also { it.add(at, added) }
         val groups = runs(placed.map { it.item.supersetGroup })
         val list = placed.mapIndexed { i, e -> if (e.item.supersetGroup == groups[i]) e else e.copy(item = e.item.copy(supersetGroup = groups[i])) }
-        return s.copy(exercises = list, current = at, rest = s.rest?.after(at), restDone = s.restDone?.after(at), timer = s.timer?.after(at), lastActivityAt = now)
+        // In the middle of a superset it takes it apart.
+        return s.copy(exercises = list, current = at, rest = s.rest?.after(at), restDone = s.restDone?.after(at), timer = s.timer?.after(at), supersetsBefore = keptSupersets(s), lastActivityAt = now)
     }
 
     /**
@@ -519,9 +527,12 @@ object SessionRules {
         return if (block.size < 2) s else regroup(s, now) { i, g -> if (i in block) null else g }
     }
 
+    /** The supersets of the workout, for a session about to change them. One regrouped by an older build did not keep them. */
+    private fun keptSupersets(s: WorkoutSession): List<List<String>>? = s.supersetsBefore ?: if (s.regrouped) null else supersetPlaces(s)
+
     private fun regroup(s: WorkoutSession, now: Instant, group: (Int, Int?) -> Int?): WorkoutSession = s.copy(
         exercises = s.exercises.mapIndexed { i, e -> e.copy(item = e.item.copy(supersetGroup = group(i, e.item.supersetGroup))) },
-        regrouped = true, lastActivityAt = now,
+        regrouped = true, supersetsBefore = keptSupersets(s), lastActivityAt = now,
     )
 
     /** "Pular exercício": the segment shows as skipped and the session goes to the next one (RN-SAU-EXECUCAO-005 C04). */
@@ -641,6 +652,11 @@ object SessionRules {
         var to = exercise
         while (to < s.exercises.lastIndex && s.exercises[to + 1].item.supersetGroup == group) to++
         return (from..to).toList()
+    }
+
+    /** The places of each superset, in order: an exercise swapped with sets done and the one that took over are one place. */
+    fun supersetPlaces(s: WorkoutSession): List<List<String>> = s.exercises.indices.mapNotNull { i ->
+        blockOf(s, i).takeIf { it.first() == i }?.map { s.exercises[it].place }?.distinct()?.takeIf { it.size > 1 }
     }
 
     /** The next set to do: the next exercise of the round in a superset, else the same exercise, else the next one. */

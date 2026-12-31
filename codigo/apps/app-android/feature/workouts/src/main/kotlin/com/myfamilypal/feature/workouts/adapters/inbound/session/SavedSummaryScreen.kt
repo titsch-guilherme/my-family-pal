@@ -33,6 +33,7 @@ import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -81,7 +82,7 @@ private fun SavedSummaryContent(ui: SavedSummaryUi, vm: SavedSummaryViewModel, o
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         SummaryTopBar(ui.session.workoutName.orEmpty(), ui.date, stringResource(R.string.common_back), onBack, margin, Modifier.align(Alignment.CenterHorizontally))
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-            val wide = maxWidth >= 840.dp
+            val wide = maxWidth >= 840.dp && !mfpOneColumn()
             Column(
                 Modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
