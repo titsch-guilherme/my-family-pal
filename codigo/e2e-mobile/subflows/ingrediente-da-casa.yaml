@@ -3,13 +3,7 @@ name: "adicionar à receita um alimento da família"
 ---
 # Do formulário da receita. O nome digitado é o do próprio alimento: o resultado é o segundo texto igual da tela.
 # env: ALIMENTO (o nome) e GRAMAS.
-- scrollUntilVisible:
-    element: "Adicionar ingrediente"
-    direction: DOWN
-- tapOn: "Adicionar ingrediente"
-- extendedWaitUntil:
-    visible: "Escolha o ingrediente"
-    timeout: 15000
+- runFlow: abrir-escolha-do-ingrediente.yaml
 - tapOn: "Buscar alimento"
 - inputText: ${ALIMENTO}
 - runFlow: fechar-teclado.yaml
