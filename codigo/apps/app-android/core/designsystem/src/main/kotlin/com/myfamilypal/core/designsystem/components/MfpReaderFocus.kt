@@ -78,8 +78,9 @@ class MfpReaderFocus internal constructor(private val view: View) {
 
     private fun controls() = (view as? RootForTest)?.semanticsOwner?.getAllSemanticsNodes(mergingEnabled = false).orEmpty()
 
-    private fun first(): Int? = controls().filter { SemanticsActions.OnClick in it.config && it.size.toSize() != Size.Zero }
-        .minWithOrNull(compareBy({ it.positionOnScreen.y }, { it.positionOnScreen.x }))?.id
+    /** Only what is in sight counts: a control rolled behind the header is above it. */
+    private fun first(): Int? = controls().filter { SemanticsActions.OnClick in it.config && !it.boundsInWindow.isEmpty }
+        .minWithOrNull(compareBy({ it.boundsInWindow.top }, { it.boundsInWindow.left }))?.id
 
     /** Whether a [control] of another moment is still on the screen. */
     fun shown(control: Int): Boolean = view.accessibilityNodeProvider?.createAccessibilityNodeInfo(control) != null
@@ -154,13 +155,16 @@ internal fun Modifier.takesReaderFocus(turn: Any = Unit): Modifier {
         val start = reader.control()
         requester.requestFocus()
         var left = false
-        repeat(READER_RETRIES) {
+        var last = start
+        repeat(READER_RETRIES) { round ->
             repeat(READER_CHECKS) {
                 delay(READER_CHECK_MILLIS)
                 if (reader.here()) return@LaunchedEffect
                 val at = reader.control()
                 if (at != start) left = true
-                if (at != null && left && !reader.jumped(at)) return@LaunchedEffect
+                // TalkBack jumps soon after its place is gone: who gets to the first control later went there.
+                if (at != null && left && (!reader.jumped(at) || round > 0 && at != last)) return@LaunchedEffect
+                last = at
             }
             if (!held[0]) return@LaunchedEffect
             // The reader only hears of a focus that changes: it leaves for as long as that takes to be sent.

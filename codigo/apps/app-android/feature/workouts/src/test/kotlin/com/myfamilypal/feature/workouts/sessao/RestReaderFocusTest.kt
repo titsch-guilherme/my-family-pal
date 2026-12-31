@@ -390,7 +390,7 @@ class RestReaderFocusTest {
         compose.onNodeWithText("Pular descanso").assertIsFocused()
     }
 
-    /** DIV-2650: as the keyboard closes TalkBack itself leaves the control, for the field or for the first one of the screen. */
+    /** DIV-2650: as the keyboard closes TalkBack itself leaves the control for the field, which goes away. */
     @Test
     fun `(RF-SAU-EXECUCAO-004) O leitor de tela que o TalkBack tirou do controle escolhido volta a ele com a pagina rolada`() {
         harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
@@ -400,7 +400,7 @@ class RestReaderFocusTest {
         }
         val name = { compose.onNodeWithText("Pullover com halter").fetchSemanticsNode().positionInRoot.y }
         val top = name()
-        listOf("Mais ações do exercício" to false, "Trocar" to true).forEachIndexed { i, (control, toTheFirst) ->
+        listOf("Mais ações do exercício", "Trocar").forEachIndexed { i, control ->
             compose.mainClock.autoAdvance = true
             if (i > 0) compose.onNodeWithText("Pular descanso").performClick()
             val load = compose.onNodeWithContentDescription("Carga da série ${i + 1}", substring = true)
@@ -426,7 +426,6 @@ class RestReaderFocusTest {
             }
             compose.mainClock.advanceTimeBy(300)
             assertEquals(i + 1, done())
-            if (toTheFirst) readerTo(compose.onNodeWithContentDescription("Sair da execução", substring = true))
             repeat(25) {
                 compose.mainClock.advanceTimeBy(100)
                 compose.onAllNodes(isFocused()).assertCountEquals(0)
@@ -479,6 +478,73 @@ class RestReaderFocusTest {
             compose.mainClock.advanceTimeBy(100)
             assertTrue(held(), "e não o pede de novo")
         }
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w411dp-h640dp-420dpi")
+    fun `(RF-SAU-EXECUCAO-004) Salto para o primeiro controle a vista com a pagina bem rolada nao fica la`() {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.imePadding()) { WorkoutSessionScreen(harness.vm) } }
+        }
+        val load = compose.onNodeWithContentDescription("Carga da série 1", substring = true)
+        load.performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        load.performTextReplacement("118")
+        val name = compose.onNodeWithText("Pullover com halter")
+        name.performTouchInput { swipeUp(startY = 0f, endY = -500f) }
+        compose.mainClock.advanceTimeBy(300)
+        assertTrue(name.fetchSemanticsNode().positionOnScreen.y < compose.onNodeWithContentDescription("Sair da execução", substring = true).fetchSemanticsNode().positionOnScreen.y, "o nome está atrás do cabeçalho")
+        compose.mainClock.autoAdvance = false
+        // The reader was on a key: TalkBack has no place to go back to.
+        compose.runOnUiThread { SimulatedKeyboard.show(0) }
+        compose.mainClock.advanceTimeBy(50)
+        readerTo(compose.onNodeWithContentDescription("Sair da execução", substring = true))
+        // It lets the focus go and asks for it again, which it does only while the reader is where TalkBack jumps to.
+        val held = (1..15).map { compose.mainClock.advanceTimeBy(100); compose.onAllNodes(isFocused()).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(1, done())
+        assertTrue(false in held.dropWhile { !it }, "o botão principal pede o foco de novo")
+        compose.onNodeWithText("Pular descanso").assertIsFocused()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Quem vai de proposito a Sair da execucao depois de fechar o teclado fica la`() {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        val load = compose.onNodeWithContentDescription("Carga da série 1", substring = true)
+        load.performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        load.performTextReplacement("118")
+        readerTo(compose.onNodeWithContentDescription("Trocar"))
+        compose.mainClock.advanceTimeBy(300)
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { SimulatedKeyboard.show(0) }
+        compose.mainClock.advanceTimeBy(700)
+        assertEquals(1, done())
+        val exit = compose.onNodeWithContentDescription("Sair da execução", substring = true)
+        val id = exit.fetchSemanticsNode().id
+        readerTo(exit)
+        repeat(20) {
+            compose.mainClock.advanceTimeBy(100)
+            assertTrue(compose.runOnUiThread { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.isAccessibilityFocused })
+            compose.onAllNodes(isFocused()).assertCountEquals(0)
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Fechar o teclado sem mudar nada com o leitor de tela em Pular leva ao botao principal`() {
+        logWithTheKeyboard { keyboard(0) }
+        compose.onNodeWithContentDescription("Carga da série 2", substring = true).performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        readerTo(compose.onNodeWithContentDescription("Pular descanso"))
+        keyboard(0)
+        settled()
+        assertEquals(1, done())
+        compose.onNodeWithText("Pular descanso").assertIsFocused()
     }
 
     private fun settled() {

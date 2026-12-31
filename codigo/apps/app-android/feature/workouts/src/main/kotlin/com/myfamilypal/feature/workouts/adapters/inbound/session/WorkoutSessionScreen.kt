@@ -287,7 +287,6 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         // reader somewhere, nothing here moves it.
         val setsDone = s.exercises.sumOf { it.doneSets }
         var closed by remember { mutableStateOf<KeyboardClosed?>(null) }
-        val setsNow by rememberUpdatedState(setsDone)
         // A sheet or a warning over the screen has the screen reader: a turn not given yet is dropped, one given stays for after it.
         val covered by rememberUpdatedState(ui.overlay != null)
         val footer = rememberMfpReaderFocus()
@@ -314,27 +313,27 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         }
         LaunchedEffect(closed) {
             val now = closed ?: return@LaunchedEffect
-            delay(KEYBOARD_SETTLE_MILLIS)
-            repeat(((KEYBOARD_LOG_MILLIS - KEYBOARD_SETTLE_MILLIS) / KEYBOARD_LOOK_MILLIS).toInt() + 1) {
+            var nowhere = false
+            repeat((KEYBOARD_LOG_MILLIS / KEYBOARD_LOOK_MILLIS).toInt()) { look ->
+                delay(KEYBOARD_LOOK_MILLIS)
                 if (now.takes) return@LaunchedEffect
                 val at = footer.control()
-                if (covered || !footer.on || at != now.control && !waits(now)) {
+                // From a key or the field TalkBack goes anywhere by itself. From a control that stays it cannot be told from
+                // the person at the first control of the screen, unless the reader was just nowhere: nothing then moves it.
+                val gone = now.control == null || !footer.shown(now.control)
+                val byItself = at == null || at == now.field || footer.jumped(at) && (gone || nowhere)
+                if (covered || !footer.on || at != now.control && !byItself) {
                     closed = null
                     return@LaunchedEffect
                 }
-                if (now.control == null || setsNow > now.sets && !footer.shown(now.control)) {
-                    now.takes = true
-                    return@LaunchedEffect
-                }
-                if (at != now.control && footer.shown(now.control)) {
-                    // Twice is enough for TalkBack to have settled.
-                    if (now.returns-- == 0) {
-                        closed = null
+                if (gone) {
+                    // The set that the keyboard logs may take a moment, and has its own turn above.
+                    if (now.control != null || (look + 1) * KEYBOARD_LOOK_MILLIS >= KEYBOARD_SETTLE_MILLIS) {
+                        now.takes = true
                         return@LaunchedEffect
                     }
-                    footer.giveBack(now.control)
-                }
-                delay(KEYBOARD_LOOK_MILLIS)
+                } else if (at != now.control) footer.giveBack(now.control)
+                nowhere = at == null || at == now.field
             }
             closed = null
         }
@@ -801,7 +800,6 @@ private class BeforeClosing {
 private class KeyboardClosed(val sets: Int, val control: Int?, val field: Int?) {
     /** The main action takes the screen reader: what it was on went away, or it was where the typing was. */
     var takes by mutableStateOf(false)
-    var returns = 2
 }
 
 /** "14 kg × 12" of the set after the rest ("6" for reps only, "30 s" of a time). */
