@@ -232,6 +232,7 @@ for (const [width, height, font] of [[360, 640, 2], [640, 360, 2], [180, 320, 1]
   await page.getByRole('button', { name: 'Registrar 3 itens' }).click();
   const dialog = page.locator('.mfp-dialog');
   await dialog.waitFor();
+  const started = await page.evaluate(() => document.activeElement.textContent);
   if (font === 2) await doubleFont(page, '.mfp-dialog, .mfp-dialog *');
   await page.waitForTimeout(100);
   await picture(page, `dialog-${width}x${height}-${font}`);
@@ -245,6 +246,89 @@ for (const [width, height, font] of [[360, 640, 2], [640, 360, 2], [180, 320, 1]
   const ok = whole.top >= 0 && whole.bottom <= height && buttons.length === 2 && buttons.every((b) => b.top >= 0 && b.bottom <= height) && top.title.top >= 0 && bottom.body.bottom <= bottom.actions.top;
   check(`Dialog on ${width} x ${height}, text at ${font * 100}%: the actions are in view and all the text is in reach`, ok, { whole, buttons, top, bottom });
   await picture(page, `dialog-${width}x${height}-${font}-end`);
+  // By the keyboard alone: the list of items, which scrolls inside the dialog, is one stop before "Cancelar".
+  await dialog.getByRole('button', { name: 'Cancelar' }).focus();
+  await page.keyboard.press('Shift+Tab');
+  const list = dialog.getByRole('list');
+  const focused = await list.evaluate((el) => el === document.activeElement);
+  for (let i = 0; i < 20; i += 1) {
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(40);
+  }
+  await page.waitForTimeout(300);
+  const hidden = await list.evaluate((el) => Math.round(el.scrollHeight - el.clientHeight - el.scrollTop));
+  const [end, row] = [await box(list), await box(dialog.locator('.mfp-dialog__actions'))];
+  check(`Dialog on ${width} x ${height}, text at ${font * 100}%: the keyboard alone reaches the end of the list`, started === 'Cancelar' && focused && hidden <= 1 && end.bottom <= row.top, { started, focused, hidden, end, row });
+  await picture(page, `dialog-${width}x${height}-${font}-list`);
+  await page.context().close();
+}
+
+// --- A question with a field (the password that confirms deleting the account): in focus, it stays above the actions,
+// also with the on-screen keyboard open (review of PR 1068).
+for (const [width, height, font, keyboard] of [[360, 640, 2, 0], [360, 640, 2, 300], [640, 360, 1, 0], [360, 640, 1, 300]]) {
+  const page = await open('family/members/m-marina1?session=with-password', { width, height });
+  const press = async (name) => {
+    await page.getByText(name, { exact: true }).last().click();
+    await page.waitForTimeout(500);
+  };
+  await press('Tornar administrador');
+  await press('Tornar administrador');
+  await page.getByRole('button', { name: 'Voltar para Família' }).or(page.getByRole('link', { name: 'Voltar para Família' })).first().click();
+  await page.waitForTimeout(500);
+  await page.getByText('Guilherme (você)').last().click();
+  await page.waitForTimeout(500);
+  // The service asks for the password again when the sign-in is not recent.
+  await page.evaluate(() => sessionStorage.setItem('mfp.dev-fake.old-sign-in', '1'));
+  await press('Excluir conta');
+  await press('Excluir minha conta');
+  const dialog = page.locator('.mfp-dialog');
+  await dialog.locator('input').waitFor();
+  if (font === 2) await doubleFont(page, '.mfp-dialog, .mfp-dialog *');
+  await page.evaluate(() => document.activeElement.blur());
+  await dialog.evaluate((el) => (el.scrollTop = 0));
+  await page.waitForTimeout(100);
+  if (keyboard) await type(page, dialog.locator('input'), keyboard);
+  else await dialog.locator('input').focus();
+  await page.waitForTimeout(300);
+  const visible = height - keyboard;
+  const [whole, field, actions] = [await box(dialog), await box(dialog.locator('input')), await box(dialog.locator('.mfp-dialog__actions'))];
+  const flows = await dialog.evaluate((el) => el.hasAttribute('data-actions-flow'));
+  check(`Dialog with a field on ${width} x ${height}, text at ${font * 100}%, ${visible} px left: the field in focus is not covered`, whole.top >= 0 && whole.bottom <= visible && field.top >= whole.top && field.bottom <= Math.min(actions.top, visible), { whole, field, actions, flows });
+  await picture(page, `dialog-field-${width}x${height}-${font}-${keyboard}`);
+  const seen = [];
+  for (const button of await dialog.locator('.mfp-dialog__actions button').all()) {
+    // Leaving the field closes the phone's keyboard, so with it open the buttons are measured as they are.
+    if (!keyboard) await button.focus();
+    await page.waitForTimeout(100);
+    seen.push(await box(button));
+  }
+  check(`Dialog with a field on ${width} x ${height}, text at ${font * 100}%, ${visible} px left: the actions are in reach`, seen.length > 1 && seen.every((b) => b.top >= 0 && b.bottom <= visible), seen);
+  await page.context().close();
+}
+
+// --- Four actions, one under the other, in a low screen: they leave room for the question (review of PR 1068).
+for (const [width, height, font] of [[640, 360, 2], [320, 320, 1], [320, 256, 1], [360, 640, 1]]) {
+  const page = await open('tasks', { width: 360, height: 640 });
+  await page.locator('.mfp-task-item__text', { hasText: 'Levar o lixo' }).first().click();
+  await page.waitForTimeout(400);
+  await page.getByText('Excluir', { exact: true }).first().click();
+  const dialog = page.locator('.mfp-dialog');
+  await dialog.waitFor();
+  await page.setViewportSize({ width, height });
+  if (font === 2) await doubleFont(page, '.mfp-dialog, .mfp-dialog *');
+  await page.waitForTimeout(100);
+  await dialog.evaluate((el) => (el.scrollTop = 0));
+  await page.waitForTimeout(50);
+  const [whole, title, actions] = [await box(dialog), await box(dialog.locator('.mfp-dialog__title')), await box(dialog.locator('.mfp-dialog__actions'))];
+  const seen = [];
+  for (const button of await dialog.getByRole('button').all()) {
+    await button.focus();
+    await page.waitForTimeout(100);
+    seen.push(await box(button));
+  }
+  const room = Math.min(actions.top, whole.bottom) - whole.top;
+  check(`Dialog with four actions on ${width} x ${height}, text at ${font * 100}%: half of it is for the question and each action is in reach`, seen.length === 4 && title.top >= whole.top && room * 2 >= Math.min(whole.bottom - whole.top, actions.top - whole.top) && seen.every((b) => b.top >= 0 && b.bottom <= height), { whole, title, actions, room, seen });
+  await picture(page, `dialog-four-${width}x${height}-${font}`);
   await page.context().close();
 }
 

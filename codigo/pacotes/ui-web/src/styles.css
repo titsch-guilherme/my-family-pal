@@ -127,6 +127,11 @@ body,
   position: sticky; z-index: 1; bottom: calc(-1 * var(--mfp-space-6)); margin-bottom: calc(-1 * var(--mfp-space-6)); padding-bottom: var(--mfp-space-6);
   background: var(--mfp-bg-surface-raised);
 }
+.mfp-dialog[data-actions-flow] .mfp-dialog__actions { position: static; }
+/* The browser does not discount the sticky row when it brings what has the focus into view. */
+.mfp-dialog > :not(.mfp-dialog__actions),
+.mfp-dialog > :not(.mfp-dialog__actions) :is(.mfp-field, a, button, input, select, textarea, [tabindex]) { scroll-margin-block: var(--mfp-space-2) calc(var(--mfp-dialog-actions, 0px) + var(--mfp-space-2)); }
+.mfp-dialog[data-actions-flow] > *, .mfp-dialog[data-actions-flow] > * :is(.mfp-field, a, button, input, select, textarea, [tabindex]) { scroll-margin-block: var(--mfp-space-2); }
 .mfp-dialog__consequences { margin: 0; padding-left: 20px; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-primary); display: flex; flex-direction: column; gap: 4px; }
 
 /* Compartilhar convite (web): diálogo mais largo, como o protótipo Compartilhar (share-dialog). */
@@ -331,6 +336,7 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 [data-mfp-keyboard] #root { position: relative; top: var(--mfp-visible-top); height: var(--mfp-visible-height); }
 [data-mfp-keyboard] .mfp-action-dock { padding-bottom: var(--mfp-space-3); }
 [data-mfp-keyboard] .mfp-scrim { top: var(--mfp-visible-top); bottom: var(--mfp-visible-bottom); }
+[data-mfp-keyboard] .mfp-dialog { max-height: calc(var(--mfp-visible-height) - 2 * var(--mfp-space-4)); }
 [data-mfp-keyboard] .mfp-sheet { bottom: var(--mfp-visible-bottom); padding-bottom: var(--mfp-space-4); max-height: calc(var(--mfp-visible-height) - var(--mfp-space-2)); }
 [data-mfp-keyboard] .mfp-sheet--side { top: var(--mfp-visible-top); max-height: none; }
 [data-mfp-keyboard] .mfp-snackbar-host { margin-bottom: var(--mfp-visible-bottom); }
