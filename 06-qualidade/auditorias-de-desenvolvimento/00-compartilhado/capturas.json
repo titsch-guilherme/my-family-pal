@@ -3369,9 +3369,9 @@
       "tema": "claro",
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:13:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23953)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:43:37",
       "origem": "playwright"
     },
     {
@@ -3415,9 +3415,9 @@
       "tema": "claro",
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:14:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23953)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:43:44",
       "origem": "playwright"
     },
     {
@@ -3437,9 +3437,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem com seis destinos: grupos \"Na barra\" e \"Em Mais\"",
       "roteiro": "nav-personalizar-com-mais",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:13:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23953)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:43:30",
       "origem": "playwright"
     },
     {
@@ -3459,9 +3459,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem com seis destinos: grupos \"Na barra\" e \"Em Mais\"",
       "roteiro": "nav-personalizar-com-mais",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:13:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23953)",
+      "sha": "8d71f5478f",
+      "capturado_em": "2026-12-31T15:43:34",
       "origem": "playwright"
     },
     {
