@@ -4,7 +4,7 @@ status: aprovado
 aprovado_em: 2026-12-20   # revisão r10 (INI-01, INI-02); antes aprovado em 2026-12-10, r02
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 00-visao/personas-e-jornadas, 01-requisitos-funcionais/00-compartilhado]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-31
 ---
 
 # 07-inicio

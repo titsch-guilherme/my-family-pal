@@ -5,7 +5,7 @@ modulo: inicio
 componentes: [Widget, EnergySummaryCompact, SetupGuide, SegmentedControl, Button, Badge, Avatar, Card, Banner, Composer, TopBar, IconButton, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/07-inicio, 05-design/telas/3-aprovado/inicio/Inicio, 04-identidade-visual]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-31
 aprovado_em: 2026-12-20
 ---
 

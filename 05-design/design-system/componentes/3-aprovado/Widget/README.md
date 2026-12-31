@@ -3,7 +3,7 @@ id: DS-COMP-WIDGET
 status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia, 05-design/marca]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-31
 aprovado_em: 2026-12-20
 ---
 
