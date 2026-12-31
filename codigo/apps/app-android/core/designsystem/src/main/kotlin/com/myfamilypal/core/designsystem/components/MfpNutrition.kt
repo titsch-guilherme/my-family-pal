@@ -908,6 +908,8 @@ fun MfpFilterChip(
     radio: Boolean = false,
     check: Boolean = true,
     avatar: (@Composable () -> Unit)? = null,
+    /** Not a choice: the chip opens or starts something, and the screen reader says it is a button. */
+    action: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val border = when {
@@ -915,7 +917,8 @@ fun MfpFilterChip(
         selected -> c.actionPrimaryBg
         else -> c.borderStrong
     }
-    val select = if (radio) Modifier.selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+    val select = if (action) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+    else if (radio) Modifier.selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
     else Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
     Box(modifier.heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
         Row(

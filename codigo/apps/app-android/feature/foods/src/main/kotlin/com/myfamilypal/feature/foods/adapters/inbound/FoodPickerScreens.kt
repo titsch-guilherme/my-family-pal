@@ -66,7 +66,7 @@ private fun SearchStep(search: FoodPicker.Search, title: String, picker: FoodPic
     FoodsFrame(title, snackbar, onBack = picker::back) {
         val placeholder = stringResource(R.string.foods_search_placeholder)
         MfpField(placeholder, search.text, picker::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
-        if (onBarcode != null) MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = onBarcode, Modifier.chipRows(), icon = FoodIcons.Barcode)
+        if (onBarcode != null) MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = onBarcode, Modifier.chipRows(), icon = FoodIcons.Barcode, action = true)
         when (val r = search.results) {
             null -> Unit
             Load.Loading -> FoodsLoading()

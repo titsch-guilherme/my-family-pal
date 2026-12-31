@@ -179,7 +179,8 @@ private fun ConfirmDish(c: MenuMealViewModel.Confirm, meal: Meal, context: MenuC
     ) + conflictTexts(c.conflicts, context)
     MfpDialog(
         title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, meal)),
-        body = reasons.joinToString(" "),
+        // Each reason is a sentence: the catalog ends some with a period and some without it.
+        body = reasons.joinToString(" ") { if (it.endsWith(".")) it else "$it." },
         confirm = stringResource(R.string.menu_use_anyway),
         dismiss = stringResource(R.string.common_cancel),
         onConfirm = vm::confirmPick,
