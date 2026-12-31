@@ -412,7 +412,8 @@
       "cenario": "C03",
       "titulo": "Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "23-deslizar-o-dia-e-a-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -1886,7 +1887,8 @@
       "cenario": "C04",
       "titulo": "Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "21-alimentos-em-uso-e-favoritos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-001",
@@ -2237,7 +2239,8 @@
       "cenario": "C02",
       "titulo": "Alimento em uso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "21-alimentos-em-uso-e-favoritos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-007",
@@ -3218,7 +3221,8 @@
       "cenario": "C03",
       "titulo": "Catálogo vazio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "21-alimentos-em-uso-e-favoritos"
     },
     {
       "rf": "RF-ALI-RECEITA-001",
@@ -3625,7 +3629,8 @@
       "cenario": "C01",
       "titulo": "Ver as receitas do app",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -3648,7 +3653,8 @@
       "cenario": "C02",
       "titulo": "Ver uma receita do app",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -3671,7 +3677,8 @@
       "cenario": "C03",
       "titulo": "Adicionar à família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -4102,7 +4109,8 @@
       "cenario": "C06",
       "titulo": "Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "23-deslizar-o-dia-e-a-semana"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -5746,7 +5754,8 @@
       "cenario": "C01",
       "titulo": "Abrir a lista pelo Cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",
@@ -5769,7 +5778,8 @@
       "cenario": "C02",
       "titulo": "A mesma lista para todos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",
@@ -5792,7 +5802,8 @@
       "cenario": "C03",
       "titulo": "Lista vazia",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",
@@ -5815,7 +5826,8 @@
       "cenario": "C04",
       "titulo": "Dependente com conta usa a lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",
@@ -5838,7 +5850,8 @@
       "cenario": "C01",
       "titulo": "Aprovar o cardápio preenche a lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -5861,7 +5874,8 @@
       "cenario": "C02",
       "titulo": "Rascunho não mexe na lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -5884,7 +5898,8 @@
       "cenario": "C03",
       "titulo": "O mesmo alimento em duas receitas",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -5907,7 +5922,8 @@
       "cenario": "C06",
       "titulo": "Unidade configurada no app",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -5930,7 +5946,8 @@
       "cenario": "C01",
       "titulo": "Tirar uma refeição do cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -5953,7 +5970,8 @@
       "cenario": "C02",
       "titulo": "Precisa de mais depois de comprado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -5976,7 +5994,8 @@
       "cenario": "C04",
       "titulo": "Item removido não volta na mesma semana",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -5999,7 +6018,8 @@
       "cenario": "C05",
       "titulo": "Gerar o cardápio de novo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -6022,7 +6042,8 @@
       "cenario": "C01",
       "titulo": "Adicionar vários itens seguidos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -6045,7 +6066,8 @@
       "cenario": "C02",
       "titulo": "Texto vazio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -6068,7 +6090,8 @@
       "cenario": "C03",
       "titulo": "Editar um item escrito",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -6091,7 +6114,8 @@
       "cenario": "C04",
       "titulo": "Editar um item do cardápio",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -6114,7 +6138,8 @@
       "cenario": "C05",
       "titulo": "Remover e desfazer",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -6137,7 +6162,8 @@
       "cenario": "C01",
       "titulo": "Marcar um item",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -6160,7 +6186,8 @@
       "cenario": "C02",
       "titulo": "Ver os comprados",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -6183,7 +6210,8 @@
       "cenario": "C03",
       "titulo": "Desmarcar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -6228,7 +6256,8 @@
       "cenario": "C01",
       "titulo": "Arrastar um item",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-006",
@@ -6251,7 +6280,8 @@
       "cenario": "C02",
       "titulo": "Mover sem arrastar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-006",
@@ -6274,7 +6304,8 @@
       "cenario": "C01",
       "titulo": "Limpar e desfazer",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-007",
@@ -6721,7 +6752,8 @@
       "cenario": "C01",
       "titulo": "Perder peso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6744,7 +6776,8 @@
       "cenario": "C02",
       "titulo": "Usar a sugestão",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6767,7 +6800,8 @@
       "cenario": "C03",
       "titulo": "Objetivo de peso já existe",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6790,7 +6824,8 @@
       "cenario": "C04",
       "titulo": "Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6813,7 +6848,8 @@
       "cenario": "C05",
       "titulo": "Ritmos aceitos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6836,7 +6872,8 @@
       "cenario": "C06",
       "titulo": "Manter o peso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6859,7 +6896,8 @@
       "cenario": "C07",
       "titulo": "Piso de segurança",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6882,7 +6920,8 @@
       "cenario": "C08",
       "titulo": "Falta altura, sexo ou idade",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6905,7 +6944,8 @@
       "cenario": "C09",
       "titulo": "Dependente",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -6952,7 +6992,8 @@
       "cenario": "C01",
       "titulo": "Peso mudou",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-012",
@@ -6975,7 +7016,8 @@
       "cenario": "C02",
       "titulo": "Meta manual",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-012",
