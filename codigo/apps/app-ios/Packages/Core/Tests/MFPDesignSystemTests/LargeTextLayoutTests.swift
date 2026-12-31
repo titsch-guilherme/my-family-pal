@@ -48,6 +48,13 @@ struct LargeTextLayoutTests {
         #expect(day(.accessibility3).height > 2 * day(.large).height)
     }
 
+    @Test func withoutATargetTheRingStillGrowsWithItsText() {
+        func height(_ size: DynamicTypeSize) -> CGFloat {
+            self.height(MfpEnergySummary(label: "", progress: 0, centerLabel: "Consumido", centerValue: "1.247", centerUnit: "kcal"), size)
+        }
+        #expect(height(.accessibility3) > height(.large) + 40)
+    }
+
     @Test func theRingGrowsOnlyOverTheUsualSize() {
         func ring(_ grows: Bool) -> CGFloat {
             height(MfpRingLayout(side: 112, stroke: 12, grows: grows) { Color.clear; Color.clear.frame(width: 120, height: 90) }, .large)

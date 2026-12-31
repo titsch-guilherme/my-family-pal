@@ -150,6 +150,35 @@ import Testing
         #expect(body.contains("Não combina com a dieta vegetariana de Marina"))
     }
 
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - sem as restrições da mesa, a lista antiga é lida de novo antes de trocar (DIV-2582)")
+    func rfAliRestricao004C04StaleListWithoutRestrictions() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.staleDishes = true; $0.failRestrictionsOf = Set(fakeMenuMembers.map(\.memberId)) }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.openSwap()
+        let old = try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })
+        #expect(old.warnings.isEmpty)
+        await w.edit { $0.staleDishes = false }
+        #expect(await !m.pick(old))
+        let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains("\(MFmt.restrictionCodeName("allergen:milk"))."))
+        #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - quem foi lido antes e falhou agora também conta como não lido (DIV-2582)")
+    func rfAliRestricao004C04FailedAfterRead() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.openSwap()
+        #expect(m.content?.everyoneRead == true)
+        await w.edit { $0.failRestrictionsOf = ["marina"] }
+        await m.openSwap()
+        #expect(await !m.pick(try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })))
+        let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))."))
+        #expect(!body.contains("Guilherme"))
+    }
+
     @Test("[RF-ALI-RESTRICAO-004] Sem ler as restrições de todos, o passo a passo não diz o que considera nem deixa alguém de fora do aviso (DIV-2582)")
     func planWithoutOneMember() async throws {
         let w = MenuWorld(.planning)

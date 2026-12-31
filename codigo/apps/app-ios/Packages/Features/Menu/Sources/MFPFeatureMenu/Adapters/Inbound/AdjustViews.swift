@@ -133,15 +133,17 @@ struct SticksToTop: ViewModifier {
         let keyboard = MfpKeyboard.shared.top
         content
             .visualEffect { view, geo in
-                view.offset(y: sticks && Self.leavesRoom(cardHeight: geo.size.height, aboveKeyboard: keyboard) ? max(0, -geo.frame(in: .scrollView).minY) : 0)
+                let y = geo.frame(in: .scrollView).minY
+                return view.offset(y: sticks && Self.leavesRoom(under: geo.frame(in: .global).minY - y, cardHeight: geo.size.height, aboveKeyboard: keyboard) ? max(0, -y) : 0)
             }
             .zIndex(1)
     }
 
-    /// The top bar (64) and the bar of an amount with its number (130) have to fit with the card above the keyboard.
-    nonisolated static func leavesRoom(cardHeight: CGFloat, aboveKeyboard space: CGFloat?) -> Bool {
+    /// Where the scroll starts on the screen, under the status and the top bars, the card and the bar of an amount with its
+    /// number (130) have to fit above the keyboard.
+    nonisolated static func leavesRoom(under top: CGFloat, cardHeight: CGFloat, aboveKeyboard space: CGFloat?) -> Bool {
         guard let space else { return true }
-        return space >= 64 + cardHeight + 130
+        return space >= top + cardHeight + 130
     }
 }
 

@@ -427,7 +427,7 @@ public struct MfpEnergySummary<Action: View>: View {
     private func ringRow(_ narrow: Bool) -> some View {
         HStack(spacing: MfpSpace.s3) {
             side(sides?.left, narrow)
-            ring(narrow)
+            ring(narrow).layoutPriority(1)  // the width its text needs, before the sides share the rest
             side(sides?.right, narrow)
         }
     }
@@ -739,6 +739,7 @@ public struct MfpMealLogItems: View {
                 Text(item.name).font(sans(15, .medium)).foregroundStyle(MfpColor.textPrimary)
                 if let meta = item.meta { Text(meta).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
             }
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             Text(item.kcal).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
         }
