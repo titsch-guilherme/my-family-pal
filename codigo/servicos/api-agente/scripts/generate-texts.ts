@@ -74,6 +74,7 @@ const KEYS = [
   'foods.addMeasure',
   'foods.addToFamily',
   'foods.allergensAndDiets',
+  'foods.compositeServing',
   'foods.createFood',
   'foods.deleteBody',
   'foods.editFood',
