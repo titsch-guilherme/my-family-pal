@@ -64,6 +64,21 @@ describe('management of the weekly menu of a family', () => {
     expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'meal', after: `jantar de ${WEDNESDAY}` }, { field: 'recipe', before: 'Frango ao curry', after: SOPA }]);
   });
 
+  it('[RF-BKO-API-003] C02 Trocar uma refeição: with several items, names the ones that enter, leave and change', async () => {
+    const { h, ids, swap } = await withMenu();
+    const { recipeId: sopa, ...place } = swap;
+    const curry = { itemKind: 'recipe', itemId: ids['Frango ao curry']!, quantity: 1 } as const;
+    const soup = { itemKind: 'recipe', itemId: sopa, quantity: 1 } as const;
+    const shake = { itemKind: 'recipe', itemId: ids['Vitamina com leite']!, quantity: 1 } as const;
+    expect((await h.confirm('bia', 'AdminUpdateMenuMeal', { ...place, items: [curry, soup] })).effect).toBe(`No jantar de 09/12/2026, entra "${SOPA}". O cardápio continua em rascunho.`);
+    expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'meal', after: `jantar de ${WEDNESDAY}` }, { field: 'recipe', before: 'Frango ao curry', after: `Frango ao curry, ${SOPA}` }]);
+    const { effect } = await h.confirm('bia', 'AdminUpdateMenuMeal', { ...place, items: [curry, shake] });
+    expect(effect).toContain(`sai "${SOPA}" e entra "Vitamina com leite". A receita não é indicada para jantar.`);
+    expect((await h.confirm('bia', 'AdminUpdateMenuMeal', { ...place, itemAmounts: [{ memberId: MEMBERS.marina, itemId: curry.itemId, quantity: 0.5 }] })).effect).toContain('mudam as porções de "Frango ao curry" e "Vitamina com leite".');
+    expect((await h.confirm('bia', 'AdminUpdateMenuMeal', { ...place, items: [curry] })).effect).toContain('sai "Vitamina com leite".');
+    expect((await h.preview('bia', 'AdminUpdateMenuMeal', { ...place, items: [{ ...curry, itemId: 'nope' }] }))).toMatchObject({ status: 422, body: { code: 'recipe-not-found' } });
+  });
+
   it('[RF-BKO-API-003] C02 Trocar uma refeição: the use case warns of an incompatible swap, without saying whose restriction', async () => {
     const { h, ids, swap } = await withMenu();
     await h.ok(PEOPLE.marina, 'SetDietaryRestrictions', { familyId: FAMILY, memberId: MEMBERS.marina, restrictions: ['lactose-intolerance'] });

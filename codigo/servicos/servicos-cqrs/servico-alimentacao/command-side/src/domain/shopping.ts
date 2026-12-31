@@ -6,7 +6,8 @@ import { DomainError } from '@mfp/service-kit/errors';
 import { addDays } from './dates.ts';
 import { computeFromBasis } from './diary.ts';
 import { round2 } from './food.ts';
-import type { MenuMeal, WeeklyMenu } from './menu.ts';
+import { partsOfMeal, type MealPart } from './menu-items.ts';
+import type { WeeklyMenu } from './menu.ts';
 import { CATEGORIES, UNIVERSAL_MEASURES } from './reference-data.ts';
 
 /** One list per family (RN-ALI-COMPRAS-001): its record always has this id. */
@@ -108,8 +109,8 @@ export const buyingMeasure = (measure: OwnMeasure): OwnMeasure | null =>
 
 const sameMeasure = (a: OwnMeasure | null, b: OwnMeasure | null) => (a && b && a.measureId === b.measureId && a.baseAmount === b.baseAmount ? a : null);
 
-/** Foods of one planned meal: the ingredients of the recipe or composite food, or the marked food, times what each member eats. */
-const needsOfMeal = ({ recipe, servings }: MenuMeal): FoodNeed[] => {
+/** Foods of one dish of a planned meal: the ingredients of the recipe or composite food, or the marked food, times what each member eats. */
+const needsOfPart = ({ recipe, servings }: MealPart): FoodNeed[] => {
   const portions = servings.reduce((sum, s) => sum + s.servings, 0);
   if (recipe.food && !recipe.ingredientsPerServing) {
     const { basis, measureId, quantity } = recipe.food;
@@ -121,7 +122,7 @@ const needsOfMeal = ({ recipe, servings }: MenuMeal): FoodNeed[] => {
     // RN-ALI-CARDAPIO-017: a flexible ingredient counts as the menu adjusted it for each member. What came out of a
     // composite one follows it in proportion.
     const whole = partOf === undefined ? amount : (recipe.flexibleIngredients?.find((i) => i.foodId === partOf)?.amount ?? amount);
-    const eaten = (s: MenuMeal['servings'][number]) => {
+    const eaten = (s: MealPart['servings'][number]) => {
       const adjusted = s.ingredientAmounts?.[partOf ?? food.foodId];
       return adjusted === undefined ? amount * s.servings : (adjusted * amount) / whole;
     };
@@ -132,7 +133,7 @@ const needsOfMeal = ({ recipe, servings }: MenuMeal): FoodNeed[] => {
 /** RN-ALI-COMPRAS-003 to -005: what the menu asks for from `from` on, one entry per food. */
 export function needsOf(menu: Pick<WeeklyMenu, 'meals'>, from: string): FoodNeed[] {
   const byFood = new Map<string, FoodNeed>();
-  for (const need of menu.meals.filter((m) => m.date >= from).flatMap(needsOfMeal)) {
+  for (const need of menu.meals.filter((m) => m.date >= from).flatMap(partsOfMeal).flatMap(needsOfPart)) {
     const seen = byFood.get(need.foodId);
     byFood.set(need.foodId, seen ? { ...seen, amount: seen.amount + need.amount, measure: sameMeasure(seen.measure, need.measure) } : need);
   }

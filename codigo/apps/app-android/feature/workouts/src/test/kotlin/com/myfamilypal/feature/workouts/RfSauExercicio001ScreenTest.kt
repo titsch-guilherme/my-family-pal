@@ -5,6 +5,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -19,10 +20,12 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.testing.SimulatedKeyboard
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.LibraryUi
@@ -298,5 +301,55 @@ class RfSauExercicio001ScreenTest {
             assertEquals(Workouts.DEFAULT_REST_SECONDS, it.restSeconds)
         }
         assertTrue("back to the workout", wentBack)
+    }
+
+    private fun keyboard(open: Boolean) {
+        compose.runOnIdle { if (open) SimulatedKeyboard.show(LYING_KEYBOARD_PX) else SimulatedKeyboard.hide() }
+        compose.waitForIdle()
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w800dp-h360dp-land-xhdpi")
+    fun `(RF-SAU-EXERCICIO-001) C08 Buscar com o celular deitado`() {
+        open(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = FakeHealthStore.LEGS1, memberId = FakeHealthStore.GUILHERME))
+        described("Escolher ${rows.first().name}").performClick()
+        type("remada")
+        keyboard(open = true)
+        val field = compose.onNode(hasSetTextAction()).assertIsFocused().getUnclippedBoundsInRoot()
+        val result = described("Escolher ${rows.first().name}").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue("right below the field: $field $result", result.top - field.bottom < 24.dp)
+        assertTrue("whole above the keyboard: $result", result.bottom < 160.dp)
+        listOf("Exercícios", "Criar exercício da família", "Filtros", "Adicionar 1 ao Dia 3").forEach(::absent)
+
+        keyboard(open = false)
+        listOf("Exercícios", "Criar exercício da família", "Filtros", "Adicionar 1 ao Dia 3").forEach(::top)
+        compose.onNode(hasSetTextAction()).assertIsFocused()
+
+        keyboard(open = true)
+        described("Voltar").performClick()
+        assertTrue(wentBack)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w800dp-h360dp-land-xhdpi")
+    fun `(RF-SAU-EXERCICIO-001) C08 Buscar com o celular deitado - sem resultado, a mensagem e criar no lugar da lista`() {
+        search("Pular no trampolim")
+        keyboard(open = true)
+        absent("Filtros")
+        tap("Criar exercício da família")
+        assertEquals(MfpRoute.ExerciseCreate(name = "Pular no trampolim"), navigated.single())
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-xhdpi")
+    fun `(RF-SAU-EXERCICIO-001) C08 Buscar com o celular em pe guarda o titulo e os filtros`() {
+        search("remada")
+        keyboard(open = true)
+        listOf("Exercícios", "Filtros").forEach(::top)
+    }
+
+    private companion object {
+        /** 200 dp at 2x, the keyboard of a phone on its side. */
+        const val LYING_KEYBOARD_PX = 400
     }
 }

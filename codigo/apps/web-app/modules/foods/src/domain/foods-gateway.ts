@@ -1,4 +1,4 @@
-import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, PlannedReplacement, RecentAndFavorites, RecipeHit, Suggestion, SuggestionHealthWrites, SuggestionParams, TargetsInput } from './diary.ts';
+import type { DiaryChanges, DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, PlannedReplacement, RecentAndFavorites, RecipeHit, Suggestion, SuggestionHealthWrites, SuggestionParams, TargetsInput } from './diary.ts';
 import type { IngredientAmount } from './dish.ts';
 import type { CompositeFoodInput, FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind, MenuMealId } from './food.ts';
 
@@ -38,7 +38,7 @@ export interface FoodsGateway {
   getFoodDiary(familyId: string, memberId: string, date: string, call?: Call): Promise<FoodDiary>;
   listRecentAndFavoriteItems(familyId: string, memberId: string, call?: Call): Promise<RecentAndFavorites>;
   logFood(familyId: string, input: { readonly memberId: string; readonly date: string; readonly meal: Meal; readonly items: readonly LogItem[] }): Promise<{ entryIds: string[]; warnings: string[] }>;
-  updateDiaryEntry(familyId: string, entryId: string, changes: { readonly meal?: Meal; readonly measureId?: string; readonly quantity?: number; readonly ingredientAmounts?: readonly IngredientAmount[] }): Promise<void>;
+  updateDiaryEntry(familyId: string, entryId: string, changes: DiaryChanges): Promise<void>;
   deleteDiaryEntry(familyId: string, entryId: string): Promise<void>;
   /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */
   logPlannedMeal(

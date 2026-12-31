@@ -194,7 +194,7 @@ private fun EditBody(ui: WorkoutEditUi, vm: WorkoutEditViewModel) {
                 Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = Modifier.dragHandle(order, i, blocks.size, vm::moveTo).size(20.dp))
                 ExerciseArt(exerciseGlyph(e.equipment), size = 52.dp, glyph = 28.dp)
                 Column(Modifier.weight(1f)) {
-                    Text(e.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(e.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold), maxLines = nameLines(), overflow = TextOverflow.Ellipsis)
                     Text(targetText(e), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.9.sp), color = c.textSecondary)
                 }
                 MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_exercise_actions, e.name), { vm.openMenu(e.id) })

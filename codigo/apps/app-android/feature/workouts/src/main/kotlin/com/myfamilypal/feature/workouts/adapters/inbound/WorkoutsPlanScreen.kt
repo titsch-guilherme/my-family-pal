@@ -6,6 +6,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.platform.LocalDensity
 import com.myfamilypal.core.designsystem.components.mfpKeepInView
 import com.myfamilypal.core.designsystem.components.MfpTrackTyped
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -104,6 +105,7 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.avatarInitial
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -154,7 +156,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
     }
     val ui = (state as? Load.Ready)?.value
     val o = ui?.overview
-    val wide = LocalConfiguration.current.screenWidthDp >= 840
+    val wide = LocalConfiguration.current.screenWidthDp >= 840 && !mfpOneColumn()
     // Another member's workouts (a dependent or another adult): "Saúde · Theo".
     val other = o?.member?.takeIf { it.id != o.viewer.memberId }
     val weekly = o?.plan?.model == PlanModel.Weekly
@@ -609,6 +611,10 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
     }
 }
 
+/** Two lines for the name of an exercise; with a larger font as many as it takes (SAU-P-49). */
+@Composable
+internal fun nameLines(): Int = if (LocalDensity.current.fontScale > 1f) Int.MAX_VALUE else 2
+
 /** tp-ex__item: handle, glyph tile, name and target, and the actions. */
 @Composable
 private fun ExerciseRow(e: WorkoutExercise, vm: WorkoutsPlanViewModel, modifier: Modifier = Modifier, handle: Modifier = Modifier, lifted: Boolean = false) {
@@ -619,7 +625,7 @@ private fun ExerciseRow(e: WorkoutExercise, vm: WorkoutsPlanViewModel, modifier:
             Row(Modifier.weight(1f).clickable(role = Role.Button) { vm.openExercise(e.id) }, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 ExerciseArt(exerciseGlyph(e.equipment), size = 52.dp, glyph = 28.dp)
                 Column(Modifier.weight(1f)) {
-                    Text(e.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(e.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold), maxLines = nameLines(), overflow = TextOverflow.Ellipsis)
                     Text(targetText(e), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.9.sp), color = c.textSecondary)
                 }
             }

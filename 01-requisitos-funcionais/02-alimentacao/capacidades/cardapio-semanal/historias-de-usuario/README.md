@@ -3,7 +3,7 @@ id: HU-ALI-CARDAPIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-27
+atualizado: 2026-12-31
 ---
 
 # historias-de-usuario — cardapio-semanal
@@ -12,7 +12,7 @@ atualizado: 2026-12-27
 
 **Como** membro da família, **quero** ver o cardápio da semana por dia, **para** saber o que será servido em cada refeição.
 
-- Origem: protótipo `Cardapio.dc.html`; refeição pelo nome, sem horário, como no protótipo aprovado (`DIV-204`, a decidir na rodada de 2026-12-19). Regras: `RN-ALI-CARDAPIO-001`, `-003`, `-004`. Fluxo: `FL-ALI-CARDAPIO-02`.
+- Origem: protótipo `Cardapio.dc.html`; refeição pelo nome, sem horário, como no protótipo aprovado (`DIV-204`, a decidir na rodada de 2026-12-19). Regras: `RN-ALI-CARDAPIO-001`, `-003`, `-004`, `-028`. Fluxo: `FL-ALI-CARDAPIO-02`.
 
 ```gherkin
 Cenário: Ver um dia
@@ -25,6 +25,12 @@ Cenário: Ver um dia
 Cenário: Semana sem cardápio
   Dado que não há cardápio para a semana
   Então o app mostra "Ainda não há cardápio para esta semana" e a ação "Gerar cardápio" (adultos)
+
+Cenário: Virada do dia
+  Dado o Cardápio aberto em hoje, sábado, 12
+  Quando passa da meia-noite, ou "Marina" volta para o app no domingo
+  Então o Cardápio mostra o domingo, 13, como hoje (RN-ALI-CARDAPIO-028)
+  Mas, se ela estiver em "Ajustar refeição", a tela continua no sábado até ela salvar ou sair
 ```
 
 **Casos de teste**
@@ -33,6 +39,7 @@ Cenário: Semana sem cardápio
 |---|---|---|---|---|
 | C01 Ver um dia | ali | — | and, ios, web | and, ios, web |
 | C02 Semana sem cardápio | — | — | and, ios, web | and, ios, web |
+| C03 Virada do dia | and, ios, web | — | — | — |
 
 ### RF-ALI-CARDAPIO-002 — Gerar o cardápio da semana
 
@@ -99,15 +106,15 @@ Cenário: Membro sem meta
 
 ### RF-ALI-CARDAPIO-004 — Ajustar uma refeição
 
-**Como** membro adulto, **quero** trocar a receita de uma refeição, remover ou ajustar porções, **para** adaptar o plano à semana.
+**Como** membro adulto, **quero** trocar, adicionar ou tirar um item de uma refeição e ajustar porções, **para** adaptar o plano à semana.
 
-- Origem: protótipo `Cardapio.dc.html` (rascunho, depois aprovação); (decidido em 2026-12-12, ALI-P-05); troca que mantém as calorias (decidido em 2026-12-16, DEC-526, feedback ALI-07). Regras: `RN-ALI-CARDAPIO-003`, `-004`, `-009`. Fluxo: `FL-ALI-CARDAPIO-02`.
+- Origem: protótipo `Cardapio.dc.html` (rascunho, depois aprovação); (decidido em 2026-12-12, ALI-P-05); troca que mantém as calorias (decidido em 2026-12-16, DEC-526, feedback ALI-07). Regras: `RN-ALI-CARDAPIO-003`, `-004`, `-009`, `-026`, `-027`. Fluxo: `FL-ALI-CARDAPIO-02`.
 
 ```gherkin
 Cenário: Trocar a receita
   Dado o cardápio em rascunho
   E a porção de "Guilherme" no jantar de quarta tem 620 kcal
-  Quando o usuário troca o jantar de quarta por "Sopa de legumes com frango"
+  Quando o usuário toca em "Trocar" no jantar de quarta e escolhe "Sopa de legumes com frango" na busca
   Então a refeição passa a usar a receita escolhida
   E a porção sugerida para "Guilherme" é a que mais se aproxima de 620 kcal da nova receita (RN-ALI-CARDAPIO-009)
   E ele pode mudar essa porção, e a cobertura do dia é atualizada
@@ -532,7 +539,7 @@ Cenário: Barra com leitor de tela e teclado
 
 **Como** membro adulto, **quero** escolher as refeições de cada período, dia a dia, com sugestões do app, **para** montar uma semana do nosso jeito enquanto ele calcula as quantidades de cada um.
 
-- Origem: pedido do responsável em 2026-12-27: "gerar o cardápio [...] como um wizard em que com o auxílio do app possa escolher as refeições de cada período, dia a dia, e ele automaticamente calcula as proporções" e "o botão de gerar cardápio atual vira um atalho para pular o wizard". Regras: `RN-ALI-CARDAPIO-021`, `RN-ALI-CARDAPIO-022`; `RN-ALI-CARDAPIO-002`, `-003`, `-006`, `-019`; `RN-ALI-RESTRICAO-004`. Fluxo: `FL-ALI-CARDAPIO-05`. Componente: `StepProgress`. Tela: `Cardapio` (estados `vazio`, `guia`, `montarInicio`, `montarDia`, `montarDiaPronto`, `montarTodas`, `montarRepetir`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarResumo`, `montarSubstituir`, `montarContinuar`).
+- Origem: pedido do responsável em 2026-12-27: "gerar o cardápio [...] como um wizard em que com o auxílio do app possa escolher as refeições de cada período, dia a dia, e ele automaticamente calcula as proporções" e "o botão de gerar cardápio atual vira um atalho para pular o wizard". Regras: `RN-ALI-CARDAPIO-021`, `RN-ALI-CARDAPIO-022`; `RN-ALI-CARDAPIO-002`, `-003`, `-006`, `-019`, `-026`, `-027`; `RN-ALI-RESTRICAO-004`. A busca no lugar de "Ver todas" é um pedido do responsável em 2026-12-31. Fluxo: `FL-ALI-CARDAPIO-05`. Componente: `StepProgress`. Tela: `Cardapio` (estados `vazio`, `guia`, `montarInicio`, `montarDia`, `montarDiaPronto`, `montarRepetir`, `montarCopiar`, `montarCopiarPrimeiro`, `montarCopiado`, `montarResumo`, `montarSubstituir`, `montarContinuar`).
 
 ```gherkin
 Cenário: Começar pelo passo a passo
@@ -562,7 +569,7 @@ Cenário: Sugestões respeitam as restrições
   Dado que "Marina" é vegetariana
   Quando "Guilherme" vê as sugestões do almoço
   Então "Frango ao curry com arroz" não está entre elas
-  E aparece em "Ver todas", com o aviso "Não combina com a dieta de Marina", e pode ser escolhido
+  E aparece em "Buscar alimento ou receita"; ao escolhê-lo, o app avisa "Não combina com a dieta vegetariana de Marina" e deixa usar mesmo assim
 
 Cenário: Repetir em outros dias
   Dado o café da manhã de segunda escolhido
@@ -783,7 +790,7 @@ Cenário: Cancelar
 Cenário: Escolher de novo depois de limpar
   Dado o sábado sem refeições
   Então cada refeição do dia aparece como "Sem refeição", com "Escolher"
-  Quando "Guilherme" toca em "Escolher" no jantar e escolhe "Omelete de legumes"
+  Quando "Guilherme" toca em "Escolher" no jantar e escolhe "Omelete de legumes" na busca
   Então o jantar de sábado fica com "Omelete de legumes", com as quantidades calculadas para cada membro
   E as outras refeições do dia continuam com "Escolher"
 
@@ -877,3 +884,123 @@ Cenário: Sem permissão ou semana passada
 | C05 Criar outro depois de descartar | ali | — | — | and, ios, web |
 | C06 Falha ao descartar | and, ios, web | — | — | — |
 | C07 Sem permissão ou semana passada | ali, and, ios, web | — | — | — |
+
+### RF-ALI-CARDAPIO-021 — Montar uma refeição com vários alimentos
+
+**Como** membro adulto, **quero** compor a refeição de um dia com uma combinação de alimentos e receitas, **para** planejar o que a família come de verdade sem precisar cadastrar uma receita para cada prato.
+
+- Origem: pedido do responsável em 2026-12-31: "não precisa da busca de buscar receitas, use a mesma tela de buscar alimentos do diário, e também permita registrar mais de um alimento para uma dada refeição, não é necessário usar apenas receitas completas, posso compor a refeição daquele dia com uma combinação de alimentos". Regras: `RN-ALI-CARDAPIO-026`, `RN-ALI-CARDAPIO-027`; `RN-ALI-CARDAPIO-003`, `-004`, `-006`, `-009`, `-019`; `RN-ALI-RESTRICAO-006`. Fluxos: `FL-ALI-CARDAPIO-02`, `-05`, `-06`. Decisão técnica: ADR-0096. Telas: `AdicionarAlimento` (estados `cardapioBusca`, `cardapioResultados`, `cardapioDetalhe`, `cardapioEscolhidos`, `cardapioAviso`); `Cardapio` (estados `montarDia`, `montarVarios`, `montarVariosPronto`, `semanaVarios`, `refeicaoVarios`).
+
+```gherkin
+Cenário: Compor o almoço com alimentos da busca
+  Dado a montagem aberta no almoço de segunda, 14
+  Quando "Guilherme" toca em "Buscar alimento ou receita"
+  Então vê a mesma busca do Diário, com o título "Adicionar ao almoço" e a segunda, 14
+  Quando escolhe "Arroz integral cozido", "Feijão preto cozido", "Ovo cozido" e "Salada de folhas" e toca em "Adicionar 4 itens"
+  Então o almoço de segunda fica com os 4 itens e o lanche da tarde abre
+
+Cenário: Porção de partida
+  Dado o detalhe de "Feijão preto cozido" aberto pela busca do cardápio
+  Quando "Guilherme" informa 1 "concha" em "Quanto?" e toca em "Adicionar ao almoço"
+  Então o feijão entra com 1 concha na porção do prato
+  E "Marina" pode receber uma quantidade diferente, calculada para a meta dela
+
+Cenário: Quantidades de cada pessoa
+  Dado o almoço com 150 g de arroz, 1 concha de feijão, 1 ovo e 60 g de salada na porção do prato
+  Quando o app calcula 1,75 porção para "Guilherme"
+  Então ele recebe 265 g de arroz, 1,75 concha de feijão, 1,75 ovo e 105 g de salada
+  E "Lia", que não tem meta, recebe a porção do prato
+
+Cenário: Mudar um item só para uma pessoa
+  Dado o almoço de sábado com 4 itens aberto em "Ajustar refeição"
+  Quando "Guilherme" muda o arroz dele de 265 g para 200 g
+  Então só o arroz dele muda, marcado como manual, e as calorias do dia dele diminuem
+  E o feijão, o ovo e a salada dele e as quantidades de "Marina" continuam iguais
+
+Cenário: Ver a refeição na semana
+  Quando "Guilherme" abre o sábado no Cardápio
+  Então o almoço aparece como "Arroz integral, feijão preto e mais 2", com as calorias da porção do prato
+  E mostra a porção do prato de cada membro e "Para você" com a quantidade de cada item
+
+Cenário: Adicionar e tirar um item
+  Dado o almoço de sábado com "Frango grelhado"
+  Quando "Guilherme" toca em "Adicionar item" e escolhe "Salada de folhas"
+  Então o almoço fica com os dois itens, com as quantidades calculadas de novo para cada membro
+  Quando toca em "Tirar" na salada
+  Então o almoço volta a ter só "Frango grelhado", e "Tirar" deixa de aparecer
+
+Cenário: Aviso de restrição para quem come
+  Dado que "Marina" é vegetariana e "Guilherme" é intolerante à lactose
+  Quando "Guilherme" escolhe arroz, "Peito de frango grelhado" e "Queijo minas" para o almoço e toca em "Adicionar 3 itens"
+  Então o app mostra um aviso só, "Atenção a 2 itens", com o motivo e de quem é a restrição em cada um
+  E "Usar mesmo assim" adiciona os 3 itens
+
+Cenário: Cobertura do dia com vários itens
+  Dado o almoço com 4 itens e as outras refeições do dia escolhidas
+  Então a cobertura de cada membro com meta soma todos os itens
+  E o almoço recebe a parte da meta de um almoço, não uma parte por item
+
+Cenário: Registrar o planejado com vários itens
+  Dado o almoço de hoje com 4 itens no cardápio aprovado
+  Quando "Guilherme" toca em "Comi o planejado", desmarca a salada e registra
+  Então o diário dele ganha arroz, feijão e ovo no almoço, cada um com a quantidade dele (RF-ALI-DIARIO-006)
+
+Cenário: Lista de compras com alimentos avulsos
+  Dado o cardápio aprovado com o almoço de 4 itens
+  Então a lista de compras traz a soma de todos os membros para cada item (RF-ALI-COMPRAS-002)
+
+Cenário: Limite de itens
+  Dado uma refeição com 10 itens
+  Então "Adicionar item" fica desativado, com "Uma refeição tem no máximo 10 itens."
+  E, na busca, não dá para escolher mais do que cabe na refeição
+
+Cenário: Alimento sem refeição marcada
+  Dado que ninguém marcou "Ovo cozido" para refeição nenhuma do cardápio
+  Quando "Guilherme" procura "ovo" na busca do almoço
+  Então "Ovo cozido" aparece e pode ser escolhido
+  E "Gerar cardápio" continua sem usar "Ovo cozido"
+
+Cenário: Cardápio criado antes
+  Dado um cardápio aprovado antes desta mudança, com uma receita por refeição
+  Então ele aparece igual, e "Adicionar item" funciona em qualquer refeição dele
+```
+
+**Textos novos** (entram no catálogo com a aprovação deste requisito)
+
+| pt-BR | en-US |
+|---|---|
+| Buscar alimento ou receita | Search food or recipe |
+| Adicionar item | Add item |
+| Adicionar ao café da manhã / ao almoço / ao lanche da tarde / ao jantar / ao lanche da noite | Add to breakfast / lunch / afternoon snack / dinner / late-night snack |
+| Adicionar {n} itens | Add {n} items |
+| Escolhidos: {n} itens · {kcal} kcal. O app calcula a quantidade de cada pessoa a partir destas. | Selected: {n} items · {kcal} kcal. The app works out each person's amount from these. |
+| Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa. | This is the starting portion. The app works out how much fits each person's target. |
+| O aviso não impede: usar os {n} itens no almoço mesmo assim? | The warning doesn't stop you: use the {n} items for lunch anyway? |
+| {item}, {item} e mais {n} | {item}, {item} and {n} more |
+| {n} itens | {n} items |
+| Porção do prato | Plate portion |
+| Muda todos os itens juntos. 1 porção é o que foi escolhido na busca. | Changes all items together. 1 serving is what was picked in the search. |
+| Na porção: {quantidade} | In one serving: {amount} |
+| Preparar {quantidade} no total | Prepare {amount} in total |
+| Trocar | Swap |
+| Tirar | Remove |
+| Uma refeição tem no máximo 10 itens. | A meal can have up to 10 items. |
+| Não foi possível ler as restrições de todos. | We couldn't read everyone's restrictions. |
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Compor o almoço com alimentos da busca | ali | — | and, ios, web | and, ios, web |
+| C02 Porção de partida | ali | — | and, ios, web | and, ios, web |
+| C03 Quantidades de cada pessoa | ali | — | and, ios, web | and, ios, web |
+| C04 Mudar um item só para uma pessoa | ali | — | and, ios, web | and, ios, web |
+| C05 Ver a refeição na semana | and, ios, web | — | and, ios, web | and, ios, web |
+| C06 Adicionar e tirar um item | ali | — | — | and, ios, web |
+| C07 Aviso de restrição para quem come | ali | — | and, ios, web | and, ios, web |
+| C08 Cobertura do dia com vários itens | ali | — | — | — |
+| C09 Registrar o planejado com vários itens | ali | — | — | and, ios, web |
+| C10 Lista de compras com alimentos avulsos | ali | — | — | and, ios, web |
+| C11 Limite de itens | ali, and, ios, web | — | — | — |
+| C12 Alimento sem refeição marcada | ali | — | — | and, ios, web |
+| C13 Cardápio criado antes | ali | — | — | — |

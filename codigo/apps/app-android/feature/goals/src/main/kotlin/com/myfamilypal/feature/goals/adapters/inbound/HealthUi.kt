@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -512,7 +513,7 @@ internal fun NowValue(number: String, unit: String) {
 /** Content width helper for layouts that switch at 600 and 840 dp of window width. */
 @Composable
 internal fun BoxedSplit(side: (@Composable ColumnScope.() -> Unit)?, main: @Composable ColumnScope.() -> Unit) {
-    val wide = windowWidth() >= 840 && side != null
+    val wide = windowWidth() >= 840 && side != null && !mfpOneColumn()
     if (wide) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(3f), verticalArrangement = Arrangement.spacedBy(16.dp), content = main)

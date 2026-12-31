@@ -10675,6 +10675,17 @@
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
+    "addFood.macrosAbove": {
+      "en-US": "From the macros, it would be about {n} kcal. Your number counts.",
+      "pt-BR": "Pelos macros, seriam cerca de {n} kcal. Vale o que você informou.",
+      "parametros": [
+        "n"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
+    },
     "addFood.quantityInvalid": {
       "en-US": "Enter a quantity greater than 0.",
       "pt-BR": "Informe uma quantidade maior que 0.",
@@ -22227,6 +22238,7 @@
         "workout"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
@@ -22237,6 +22249,7 @@
         "exercises"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
@@ -22244,6 +22257,7 @@
       "en-US": "New exercise order",
       "pt-BR": "Nova ordem dos exercícios",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
@@ -23150,6 +23164,7 @@
       "en-US": "Goal completed.",
       "pt-BR": "Objetivo concluído.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },
@@ -23157,6 +23172,7 @@
       "en-US": "Goal archived.",
       "pt-BR": "Objetivo arquivado.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },
@@ -23164,6 +23180,7 @@
       "en-US": "Goal reactivated.",
       "pt-BR": "Objetivo reativado.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },
@@ -23171,6 +23188,7 @@
       "en-US": "Goal deleted.",
       "pt-BR": "Objetivo excluído.",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },

@@ -61,7 +61,7 @@ export function createRecipeQueries(views: RecordMirror & Pick<DirectoryStore, '
       const today = localDateOf(clock.now(), q.timeZone);
       const menus = await listMenus(views, q.familyId);
       const menuWeeks = menus
-        .filter((m) => addDays(m.weekStart, 6) >= today && m.meals.some((x) => x.recipe.recipeId === q.recipeId))
+        .filter((m) => addDays(m.weekStart, 6) >= today && m.meals.some((x) => (x.items ?? [x]).some((dish) => dish.recipe.recipeId === q.recipeId)))
         .map((m) => m.weekStart)
         .sort();
       return { ...recipeDetail(recipe), menuWeeks };

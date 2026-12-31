@@ -1,5 +1,13 @@
 package com.myfamilypal.feature.workouts.capturas.plano
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -8,6 +16,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.myfamilypal.core.testing.SimulatedKeyboard
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
@@ -73,6 +82,7 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -106,6 +116,8 @@ class PlanCase(
     val scenario: String? = null,
     /** What the person does on the screen before the capture (a drag), after [PlanScreen.act]. */
     val gesture: (ComposeContentTestRule.() -> Unit)? = null,
+    /** The phone on its side (800 x 360), as the prototype draws it: one image, kept as compact in the roteiro. */
+    val lying: Boolean = false,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + listOfNotNull(scenario, id).joinToString(" - ")
 }
@@ -121,7 +133,7 @@ class PlanQualifiersRule(private val v: PlanVariant) : TestRule {
         override fun evaluate() {
             val before = Locale.getDefault()
             val locale = v.case.locale
-            RuntimeEnvironment.setQualifiers("${locale.language}-r${locale.country}-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
+            RuntimeEnvironment.setQualifiers("${locale.language}-r${locale.country}-${if (v.case.lying) "w800dp-h360dp-land" else v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
             Locale.setDefault(locale)
             try {
                 base.evaluate()
@@ -129,6 +141,16 @@ class PlanQualifiersRule(private val v: PlanVariant) : TestRule {
                 Locale.setDefault(before)
             }
         }
+    }
+}
+
+private val LYING_KEYBOARD = 200.dp
+
+/** The system draws the keyboard, not the app: the same plain block as in the prototype marks its place. */
+@Composable
+private fun KeyboardPlace() = Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+    Box(Modifier.fillMaxWidth().height(LYING_KEYBOARD).background(Color(0xFFD9D9DE)), contentAlignment = Alignment.Center) {
+        Text("Teclado do celular", color = Color(0xFF55555C), style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -172,6 +194,7 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                     MfpNavigationSuite(destinations = destinations, selected = "saude", onSelect = {}, showTabBar = v.case.destination) {
                         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { screen.content() }
                     }
+                    if (v.case.lying) KeyboardPlace()
                 }
             }
         }
@@ -253,6 +276,10 @@ class PlanScreenshotTest(private val v: PlanVariant) {
         val cases = listOf(
             // BibliotecaExercicios
             PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-TREINO-003"), "biblioteca-exercicios-lista", library(pickDay3) { rowSearch() }, sizes = all),
+            PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-busca-deitada", library(pickDay3) { rowSearch() }, lying = true, scenario = "C08 Buscar com o celular deitado", gesture = {
+                onNode(hasSetTextAction()).performSemanticsAction(SemanticsActions.RequestFocus)
+                SimulatedKeyboard.show(LYING_KEYBOARD.value.toInt() * 2)
+            }),
             PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-ingles", library(pickDay3) { setQuery("row"); toggle("one-arm-dumbbell-row"); toggle("barbell-bent-over-row") },
                 locale = Locale.US, scenario = "C03 Busca no idioma do app"),
             PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-filtro", library(pickDay3) {
