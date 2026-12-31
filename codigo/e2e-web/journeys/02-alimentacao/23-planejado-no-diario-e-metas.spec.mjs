@@ -5,7 +5,7 @@
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-ALI-DIARIO-002 · C03 Dia futuro mostra o planejado; C04 Planejado não conta como consumido
-//   RF-ALI-DIARIO-006 · C05 Trocar um item
+//   RF-ALI-DIARIO-006 · C05 Trocar um item; C07 Item com restrição
 //   RF-ALI-DIARIO-013 · C02 Lanche da noite desligado
 //   RF-ALI-DIARIO-014 · C03 Acima da meta; C05 Resumo compacto ao adicionar
 //   RF-ALI-MACRO-004  · C01 Alteração
@@ -95,6 +95,32 @@ test('[RF-ALI-DIARIO-002][RF-ALI-DIARIO-006][RF-ALI-DIARIO-013][RF-ALI-DIARIO-01
   await test.step('hoje, o jantar planejado não entra no consumido até "Comi o planejado" (DIARIO-002 C04)', async () => {
     await main(page).getByRole('button', { name: 'Hoje', exact: true }).click();
     await expect(meal(page, 'Jantar')).toContainText('No cardápio:', SETTLED);
+    await expect(summary(page)).toContainText(/Consumido\s*0(\D|$)/);
+  });
+
+  await test.step('com intolerância à lactose, trocar pelo iogurte pergunta antes; "Cancelar" não registra e mantém a troca (DIARIO-006 C07)', async () => {
+    await main(page).getByRole('button', { name: 'Mais ações' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Dieta e alergias' }).click();
+    await page.getByRole('region', { name: 'Alergias e intolerâncias' }).getByRole('link', { name: 'Alterar: Alergias e intolerâncias' }).click();
+    await page.getByRole('checkbox', { name: 'Intolerância à lactose' }).check();
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(notice(page, 'Restrições salvas.')).toBeVisible();
+    await openSection(page, 'Diário');
+    await meal(page, 'Jantar').getByRole('button', { name: 'Comi o planejado' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Registrar jantar' });
+    await sheet.getByRole('button', { name: `Trocar ${CHICKEN}` }).click();
+    const search = page.getByRole('dialog', { name: `Trocar ${CHICKEN}` });
+    await search.getByRole('searchbox').fill('Iogurte com aveia');
+    await search.getByRole('button', { name: /^Iogurte com aveia / }).click();
+    await sheet.getByRole('button', { name: 'Registrar tudo' }).click();
+    // The menu has one dish per meal (DEC-2362): alone, it gets the warning of one item.
+    const warning = page.getByRole('alertdialog', { name: 'Contém leite: atenção à intolerância à lactose de Marina Teste' });
+    await expect(warning).toContainText('Iogurte com aveia está marcado com leite. O aviso não impede: registrar mesmo assim?');
+    await warning.getByRole('button', { name: 'Cancelar' }).click();
+    await expect(warning).toBeHidden();
+    await expect(sheet).toContainText(`No lugar de ${CHICKEN}`);
+    await sheet.getByRole('button', { name: 'Fechar' }).click();
+    await expect(meal(page, 'Jantar').getByRole('button', { name: 'Comi o planejado' })).toBeVisible();
     await expect(summary(page)).toContainText(/Consumido\s*0(\D|$)/);
   });
 

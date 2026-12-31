@@ -33,6 +33,43 @@ body,
 /* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep
    their height. */
 .mfp-tabs { flex: none; }
+/* Large text (RNF-USAB-005): 200% text, or 200% zoom down to a 320 px page. The widths are in `em` of the component, so
+   the text decides and not the phone: with the normal text on a phone from 360 px, nothing here applies. */
+/* SegmentedControl: what does not fit scrolls sideways inside the track; the height is kept, as in Tabs. */
+.mfp-segmented { overflow: auto hidden; min-height: calc(var(--mfp-size-control-sm) + 8px); scrollbar-width: none; }
+.mfp-segmented::-webkit-scrollbar { display: none; }
+/* TabBar: every destination stays on the screen; a label that does not fit ends in an ellipsis (README of the TabBar). */
+.mfp-tab-bar { container: mfp-tab-bar / inline-size; }
+@container mfp-tab-bar (max-width: 20.5em) {
+  .mfp-tab-bar__item { flex: 1 1 auto; min-width: 0; padding-inline: 0; }
+  .mfp-tab-bar__icon { max-width: 100%; }
+}
+@container mfp-tab-bar (max-width: 19em) {
+  .mfp-tab-bar__item > span:last-child { position: relative; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+/* ListItem: the title wraps instead of losing its end, and a badge, a value or a group of buttons at the end goes under
+   the content (README of the ListItem). The content starts from 0, so with the normal text the row never breaks. The
+   narrowest row of the app with the normal text is 248 px, in the list pane of a tablet: 15em is under it. */
+.mfp-list-item { container: mfp-list-item / inline-size; }
+.mfp-list-item:has(> .mfp-list-item__trailing) { flex-wrap: wrap; }
+/* A row straight in the scrolling column keeps the height of its text ("Preferências" in the family). */
+.mfp-screen__body > .mfp-list-item { flex-shrink: 0; }
+/* 200% zoom: the text is normal and the page is 320 px. */
+@media (max-width: 340px) { .mfp-list-item__title { white-space: normal; overflow-wrap: anywhere; } }
+@container mfp-list-item (max-width: 15em) {
+  .mfp-list-item__title { white-space: normal; overflow-wrap: anywhere; }
+  .mfp-list-item__trailing:is(:has(.mfp-badge), :has(button ~ button), :not(:has(svg, img, input, button, a))) { flex: 1 0 100%; flex-wrap: wrap; box-sizing: border-box; }
+  .mfp-list-item__leading ~ .mfp-list-item__trailing:is(:has(.mfp-badge), :has(button ~ button), :not(:has(svg, img, input, button, a))) { padding-inline-start: 56px; }
+}
+/* EnergySummary: the ring grows with its text; the two sides go under it and the macros one under the other. */
+.mfp-energy-summary__ring { width: 9.25em; }
+@container energy (max-width: 360px) { .mfp-energy-summary__ring { width: 7em; } }
+@container energy (max-width: 15em) {
+  .mfp-energy-summary__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfp-energy-summary__ring { grid-area: 1 / 1 / 2 / 3; justify-self: center; }
+  .mfp-energy-summary__side { grid-row: 2; }
+  .mfp-energy-summary__macros { grid-template-columns: minmax(0, 1fr); }
+}
 .mfp-list-detail { height: 100%; min-height: 0; }
 .mfp-list-detail__list, .mfp-list-detail__detail { height: 100%; min-height: 0; min-width: 0; }
 /* Family list-detail from expanded (FamiliaAdaptativa): one TopBar over both panes; list and profile share one
@@ -119,6 +156,19 @@ body,
 .mfp-facts dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Reinforced confirmation: list of what changes (the `proto-consequences` of the approved prototypes). */
+/* A question longer than the screen (larger font, browser zoom, phone on its side): the text scrolls under the actions,
+   which stay in view (RNF-USAB-005, DIV-2584). */
+.mfp-dialog { max-height: calc(100vh - 2 * var(--mfp-space-4)); max-height: calc(100dvh - 2 * var(--mfp-space-4)); overflow-y: auto; }
+.mfp-dialog > * { flex-shrink: 0; }
+.mfp-dialog__actions {
+  position: sticky; z-index: 1; bottom: calc(-1 * var(--mfp-space-6)); margin-bottom: calc(-1 * var(--mfp-space-6)); padding-bottom: var(--mfp-space-6);
+  background: var(--mfp-bg-surface-raised);
+}
+.mfp-dialog[data-actions-flow] .mfp-dialog__actions { position: static; }
+/* The browser does not discount the sticky row when it brings what has the focus into view. */
+.mfp-dialog > :not(.mfp-dialog__actions),
+.mfp-dialog > :not(.mfp-dialog__actions) :is(.mfp-field, a, button, input, select, textarea, [tabindex]) { scroll-margin-block: var(--mfp-space-2) calc(var(--mfp-dialog-actions, 0px) + var(--mfp-space-2)); }
+.mfp-dialog[data-actions-flow] > *, .mfp-dialog[data-actions-flow] > * :is(.mfp-field, a, button, input, select, textarea, [tabindex]) { scroll-margin-block: var(--mfp-space-2); }
 .mfp-dialog__consequences { margin: 0; padding-left: 20px; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-primary); display: flex; flex-direction: column; gap: 4px; }
 
 /* Compartilhar convite (web): diálogo mais largo, como o protótipo Compartilhar (share-dialog). */
@@ -217,7 +267,13 @@ body,
 .mfp-nutri-log-sheet { padding: 0 16px 16px; }
 .mfp-nutri-log-sheet .mfp-energy-summary-compact { padding: 8px 12px; }
 @media (prefers-reduced-motion: reduce) { .mfp-nutri-others__head svg { transition: none; } }
-.mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
+/* 120px and the rest, side by side; with a larger text, where the second does not fit, one under the other. */
+.mfp-nutri-qty { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); }
+.mfp-nutri-qty > * { min-width: 0; flex: 9999 1 7em; }
+.mfp-nutri-qty > :first-child { flex: 1 0 120px; }
+/* "Alterar registro": the measure has a long name ("colher de sopa (15 g)"), so it goes under the quantity sooner. */
+.mfp-nutri-qty--measure > :nth-child(2) { flex-basis: 10em; }
+.mfp-nutri-qty > :only-child { flex: 0 0 120px; }
 .mfp-nutri-segmented { width: 100%; }
 /* Two actions in the dock (prototype `sx-dock`): the primary fills the width in compact, from medium both go right. */
 .mfp-nutri-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
@@ -323,6 +379,7 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 [data-mfp-keyboard] #root { position: relative; top: var(--mfp-visible-top); height: var(--mfp-visible-height); }
 [data-mfp-keyboard] .mfp-action-dock { padding-bottom: var(--mfp-space-3); }
 [data-mfp-keyboard] .mfp-scrim { top: var(--mfp-visible-top); bottom: var(--mfp-visible-bottom); }
+[data-mfp-keyboard] .mfp-dialog { max-height: calc(var(--mfp-visible-height) - 2 * var(--mfp-space-4)); }
 [data-mfp-keyboard] .mfp-sheet { bottom: var(--mfp-visible-bottom); padding-bottom: var(--mfp-space-4); max-height: calc(var(--mfp-visible-height) - var(--mfp-space-2)); }
 [data-mfp-keyboard] .mfp-sheet--side { top: var(--mfp-visible-top); max-height: none; }
 [data-mfp-keyboard] .mfp-snackbar-host { margin-bottom: var(--mfp-visible-bottom); }
@@ -337,6 +394,27 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 .mfp-rest-timer--compact .mfp-rest-timer__center { display: flex; align-items: baseline; gap: 12px; text-align: start; }
 .mfp-rest-timer--compact .mfp-rest-timer__time { font-size: 24px; }
 .mfp-rest-timer--compact .mfp-rest-timer__adjust { min-height: 44px; }
+
+/* Larger text (RNF-USAB-005, DIV-2585): the column of "Série" grows with its header, and the clock of the rest takes a line
+   of its own when the buttons do not fit beside it. At the usual size nothing changes. */
+@supports (grid-template-columns: subgrid) {
+  .mfp-set-table { display: grid; grid-template-columns: minmax(60px, max-content) repeat(2, minmax(0, 1fr)) 64px; column-gap: 8px; }
+  .mfp-set-table--reps { grid-template-columns: minmax(60px, max-content) minmax(0, 1fr) 64px; }
+  .mfp-set-table > * { grid-column: 1 / -1; }
+  .mfp-set-table > :is(.mfp-set-table__head, .mfp-set-row) { grid-template-columns: subgrid; }
+}
+.mfp-set-table__actions { flex-wrap: wrap; }
+/* The room at the end of a field grows with the text and with its unit: 56px at the usual size, and "g" keeps them at 200%. */
+.mfp-field--unit .mfp-field__input { padding-right: max(56px, 18px + var(--mfp-field-unit, 0em)); }
+.mfp-rest-timer:not(.mfp-rest-timer--compact) { container-type: inline-size; }
+@container (max-width: 13em) {
+  .mfp-rest-timer__center { grid-area: 1 / 1 / 2 / -1; }
+  .mfp-rest-timer__actions { grid-area: 2 / 2; }
+}
+@container (max-width: 9.75em) {
+  .mfp-rest-timer__adjust + .mfp-rest-timer__center + .mfp-rest-timer__adjust { grid-column: 3; }
+  .mfp-rest-timer__actions { grid-area: auto / 1 / auto / -1; }
+}
 
 /* Skeleton ready shapes (component Skeleton, "Formatos prontos"). */
 .mfp-skeleton__head { display: flex; align-items: center; gap: var(--mfp-space-3); }

@@ -1,6 +1,6 @@
 import { MAX_OPTIONS, MIN_OPTIONS, type ChoiceOption } from '../../../domain/choice.ts';
 import type { AssistantTool } from '../../../ports/tools.ts';
-import { joined, textOf, type TextKey } from './labels.ts';
+import { fitted, joined, textOf, type TextKey } from './labels.ts';
 import { invalid, isRefusal, NOT_FOUND, reading, type Member } from './reads.ts';
 import type { ServiceClient } from './service-client.ts';
 
@@ -8,6 +8,9 @@ interface Args {
   readonly of: 'members' | 'items';
   readonly options: ReadonlyArray<{ readonly id: string; readonly label: string }>;
 }
+
+/** Limit of the contract for what a button says. */
+const MAX_LABEL = 80;
 
 const roleOf = ({ kind, role }: Member): TextKey => {
   if (kind === 'dependent') return 'badge.dependent';
@@ -18,7 +21,7 @@ const roleOf = ({ kind, role }: Member): TextKey => {
 export const askToChoose = (services: ServiceClient): Omit<AssistantTool, 'validate'> => ({
   name: 'ask_to_choose',
   description:
-    'Shows one button for each option, when what the person said matches more than one member of the family or more than one item, such as a food or a workout. Write the question in the same step. It ends the request: the touch arrives as the next message.',
+    'Shows one button for each option, when what the person said matches more than one member of the family or more than one item, such as a food or a workout. The options are all of the one thing you ask about: rice and beans never go in the same question. With several in doubt, ask about one at a time. Write the question in the same step. It ends the request: the touch arrives as the next message.',
   inputSchema: {
     type: 'object',
     additionalProperties: false,
@@ -33,7 +36,7 @@ export const askToChoose = (services: ServiceClient): Omit<AssistantTool, 'valid
           additionalProperties: false,
           properties: {
             id: { type: 'string', minLength: 1, maxLength: 64, description: 'Id that came from another tool.' },
-            label: { type: 'string', minLength: 1, maxLength: 80, description: 'Name as it came from the tool, with what tells it apart from the others.' },
+            label: { type: 'string', minLength: 1, maxLength: 200, description: 'Short: the name as it came from the tool, and only what tells it apart from the others. The app cuts it at 80 characters.' },
           },
           required: ['id', 'label'],
         },
@@ -44,7 +47,7 @@ export const askToChoose = (services: ServiceClient): Omit<AssistantTool, 'valid
   run: async (context, args) => {
     const { of, options } = args as unknown as Args;
     const named = await reading(services, context, async (read): Promise<{ readonly options: readonly ChoiceOption[] } | ReturnType<typeof invalid>> => {
-      if (of === 'items') return { options: options.map(({ id, label }) => ({ optionId: id, label })) };
+      if (of === 'items') return { options: options.map(({ id, label }) => ({ optionId: id, label: fitted(label, MAX_LABEL) })) };
       const { items } = await read<{ items: readonly Member[] }>('family', 'ListFamilyMembers');
       const found = options.map(({ id }) => items.find(({ memberId, status }) => memberId === id && status !== 'removed'));
       if (!found.every((member) => member !== undefined)) return NOT_FOUND;

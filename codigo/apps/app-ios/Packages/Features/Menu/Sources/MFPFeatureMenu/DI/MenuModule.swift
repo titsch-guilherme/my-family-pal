@@ -11,9 +11,9 @@ public final class MenuModule: Sendable {
     public let changes = MenuChanges()
     public let flow = MenuFlow()
 
-    /// `cache`: where the last shopping list stays on the device, to be read without a connection.
+    /// `cache`: where the last shopping list and the menu being made step by step stay on the device.
     public init(gateway: any MenuGateway & ShoppingGateway, clock: any MenuClock = SystemMenuClock(), cache: any CacheStore = InMemoryCacheStore()) {
-        useCases = MenuUseCases(gateway: gateway, clock: clock)
+        useCases = MenuUseCases(gateway: gateway, plans: MenuPlanStore(cache: cache), clock: clock)
         shopping = ShoppingUseCases(gateway: gateway, snapshots: ShoppingSnapshotStore(cache: cache))
     }
 
@@ -31,5 +31,14 @@ public final class MenuModule: Sendable {
     @MainActor public func makeRootView(connectivity: any ConnectivityMonitor, sectionNav: AnyView? = nil, onLink: ((MenuLink) -> Void)? = nil,
                                         onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
         MenuRootView(useCases: useCases, shopping: shopping, connectivity: connectivity, changes: changes, flow: flow, sectionNav: sectionNav, onLink: onLink, onDepthChange: onDepthChange)
+    }
+
+    /// The shopping list over another section of Alimentação (RF-ALI-COMPRAS-008). `onOpenMenu` leads to Cardápio, always on the week.
+    @MainActor public func makeShoppingList(connectivity: any ConnectivityMonitor, onBack: @escaping () -> Void, onOpenMenu: @escaping () -> Void) -> some View {
+        ShoppingListRootView(useCases: shopping, connectivity: connectivity, onBack: onBack, onViewMenu: { [flow] in
+            flow.stack = []
+            onBack()
+            onOpenMenu()
+        })
     }
 }

@@ -2,6 +2,7 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
@@ -219,19 +220,47 @@ class DiaryViewModel @Inject constructor(
 
     /**
      * RF-ALI-DIARIO-006: "Registrar tudo" logs each checked item of the planned meal, as it was planned, with another
-     * quantity or swapped; the Snackbar undoes them all.
+     * quantity or swapped; the Snackbar undoes them all. Items with something the member avoids go to [onWarning] first, all
+     * in one warning, and nothing is logged until it is [confirmed] (RN-ALI-DIARIO-012). "Trocar" during the reads gives up
+     * ([giveUp]).
      */
-    fun logPlanned(meal: Meal, records: List<PlannedRecord>, onDone: () -> Unit) {
+    fun logPlanned(meal: Meal, records: () -> List<PlannedRecord>, confirmed: Boolean, onWarning: (List<PlannedRecord>, RestrictionWarning) -> Unit, onDone: () -> Unit) {
         val day = current() ?: return
-        if (records.isEmpty() || !canChange()) return
-        run({ logAll(day, meal, records) }) { ids ->
+        if (records().isEmpty() || !canChange()) return
+        var logged = emptyList<PlannedRecord>()
+        var warning: RestrictionWarning? = null
+        runReading({ logging ->
+            when (val r = if (confirmed) MfpResult.Success(records() to null) else check(day, records)) {
+                is MfpResult.Failure -> r
+                is MfpResult.Success -> {
+                    logged = r.value.first
+                    warning = r.value.second
+                    if (warning == null) {
+                        logging()
+                        logAll(day, meal, logged)
+                    } else {
+                        MfpResult.Success(emptyList())
+                    }
+                }
+            }
+        }) { ids ->
+            warning?.let { return@runReading onWarning(logged, it) }
+            if (ids.isEmpty()) return@runReading
             changed()
             onDone()
-            val only = records.singleOrNull()
-            val notice = if (only != null) FoodsNotice.PlannedLogged(meal, only.name, only.amount) else FoodsNotice.Logged(records.size, null, meal)
+            val only = logged.singleOrNull()
+            val notice = if (only != null) FoodsNotice.PlannedLogged(meal, only.name, only.amount) else FoodsNotice.Logged(logged.size, null, meal)
             emit(FoodsEffect.Undoable(notice) { run({ removeAll(day, ids) }) { changed() } })
         }
     }
+
+    /** The items as they are when the reads end, and the warning about them, if any. */
+    private suspend fun check(day: Day, records: () -> List<PlannedRecord>): MfpResult<Pair<List<PlannedRecord>, RestrictionWarning?>> =
+        when (val avoids = diary.gateway.getDietaryRestrictions(day.context.familyId, day.memberId)) {
+            is MfpResult.Failure -> avoids
+            is MfpResult.Success -> diary.conflicts(day.context, avoids.value, records) { it.source }
+                .map { (items, conflicts) -> items to conflicts.takeIf { it.isNotEmpty() }?.let { RestrictionWarning(avoids.value, it, items.size) } }
+        }
 
     private suspend fun logAll(day: Day, meal: Meal, records: List<PlannedRecord>): MfpResult<List<String>> {
         val ids = mutableListOf<String>()

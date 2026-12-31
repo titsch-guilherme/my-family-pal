@@ -59,7 +59,7 @@ class FakeSessionArchive(private val store: FakeHealthStore) : SessionArchive {
      */
     private fun applyToWorkouts(session: CompletedSession): Boolean {
         val workout = session.workoutId?.let { store.workouts[it] }
-        val edited = workout?.updatedAt?.let { edit -> session.startedAt?.let(edit::isAfter) } == true
+        val edited = workout != null && SessionRules.editedSince(workout, session.workoutVersion, session.startedAt)
         val options = if (edited) SaveOptions() else session.options
         if (workout != null) {
             store.workouts[workout.id] = workout.copy(exercises = SessionRules.updatedExercises(session.exercises, workout.exercises, options), lastSessionOn = session.date)

@@ -145,6 +145,8 @@ class HttpSessionArchive(
                 put("memberId", s.memberId)
                 put("sessionId", s.id)
                 put("workoutId", s.workoutId?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
+                // Known only when the service gave it in GetWorkout, so it also takes it back (DIV-2349).
+                if (s.workoutId != null) s.workoutVersion?.let { put("workoutVersion", it) }
                 put("startedAt", instant(started))
                 put("finishedAt", instant(finished))
                 if (s.pausedSeconds > 0) put("pausedSeconds", s.pausedSeconds)

@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-008
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 247fae6440e92b09
-atualizado: 2026-12-28
+base: 5666365ef80b7307
+atualizado: 2026-12-31
 ---
 
 # RF-SAU-EXECUCAO-008 · servico-saude — Salvar ou descartar a sessão e atualizar o treino
@@ -102,7 +102,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXECUCAO-006` | `7ad015706cd0ac3e` |
 | RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` |
 | Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `829870653fa273c2` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `4c074622ef306f61` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `836b0155e6692602` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDiscarded.v1.json` | `3bf3f731fbe97c08` |
@@ -127,3 +127,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (66b64dc0→79375315); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (a7987878→836b0155) |
 | 2026-12-28 | base alterada | Cenário `O treino mudou durante a sessão` (novo); Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (79375315→82987065); RN `RN-SAU-EXECUCAO-006` (7d9bb3ea→7ad01570) |
 | 2026-12-28 | status a atualizar → implementada |  |
+| 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (82987065→4c074622) |
+| 2026-12-31 | status a atualizar → implementada |  |

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar
 afeta: []
 rf: RF-ALI-DIARIO-018
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-ALI-DIARIO-018 Ver no diário os ingredientes de cada prato
@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `ab3bb882599266f3` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` | E1 |
-| Tela | `alimentacao/Diario` | `9decb56a4fdb4ef8` | E2 |
+| Tela | `alimentacao/Diario` | `aebc955c4f175a2c` | E7 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -56,7 +56,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `124c8cb5f13e2c85` | E1 |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `fc01a89d981d57d8` | E7 |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,34 +64,34 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Receita registrada mostra os ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Receita registrada mostra os ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Receita registrada mostra os ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E5 | passou |
+| C01 Receita registrada mostra os ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Abrir a lista inteira | ali | N/A | N/A — abrir a lista é da tela | — | — | — |
-| C02 Abrir a lista inteira | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Alimento composto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Alimento composto | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Abrir a lista inteira | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Alimento composto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Alimento composto | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E5 | passou |
 | C04 Alimento simples | ali | N/A | N/A — não mostrar a lista é da tela; o serviço não envia ingredientes no alimento simples (C01) | — | — | — |
-| C04 Alimento simples | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 A receita muda depois | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Alimento simples | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E5 | passou |
+| C05 A receita muda depois | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E5 | passou |
 | C05 A receita muda depois | web | N/A | N/A — o registro guarda a própria cópia dos ingredientes no serviço; a tela só mostra o que ele devolve | — | — | — |
-| C06 Registro de antes da mudança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Registro de antes da mudança | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C07 Copiar e remover o prato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Copiar e remover o prato | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Receita registrada mostra os ingredientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Abrir a lista inteira | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Alimento composto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C04 Alimento simples | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C06 Registro de antes da mudança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E5 | passou |
+| C06 Registro de antes da mudança | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E5 | passou |
+| C07 Copiar e remover o prato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-018.test.ts` | Local (Vitest) | E5 | passou |
+| C07 Copiar e remover o prato | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-018.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Receita registrada mostra os ingredientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Abrir a lista inteira | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C03 Alimento composto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C04 Alimento simples | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C05 A receita muda depois | ios | N/A | N/A — o registro guarda a própria cópia dos ingredientes no serviço; a tela só mostra o que ele devolve | — | — | — |
-| C06 Registro de antes da mudança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C07 Copiar e remover o prato | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C01 Receita registrada mostra os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Abrir a lista inteira | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C04 Alimento simples | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Registro de antes da mudança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C07 Copiar e remover o prato | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario018Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Receita registrada mostra os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Abrir a lista inteira | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 Alimento simples | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C05 A receita muda depois | and | N/A | N/A — o registro guarda a própria cópia dos ingredientes no serviço; a tela só mostra o que ele devolve | — | — | — |
-| C06 Registro de antes da mudança | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C07 Copiar e remover o prato | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Registro de antes da mudança | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C07 Copiar e remover o prato | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario018Test.kt` | Local (JVM, Gradle) | E6 | passou |
 
 ## 2. Execuções
 
@@ -103,6 +103,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-28 | `9709dda5ba` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#969; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-28 | `15b6d21da89d8fd10e48986ee04966867b99dd76` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1010: suíte do módulo 02 no Android; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051): servico-alimentacao command-side 499 e query-side 365; web-app foods 356, menu 205, recipes 82 e shell 223, sem falha |
+| E6 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | [PR 1047](https://github.com/titsch-guilherme/my-family-pal/pull/1047): suíte do módulo 02 no Android, 4.286 testes sem falha |
+| E7 | 2026-12-31 | `24e35a763e` | Local (swift test, macOS) | passou | [PR 1029](https://github.com/titsch-guilherme/my-family-pal/pull/1029): Menu 198, Foods 321 e Recipes 73, sem falha |
 
 ## 3. RNF verificados junto
 
@@ -117,6 +120,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-28 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
 | V2 | 2026-12-28 | só web: Tela `alimentacao/Diario` ee4b1fd8→9decb56a | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
+| V3 | 2026-12-31 | só ali, web: Tela `alimentacao/Diario` 9decb56a→aebc955c; Fluxo `alimentacao/01-registrar-no-diario` 124c8cb5→fc01a89d | C01, C02, C03, C04, C05, C06, C07 | — | E5 |
+| V4 | 2026-12-31 | só and: Tela `alimentacao/Diario` falta em and, ios; Fluxo `alimentacao/01-registrar-no-diario` falta em and, ios | C01, C02, C03, C04, C05, C06, C07 | — | E6 |
+| V5 | 2026-12-31 | só ios: Tela `alimentacao/Diario` falta em ios; Fluxo `alimentacao/01-registrar-no-diario` falta em ios | C01, C02, C03, C04, C05, C06, C07 | — | E7 |
 
 ## 5. Critérios retirados
 

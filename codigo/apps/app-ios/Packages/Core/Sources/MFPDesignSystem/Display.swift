@@ -206,6 +206,14 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let danger: Bool
     let leading: Leading
     let trailing: Trailing
+    private var seal: String?
+    private var notice: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// A success seal over the title ("Melhor para o dia").
+    public func seal(_ text: String?) -> Self { var c = self; c.seal = text; return c }
+    /// What to know before choosing the item, under its meta, in the warning color.
+    public func notice(_ text: String?) -> Self { var c = self; c.notice = text; return c }
 
     /// `showsTrailing: false`: linha sem nada à direita, sem o vão de 12 pt (no CSS o elemento não existe).
     public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = false,
@@ -217,24 +225,27 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     }
 
     public var body: some View {
+        // In a larger font the name wraps, never cut, and `trailing` goes below what it would squeeze (README, "Com fonte
+        // grande"); the chevron stays at the end. At the usual size nothing changes.
+        let larger = typeSize > .large
         let row = HStack(spacing: MfpSpace.s3) {
             leading
-            VStack(alignment: .leading, spacing: 2) {
-                if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
-                // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
-                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(1)
-                // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
-                if let meta {
-                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
-                        .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+            if larger, showsTrailing {
+                MfpBesideOrBelow(gap: MfpSpace.s3, belowGap: 6) {
+                    content(titleLines: nil)
+                    HStack(spacing: MfpSpace.s2) { trailing }
+                    words(title, MfpFont.sans(16, .body, .bold))
+                    words(shownMeta ?? "", MfpFont.meta)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
+                // aqui somava um terceiro vão e quebrava metas que cabem no protótipo ("Conta Google · Administrador").
+                content(titleLines: larger ? nil : 1).frame(maxWidth: .infinity, alignment: .leading)
             }
-            // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
-            // aqui somava um terceiro vão e quebrava metas que cabem no protótipo ("Conta Google · Administrador").
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if showsTrailing || chevron {
+            if larger ? chevron : (showsTrailing || chevron) {
                 HStack(spacing: MfpSpace.s2) {
-                    trailing
+                    if !larger { trailing }
                     if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
                 }
             }
@@ -258,6 +269,75 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                         .strokeBorder(selected ? MfpColor.borderFocus : MfpColor.borderDefault, lineWidth: selected ? 2 : 1)
                 }
         }
+    }
+
+    /// mfp-list-item__meta: o separador " · " quebra depois do ponto, como no navegador.
+    private var shownMeta: String? { meta?.replacingOccurrences(of: " · ", with: "\u{00A0}· ") }
+
+    private func content(titleLines: Int?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let seal { MfpBadge(seal, tone: .success).padding(.bottom, 4) }
+            if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
+            // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
+            Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(titleLines)
+                .mfpLineHeight(seal == nil && notice == nil ? MfpFont.sansNaturalLineHeight : 1.3, size: 16)
+            // mfp-list-item__meta 13/1.4.
+            if let shownMeta {
+                Text(shownMeta).font(MfpFont.meta)
+                    .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+            }
+            if let notice {
+                HStack(alignment: .top, spacing: 6) {
+                    MfpStrokeIcon("M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z", size: 16, lineWidth: 1.33)
+                    Text(notice).font(MfpFont.sans(13, .footnote, .medium)).mfpLineHeight(1.35, size: 13).fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(MfpColor.warningFg).padding(.top, 4)
+            }
+        }
+    }
+
+    /// Only measured: as wide as the widest piece of the text that no line can break ("Google ·" is one).
+    private func words(_ text: String, _ font: Font) -> some View {
+        VStack(spacing: 0) {
+            ForEach(Array(text.split(separator: " ").enumerated()), id: \.offset) { Text($0.element).font(font).lineLimit(1) }
+        }
+        .hidden().accessibilityHidden(true)
+    }
+}
+
+/// The text and what ends its row: side by side while the text keeps half of the width and its widest words (the subviews
+/// after the second, never seen); otherwise the second goes below the text.
+struct MfpBesideOrBelow: Layout {
+    let gap: CGFloat
+    let belowGap: CGFloat
+
+    private struct Plan { var below = false; var text = CGSize.zero; var end = CGSize.zero; var height: CGFloat = 0 }
+
+    private func plan(_ width: CGFloat, _ subviews: Subviews) -> Plan {
+        let ideal = subviews[1].sizeThatFits(.unspecified)
+        guard ideal.width > 0 else {
+            let text = subviews[0].sizeThatFits(ProposedViewSize(width: width, height: nil))
+            return Plan(text: text, height: text.height)
+        }
+        let left = width - gap - ideal.width
+        let below = left < width / 2 || subviews.dropFirst(2).contains { $0.sizeThatFits(.unspecified).width > left }
+        let text = subviews[0].sizeThatFits(ProposedViewSize(width: below ? width : left, height: nil))
+        let end = below ? subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil)) : ideal
+        return Plan(below: below, text: text, end: end, height: below ? text.height + belowGap + end.height : max(text.height, end.height))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let end = subviews[1].sizeThatFits(.unspecified).width
+        let width = proposal.width ?? subviews[0].sizeThatFits(.unspecified).width + (end > 0 ? gap + end : 0)
+        return CGSize(width: width, height: plan(width, subviews).height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let p = plan(bounds.width, subviews)
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: p.below ? bounds.minY : bounds.midY - p.text.height / 2), proposal: ProposedViewSize(width: p.text.width, height: nil))
+        let x = p.below ? bounds.minX : bounds.maxX - p.end.width
+        subviews[1].place(at: CGPoint(x: x, y: p.below ? bounds.maxY - p.end.height : bounds.midY - p.end.height / 2), proposal: ProposedViewSize(p.end))
+        for word in subviews.dropFirst(2) { word.place(at: bounds.origin, proposal: .zero) }
     }
 }
 
@@ -314,13 +394,17 @@ public struct MfpProgressBar: View {
     let showLabel: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = -0.4
+    private var thin = false
+
+    /// 6 pt, beside other bars ("Cobertura do dia").
+    public func thinner() -> Self { var c = self; c.thin = true; return c }
 
     public init(_ label: String, value: Double? = nil, large: Bool = false, module: MfpModule? = nil, showLabel: Bool = true) {
         self.label = label; self.value = value; self.large = large; self.module = module; self.showLabel = showLabel
     }
 
     public var body: some View {
-        let height: CGFloat = large ? 12 : 8
+        let height: CGFloat = large ? 12 : thin ? 6 : 8
         let fill = module?.foreground ?? MfpColor.progressFill
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
             GeometryReader { geo in
@@ -388,7 +472,8 @@ public struct MfpMacroBar: View {
 
 /// Corpo de uma tela, como nos protótipos (`mfp-screen__body`): rolagem com 8/16/24 pt (margens de 24 pt em largura
 /// regular), coluna de leitura (`maxWidth`: 560 de formulário e lista, 720 de detalhe) e `spacing` entre os blocos
-/// (12 nas telas principais, 16 no detalhe, 20 nos formulários). `dock` fica ancorado embaixo, fora da rolagem.
+/// (12 nas telas principais, 16 no detalhe, 20 nos formulários). `dock` fica ancorado embaixo, fora da rolagem; com o
+/// teclado aberto e pouca altura, vai para o fim da rolagem (`MfpActionPlace`).
 public struct MfpScreen<Content: View, Dock: View>: View {
     let maxWidth: CGFloat
     let spacing: CGFloat
@@ -404,16 +489,20 @@ public struct MfpScreen<Content: View, Dock: View>: View {
     public var body: some View {
         let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
         ScrollView {
-            VStack(alignment: .leading, spacing: spacing) { content }
-                .frame(maxWidth: maxWidth, alignment: .leading)
-                .padding(.horizontal, margin)
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, MfpSpace.s6)
-                .frame(maxWidth: .infinity)
+            // The content keeps its place in the tree when the action moves, so the field does not lose the focus.
+            VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: spacing) { content }
+                    .frame(maxWidth: maxWidth, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, MfpSpace.s6)
+                    .frame(maxWidth: .infinity)
+                MfpAction(.scrolls) { dock }
+            }
         }
         .mfpScrollsWithKeyboard()
         .mfpScrollsToTopOnReselect()
-        .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+        .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { dock } }
         .background(MfpColor.bgApp)
     }
 }
@@ -547,7 +636,9 @@ private struct DockMinWidth: Layout {
 /// contêiner: o item mais largo que ele quebra o texto por dentro (DIV-2040), como um selo de alérgeno de nome comprido.
 public struct MfpCluster: Layout {
     let spacing: CGFloat
-    public init(spacing: CGFloat = MfpSpace.s2) { self.spacing = spacing }
+    let lineSpacing: CGFloat
+    /// `lineSpacing`: between the lines, when it is not the one between the items (`gap: 6px 14px`).
+    public init(spacing: CGFloat = MfpSpace.s2, lineSpacing: CGFloat? = nil) { self.spacing = spacing; self.lineSpacing = lineSpacing ?? spacing }
 
     private func rows(_ width: CGFloat, _ subviews: Subviews) -> [[(Int, CGSize)]] {
         var rows: [[(Int, CGSize)]] = [[]]
@@ -565,7 +656,7 @@ public struct MfpCluster: Layout {
     public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
         let rs = rows(width, subviews)
-        let height = rs.map { $0.map(\.1.height).max() ?? 0 }.reduce(0, +) + spacing * CGFloat(max(rs.count - 1, 0))
+        let height = rs.map { $0.map(\.1.height).max() ?? 0 }.reduce(0, +) + lineSpacing * CGFloat(max(rs.count - 1, 0))
         let used = rs.map { r in r.map(\.1.width).reduce(0, +) + spacing * CGFloat(max(r.count - 1, 0)) }.max() ?? 0
         return CGSize(width: proposal.width ?? used, height: height)
     }
@@ -579,7 +670,7 @@ public struct MfpCluster: Layout {
                 subviews[i].place(at: CGPoint(x: x, y: y + (h - size.height) / 2), proposal: ProposedViewSize(size))
                 x += size.width + spacing
             }
-            y += h + spacing
+            y += h + lineSpacing
         }
     }
 }

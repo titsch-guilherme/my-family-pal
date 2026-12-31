@@ -323,6 +323,15 @@ onFlowComplete:
     file: ../../subflows/ir-para-secao.yaml
     env:
       SECAO: "Cardápio"
+# No Android "Montar passo a passo" vem antes, e o botão pode ficar abaixo da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Gerar cardápio"
+          direction: DOWN
+          timeout: 20000
 - extendedWaitUntil:
     visible: "Gerar cardápio"
     timeout: 20000
@@ -345,6 +354,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - evalScript: ${output.dia = 0}
 - evalScript: ${output.dias = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]}
 - repeat:
@@ -365,14 +379,18 @@ onFlowComplete:
             text: "Café com leite"
             below: "Café da manhã"
           direction: DOWN
-      # Sem receita, o almoço e o jantar ficam sem item: o composto não vai para uma refeição que não foi marcada.
-      - assertNotVisible: "Almoço"
       - scrollUntilVisible:
           element:
             text: "Café com leite"
             below: "Lanche da tarde"
           direction: DOWN
-      - assertNotVisible: "Almoço"
-      - assertNotVisible: "Jantar"
+      # Sem receita, o almoço e o jantar ficam sem item: o composto não vai para uma refeição que não foi marcada. As refeições
+      # vazias ficam no fim do dia, com o botão de escolher (RN-ALI-CARDAPIO-024).
+      - scrollUntilVisible:
+          element: "Escolher almoço"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Escolher jantar"
+          direction: DOWN
       - evalScript: ${output.dia = output.dia + 1}
 - takeScreenshot: ${PLAT}-e2e-02-18-cardapio

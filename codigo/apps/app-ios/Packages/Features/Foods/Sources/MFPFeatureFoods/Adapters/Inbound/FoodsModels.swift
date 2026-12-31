@@ -63,6 +63,8 @@ public enum FoodsScreen: Hashable, Sendable {
     case menuMeals(String)
     /// "Ler código de barras" from the list (RF-ALI-ALIMENTO-002, -008).
     case barcode
+    /// The family's shopping list, opened from this section (RF-ALI-COMPRAS-008). The app gives the screen.
+    case shopping
     // Diary (RF-ALI-DIARIO-*)
     case add(meal: Meal?)
     /// Adicionar alimento with the recipe of "Registrar no diário" in "Quanto?" (RF-ALI-RECEITA-002).

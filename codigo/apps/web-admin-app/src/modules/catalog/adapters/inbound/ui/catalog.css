@@ -13,7 +13,8 @@
 .admin-catalog__facts dd { margin: 0; overflow-wrap: anywhere; }
 .admin-catalog__form { margin-top: var(--mfp-space-3); }
 .admin-catalog__per { margin: 0; }
-.admin-catalog__values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mfp-space-3); align-items: start; }
+/* Two columns; one when a larger text leaves less than 6em for each. */
+.admin-catalog__values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6em, (100% - var(--mfp-space-3)) / 2)), 1fr)); gap: var(--mfp-space-3); align-items: start; }
 .admin-catalog__history { margin-top: var(--mfp-space-2); }
 @media (max-width: 1199px) {
   .admin-catalog__grid { grid-template-columns: minmax(0, 1fr); }

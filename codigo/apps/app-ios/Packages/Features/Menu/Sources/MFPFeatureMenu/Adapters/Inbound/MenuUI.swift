@@ -8,7 +8,6 @@ import SwiftUI
 /// Line icons of the Cardapio prototype (24x24, stroke 2).
 enum MenuGlyph {
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
-    static let swap = "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"
     static let copy = "M8 8h11v12H8zM5 16V4h11"
     static let calendar = "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"
     static let chevronLeft = "m15 18-6-6 6-6"
@@ -18,6 +17,8 @@ enum MenuGlyph {
     /// Shopping list and its actions (prototypes Cardapio and ListaDeCompras).
     static let cart = "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01"
     static let remove = "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"
+    static let plus = "M12 5v14M5 12h14"
+    static let check = "M5 12.5l4.5 4.5L19 7.5"
     static let up = "M12 19V5M6 11l6-6 6 6"
     static let down = "M12 5v14M6 13l6 6 6-6"
     /// Clock of the past week banner (prototype Cardapio, `semanaPassada`).
@@ -45,6 +46,7 @@ struct MenuViewport<Content: View>: View {
 /// column (720 pt), the dock at the bottom and the Snackbar above it.
 struct MenuPage<Content: View, Dock: View>: View {
     let title: String
+    var overline: String = T.navNutrition
     var onBack: (() -> Void)?
     var onMore: (() -> Void)?
     /// Opens the shopping list (RF-ALI-COMPRAS-001 C01).
@@ -76,7 +78,7 @@ struct MenuPage<Content: View, Dock: View>: View {
         VStack(spacing: 0) {
             Group {
                 if onMore != nil || onList != nil {
-                    MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack) {
+                    MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack) {
                         if let onList { MfpIconButton(T.shoppingTitle, glyph: MenuGlyph.cart, action: onList) }
                         if let onMore {
                             Button(action: onMore) { MfpStrokeIcon(MenuGlyph.more, size: 24, lineWidth: 2.5) }
@@ -85,21 +87,24 @@ struct MenuPage<Content: View, Dock: View>: View {
                         }
                     }
                 } else {
-                    MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack)
+                    MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack)
                 }
             }
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
             ScrollView {
-                VStack(alignment: .leading, spacing: spacing) {
-                    if let sectionNav { sectionNav }
-                    content()
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: spacing) {
+                        if let sectionNav { sectionNav }
+                        content()
+                    }
+                    .frame(maxWidth: 720, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, MfpSpace.s6)
+                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { dock() }
                 }
-                .frame(maxWidth: 720, alignment: .leading)
-                .padding(.horizontal, margin)
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, MfpSpace.s6)
-                .frame(maxWidth: .infinity)
             }
             .modifier(PullToRefresh(action: onRefresh))
             .mfpScrollsWithKeyboard()
@@ -117,7 +122,7 @@ struct MenuPage<Content: View, Dock: View>: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock, so the snackbar has a place at the bottom.
-                VStack(spacing: 0) { dock() }
+                VStack(spacing: 0) { MfpAction(.fixed) { dock() } }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
                         if Dock.self != EmptyView.self, let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
@@ -214,6 +219,15 @@ struct Note: View {
     }
 }
 
+/// Name of a dish, or of the day being planned (`.mfp-menu-dish`): 600 20/1.25 display.
+struct DishTitle: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        MfpParagraph(text, .serif, size: 20, style: .title3, lineHeight: 1.25).accessibilityAddTraits(.isHeader)
+    }
+}
+
 /// Day group heading ("SÁBADO, 12 · HOJE").
 struct GroupHeading: View {
     let text: String
@@ -230,10 +244,11 @@ struct GroupHeading: View {
 /// Surface block (mfp-nutri-panel): 16 pt corners, 1 pt border, padding 16, gap 12; `label` names the region.
 struct Panel<Content: View>: View {
     var label: String?
+    var spacing: CGFloat = MfpSpace.s3
     @ViewBuilder let content: () -> Content
     var body: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }
-            .padding(MfpSpace.s4)
+        VStack(alignment: .leading, spacing: spacing) { content() }
+            .padding(MfpSpace.s4 + 1)  // 16 and the border
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -246,7 +261,7 @@ struct PanelHeading: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(16, .body, .semibold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+        Text(text).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 16).accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -317,13 +332,11 @@ func coverageRows(_ context: MenuContext, _ coverage: [Coverage], date: MenuDay)
                                note: T.menuNoTargetNote(m.displayName), met: false)
         }
         let pct = MFmt.pct(c.kcal)
-        let macros = [(c.protein, T.menuProteinCoverage), (c.carbs, T.menuCarbsCoverage), (c.fat, T.menuFatCoverage)].compactMap { percent, text in
-            percent.map { CoverageRow.Macro(text: text(MFmt.pct($0)), met: MenuRules.isMet($0)) }
-        }
+        let macros = macroCoverage(c)
         return CoverageRow(id: m.memberId, name: name, value: c.hasKcalTarget ? T.menuCoveragePercent(pct) : "",
                            barLabel: c.hasKcalTarget ? T.menuMemberCoverage(name, pct) : nil,
                            progress: c.hasKcalTarget ? min(max(c.kcal / 100, 0), 1) : nil, macros: macros, note: nil,
-                           met: (!c.hasKcalTarget || MenuRules.isMet(c.kcal)) && macros.allSatisfy(\.met))
+                           met: c.isTargetMet)
     }
 }
 
@@ -358,11 +371,11 @@ struct CoveragePanel: View {
                         }
                     }
                     .frame(minHeight: 21)
-                    if let p = r.progress, let label = r.barLabel { MfpProgressBar(label, value: p, showLabel: false).padding(.top, 2) }
+                    if let p = r.progress, let label = r.barLabel { MfpProgressBar(label, value: p, showLabel: false).padding(.top, r.met ? 0 : 2) }
                     if !r.macros.isEmpty { CoverageMacros(macros: r.macros).padding(.top, 4) }
                     if let n = r.note { Note(n).padding(.top, 14) }
                 }
-                .padding(.top, 1)
+                .padding(.top, r.met ? 0 : 1)  // the row of the badge has its own height, 23.6 + 4
             }
         }
     }
@@ -372,21 +385,58 @@ struct CoveragePanel: View {
     }
 }
 
+/// "✓ 95%" of a macro or of the day: met, in the success color.
+struct MetText: View {
+    let text: String, met: Bool
+    var weight: Font.Weight = .regular, color = MfpColor.textSecondary
+    var body: some View {
+        HStack(spacing: 0) {
+            if met { MfpStrokeIcon(MenuGlyph.check, size: 14, lineWidth: 1.75).foregroundStyle(MfpColor.successFg).padding(.trailing, 2) }
+            Text(text).font(MfpFont.sans(13, .footnote, met ? .bold : weight)).monospacedDigit().foregroundStyle(met ? MfpColor.successFg : color)
+        }
+    }
+}
+
+/// The macros of the target, in percent, with what is met.
+func macroCoverage(_ c: Coverage) -> [CoverageRow.Macro] {
+    [(c.protein, T.menuProteinCoverage), (c.carbs, T.menuCarbsCoverage), (c.fat, T.menuFatCoverage)].compactMap { percent, text in
+        percent.map { CoverageRow.Macro(text: text(MFmt.pct($0)), met: MenuRules.isMet($0)) }
+    }
+}
+
+/// A member's share of the calories of a day, in one line: the face and "95%", with the check when the target is met.
+struct MemberShare: View {
+    let context: MenuContext, member: Member, coverage: Coverage
+    var body: some View {
+        HStack(spacing: 6) {
+            MfpMiniAvatar(member.displayName, tone: toneOf(context, member.memberId))
+            MetText(text: "\(MFmt.pct(coverage.kcal))%", met: coverage.isTargetMet, weight: .medium, color: MfpColor.textPrimary)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(memberShareText(context, member, coverage))
+    }
+}
+
+/// "Marina: Meta atendida 95%", as VoiceOver reads it.
+func memberShareText(_ context: MenuContext, _ member: Member, _ c: Coverage) -> String {
+    "\(MFmt.memberName(context, member.memberId, me: context.memberId)): \(c.isTargetMet ? "\(T.menuTargetMet) " : "")\(MFmt.pct(c.kcal))%"
+}
+
 /// "✓ Prot. 95% · Carb. 82% · Gord. 127%": the macros that are met in the success color, with the check read as "Atendido".
-private struct CoverageMacros: View {
+/// `dots: false`: 12 apart instead, as in the step by step (`sx-mac`).
+struct CoverageMacros: View {
     let macros: [CoverageRow.Macro]
+    var dots = true
 
     var body: some View {
         MfpCluster(spacing: 0) {
             ForEach(Array(macros.enumerated()), id: \.offset) { i, m in
                 HStack(spacing: 0) {
-                    if m.met {
-                        MfpStrokeIcon("M5 12.5l4.5 4.5L19 7.5", size: 14, lineWidth: 1.75).foregroundStyle(MfpColor.successFg).padding(.trailing, 2)
-                    }
-                    Text(m.text).font(MfpFont.sans(13, .footnote, m.met ? .bold : .regular)).foregroundStyle(m.met ? MfpColor.successFg : MfpColor.textSecondary)
-                    if i < macros.count - 1 { Text(verbatim: " · ").font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+                    MetText(text: m.text, met: m.met)
+                    if dots, i < macros.count - 1 { Text(verbatim: " · ").font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
                 }
                 .mfpLineHeight(1.4, size: 13)
+                .padding(.trailing, dots ? 0 : MfpSpace.s3)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -395,10 +445,13 @@ private struct CoverageMacros: View {
 }
 
 struct SheetAction: View {
-    let glyph: String
     let title: String
+    var meta: String?
+    var danger = false
     let action: () -> Void
-    var body: some View { MfpSheetRow(glyph: glyph, title: title, action: action) }
+    var body: some View {
+        Button(action: action) { MfpListItem(title, meta: meta, showsTrailing: false, danger: danger) }.buttonStyle(.plain)
+    }
 }
 
 /// "a, b e c" in the language of the device.
@@ -436,6 +489,9 @@ func noticeText(_ notice: MenuNotice) -> String {
     case .weekRepeated(let w): T.menuWeekRepeated(MFmt.weekRangeShort(w))
     case .mealSaved: T.menuMealSaved
     case .mealCleared: T.menuMealCleared
+    case .dayCleared(let d): T.menuDayCleared(MFmt.dayLong(d))
+    case .discarded(let w): T.menuDiscarded(MFmt.weekRangeShort(w))
+    case .planCreated(let w): T.menuPlanCreated(MFmt.weekRangeShort(w))
     case .mealRepeated(let n): n == 1 ? T.menuMealRepeated(String(n)) : T.menuMealRepeatedPlural(String(n))
     }
 }

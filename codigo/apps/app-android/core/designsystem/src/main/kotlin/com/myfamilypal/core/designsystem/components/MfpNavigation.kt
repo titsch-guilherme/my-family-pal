@@ -36,6 +36,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldLayout
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
@@ -121,9 +122,13 @@ fun MfpNavigationSuite(
     // RN-APP-TELA-002: the screen ends at the keyboard, so its ActionDock goes up with it. Not while the TabBar shows
     // (the keyboard is closing behind it); as `showTabBar` goes away with the keyboard, the modifier changes, not the tree.
     val barBelow = rememberUpdatedState(visible && showTabBar && mfpCompactWindow())
+    // Its exception: when the action does not fit with the field, it goes to the end of the content (`mfpTypingRoom`).
+    val room = remember { MfpTypingRoom() }
     val screen = remember {
         movableContentOf {
-            Box(Modifier.fillMaxSize().then(if (barBelow.value) Modifier else Modifier.imePadding()), propagateMinConstraints = true) { latestContent() }
+            Box(Modifier.fillMaxSize().then(if (barBelow.value) Modifier else Modifier.imePadding().mfpTypingRoom(room)), propagateMinConstraints = true) {
+                CompositionLocalProvider(LocalMfpTypingRoom provides room) { latestContent() }
+            }
         }
     }
     // ADR-0028 / RN-APP-NAV-003: barra < 600, rail 600–1199, gaveta permanente ≥ 1200 (pela largura da janela).

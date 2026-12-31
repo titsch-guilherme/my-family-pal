@@ -227,6 +227,7 @@ export const startSession = (
     mode: 'guided',
     workoutId: workout?.id ?? null,
     workoutName: workout?.name ?? null,
+    ...(workout ? { workoutVersion: workout.version } : {}),
     startedAt,
     finishedAt: null,
     performedAt: startedAt,
@@ -369,6 +370,8 @@ export interface FinishInput {
   readonly workoutId: string | null;
   readonly startedAt: string;
   readonly finishedAt: string;
+  /** Version of the workout that a session kept on the device copied; a session opened here has its own (DIV-2349). */
+  readonly workoutVersion?: number;
   /** Total paused time; absent: the one of the draft. */
   readonly pausedSeconds?: number;
   readonly exercises: ReadonlyArray<SessionExerciseInput>;
@@ -549,10 +552,12 @@ const workoutExercisesFrom = (session: Session, workout: Workout | undefined, to
 
 /**
  * Somebody edited the workout after the session started: taking the session to it would undo that edit
- * (RN-SAU-EXECUCAO-006, -018). As instants: the app may send the start with an offset.
+ * (RN-SAU-EXECUCAO-006, -018). By the version the session copied, because the start is of the clock of the device and the
+ * edit of the clock of the service (DIV-2349). Without it (sessions and apps of before), as instants: the app may send
+ * the start with an offset.
  */
 const editedSince = (workout: Workout, session: Session): boolean =>
-  Date.parse(workout.updatedAt) > Date.parse(session.startedAt);
+  session.workoutVersion !== undefined ? workout.version > session.workoutVersion : Date.parse(workout.updatedAt) > Date.parse(session.startedAt);
 
 /** What the person takes from the session to the workout, all unchecked until they choose (RN-SAU-EXECUCAO-006). */
 interface TakeOptions {
@@ -631,6 +636,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     workout = work.get('WORKOUT', input.workoutId);
     if (workout && workout.memberId !== input.memberId) throw new NotFoundError('Treino não encontrado.', 'workout-not-found');
   }
+  const workoutVersion = input.workoutId === null ? undefined : (existing?.workoutVersion ?? input.workoutVersion);
   // A session the device kept to itself (mobile, never started here) sends only the sets that were done. When none of
   // them carries `completedAt` (app builds before cr01 SAU-001), every set sent counts as done at `finishedAt`.
   const marked = input.exercises.some((e) => e.sets.some((set) => set.completedAt !== undefined));
@@ -646,6 +652,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     mode: 'guided',
     workoutId: input.workoutId,
     workoutName: workout?.name ?? existing?.workoutName ?? null,
+    ...(workoutVersion !== undefined ? { workoutVersion } : {}),
     startedAt: input.startedAt,
     finishedAt: input.finishedAt,
     performedAt: input.startedAt,

@@ -41,6 +41,11 @@ const openOthers = (el: HTMLElement, name = /^Outros ingredientes/) => fireEvent
 const box = (el: HTMLElement, name: RegExp) => within(el).getByRole('checkbox', { name }) as HTMLInputElement;
 const day = (el: HTMLElement) => words(within(el).getByRole('region', { name: 'Resumo do dia' }));
 const log = (el: HTMLElement, name = 'Registrar tudo') => fireEvent.click(within(el).getByRole('button', { name }));
+/** The curry has milk, and Guilherme avoids lactose: "Registrar tudo" asks first (RF-ALI-DIARIO-006 C07). */
+const logWarned = async (el: HTMLElement) => {
+  log(el);
+  log(await screen.findByRole('alertdialog'), 'Registrar');
+};
 
 describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
   it('[RF-ALI-DIARIO-019] C01 Comi o planejado, com ajuste: o prato e o "Restam" mudam antes de registrar', async () => {
@@ -54,7 +59,7 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     set(bar(sheet, 'Arroz branco cru'), '60');
     expect(sheet.textContent).toContain('Do cardápio · 671 kcal');
     expect(day(sheet)).toContain('Restam 1.085 kcal');
-    log(sheet);
+    await logWarned(sheet);
     await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), { memberId: 'guilherme', date: '2026-12-12', meal: 'lunch', ingredientAmounts: [{ foodId: RICE, amount: 60 }] }));
     await waitFor(async () => expect((await meal('Almoço')).textContent).toContain('Arroz branco cru60 g'));
     expect((await meal('Almoço')).textContent).toContain('671');
@@ -105,7 +110,7 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     expect(bar(sheet, 'Arroz branco cru').getAttribute('aria-valuetext')).toBe('90 g, na receita: 69 g');
     expect(field(sheet, 'Quantidade de leite de coco').value).toBe('75');
     expect(box(sheet, /^Creme de leite/).checked).toBe(false);
-    log(sheet);
+    await logWarned(sheet);
     await waitFor(() => expect(h.calls.logPlannedMeal.mock.calls[0]?.[1]).toMatchObject({ servings: 1.5, ingredientAmounts: [{ foodId: RICE, amount: 90 }, { foodId: CREAM, amount: 0 }] }));
   });
 
@@ -114,7 +119,7 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     set(bar(sheet, 'Arroz branco cru'), '0');
     expect(within(sheet).getByText('Não entra')).toBeTruthy();
     expect(sheet.textContent).toContain('Do cardápio · 453 kcal');
-    log(sheet);
+    await logWarned(sheet);
     await waitFor(() => expect(h.calls.logPlannedMeal.mock.calls[0]?.[1].ingredientAmounts).toEqual([{ foodId: RICE, amount: 0 }]));
     await waitFor(async () => expect(within(await meal('Almoço')).getByRole('list', { name: 'Ingredientes' }).textContent).not.toContain('Arroz'));
   });
@@ -145,7 +150,7 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
 
   it('[RF-ALI-DIARIO-019] C06 ao alterar o que veio do cardápio, a barra ainda diz a quantidade planejada', async () => {
     const { sheet } = await openLunch();
-    log(sheet);
+    await logWarned(sheet);
     fireEvent.click(await within(await meal('Almoço')).findByRole('button', { name: /^Frango ao curry com arroz, / }));
     fireEvent.click(await screen.findByRole('button', { name: /^Alterar/ }));
     await screen.findByRole('heading', { name: 'Ingredientes flexíveis' });
@@ -154,7 +159,7 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
 
   it('[RF-ALI-DIARIO-019] C08 Registro rápido: sem mexer nas barras, vai só a refeição', async () => {
     const { h, sheet } = await openLunch();
-    log(sheet);
+    await logWarned(sheet);
     await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), { memberId: 'guilherme', date: '2026-12-12', meal: 'lunch' }));
     await waitFor(async () => expect((await meal('Almoço')).textContent).toContain('Arroz branco cru80 g'));
   });
@@ -172,7 +177,7 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     expect(sheet.textContent).toContain('Do cardápio · 743 kcal');
     openOthers(sheet);
     fireEvent.click(box(sheet, /^Creme de leite/));
-    log(sheet);
+    await logWarned(sheet);
     await waitFor(() => expect(h.calls.logPlannedMeal.mock.calls[0]?.[1].ingredientAmounts).toEqual([{ foodId: CREAM, amount: 0 }]));
     await waitFor(async () => expect((await meal('Almoço')).textContent).toContain('Mais 2 ingredientes'));
     expect((await meal('Almoço')).textContent).not.toContain('Creme de leite');
@@ -254,7 +259,7 @@ describe('RF-ALI-DIARIO-019 Ajustar os ingredientes ao registrar', () => {
     // 512,5 kcal of the omelette in servings of 620.
     await waitFor(() => expect(field(swapped, 'Quantidade').value).toBe('0,75'));
     set(bar(swapped, 'Arroz branco cru'), '20');
-    log(swapped);
+    await logWarned(swapped);
     await waitFor(() => expect(h.calls.logPlannedMeal.mock.calls[0]?.[1]).toMatchObject({ replacement: { kind: 'recipe', recipeId: CURRY, quantity: 0.75 }, ingredientAmounts: [{ foodId: RICE, amount: 20 }] }));
   });
 

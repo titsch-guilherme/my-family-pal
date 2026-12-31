@@ -63,6 +63,14 @@ jobs:
           test -n "$id"
           echo "::add-mask::$id"
           echo "id=$id" >> "$GITHUB_OUTPUT"
+          # The deploy events name each resource: an e-mail subscription has the address, whole and without its symbols.
+          while IFS= read -r line; do
+            value="${line#*=}"
+            if [[ "$line" =~ ^[A-Z_]*EMAIL[A-Z_]*=. ]]; then
+              echo "::add-mask::$value"
+              echo "::add-mask::${value//[^A-Za-z0-9]/}"
+            fi
+          done <<< "$DOTENV"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.artifact }}

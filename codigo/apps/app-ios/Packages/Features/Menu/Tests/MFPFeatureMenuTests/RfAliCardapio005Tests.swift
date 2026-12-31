@@ -24,7 +24,7 @@ import Testing
         let w = MenuWorld()
         let sunday = MenuDay(2026, 12, 13)
         let m = await w.adjust(sunday, .lunch)
-        m.setServing("guilherme", "2")
+        m.setServing("guilherme", 2)
         #expect(await m.save())
         #expect(await w.meal(sunday, .lunch)?.servings.first { $0.memberId == "guilherme" }?.servings == 2)
         #expect(await w.menu(week)?.status == .approved)

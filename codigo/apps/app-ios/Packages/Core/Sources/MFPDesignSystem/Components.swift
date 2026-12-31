@@ -136,6 +136,11 @@ public struct MfpButton: View {
     let count: (text: String, module: MfpModule)?
     let action: () -> Void
     @Environment(\.mfpInlineButtons) private var inline
+    private var glyphSize: CGFloat = 20
+    private var glyphStroke: CGFloat = 2.2
+
+    /// The glyph in another size, with the 2/24 stroke of the prototype's icons.
+    public func glyphSize(_ size: CGFloat) -> Self { var c = self; c.glyphSize = size; c.glyphStroke = size / 12; return c }
 
     public init(_ title: String, variant: MfpButtonVariant = .primary, busy: Bool = false, large: Bool = false,
                 size: MfpButtonSize? = nil, systemImage: String? = nil, glyph: String? = nil, fullWidth: Bool = true,
@@ -149,7 +154,7 @@ public struct MfpButton: View {
             HStack(spacing: variant == .google ? MfpSpace.s3 : MfpSpace.s2) {
                 if busy { ProgressView().controlSize(.small).tint(variant == .primary ? MfpColor.actionPrimaryFg : MfpColor.textPrimary) }
                 else if variant == .google { GoogleMark() }
-                else if let glyph { StrokeGlyph(glyph, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true) }
+                else if let glyph { StrokeGlyph(glyph, lineWidth: glyphStroke).frame(width: glyphSize, height: glyphSize).accessibilityHidden(true) }
                 else if let systemImage { Image(systemName: systemImage).font(.system(size: 18, weight: .semibold)) }
                 Text(title)
                 if let count { MfpBadge(count.text, module: count.module).accessibilityHidden(true) }

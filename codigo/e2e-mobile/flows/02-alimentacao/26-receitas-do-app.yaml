@@ -3,10 +3,11 @@ name: "[RF-ALI-RECEITA-010] 26 receitas do app"
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 26 — As receitas do app (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
+# Jornada 26 — As receitas do app (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
 # família, chega às receitas que o deploy carregou pela tela Receitas vazia, filtra, lê uma e a adiciona à família. Nada é
 # simulado. Porte da jornada web 02/17.
 #
@@ -67,7 +68,11 @@ onFlowComplete:
 - assertVisible: "7 porções · \\d+ kcal por porção"
 - assertVisible: "Para Almoço e jantar · P \\d+ g · C \\d+ g · G \\d+ g"
 
-# O detalhe: ingredientes e valores por porção, sem edição (C02).
+# O detalhe: ingredientes e valores por porção, sem edição (C02). No iPhone o item pode parar atrás da barra do app.
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Feijão caseiro"
 - tapOn: "Feijão caseiro"
 - extendedWaitUntil:
     visible: "7 porções · Para Almoço e jantar"

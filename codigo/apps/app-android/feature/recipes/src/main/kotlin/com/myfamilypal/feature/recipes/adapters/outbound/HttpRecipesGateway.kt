@@ -16,7 +16,6 @@ import com.myfamilypal.core.contracts.FoodPageDto
 import com.myfamilypal.core.contracts.IngredientInputDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MacrosDto
-import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.RecentAndFavoritesDto
 import com.myfamilypal.core.contracts.RecipeDetailDto
@@ -30,6 +29,7 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
+import com.myfamilypal.core.networking.myContext
 import com.myfamilypal.feature.recipes.domain.AppRecipeDetail
 import com.myfamilypal.feature.recipes.domain.AppRecipeSummary
 import com.myfamilypal.feature.recipes.domain.FoodDetail
@@ -58,7 +58,7 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private
 
 
     override suspend fun getContext(): MfpResult<RecipesContext?> {
-        val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
+        val me = when (val r = api.myContext(versions)) {
             is MfpResult.Success -> r.value
             is MfpResult.Failure -> return if (r.error is MfpError.NotFound) MfpResult.Success(null) else r
         }

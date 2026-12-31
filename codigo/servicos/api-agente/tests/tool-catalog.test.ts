@@ -127,7 +127,7 @@ describe('text catalog', () => {
 
   it('has every notice and status the agent sends', () => {
     const refusals = [refusalNotice({ state: 'limit_reached', resetsOn: '2027-01-01' }), refusalNotice({ state: 'paused' })];
-    for (const key of ['assistant.status.reading', ...[...Object.values(NOTICES), PAIN_NOTICE, STALE_WORKOUT, loadLimit('999'), ...refusals].map((notice) => notice?.messageKey)]) {
+    for (const key of ['assistant.status.reading', 'assistant.status.saving', ...[...Object.values(NOTICES), PAIN_NOTICE, STALE_WORKOUT, loadLimit('999'), ...refusals].map((notice) => notice?.messageKey)]) {
       expect(texts[key as string], key).toBeDefined();
     }
   });

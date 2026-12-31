@@ -52,6 +52,33 @@ private struct NoNavigation: Navigator {
         return (model, AddMemberView(model: model, legal: LegalLinks(environment: .dev, language: "pt-BR"), onDependentCreated: { _ in }))
     }
 
+    // MARK: RF-IDF-FAMILIA-002 A failure that passes, on the profile
+
+    @Test("[RF-IDF-FAMILIA-002] C03 a falha passageira ao abrir o perfil oferece nova tentativa, sem dizer que o membro não existe (DIV-2490)")
+    func passingFailureOffersRetry() async throws {
+        let w = World(), gateway = FlakyGateway(base: w.gateway)
+        gateway.connection.failure = FamilyError(.network)
+        let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        await model.refresh()
+        let screen = MemberView(model: model, navigator: NoNavigation())
+        let drawn = try plainTexts(screen)
+        #expect(drawn.contains("Não foi possível carregar os membros") && !drawn.contains("Membro não encontrado"))
+        gateway.connection.failure = nil
+        try screen.inspect().find(button: "Tentar de novo").tap()
+        for _ in 0..<200 where model.state.value == nil { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(model.state.value?.member.memberId == "m-lia1")
+    }
+
+    @Test("[RF-IDF-FAMILIA-002] C03 quem não está na família lê \"Membro não encontrado\", sem nova tentativa")
+    func goneMemberHasNoRetry() async throws {
+        let w = World(), gateway = FlakyGateway(base: w.gateway)
+        gateway.connection.failure = FamilyError(.forbidden, "not-a-family-member")
+        let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        await model.refresh()
+        let screen = MemberView(model: model, navigator: NoNavigation())
+        #expect(try plainTexts(screen).contains("Membro não encontrado") && !has("Tentar de novo", screen))
+    }
+
     // MARK: RF-IDF-CONVITE-001 Add member form
 
     @Test("[RF-IDF-CONVITE-001] C01 Formulário de adicionar membro: only the name and the unchecked \"É dependente\"")

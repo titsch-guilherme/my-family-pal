@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,6 +46,7 @@ import com.myfamilypal.core.designsystem.components.MfpFoodMacro
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.rememberMfpChoice
@@ -256,18 +258,18 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
     // In the unit of the preferences: grams of a plain measure are typed in oz (RN-ALI-ALIMENTO-011).
     val us = FoodUnits.us
     val initialQuantity = remember(food, us) { editing?.let { RecipesFormat.fieldQuantity(FoodUnits.typedQuantity(it.quantity, it.measureId)) }.orEmpty() }
-    var measureId by remember(food) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
-    var quantity by remember(food) { mutableStateOf(initialQuantity) }
+    var measureId by retain(food) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
+    var quantity by retain(food) { mutableStateOf(initialQuantity) }
     // When the account's choice arrives with the screen open, a number typed in grams would become ounces; a cup is the same in both units.
-    var typedIn by remember(food) { mutableStateOf(us) }
+    var typedIn by retain(food) { mutableStateOf(us) }
     if (typedIn != us) {
         typedIn = us
         if (FoodUnits.plain(measureId)) quantity = if (measureId == editing?.measureId) initialQuantity else ""
     }
-    var tried by remember(food) { mutableStateOf(false) }
+    var tried by retain(food) { mutableStateOf(false) }
     // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
     val canFlex = food.per100.kcal > 0
-    var flexible by remember(food) { mutableStateOf(editing?.flexible == true) }
+    var flexible by retain(food) { mutableStateOf(editing?.flexible == true) }
     val measure = measures.first { it.measureId == measureId }
     val typed = RecipeRules.parseQuantity(quantity)
     // What was not typed again stays exactly as kept, without the rounding of the field.
@@ -307,13 +309,15 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
         )
         if (duplicate) MfpBanner(stringResource(R.string.recipes_duplicate_ingredient), tone = MfpTone.Danger)
         // sx-qty: the amount in 120 dp, the measure in the rest, 12 dp apart.
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val howMuch = stringResource(R.string.add_food_how_much)
+        val measureLabel = stringResource(R.string.nutrition_measure)
+        val options = measures.map { it.measureId to RecipesFormat.measureOption(res, it, food.liquid) }
+        MfpShortFieldRow(howMuch to null, measureLabel to options.firstOrNull { it.first == measureId }?.second, narrow = { short ->
             MfpField(
-                label = stringResource(R.string.add_food_how_much), value = quantity, onValueChange = { quantity = it }, Modifier.width(120.dp),
+                label = howMuch, value = quantity, onValueChange = { quantity = it }, short,
                 kind = MfpFieldKind.Decimal, error = if (tried && q == null) stringResource(R.string.add_food_quantity_invalid) else null,
             )
-            PickerField(stringResource(R.string.nutrition_measure), measureId, measures.map { it.measureId to RecipesFormat.measureOption(res, it, food.liquid) }, { measureId = it }, Modifier.weight(1f))
-        }
+        }, wide = { rest -> PickerField(measureLabel, measureId, options, { measureId = it }, rest) })
         if (computed != null) {
             val v = computed.second
             Note(
@@ -332,7 +336,7 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
 /** A choice field: read-only field that opens a sheet with the options. */
 @Composable
 internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
-    var open by remember { mutableStateOf(false) }
+    var open by retain { mutableStateOf(false) }
     val choosing = rememberMfpChoice(value)
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {

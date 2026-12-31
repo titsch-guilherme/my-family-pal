@@ -38,7 +38,7 @@ describe('amounts of food for who reads them in ounces, with the real services',
 
   it('a proposed meal shows them converted and saves what the service keeps', async () => {
     const { world, bread, milk, ask, stored } = await setup();
-    const items = [{ kind: 'food', foodId: bread, measureId: 'gram', quantity: 141.75 }, { kind: 'food', foodId: milk, measureId: 'cup', quantity: 1 }];
+    const items = [{ kind: 'food', foodId: bread, name: BREAD.name, measureId: 'gram', quantity: 141.75 }, { kind: 'food', foodId: milk, name: 'Leite', measureId: 'cup', quantity: 1 }];
     const card = await ask('propose_meal_log', { meal: 'lunch', items });
     expect(card.items).toMatchObject([{ detail: '5 oz · 142 kcal' }, { detail: '1 xícara (8,1 fl oz) · 240 kcal' }]);
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');

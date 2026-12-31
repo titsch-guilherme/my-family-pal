@@ -285,3 +285,15 @@ html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 .lp-invite .mfp-empty-state { padding: var(--mfp-space-8) 0; }
 .lp-invite .mfp-store-badge { display: flex; justify-content: center; min-height: 54px; }
 .lp-invite__legal { text-align: center; line-height: 1.5; margin: auto 0 0; }
+/* The rows drawn here are samples in narrow cards: the large-text rule of the app's rows (`@mfp/ui`, DIV-2586) would also
+   catch the normal text, so they have their own limit. The narrowest one with the normal text has 13em inside. */
+body .mfp-list-item { container-type: normal; }
+body .mfp-list-item:not(li > *) { flex-wrap: nowrap; }
+body li > .mfp-list-item { container: lp-sample / inline-size; }
+@container lp-sample (max-width: 12em) {
+  .mfp-list-item__title { white-space: normal; overflow-wrap: anywhere; }
+  .mfp-list-item__trailing { flex: 1 0 100%; }
+  .mfp-list-item__leading ~ .mfp-list-item__trailing { box-sizing: border-box; padding-inline-start: 56px; }
+}
+body .lp-minor .mfp-list-item { flex-wrap: wrap; }
+.lp-minor .mfp-list-item__content { min-width: min-content; }

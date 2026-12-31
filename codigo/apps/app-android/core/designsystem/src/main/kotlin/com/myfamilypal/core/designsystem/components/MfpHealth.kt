@@ -73,6 +73,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -369,14 +370,14 @@ data class MfpSetCell(
 
 /**
  * Set table head: "Série · Carga · Reps · ✓" in 12 sp medium `text-secondary`, 32 dp. With `repsOnly` the table has
- * three columns (44 · 2fr · 48), as `.mfp-set-table--reps`.
+ * three columns (44 · 2fr · 48), as `.mfp-set-table--reps`. "Carga (kg)" takes a second line with a large font (DIV-2636).
  */
 @Composable
 fun MfpSetTableHead(columns: List<String>, modifier: Modifier = Modifier, repsOnly: Boolean = false) {
     val c = MfpTheme.colors
     SetGrid(modifier.heightIn(min = 32.dp), repsOnly) { slot ->
         val text = if (slot == SLOT_CHECK) columns.getOrNull(if (repsOnly) 2 else 3) else columns.getOrNull(slot)
-        if (text != null) Text(text, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.24.sp), maxLines = 1)
+        if (text != null) Text(text, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.24.sp), maxLines = 2)
     }
 }
 
@@ -455,15 +456,30 @@ private const val SLOT_CHECK = 99
 /** Grid `44px minmax(0,1fr) minmax(0,1fr) 48px` (or `44px 2fr 48px`), 8 dp column gap, 16 dp side padding. */
 @Composable
 private fun SetGrid(modifier: Modifier, repsOnly: Boolean, slot: @Composable (Int) -> Unit) {
+    // "Série" takes 2.5 times its 12 sp: with a large font its column grows, and "Repetições" takes some of the load's.
+    val first = maxOf(44.dp, with(LocalDensity.current) { 12.sp.toDp() } * 2.55f)
     Row(modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(44.dp)) { slot(0) }
+        Box(Modifier.width(first)) { slot(0) }
         if (repsOnly) {
             Box(Modifier.weight(2f)) { slot(1) }
         } else {
             Box(Modifier.weight(1f)) { slot(1) }
-            Box(Modifier.weight(1f)) { slot(2) }
+            Box(Modifier.weight(if (first > 44.dp) 1.2f else 1f)) { slot(2) }
         }
         Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterStart) { slot(SLOT_CHECK) }
+    }
+}
+
+/** A row on the columns of [MfpSetTableHead], for a table that draws its own cells: [load] null has no such column. */
+@Composable
+fun MfpSetTableRow(modifier: Modifier = Modifier, index: @Composable () -> Unit, load: (@Composable () -> Unit)?, reps: @Composable () -> Unit, action: @Composable () -> Unit) {
+    SetGrid(modifier, repsOnly = load == null) { slot ->
+        when {
+            slot == 0 -> index()
+            slot == SLOT_CHECK -> action()
+            slot == 1 && load != null -> load()
+            else -> reps()
+        }
     }
 }
 
@@ -586,6 +602,8 @@ private fun SetTableAction(icon: ImageVector, text: String, onClick: () -> Unit,
  * the top corners, ±15 s outlined pills (64 × 48), "DESCANSO" overline, Fraunces 48 time, next set, and the 4 dp track
  * with the remaining fraction. `done` switches to `success-bg/fg` and announces it. Under the track, [pauseText]
  * ("Pausar", or "Retomar" while [paused], with the time dimmed) and [keepText] ("Usar 1:15 sempre", after ±15 s).
+ * [low]: ±15 s, [pauseText] and the 24 time in a strip of one line, with no track, for a phone on its side, where the
+ * panel would leave no height for the sets. [keepText] does not fit it: the screen puts it beside the main action.
  */
 @Composable
 fun MfpRestTimer(
@@ -612,22 +630,41 @@ fun MfpRestTimer(
     skipText: String = "",
     skipLabel: String = skipText,
     onSkip: (() -> Unit)? = null,
+    low: Boolean = false,
+    /** With [done]: the focus of the screen reader was on a control that went away ([MfpReaderFocus]). */
+    takesReaderFocus: Boolean = false,
+    /** With [done]: false when the end was already announced and the panel only changed its form. */
+    announces: Boolean = true,
 ) {
     val c = MfpTheme.colors
     val bg = if (done) c.successBg else c.bgBrand
     val fg = if (done) c.successFg else c.textOnBrand
+    // With the focus, the reader says the whole panel by itself; announcing it as well would cut that short.
+    val announce = if (!done) Modifier else if (takesReaderFocus) Modifier.takesReaderFocus() else if (!announces) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
     if (oneLine) {
         // kf-rest: padding 8 16, label and 24 sp time on the same baseline 12 apart, the pill with 44.
         Row(
             modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 44.dp)
-                .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+                .then(announce),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(label.uppercase(), color = fg.copy(alpha = 0.85f), modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-                Text(time, color = fg, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = 24.sp, lineHeight = 25.2.sp, fontFeatureSettings = "tnum"))
-            }
+            RestLine(label, time, fg, Modifier.weight(1f))
             if (!done && onSkip != null) RestAdjust(skipText, skipLabel, fg, onSkip, minHeight = 44.dp)
+        }
+        return
+    }
+    if (low) {
+        // The buttons come first and the text takes what is left, so no tap moves a button nor changes the height.
+        Row(
+            modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 48.dp)
+                .then(announce),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (!done) RestAdjust(minusText, minusLabel, fg, onMinus)
+            if (!done) RestAdjust(plusText, plusLabel, fg, onPlus)
+            if (!done && pauseText != null) RestAction(pauseText, if (paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, fg, onTogglePause)
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { RestLine(label, time, fg, dimmed = paused) }
         }
         return
     }
@@ -636,7 +673,7 @@ fun MfpRestTimer(
             .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
             .background(bg, shape)
             .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
-            .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+            .then(announce),
         verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -657,6 +694,15 @@ fun MfpRestTimer(
                 if (keepText != null) RestAction(keepText, null, fg, onKeep)
             }
         }
+    }
+}
+
+/** The label and the 24 sp time on one baseline. */
+@Composable
+private fun RestLine(label: String, time: String, color: Color, modifier: Modifier = Modifier, dimmed: Boolean = false) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(label.uppercase(), color = color.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).alignByBaseline(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
+        Text(time, color = if (dimmed) color.copy(alpha = 0.7f) else color, maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = 24.sp, lineHeight = 25.2.sp, fontFeatureSettings = "tnum"))
     }
 }
 

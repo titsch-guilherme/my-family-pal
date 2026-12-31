@@ -16,6 +16,7 @@ import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.view.accessibility.AccessibilityManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -247,8 +248,23 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             PendingIntent.getActivity(context, 0, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
-        /** "Pullover com halter · Série 3 de 3" / "Descanso: 00:42 · Puxar 1", the countdown and the two actions. */
-        fun ongoingNotification(context: Context, o: OngoingSession, now: Instant) = NotificationCompat.Builder(context, CHANNEL_ONGOING)
+        /** A screen reader that moves a focus over the screen, as TalkBack. */
+        fun readerOn(context: Context): Boolean = context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+
+        /**
+         * What [ongoingNotification] shows for a screen reader, less the seconds: posting it again with the same content
+         * takes the focus of TalkBack out of its buttons (DIV-2630).
+         */
+        fun contentForReader(o: OngoingSession, now: Instant): Any {
+            val reading = o.timer?.let { SetTimers.read(it, now) }
+            return listOf(o, o.restEndsAt?.isAfter(now), reading?.phase, reading?.targetReached, reading?.let(::clockAction))
+        }
+
+        /**
+         * "Pullover com halter · Série 3 de 3" / "Descanso: 00:42 · Puxar 1", the countdown and the two actions. For a
+         * [reader] the text and the bar do not count: the chronometer of the system, in the same notification, does.
+         */
+        fun ongoingNotification(context: Context, o: OngoingSession, now: Instant, reader: Boolean = false) = NotificationCompat.Builder(context, CHANNEL_ONGOING)
             .setSmallIcon(R.drawable.ic_stat_workout)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -258,15 +274,16 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             .setContentTitle(context.getString(R.string.health_join_dot, o.exerciseName, context.getString(R.string.session_set_of_total, o.setNumber.toString(), o.setTotal.toString())))
             .apply {
                 val end = o.restEndsAt
-                if (o.timer != null) timer(context, o, SetTimers.read(o.timer, now))
+                if (o.timer != null) timer(context, o, SetTimers.read(o.timer, now), reader)
                 else if (end != null && end.isAfter(now)) {
                     val left = ((end.toEpochMilli() - now.toEpochMilli() + 999) / 1000).toInt()
-                    setContentText(context.getString(R.string.health_join_dot, context.getString(R.string.session_rest_remaining, "%02d:%02d".format(left / 60, left % 60)), o.workoutName))
+                    val rest = if (reader) context.getString(R.string.session_rest) else context.getString(R.string.session_rest_remaining, "%02d:%02d".format(left / 60, left % 60))
+                    setContentText(context.getString(R.string.health_join_dot, rest, o.workoutName))
                     setUsesChronometer(true)
                     setChronometerCountDown(true)
                     setWhen(end.toEpochMilli())
                     setShowWhen(true)
-                    if (o.restTotalSeconds > 0) setProgress(o.restTotalSeconds, left.coerceAtMost(o.restTotalSeconds), false)
+                    if (o.restTotalSeconds > 0 && !reader) setProgress(o.restTotalSeconds, left.coerceAtMost(o.restTotalSeconds), false)
                     addAction(0, context.getString(R.string.session_skip_rest), action(context, ACTION_SKIP, o.memberId, 1))
                     addAction(0, context.getString(R.string.session_plus_seconds, "15"), action(context, ACTION_PLUS, o.memberId, 2))
                 } else if (o.paused) {
@@ -278,7 +295,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             .build()
 
         /** "12:46 de 20:00 · Cardio e core", the system chronometer, the part of the target and the two actions of the clock. */
-        private fun NotificationCompat.Builder.timer(context: Context, o: OngoingSession, reading: TimerReading) {
+        private fun NotificationCompat.Builder.timer(context: Context, o: OngoingSession, reading: TimerReading, reader: Boolean) {
             val timer = reading.timer
             val counting = reading.phase == TimerPhase.Run
             val target = timer.targetSeconds
@@ -286,11 +303,14 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
                 timer.paused != null -> context.getString(R.string.session_set_paused)
                 reading.phase == TimerPhase.Prepare -> context.getString(R.string.session_get_ready)
                 reading.phase == TimerPhase.Switch -> context.getString(R.string.session_switch_sides)
+                reader && target == null -> null
+                reader && reading.targetReached -> context.getString(R.string.session_set_target_reached, setTime(context.resources, target!!))
+                reader -> context.getString(R.string.session_set_target, setTime(context.resources, target!!))
                 target == null -> clockDigits(reading.seconds)
                 else -> context.getString(R.string.session_time_of_target, clockDigits(reading.seconds), setTime(context.resources, target))
             }
-            setContentText(context.getString(R.string.health_join_dot, text, o.workoutName))
-            if (counting && target != null) setProgress(PROGRESS_STEPS, (reading.fraction * PROGRESS_STEPS).toInt(), false)
+            setContentText(if (text == null) o.workoutName else context.getString(R.string.health_join_dot, text, o.workoutName))
+            if (counting && target != null && !reader) setProgress(PROGRESS_STEPS, (reading.fraction * PROGRESS_STEPS).toInt(), false)
             if (counting && timer.paused == null) {
                 val down = timer.mode == TimerMode.Countdown
                 setUsesChronometer(true)
@@ -356,7 +376,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
 
 /**
  * The session's long-running worker (ADR-0039): promoted to a `health` foreground service when allowed, it refreshes
- * the persistent notification every second and posts the end of the rest 3 s before zero. It ends with the session.
+ * the persistent notification every second, or only when it changes for who uses a screen reader, and posts the end of the rest 3 s before zero. It ends with the session.
  */
 class SessionForegroundWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     @SuppressLint("MissingPermission")
@@ -368,17 +388,24 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
         val first = AndroidRestAlerts.ongoing.value ?: return Result.success().also { nm.cancel(AndroidRestAlerts.ONGOING_ID) }
         if (AndroidRestAlerts.canRunInForeground(ctx)) {
             runCatching {
-                setForeground(ForegroundInfo(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, first, Instant.now()), if (Build.VERSION.SDK_INT >= 30) ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH else 0))
+                setForeground(ForegroundInfo(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, first, Instant.now(), AndroidRestAlerts.readerOn(ctx)), if (Build.VERSION.SDK_INT >= 30) ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH else 0))
             }
         }
         var alertedFor: Instant? = null
         var signalled: String? = null
+        var readerSaw: Any? = null
         val sessions = lazy { EntryPointAccessors.fromApplication(ctx, SessionEntryPoint::class.java).sessions() }
         try {
             while (true) {
                 val o = AndroidRestAlerts.ongoing.value ?: break
                 val now = Instant.now()
-                if (AndroidRestAlerts.canNotify(ctx)) nm.notify(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, o, now))
+                if (AndroidRestAlerts.canNotify(ctx)) {
+                    val reader = AndroidRestAlerts.readerOn(ctx)
+                    val content = if (reader) AndroidRestAlerts.contentForReader(o, now) else null
+                    // Swiped away (Android 14) or cleared with the permission, it comes back, as it does without a reader.
+                    if (content == null || content != readerSaw || nm.activeNotifications.none { it.id == AndroidRestAlerts.ONGOING_ID }) nm.notify(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, o, now, reader))
+                    readerSaw = content
+                }
                 val end = o.restEndsAt
                 if (end != null && end.toEpochMilli() - now.toEpochMilli() <= 3000 && alertedFor != end) {
                     alertedFor = end

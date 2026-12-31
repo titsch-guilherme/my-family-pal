@@ -8,7 +8,7 @@ import Testing
     private func written(_ names: [String], pt: Bool) -> [String] { names.map { MeasureText.label($0, quantity: 2, pt: pt) } }
 
     @Test("[RF-ALI-DIARIO-006] C05 três escumadeiras no Diário")
-    func diary() {
+    @MainActor func diary() {
         T.portuguese = true
         #expect(DiaryFmt.quantityText(3, "escumadeira") == "3 escumadeiras")
         #expect(DiaryFmt.quantityText(1, "escumadeira") == "1 escumadeira")

@@ -141,5 +141,27 @@
     "cenarios": 272,
     "capturas": 1665,
     "relatorio": "2026-12-28-auditoria-dev.html"
+  },
+  {
+    "data": "2026-12-30",
+    "sha": "769aa367bd",
+    "completos": 54,
+    "adiados": 0,
+    "total": 59,
+    "cenarios_ok": 272,
+    "cenarios": 272,
+    "capturas": 1673,
+    "relatorio": "2026-12-30-auditoria-dev.html"
+  },
+  {
+    "data": "2026-12-31",
+    "sha": "e3acd41ae2",
+    "completos": 1,
+    "adiados": 0,
+    "total": 59,
+    "cenarios_ok": 272,
+    "cenarios": 272,
+    "capturas": 1673,
+    "relatorio": "2026-12-31-auditoria-dev.html"
   }
 ]

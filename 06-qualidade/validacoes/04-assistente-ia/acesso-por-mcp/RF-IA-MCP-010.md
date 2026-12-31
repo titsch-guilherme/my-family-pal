@@ -94,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-28 | 7c97d8f48 | Local Node 24 | 502 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP); 441 passou / 0 falhou / 0 pulou (web, assistente e Início) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
 | E2 | 2026-12-28 | e282c9221 | Local Node 24 | 503 passou / 0 falhou / 0 pulou (serviço de identidade e família); 121 passou / 0 falhou / 0 pulou (servidor do MCP) | [PR 1025](https://github.com/titsch-guilherme/my-family-pal/pull/1025) |
+| E3 | 2026-12-30 | 08fdcb6a1 | dev (cliente MCP de teste) | 1 passou / 0 falhou / 0 pulou (jornada `01-conectar-e-perder-o-acesso`) | [PR 1026](https://github.com/titsch-guilherme/my-family-pal/pull/1026), publicado em `dev` no f402c29c1 |
 
 ## 3. RNF verificados junto
 
@@ -117,5 +118,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - As telas do web foram comparadas com o protótipo aprovado: 40 capturas da `ConexaoMcp`, a menor com 98,9%.
-- O E2E do servidor já está na jornada `01-conectar-e-perder-o-acesso` e roda no primeiro `deploy-dev` com este código. O do web (C02, C04 e C05) ainda não foi escrito.
+- O E2E do servidor já está na jornada `01-conectar-e-perder-o-acesso` e passou em `dev` em 2026-12-30. O do web (C02, C04 e C05) ainda não foi escrito.
 - O nome é o que o cliente informou no cadastro; o cliente de teste aparece como `mcp-e2e`, sem site.
+- `prod`, à mão: em 2026-12-31 o MCP aberto a qualquer cliente foi publicado (`deploy-prod` 52876267393, `1763e7961`; conferências automáticas passaram), e às 02:48 UTC o Guilherme conectou um cliente de IA com a própria conta. Ele não disse qual; em `dev`, Claude e Muse foram conferidos em 2026-12-30.

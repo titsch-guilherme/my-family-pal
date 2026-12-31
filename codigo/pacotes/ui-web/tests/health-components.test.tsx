@@ -67,6 +67,22 @@ describe('Chip', () => {
 });
 
 describe('SegmentedControl', () => {
+  it('RNF-USAB-005 com letra grande, a opção atual começa à vista e volta a ela quando muda', () => {
+    const names = ['Ativos', 'Concluídos', 'Arquivados'];
+    const rects = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      const at = names.indexOf(this.textContent ?? '');
+      const scrolled = this.closest('.mfp-segmented')?.scrollLeft ?? 0;
+      return at < 0 ? new DOMRect(0, 0, 200, 48) : new DOMRect(4 + at * 100 - scrolled, 4, 100, 40);
+    });
+    const control = (value: string) => <SegmentedControl label="Situação" value={value} items={names.map((label) => ({ id: label, label }))} />;
+    const { rerender } = render(control('Arquivados'));
+    const track = screen.getByRole('tablist', { name: 'Situação' });
+    expect(track.scrollLeft).toBe(108);
+    rerender(control('Ativos'));
+    expect(track.scrollLeft).toBe(0);
+    rects.mockRestore();
+  });
+
   it('abas com aria-selected e mudança pelo clique; rádio com aria-checked', () => {
     const onChange = vi.fn();
     render(

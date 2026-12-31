@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
 import com.myfamilypal.feature.workouts.adapters.inbound.shownLoad
+import com.myfamilypal.feature.workouts.adapters.inbound.typedLoad
 import com.myfamilypal.feature.workouts.adapters.inbound.storedLoad
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -785,7 +786,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
             return (count == null || time || count in 1..200) && (kg == null || kg in 0.0..999.0)
         }
 
-        /** 14, 12.5, or 135 for 61,23 kg in lb (the field text; the screen shows it in the app locale). */
-        fun plain(kg: Double): String = shownLoad(kg).let { v -> if (v % 1.0 == 0.0) v.toLong().toString() else v.toString() }
+        /** 14, 12,5, or 135 for 61,23 kg in lb: the field text. */
+        fun plain(kg: Double): String = typedLoad(kg)
     }
 }
