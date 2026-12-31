@@ -102,6 +102,12 @@ public struct FamilyError: Error, Equatable, Sendable {
     public static let reauthenticationRequired = "reauthentication-required"
     /// The sign-in of "Excluir conta" was refused or of another account (RF-IDF-AUTH-010 C08); made by the app.
     static let reauthenticationRefused = FamilyError(.unauthorized, "reauthentication-refused")
+    /// The family created on this device that no read shows yet; made by the app.
+    static let familyNotProjected = FamilyError(.notFound, "family-not-projected")
+
+    /// The service said that the member is not there (404), or no longer for who is looking (403): only then does a profile
+    /// say "Membro não encontrado". Any other failure passes, and says nothing about the member (DIV-2490).
+    var memberIsGone: Bool { (kind == .notFound || kind == .forbidden) && self != .familyNotProjected }
 }
 
 public let nameMaxLength = 60

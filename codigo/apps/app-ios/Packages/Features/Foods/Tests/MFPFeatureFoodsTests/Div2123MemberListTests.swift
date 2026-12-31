@@ -130,7 +130,7 @@ import Testing
                     HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!)
         }
         nonisolated func gateway() -> HTTPFoodsGateway {
-            HTTPFoodsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: self))
+            HTTPFoodsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: self, wait: { _ in }))
         }
     }
 

@@ -13,8 +13,7 @@ import ViewInspector
 
     private func repeatOnTuesday(_ w: MenuWorld) async throws -> MenuMealModel {
         let m = await w.adjust(mon, .dinner)
-        let s = try #require(m.content)
-        #expect(repeatMealTitle(s.meal) == "Repetir o jantar de segunda em")
+        #expect(repeatMealTitle(mon, .dinner) == "Repetir o jantar de segunda em")
         #expect(m.repeatOptions.map(MFmt.dayLong).contains("Terça, 15"))
         #expect(m.repeatDays.isEmpty && repeatButtonText(m.repeatDays.count) == "Repetir em 1 dia")  // nothing chosen yet
         m.toggleRepeatDay(tue)
