@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -93,7 +94,7 @@ internal val LocalMfpTypedFields = compositionLocalOf<MfpTypedFields?> { null }
 @Composable
 fun MfpTrackTyped(value: String, focused: Boolean) {
     val fields = LocalMfpTypedFields.current ?: return
-    val entry = remember { TypedEntry() }
+    val entry = retain { TypedEntry() }
     if (focused && entry.initial == null) entry.initial = value
     val initial = entry.initial
     LaunchedEffect(fields, value, initial) { if (initial != null) fields.report(entry, value != initial) }
@@ -124,7 +125,7 @@ private class TypedEntry {
 @Composable
 fun <T> rememberMfpChoice(value: T): () -> Unit {
     val fields = LocalMfpTypedFields.current ?: return {}
-    val entry = remember { ChoiceEntry<T>() }
+    val entry = retain { ChoiceEntry<T>() }
     val now by rememberUpdatedState(value)
     LaunchedEffect(fields, value) { if (entry.touched) fields.report(entry, value != entry.initial) }
     DisposableEffect(fields) { onDispose { fields.forget(entry) } }

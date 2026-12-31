@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -111,8 +112,8 @@ internal fun FoodDetailScreen(
     initialSheet: Boolean = false,
     initialDelete: Boolean = false,
 ) {
-    var sheet by remember { mutableStateOf(initialSheet) }
-    var confirmDelete by remember { mutableStateOf(initialDelete) }
+    var sheet by retain { mutableStateOf(initialSheet) }
+    var confirmDelete by retain { mutableStateOf(initialDelete) }
     val c = (state as? Load.Ready)?.value
     val title = c?.food?.name ?: stringResource(R.string.foods_title)
     val moreLabel = stringResource(R.string.nutrition_more_actions)
