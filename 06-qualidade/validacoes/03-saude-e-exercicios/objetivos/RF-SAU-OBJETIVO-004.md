@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-OBJETIVO-004
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-004
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-OBJETIVO-004 Editar objetivo
@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Tipo e unidade | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E25 | passou |
 | C01 Alterar alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E26 | passou |
 | C01 Alterar alvo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
+| C01 Alterar alvo | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E29 | passou |
 | C02 Tipo e unidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E26 | passou |
 | C02 Tipo e unidade | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
 
@@ -100,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E26 | 2026-12-27 | `a6ac1f49d0` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955), rodada r41: Core 162, Goals 201, Workouts 583, capturas do 03 137, Core no simulador 35 e 3 fluxos simulados |
 | E27 | 2026-12-27 | `e28cdb0f2d` | dev (Maestro, simulador de iPhone) | passou | [PR 955](https://github.com/titsch-guilherme/my-family-pal/pull/955): jornadas 02, 03 e 05 do módulo 03 |
 | E28 | 2026-12-28 | `48cdbd4dc4` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#960: app-android unit-jvm 1192 |
+| E29 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 
 ## 3. RNF verificados junto
 

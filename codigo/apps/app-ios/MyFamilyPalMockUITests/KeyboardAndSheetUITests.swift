@@ -66,7 +66,35 @@ import XCTest
 
     func test_RF_APP_TELA_001_C05_largeTextOnALowScreen() {
         // Landscape is the lowest screen an iPhone has.
-        launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        let name = addMemberOnItsSide(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        XCTAssertTrue(hittable(name))
+        XCTAssertLessThanOrEqual(name.frame.maxY, keyboardTop() + 1)
+        shareAnswersTheFirstTap(scrollToShare())
+    }
+
+    func test_RF_APP_TELA_001_C07_onItsSideWithNormalText() {
+        let name = addMemberOnItsSide()
+        assertAboveKeyboard(name, label: "Nome")
+        let help = app.staticTexts["Obrigatório. Até 60 caracteres."].firstMatch
+        XCTAssertTrue(hittable(help))
+        XCTAssertLessThanOrEqual(help.frame.maxY, keyboardTop() + 1, "ajuda de Nome atrás do teclado")
+        let action = scrollToShare()
+        // On the iPhone the drag closes the keyboard: the action is back in its place, and stays there when the form goes up.
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        let place = action.frame
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)),
+                   withVelocity: .default, thenHoldForDuration: 0.1)
+        settle()
+        XCTAssertTrue(hittable(name))
+        XCTAssertEqual(name.value as? String, "Bento")
+        XCTAssertEqual(action.frame.minY, place.minY, accuracy: 1, "a ação fixa no rodapé")
+        shareAnswersTheFirstTap(action)
+    }
+
+    /// "Adicionar membro" with the phone on its side, "Bento" typed in "Nome" and the keyboard open.
+    private func addMemberOnItsSide(_ arguments: [String] = []) -> XCUIElement {
+        launch(arguments)
         tab("Família")
         scroll(to: app.buttons["Adicionar membro"].firstMatch)
         tap("Adicionar membro")
@@ -77,12 +105,25 @@ import XCTest
         name.tap()
         name.typeText("Bento")
         settle()  // the keyboard's own animation
-        XCTAssertTrue(hittable(name))
-        XCTAssertLessThanOrEqual(name.frame.maxY, keyboardTop() + 1)
+        return name
+    }
+
+    /// The main action after scrolling to it: whole on the screen, over the keyboard if it is still open.
+    private func scrollToShare() -> XCUIElement {
         let action = app.buttons["Compartilhar convite"].firstMatch
-        scroll(to: action)
+        scroll(to: action, above: 1)
+        settle()  // dragging the form closes the keyboard, and the action goes back to its fixed place
         XCTAssertTrue(hittable(action))
-        XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop() + 1)
+        XCTAssertTrue(app.frame.contains(action.frame), "a ação inteira na tela: \(action.frame)")
+        if app.keyboards.firstMatch.exists { XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop() + 1) }
+        return action
+    }
+
+    /// Nothing over the action takes the touch: the first tap opens the share sheet, which covers the form.
+    private func shareAnswersTheFirstTap(_ action: XCUIElement) {
+        action.tap()
+        let covered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == false"), object: action)
+        XCTAssertEqual(XCTWaiter().wait(for: [covered], timeout: 5), .completed, "o toque na ação não abriu o compartilhamento")
     }
 
     /// In the sheet of the sets. The set of the running workout gets its fields with stage B of module 03.
@@ -334,13 +375,17 @@ import XCTest
         wait(for: [focused], timeout: 4)
     }
 
-    private func scroll(to element: XCUIElement) {
+    /// `above`: how far down the screen the element may end; 1 for the fixed action, which stands at the bottom.
+    private func scroll(to element: XCUIElement, above limit: CGFloat = 0.8) {
         _ = element.waitForExistence(timeout: 4)
         // `isHittable` alone is true for a field under the button at the bottom.
-        let floor = app.frame.height * 0.8
+        let floor = app.frame.height * limit
         for _ in 0..<10 where !(element.exists && element.isHittable && element.frame.maxY < floor) {
-            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
-            from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)),
+            // A drag that starts on the keyboard does not scroll the form behind it.
+            let keyboard = app.keyboards.firstMatch
+            let start = keyboard.exists ? min(0.55, keyboard.frame.minY / app.frame.height * 0.8) : 0.55
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start))
+            from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: min(0.25, start / 2))),
                        withVelocity: .default, thenHoldForDuration: 0.1)
         }
     }
@@ -365,7 +410,7 @@ import XCTest
         Self.save(XCUIScreen.main.screenshot(), as: id)
     }
 
-    private static func save(_ screenshot: XCUIScreenshot, as id: String) {
+    static func save(_ screenshot: XCUIScreenshot, as id: String) {
         guard let folder = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"] else { return }
         let url = URL(fileURLWithPath: folder).appendingPathComponent("ios-\(id)-compact.png")
         try? screenshot.pngRepresentation.write(to: url)

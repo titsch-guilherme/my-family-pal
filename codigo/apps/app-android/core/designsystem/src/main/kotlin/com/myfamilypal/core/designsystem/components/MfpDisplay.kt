@@ -494,7 +494,7 @@ fun MfpTopBar(
     scrolled: Boolean = false,
 ) {
     val c = MfpTheme.colors
-    BoxWithConstraints(modifier.fillMaxWidth().background(c.bgApp)) {
+    BoxWithConstraints(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.TopBar).background(c.bgApp)) {
       // Side margin: layout-margin-compact 16, medium and wider 24 (mfp-top-bar).
       val margin = if (mfpCompactWindow()) 16.dp else 24.dp
       Column(Modifier.fillMaxWidth()) {
@@ -557,7 +557,7 @@ fun MfpActionDock(
     val docks = LocalMfpDocks.current
     val self = remember { Any() }
     DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
-    MfpAboveDock(modifier.fillMaxWidth().onSizeChanged { docks?.heights?.set(self, it.height) }) {
+    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).onSizeChanged { docks?.heights?.set(self, it.height) }) {
         BoxWithConstraints(
             Modifier
                 .fillMaxWidth()

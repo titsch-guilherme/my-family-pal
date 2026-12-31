@@ -388,13 +388,15 @@ public struct MfpMacroBar: View {
 
 /// Corpo de uma tela, como nos protótipos (`mfp-screen__body`): rolagem com 8/16/24 pt (margens de 24 pt em largura
 /// regular), coluna de leitura (`maxWidth`: 560 de formulário e lista, 720 de detalhe) e `spacing` entre os blocos
-/// (12 nas telas principais, 16 no detalhe, 20 nos formulários). `dock` fica ancorado embaixo, fora da rolagem.
+/// (12 nas telas principais, 16 no detalhe, 20 nos formulários). `dock` fica ancorado embaixo, fora da rolagem; com o
+/// teclado aberto e pouca altura, vai para o fim da rolagem (`MfpActionPlace`).
 public struct MfpScreen<Content: View, Dock: View>: View {
     let maxWidth: CGFloat
     let spacing: CGFloat
     let content: Content
     let dock: Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
 
     public init(maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, @ViewBuilder content: () -> Content,
                 @ViewBuilder dock: () -> Dock = { EmptyView() }) {
@@ -403,17 +405,22 @@ public struct MfpScreen<Content: View, Dock: View>: View {
 
     public var body: some View {
         let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
+        let place = MfpActionPlace.with(spaceAboveKeyboard: MfpKeyboard.shared.top, textScale: textScale)
         ScrollView {
-            VStack(alignment: .leading, spacing: spacing) { content }
-                .frame(maxWidth: maxWidth, alignment: .leading)
-                .padding(.horizontal, margin)
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, MfpSpace.s6)
-                .frame(maxWidth: .infinity)
+            // The content keeps its place in the tree when the action moves, so the field does not lose the focus.
+            VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: spacing) { content }
+                    .frame(maxWidth: maxWidth, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, MfpSpace.s6)
+                    .frame(maxWidth: .infinity)
+                if place == .scrolls { dock }
+            }
         }
         .mfpScrollsWithKeyboard()
         .mfpScrollsToTopOnReselect()
-        .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+        .safeAreaInset(edge: .bottom, spacing: 0) { if place == .fixed { dock } }
         .background(MfpColor.bgApp)
     }
 }

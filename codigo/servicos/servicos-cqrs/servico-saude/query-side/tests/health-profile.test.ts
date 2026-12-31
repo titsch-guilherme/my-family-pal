@@ -37,6 +37,18 @@ describe('GetHealthProfile', () => {
     await h.save(healthProfile('marina', { sex: 'female' }));
     expect(await h.read.get(FAMILY, 'PROFILE', 'marina')).toBeUndefined();
   });
+
+  it('the last member leaves and the family goes with them: the profile is removed whichever of the two events comes first', async () => {
+    const left = cloudEvent('mfp.family.MemberLeft.v1', { memberId: 'marina', kind: 'adult' }, FAMILY, '2026-12-08T11:00:00.000Z');
+    const deleted = cloudEvent('mfp.family.FamilyDeleted.v1', { familyId: FAMILY }, FAMILY, '2026-12-08T11:00:00.000Z');
+    for (const events of [[left, deleted], [deleted, left]]) {
+      const h = await makeHarness();
+      await h.save(healthProfile('marina', { sex: 'female' }));
+      for (const event of events) await h.container.project(event);
+      expect(await h.read.get(FAMILY, 'PROFILE', 'marina')).toBeUndefined();
+      expect(await h.read.getDirectory(FAMILY)).toBeUndefined();
+    }
+  });
 });
 
 describe('B8 removed-member tombstone', () => {

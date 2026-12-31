@@ -354,9 +354,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       } catch (error) {
         if (error instanceof TurnEnd) throw error;
         // Stopping or failing halfway still costs, so it still counts.
-        if (signal.aborted || received > 0) {
+        const written = received + (error instanceof ModelError ? error.withheld : 0);
+        if (signal.aborted || written > 0) {
           usage.input += estimatedInput(request);
-          usage.output += Math.ceil(received / CHARS_PER_TOKEN);
+          usage.output += Math.ceil(written / CHARS_PER_TOKEN);
         }
         checkSignals();
         if (!(error instanceof ModelError)) throw error;
@@ -374,7 +375,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     const counted = isBatch ? 1 : calls.length;
     if (toolCalls + counted > limits.toolCalls) throw cut('toolCalls');
     if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
-    if (usage.input + usage.cacheWrite >= limits.inputTokens) throw cut('inputTokens');
+    // Tools and instructions are the same for everyone and go to the cache: only what this request brought counts (DEC-2532).
+    if (usage.input >= limits.inputTokens) throw cut('inputTokens');
     toolCalls += counted;
     emit({ type: 'tool.started', messageId, statusKey: 'assistant.status.reading' });
     const round = await gate.run(calls);
@@ -414,7 +416,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         throw cut('outputTokensPerCall');
       } else {
         const isFiltered = answer.stop === 'filtered';
-        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer' });
+        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer', ...(answer.problem ? { problem: answer.problem } : {}) });
         throw isFiltered ? new TurnEnd({ state: 'failed', notice: NOTICES.failed, filtered: true }) : failed(NOTICES.failed);
       }
     }

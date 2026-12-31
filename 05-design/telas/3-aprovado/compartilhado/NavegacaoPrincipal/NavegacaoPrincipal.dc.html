@@ -234,8 +234,11 @@
       <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
         <sc-if value="{{isCustomize}}">
           <p class="mfp-text-body-sm mfp-text-secondary">Arraste para mudar a ordem. O Início fica sempre em primeiro.</p>
-          <ul class="mfp-list" aria-label="Ordem dos destinos">
-            <sc-for list="{{order}}" as="o">
+          <!-- RN-APP-NAV-002: com mais de cinco destinos, os quatro primeiros ficam em "Na barra" e os outros em "Em Mais" -->
+          <sc-for list="{{orderGroups}}" as="g">
+          <sc-if value="{{g.title}}"><h2 class="mfp-text-overline">{{g.title}}</h2></sc-if>
+          <ul class="mfp-list" aria-label="{{g.name}}">
+            <sc-for list="{{g.rows}}" as="o">
               <li><div class="mfp-list-item">
                 <span class="mfp-list-item__leading"><span class="{{o.iconClass}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span></span>
                 <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{o.label}}</span><sc-if value="{{o.meta}}"><span class="mfp-list-item__meta">{{o.meta}}</span></sc-if></span>
@@ -249,6 +252,7 @@
               </div></li>
             </sc-for>
           </ul>
+          </sc-for>
           <!-- RF-INI-ATALHO-002 / RN-APP-NAV-013: a mesma tela escolhe os atalhos do Início (até quatro, na ordem marcada) -->
           <section aria-labelledby="atalhos-t" style="display:flex;flex-direction:column;gap:var(--mfp-space-2);margin-top:var(--mfp-space-4)">
             <h2 class="mfp-text-title" id="atalhos-t">Atalhos no Início</h2>
@@ -375,6 +379,7 @@ class Component extends DCLogic {
       ['comMais', 'Mais de cinco destinos: barra com "Mais" (exemplo futuro)'],
       ['maisAberto', '"Mais" aberto, com Personalizar navegação'],
       ['personalizar', 'Personalizar navegação (ordem padrão)'],
+      ['personalizarComMais', 'Personalizar navegação com Tarefas: grupos "Na barra" e "Em Mais"'],
       ['personalizarAlterada', 'Personalizar navegação (Assistente em segundo)'],
       ['personalizarAtalhos', 'Personalizar navegação: Receitas e Medidas como atalhos do Início'],
       ['atalhosLimite', 'Personalizar navegação: quatro atalhos, as outras opções indisponíveis'],
@@ -407,7 +412,9 @@ class Component extends DCLogic {
     const withMore = state === 'comMais' || state === 'maisAberto';
     const reordered = state === 'personalizarAlterada';
     const base = reordered ? ['home', 'ai', 'food', 'health', 'family'] : state === 'salvo' ? ['home', 'food', 'ai', 'health', 'family'] : ['home', 'food', 'health', 'ai', 'family'];
-    const ids = withMore ? base.concat(['calendar', 'tasks']) : base;
+    // Seis destinos, com Tarefas (módulo 08) no fim da ordem padrão (RN-APP-NAV-001).
+    const customizeMore = state === 'personalizarComMais';
+    const ids = withMore ? base.concat(['calendar', 'tasks']) : customizeMore ? base.concat(['tasks']) : base;
     const isFoodSections = state === 'secoesAlimentacao';
     // RF-APP-NAV-010: "o membro abriu Calendário pelo 'Mais'"
     const currentId = state === 'secoes' ? 'health' : (isFoodSections ? 'food' : (withMore ? 'calendar' : 'family'));
@@ -432,14 +439,17 @@ class Component extends DCLogic {
       : tabs;
     const moreTabs = over ? tabs.slice(4) : [];
 
-    const isCustomize = ['personalizar', 'personalizarAlterada', 'personalizarAtalhos', 'atalhosLimite', 'restaurar'].includes(state);
+    const isCustomize = ['personalizar', 'personalizarComMais', 'personalizarAlterada', 'personalizarAtalhos', 'atalhosLimite', 'restaurar'].includes(state);
     // RN-INI-ATALHO-001/002: atalho para um destino ou uma seção; no máximo quatro (os outros ficam indisponíveis)
     const picked = state === 'personalizarAtalhos' ? ['recipes', 'measurements']
-      : (state === 'atalhosLimite' ? ['recipes', 'measurements', 'workouts', 'diary'] : []);
+      : (state === 'atalhosLimite' ? ['recipes', 'measurements', 'workouts', 'diary']
+      // RN-INI-ATALHO-003: sem escolha do membro, os atalhos são os destinos que estão em "Mais"
+      : (customizeMore ? ['family', 'tasks'] : []));
     const shortcutOptions = [
       ['diary', 'Diário', 'Alimentação'], ['menu', 'Cardápio', 'Alimentação'], ['recipes', 'Receitas', 'Alimentação'], ['foods', 'Alimentos', 'Alimentação'],
       ['workouts', 'Treinos', 'Saúde'], ['goals', 'Objetivos', 'Saúde'], ['measurements', 'Medidas', 'Saúde'],
-      ['ai', 'Assistente', ''], ['family', 'Família', '']
+      ['ai', 'Assistente', ''], ['family', 'Família', ''],
+      ...(customizeMore ? [['tasks', 'Tarefas', '']] : [])
     ].map(([id, label, meta]) => ({ id, label, meta, checked: picked.includes(id), disabled: picked.length >= 4 && !picked.includes(id) }));
     const isInternal = state === 'telaInterna';
     const isSections = state === 'secoes' || state === 'secoesAlimentacao';
@@ -449,12 +459,15 @@ class Component extends DCLogic {
     const compact = size === 'compact';
     const wide = size === 'expanded' || size === 'large';
     const showTabBar = !(compact && (isCustomize || isInternal || isPrefs));
-    const orderRows = base.map((id, i) => ({
+    const orderRows = (customizeMore ? ids : base).map((id, i) => ({
       id, ...all[id], icon: icons[id],
       movable: id !== 'home', meta: id === 'home' ? 'Sempre em primeiro' : '',
       upLabel: 'Mover ' + all[id].label + ' para cima', downLabel: 'Mover ' + all[id].label + ' para baixo',
-      firstMovable: i === 1, last: i === base.length - 1
+      firstMovable: i === 1, last: i === (customizeMore ? ids : base).length - 1
     }));
+    const orderGroups = customizeMore
+      ? [{ title: 'Na barra', name: 'Na barra', rows: orderRows.slice(0, 4) }, { title: 'Em Mais', name: 'Em Mais', rows: orderRows.slice(4) }]
+      : [{ title: '', name: 'Ordem dos destinos', rows: orderRows }];
 
     const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
     const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };
@@ -509,11 +522,12 @@ class Component extends DCLogic {
       isMoreOpen: state === 'maisAberto',
       isRestore: state === 'restaurar',
       isSaved: state === 'salvo',
-      isDefaultOrder: !reordered && picked.length === 0,
+      isDefaultOrder: !reordered && (customizeMore || picked.length === 0),
       shortcutOptions,
       showTabBar,
-      railTabs: tabs, drawerTabs, barTabs, moreTabs,
-      members, order: orderRows
+      // RN-APP-NAV-002: o rail mostra os mesmos itens da barra, com "Mais"; só a gaveta lista todos
+      railTabs: barTabs, drawerTabs, barTabs, moreTabs,
+      members, orderGroups
     };
   }
 }

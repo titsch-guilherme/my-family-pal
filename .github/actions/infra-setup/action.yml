@@ -58,6 +58,8 @@ runs:
           # drop any job output that contains them (e.g. the stack name mfp-security-audit contains mfp-security).
           if [[ "$line" == *=* && -n "$value" && "$line" != \#* && "$key" =~ (ACCOUNT_|_ORG_|_OU_|ROOT|SSO_|EMAIL) ]]; then
             echo "::add-mask::$value"
+            # The logical id of an e-mail subscription is the address without its symbols.
+            if [[ "$key" == *EMAIL* ]]; then echo "::add-mask::${value//[^A-Za-z0-9]/}"; fi
           fi
         done <<< "$DOTENV"
         printf '%s\n' "$DOTENV" > .env
