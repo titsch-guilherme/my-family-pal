@@ -69352,9 +69352,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: só leitura",
       "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:36:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29635)",
+      "sha": "6819a38905",
+      "capturado_em": "2026-12-31T09:17:56",
       "origem": "playwright"
     },
     {
@@ -69392,9 +69392,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: só leitura",
       "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:36:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29635)",
+      "sha": "6819a38905",
+      "capturado_em": "2026-12-31T09:18:04",
       "origem": "playwright"
     },
     {
@@ -69432,9 +69432,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: só leitura",
       "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:36:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29635)",
+      "sha": "6819a38905",
+      "capturado_em": "2026-12-31T09:18:08",
       "origem": "playwright"
     },
     {
@@ -69472,9 +69472,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: só leitura",
       "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:36:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29635)",
+      "sha": "6819a38905",
+      "capturado_em": "2026-12-31T09:18:00",
       "origem": "playwright"
     },
     {
