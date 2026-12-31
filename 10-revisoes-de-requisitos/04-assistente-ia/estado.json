@@ -330,6 +330,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02",
+          "divergencias": [
+            "DIV-2721"
+          ],
+          "hash": "00da7490964c6493",
+          "hash_anterior": "68232780cbc5cceb",
+          "feedback": "correção mecânica (DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02); DIV-2721"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: textos com a redação já aprovada pelo responsável em 2026-12-31 (r37, ALI-P-68 a 74)",
           "divergencias": [
             "DIV-2473",
@@ -360,7 +374,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "61587aaa0a2c99c8"
+      "hash": "00da7490964c6493"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

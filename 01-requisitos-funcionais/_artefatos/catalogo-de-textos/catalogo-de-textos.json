@@ -10682,7 +10682,8 @@
         "n"
       ],
       "destinos": [
-        "android:foods"
+        "android:foods",
+        "web:foods"
       ],
       "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
     },

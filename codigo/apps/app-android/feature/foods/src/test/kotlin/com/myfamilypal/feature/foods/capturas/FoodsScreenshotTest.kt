@@ -100,6 +100,12 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             idle()
         }
 
+        /** "Alterar registro" of quick calories logged now, as the prototype `editarRapidas`. */
+        private fun FoodsScreens.editBakery() {
+            runBlocking { world.gateway.logFood("familia-silva", "guilherme", DIARY_TODAY, Meal.AfternoonSnack, listOf(LogItem.Quick(Macros(250.0, 8.0, 30.0, 0.0), "Café na padaria"))) }
+            editEntry(world.state.diary.entries.last().entry.entryId)
+        }
+
         private fun FoodsScreens.escolherDois() {
             add(meal = "afternoon_snack")
             tap("Escolher Iogurte natural integral")
@@ -185,6 +191,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Alterar quantidade, medida ou refeição")
                 edit()
                 type("Quantidade", "2")
+            },
+            diario("RF-ALI-DIARIO-020", "diario-editar-rapidas", abas = false) { editBakery() },
+            diario("RF-ALI-DIARIO-020", "diario-editar-rapidas-aviso", abas = false) {
+                editBakery()
+                type("Proteína", "12")
+                type("Gordura", "20")
+                top()
             },
             diario("RF-ALI-DIARIO-008", "diario-removido") {
                 diary()
