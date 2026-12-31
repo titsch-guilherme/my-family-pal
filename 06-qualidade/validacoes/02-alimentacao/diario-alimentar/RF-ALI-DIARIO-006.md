@@ -87,7 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | ali | N/A | N/A — o aviso é da tela; o serviço registra o que ela envia | — | — | — |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E17 | passou |
 | C07 Item com restrição (decidido em 2026-12-28, DEC-2544) | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/23-planejado-no-diario-e-metas.spec.mjs` | dev | E18 | passou |
-| C08 Prato que saiu do catálogo | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C08 Prato que saiu do catálogo | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C08 Prato que saiu do catálogo | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C08 Prato que saiu do catálogo | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
@@ -116,6 +116,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; aviso de restrição em "Registrar tudo" (DIV-2472); suíte `foods` do web-app 356 de 356 |
 | E18 | 2026-12-30 | `d782723da1` | dev | passou | PR titsch-guilherme/my-family-pal#1034; site e API de dev (entrega `3ed54d8f`): jornada web `23-planejado-no-diario-e-metas` passou inteira, com o C07 de um item (DEC-2592) |
 | E19 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; aviso de restrição em "Registrar tudo" (DIV-2472); suíte do módulo 02 no Android, 4.286 testes sem falha |
+| E20 | 2026-12-31 | `61dade16e8` | Local (Gradle, JDK 25, nuvem) | passou | Suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
 
 ## 3. RNF verificados junto
 

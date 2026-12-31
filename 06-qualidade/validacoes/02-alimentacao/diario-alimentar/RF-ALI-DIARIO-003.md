@@ -84,7 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario003Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C06 Alimento com restrição do membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RestrictionBeforeLoggingTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C06 Alimento com restrição do membro | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-003.test.tsx` | Local (Vitest) | E2 | passou |
-| C07 Alimento que não combina com a dieta | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C07 Alimento que não combina com a dieta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RnAliDiario012VariosTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C07 Alimento que não combina com a dieta | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C07 Alimento que não combina com a dieta | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
@@ -100,6 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `c832f59f2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; milhar no campo (DEC-2011) e o dia que não espera os favoritos; pacote `Foods` do app-ios 192 de 192 |
 | E5 | 2026-12-25 | `e373f1814` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; com a main depois dos PRs 752 e 756; pacote `Foods` do app-ios 198 de 198 |
 | E6 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; "Registrar" espera as restrições e os detalhes e lê de novo o que falhou, e a receita de "Recentes" avisa; pacote `Foods` do app-ios 321 de 321 |
+| E7 | 2026-12-31 | `61dade16e8` | Local (Gradle, JDK 25, nuvem) | passou | Suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
 
 ## 3. RNF verificados junto
 

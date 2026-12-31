@@ -72,10 +72,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Troca manual de receita | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Troca manual de receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C04 Troca manual de receita | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Restrições de alguém não lidas na página da refeição | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C05 Restrições de alguém não lidas na página da refeição | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Restrições de alguém não lidas na página da refeição | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
-| C06 Trocar a receita sem ler as restrições de alguém | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
+| C06 Trocar a receita sem ler as restrições de alguém | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C06 Trocar a receita sem ler as restrições de alguém | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C06 Trocar a receita sem ler as restrições de alguém | web | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 
@@ -87,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-31 | `61dade16e8` | Local (Gradle, JDK 25, nuvem) | passou | Suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
 
 ## 3. RNF verificados junto
 
