@@ -93,6 +93,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Escolher de novo depois de limpar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio019Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C06 Dia já vazio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio019Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C07 Sem permissão ou semana passada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio019Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Limpar o dia | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/34-limpar-o-dia-e-descartar-o-cardapio.yaml` | dev (Maestro, simulador) | E5 | passou |
+| C02 Cancelar | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/34-limpar-o-dia-e-descartar-o-cardapio.yaml` | dev (Maestro, simulador) | E5 | passou |
+| C03 Escolher de novo depois de limpar | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/34-limpar-o-dia-e-descartar-o-cardapio.yaml` | dev (Maestro, simulador) | E5 | passou |
+| C04 O diário não muda | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/34-limpar-o-dia-e-descartar-o-cardapio.yaml` | dev (Maestro, simulador) | E5 | passou |
 
 ## 2. Execuções
 
@@ -104,6 +108,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-28 | `732b0a66f4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#983; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-28 | `f13ecd74c14bee80312d0f363cf9312efc1b8e5c` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1011: suíte do módulo 02 inteira no Android, 4.216 testes sem falha; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-30 | `9215b126ca` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-30 | `c1dd06ffe3` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/34 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
