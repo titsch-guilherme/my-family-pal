@@ -25,7 +25,7 @@ const setup = async () => {
   const create = async (food: object) => (await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', food)).foodId;
   const [rice, bread] = [await create(RICE), await create(BREAD)];
   const diary = async () => (await world.nutritionCommands.store.list<Entry>(world.family.familyId, 'entry')).map(({ data }) => data);
-  return { world, rice, bread, diary, lunch: { meal: 'lunch', items: [{ kind: 'food', foodId: rice, measureId: 'gram', quantity: 150 }, { kind: 'food', foodId: bread }] } };
+  return { world, rice, bread, diary, lunch: { meal: 'lunch', items: [{ kind: 'food', foodId: rice, name: 'Arroz', measureId: 'gram', quantity: 150 }, { kind: 'food', foodId: bread, name: 'Pão da casa' }] } };
 };
 
 const propose = async (world: World, args: object, input: string | object = 'almocei', user: string = guilherme) => {
@@ -110,7 +110,7 @@ describe('a meal told in free words, with the real services', () => {
   it('is replaced by the adjusted one, which the model makes from the card, and waits 30 minutes', async () => {
     const { world, rice, lunch, diary } = await setup();
     const first = await propose(world, lunch);
-    const second = await propose(world, { meal: 'lunch', items: [{ kind: 'food', foodId: rice, measureId: 'gram', quantity: 200 }] }, { text: 'só o arroz, 200 g', conversationId: first.conversationId });
+    const second = await propose(world, { meal: 'lunch', items: [{ kind: 'food', foodId: rice, name: 'Arroz', measureId: 'gram', quantity: 200 }] }, { text: 'só o arroz, 200 g', conversationId: first.conversationId });
     expect(JSON.stringify(world.model.requests.at(-1)?.messages)).toContain('150 g · 195 kcal');
     expect(await world.touch(first.card.pendingActionId, 'confirm', guilherme)).toBe('discarded');
     expect((await world.read(first.conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'superseded' });
@@ -124,7 +124,7 @@ describe('a meal told in free words, with the real services', () => {
 
   it('with an item that was not found cannot be logged; with the calories the person says, it can', async () => {
     const { world, rice, diary } = await setup();
-    const found = { kind: 'food', foodId: rice, measureId: 'gram', quantity: 100 };
+    const found = { kind: 'food', foodId: rice, name: 'Arroz', measureId: 'gram', quantity: 100 };
     const { card } = await propose(world, { meal: 'lunch', items: [found, { kind: 'not_found', name: 'Pastel da feira' }] });
     expect(card).toMatchObject({ saveEnabled: false, items: [{}, { title: 'Pastel da feira', flag: 'not_found' }] });
     expect(card.total).toContain('130 kcal');
@@ -139,7 +139,7 @@ describe('a meal told in free words, with the real services', () => {
     const { world, bread, diary } = await setup();
     const { liaId } = world.family;
     await world.onScreen(PEOPLE.marina, 'nutrition', 'SetDietaryRestrictions', { memberId: liaId, diet: null, restrictions: ['gluten-intolerance'] });
-    const { card } = await propose(world, { memberId: liaId, meal: 'afternoon_snack', items: [{ kind: 'food', foodId: bread, quantity: 0.5 }] });
+    const { card } = await propose(world, { memberId: liaId, meal: 'afternoon_snack', items: [{ kind: 'food', foodId: bread, name: 'Pão da casa', quantity: 0.5 }] });
     expect(card).toMatchObject({ title: 'Lanche da tarde', target: { memberId: liaId, displayName: 'Lia' }, noticeKey: 'assistant.proposal.restrictionNotice', noticeEmphasis: true, items: [{ flag: 'restriction' }] });
     // It informs, and never blocks.
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
@@ -157,12 +157,31 @@ describe('a meal told in free words, with the real services', () => {
 
   it('that does not pass goes back to the model twice, with what is wrong', async () => {
     const { world, rice, lunch } = await setup();
-    const wrong = (measureId: string) => call('propose_meal_log', { meal: 'lunch', items: [{ kind: 'food', foodId: rice, measureId, quantity: 1 }] });
+    const wrong = (measureId: string) => call('propose_meal_log', { meal: 'lunch', items: [{ kind: 'food', foodId: rice, name: 'Arroz', measureId, quantity: 1 }] });
     world.model.add(wrong('cup'), wrong('slice'), call('propose_meal_log', lunch));
     expect(cardOf((await world.send('almocei', guilherme)).events).type).toBe('proposal');
     expect(JSON.stringify(world.model.requests.at(-1)?.messages)).toContain('does not have this measure. The ones it has: gram.');
     world.model.add(wrong('cup'), wrong('slice'), call('propose_meal_log', {}));
     expect((await world.send('almocei', guilherme)).events.at(-1)).toMatchObject({ type: 'message.failed', notice: { kind: 'attempts', messageKey: 'assistant.attempts.proposal' } });
+  });
+
+  it('says every wrong item at once: an id of another food, one made up, and one without its name', async () => {
+    const { world, rice, bread } = await setup();
+    const items = [{ kind: 'food', foodId: bread, name: 'Feijão carioca' }, { kind: 'food', foodId: 'invented', name: 'Ovo' }, { kind: 'food', foodId: rice }, { kind: 'food', foodId: rice, name: 'arroz' }];
+    const answer = await refused(world, { meal: 'lunch', items });
+    expect(answer).toContain('is of \\"Pão da casa\\", not of \\"Feijão carioca\\"');
+    expect(answer).toContain('No food has the id \\"invented\\"');
+    expect(answer).toContain('needs its name');
+  });
+
+  it('takes the measure by the name that the search says', async () => {
+    const { world, rice, diary } = await setup();
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { ...BREAD, name: 'Feijão', measures: [{ kind: 'custom', name: 'concha', baseAmount: 140 }] });
+    const { card } = await propose(world, { meal: 'lunch', items: [{ kind: 'food', foodId, name: 'Feijão', measureId: 'concha', quantity: 2 }] });
+    expect(card.items).toMatchObject([{ detail: '2 concha (280 g) · 700 kcal' }]);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    expect(await diary()).toMatchObject([{ quantity: 2, values: { kcal: 700 } }]);
+    expect(await refused(world, { meal: 'lunch', items: [{ kind: 'food', foodId, name: 'Feijão', measureId: 'cup', quantity: 1 }, { kind: 'food', foodId: rice, name: 'Arroz' }] })).toContain('(concha), gram');
   });
 
   it('goes alone: two in the same step become one, and the model knows it', async () => {

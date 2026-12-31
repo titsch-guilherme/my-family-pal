@@ -65,7 +65,7 @@ describe('a workout plan put together on request, with the real services', () =>
   it('[RF-IA-PLANOS-001] C03 Só exercícios da biblioteca', async () => {
     const world = await setup();
     const invented = { ...CORE, exercises: [{ exerciseId: 'flying-carpet', sets: reps(3, 10) }] };
-    expect(await refused(world, { ...CYCLE, workouts: [PUSH, invented] })).toContain('not_found');
+    expect(await refused(world, { ...CYCLE, workouts: [PUSH, invented] })).toContain('Not in the library');
   });
 
   it('shows the note of an exercise whole, or asks for a shorter one', async () => {

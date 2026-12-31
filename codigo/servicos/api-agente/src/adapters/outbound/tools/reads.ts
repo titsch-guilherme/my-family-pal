@@ -25,19 +25,37 @@ const OF_THE_ACCOUNT = new Set(['GetMyPreferences']);
 /** What a card names is in the language of the app: without it, an item of the base catalog comes with its English name (DEC-347). */
 const NAMED_BY_LANGUAGE = new Set(['GetFood']);
 
+/** A read that was refused. */
+class ReadRefused extends Error {
+  readonly answer: Refusal;
+
+  constructor(query: string, answer: Refusal) {
+    super(`${query} gave no answer.`);
+    this.answer = answer;
+  }
+}
+
+/** Reads something by an id of the model, which may be made up: that comes back as undefined, for the refusal to say which. */
+export const ifFound = async <T>(asked: Promise<T>): Promise<T | undefined> => {
+  try {
+    return await asked;
+  } catch (error) {
+    if (error instanceof ReadRefused && error.answer.state === 'refused' && error.answer.status === 404) return undefined;
+    throw error;
+  }
+};
+
 /** What `build` makes of its reads, or the refusal of the first one that was refused. */
 export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId, locale }: Pick<ToolContext, 'caller' | 'member' | 'conversationId'> & Partial<Pick<ToolContext, 'locale'>>, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
-  let refusal: Refusal | undefined;
   const read: Read = async <R>(...[slug, query, params = {}]: Parameters<Read>) => {
     const answer = await services.ask(caller, slug, query, { params: { ...(OF_THE_ACCOUNT.has(query) ? {} : { familyId: member.familyId }), ...(locale && NAMED_BY_LANGUAGE.has(query) ? { locale } : {}), ...params }, conversationId, ...(locale ? { locale } : {}) });
     if (answer.state === 'ok') return answer.body as R;
-    refusal = answer;
-    throw new Error(`${query} gave no answer.`);
+    throw new ReadRefused(query, answer);
   };
   try {
     return await build(read);
   } catch (error) {
-    if (refusal) return refusal;
+    if (error instanceof ReadRefused) return error.answer;
     throw error;
   }
 };

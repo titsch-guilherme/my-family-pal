@@ -7,6 +7,9 @@ import { MAX_TITLE, NONE, macrosOf, measuredFood, plus, times, type Marked, type
 import type { DescribeProposal } from './proposals.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
+/** Limit of the contract for the name of quick calories. */
+const MAX_QUICK_NAME = 60;
+
 interface Restrictions {
   readonly diet: string | null;
   readonly excludedAllergens: readonly string[];
@@ -43,9 +46,10 @@ const flagOf = (marked: Marked, { diet, excludedAllergens }: Restrictions, isDef
   return { hasAllergen, flag: isRestricted || isDefault ? { flag } : {} };
 };
 
-const foodItem = async (read: Read, { foodId, measureId, quantity }: Asked, restrictions: Restrictions, context: ToolContext): Promise<Item | Refusal> => {
+const foodItem = async (read: Read, { foodId, name, measureId, quantity }: Asked, restrictions: Restrictions, context: ToolContext): Promise<Item | Refusal> => {
   if (!foodId) return invalid('An item of the kind "food" needs its foodId.');
-  const measured = await measuredFood(read, { foodId, ...(measureId ? { measureId } : {}), ...(quantity === undefined ? {} : { quantity }) }, context);
+  if (!name) return invalid('An item of the kind "food" needs its name, as search_foods returned it.');
+  const measured = await measuredFood(read, { foodId, name, ...(measureId ? { measureId } : {}), ...(quantity === undefined ? {} : { quantity }) }, context);
   if (isRefusal(measured)) return measured;
   const { food, portion, values, chosen } = measured;
   const { flag, hasAllergen } = flagOf(food, restrictions, quantity === undefined);
@@ -76,7 +80,8 @@ const itemOf = (read: Read, asked: Asked, restrictions: Restrictions, context: T
     case 'quick': {
       if (!quick) return invalid('An item of the kind "quick" needs the calories the person said.');
       const values = { ...NONE, ...quick };
-      return { shown: { title: name ?? textOf('addFood.quickCalories', context.locale), detail: kcalOf(values, context) }, values, logged: { kind, ...(name ? { quickName: name } : {}), quick: values } };
+      const called = name?.slice(0, MAX_QUICK_NAME).trim();
+      return { shown: { title: called ?? textOf('addFood.quickCalories', context.locale), detail: kcalOf(values, context) }, values, logged: { kind, ...(called ? { quickName: called } : {}), quick: values } };
     }
     case 'not_found':
       return name ? { shown: { title: name, flag: 'not_found' } } : invalid('An item that was not found needs the name the person said.');
@@ -106,10 +111,14 @@ export const proposeMealLog: DescribeProposal = async (args, context, read) => {
   const [whose, restrictions] = await Promise.all([targetOf(read, context, memberId), read<Restrictions>('nutrition', 'GetDietaryRestrictions', { memberId })]);
   if (isRefusal(whose)) return whose;
   const items: Item[] = [];
+  const reasons: string[] = [];
   for (const item of await Promise.all((args.items as readonly Asked[]).map((asked) => itemOf(read, asked, restrictions, context)))) {
-    if (isRefusal(item)) return item;
-    items.push(item);
+    if (!isRefusal(item)) items.push(item);
+    else if (item.reason) reasons.push(item.reason);
+    else return item;
   }
+  // All of them at once: the corrections of a request are few (ADR-0063).
+  if (reasons.length > 0) return invalid(reasons.join(' '));
   const day = dayLabel(date, context);
   const saveEnabled = items.every(({ logged }) => logged);
   return {

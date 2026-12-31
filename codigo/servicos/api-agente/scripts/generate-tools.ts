@@ -281,7 +281,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
   SetWorkoutPlan: {
     tool: 'propose_workout_plan',
     description:
-      'Shows a card with a workout plan you put together, for the person to review and save. Only when the person asks for a plan. First ask what is missing of the goal, days, time and equipment, one short question at a time, never what the profile or the history say. Search the exercises: only the ones of the library. Never for someone who mentions pain or an injury: suggest a professional instead. Loads are not yours: the app fills in the ones of the last session. To adjust a proposal, call it again with the whole plan.',
+      'Shows a card with a workout plan you put together, for the person to review and save. Only when the person asks for a plan. First ask what is missing of the goal, days, time and equipment, one short question at a time, never what the profile or the history say. Search the exercises: only ids that search_exercises returned, never one made up; when one is missing, use another that came. Never for someone who mentions pain or an injury: suggest a professional instead. Loads are not yours: the app fills in the ones of the last session. To adjust a proposal, call it again with the whole plan.',
     params: ({ properties: { memberId = {}, plan = {} } }) => {
       const { name, model, days, cycle } = (plan as unknown as Schema).properties;
       const { weekday, time } = (days?.items as Schema).properties;
@@ -345,12 +345,12 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
               type: 'object',
               additionalProperties: false,
               properties: {
-                kind: { enum: ['food', 'recipe', 'quick', 'not_found'], description: 'quick: only calories, when the person says how many. not_found: no match in the catalogs; tell the person they can give its calories or leave it out.' },
+                kind: { enum: ['food', 'recipe', 'quick', 'not_found'], description: 'quick: only calories, when the person says how many. not_found: the search brought nothing like it, never because there are many; tell the person they can give its calories or leave it out.' },
                 foodId,
                 recipeId,
-                measureId: { ...measureId, description: 'gram or milliliter, or a measure that get_food lists. Leave out for the default measure, also when it is the one the person said ("2 xícaras" of a food whose default is cup: only the quantity, 2). For another one, such as a ladle or a plate, use the one get_food lists; if it lists none, leave out the measure and the quantity, and say the card has the default portion: never guess a weight.' },
+                measureId: { ...measureId, description: 'gram or milliliter, only when the person said an amount in weight or volume, or a measure that get_food lists. Leave out for the default measure, also when it is the one the person said ("2 xícaras" of a food whose default is cup: only the quantity, 2). For another one, such as a ladle or a plate, use the one get_food lists; if it lists none, leave out the measure and the quantity, and say the card has the default portion: never guess a weight.' },
                 quantity: { ...quantity, maximum: 9999, description: 'How many of the measure, or servings of a recipe. Leave out when the person does not say an amount.' },
-                name: { ...quickName, description: 'Only of quick and not_found: what the person called it.' },
+                name: { ...quickName, maxLength: 120, description: 'Of food, required: the name as search_foods returned it with this foodId, which the app checks. Of quick and not_found, what the person called it.' },
                 quick: { ...macros, required: ['kcal'], properties: { kcal: { type: 'integer', minimum: 1, maximum: 5000 }, ...others }, description: FOOD_VALUES },
               },
               required: ['kind'],
