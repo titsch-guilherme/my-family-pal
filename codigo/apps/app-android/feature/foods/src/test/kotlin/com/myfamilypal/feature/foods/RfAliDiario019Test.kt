@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performSemanticsAction
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryFormat
 import com.myfamilypal.feature.foods.domain.Dish
 import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
@@ -45,6 +46,13 @@ class RfAliDiario019Test : FoodsScreenTest() {
         s.exists("Registrar almoço")
     }
 
+    /** The curry has milk, which Guilherme avoids: the warning asks first (RF-ALI-DIARIO-006 C07). */
+    private fun logWarned(button: String = "Registrar tudo") {
+        s.click(button)
+        s.exists("Contém leite: atenção à intolerância à lactose de Guilherme")
+        s.clickLast("Registrar")
+    }
+
     private fun openEdit() = s.editEntry("registro-005").also { s.exists("Frango ao curry com arroz") }
     private fun bar(name: String) = compose.onNode(hasContentDescription(name) and SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
     private fun spoken(name: String) = bar(name).fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
@@ -62,6 +70,13 @@ class RfAliDiario019Test : FoodsScreenTest() {
     private fun entry(id: String) = s.world.state.diary.entries.first { it.entry.entryId == id }.entry
 
     @Test
+    fun `(RF-ALI-DIARIO-019) Alterar registro diz que o prato veio do cardápio e quem o registrou (protótipo Diario, editarFlexivel)`() {
+        val lunch = entry("registro-005")
+        openEdit()
+        s.exists("Almoço · do cardápio · registrado por você às ${DiaryFormat.timeOf(lunch.recordedAt)}")
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-019) C01 Comi o planejado, com ajuste - o prato e o Restam mudam antes de registrar`() {
         openLunch()
         assertEquals("80 g, na receita: 46 g", spoken("Arroz branco cru"))
@@ -74,7 +89,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         drag("Arroz branco cru", 60.0)
         s.exists("Do cardápio · 671 kcal")
         s.exists("Restam 1.067 kcal")
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(SentDishes.Planned(null, null, listOf(IngredientAmount(RICE, 60.0))), sent.planned.single())
         s.exists("60 g")
         s.exists("671 kcal")
@@ -120,7 +135,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         drag("Arroz branco cru", 46.0)
         s.exists("620")
         s.click("Escolher")
-        s.click("Registrar 1 itens")
+        logWarned("Registrar 1 item")
         assertEquals(LogItem.Recipe(CURRY, 1.0), sent.logged.last())
     }
 
@@ -146,7 +161,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         assertEquals("90 g, na receita: 69 g", spoken("Arroz branco cru"))
         assertEquals("75", s.valueOf("Quantidade de leite de coco"))
         box("Creme de leite").assertIsOff()
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(SentDishes.Planned(1.5, null, listOf(IngredientAmount(RICE, 90.0), IngredientAmount(CREAM, 0.0))), sent.planned.single())
     }
 
@@ -156,7 +171,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         drag("Arroz branco cru", 0.0)
         s.exists("Não entra")
         s.exists("Do cardápio · 453 kcal")
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(listOf(IngredientAmount(RICE, 0.0)), sent.planned.single().ingredientAmounts)
         s.exists("Peito de frango")
         s.absent("Arroz branco cru")
@@ -204,7 +219,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
     @Test
     fun `(RF-ALI-DIARIO-019) C08 Registro rápido - sem mexer nas barras, vai só a refeição`() {
         openLunch()
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(SentDishes.Planned(null, null, emptyList()), sent.planned.single())
         s.exists("80 g")
     }
@@ -225,7 +240,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         s.absent("Voltar à receita")
         s.click("Outros ingredientes")
         toggle("Creme de leite")
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(listOf(IngredientAmount(CREAM, 0.0)), sent.planned.single().ingredientAmounts)
         s.exists("Mais 2 ingredientes")
         s.absent("Creme de leite")
@@ -318,7 +333,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         // 512,5 kcal of the omelette in servings of 620.
         assertEquals("0,75", s.valueOf("Quantidade"))
         drag("Arroz branco cru", 20.0)
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(SentDishes.Planned(null, LogItem.Recipe(CURRY, 0.75), listOf(IngredientAmount(RICE, 20.0))), sent.planned.single())
     }
 
@@ -328,7 +343,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         openLunch()
         assertEquals("2,8 oz, na receita: 1,6 oz", spoken("Arroz branco cru"))
         s.type("Arroz branco cru, em onças", "2")
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(RICE, sent.planned.single().ingredientAmounts.single().foodId)
         assertEquals(56.7, sent.planned.single().ingredientAmounts.single().amount, 0.01)
     }
@@ -358,7 +373,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
     fun `(RF-ALI-DIARIO-019) C10 com o zero ainda no campo, Registrar tudo tira o ingrediente`() {
         openLunch()
         typeZero()
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(coconutOut, sent.planned.single().ingredientAmounts)
     }
 
@@ -376,7 +391,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         s.openFood("frango", "Frango ao curry com arroz")
         typeZero()
         s.click("Escolher")
-        s.click("Registrar 1", substring = true)
+        logWarned("Registrar 1 item")
         val item = assertIs<LogItem.Recipe>(sent.logged.single())
         assertEquals(coconutOut, item.ingredientAmounts)
     }
@@ -386,7 +401,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         openLunch()
         typeZero()
         s.type(coconutField, "0,5")
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(listOf(IngredientAmount(COCONUT, 0.5)), sent.planned.single().ingredientAmounts)
     }
 
@@ -399,7 +414,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         s.click("Voltar à receita")
         assertEquals("50", s.valueOf(coconutField))
         box("Leite de coco").assertIsOn()
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(emptyList(), sent.planned.single().ingredientAmounts)
     }
 
@@ -410,7 +425,7 @@ class RfAliDiario019Test : FoodsScreenTest() {
         toggle("Creme de leite")
         box("Leite de coco").assertIsOff()
         box("Creme de leite").assertIsOff()
-        s.click("Registrar tudo")
+        logWarned()
         assertEquals(setOf(IngredientAmount(COCONUT, 0.0), IngredientAmount(CREAM, 0.0)), sent.planned.single().ingredientAmounts.toSet())
     }
 

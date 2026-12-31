@@ -366,6 +366,36 @@ class RfAliCardapio016Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-016) C12 a refeição escolhida logo depois da falha de criar não se perde`() {
+        var reading: CompletableDeferred<Unit>? = null
+        val world = MenuWorld(FakeMenuPersona.Planning) { real ->
+            object : MenuGateway by real {
+                override suspend fun listDishes(familyId: String, date: LocalDate): MfpResult<List<Dish>> {
+                    val wait = reading ?: return real.listDishes(familyId, date)
+                    wait.await()
+                    return real.listDishes(familyId, date).map { all -> all.filter { it.recipeId != OMELETTE } }
+                }
+                override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean, choices: List<MenuChoice>?) =
+                    MfpResult.Failure(MfpError.NotFound("recipe-not-found"))
+            }
+        }
+        val plan = planOf(dayOf(NEXT_WEEK))
+        val s = screens(world.also { it.withPlan(plan) })
+        val vm = s.plan(resume = true)
+        vm.goTo(7)
+        s.idle()
+        val wait = CompletableDeferred<Unit>().also { reading = it }
+        s.click("Criar cardápio")
+        vm.goTo(1)
+        vm.pick(Meal.Breakfast, PORRIDGE)
+        s.idle()
+        wait.complete(Unit)
+        s.idle()
+        assertEquals(PORRIDGE, s.dishAt(TUE, Meal.Breakfast))
+        assertEquals(listOf(Meal.Dinner), s.world.kept()?.openMeals(NEXT_WEEK))
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-016) C12 o prato que passou a ter conflito volta a ficar sem escolha, menos o escolhido com o aviso`() {
         val dishes = listOf(BREAD, FRUIT, OMELETTE, TOFU).map { Dish(it, isFood = false, it, emptyList(), Macros(100.0, 0.0, 0.0, 0.0), if (it == TOFU) listOf("allergen:soy") else emptyList()) }
         val plan = planOf(dayOf(NEXT_WEEK))

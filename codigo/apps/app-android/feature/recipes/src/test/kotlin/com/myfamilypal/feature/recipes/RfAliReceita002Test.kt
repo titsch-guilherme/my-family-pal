@@ -24,6 +24,18 @@ class RfAliReceita002Test : RecipesScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-RECEITA-002) C01 Detalhe - a receita que rende uma só fica no singular, também na lista (DIV-2473)`() {
+        val world = RecipesWorld()
+        world.state.recipes = world.state.recipes.map { if (it.recipeId == RecipesScreens.CURRY) it.copy(servings = 1) else it }
+        val s = RecipesScreens(compose, world)
+        s.detail()
+        s.exists("1 porção · 40 min · Para Almoço e jantar")
+        s.list()
+        s.exists("1 porção · 40 min · ", substring = true)
+        s.absent("1 porções", substring = true)
+    }
+
+    @Test
     fun `(RF-ALI-RECEITA-002) C02 Dependente com conta vinculada - vê a receita sem editar e excluir`() {
         val s = RecipesScreens(compose, RecipesWorld(FakeRecipesPersona.Dependent))
         s.detail()

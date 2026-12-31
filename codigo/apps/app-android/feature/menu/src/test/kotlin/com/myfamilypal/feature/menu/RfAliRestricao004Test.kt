@@ -2,6 +2,7 @@ package com.myfamilypal.feature.menu
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuGateway
@@ -25,6 +26,82 @@ class RfAliRestricao004Test : MenuScreenTest() {
         s.click("Seg 14")
         s.exists("Salada de grão-de-bico")
         s.absent("Frango ao curry com arroz")
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) a frase de Gerar cardápio só aparece depois de ler as restrições de todos (DIV-2581)`() {
+        val hold = CompletableDeferred<Unit>()
+        val s = generating { real, familyId, memberId ->
+            if (memberId == "lia") hold.await()
+            real.getRestrictions(familyId, memberId)
+        }
+        s.absent(NOTE, substring = true)
+        s.exists("Gerar")
+        hold.complete(Unit)
+        s.idle()
+        s.exists("$NOTE, as metas e as restrições de cada um (sem leite", substring = true)
+        s.exists("dieta vegetariana para Marina", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) sem as restrições de alguém, Gerar cardápio não fala delas, e ao abrir de novo lê outra vez (DIV-2581)`() {
+        var fails = true
+        val s = generating { real, familyId, memberId ->
+            if (fails && memberId == "lia") MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
+        }
+        s.absent(NOTE, substring = true)
+        s.absent("sem restrições à mesa", substring = true)
+        fails = false
+        s.tap("Fechar")
+        s.click("Gerar cardápio")
+        s.exists(NOTE, substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) ninguém com restrição - Gerar cardápio diz sem restrições à mesa`() {
+        val s = generating { _, _, memberId ->
+            // Lia has a record without any restriction; the others never filled theirs in.
+            MfpResult.Success(if (memberId == "lia") MemberRestrictions(memberId, null, emptyList(), emptyList()) else null)
+        }
+        s.exists("(sem restrições à mesa)", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) sem a lista de membros, Gerar cardápio não diz que não há restrições (DIV-2581)`() {
+        val s = screens(MenuWorld { real ->
+            object : MenuGateway by real {
+                // As the service's answer when the list of members fails.
+                override suspend fun getContext() = real.getContext().map { it?.copy(members = emptyList()) }
+            }
+        })
+        s.week(NEXT_WEEK)
+        s.click("Gerar cardápio")
+        s.exists("Gerar")
+        s.absent(NOTE, substring = true)
+        s.absent("sem restrições à mesa", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) uma alergia cadastrada em outro aparelho aparece ao abrir Gerar cardápio de novo (DIV-2581)`() {
+        var set = false
+        val s = generating { real, familyId, memberId -> if (set) real.getRestrictions(familyId, memberId) else MfpResult.Success(null) }
+        s.exists("(sem restrições à mesa)", substring = true)
+        s.tap("Fechar")
+        set = true
+        s.click("Gerar cardápio")
+        s.exists("(sem leite", substring = true)
+        s.absent("sem restrições à mesa", substring = true)
+    }
+
+    private fun generating(read: suspend (MenuGateway, String, String) -> MfpResult<MemberRestrictions?>): MenuScreens {
+        val s = screens(MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun getRestrictions(familyId: String, memberId: String) = read(real, familyId, memberId)
+            }
+        })
+        s.week(NEXT_WEEK)
+        s.click("Gerar cardápio")
+        return s
     }
 
     @Test
@@ -152,3 +229,5 @@ class RfAliRestricao004Test : MenuScreenTest() {
         return s
     }
 }
+
+private const val NOTE = "Usa as receitas da família"

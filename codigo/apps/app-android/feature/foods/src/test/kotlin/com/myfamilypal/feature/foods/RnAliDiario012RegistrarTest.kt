@@ -147,4 +147,24 @@ class RnAliDiario012RegistrarTest : FoodsScreenTest() {
         assertEquals(before, slow.before)
         slow.absent(question, substring = true)
     }
+
+    @Test
+    fun `(RF-ALI-DIARIO-003, RN-ALI-DIARIO-012) a quantidade mudada durante a espera é a que vale, e apagada não registra`() {
+        slow.world
+        slow.add(meal = "breakfast")
+        reads.hold = CompletableDeferred()
+        slow.openFood("banana", "Banana")
+        val before = slow.before
+        slow.clickLast("Registrar")
+        slow.type("Quanto?", "")
+        reads.hold!!.complete(Unit)
+        slow.idle()
+        assertEquals(before, slow.before, "there is no quantity to log")
+        slow.exists("Quanto?")
+        reads.hold = null
+        slow.type("Quanto?", "2")
+        slow.clickLast("Registrar")
+        slow.idle()
+        assertEquals(before + 1, slow.before)
+    }
 }
