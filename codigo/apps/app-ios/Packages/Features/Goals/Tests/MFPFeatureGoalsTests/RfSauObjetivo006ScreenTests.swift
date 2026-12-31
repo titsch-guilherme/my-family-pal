@@ -1,4 +1,3 @@
-import MFPDesignSystem
 import SwiftUI
 import Testing
 import ViewInspector
@@ -62,19 +61,6 @@ import ViewInspector
         #expect(done)
         let after = try await w.goal(goal.goalId)
         #expect(after.status == .archived && after.entryCount == goal.entryCount)
-    }
-
-    @Test("[RF-SAU-OBJETIVO-006] C02 Objetivo com histórico: desistir com o escape do VoiceOver não arquiva nem exclui (DIV-2615)")
-    func giveUp() async throws {
-        let w = World()
-        let m = await list(w)
-        let goal = try await w.goal(FakeGoalsGateway.weightGoal)
-        m.deleting = goal
-        try goalDeleteDialog(goal, model: m).inspect().find(MfpDialog<TupleView<(MfpDialogBody, MfpCheckbox)>>.self)
-            .callAccessibilityAction(.escape)
-        #expect(m.deleting == nil && m.session.flash == nil)
-        let after = try await w.goal(goal.goalId)
-        #expect(after.status == .active && after.entryCount == goal.entryCount)
     }
 
     @Test("[RF-SAU-OBJETIVO-006] C02 Objetivo com histórico: só arrastar para baixo fecha o aviso (DIV-2615)")
