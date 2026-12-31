@@ -76,5 +76,59 @@ struct LargeTextLayoutTests {
         let size = DynamicTypeSize.accessibility3
         #expect(abs(height(actions(), width: 330, size) - (one("Ver o convite", size) + MfpSpace.s2 + one("Dispensar", size))) <= 1)
     }
+
+    // MARK: ListItem (its README, "Com fonte grande"; DIV-2640)
+
+    private func item(_ title: String = "Ana", meta: String = "Conta", badge: String? = nil) -> some View {
+        MfpListItem(title, meta: meta, trailing: { if let badge { MfpBadge(badge) } })
+    }
+
+    @Test func theNameOfAnItemIsCutOnlyAtTheUsualSize() {
+        let long = "Maria Aparecida dos Santos Albuquerque de Oliveira"
+        #expect(height(item(long), .large) == height(item(), .large))
+        #expect(height(item(long), .accessibility2) > height(item(), .accessibility2) + 20)
+    }
+
+    @Test func aBadgeThatSqueezesTheTextGoesBelowIt() {
+        let badge = "Convite pendente", size = DynamicTypeSize.accessibility2
+        #expect(height(item(badge: badge), .large) == height(item(), .large))
+        #expect(abs(height(item(badge: badge), size) - height(item(), size) - (6 + height(MfpBadge(badge).fixedSize(), width: 1000, size))) <= 1)
+    }
+
+    @Test func aBadgeThatFitsStaysBesideTheText() {
+        #expect(height(item(badge: "Ok"), .accessibility2) == height(item(), .accessibility2))
+    }
+
+    @Test func aBadgeThatWouldBreakAWordGoesBelowToo() {
+        // The badge leaves more than half of the line, but not the whole word.
+        let size = DynamicTypeSize.accessibility2, meta = "compartilhamento"
+        let added = height(item(meta: meta, badge: "Falhou"), size) - height(item(meta: meta), size)
+        #expect(abs(added - (6 + height(MfpBadge("Falhou").fixedSize(), width: 1000, size))) <= 1)
+    }
+
+    /// The end of a row of "Personalizar navegação": several controls, each of them still drawn.
+    @Test func severalControlsGoBelowTogether() {
+        func row(_ count: Int) -> some View {
+            MfpListItem("Alimentação", meta: "Na barra") { MfpListItemIcon(path: MfpGlyph.food) } trailing: {
+                ForEach(0..<count, id: \.self) { _ in Color.red.frame(width: 44, height: 44) }
+            }
+        }
+        let size = DynamicTypeSize.accessibility2
+        #expect(abs(height(row(3), size) - height(row(0), size) - (6 + 44)) <= 1)
+        let image = ImageRenderer(content: row(3).frame(width: 370).dynamicTypeSize(size)).uiImage
+        #expect(redWidth(image) == 3 * 44)
+    }
+
+    /// How many points of a line of the picture are red, in the line with the most.
+    private func redWidth(_ image: UIImage?) -> Int {
+        guard let cg = image?.cgImage else { return 0 }
+        var bytes = [UInt8](repeating: 0, count: cg.width * cg.height * 4)
+        let context = CGContext(data: &bytes, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: cg.width * 4,
+                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        context?.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        return (0..<cg.height).map { y in
+            (0..<cg.width).count { x in let i = (y * cg.width + x) * 4; return bytes[i] > 200 && bytes[i + 1] < 90 && bytes[i + 2] < 90 }
+        }.max() ?? 0
+    }
 }
 #endif
