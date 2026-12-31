@@ -245,7 +245,7 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
 def cmd_testes(a) -> None:
     """Termina com 1 se alguma suíte desta execução falhou, pelo critério do portão: teste falhando ou comando com erro.
 
-    Só no fim, com todos os resultados gravados. Suíte pulada por falta de ferramenta não é falha; o portão a cobra.
+    Só no fim, com todos os resultados gravados. Suíte pulada por falta de ferramenta só é falha com `--jornadas`; o portão a cobra.
     """
     if falharam := rodar_testes(a):
         sys.exit(f"\nFalhou: {', '.join(falharam)}")
@@ -276,6 +276,8 @@ def rodar_testes(a) -> list[str]:
             req = [req] if isinstance(req, str) else req
             if req and not any(disponivel(x, os.path.join(R, s["pasta"])) for x in req):
                 print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
+                if pedidas:   # pediu estas jornadas e nenhuma rodou: não pode parecer que passaram
+                    falharam.append(f"{s['componente']}/{s['nome']}")
                 continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
             antes = None
