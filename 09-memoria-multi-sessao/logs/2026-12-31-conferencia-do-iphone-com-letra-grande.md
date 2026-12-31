@@ -39,7 +39,7 @@ Os outros estados, no iPhone 18 Pro Max em pé, com um build temporário do Mock
 - Na letra máxima: os mesmos estados, passando pelo painel sem parar em cada widget. Os botões quebram em duas linhas dentro da própria forma.
 - Defeito achado na letra máxima, no dia completo: o selo de feito cobria a última letra de "Treino de hoje". Com letra de acessibilidade, o título do widget feito agora para antes do selo. Teste: `theTitleOfADoneWidgetStopsBeforeTheTick`.
 
-Falta: compilar a correção do selo, rodar a suíte Core e ver o dia completo no app; ver os quatro estados no iPhone 18 Pro, que é mais estreito.
+Depois da correção, já com a ponta do PR 1097 na branch: suíte Core no simulador com 72 testes, nenhuma falha. No app, na letra máxima, "Treino de hoje" quebra em duas linhas e o selo fica livre, no iPhone 18 Pro Max e no iPhone 18 Pro. No iPhone 18 Pro, mais estreito, os quatro estados foram vistos na letra máxima, passando pelo painel, sem texto cortado; em 200% ele não foi visto.
 
 ## Só num iPhone de verdade
 
