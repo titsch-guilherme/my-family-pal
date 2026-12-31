@@ -527,6 +527,7 @@ private fun KeyboardClosed(focused: Boolean, onClosed: () -> Unit) {
     val visible = WindowInsets.isImeVisible
     val closed by rememberUpdatedState(onClosed)
     val manager = LocalFocusManager.current
+    val gate = LocalMfpFocusGate.current
     var opened by remember { mutableStateOf(false) }
     LaunchedEffect(visible, focused) {
         when {
@@ -534,7 +535,7 @@ private fun KeyboardClosed(focused: Boolean, onClosed: () -> Unit) {
             visible -> opened = true
             opened -> {
                 opened = false
-                manager.clearFocus()
+                gate.clearOr(manager)
                 closed()
             }
         }

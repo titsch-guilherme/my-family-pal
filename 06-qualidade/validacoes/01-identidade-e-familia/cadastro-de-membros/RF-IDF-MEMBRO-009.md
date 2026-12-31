@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-009
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IDF-MEMBRO-009 Editar nome de exibição
@@ -28,7 +28,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` | E2 |
 | Tela | `identidade-e-familia/Dependente` | `66bb3c7aae84c2a9` | E8 |
 | Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `28a209a29a222f34` | E9 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `4274ed086fc3dbd0` | E10 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -52,15 +52,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Adulto edita o próprio nome | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-009.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Adulto edita o próprio nome | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E9 | passou |
-| C01 Adulto edita o próprio nome | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C01 Adulto edita o próprio nome | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C01 Adulto edita o próprio nome | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Administrador não edita nome de outro adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-009.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Administrador não edita nome de outro adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E9 | passou |
-| C02 Administrador não edita nome de outro adulto ativo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C02 Administrador não edita nome de outro adulto ativo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Administrador não edita nome de outro adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Administrador corrige nome de pendente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-009.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Administrador corrige nome de pendente | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E9 | passou |
-| C03 Administrador corrige nome de pendente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C03 Administrador corrige nome de pendente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Administrador corrige nome de pendente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Administrador corrige nome de pendente | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
 
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-26 | `59538cff1` | CI `ci-app-android` (JVM, app inteiro) | passou | [execução 51957471283](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51957471283), na `main` |
 | E8 | 2026-12-25 | `6dbcc1250` | Local macOS (swift test, snapshots) | passou | suíte `family` do iPhone no PR da cópia aberta, posterior às mudanças do `Card`, do `Snackbar` e do perfil; o PR 876 não muda o iPhone, e as mudanças da DIV-2190 nos protótipos são de texto ou de estados fora destes casos |
 | E9 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
+| E10 | 2026-12-31 | `b2ac8c9f6f` | Local Linux (nuvem): Gradle JVM, app inteiro (Android), e capturas no Roborazzi | passou | PR titsch-guilherme/my-family-pal#1082; Android 4.263 testes, e as capturas das telas do RF a partir de 95% do protótipo |
 
 ## 3. RNF verificados junto
 
@@ -100,6 +101,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` 9b3085db→28a209a2 | C01, C02, C03 | — | E9 |
 | V8 | 2026-12-26 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E9 |
 | V9 | 2026-12-26 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E9 |
+| V10 | 2026-12-31 | só and: Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | C01, C02, C03 | — | E10 |
+| V11 | 2026-12-31 | só web: Tela `identidade-e-familia/PerfilAdulto` falta em ios, web | — | C01: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C02: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C03: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram | E10 |
+| V12 | 2026-12-31 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C02: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram; C03: a rodada r37 (DIV-2194) só acrescentou ao protótipo os estados de Excluir conta do próprio perfil, e os estados deste cenário não mudaram | E10 |
 
 ## 5. Critérios retirados
 
