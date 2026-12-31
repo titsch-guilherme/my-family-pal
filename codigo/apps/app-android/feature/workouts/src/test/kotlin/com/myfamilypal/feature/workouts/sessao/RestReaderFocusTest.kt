@@ -8,6 +8,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
@@ -303,6 +304,31 @@ class RestReaderFocusTest {
         compose.runOnIdle { harness.vm.close() }
         settled()
         assertEquals(0, behind(), "depois de fechar a folha")
+    }
+
+    /** DIV-2650: out of touch mode Android hands a cleared focus to the first control, "Sair da execução". */
+    @Test
+    fun `a refused load closes twice without the first control taking the focus`() {
+        lateinit var mode: androidx.compose.ui.input.InputModeManager
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            mode = androidx.compose.ui.platform.LocalInputModeManager.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        listOf("1118" to "Mais ações do exercício", "1119" to "Trocar").forEach { (value, control) ->
+            val load = compose.onNodeWithContentDescription("Carga da série 1", substring = true)
+            load.performClick()
+            compose.runOnIdle { assertTrue(mode.requestInputMode(androidx.compose.ui.input.InputMode.Keyboard)) }
+            keyboard(SimulatedKeyboard.HEIGHT)
+            load.performTextReplacement(value)
+            readerTo(compose.onNodeWithContentDescription(control))
+            keyboard(0)
+            compose.onAllNodes(isFocused()).assertCountEquals(0)
+            settled()
+            compose.onAllNodes(isFocused()).assertCountEquals(0)
+            assertEquals(0, done())
+        }
     }
 
     private fun settled() {

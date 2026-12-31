@@ -4,12 +4,18 @@ import android.graphics.Rect
 import android.view.View
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
@@ -69,6 +75,38 @@ fun rememberMfpReaderFocus(): MfpReaderFocus {
 fun Modifier.mfpReaderFocus(focus: MfpReaderFocus): Modifier = onGloballyPositioned { focus.placed(it.positionOnScreen(), it.size.toSize()) }
 
 /**
+ * Lets the focus of a field go without the first control of the screen taking it. Out of touch mode, where a screen
+ * reader or a key puts the window, Android gives a focus that is cleared to the first control it finds, and TalkBack
+ * follows it there: "Sair da execução" in a workout (DIV-2650).
+ */
+internal class MfpFocusGate {
+    var shut = false
+        private set
+
+    fun clear(manager: FocusManager) {
+        shut = true
+        try {
+            manager.clearFocus()
+        } finally {
+            shut = false
+        }
+    }
+}
+
+internal val LocalMfpFocusGate = staticCompositionLocalOf<MfpFocusGate?> { null }
+
+/** A screen whose fields give the focus up when the keyboard closes ([MfpFocusGate]). */
+@Composable
+fun MfpKeepsReaderPlace(content: @Composable () -> Unit) {
+    val gate = remember { MfpFocusGate() }
+    CompositionLocalProvider(LocalMfpFocusGate provides gate) {
+        Box(Modifier.focusProperties { onEnter = { if (gate.shut) cancelFocusChange() } }.focusGroup(), propagateMinConstraints = true) { content() }
+    }
+}
+
+internal fun MfpFocusGate?.clearOr(manager: FocusManager) = if (this != null) clear(manager) else manager.clearFocus()
+
+/**
  * One stop for the screen reader, which goes to it when it shows. On a busy phone TalkBack may only notice later that the
  * control with its focus went away, and jump to the first one of the screen after the request: while the focus has not
  * been here, the request is made again (DIV-2414). It stops once the focus has been here, once it was in two places
@@ -78,6 +116,7 @@ fun Modifier.mfpReaderFocus(focus: MfpReaderFocus): Modifier = onGloballyPositio
 internal fun Modifier.takesReaderFocus(turn: Any = Unit): Modifier {
     val requester = remember { FocusRequester() }
     val manager = LocalFocusManager.current
+    val gate = LocalMfpFocusGate.current
     val reader = rememberMfpReaderFocus()
     val held = remember { booleanArrayOf(false) }
     LaunchedEffect(requester, turn) {
@@ -93,7 +132,7 @@ internal fun Modifier.takesReaderFocus(turn: Any = Unit): Modifier {
             }
             if (!held[0]) return@LaunchedEffect
             // The reader only hears of a focus that changes: it leaves for as long as that takes to be sent.
-            manager.clearFocus()
+            gate.clearOr(manager)
             delay(READER_CHECK_MILLIS * 2)
             requester.requestFocus()
         }

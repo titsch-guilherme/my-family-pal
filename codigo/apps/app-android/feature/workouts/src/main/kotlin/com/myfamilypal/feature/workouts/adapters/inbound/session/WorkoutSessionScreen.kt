@@ -53,6 +53,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import kotlinx.coroutines.delay
+import com.myfamilypal.core.designsystem.components.MfpKeepsReaderPlace
 import com.myfamilypal.core.designsystem.components.MfpReaderFocus
 import com.myfamilypal.core.designsystem.components.mfpTakesReaderFocus
 import androidx.compose.runtime.getValue
@@ -213,7 +214,7 @@ fun WorkoutSessionScreen(vm: WorkoutSessionViewModel) {
     }
     val ui = (state as? SessionLoad.Ready)?.ui
     SessionBox {
-        if (ui != null) SessionContent(ui, vm) else SessionLoadState(failed = state is SessionLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
+        if (ui != null) MfpKeepsReaderPlace { SessionContent(ui, vm) } else SessionLoadState(failed = state is SessionLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
         MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 88.dp))
         if (ui != null) Overlays(ui, vm)
     }
