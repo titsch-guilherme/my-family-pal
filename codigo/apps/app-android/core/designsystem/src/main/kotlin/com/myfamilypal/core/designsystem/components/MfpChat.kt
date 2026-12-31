@@ -85,6 +85,7 @@ fun MfpChatBubble(
     authorLabel: String? = null,
     /** Time, "Resposta interrompida", "Não enviada". */
     meta: String? = null,
+    metaIcon: ImageVector? = null,
     announce: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -114,8 +115,9 @@ fun MfpChatBubble(
         ) {
             CompositionLocalProvider(LocalContentColor provides fg) {
                 content()
-                if (meta != null) {
-                    Text(meta, Modifier.padding(top = 6.dp), color = if (from == MfpChatFrom.Assistant) c.textSecondary else fg, style = chatStyle(12f, 1.3f, FontWeight.Medium))
+                if (meta != null) Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (metaIcon != null) Icon(metaIcon, null, Modifier.size(14.dp))
+                    Text(meta, color = if (from == MfpChatFrom.Assistant) c.textSecondary else fg, style = chatStyle(12f, 1.3f, FontWeight.Medium))
                 }
             }
         }

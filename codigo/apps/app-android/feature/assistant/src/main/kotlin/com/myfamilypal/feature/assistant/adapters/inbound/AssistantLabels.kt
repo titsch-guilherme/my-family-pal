@@ -52,6 +52,12 @@ internal fun noticeText(notice: MessagePart.Notice): NoticeText {
         "assistant.proposal.logFailed" -> NoticeText(stringResource(R.string.assistant_proposal_log_failed))
         "assistant.proposal.saveFailedPlan" -> NoticeText(stringResource(R.string.assistant_proposal_save_failed_plan))
         "assistant.menu.notApplied" -> NoticeText(stringResource(R.string.assistant_menu_not_applied, notice.params["detail"].orEmpty()))
+        "assistant.photo.unreadable" -> NoticeText(stringResource(R.string.assistant_photo_unreadable))
+        "assistant.photo.health" -> NoticeText(stringResource(R.string.assistant_photo_health))
+        "assistant.attachment.invalid" -> NoticeText(stringResource(R.string.assistant_attachment_invalid))
+        "assistant.workout.stale" -> NoticeText(stringResource(R.string.assistant_workout_stale))
+        "assistant.workout.pain" -> NoticeText(stringResource(R.string.assistant_workout_pain))
+        "assistant.workout.limit" -> NoticeText(stringResource(R.string.assistant_workout_limit, notice.params["max"].orEmpty()))
         "assistant.safety.emergency" -> NoticeText(stringResource(R.string.assistant_safety_emergency))
         else -> NoticeText(stringResource(R.string.assistant_unavailable_title), stringResource(R.string.assistant_unavailable_body))
     }
@@ -69,6 +75,12 @@ internal fun cardText(key: String, params: Map<String, String> = emptyMap()): St
         "assistant.confirm.title.cancelInvite" -> R.string.assistant_confirm_title_cancel_invite
         "assistant.confirm.title.batch" -> R.string.assistant_confirm_title_batch
         "assistant.confirm.title.replaceMenu" -> R.string.assistant_confirm_title_replace_menu
+        "assistant.workout.confirm.finish" -> R.string.assistant_workout_confirm_finish
+        "assistant.workout.confirm.discard" -> R.string.assistant_workout_confirm_discard
+        "assistant.workout.confirm.done" -> R.string.assistant_workout_confirm_done
+        "assistant.workout.confirm.left" -> R.string.assistant_workout_confirm_left
+        "assistant.workout.finish" -> R.string.assistant_workout_finish
+        "assistant.workout.discard" -> R.string.assistant_workout_discard
         "assistant.confirm.label.who" -> R.string.assistant_confirm_label_who
         "assistant.confirm.label.effect" -> R.string.assistant_confirm_label_effect
         "assistant.confirm.label.data" -> R.string.assistant_confirm_label_data

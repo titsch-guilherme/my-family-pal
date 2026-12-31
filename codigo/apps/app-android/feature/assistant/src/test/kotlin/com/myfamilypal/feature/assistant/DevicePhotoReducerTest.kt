@@ -8,7 +8,7 @@ import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.feature.assistant.adapters.outbound.DevicePhotoReducer
-import com.myfamilypal.feature.assistant.adapters.outbound.photoAuthority
+import com.myfamilypal.feature.assistant.adapters.photoAuthority
 import com.myfamilypal.feature.assistant.domain.MAX_FILE_BYTES
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.domain.fittedPhoto

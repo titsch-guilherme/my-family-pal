@@ -140,10 +140,11 @@ class HttpAssistantGatewayTest {
 
     @Test
     fun `reads the cards as the screens draw them`() = runTest {
-        val withCards = PrototypeConversations.byState.filterValues { talk ->
-            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen || it is MessagePart.View || it == MessagePart.OpenScanner } }
+        // A photo that the device refuses never leaves it, and an old photo is not in the recorded data.
+        val withCards = (PrototypeConversations.byState - "foto-recusada" - "foto-historico").filterValues { talk ->
+            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen || it is MessagePart.View || it == MessagePart.OpenScanner || it is MessagePart.Attachment || it == MessagePart.PickPhoto } }
         }
-        assertEquals(29, withCards.size)
+        assertEquals(38, withCards.size)
         for ((state, talk) in withCards) {
             val read = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", state)).conversation("c1"), state).value
             assertEquals(shownIn(talk), shownIn(read), state)

@@ -31,7 +31,9 @@ import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.SequentialIdGenerator
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
+import com.myfamilypal.feature.assistant.adapters.inbound.LocalMicrophoneAccess
 import com.myfamilypal.feature.assistant.adapters.inbound.LocalPhotoSource
+import com.myfamilypal.feature.assistant.adapters.inbound.MicrophoneAccess
 import com.myfamilypal.feature.assistant.adapters.inbound.PhotoSource
 import com.myfamilypal.feature.assistant.adapters.inbound.PhotoWays
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
@@ -52,6 +54,7 @@ class AssistantHarness(
     preferences: MemberPreferencesStore = MemberPreferencesStore(),
     val createdFood: CreatedFood = CreatedFood(),
     reducePhoto: ReducePhoto = ReducePhoto { ReducedPhoto.Ready(Photo(it.toByteArray())) },
+    val dictation: ScriptedDictation = ScriptedDictation(),
 ) {
     val wentTo = mutableListOf<MfpRoute>()
     private val connectivity = FixedConnectivity(online)
@@ -62,6 +65,7 @@ class AssistantHarness(
         preferences,
         createdFood,
         reducePhoto,
+        dictation,
         SequentialIdGenerator("r"),
         initial,
     )
@@ -83,7 +87,7 @@ class AssistantHarness(
 
     init {
         compose.setContent {
-            CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalPhotoSource provides photos) { MfpTheme { AssistantRoute(viewModel) } }
+            CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalPhotoSource provides photos, LocalMicrophoneAccess provides MicrophoneAccess { answer -> { answer(dictation.isAllowed) } }) { MfpTheme { AssistantRoute(viewModel) } }
         }
         settle()
     }

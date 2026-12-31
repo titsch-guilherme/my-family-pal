@@ -77,6 +77,7 @@ private fun JsonObject.toMessage() = Message(
         else -> MessageState.Complete
     },
     parts = getValue("parts").jsonArray.map { it.jsonObject.toPart() },
+    isDictated = textOrNull("inputMode") == "voice",
 )
 
 private fun JsonObject.toPart(): MessagePart = when (text("type")) {

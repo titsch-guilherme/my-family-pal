@@ -3,6 +3,7 @@ package com.myfamilypal.feature.assistant.adapters.inbound
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -80,6 +81,8 @@ data class AssistantActions(
     val dismissUnknownLink: () -> Unit = {},
     val pickPhoto: (address: String) -> Unit = {},
     val removePhoto: () -> Unit = {},
+    val dictate: (isAllowed: Boolean) -> Unit = {},
+    val stopDictation: () -> Unit = {},
 )
 
 @Composable
@@ -94,7 +97,7 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
     val context = LocalContext.current
     LaunchedEffect(viewModel) { viewModel.shares.collect { context.share(it) } }
     val actions = remember(viewModel, navigator) {
-        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink, viewModel::pickPhoto, viewModel::removePhoto)
+        AssistantActions(viewModel::write, viewModel::send, viewModel::suggest, viewModel::stop, viewModel::retry, viewModel::choose, viewModel::decide, viewModel::restart, navigator::navigate, viewModel::shareInvite, viewModel::dismissUnknownLink, viewModel::pickPhoto, viewModel::removePhoto, viewModel::dictate, viewModel::stopDictation)
     }
     AssistantScreen(state, viewModel.text, actions)
 }
@@ -195,9 +198,21 @@ private fun Greeting(state: AssistantUiState, side: Dp, photoProblem: String?) {
     }
 }
 
-/** Why the assistant cannot answer now, above everything: no connection, a pause or the limit of the month. */
+/** Above everything: why the assistant cannot answer now (no connection, a pause, the limit of the month), and why it cannot hear. */
 @Composable
 private fun stateBanner(state: AssistantUiState): (@Composable () -> Unit)? {
+    val cannotAnswer = answerBanner(state)
+    if (state.dictation != DictationState.Denied) return cannotAnswer
+    return {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            cannotAnswer?.invoke()
+            MicrophoneDenied()
+        }
+    }
+}
+
+@Composable
+private fun answerBanner(state: AssistantUiState): (@Composable () -> Unit)? {
     val start = state.start
     return when {
         !state.online -> { { MfpBanner(stringResource(R.string.assistant_offline), tone = MfpTone.Warning, icon = MfpGlyphs.WifiOff) } }
@@ -213,13 +228,21 @@ private fun stateBanner(state: AssistantUiState): (@Composable () -> Unit)? {
 private fun Field(state: AssistantUiState, text: String, field: FocusRequester, side: Dp, actions: AssistantActions, isAdjusting: Boolean, onPickPhoto: (() -> Unit)?) {
     val length = lengthOf(text)
     val name = state.actorName
-    val suggestions = if (state.conversation.messages.isEmpty() && text.isEmpty() && state.photo.photo == null && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
+    val suggestions = if (state.conversation.messages.isEmpty() && text.isEmpty() && state.photo.photo == null && state.dictation != DictationState.Listening && state.isFieldEnabled) state.start?.suggestions.orEmpty().mapNotNull { id -> suggestionText(id)?.let { id to it } } else emptyList()
     val label = stringResource(R.string.assistant_input_label)
+    val isListening = state.dictation == DictationState.Listening
+    val hint = when {
+        isListening -> stringResource(R.string.assistant_voice_listening)
+        isAdjusting -> stringResource(R.string.assistant_proposal_adjust_hint)
+        // Between two buttons there is no room for the whole name.
+        state.takesPhotos -> stringResource(R.string.assistant_input_short)
+        else -> label
+    }
     MfpComposer(
         value = text,
         onValueChange = actions.write,
         onSend = actions.send,
-        labels = MfpComposerLabels(label, if (isAdjusting) stringResource(R.string.assistant_proposal_adjust_hint) else label, stringResource(R.string.assistant_send), stringResource(R.string.assistant_stop)),
+        labels = MfpComposerLabels(label, hint, stringResource(R.string.assistant_send), stringResource(R.string.assistant_stop)),
         enabled = state.isFieldEnabled,
         responding = state.conversation.isAnswering,
         onStop = actions.stop,
@@ -234,10 +257,14 @@ private fun Field(state: AssistantUiState, text: String, field: FocusRequester, 
                 }
             }
         },
-        leading = if (!state.takesPhotos) null else {
+        leading = if (!state.takesPhotos || isListening) null else {
             { MfpIconButton(CAMERA, stringResource(R.string.assistant_photo_attach), { onPickPhoto?.invoke() }, enabled = onPickPhoto != null) }
         },
         attachment = state.photo.photo?.let { photo -> { AttachedPhoto(photo, actions.removePhoto) } },
+        trailing = if (state.dictation == DictationState.None) null else {
+            { DictationButton(isListening, state.isFieldEnabled, actions.dictate, actions.stopDictation) }
+        },
+        status = if (isListening) stringResource(R.string.assistant_voice_listening) else null,
         waiting = state.photo.isPreparing,
         focus = field,
         contentPadding = PaddingValues(horizontal = side),

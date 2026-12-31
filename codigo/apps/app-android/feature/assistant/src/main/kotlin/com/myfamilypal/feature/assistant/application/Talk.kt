@@ -48,7 +48,7 @@ class Talk(
         if (state.value.isBusy) return
         val call = Call(request, state.value.conversationId)
         live = call
-        state.value = state.value.asked(request.clientMessageId, request.text, request.choice, request.photo)
+        state.value = state.value.asked(request.clientMessageId, request.text, request.choice, request.photo, request.isDictated)
         call.job = scope.launch { listen(call) }
     }
 

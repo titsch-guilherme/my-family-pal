@@ -26,6 +26,8 @@ import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.SequentialIdGenerator
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
+import com.myfamilypal.feature.assistant.ScriptedDictation
+import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
@@ -89,13 +91,16 @@ class AssistantScreenshotTest(private val v: Variante) {
     fun captura() {
         val estado = v.caso.estado
         val connectivity = FixedConnectivity()
+        val dictation = ScriptedDictation(isSupported = true)
         val viewModel = AssistantViewModel(
-            FakeAssistantGateway(PrototypeConversations.start(estado)),
+            FakeAssistantGateway(PrototypeConversations.start(estado).copy(takesPhotos = true)),
             connectivity,
             FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme")),
             MemberPreferencesStore(),
             CreatedFood(),
-            { ReducedPhoto.Unreadable },
+            // The prototype draws a camera in the place of the photo, as the app does until it is open.
+            { if (estado == "foto-recusada") ReducedPhoto.NotAccepted else ReducedPhoto.Ready(Photo(byteArrayOf(1))) },
+            dictation,
             SequentialIdGenerator(),
             PrototypeConversations.byState[estado] ?: Conversation(),
         )
@@ -107,6 +112,21 @@ class AssistantScreenshotTest(private val v: Variante) {
                         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { AssistantRoute(viewModel) }
                     }
                 }
+            }
+        }
+        compose.waitForIdle()
+        compose.runOnIdle {
+            when (estado) {
+                "foto-anexada" -> {
+                    viewModel.write("registra meu almoço")
+                    viewModel.pickPhoto("photo")
+                }
+                "foto-recusada" -> viewModel.pickPhoto("photo")
+                "ditando" -> {
+                    viewModel.dictate(isAllowed = true)
+                    dictation.hears("quanta proteína comi hoje")
+                }
+                "microfone-negado" -> viewModel.dictate(isAllowed = false)
             }
         }
         compose.waitForIdle()
@@ -150,6 +170,20 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("muitos-pedidos", "012"),
             Caso("indisponivel", "012"),
             Caso("longa", "012"),
+            Caso("foto-anexada", "014"),
+            Caso("foto-historico", "014"),
+            Caso("foto-prato", "014", "REGISTRO-001"),
+            Caso("foto-embalagem", "014"),
+            Caso("foto-equipamento", "014"),
+            Caso("foto-saude", "014"),
+            Caso("foto-ilegivel", "014"),
+            Caso("receita-foto", "RECEITA-001"),
+            Caso("foto-recusada", "RECEITA-001"),
+            Caso("receita", "RECEITA-001"),
+            Caso("receita-pronta", "RECEITA-001"),
+            Caso("receita-salva", "RECEITA-001"),
+            Caso("ditando", "015"),
+            Caso("microfone-negado", "015"),
             Caso("escolha", "004", "REGISTRO-001"),
             Caso("cartao-dia", "016"),
             Caso("cartao-dia-vazio", "016"),

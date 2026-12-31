@@ -61,7 +61,7 @@ class HttpAssistantGateway(
                 }
             }
             put("locale", request.locale)
-            put("inputMode", "text")
+            put("inputMode", if (request.isDictated) "voice" else "text")
         }
         return api.stream(ApiPaths.agentCommand(1, "SendMessage"), body, request.clientMessageId) { data ->
             answerEventOf(data)?.let { onEvent(it) }

@@ -19,6 +19,8 @@ import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Dictation
+import com.myfamilypal.feature.assistant.domain.DictationEnd
 import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessageState
@@ -27,6 +29,7 @@ import com.myfamilypal.feature.assistant.domain.ReducePhoto
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
 import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
+import com.myfamilypal.feature.assistant.domain.joined
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -74,6 +77,7 @@ data class AssistantUiState(
     /** Its link could not be read. */
     val isInviteLinkUnknown: Boolean = false,
     val photo: PhotoDraft = PhotoDraft(),
+    val dictation: DictationState = DictationState.None,
     /** The person has no family: the entry of the app knows where to take them. */
     val hasNoFamily: Boolean = false,
 ) {
@@ -91,9 +95,20 @@ data class PhotoDraft(
     val problem: PhotoProblem? = null,
 )
 
+/** The microphone of the field (RF-IA-CONVERSA-015). */
+enum class DictationState {
+    /** The device does not understand the language of the app: there is no button. */
+    None,
+    Ready,
+    Listening,
+
+    /** The person did not allow the microphone. */
+    Denied,
+}
+
 enum class PhotoProblem { NotAccepted, Unreadable }
 
-/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -010, -011, -012, -013, -014 and -018). */
+/** The conversation with the assistant (RF-IA-CONVERSA-001, -004, -006, -008, -010, -011, -012, -013, -014, -015 and -018). */
 @HiltViewModel
 class AssistantViewModel(
     private val gateway: AssistantGateway,
@@ -102,13 +117,14 @@ class AssistantViewModel(
     private val preferences: MemberPreferencesStore,
     private val createdFood: CreatedFood,
     private val reducePhoto: ReducePhoto,
+    private val dictation: Dictation,
     private val ids: IdGenerator,
     initial: Conversation = Conversation(),
 ) : ViewModel() {
-    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto) :
-        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, RandomUuidGenerator)
+    @Inject constructor(gateway: AssistantGateway, connectivity: ConnectivityMonitor, session: SessionProvider, preferences: MemberPreferencesStore, createdFood: CreatedFood, reducePhoto: ReducePhoto, dictation: Dictation) :
+        this(gateway, connectivity, session, preferences, createdFood, reducePhoto, dictation, RandomUuidGenerator)
 
-    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft())
+    private data class Own(val start: AssistantStart? = null, val isLockedOffline: Boolean = false, val hasNoFamily: Boolean = false, val sharingInviteId: String? = null, val isInviteLinkUnknown: Boolean = false, val photo: PhotoDraft = PhotoDraft(), val dictation: DictationState = DictationState.None)
 
     private val talk = Talk(gateway, viewModelScope, initial)
     private val own = MutableStateFlow(Own(isLockedOffline = !connectivity.online.value && !isWaitingToSend()))
@@ -123,6 +139,13 @@ class AssistantViewModel(
     /** What is in the field. Kept here and not in [uiState]: a text field must see each key at once. */
     var text by mutableStateOf("")
         private set
+
+    /** Some of what is in the field was said. */
+    private var isDictated = false
+
+    /** The touch being answered: how to stop it. Whatever comes from an older one is ignored. */
+    private var hearing: Hearing? = null
+    private class Hearing { var stop: () -> Unit = {} }
 
     val uiState: StateFlow<AssistantUiState> = combine(talk.conversation, own, connectivity.online, ::stateOf)
         .stateIn(viewModelScope, SharingStarted.Eagerly, stateOf(talk.conversation.value, own.value, connectivity.online.value))
@@ -167,7 +190,7 @@ class AssistantViewModel(
     }
 
     private fun stateOf(conversation: Conversation, own: Own, online: Boolean) =
-        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.hasNoFamily)
+        AssistantUiState(conversation, own.start, online, own.isLockedOffline, session.session.value?.displayName, own.sharingInviteId, own.isInviteLinkUnknown, own.photo, own.dictation, own.hasNoFamily)
 
     private fun isWaitingToSend() = talk.conversation.value.messages.lastOrNull()?.state == MessageState.NotSent
 
@@ -175,10 +198,19 @@ class AssistantViewModel(
     fun onShown() {
         isVisible.value = true
         readStart()
+        // The person may have been to the settings, to bring a language to the device. A refusal stays until the next touch:
+        // the answer to the question of the system comes right before the screen shows again.
+        viewModelScope.launch {
+            val understands = dictation.understands(appLocaleTag())
+            val now = own.value.dictation
+            if (!understands && hearing == null) own.value = own.value.copy(dictation = DictationState.None)
+            else if (understands && now == DictationState.None) own.value = own.value.copy(dictation = DictationState.Ready)
+        }
     }
 
     fun onHidden() {
         isVisible.value = false
+        endDictation()
         startJob?.cancel()
     }
 
@@ -207,9 +239,61 @@ class AssistantViewModel(
         }
     }
 
+    /** The hand has the last word: what is still being said does not write over it. */
     fun write(value: String) {
+        endDictation()
         text = value
+        if (value.isEmpty()) isDictated = false
     }
+
+    /** The touch on the microphone. The text appears while the person speaks, and stays in the field to be reviewed. */
+    fun dictate(isAllowed: Boolean) {
+        if (!isAllowed) {
+            own.value = own.value.copy(dictation = DictationState.Denied)
+            return
+        }
+        if (hearing != null || !uiState.value.isFieldEnabled) return
+        val mine = Hearing()
+        val before = text
+        hearing = mine
+        own.value = own.value.copy(dictation = DictationState.Listening)
+        mine.stop = dictation.listen(
+            appLocaleTag(),
+            onText = { said ->
+                if (hearing === mine) {
+                    text = joined(before, said)
+                    isDictated = true
+                }
+            },
+            onEnd = { reason ->
+                if (hearing === mine) {
+                    hearing = null
+                    own.value = own.value.copy(
+                        dictation = when (reason) {
+                            DictationEnd.Denied -> DictationState.Denied
+                            DictationEnd.Unsupported -> DictationState.None
+                            DictationEnd.Ended, DictationEnd.Interrupted -> DictationState.Ready
+                        },
+                    )
+                }
+            },
+        )
+    }
+
+    /** "Parar de ouvir": what was already said still comes, and the end is told by the device. */
+    fun stopDictation() {
+        hearing?.stop?.invoke()
+    }
+
+    /** Nothing said from here on reaches the field. */
+    private fun endDictation() {
+        val mine = hearing ?: return
+        hearing = null
+        mine.stop()
+        own.value = own.value.copy(dictation = DictationState.Ready)
+    }
+
+    override fun onCleared() = endDictation()
 
     /** The photo chosen on the device, by its address there. The last one chosen is the one that counts. */
     fun pickPhoto(address: String) {
@@ -235,9 +319,10 @@ class AssistantViewModel(
         val draft = own.value.photo
         val shortest = if (draft.photo != null) 0 else 1
         if (draft.isPreparing || talk.conversation.value.isBusy || !uiState.value.isFieldEnabled || lengthOf(request) !in shortest..MAX_MESSAGE_LENGTH) return
-        ask(request, photo = draft.photo)
+        endDictation()
+        ask(request, photo = draft.photo, isDictated = isDictated)
         removePhoto()
-        text = ""
+        write("")
     }
 
     fun suggest(suggestionId: String, label: String) = ask(label, suggestionId = suggestionId)
@@ -252,7 +337,7 @@ class AssistantViewModel(
         val request = talk.conversation.value.toAskAgain(message) ?: return
         // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
         val isSame = request.state == MessageState.NotSent || message.refuses != null
-        ask(request.text, if (isSame) request.messageId else ids.newId(), choice = request.choice.takeIf { isSame }, photo = request.photo)
+        ask(request.text, if (isSame) request.messageId else ids.newId(), choice = request.choice.takeIf { isSame }, photo = request.photo, isDictated = request.isDictated)
     }
 
     /** The touch on "Compartilhar convite" (RF-IA-CONVERSA-010): only now is the link read. */
@@ -288,12 +373,14 @@ class AssistantViewModel(
         own.value = own.value.copy(photo = own.value.photo.copy(problem = null))
     }
 
-    private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null, choice: Chosen? = null, photo: Photo? = null) {
+    private fun ask(text: String, clientMessageId: String = ids.newId(), suggestionId: String? = null, choice: Chosen? = null, photo: Photo? = null, isDictated: Boolean = false) {
         forgetPhotoProblem()
-        val locale = if (Locale.getDefault().language == "pt") "pt-BR" else "en-US"
-        talk.ask(AssistantRequest(text, clientMessageId, locale, suggestionId, choice, photo))
+        talk.ask(AssistantRequest(text, clientMessageId, appLocaleTag(), suggestionId, choice, photo, isDictated))
     }
 }
+
+/** The languages of the app. */
+private fun appLocaleTag(): String = if (Locale.getDefault().language == "pt") "pt-BR" else "en-US"
 
 /** Characters as the person counts them: an emoji is one, as in the service. */
 internal fun lengthOf(text: String): Int = text.trim().let { it.codePointCount(0, it.length) }

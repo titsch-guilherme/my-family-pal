@@ -181,6 +181,8 @@ data class Message(
     val choice: Chosen? = null,
     /** The photo of this request, while this screen is open: what is shown, and what is sent again. */
     val photo: Photo? = null,
+    /** This request was said, not typed. */
+    val isDictated: Boolean = false,
 ) {
     val hasPhoto: Boolean get() = MessagePart.Attachment in parts
 
@@ -233,11 +235,11 @@ data class Conversation(
         (if (message.role == Role.User) message else requestOf(message))?.takeIf { it.text.isNotBlank() || it.photo != null }
 
     /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
-    fun asked(clientMessageId: String, text: String, choice: Chosen? = null, photo: Photo? = null): Conversation {
+    fun asked(clientMessageId: String, text: String, choice: Chosen? = null, photo: Photo? = null, isDictated: Boolean = false): Conversation {
         // Another request takes the place of a change still to be confirmed.
         val others = (if (choice == null) this else chosen(choice)).withCards(CardState.Superseded).messages.filter { it.messageId != clientMessageId && it.refuses != clientMessageId }
         val parts = listOfNotNull(MessagePart.Attachment.takeIf { photo != null }, MessagePart.Text(text).takeIf { text.isNotEmpty() })
-        val request = Message(clientMessageId, Role.User, MessageState.Complete, parts, choice = choice, photo = photo)
+        val request = Message(clientMessageId, Role.User, MessageState.Complete, parts, choice = choice, photo = photo, isDictated = isDictated)
         return copy(messages = (if (photo != null) others else withoutFailedAttempt(others, text)) + request, activity = THINKING)
     }
 

@@ -38,6 +38,8 @@ data class AssistantRequest(
     /** The button touched, when the text is the label of one. */
     val choice: Chosen? = null,
     val photo: Photo? = null,
+    /** Some of the text was said, not typed. */
+    val isDictated: Boolean = false,
 )
 
 /** What the person sends of an invite, by the app they choose. */

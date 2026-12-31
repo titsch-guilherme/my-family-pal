@@ -9,6 +9,7 @@ import android.graphics.ImageDecoder
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.core.net.toUri
+import com.myfamilypal.feature.assistant.adapters.photoAuthority
 import com.myfamilypal.feature.assistant.domain.MAX_SENT_BYTES
 import com.myfamilypal.feature.assistant.domain.Photo
 import com.myfamilypal.feature.assistant.domain.ReducePhoto
@@ -81,6 +82,3 @@ class DevicePhotoReducer @Inject constructor(@ApplicationContext private val con
         if (row.moveToFirst() && !row.isNull(0)) row.getLong(0) else null
     }
 }
-
-/** The provider that gives the camera a place to write (AndroidManifest.xml of this module). */
-internal fun photoAuthority(context: Context) = "${context.packageName}.assistant.photos"

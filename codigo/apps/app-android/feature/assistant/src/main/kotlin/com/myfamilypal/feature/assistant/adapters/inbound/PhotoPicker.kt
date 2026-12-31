@@ -28,7 +28,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.feature.assistant.R
-import com.myfamilypal.feature.assistant.adapters.outbound.photoAuthority
+import com.myfamilypal.feature.assistant.adapters.photoAuthority
 import java.io.File
 import java.util.UUID
 

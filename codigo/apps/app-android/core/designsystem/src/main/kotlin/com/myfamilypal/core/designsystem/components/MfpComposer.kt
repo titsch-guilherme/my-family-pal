@@ -77,6 +77,10 @@ fun MfpComposer(
     suggestions: (@Composable () -> Unit)? = null,
     /** Before the text, inside the bar: the button that adds something to the message. */
     leading: (@Composable () -> Unit)? = null,
+    /** After the text, beside the button that sends: out of the way while an answer arrives. */
+    trailing: (@Composable () -> Unit)? = null,
+    /** What the field is doing ("Ouvindo…"), under it and announced. */
+    status: String? = null,
     /** What goes with the message, over the bar. With it, the text may be empty. */
     attachment: (@Composable () -> Unit)? = null,
     /** Something of the message is still being prepared: it cannot go yet. */
@@ -122,7 +126,7 @@ fun MfpComposer(
                     .semantics {
                         contentDescription = labels.input
                         // The hint says more than the name when it asks something else ("O que você quer mudar?").
-                        if (value.isEmpty() && labels.placeholder != labels.input) stateDescription = labels.placeholder
+                        if (value.isEmpty() && !labels.input.startsWith(labels.placeholder)) stateDescription = labels.placeholder
                         if (overLimit != null) error(overLimit)
                     },
                 textStyle = fieldStyle,
@@ -138,12 +142,21 @@ fun MfpComposer(
                     }
                 },
             )
+            if (!responding) trailing?.invoke()
             MfpIconButton(
                 icon = if (responding) MfpGlyphs.Stop else MfpGlyphs.Send,
                 label = if (responding) labels.stop else labels.send,
                 onClick = if (responding) onStop else send,
                 enabled = responding || canSend,
                 style = MfpIconButtonStyle.Filled,
+            )
+        }
+        if (status != null) {
+            Text(
+                status,
+                Modifier.padding(contentPadding).padding(horizontal = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                style = small.copy(fontSize = 13.sp, lineHeight = 18.85.sp, fontWeight = FontWeight.Normal),
+                color = c.textSecondary,
             )
         }
         if (overLimit != null) {

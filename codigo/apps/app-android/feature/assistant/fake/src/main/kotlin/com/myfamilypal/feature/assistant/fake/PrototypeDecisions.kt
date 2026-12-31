@@ -20,7 +20,7 @@ import java.time.Instant
 /** The states of the approved prototype where something waits for a touch of the person, or was decided. */
 internal object PrototypeDecisions {
     /** More than any test or capture takes. */
-    private fun soon(state: CardState): Instant? = if (state == CardState.Pending) Instant.now().plusSeconds(3_600) else null
+    fun soon(state: CardState): Instant? = if (state == CardState.Pending) Instant.now().plusSeconds(3_600) else null
 
     /** What the assistant says after the card was decided. */
     private fun Conversation.then(vararg parts: MessagePart) =

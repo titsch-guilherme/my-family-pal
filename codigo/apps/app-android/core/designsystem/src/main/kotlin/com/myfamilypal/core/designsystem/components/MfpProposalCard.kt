@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -108,6 +109,9 @@ fun MfpProposalCard(
     }
 }
 
+/** Takes the width of what it holds, which is neither drawn nor read. */
+private fun Modifier.onlyWidth() = layout { measurable, constraints -> layout(measurable.measure(constraints).width, 0) {} }
+
 @Composable
 private fun Item(item: MfpProposalItem, isFirst: Boolean) {
     val c = MfpTheme.colors
@@ -126,7 +130,11 @@ private fun Item(item: MfpProposalItem, isFirst: Boolean) {
                 }
             }
             val small = cardStyle(13f, 1.4f).copy(fontFeatureSettings = "tnum")
-            if (item.detail != null) Text(item.detail, color = c.textSecondary, style = small)
+            if (item.detail != null) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(item.detail, Modifier.weight(1f), color = c.textSecondary, style = small)
+                // The badge has a column of its own: the detail does not go under it.
+                if (item.badge != null && !isStacked()) MfpBadge(item.badge, Modifier.onlyWidth(), tone = item.badgeTone)
+            }
             if (item.lines.isNotEmpty()) {
                 val rule = c.borderDefault
                 Column(Modifier.padding(top = 4.dp).drawBehind { drawRect(rule, Offset.Zero, Size(2.dp.toPx(), size.height)) }.padding(start = 14.dp)) {

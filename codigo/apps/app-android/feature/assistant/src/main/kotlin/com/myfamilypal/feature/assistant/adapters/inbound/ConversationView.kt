@@ -211,7 +211,7 @@ private fun FollowTheEnd(list: LazyListState, lastRequest: String?) {
 @Composable
 private fun UserMessage(message: Message, onRetry: (() -> Unit)?) {
     val notSent = message.state == MessageState.NotSent
-    MfpChatBubble(MfpChatFrom.User, authorLabel = stringResource(R.string.assistant_said_you), meta = if (notSent) stringResource(R.string.assistant_not_sent) else if (message.hasPhoto) stringResource(R.string.assistant_photo_sent) else null, announce = notSent) {
+    MfpChatBubble(MfpChatFrom.User, authorLabel = stringResource(R.string.assistant_said_you), meta = if (notSent) stringResource(R.string.assistant_not_sent) else if (message.hasPhoto) stringResource(R.string.assistant_photo_sent) else if (message.isDictated) stringResource(R.string.assistant_voice_dictated) else null, metaIcon = MICROPHONE.takeIf { message.isDictated && !notSent && !message.hasPhoto }, announce = notSent) {
         message.photo?.let { SentPhoto(it) }
         // What the person wrote is shown as written: no Markdown.
         if (message.text.isNotEmpty()) MfpChatText(message.text, plain = true)
