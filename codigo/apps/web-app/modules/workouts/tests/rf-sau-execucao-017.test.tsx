@@ -80,10 +80,19 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
   });
 
   it('[RF-SAU-EXECUCAO-017] C05 Nada a levar: só as cargas mudaram', async () => {
-    await openSaved('jaSalvo', { changes: { swaps: [], rests: [], supersets: [], other: false, loadsDiffer: true } });
+    await openSaved('jaSalvo', { changes: { swaps: [], added: [], setCounts: [], rests: [], supersets: [], supersetsUndone: [], reordered: false, other: false, loadsDiffer: true } });
     await heading('Treino concluído');
     expect(screen.queryByRole('checkbox', { name: UPDATE })).toBeNull();
     expect(screen.getByRole('checkbox', { name: LOADS })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo', async () => {
+    await openSaved('jaSalvo', {
+      changes: { swaps: [], added: ['Prancha'], setCounts: [{ name: 'Pullover com halter', count: 1 }], rests: [], supersets: [], supersetsUndone: [['Rosca direta', 'Tríceps corda']], reordered: true, other: true, loadsDiffer: false },
+    });
+    await heading('Treino concluído');
+    const lines = [...screen.getByRole('checkbox', { name: UPDATE }).closest('label')!.querySelectorAll('.mfp-rs-change')].map((x) => x.textContent);
+    expect(lines).toEqual(['Prancha entra em “Puxar 1”', 'Pullover com halter · 1 série', 'Superset desfeito · Rosca direta e Tríceps corda', 'Nova ordem dos exercícios']);
   });
 
   it('[RF-SAU-EXECUCAO-017] C06 O treino mudou depois', async () => {
@@ -155,6 +164,14 @@ describe('RF-SAU-EXECUCAO-017 no serviço de saúde', () => {
     expect(saved.summary).toMatchObject({ durationMinutes: 48, volumeKg: 760, recordCount: 1, exercises: [{ records: [1], swappedFrom: { exerciseName: 'Remada curvada com barra' } }] });
     expect(saved.changes).toMatchObject({ rests: [{ name: 'Remada unilateral com halter', seconds: 60 }], loadsDiffer: true });
     expect(saved.canSaveAsWorkout).toBe(false);
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: cada mudança que o serviço nomeia', async () => {
+    const named = { added: ['Prancha'], setCounts: [{ exerciseName: 'Pullover com halter', setCount: 5 }], supersetsUndone: [['Rosca direta', 'Tríceps corda']], reordered: true, other: true };
+    const read = async (changes: object) => (await gatewayOver({ GetWorkoutSessionSummary: { ...summary, workoutChanges: { ...summary.workoutChanges, ...changes } } }).gateway.getSavedSession('S-9')).changes;
+    expect(await read(named)).toMatchObject({ added: ['Prancha'], setCounts: [{ name: 'Pullover com halter', count: 5 }], supersetsUndone: [['Rosca direta', 'Tríceps corda']], reordered: true });
+    // A service from before these fields only says that there is something else.
+    expect(await read({ other: true })).toMatchObject({ added: [], setCounts: [], supersetsUndone: [], reordered: false, other: true });
   });
 
   it('[RF-SAU-EXECUCAO-017] C06 O treino mudou depois: a recusa do serviço', async () => {

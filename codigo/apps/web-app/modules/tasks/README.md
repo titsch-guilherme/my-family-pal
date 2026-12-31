@@ -10,13 +10,13 @@ atualizado: 2026-12-24
 
 Remote Module Federation do web-app. Rotinas e tarefas domésticas da família. Origem: `01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas`.
 
-**Estado:** quadro de um dia e da semana, com filtro e busca, marcar e desmarcar, a comemoração do dia completo e as opções de cada tarefa (pular, pegar, devolver, trocar quem fez); criar, editar, mudar a data ou a pessoa e excluir. Faltam a caixa de tarefas, as estrelas e recompensas e os hábitos e o cronômetro, uma PR por capacidade; até a última, o módulo fica escondido em dev e prod (`hiddenModules`).
+**Estado:** quadro de um dia e da semana, com filtro e busca, marcar e desmarcar, a comemoração do dia completo e as opções de cada tarefa (pular, pegar, devolver, trocar quem fez); criar, editar, mudar a data ou a pessoa e excluir; a caixa de tarefas (guardar, criar a partir de um modelo, mudar e excluir). Faltam as estrelas e recompensas e os hábitos e o cronômetro, uma PR por capacidade; até a última, o módulo fica escondido em dev e prod (`hiddenModules`).
 
 | Camada | Arquivo |
 |---|---|
-| domain | `src/domain/`: `board.ts`, `task.ts`, `task-form.ts` (o que se preenche, as regras e os comandos), `filter.ts`, `search.ts`; portas `tasks-gateway.ts` e `device-store.ts` |
+| domain | `src/domain/`: `board.ts`, `task.ts`, `task-form.ts` (o que se preenche, as regras e os comandos), `template.ts` (modelos), `filter.ts`, `search.ts`; portas `tasks-gateway.ts` e `device-store.ts` |
 | adapters/outbound | `http-tasks-gateway.ts` (serviço `planner`), `fake-tasks-gateway.ts`, `browser-device-store.ts` |
-| adapters/inbound | `src/adapters/inbound/ui/`: `AddTask.tsx`, `BoardFilter.tsx`, `BoardPage.tsx`, `DeleteTask.tsx`, `FormShell.tsx`, `MoveTask.tsx`, `SearchPage.tsx`, `TaskFormFields.tsx`, `TaskFormPage.tsx`, `TaskSheets.tsx`, `WeekBoard.tsx`, `WhoseTasks.tsx`, `use-board.ts`, `use-task-form.ts` |
+| adapters/inbound | `src/adapters/inbound/ui/`: `AddTask.tsx`, `BoardFilter.tsx`, `BoardMenu.tsx`, `BoardPage.tsx`, `DeleteTask.tsx`, `FormShell.tsx`, `MoveTask.tsx`, `SearchPage.tsx`, `TaskBoxPage.tsx`, `TaskFormFields.tsx`, `TaskFormPage.tsx`, `TaskSheets.tsx`, `TemplatePage.tsx`, `WeekBoard.tsx`, `WhoseTasks.tsx`, `task-box.tsx`, `use-board.ts`, `use-task-form.ts` |
 | di | `src/di/tasks-dependencies.tsx` |
 | contrato do remote | `src/module.tsx` (exposto como `./Module`) |
 

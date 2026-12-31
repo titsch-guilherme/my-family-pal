@@ -1,13 +1,15 @@
 // Creates and changes a task (prototype FormularioTarefa; RF-TAR-ROTINA-001 and -003, RF-TAR-CHORE-001 and -004 to
 // -007, RF-TAR-QUADRO-007).
 
-import { ActionDock, Banner, Button, Dialog, EmptyState, SkeletonList, isWaitingForNetwork, useOnlineStatus } from '@mfp/ui';
-import { useState, type ReactNode } from 'react';
+import { ActionDock, Banner, Button, Checkbox, Dialog, EmptyState, SkeletonList, isWaitingForNetwork, useOnlineStatus, useSnackbar } from '@mfp/ui';
+import { useRef, useState, type ReactNode } from 'react';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { inReach, isDate, type BoardContext } from '../../../domain/board.ts';
 import { changesOf, changesRepetition, choreOf, emptyForm, formOf, routineOf, TITLE_MAX, validate, type TaskForm } from '../../../domain/task-form.ts';
 import type { TaskDetail, TaskUpdate } from '../../../domain/task.ts';
+import { formOfTemplate, templateOf, type TaskTemplate } from '../../../domain/template.ts';
 import { TaskRefusedError } from '../../../domain/tasks-gateway.ts';
+import { BOX_PATH } from './AddTask.tsx';
 import { clockTime, listText, recurrenceText } from './format.ts';
 import { FormShell } from './FormShell.tsx';
 import { Glyph, ICON } from './icons.tsx';
@@ -15,6 +17,7 @@ import { MoreOptions, TitleAndIcon, WhoDoes, When } from './TaskFormFields.tsx';
 import './tasks.css';
 import { t } from './texts.ts';
 import { useBoardContext, useToday } from './use-board.ts';
+import { DuplicateTemplate, keepTemplate, useTemplates, type IfExists } from './task-box.tsx';
 import { useFocusOnError, useTaskCommand, useTaskToEdit } from './use-task-form.ts';
 import { nameOf } from './view.ts';
 
@@ -26,7 +29,7 @@ const deviceZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 type Scope = TaskUpdate['scope'];
 type Step =
-  | { readonly kind: 'leave' | 'scope' | 'repetition' | 'gone' }
+  | { readonly kind: 'leave' | 'scope' | 'repetition' | 'gone' | 'duplicate' }
   | { readonly kind: 'whom'; readonly scope: Scope }
   | { readonly kind: 'conflict'; readonly theirs: TaskDetail; readonly answer: Answer };
 interface Answer {
@@ -40,12 +43,14 @@ interface FormProps {
   readonly initial: TaskForm;
   /** The task being changed; without it, a new one. */
   readonly task?: TaskDetail;
+  /** Filled in from a template, so there is nothing to keep in the box again. */
+  readonly fromTemplate?: boolean;
   readonly occurrenceKey: string | null;
   readonly read: () => Promise<TaskDetail>;
   readonly back: string;
 }
 
-function FormScreen({ context, today, initial, task: opened, occurrenceKey, read, back }: FormProps) {
+function FormScreen({ context, today, initial, task: opened, fromTemplate = false, occurrenceKey, read, back }: FormProps) {
   const navigate = useNavigate();
   const online = useOnlineStatus();
   const command = useTaskCommand(context);
@@ -55,6 +60,10 @@ function FormScreen({ context, today, initial, task: opened, occurrenceKey, read
   const [tried, setTried] = useState(0);
   const [offline, setOffline] = useState(false);
   const [step, setStep] = useState<Step | null>(null);
+  const [keeping, setKeeping] = useState(false);
+  /** Already in the box: trying the task again does not keep it twice. */
+  const kept = useRef(false);
+  const snackbar = useSnackbar();
   const [failure, setFailure] = useState<string | null>(null);
   const root = useFocusOnError(tried);
   const errors = tried > 0 ? validate(form, task && before) : [];
@@ -65,6 +74,7 @@ function FormScreen({ context, today, initial, task: opened, occurrenceKey, read
   const refused = async (error: unknown, answer?: Answer) => {
     setStep(null);
     const reason = error instanceof TaskRefusedError ? error.reason : null;
+    if (reason === 'templateExists') return setStep({ kind: 'duplicate' });
     if (reason === 'gone') return setStep({ kind: 'gone' });
     if (reason === 'changed' && answer) {
       try {
@@ -75,15 +85,28 @@ function FormScreen({ context, today, initial, task: opened, occurrenceKey, read
     }
     return setFailure(reason === 'dateOutsideCycle' ? t.taskForm.dateOutsideCycle : reason === 'tooMany' ? t.taskForm.tooManyTasks(MAX_TASKS) : t.common.network);
   };
-  const create = () =>
+  // The template goes first, while the answer about an equal one can still come before the task exists. It is not
+  // `saveAsTemplate` because the service does not know the local hour of a chore that does not repeat (DIV-1246).
+  const create = (ifExists?: IfExists | 'dontKeep') => {
+    let full = false;
     command.mutate(
-      (gateway, familyId) => (form.type === 'routine' ? gateway.createRoutine({ familyId, ...routineOf(form) }) : gateway.createChore({ familyId, ...choreOf(form, deviceZone()) })),
+      async (gateway, familyId) => {
+        if (keeping && !kept.current && ifExists !== 'dontKeep') {
+          full = !(await keepTemplate(gateway, familyId, templateOf(form), ifExists));
+          kept.current = true;
+        }
+        await (form.type === 'routine' ? gateway.createRoutine({ familyId, ...routineOf(form) }) : gateway.createChore({ familyId, ...choreOf(form, deviceZone()) }));
+      },
       {
-        // One for a day to come shows on that day.
-        onSuccess: () => leave(boardAt(form.date > today ? form.date : null, today)),
+        onSuccess: () => {
+          if (full) snackbar({ text: t.taskForm.boxFull });
+          // One for a day to come shows on that day.
+          leave(boardAt(form.date > today ? form.date : null, today));
+        },
         onError: (error) => void refused(error),
       },
     );
+  };
   const update = (answer: Answer, version = task?.version ?? 1) => {
     if (!task) return;
     setFailure(null);
@@ -209,6 +232,8 @@ function FormScreen({ context, today, initial, task: opened, occurrenceKey, read
           />
         );
       }
+      case 'duplicate':
+        return <DuplicateTemplate title={form.title.trim()} busy={command.isPending} onChoose={create} onDontKeep={() => create('dontKeep')} onClose={close} />;
       case 'gone':
         return <Dialog open dismissible={false} title={t.taskForm.goneTitle} body={t.taskForm.goneBodyPlain(before.title)} onClose={() => leave()} actions={<Button onClick={() => leave()}>{t.taskForm.backToTasks}</Button>} />;
       case 'conflict': {
@@ -272,17 +297,25 @@ function FormScreen({ context, today, initial, task: opened, occurrenceKey, read
             {failure}
           </Banner>
         ) : null}
+        {fromTemplate ? (
+          <Banner tone="info" icon={<span className="mfp-banner__icon"><Glyph d={ICON.box} /></span>}>
+            {t.taskForm.fromTemplate}
+          </Banner>
+        ) : null}
         <TitleAndIcon {...fields} />
         <WhoDoes {...fields} />
         <When {...fields} />
         <MoreOptions key={task?.version} {...fields} />
+        {task || fromTemplate ? null : (
+          <Checkbox card label={t.taskForm.saveToBox} description={t.taskForm.saveToBoxHint} checked={keeping} onChange={(e) => setKeeping(e.target.checked)} />
+        )}
       </div>
       {dialog()}
     </FormShell>
   );
 }
 
-/** `/tasks/new?type=`, `/tasks/:seriesId/edit?task=`. */
+/** `/tasks/new?type=`, `/tasks/new?template=`, `/tasks/:seriesId/edit?task=`. */
 export function TaskFormPage() {
   const today = useToday();
   const navigate = useNavigate();
@@ -291,26 +324,36 @@ export function TaskFormPage() {
   const context = useBoardContext();
   const occurrenceKey = params.get('task');
   const { task, read } = useTaskToEdit(context.data, seriesId, occurrenceKey, today);
-  const back = boardAt(params.get('date'), today);
+  const templateId = seriesId ? null : params.get('template');
+  const templates = useTemplates(templateId && context.data?.isAdult ? context.data : null);
+  // The one the form opened with: the box is read again meanwhile, and somebody may delete it (RN-TAR-MODELO-003).
+  const [opened, setOpened] = useState<TaskTemplate | undefined>(undefined);
+  const template = opened && opened.templateId === templateId ? opened : templates.data?.find((x) => x.templateId === templateId);
+  if (template !== opened) setOpened(template);
+  const back = templateId ? BOX_PATH : boardAt(params.get('date'), today);
   const goBack = () => void navigate(back, { replace: true });
-  const type = params.get('type') === 'routine' ? 'routine' : 'chore';
+  const type = (template?.type ?? params.get('type')) === 'routine' ? 'routine' : 'chore';
 
-  if (context.data?.isAdult && (!seriesId || task.data)) {
-    const initial = task.data ? formOf(task.data, today) : { ...emptyForm(type, today, context.data.memberId), title: (params.get('title') ?? '').slice(0, TITLE_MAX) };
-    return <FormScreen key={`${seriesId} ${type}`} context={context.data} today={today} initial={initial} {...(task.data ? { task: task.data } : {})} occurrenceKey={occurrenceKey} read={() => read()} back={back} />;
+  if (context.data?.isAdult && (templateId ? template : !seriesId || task.data)) {
+    const initial = task.data ? formOf(task.data, today) : template ? formOfTemplate(template, today) : { ...emptyForm(type, today, context.data.memberId), title: (params.get('title') ?? '').slice(0, TITLE_MAX) };
+    return <FormScreen key={`${seriesId} ${type} ${templateId}`} context={context.data} today={today} initial={initial} {...(task.data ? { task: task.data } : {})} fromTemplate={template !== undefined} occurrenceKey={occurrenceKey} read={() => read()} back={back} />;
   }
 
   // A dependent has no way here from the board (RN-TAR-QUADRO-013).
   if (context.data && !context.data.isAdult) return <Navigate to={back} replace />;
 
-  const retry = () => void (context.data ? task.refetch() : context.refetch());
+  // Somebody deleted the template: the box shows the ones there are.
+  if (templateId && templates.isSuccess && !templates.isFetching && !template) return <Navigate to={BOX_PATH} replace />;
+
+  const reading = templateId ? templates : task;
+  const retry = () => void (context.data ? reading.refetch() : context.refetch());
   const gone = task.error instanceof TaskRefusedError && task.error.reason === 'gone';
   const body =
     gone ? (
       <EmptyState role="alert" title={t.tasks.gone} actions={<Button onClick={goBack}>{t.taskForm.backToTasks}</Button>} />
-    ) : isWaitingForNetwork(context) || (context.data && isWaitingForNetwork(task)) ? (
+    ) : isWaitingForNetwork(context) || (context.data && isWaitingForNetwork(reading)) ? (
       <EmptyState role="status" title={t.data.offlineAction} />
-    ) : context.isLoadingError || task.isLoadingError || (context.isSuccess && !context.isFetching && !context.data) ? (
+    ) : context.isLoadingError || reading.isLoadingError || (context.isSuccess && !context.isFetching && !context.data) ? (
       <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button onClick={retry}>{t.common.retry}</Button>} />
     ) : (
       <SkeletonList label={t.common.loading} chip={false} />

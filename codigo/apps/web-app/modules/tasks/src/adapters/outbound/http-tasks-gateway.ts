@@ -5,6 +5,7 @@ import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsP
 import type { BoardDay, Member, Occurrence } from '../../domain/board.ts';
 import type { FoundTask } from '../../domain/search.ts';
 import type { TaskDetail } from '../../domain/task.ts';
+import type { TaskTemplate } from '../../domain/template.ts';
 import { TaskRefusedError, type Call, type TaskRefusal, type TasksGateway } from '../../domain/tasks-gateway.ts';
 
 interface MyContext {
@@ -25,6 +26,9 @@ const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'version-conflict': 'changed',
   'date-outside-cycle': 'dateOutsideCycle',
   'too-many-tasks': 'tooMany',
+  'template-not-found': 'gone',
+  'template-exists': 'templateExists',
+  'too-many-templates': 'boxFull',
 };
 const refusalOf = (error: unknown): unknown => {
   const reason = isHttpError(error) && REFUSALS[String(error.problem?.code)];
@@ -99,6 +103,13 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
       } while (nextToken);
       return found;
     },
+    async listTemplates(input, call) {
+      const { templates } = await read<{ readonly templates: ReadonlyArray<TaskTemplate> }>('ListTaskTemplates', input, ['template/'], call);
+      return templates;
+    },
+    saveTemplate: (input) => change('SaveTaskTemplate', input),
+    updateTemplate: (input) => change('UpdateTaskTemplate', input),
+    deleteTemplate: (input) => change('DeleteTaskTemplate', input),
     complete: (input) => send('CompleteTaskOccurrence', input),
     reopen: (input) => send('ReopenTaskOccurrence', input),
     skip: (input) => send('SkipTaskOccurrence', input),

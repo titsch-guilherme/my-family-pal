@@ -42,6 +42,20 @@ describe('HTTP gateway of the tasks', () => {
     expect(read).not.toContain('stars/m1');
   });
 
+  it('the task box waits only for the templates this session wrote', async () => {
+    const { http, sent } = client({
+      SaveTaskTemplate: { data: { commandId: 'c1', aggregateId: 't1', versions: [{ aggregateId: 'template/t1', version: 1 }], result: { templateId: 't1' } } },
+      ListTaskTemplates: { data: { templates: [] } },
+      GetTaskBoard: { data: { days: [] } },
+    });
+    const gateway = createHttpTasksGateway(http);
+    await gateway.saveTemplate({ familyId: 'f1', template: { type: 'chore', title: 'Faxina', icon: null, description: null, recurrence: null, dayParts: [], localTime: null } });
+    await gateway.getBoard({ familyId: 'f1', from: '2026-12-08', days: 1, today: '2026-12-08' });
+    expect(JSON.stringify(sent.at(-1))).not.toContain('template/');
+    expect(await gateway.listTemplates({ familyId: 'f1' })).toEqual([]);
+    expect(JSON.stringify(sent.at(-1))).toContain('template/t1:1');
+  });
+
   it('the search reads every page', async () => {
     const pages = [{ data: { items: [{ seriesId: 's-1' }], nextToken: 'p2' } }, { data: { items: [{ seriesId: 's-2' }], nextToken: null } }];
     const sent: HttpRequest[] = [];
@@ -62,6 +76,9 @@ describe('HTTP gateway of the tasks', () => {
     ['version-conflict', 409, 'changed'],
     ['date-outside-cycle', 422, 'dateOutsideCycle'],
     ['too-many-tasks', 422, 'tooMany'],
+    ['template-not-found', 404, 'gone'],
+    ['template-exists', 409, 'templateExists'],
+    ['too-many-templates', 422, 'boxFull'],
   ] as const)('%s is a refusal the form explains', async (code, status, reason) => {
     const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status, correlationId: 'c', method: 'POST', path: '/', problem: { code } } as never)) };
     const gateway = createHttpTasksGateway(http);

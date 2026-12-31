@@ -18,6 +18,7 @@ describe('RF-SAU-OBJETIVO-005 Concluir e arquivar objetivo', () => {
     fireEvent.click((await screen.findByText('Nadar 2 km contínuos')).closest('button')!);
     await click('Concluir objetivo');
     await waitFor(() => expect(state.goals.find((g) => g.goalId === 'g-swim2k')?.status).toBe('completed'));
+    expect(await screen.findByText('Objetivo concluído.')).toBeTruthy();
   });
 
   it('[RF-SAU-OBJETIVO-005] C02 Arquivar', async () => {
@@ -26,6 +27,7 @@ describe('RF-SAU-OBJETIVO-005 Concluir e arquivar objetivo', () => {
     await click('Mais ações');
     await click(/^Arquivar/);
     await waitFor(() => expect(state.goals.find((g) => g.goalId === 'g-weight')?.status).toBe('archived'));
+    expect(await screen.findByText('Objetivo arquivado.')).toBeTruthy();
     expect(await screen.findByRole('radio', { name: 'Arquivados', checked: true }).catch(() => screen.findByRole('tab', { name: 'Arquivados', selected: true }))).toBeTruthy();
     expect(await screen.findByText('Chegar a 78 kg')).toBeTruthy();
     expect(state.entries.length).toBe(entries);
@@ -46,5 +48,6 @@ describe('RF-SAU-OBJETIVO-005 Concluir e arquivar objetivo', () => {
     await click('Mais ações');
     await click('Reativar');
     await waitFor(() => expect(state.goals.find((g) => g.title === 'Chegar a 82 kg')?.status).toBe('active'));
+    expect(await screen.findByText('Objetivo reativado.')).toBeTruthy();
   });
 });
