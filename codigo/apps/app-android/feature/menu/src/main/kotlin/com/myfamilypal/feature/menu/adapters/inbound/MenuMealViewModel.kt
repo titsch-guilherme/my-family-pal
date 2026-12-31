@@ -123,6 +123,10 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private val _dishes = MutableStateFlow<Load<List<Dish>>>(Load.Loading)
     val dishes: StateFlow<Load<List<Dish>>> = _dishes.asStateFlow()
     private var restrictionsRead: Job? = null
+    private var everyoneRead = false
+
+    /** The dish picked that still waits for the restrictions: what the person does next takes its place. */
+    private var picking: Job? = null
     private val _confirm = MutableStateFlow<Confirm?>(null)
     val confirm: StateFlow<Confirm?> = _confirm.asStateFlow()
     private val _previewing = MutableStateFlow(false)
@@ -185,7 +189,8 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private fun readRestrictions(ctx: MenuContext) {
         restrictionsRead?.cancel()
         restrictionsRead = viewModelScope.launch {
-            val restrictions = useCases.restrictions(ctx)
+            val (restrictions, everyone) = useCases.restrictions(ctx)
+            everyoneRead = everyone
             change { it.copy(restrictions = restrictions) }
             _empty.update { it?.copy(restrictions = restrictions) }
         }
@@ -223,6 +228,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     /** Read on every open: a diet or an allergy set in another screen changes what conflicts (RF-ALI-RESTRICAO-004 C04). */
     fun loadDishes() {
+        picking?.cancel()
         val ctx = current()?.context ?: _empty.value?.context ?: return
         _dishes.value = Load.Loading
         readRestrictions(ctx)
@@ -235,12 +241,21 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 
     /** A dish of other meals or with a restriction of someone at the table asks first. */
-    fun pick(dish: Dish) {
-        viewModelScope.launch {
+    fun pick(picked: Dish) {
+        picking?.cancel()
+        picking = viewModelScope.launch {
             restrictionsRead?.join()
+            val ctx = current()?.context ?: _empty.value?.context ?: return@launch
+            // Someone whose restrictions failed to load is not someone without any: they are read again and, if they fail again,
+            // the list of now says what the dish has, whoever it matters to (DIV-2582).
+            if (!everyoneRead) {
+                readRestrictions(ctx)
+                restrictionsRead?.join()
+            }
+            val list = if (everyoneRead) null else (useCases.dishes(ctx) as? MfpResult.Success)?.value
+            val dish = list?.firstOrNull { it.recipeId == picked.recipeId } ?: picked
             val s = current()
             val empty = _empty.value
-            val ctx = s?.context ?: empty?.context ?: return@launch
             val meal = s?.meal?.meal ?: empty?.slot?.meal ?: return@launch
             val restrictions = s?.restrictions ?: empty?.restrictions.orEmpty()
             // The details tell what conflicts, as in "Contém leite (creme de leite)", and the list may be from before a
@@ -249,6 +264,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             val info = if (dish.warnings.isEmpty() && !restricted) null else (useCases.dish(ctx, dish) as? MfpResult.Success)?.value
             val other = dish.meals.takeIf { it.isNotEmpty() && !dish.serves(meal) }
             val conflicts = MenuRules.conflicts(dish, info, restrictions, MenuFormat::restrictionFor)
+                .let { if (everyoneRead) it else MenuRules.unnamed(it) }
             if (other != null || conflicts.isNotEmpty()) _confirm.value = Confirm(dish, other, conflicts) else use(dish)
         }
     }
@@ -280,6 +296,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 
     fun save() {
+        picking?.cancel()
         val s = current() ?: return
         // Nothing changed: saving just goes back, as the web.
         val change = s.change ?: return emit(MenuEffect.Back)
@@ -290,6 +307,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 
     fun clear() {
+        picking?.cancel()
         val s = current() ?: return
         run({ useCases.clearMeal(s.context, s.menuId, s.meal) }) {
             changes.changed(MenuNotice.MealCleared)

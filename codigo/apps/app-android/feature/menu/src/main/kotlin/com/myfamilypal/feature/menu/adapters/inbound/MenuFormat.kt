@@ -266,8 +266,8 @@ internal object MenuFormat {
             val diet = code.startsWith("diet:")
             val who = names { if (diet) it.diet == id else id in it.excludedAllergens }
             when {
-                // The restrictions may still be loading: the code alone already says what the dish has.
-                who.isEmpty() -> "${restrictionCodeName(code)}."
+                // Without everyone's restrictions, still loading or not read, the code alone says what the dish has.
+                who.isEmpty() -> "${restrictionCodeName(code).replaceFirstChar { it.titlecase(locale()) }}."
                 diet -> res.getString(R.string.menu_plan_diet_of, who)
                 else -> res.getString(R.string.menu_plan_contains_for, allergenName(id), who)
             }

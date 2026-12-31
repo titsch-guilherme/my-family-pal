@@ -4,7 +4,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MealAdjust
 import com.myfamilypal.feature.menu.domain.MealChange
-import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.TableRestrictions
 import com.myfamilypal.feature.menu.domain.MenuClock
 import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.MenuContext
@@ -63,17 +63,14 @@ class MenuUseCases(private val gateway: MenuGateway, private val plans: MenuPlan
 
     private suspend fun info(ctx: MenuContext, id: String, isFood: Boolean) = if (isFood) gateway.getFood(ctx.familyId, id) else gateway.getRecipe(ctx.familyId, id)
 
-    /**
-     * Restrictions of every member, or null when someone's could not be read: what is said about the whole table needs them
-     * all (DIV-2581). Without the members, which come empty when their list fails, nobody's was read.
-     */
-    suspend fun tableRestrictions(ctx: MenuContext): List<MemberRestrictions>? = coroutineScope {
-        ctx.members.map { async { gateway.getRestrictions(ctx.familyId, it.memberId) } }.awaitAll()
-    }.takeIf { all -> all.isNotEmpty() && all.none { it is MfpResult.Failure } }?.mapNotNull { (it as MfpResult.Success).value }
+    /** Restrictions of every member; one that fails to load is left out, and said to be. The members come empty when their list fails. */
+    suspend fun restrictions(ctx: MenuContext): TableRestrictions = coroutineScope {
+        val all = ctx.members.map { async { gateway.getRestrictions(ctx.familyId, it.memberId) } }.awaitAll()
+        TableRestrictions(all.mapNotNull { (it as? MfpResult.Success)?.value }, everyone = all.isNotEmpty() && all.none { it is MfpResult.Failure })
+    }
 
-    /** Restrictions of every member; one that fails to load is left out (the warnings are a help, not a gate). */
-    suspend fun restrictions(ctx: MenuContext): List<MemberRestrictions> =
-        ctx.members.mapNotNull { (gateway.getRestrictions(ctx.familyId, it.memberId) as? MfpResult.Success)?.value }
+    /** Null when someone's could not be read: what is said about the whole table needs them all (DIV-2581, DIV-2582). */
+    suspend fun tableRestrictions(ctx: MenuContext) = restrictions(ctx).takeIf { it.everyone }?.read
 
     /** How the meal and everyone's day would be with another dish or back to the calculated amounts (RF-ALI-CARDAPIO-015). */
     suspend fun previewMeal(ctx: MenuContext, meal: MenuMeal, adjust: MealAdjust) = gateway.previewMeal(ctx.familyId, meal.date, adjust)

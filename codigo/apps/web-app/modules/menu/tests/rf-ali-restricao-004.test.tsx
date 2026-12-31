@@ -87,14 +87,38 @@ describe('RF-ALI-RESTRICAO-004 Restrições no cardápio', () => {
     expect(h.calls.previewDay.mock.calls.some(([, input]) => input.adjust)).toBe(false);
   });
 
-  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem as restrições de uma pessoa só, o conflito dela continua na pergunta', async () => {
-    const { state, fake, idOf } = await members();
-    const marina = idOf('Marina');
-    await renderMenu(DINNER, { state, gateway: { getRestrictions: (familyId, memberId, call) => (memberId === marina ? Promise.reject(new Error('unavailable')) : fake.getRestrictions(familyId, memberId, call)) } });
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem as restrições de uma pessoa só, a pergunta diz o que o prato tem, sem nomes (DIV-2582)', async () => {
+    const { state } = await members();
+    const { getRestrictions } = await withoutMarina();
+    await renderMenu(DINNER, { state, gateway: { getRestrictions } });
     await pickCurry();
     const confirm = await question();
-    expect(confirm.textContent).toContain('atenção à intolerância à lactose de Guilherme');
-    expect(confirm.textContent).toMatch(/vegetariana/i);
+    expect(confirm.textContent).toContain('Vegetariana. Leite.');
+    expect(confirm.textContent).not.toMatch(/Guilherme|Marina/);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: o conflito que só as restrições lidas mostram também entra, sem nomes (DIV-2582)', async () => {
+    const { getRestrictions } = await withoutMarina();
+    const { state, fake } = await members();
+    // The list is from before the restriction, so it warns of nothing.
+    const previewDay = async (...args: Parameters<typeof fake.previewDay>) => {
+      const day = await fake.previewDay(...args);
+      return { ...day, ...(day.dishes ? { dishes: day.dishes.map((d) => ({ ...d, warnings: [] })) } : {}) };
+    };
+    await renderMenu(DINNER, { state, gateway: { getRestrictions, previewDay } });
+    await pickCurry();
+    const confirm = await question();
+    expect(confirm.textContent).toContain('Leite.');
+    expect(confirm.textContent).not.toContain('Guilherme');
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: sem a lista de membros, a pergunta diz o que o prato tem (DIV-2582)', async () => {
+    const { state, fake } = await members();
+    const menu = state.menus[NEXT_WEEK]!;
+    state.menus[NEXT_WEEK] = { ...menu, meals: menu.meals.filter((m) => !(m.date === '2026-12-16' && m.meal === 'dinner')) };
+    await renderMenu(DINNER, { state, gateway: { getContext: async () => ({ ...(await fake.getContext())!, members: [] }) } });
+    await pickCurry('Escolher a receita');
+    expect((await question()).textContent).toContain('Vegetariana. Leite.');
   });
 
   it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita: a escolha feita antes de as restrições carregarem espera por elas', async () => {

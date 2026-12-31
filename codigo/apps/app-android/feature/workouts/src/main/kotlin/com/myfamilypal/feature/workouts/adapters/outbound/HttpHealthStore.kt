@@ -411,6 +411,7 @@ class HttpHealthStore(
             copiedFrom = copiedFrom,
             lastSessionOn = lastSessions[workoutId],
             updatedAt = updatedAt?.let(Instant::parse),
+            version = version,
         )
     }
 
@@ -461,7 +462,8 @@ class HttpHealthStore(
             if (exists) {
                 send("UpdateWorkout", buildJsonObject { put("familyId", familyId); put("workoutId", workout.id); workoutBody(workout) }).map {
                     lastSessions[workout.id] = workout.lastSessionOn
-                    workout.copy(exercises = workout.exercises.asRead(workout.id))
+                    // The version read before is not of this content; a session reads the workout again when it starts (DIV-2349).
+                    workout.copy(exercises = workout.exercises.asRead(workout.id), version = null)
                 }
             } else {
                 create(workout, null)
@@ -484,7 +486,7 @@ class HttpHealthStore(
                 val id = a.aggregateId ?: workout.id
                 knownWorkouts += id
                 lastSessions[id] = workout.lastSessionOn
-                workout.copy(id = id, exercises = workout.exercises.asRead(id))
+                workout.copy(id = id, exercises = workout.exercises.asRead(id), version = null)
             }
         }
 
@@ -798,6 +800,7 @@ internal data class WorkoutDto(
     val exercises: List<WorkoutExerciseDto> = emptyList(),
     val copiedFrom: String? = null,
     val updatedAt: String? = null,
+    val version: Int? = null,
 )
 
 @Serializable
