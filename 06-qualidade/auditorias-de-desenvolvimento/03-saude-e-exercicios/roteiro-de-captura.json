@@ -34,6 +34,22 @@
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"lista\" do protótipo: Escolher exercícios para o treino"
     },
     {
+      "id": "biblioteca-exercicios-busca-deitada",
+      "tela": "BibliotecaExercicios",
+      "estado": "buscaDeitada",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C08"
+      ],
+      "descricao": "Celular deitado, buscando com o teclado aberto",
+      "plataformas": [
+        "ios"
+      ],
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"buscaDeitada\" do protótipo: celular deitado, 800 x 360, com o teclado aberto e a busca \"remada\" (SAU-P-48)"
+    },
+    {
       "id": "biblioteca-exercicios-ingles",
       "tela": "BibliotecaExercicios",
       "estado": "ingles",
@@ -1224,6 +1240,22 @@
       "como_chegar": "Saúde → ExecucaoTreino, estado \"descanso\" do protótipo: Descanso automático com ±15 s e recorde"
     },
     {
+      "id": "execucao-treino-deitado",
+      "tela": "ExecucaoTreino",
+      "estado": "deitado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C13"
+      ],
+      "descricao": "Celular deitado, com o descanso correndo: a série atual à vista",
+      "plataformas": [
+        "ios"
+      ],
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"deitado\" do protótipo: celular deitado, 800 x 360, com o descanso correndo (SAU-P-47)"
+    },
+    {
       "id": "execucao-treino-primeira-vez",
       "tela": "ExecucaoTreino",
       "estado": "primeiraVez",
@@ -1966,7 +1998,8 @@
       ],
       "descricao": "Várias mudanças: uma linha para cada",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "workouts/session/summary?state=variasMudancas",
@@ -2454,7 +2487,8 @@
       ],
       "descricao": "Objetivo arquivado: aviso",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=arquivado",
