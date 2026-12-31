@@ -122,34 +122,34 @@ public struct TrainingView: View {
             }
             .healthPageTop(sizeClass)
             ScrollView {
-                if let w {
-                    // `.proto-form-col`: coluna de formulário de até 560 pt, centrada.
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                        MfpField(T.workoutsWorkoutName, text: $editName, kind: .name)
-                        VStack(spacing: 0) { ForEach(w.items) { exerciseRow($0, handle: true) } }
-                            .accessibilityElement(children: .contain)
-                            .accessibilityLabel(T.workoutsDayExercises)
-                        Text(T.workoutsEstimatedDuration(Fmt.duration(minutes: w.estimatedMinutes)))
-                            .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                        MfpButton(T.workoutsAddExercise, variant: .outline, glyph: HealthGlyph.plus) {
-                            if let day = model.selectedDay { onOpenLibrary(.addToDay(position: day.position)) }
+                VStack(spacing: 0) {
+                    if let w {
+                        // `.proto-form-col`: coluna de formulário de até 560 pt, centrada.
+                        VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                            MfpField(T.workoutsWorkoutName, text: $editName, kind: .name)
+                            VStack(spacing: 0) { ForEach(w.items) { exerciseRow($0, handle: true) } }
+                                .accessibilityElement(children: .contain)
+                                .accessibilityLabel(T.workoutsDayExercises)
+                            Text(T.workoutsEstimatedDuration(Fmt.duration(minutes: w.estimatedMinutes)))
+                                .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                            MfpButton(T.workoutsAddExercise, variant: .outline, glyph: HealthGlyph.plus) {
+                                if let day = model.selectedDay { onOpenLibrary(.addToDay(position: day.position)) }
+                            }
+                            Button(T.workoutsDeleteWorkout) { model.sheet = .deleteWorkout }
+                                .buttonStyle(.mfp(.text, fullWidth: false))
+                                .foregroundStyle(MfpColor.dangerFg)
                         }
-                        Button(T.workoutsDeleteWorkout) { model.sheet = .deleteWorkout }
-                            .buttonStyle(.mfp(.text, fullWidth: false))
-                            .foregroundStyle(MfpColor.dangerFg)
+                        .frame(maxWidth: 560, alignment: .leading)
+                        .padding(.horizontal, HealthPage.margin(sizeClass))
+                        .padding(.top, MfpSpace.s2)
+                        .padding(.bottom, 96)
+                        .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: 560, alignment: .leading)
-                    .padding(.horizontal, HealthPage.margin(sizeClass))
-                    .padding(.top, MfpSpace.s2)
-                    .padding(.bottom, 96)
-                    .frame(maxWidth: .infinity)
+                    MfpAction(.scrolls) { saveName(id) }
                 }
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                MfpActionDock {
-                    MfpButton(T.commonSave, large: true) { Task { if await model.rename(workoutId: id, to: editName) { onBack() } } }
-                }
-            }
+            .mfpScrollsWithKeyboard()
+            .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { saveName(id) } }
         }
         .background(MfpColor.bgApp)
         .mfpSheet(item: openSheet) { sheet($0) }
@@ -157,6 +157,12 @@ public struct TrainingView: View {
         .overlay { Color.clear.mfpSnackbar(snackbar).padding(.bottom, snackbarBottom(wide: false)).allowsHitTesting(snackbar.current != nil) }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
         .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
+    }
+
+    private func saveName(_ id: String) -> some View {
+        MfpActionDock {
+            MfpButton(T.commonSave, large: true) { Task { if await model.rename(workoutId: id, to: editName) { onBack() } } }
+        }
     }
 
     private var deleteBinding: Binding<Bool> {

@@ -275,11 +275,13 @@ public struct WorkoutsUseCases: Sendable {
     }
 
     /// Salva alterações do treino (RF-SAU-TREINO-004, -011 a -015); sessões registradas não mudam.
-    public func updateWorkout(_ w: Workout, member: HealthMember, viewer: Viewer) async throws {
+    /// Answers the version of what was saved (DIV-2349).
+    @discardableResult
+    public func updateWorkout(_ w: Workout, member: HealthMember, viewer: Viewer) async throws -> Int? {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         guard !w.items.isEmpty else { throw WorkoutsError(.validation, Self.noExercises) }
         guard WorkoutRules.validate(name: w.name, items: w.items).isEmpty else { throw WorkoutsError(.validation) }
-        try await gateway.saveWorkout(w)
+        return try await gateway.saveWorkout(w).version
     }
 
     /// Excluir o treino tira-o do plano e mantém as sessões (RF-SAU-TREINO-005).

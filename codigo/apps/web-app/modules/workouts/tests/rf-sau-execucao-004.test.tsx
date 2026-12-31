@@ -7,6 +7,9 @@ import { click, heading, open, sessionOf } from './session-helpers.ts';
 
 afterEach(cleanup);
 
+/** What the screen reader says when the rest ends (component RestTimer, "Acessibilidade"). */
+const DONE = 'Descanso acabou: série 2 de Pullover com halter';
+
 describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
   it('[RF-SAU-EXECUCAO-004] C01 Descanso automático', async () => {
     await open('/workouts/session?state=serie');
@@ -41,6 +44,17 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     await waitFor(() => expect(fake.device.notices).toEqual(['Descanso acabou: série 2 de Pullover com halter']));
   });
 
+  it('[RF-SAU-EXECUCAO-004] C08 O fim do descanso é dito uma vez só, com o exercício dele, mesmo indo para outro', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    fake.state.household.now = NOW + 60_000;
+    const said = 'Descanso acabou: série 2 de Pullover com halter';
+    const region = await screen.findByText(said);
+    await click('Próximo exercício');
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Pullover com halter' })).toBeNull());
+    expect(region.textContent).toBe(said);
+  });
+
   it('[RF-SAU-EXECUCAO-004] C04 Treino visível fora do app (apps mobile)', async () => {
     // Live Activity and the fixed notification exist only on iOS and Android (ADR-0039, DEC-026): the web-app keeps the
     // rest inside the tab, with the same "Pular descanso" and "+15 s".
@@ -57,9 +71,32 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     const fake = await open('/workouts/session?state=descanso', { edit: (f) => (f.device.permission = 'denied') });
     await heading('Pullover com halter');
     fake.state.household.now = NOW + 60_000;
-    const done = await screen.findByText('Descanso acabou');
+    const done = await screen.findByText(DONE);
     expect(done.closest('[role=status]')?.getAttribute('aria-live')).toBe('assertive');
     expect(fake.device.notices).toEqual([]);
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C03 o fim é anunciado uma vez, numa região que já existia, e o foco fica no painel (DIV-2585)', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    const live = () => [...document.querySelectorAll('[aria-live=assertive]')];
+    const [region] = live();
+    expect(region?.textContent).toBe('');
+    screen.getByRole('button', { name: 'Mais 15 segundos' }).focus();
+    fake.state.household.now = NOW + 60_000;
+    await waitFor(() => expect(region?.textContent).toBe(DONE));
+    expect(live()).toEqual([region]);
+    expect(document.activeElement?.className).toContain('mfp-rest-timer--done');
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C03 quem está fora do painel não perde o lugar no fim do descanso (DIV-2585)', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    const history = screen.getByRole('button', { name: 'Histórico' });
+    history.focus();
+    fake.state.household.now = NOW + 60_000;
+    await screen.findByText(DONE);
+    expect(document.activeElement).toBe(history);
   });
 
   it('[RF-SAU-EXECUCAO-004] C06 Superset', async () => {
@@ -123,7 +160,7 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     await heading('Pullover com halter');
     expect(document.querySelector('.mfp-sx--still .mfp-rest-timer')).toBeTruthy();
     fake.state.household.now = NOW + 60_000;
-    const done = await screen.findByText('Descanso acabou');
+    const done = await screen.findByText(DONE);
     expect(done.closest('[role=status]')?.getAttribute('aria-live')).toBe('assertive');
   });
 

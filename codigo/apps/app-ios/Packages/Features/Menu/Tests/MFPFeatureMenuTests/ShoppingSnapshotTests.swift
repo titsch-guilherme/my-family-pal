@@ -9,7 +9,7 @@ import Testing
 /// `scripts/snapshots.sh` runs for this package.
 extension MenuSnapshotTests {
     private func shopping(_ id: String, _ w: ShoppingWorld, _ m: ShoppingModel) async throws {
-        try await Captura.gravar(id) { ShoppingView(model: m, snackbar: w.snackbar, onBack: {}, leavesWithFocus: false) }
+        try await Captura.gravar(id) { ShoppingView(model: m, snackbar: w.snackbar, onBack: {}, onViewMenu: {}, leavesWithFocus: false) }
     }
 
     @Test("[RF-ALI-COMPRAS-001] C01 [RF-ALI-COMPRAS-002] C01 compras-lista")

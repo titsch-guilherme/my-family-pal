@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -264,10 +265,35 @@ export interface DialogProps {
   readonly children?: ReactNode;
 }
 
+/**
+ * The row of actions sticks to the bottom of a dialog that scrolls: its height, which changes with the font and with the
+ * line breaks, keeps the control in focus above it. A row taller than half of the dialog leaves no room to read, so it
+ * scrolls with the text (`data-actions-flow`).
+ */
+const useStickyActions = (open: boolean, dialog: { readonly current: HTMLElement | null }) => {
+  const actions = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const [node, row] = [dialog.current, actions.current];
+    if (!open || !node || !row) return undefined;
+    const measure = () => {
+      node.style.setProperty('--mfp-dialog-actions', `${row.offsetHeight}px`);
+      node.toggleAttribute('data-actions-flow', row.offsetHeight * 2 > node.clientHeight && node.scrollHeight > node.clientHeight);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [open, dialog]);
+  return actions;
+};
+
 export function Dialog({ open, title, body, onClose, actions, alert = true, dismissible = true, danger, consequences, className, children }: DialogProps) {
   const titleId = useId();
   const bodyId = useId();
   const ref = useModal(open, onClose, dismissible);
+  const actionsRef = useStickyActions(open, ref);
   if (!open) return null;
   return portal(
     <div className="mfp-scrim" style={{ zIndex: 30, display: 'grid', placeItems: 'center' }} onClick={(e) => e.target === e.currentTarget && dismissible && onClose()}>
@@ -302,7 +328,9 @@ export function Dialog({ open, title, body, onClose, actions, alert = true, dism
           </ul>
         ) : null}
         {children}
-        <div className="mfp-dialog__actions">{actions}</div>
+        <div className="mfp-dialog__actions" ref={actionsRef}>
+          {actions}
+        </div>
       </section>
     </div>,
   );

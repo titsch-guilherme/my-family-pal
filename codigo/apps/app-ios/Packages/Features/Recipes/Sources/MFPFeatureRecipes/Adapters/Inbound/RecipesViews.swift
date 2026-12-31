@@ -49,10 +49,12 @@ struct RecipesListView: View {
     let onOpen: (String) -> Void
     let onOpenApp: (String) -> Void
     let onCreate: () -> Void
+    /// The shopping list (RF-ALI-COMPRAS-008).
+    var onList: (() -> Void)?
 
     var body: some View {
         let s = model.state.value
-        RecipesPage(title: T.recipesTitle, sectionNav: sectionNav,
+        RecipesPage(title: T.recipesTitle, onList: onList, sectionNav: sectionNav,
                     fab: s.map { $0.context.canEdit && !$0.emptyFamily && !$0.fromApp } == true ? (T.nutritionAdd, onCreate) : nil, snackbar: snackbar) {
             if case .failed = model.state {
                 RecipesLoadError { Task { await model.retry() } }

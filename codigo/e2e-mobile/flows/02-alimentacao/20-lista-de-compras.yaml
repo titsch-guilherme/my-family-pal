@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras"
+name: "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007][RF-ALI-COMPRAS-008] 20 lista de compras"
 tags:
   - 02-alimentacao
   - and
@@ -25,6 +25,7 @@ onFlowComplete:
 #   RF-ALI-COMPRAS-005 · C01, C02 e C03
 #   RF-ALI-COMPRAS-006 · C01 e C02
 #   RF-ALI-COMPRAS-007 · C01
+#   RF-ALI-COMPRAS-008 · C01, C02 e C03
 # O COMPRAS-005 C04 (duas pessoas marcando ao mesmo tempo) pede um segundo aparelho.
 
 # Pré-voo: duas contas vazias. Marina cria a família e a dependente Lia, com o convite de vínculo, e duas receitas.
@@ -143,6 +144,46 @@ onFlowComplete:
 - assertVisible:
     text: "Mover Esponja"
     below: "Mover Papel toalha"
+
+# O ícone está nas quatro seções (no Cardápio, a jornada já o usou). Pelo Diário e pelas Receitas a lista abre com o
+# queijo, e "Voltar" leva à seção de origem, e não ao Cardápio (COMPRAS-008 C01, C02 e C03).
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- tapOn: "Diário"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-02-20-icone-no-diario
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- tapOn: "Alimentos"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Receitas"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Lista de compras"
+    timeout: 20000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Mover Queijo"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Buscar receita"
+    timeout: 15000
+- tapOn: "Lista de compras"
+- extendedWaitUntil:
+    visible: "Mover Esponja"
+    timeout: 20000
 
 # Lia entra, vincula a conta, vê a mesma lista e escreve Uvas (COMPRAS-001 C02 e C04).
 - runFlow: ../../subflows/voltar.yaml

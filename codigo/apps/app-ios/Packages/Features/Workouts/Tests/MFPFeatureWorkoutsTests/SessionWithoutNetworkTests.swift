@@ -161,8 +161,9 @@ import Testing
         var s = try await w.start("w-pull1")
         s.member = nil
         s.savedBy = nil
+        s.workoutVersion = nil
         let json = try #require(String(data: JSONEncoder().encode(s), encoding: .utf8))
-        #expect(!json.contains("\"member\"") && !json.contains("savedBy"), "o formato antigo não tem os campos")
+        #expect(!json.contains("\"member\"") && !json.contains("savedBy") && !json.contains("workoutVersion"), "o formato antigo não tem os campos")
         #expect(try JSONDecoder().decode(WorkoutSession.self, from: Data(json.utf8)) == s)
     }
 
