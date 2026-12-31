@@ -51,6 +51,30 @@ export const dishKind = ({ food }: PlannedDish) => {
   };
 };
 
+/** What was picked for a meal with several foods and recipes (RN-ALI-CARDAPIO-026): `quantity` in one serving of the plate. */
+export interface PlannedItem {
+  readonly recipe: PlannedDish;
+  readonly quantity: number;
+  readonly servings: ReadonlyArray<Omit<ServingRecord, 'servings'> & { readonly quantity: number }>;
+}
+
+/** A meal of the menu. With `items`, `recipe` and `servings` are of the whole plate. */
+export interface PlannedMeal {
+  readonly date: string;
+  readonly meal: Meal;
+  readonly recipe: PlannedDish;
+  readonly servings: ReadonlyArray<ServingRecord>;
+  readonly items?: ReadonlyArray<PlannedItem>;
+}
+
+/** The item as a dish: a food's serving is the quantity that was picked. */
+export const partOfItem = ({ recipe, servings }: PlannedItem): Pick<PlannedMeal, 'recipe' | 'servings'> => ({
+  recipe,
+  servings: servings.map(({ quantity, ...s }) => ({ ...s, servings: quantity / (recipe.food?.quantity ?? 1) })),
+});
+
+const partsOf = (meal: PlannedMeal) => meal.items?.map(partOfItem) ?? [meal];
+
 /** A member's part of a planned meal. `ingredientAmounts` has the flexible ingredients that differ from the recipe, in g or mL. */
 export interface ServingRecord {
   readonly memberId: string;
@@ -69,6 +93,30 @@ export const eatenOf = (recipe: PlannedDish, serving: Pick<ServingRecord, 'servi
       return adjusted === undefined ? sum : sum + (adjusted / i.amount - serving.servings) * i.values[key];
     }, serving.servings * recipe.perServing[key]));
   return { kcal: total('kcal'), proteinG: total('proteinG'), carbsG: total('carbsG'), fatG: total('fatG') };
+};
+
+/** The member's part of a meal, all its items together; one serving of a dish that does not have him yet. */
+export const eatenInMeal = (meal: PlannedMeal, memberId: string): Macros => {
+  const eaten = partsOf(meal).map(({ recipe, servings }, i) => eatenOf(recipe, servings.find((s) => s.memberId === memberId) ?? { servings: meal.items && !recipe.food ? meal.items[i]!.quantity : 1 }));
+  const total = (key: keyof Macros) => eaten.reduce((sum, e) => sum + e[key], 0);
+  return { kcal: total('kcal'), proteinG: total('proteinG'), carbsG: total('carbsG'), fatG: total('fatG') };
+};
+
+/** An item with what each member eats of it and how much to prepare in all. */
+const itemView = (item: PlannedItem) => {
+  const { recipe, quantity, servings } = item;
+  const part = partOfItem(item);
+  return {
+    itemId: recipe.recipeId,
+    name: recipe.name,
+    quantity,
+    ...dishKind(recipe),
+    perServing: roundMacros(recipe.perServing),
+    members: servings.map((s) => ({ memberId: s.memberId, quantity: s.quantity, manual: s.manual })),
+    totalQuantity: round2(servings.reduce((sum, s) => sum + s.quantity, 0)),
+    ...(recipe.flexibleIngredients ? { flexibleIngredients: flexibleView(recipe, part.servings) } : {}),
+    ...ingredientsView(recipe),
+  };
 };
 
 /** RN-ALI-CARDAPIO-018: what each member eats of each flexible ingredient and how much to prepare in all. */
@@ -117,14 +165,29 @@ export const plannedIngredients = ({ flexibleIngredients = [], otherIngredients 
   return { ingredients: [...flexibleIngredients.map(line(true)), ...otherIngredients.map(line(false))] };
 };
 
+/** What the member has of one item of the meal, to record or leave out one by one (RF-ALI-CARDAPIO-021 C09). */
+export const plannedItem = (item: PlannedItem, memberId: string) => {
+  const { recipe } = item;
+  const serving = partOfItem(item).servings.find((s) => s.memberId === memberId) ?? { servings: recipe.food ? 1 : item.quantity };
+  return {
+    itemId: recipe.recipeId,
+    name: recipe.name,
+    ...dishKind(recipe),
+    quantity: round2(serving.servings * (recipe.food?.quantity ?? 1)),
+    kcal: round1(eatenOf(recipe, serving).kcal),
+    ...plannedIngredients(recipe, serving),
+  };
+};
+
 /** RN-ALI-CARDAPIO-020: what each member eats in each day with a meal, the daily foods included. */
 const dayTotalsOf = ({ meals, dailyTotals = {} }: MenuRecord) => {
   const totals = new Map<string, { memberId: string; date: string; values: Macros }>();
-  for (const { date, recipe, servings } of meals) {
-    for (const serving of servings) {
+  for (const planned of meals) {
+    const { date } = planned;
+    for (const serving of planned.servings) {
       const key = `${date}|${serving.memberId}`;
       const before = totals.get(key)?.values ?? dailyTotals[serving.memberId] ?? { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 };
-      const eaten = eatenOf(recipe, serving);
+      const eaten = eatenInMeal(planned, serving.memberId);
       totals.set(key, { memberId: serving.memberId, date, values: { kcal: before.kcal + eaten.kcal, proteinG: before.proteinG + eaten.proteinG, carbsG: before.carbsG + eaten.carbsG, fatG: before.fatG + eaten.fatG } });
     }
   }
@@ -137,12 +200,7 @@ export interface MenuRecord {
   readonly weekStart: string;
   readonly status: 'draft' | 'approved';
   readonly includeLateSnack: boolean;
-  readonly meals: ReadonlyArray<{
-    readonly date: string;
-    readonly meal: Meal;
-    readonly recipe: PlannedDish;
-    readonly servings: ReadonlyArray<ServingRecord>;
-  }>;
+  readonly meals: ReadonlyArray<PlannedMeal>;
   readonly dailyTotals?: Readonly<Record<string, Macros>>;
   readonly coverage: ReadonlyArray<{ readonly memberId: string; readonly date: string; readonly percent: Readonly<Record<string, number>> }>;
   readonly warnings: ReadonlyArray<string>;
@@ -191,14 +249,22 @@ export const mondayOf = (date: string): string => addDays(date, -((new Date(`${d
 /** What is left of a menu the family discarded: the week has none (RN-ALI-CARDAPIO-025), but it had one (`GetMenuSetupGuide`). */
 type DiscardedRecord = { readonly status: 'discarded' };
 
+/** The record keeps once a dish that repeats in the items of the week (ADR-0096 §5); each item says where it is in `dishes`. */
+const unpacked = (stored: MenuRecord & { readonly dishes?: ReadonlyArray<PlannedDish> }): MenuRecord => {
+  const { dishes, ...menu } = stored;
+  if (!dishes) return stored;
+  type Packed = Omit<PlannedItem, 'recipe'> & { readonly dish: number };
+  return { ...menu, meals: menu.meals.map((m) => (m.items ? { ...m, items: (m.items as unknown as ReadonlyArray<Packed>).map(({ dish, ...item }) => ({ ...item, recipe: dishes[dish]! })) } : m)) };
+};
+
 /** The menu of a week, by its Monday. */
 export const menuOfWeek = async (views: RecordMirror, familyId: string, weekStart: string): Promise<MenuRecord | undefined> => {
   const record = await views.getRecord<MenuRecord | DiscardedRecord>(familyId, 'menu', weekStart);
-  return record?.status === 'discarded' ? undefined : record;
+  return !record || record.status === 'discarded' ? undefined : unpacked(record);
 };
 
 export const listMenus = async (views: RecordMirror, familyId: string): Promise<MenuRecord[]> =>
-  (await views.listRecords<MenuRecord | DiscardedRecord>(familyId, 'menu', '')).filter((record) => record.status !== 'discarded');
+  (await views.listRecords<MenuRecord | DiscardedRecord>(familyId, 'menu', '')).filter((record) => record.status !== 'discarded').map(unpacked);
 
 /** The menu a week query asks for; `undefined` when the week has none. */
 export const findMenu = async (views: ReadModel, q: Pick<WeeklyMenuQuery, 'familyId' | 'weekStart' | 'date'>): Promise<MenuRecord | undefined> => {
@@ -227,6 +293,7 @@ export const menuView = (menu: MenuRecord, { coverage, warnings, only }: Pick<Me
     ...ingredientsView(m.recipe),
     leftoverOf: null,
     perServing: roundMacros(m.recipe.perServing),
+    ...(m.items ? { items: m.items.map(itemView) } : {}),
   })),
   dayTotals: dayTotalsOf(menu).filter((t) => !only || t.memberId === only),
   coverage,
