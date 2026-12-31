@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -73,6 +74,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -455,15 +457,30 @@ private const val SLOT_CHECK = 99
 /** Grid `44px minmax(0,1fr) minmax(0,1fr) 48px` (or `44px 2fr 48px`), 8 dp column gap, 16 dp side padding. */
 @Composable
 private fun SetGrid(modifier: Modifier, repsOnly: Boolean, slot: @Composable (Int) -> Unit) {
+    // "Série" takes 2.5 times its 12 sp: with a large font its column grows, and "Repetições" takes some of the load's.
+    val first = maxOf(44.dp, with(LocalDensity.current) { 12.sp.toDp() } * 2.55f)
     Row(modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(44.dp)) { slot(0) }
+        Box(Modifier.width(first)) { slot(0) }
         if (repsOnly) {
             Box(Modifier.weight(2f)) { slot(1) }
         } else {
             Box(Modifier.weight(1f)) { slot(1) }
-            Box(Modifier.weight(1f)) { slot(2) }
+            Box(Modifier.weight(if (first > 44.dp) 1.2f else 1f)) { slot(2) }
         }
         Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterStart) { slot(SLOT_CHECK) }
+    }
+}
+
+/** A row on the columns of [MfpSetTableHead], for a table that draws its own cells: [load] null has no such column. */
+@Composable
+fun MfpSetTableRow(modifier: Modifier = Modifier, index: @Composable () -> Unit, load: (@Composable () -> Unit)?, reps: @Composable () -> Unit, action: @Composable () -> Unit) {
+    SetGrid(modifier, repsOnly = load == null) { slot ->
+        when {
+            slot == 0 -> index()
+            slot == SLOT_CHECK -> action()
+            slot == 1 && load != null -> load()
+            else -> reps()
+        }
     }
 }
 
@@ -615,15 +632,19 @@ fun MfpRestTimer(
     skipLabel: String = skipText,
     onSkip: (() -> Unit)? = null,
     low: Boolean = false,
+    /** With [done]: the focus of the screen reader was on a control that went away ([MfpReaderFocus]). */
+    takesReaderFocus: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val bg = if (done) c.successBg else c.bgBrand
     val fg = if (done) c.successFg else c.textOnBrand
+    // With the focus, the reader says the whole panel by itself; announcing it as well would cut that short.
+    val announce = if (!done) Modifier else if (takesReaderFocus) Modifier.takesReaderFocus() else Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
     if (oneLine) {
         // kf-rest: padding 8 16, label and 24 sp time on the same baseline 12 apart, the pill with 44.
         Row(
             modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 44.dp)
-                .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+                .then(announce),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             RestLine(label, time, fg, Modifier.weight(1f))
@@ -635,7 +656,7 @@ fun MfpRestTimer(
         // The buttons come first and the text takes what is left, so no tap moves a button nor changes the height.
         Row(
             modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 48.dp)
-                .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+                .then(announce),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -651,7 +672,7 @@ fun MfpRestTimer(
             .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
             .background(bg, shape)
             .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
-            .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+            .then(announce),
         verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -673,6 +694,14 @@ fun MfpRestTimer(
             }
         }
     }
+}
+
+/** One stop for the screen reader, which goes to it when it shows. */
+@Composable
+private fun Modifier.takesReaderFocus(): Modifier {
+    val requester = remember { FocusRequester() }
+    LaunchedEffect(requester) { requester.requestFocus() }
+    return focusRequester(requester).focusable().semantics(mergeDescendants = true) {}
 }
 
 /** The label and the 24 sp time on one baseline. */
