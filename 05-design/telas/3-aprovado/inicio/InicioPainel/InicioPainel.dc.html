@@ -29,6 +29,44 @@
 /* RF-INI-PAINEL-011: o EnergySummaryCompact aprovado, sem mudança, dentro de um link para o diário */
 .pnl-energy { display: block; color: inherit; text-decoration: none; border-radius: var(--mfp-radius-2xl); }
 .pnl-energy:focus-visible { outline: 2px solid var(--mfp-focus-ring, var(--mfp-action-primary-bg)); outline-offset: 2px; }
+/* Letra de acessibilidade nos apps (DEC-2388): cada widget na linha inteira, o circular vira cartão com o anel ao lado
+   do texto, as refeições uma embaixo da outra e o vazio sem a arte. O web não usa. As fontes dobram só para simular 200%. */
+.wdg-large .mfp-widget { grid-column: 1 / -1; aspect-ratio: auto; min-height: 0; }
+.wdg-large .mfp-widget__art { display: none; }
+.wdg-large .mfp-widget--empty .mfp-widget__label, .wdg-large .mfp-widget .mfp-widget__meta { max-width: none; }
+.wdg-large .mfp-widget__title, .wdg-large .mfp-widget--circle .mfp-widget__title { font-size: 22px; -webkit-line-clamp: none; }
+.wdg-large .mfp-widget__value, .wdg-large .mfp-widget--circle .mfp-widget__value { font-size: 40px; line-height: 1.1; }
+.wdg-large .mfp-widget__label { font-size: 28px; }
+.wdg-large .mfp-widget__meta, .wdg-large .mfp-widget--circle .mfp-widget__meta { font-size: 25px; line-height: 1.3; }
+.wdg-large .mfp-widget--circle {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--mfp-space-4); row-gap: 0; justify-items: start; align-content: start;
+  max-width: none; padding: var(--mfp-space-4); text-align: start;
+  border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-surface);
+}
+.wdg-large .mfp-widget--circle.mfp-widget--empty { background: var(--mfp-bg-app); }
+.wdg-large .mfp-widget--circle.mfp-widget--done { border-color: color-mix(in srgb, var(--mfp-success-fg) 55%, transparent); }
+.wdg-large .mfp-widget--circle > * { grid-column: 2; }
+.wdg-large .mfp-widget--circle .mfp-widget__head { grid-column: 1 / -1; flex-direction: row; gap: var(--mfp-space-2); margin-bottom: var(--mfp-space-2); }
+.wdg-large .mfp-widget--circle .mfp-widget__icon { width: 28px; height: 28px; }
+.wdg-large .mfp-widget--circle .mfp-widget__check { top: var(--mfp-space-3); right: var(--mfp-space-3); }
+.wdg-large .mfp-widget--circle::before, .wdg-large .mfp-widget--circle.mfp-widget--empty::before {
+  position: static; inset: auto; z-index: 0; grid-column: 1; grid-row: 2 / span 4; align-self: center; width: 72px; height: 72px;
+  background: conic-gradient(var(--_ring-color, var(--_ring, var(--mfp-action-primary-bg))) var(--_v), var(--mfp-progress-track) 0);
+  -webkit-mask: radial-gradient(circle, transparent 27px, #000 27.5px); mask: radial-gradient(circle, transparent 27px, #000 27.5px);
+}
+.wdg-large .mfp-widget--circle.mfp-widget--empty::before { background: var(--mfp-progress-track); }
+/* Com erro o circular não tem cabeçalho: o anel começa na primeira linha, ao lado do texto. */
+.wdg-large .mfp-widget--circle:not(:has(> .mfp-widget__head))::before { grid-row: 1 / span 2; }
+.wdg-large .mfp-widget-meals { grid-auto-flow: row; }
+.wdg-large .mfp-widget-meal { font-size: 24px; }
+.wdg-large .mfp-widget-meal b { overflow: visible; white-space: normal; }
+.wdg-large .mfp-widget-list li, .wdg-large .mfp-widget-member__meta { font-size: 24px; }
+.wdg-large .mfp-widget-member__name { font-size: 25px; }
+.wdg-large .mfp-widget-week__day, .wdg-large .mfp-widget-plan__day { font-size: 22px; }
+.wdg-large .mfp-widget .mfp-badge, .wdg-large .mfp-widget .mfp-button { font-size: 24px; height: auto; }
+.wdg-large .mfp-widget__head:has(.mfp-badge) { flex-wrap: wrap; }
+.wdg-large .mfp-widget__head:has(.mfp-badge) .mfp-widget__title { flex: 1 1 0; min-width: min-content; }
+.wdg-large .mfp-widget__head .mfp-badge { margin-inline-start: 36px !important; }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
@@ -85,7 +123,7 @@
         </sc-if>
 
         <sc-if value="{{loaded}}">
-          <div class="mfp-widget-area">
+          <div class="{{areaCls}}">
           <div class="mfp-widget-grid">
 
             <!-- RF-INI-PAINEL-011: resumo do dia de quem está usando, primeiro item (EnergySummaryCompact aprovado) -->
@@ -317,6 +355,12 @@
         <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Letra</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho da letra nos apps">
+        <sc-for list="{{fonts}}" as="f"><button type="button" class="mfp-segmented__item" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
 </div>
 </x-dc>
@@ -333,7 +377,12 @@ class Component extends DCLogic {
     const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
       id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
     }));
-    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    // DEC-2388: letra de acessibilidade nos apps (?font=200); só os widgets mudam de arranjo
+    const font = st.font || q.get('font') || '100';
+    const fonts = [['100', 'Comum'], ['200', '200%']].map(([id, label]) => ({
+      id, label, pressed: String(id === font), pick: () => this.setState({ font: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme + (font === '200' ? '&font=200' : '');
     const state = st.state || q.get('state') || 'andamento';
     // Dados de exemplo canônicos: hoje é terça-feira, 8 de dezembro de 2026 (semana de 7 a 13);
     // Guilherme (administrador), Marina (adulta) e Lia (dependente); Ana foi convidada e não entrou.
@@ -556,7 +605,8 @@ class Component extends DCLogic {
       cls: 'mfp-widget mfp-widget--rect mfp-widget--alimentacao' + (isNew ? ' mfp-widget--empty' : '') };
 
     return {
-      theme, themes, size, sizes, state, tabs,
+      theme, themes, size, sizes, fonts, state, tabs,
+      areaCls: 'mfp-widget-area' + (font === '200' ? ' wdg-large' : ''),
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
       tbc: '',
