@@ -10,7 +10,9 @@ export interface GetReminderPreferencesQuery {
 /** Always of the caller: nobody sees the choices of another person. */
 export const createQueryHandlers = (preferences: PreferenceReader) => ({
   getReminderPreferences: async ({ actor: { userId }, familyId }: GetReminderPreferencesQuery) => {
-    if (!(await preferences.isMember(familyId, userId))) throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
+    const access = await preferences.access(familyId, userId);
+    if (access === 'blocked') throw new ForbiddenError('The account is blocked.', 'account-blocked');
+    if (access !== 'open') throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
     return preferences.read(userId);
   },
 });

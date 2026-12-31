@@ -4,6 +4,6 @@ import type { PushSender } from '../../../ports/delivery.ts';
 export const logPushSender: PushSender = {
   send: async ({ deviceId, platform }, notification) => {
     console.log(JSON.stringify({ level: 'INFO', message: 'local push', deviceId, platform, notification }));
-    return 'accepted';
+    return { outcome: 'accepted' };
   },
 };

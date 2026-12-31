@@ -12,6 +12,11 @@ export const CHOICES_SK = 'CHOICES';
 export const DEVICE_PREFIX = 'DEVICE#';
 export const MEMBER_PREFIX = 'MEMBER#';
 
+/** Whether an operator blocked the account, or the whole family (RN-BKO-ACAO-003). */
+export const ACCESS_SK = 'ACCESS';
+export const userAccessKey = (userId: string): Key => ({ PK: userKey(userId), SK: ACCESS_SK });
+export const familyAccessKey = (familyId: string): Key => ({ PK: familyKey(familyId), SK: ACCESS_SK });
+
 export const choicesKey = (userId: string): Key => ({ PK: userKey(userId), SK: CHOICES_SK });
 export const deviceKey = (userId: string, deviceId: string): Key => ({ PK: userKey(userId), SK: `${DEVICE_PREFIX}${deviceId}` });
 /** Whose the device is now: signing in with another account takes it from the previous one. */

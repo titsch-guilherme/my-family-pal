@@ -4,12 +4,12 @@ import type { FieldCipher } from '@mfp/service-kit/crypto';
 import { accountsOf, isTooLate, type Device, type Notification, type Reminder } from '../domain/reminder.ts';
 import type { AccountStore } from '../ports/account-store.ts';
 import type { Clock } from '../ports/clock.ts';
-import type { Delivery, DeliveryQueue, PushOutcome, PushSender } from '../ports/delivery.ts';
+import type { Delivery, DeliveryQueue, PushAnswer, PushOutcome, PushSender } from '../ports/delivery.ts';
 import type { ReminderStore } from '../ports/reminder-store.ts';
 
 export interface DeliveryDeps {
   readonly accounts: Pick<AccountStore, 'account' | 'dropRefused'>;
-  readonly reminders: Pick<ReminderStore, 'members' | 'reminder' | 'claim' | 'release'>;
+  readonly reminders: Pick<ReminderStore, 'members' | 'isBlocked' | 'reminder' | 'claim' | 'release'>;
   /** Only this service reads what the planner encrypted (RNF-PRIV-019). */
   readonly cipher: Pick<FieldCipher, 'decrypt'>;
   /** Without one, as in an environment that still has no Firebase, nothing goes out. */
@@ -17,7 +17,7 @@ export interface DeliveryDeps {
   readonly queue: DeliveryQueue;
   readonly clock: Clock;
   /** Result of each device and seconds since the time of the reminder (RNF-DISP-010). */
-  readonly measure: (outcome: PushOutcome, seconds: number) => void;
+  readonly measure: (answer: PushAnswer, seconds: number) => void;
 }
 
 export type DeliveryOutcome = 'sent' | 'nobody' | 'early' | 'stale' | 'late' | 'retrying' | 'no-push';
@@ -38,10 +38,12 @@ export class DeliveryError extends Error {
 
 export const createDelivery = ({ accounts, reminders, cipher, push, queue, clock, measure }: DeliveryDeps) => {
   const recipientsOf = async (reminder: Reminder) => {
-    const users = accountsOf(await reminders.members(reminder.familyId), reminder.recipientMemberIds);
+    const [members, familyBlocked] = await Promise.all([reminders.members(reminder.familyId), reminders.isBlocked(reminder.familyId)]);
+    if (familyBlocked) return [];
+    const users = accountsOf(members, reminder.recipientMemberIds);
     const found = await Promise.all(users.map(async (userId) => ({ userId, ...(await accounts.account(userId)) })));
     return found
-      .filter(({ choices }) => (reminder.category === 'chore' ? choices.chores : choices.events))
+      .filter(({ blocked, choices }) => !blocked && (reminder.category === 'chore' ? choices.chores : choices.events))
       .flatMap(({ userId, choices, devices }) => devices.map((device) => ({ userId, device, hidden: choices.hideDetails })));
   };
 
@@ -63,9 +65,10 @@ export const createDelivery = ({ accounts, reminders, cipher, push, queue, clock
     const sendTo = async ({ userId, device, hidden }: { userId: string; device: Device; hidden: boolean }): Promise<PushOutcome | 'taken'> => {
       if (!(await reminders.claim(reminder, device.deviceId))) return 'taken';
       const { category, target, itemAt } = reminder;
-      const notification: Notification = { familyId, reminderId, category, target, details: hidden ? null : { title, itemAt } };
-      const outcome = await push.send(device, notification).catch((): PushOutcome => 'failed');
-      measure(outcome, (clock.now().getTime() - Date.parse(fireAt)) / 1000);
+      const notification: Notification = { familyId, reminderId, fireAt, category, target, details: hidden ? null : { title, itemAt } };
+      const answer = await push.send(device, notification).catch((error: unknown): PushAnswer => ({ outcome: 'failed', code: error instanceof Error ? error.name : 'unknown' }));
+      const { outcome } = answer;
+      measure(answer, (clock.now().getTime() - Date.parse(fireAt)) / 1000);
       if (outcome === 'refused') await accounts.dropRefused(userId, device);
       if (outcome === 'busy' || outcome === 'failed') await reminders.release(reminder, device.deviceId);
       return outcome;

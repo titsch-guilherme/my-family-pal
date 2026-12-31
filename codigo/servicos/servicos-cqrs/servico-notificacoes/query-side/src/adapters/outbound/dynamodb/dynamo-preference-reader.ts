@@ -1,4 +1,4 @@
-import { CHOICES_SK, DEFAULT_CHOICES, DEVICE_PREFIX, familyKey, MEMBER_PREFIX, userKey, type DeviceSummary, type ReminderChoices } from '@mfp/servico-notificacoes-shared';
+import { ACCESS_SK, CHOICES_SK, DEFAULT_CHOICES, DEVICE_PREFIX, familyKey, MEMBER_PREFIX, userKey, type DeviceSummary, type ReminderChoices } from '@mfp/servico-notificacoes-shared';
 import { readAll, type DocumentClientLike } from '@mfp/servico-notificacoes-shared/dynamodb';
 import type { PreferenceReader } from '../../../ports/preference-reader.ts';
 
@@ -24,8 +24,12 @@ export class DynamoPreferenceReader implements PreferenceReader {
     return { chores, events, hideDetails, devices: devices.map(({ deviceId, platform }) => ({ deviceId, platform })) };
   }
 
-  async isMember(familyId: string, userId: string): Promise<boolean> {
-    const members = await readAll<{ readonly userId: string | null; readonly active: boolean }>(this.#client, this.#table, familyKey(familyId), MEMBER_PREFIX, ['userId', 'active']);
-    return members.some((m) => m.active && m.userId === userId);
+  async access(familyId: string, userId: string): Promise<'open' | 'blocked' | 'not-a-member'> {
+    const [members, ...blocks] = await Promise.all([
+      readAll<{ readonly userId: string | null; readonly active: boolean }>(this.#client, this.#table, familyKey(familyId), MEMBER_PREFIX, ['userId', 'active']),
+      ...[familyKey(familyId), userKey(userId)].map((key) => readAll<{ readonly blocked: boolean }>(this.#client, this.#table, key, ACCESS_SK, ['blocked'])),
+    ]);
+    if (!members.some((m) => m.active && m.userId === userId)) return 'not-a-member';
+    return blocks.flat().some(({ blocked }) => blocked) ? 'blocked' : 'open';
   }
 }

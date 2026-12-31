@@ -9,7 +9,7 @@ import type { Device, Notification } from '../src/domain/reminder.ts';
 import { buildApp } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { createLocalContainer } from '../src/main/local.ts';
-import type { Delivery, PushOutcome } from '../src/ports/delivery.ts';
+import type { Delivery, PushAnswer, PushOutcome } from '../src/ports/delivery.ts';
 
 export { InMemoryIdempotencyStore };
 export const FAMILY = 'FAMILY-1';
@@ -43,15 +43,15 @@ export const setup = async () => {
   /** What FCM answers to each token; `accepted` when nothing is said. */
   const answers = new Map<string, PushOutcome[]>();
   const push = {
-    send: async (device: Device, notification: Notification): Promise<PushOutcome> => {
+    send: async (device: Device, notification: Notification): Promise<PushAnswer> => {
       const outcome = answers.get(device.pushToken)?.shift() ?? 'accepted';
       if (outcome === 'accepted') sent.push({ device, notification });
-      return outcome;
+      return { outcome };
     },
   };
   const intake = createIntake({ accounts, reminders, schedules, clock });
   const queue = { send: async (delivery: Delivery, delay: number) => void queued.push({ delivery, dueAt: now.getTime() + delay * 1000 }) };
-  const deliver = createDelivery({ accounts, reminders, cipher, push, queue, clock, measure: (outcome, seconds) => void measured.push({ outcome, seconds }) });
+  const deliver = createDelivery({ accounts, reminders, cipher, push, queue, clock, measure: ({ outcome }, seconds) => void measured.push({ outcome, seconds }) });
 
   const tell = (type: string, data: object, more: Partial<CloudEvent> = {}) =>
     intake({ specversion: '1.0', id: next(), source: 'test', type: `mfp.${type}.v1`, time: now.toISOString(), familyid: FAMILY, data, ...more } as CloudEvent);

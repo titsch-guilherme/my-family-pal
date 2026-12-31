@@ -25,6 +25,13 @@ export interface DeliveryQueue {
 /** `refused`: the token is no longer good. `busy`: they asked for at least a minute. `failed`: try again soon. */
 export type PushOutcome = 'accepted' | 'refused' | 'busy' | 'failed';
 
+/** `status` and `code` say why it was not accepted, for the log; never the token or what FCM answered. */
+export interface PushAnswer {
+  readonly outcome: PushOutcome;
+  readonly status?: number;
+  readonly code?: string;
+}
+
 export interface PushSender {
-  send(device: Device, notification: Notification): Promise<PushOutcome>;
+  send(device: Device, notification: Notification): Promise<PushAnswer>;
 }

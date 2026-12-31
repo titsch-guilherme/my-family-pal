@@ -8,6 +8,8 @@ export interface Account {
   /** 0 while the person never chose. */
   readonly version: number;
   readonly devices: ReadonlyArray<Device>;
+  /** By an operator: no reminder goes out and nothing here answers. */
+  readonly blocked: boolean;
 }
 
 export interface EventMetadata {
@@ -43,6 +45,10 @@ export interface AccountStore {
   unregister(userId: string, deviceId: string): Promise<void>;
   /** Takes out a device whose token was refused, unless it has another token by now. */
   dropRefused(userId: string, device: Device): Promise<void>;
+  /** The sessions of the account ended at `at`: its devices leave, except one that registered again since. The choices stay. */
+  endSessions(userId: string, at: string): Promise<void>;
+  /** `order` grows with the events of the account: an older one changes nothing. */
+  setBlocked(userId: string, blocked: boolean, order: string): Promise<void>;
   /** Everything about an account that was deleted. */
   erase(userId: string): Promise<void>;
 }

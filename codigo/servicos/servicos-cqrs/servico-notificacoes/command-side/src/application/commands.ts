@@ -15,7 +15,7 @@ export interface CommandEnvelope {
 
 export interface CommandDeps {
   readonly accounts: AccountStore;
-  readonly reminders: Pick<ReminderStore, 'members'>;
+  readonly reminders: Pick<ReminderStore, 'members' | 'isBlocked'>;
   readonly clock: Clock;
   readonly ids: IdGenerator;
 }
@@ -29,8 +29,9 @@ const MAX_ATTEMPTS = 3;
 export const createCommandHandlers = ({ accounts, reminders, clock, ids }: CommandDeps) => {
   /** By the members this service knows, and not only by the claims, which may be older than somebody leaving. */
   const assertMember = async ({ userId }: Actor, familyId: string): Promise<void> => {
-    const members = await reminders.members(familyId);
+    const [members, account, familyBlocked] = await Promise.all([reminders.members(familyId), accounts.account(userId), reminders.isBlocked(familyId)]);
     if (!members.some((m) => m.active && m.userId === userId)) throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
+    if (account.blocked || familyBlocked) throw new ForbiddenError('The account is blocked.', 'account-blocked');
   };
 
   const retrying = async (run: () => Promise<CommandOutput>): Promise<CommandOutput> => {
@@ -69,10 +70,12 @@ export const createCommandHandlers = ({ accounts, reminders, clock, ids }: Comma
       });
     },
 
-    /** On leaving the account: also for who is no longer in the family. */
+    /** On leaving the account: also for who is no longer in the family, or is blocked. */
     unregisterDevice: async ({ actor }: CommandEnvelope, { deviceId }: { readonly familyId: string; readonly deviceId: string }): Promise<CommandOutput> => {
-      await accounts.unregister(actor.userId, deviceId);
-      return { aggregateId: deviceId };
+      return retrying(async () => {
+        await accounts.unregister(actor.userId, deviceId);
+        return { aggregateId: deviceId };
+      });
     },
 
     updateReminderPreferences: async ({ actor, idempotency }: CommandEnvelope, { familyId, ...changes }: UpdateReminderPreferences): Promise<CommandOutput> => {
