@@ -20,7 +20,7 @@ class RfIaConversa010ReaderTest : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-IA-CONVERSA-010) without the camera, the code typed goes back too, and giving up gives nothing`() {
+    fun `(RF-IA-CONVERSA-010) C03 No web-app sem câmera - on a device without it, the code typed goes back too, and giving up gives nothing`() {
         s.world.reader.access = CameraAccess.Denied
         s.barcode(givesCode = true)
         s.click("Buscar pelo nome")

@@ -402,6 +402,15 @@ class WorkoutModeTest {
     }
 
     @Test
+    fun `(RF-IA-TREINO-008) C04 No web-app - what stops there without a connection goes on here, on the device`() {
+        val app = training(online = false)
+        app.hasButton("Registrar série")
+        app.tap("Registrar série")
+        assertEquals(listOf("log"), workout.done)
+        app.sees("Depois: série 3 · 30 kg × 10")
+    }
+
+    @Test
     fun `(RF-IA-TREINO-008) C02 Reabrir o app - o que a conversa já fez não se repete`() {
         val app = app(PrototypeConversations.byState.getValue("treino-serie-voz"))
         assertEquals(emptyList(), workout.done)
