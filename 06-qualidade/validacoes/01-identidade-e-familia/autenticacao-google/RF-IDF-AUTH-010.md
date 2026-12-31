@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-010
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IDF-AUTH-010 Excluir conta (item "Excluir conta" no perfil)
@@ -56,7 +56,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Itens no perfil | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Itens no perfil | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C01 Itens no perfil | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E21 | passou |
-| C01 Itens no perfil | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C01 Itens no perfil | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E25 | passou |
 | C02 Excluir conta | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C02 Excluir conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 Excluir conta | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
@@ -66,20 +66,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C02 Excluir conta | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C02 Excluir conta | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E21 | passou |
-| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Excluir conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E25 | passou |
+| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E25 | passou |
+| C02 Excluir conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E25 | passou |
 | C02 Excluir conta | ios | unidade (AppSession sobre uma sessão gravadora) | `codigo/apps/app-ios/MyFamilyPalMockTests/AppSessionTests.swift` | Local (xcodebuild test, simulador iPhone) | E19 | passou |
-| C02 Excluir conta | ios | unidade (CognitoSessionProvider, com o /oauth2/token simulado) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Excluir conta | ios | unidade (CognitoSessionProvider, com o /oauth2/token simulado) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E25 | passou |
 | C03 Único administrador ou único adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C03 Único administrador ou único adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Único administrador ou único adulto ativo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C03 Único administrador ou único adulto ativo | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/01-primeiro-acesso.yaml` | dev | E21 | passou |
-| C03 Único administrador ou único adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C03 Único administrador ou único adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E25 | passou |
 | C04 Dependente com conta vinculada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C04 Dependente com conta vinculada | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 Dependente com conta vinculada | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E20 | passou |
-| C04 Dependente com conta vinculada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C04 Dependente com conta vinculada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E25 | passou |
 | C05 Conta com senha | id-fam | unitário (Vitest, comandos do serviço em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
 | C05 Conta com senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
 | C05 Conta com senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
@@ -152,6 +152,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E22 | 2026-12-26 | `be7ea902a` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#916 (sobre o titsch-guilherme/my-family-pal#913), antes da revisão; o perfil diz que a conta não foi excluída, e não que faltou rede (C08); conta 50 e família 256, sem falha. Falta a captura `excluir-conta-recusada` no simulador |
 | E23 | 2026-12-26 | `eca13f8d4` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#916, com a correção da revisão: a recusa do Google, também o "Cancelar" da tela dele, mostra o aviso; sem rede fica o texto de conexão; fechar o navegador não avisa. Core 153, conta 50 e família 256, sem falha. Falta a captura `excluir-conta-recusada` no simulador |
 | E24 | 2026-12-28 | `178650638` | Local (swift test e simulador, macOS); jornadas em dev | passou | PR titsch-guilherme/my-family-pal#916; família 260 e capturas do 01 43 em `178650638`, conta 54 e Core 177 em `9b5d57a46`, sem falha. Captura nova `excluir-conta-recusada`, 98,6% e 98,7%; `excluir-conta` e `perfil-proprio` refeitas, todas acima de 96%. Jornadas `01/01-primeiro-acesso` (`286aa7f4c`) e `01/03-convites-com-aceite-pelo-web` (`636f673f4`) no iPhone |
+| E25 | 2026-12-31 | `339b12f8cc` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1101; o conteúdo do diálogo é obrigatório, e "Excluir conta" sem família volta a listar o que se perde (DIV-2600); Core 207, conta 57 e família 267, sem falha |
 
 ## 3. RNF verificados junto
 
