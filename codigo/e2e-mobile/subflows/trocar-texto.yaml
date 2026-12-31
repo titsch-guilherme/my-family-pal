@@ -3,20 +3,21 @@ name: trocar o texto do campo de um diálogo
 ---
 # ATUAL: texto que está no campo (um campo preenchido é achado pelo valor, não pelo rótulo). NOVO: texto que fica.
 # O teclado fica aberto: o diálogo sobe acima dele, e fechar o teclado no Android (voltar) fecharia o diálogo.
-# A tela por trás do diálogo pode continuar na árvore com o mesmo texto: aí o campo é o que fica abaixo do rótulo "Nome".
-# No iPhone o rótulo não é um elemento da árvore (o campo já o fala). Quando só o diálogo está nela, não há "Nome", e o
-# texto é o do campo.
+# A tela por trás do diálogo pode continuar na árvore e ter o mesmo texto: no Android, o campo é o que fica abaixo do rótulo.
 - runFlow:
     when:
-      visible: "Nome"
+      platform: Android
     commands:
       - tapOn:
           text: ${ATUAL}
           below: "Nome"
+# No iPhone o rótulo e o valor são um elemento só, e nada fica abaixo de "Nome": a referência é o título do diálogo.
 - runFlow:
     when:
-      notVisible: "Nome"
+      platform: iOS
     commands:
-      - tapOn: ${ATUAL}
+      - tapOn:
+          text: ${ATUAL}
+          below: "Corrigir nome|Editar nome|Renomear a família"
 - eraseText: 80
 - inputText: ${NOVO}
