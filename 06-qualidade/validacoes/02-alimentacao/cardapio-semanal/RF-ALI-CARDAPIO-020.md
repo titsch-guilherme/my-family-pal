@@ -109,7 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-28 | `f13ecd74c14bee80312d0f363cf9312efc1b8e5c` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1011: suíte do módulo 02 inteira no Android, 4.216 testes sem falha; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-30 | `9215b126ca` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E5 | 2026-12-30 | `c1dd06ffe3` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/34 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E6 | 2026-12-31 | `dbb7f19b2` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E6 | 2026-12-31 | `11d447f52` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 

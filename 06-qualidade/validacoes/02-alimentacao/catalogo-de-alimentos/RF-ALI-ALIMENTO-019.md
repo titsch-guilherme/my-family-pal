@@ -119,7 +119,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-28 | `568a69ec92` | Local (Vitest, nuvem) | passou | revisão do PR titsch-guilherme/my-family-pal#976, com os contratos do PR 983: `servico-alimentacao` com 497 testes no command-side e 361 no query-side; módulo `menu` do web-app 197 de 197 |
 | E24 | 2026-12-28 | `568a69ec92` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#976, com a main do PR 983 (até 60 avisos e `empty-meal` nos contratos): suíte do módulo 02 inteira no Android, 3.911 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E25 | 2026-12-28 | `3c0307b525` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; o alimento aberto pelo cardápio vem no idioma do app (DIV-2135); pacotes `Foods` 281 de 281 e `Menu` 123 de 123 do app-ios |
-| E26 | 2026-12-31 | `dbb7f19b2` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E26 | 2026-12-31 | `11d447f52` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 

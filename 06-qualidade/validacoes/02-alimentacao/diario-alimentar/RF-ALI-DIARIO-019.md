@@ -140,7 +140,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; tela e fluxo com o aviso único de restrição, que não muda o ajuste dos ingredientes (DIV-2472); suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E6 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; suíte `foods` do web-app 356 de 356, que inclui `rf-ali-diario-019`, com o aviso único de restrição (DIV-2472) |
 | E7 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103; suíte do serviço de alimentação, 505 de 505 na escrita, com `rf-ali-diario-019`; o contrato só ganhou campos opcionais de calorias rápidas |
-| E8 | 2026-12-31 | `dbb7f19b2` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E8 | 2026-12-31 | `11d447f52` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 

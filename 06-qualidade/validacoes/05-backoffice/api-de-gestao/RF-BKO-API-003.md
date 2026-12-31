@@ -68,7 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `9382f11b6` | dev | passou | PR da prova em dev da API de gestão. Com operador e família de teste, apagados no fim: as mesmas chamadas da E3, agora com o PR 611; repetir a troca responde que a receita fica como está |
 | E5 | 2026-12-25 | `50390f1d3` | Local (Vitest) | passou | PR da prova em dev da API de gestão: contratos do cardápio mudados na main; command-side 399 e query-side 326; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E6 | 2026-12-25 | `3c58b105b` | Local (Vitest) | passou | PR da troca com o aviso de alimento não marcado para a refeição: um teste novo no C02; command-side 415 e query-side 334; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E7 | 2026-12-31 | `dbb7f19b2` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E7 | 2026-12-31 | `11d447f52` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 
