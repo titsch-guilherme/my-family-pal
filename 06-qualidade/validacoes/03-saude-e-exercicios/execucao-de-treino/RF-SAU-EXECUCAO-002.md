@@ -175,8 +175,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E43 | 2026-12-28 | `d61ca9f072` | Local (swift test, macOS e simulador) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); o círculo inteiro do "✓" recebe o toque (DIV-2391); app-ios: Workouts 612: a primeira de quatro rodadas teve uma falha de `RfSauExecucao013Tests` (DIV-2444), e as outras três passaram inteiras; no simulador, 138 testes de tela do 03 |
 | E44 | 2026-12-28 | `fdeefaf190` | Dev (Maestro, simulador de iPhone) | passou | [PR 977](https://github.com/titsch-guilherme/my-family-pal/pull/977); jornadas 03/07, 48, 53 e 54 contra dev, no lote que junta os PRs 916, 977, 979 e 987 (`lote/ios-977-979`) |
 | E45 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
-| E46 | 2026-12-31 | `ba10a8394a` | Local (swift test, macOS e Xcode, simulador de iPhone 18 Pro) | passou | PR_DESTA_BRANCH; Workouts 637, Core 207 e 64 no simulador, capturas do 03 138, sem falha. Para onde vai o leitor de tela ao fechar o teclado (DIV-2414); não ouvido num iPhone de verdade |
-| E47 | 2026-12-31 | `ba10a8394a` | Dev (Maestro, simulador de iPhone 18 Pro) | passou | PR_DESTA_BRANCH; jornadas 03/07, 48, 53 e 54 contra dev, de primeira |
+| E46 | 2026-12-31 | `ba10a8394a` | Local (swift test, macOS e Xcode, simulador de iPhone 18 Pro) | passou | [PR 1097](https://github.com/titsch-guilherme/my-family-pal/pull/1097); Workouts 637, Core 207 e 64 no simulador, capturas do 03 138, sem falha. Para onde vai o leitor de tela ao fechar o teclado (DIV-2414); não ouvido num iPhone de verdade |
+| E47 | 2026-12-31 | `ba10a8394a` | Dev (Maestro, simulador de iPhone 18 Pro) | passou | [PR 1097](https://github.com/titsch-guilherme/my-family-pal/pull/1097); jornadas 03/07, 48, 53 e 54 contra dev, de primeira |
 
 ## 3. RNF verificados junto
 
