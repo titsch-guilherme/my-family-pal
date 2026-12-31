@@ -62,7 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Tocar no lembrete | notif | — | N/A — abrir o item é do app; o serviço só leva o destino do toque | — | — | — |
 | C02 Item que não existe mais | notif | — | N/A — abrir o item é do app; o serviço só leva o destino do toque | — | — | — |
-| C03 Esconder detalhes | notif | unitário | `codigo/servicos/servicos-cqrs/servico-notificacoes/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Esconder detalhes | notif | unitário | `codigo/servicos/servicos-cqrs/servico-notificacoes/command-side/tests/rf-tar-lembrete.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `4159daf57` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1111; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `a53470493` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1111, depois da revisão; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -2,10 +2,10 @@
 id: VAL-RF-BKO-ACAO-003
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario]
-afeta: [servico-identidade-familia, web-admin-app]
+afeta: [servico-identidade-familia, web-admin-app, servico-notificacoes]
 rf: RF-BKO-ACAO-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-BKO-ACAO-003 Encerrar as sessões do usuário
@@ -48,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Encerrar sessões | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-003.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Encerrar sessões | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Sem desfazer | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-003.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Encerrar sessões | notif | unitário | `codigo/servicos/servicos-cqrs/servico-notificacoes/command-side/tests/delivery.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -56,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `650bf703a` | Local (Vitest) | passou | PR do serviço de bloqueio e sessões; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-31 | `a53470493` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1111; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

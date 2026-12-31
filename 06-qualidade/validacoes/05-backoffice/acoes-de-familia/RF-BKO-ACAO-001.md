@@ -2,10 +2,10 @@
 id: VAL-RF-BKO-ACAO-001
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario]
-afeta: [servico-identidade-familia, web-admin-app]
+afeta: [servico-identidade-familia, web-admin-app, servico-notificacoes]
 rf: RF-BKO-ACAO-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-BKO-ACAO-001 Bloquear e desbloquear usuário
@@ -64,6 +64,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 O que a usuária vê | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
 | C02 O que a usuária vê | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E2 | passou |
 | C02 O que a usuária vê | agente | unitário | `codigo/servicos/api-agente/tests/rf-bko-acao.test.ts` | Local (Vitest) | E3 | passou |
+| C02 O que a usuária vê | notif | unitário | `codigo/servicos/servicos-cqrs/servico-notificacoes/command-side/tests/delivery.test.ts` | Local (Vitest) | E4 | passou |
+| C02 O que a usuária vê | notif | unitário | `codigo/servicos/servicos-cqrs/servico-notificacoes/query-side/tests/http.test.ts` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -74,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `650bf703a` | Local (Vitest) | passou | PR do serviço de bloqueio e sessões; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `b3ff11c2` | Local (Vitest) | passou | PR da recusa na alimentação, na saúde e nas tarefas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-25 | `6dcc9b3f` | Local (Vitest) | passou | PR da recusa no histórico do assistente; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E4 | 2026-12-31 | `a53470493` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1111; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
