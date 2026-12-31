@@ -101,9 +101,10 @@ struct LargeTextLayoutTests {
 
     @Test func aBadgeThatWouldBreakAWordGoesBelowToo() {
         // The badge leaves more than half of the line, but not the whole word.
-        let size = DynamicTypeSize.accessibility2, meta = "compartilhamento"
-        let added = height(item(meta: meta, badge: "Falhou"), size) - height(item(meta: meta), size)
-        #expect(abs(added - (6 + height(MfpBadge("Falhou").fixedSize(), width: 1000, size))) <= 1)
+        let size = DynamicTypeSize.accessibility2, badge = "Falhou"
+        func added(_ meta: String) -> CGFloat { height(item(meta: meta, badge: badge), width: 300, size) - height(item(meta: meta), width: 300, size) }
+        #expect(added("Conta") == 0)
+        #expect(abs(added("responsabilidades") - (6 + height(MfpBadge(badge).fixedSize(), width: 1000, size))) <= 1)
     }
 
     /// The end of a row of "Personalizar navegação": several controls, each of them still drawn.

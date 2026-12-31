@@ -14,6 +14,6 @@ atualizado: 2026-12-31
 - **Botões dos passos do guia:** acima de 200%, "Adicionar", "Conversar" e "Registrar" quebravam no meio da palavra. Com letra de acessibilidade, vão para baixo do texto do passo.
 - **Visto no simulador:** o Início em 200% e um tamanho acima, com o painel cheio e com o guia (família nova e Saúde), na largura do iPhone 18 Pro.
 - **Rodado:** no simulador, Core 57 testes; no Mac, Core 206, Início 153, Cardápio 198 e Alimentos 321 (este antes do ajuste dos botões, que não o toca).
-- **Item de lista (`DIV-2640`):** no `MfpListItem`, com a letra acima da padrão, o nome quebra em vez de ser cortado, e o selo desce quando aperta o texto. É o mesmo conserto do Android (`DIV-2620`). Escrito com testes, ainda sem compilar.
+- **Item de lista (`DIV-2640`):** no `MfpListItem`, com a letra acima da padrão, o nome quebra em vez de ser cortado, e o selo desce quando aperta o texto. É o mesmo conserto do Android (`DIV-2620`). Visto em 200% no simulador do iPhone 18 Pro Max: em Família, "Dependente" desce, e "Ativo" e "Pendente" cabem ao lado; em "Personalizar navegação", os três controles de Alimentação descem juntos, e descer e arrastar funcionam. Rodado: Core 62 testes no simulador; no Mac, Família 267, Início 153, Cardápio 198, Alimentos 321, Receitas 73 e Treinos 632.
 - **Para a próxima rodada do 07 (`DIV-2393`):** abas do guia, títulos e círculos que ainda cortam texto em 200%; consertar muda o desenho.
-- **Falta:** as capturas do 07 e das telas do 02 que usam o resumo de energia.
+- **Falta:** os testes de Objetivos e Conta depois do item de lista, e as capturas do 07 e das telas do 02 que usam o resumo de energia.
