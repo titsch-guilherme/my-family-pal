@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-005][RF-INI-RESUMO-006][RF-INI-PAINEL-001][RF-INI-PAINEL-003][RF-INI-PAINEL-004][RF-INI-PAINEL-005][RF-INI-PAINEL-009][RF-INI-PAINEL-012][RF-INI-PASSOS-003][RF-INI-PASSOS-004][RF-INI-ATALHO-001][RF-INI-ATALHO-002][RF-INI-ATALHO-003] 01 início do adulto"
+name: "[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-006][RF-INI-PAINEL-001][RF-INI-PAINEL-003][RF-INI-PAINEL-004][RF-INI-PAINEL-005][RF-INI-PAINEL-009][RF-INI-PAINEL-012][RF-INI-PASSOS-003][RF-INI-PASSOS-004][RF-INI-ATALHO-001][RF-INI-ATALHO-002][RF-INI-ATALHO-003] 01 início do adulto"
 tags:
   - 07-inicio
   - and
@@ -14,7 +14,6 @@ onFlowComplete:
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-INI-RESUMO-001 · C07 Data por extenso no idioma do app; C08 Avatar leva ao próprio perfil
 #   RF-INI-RESUMO-002 · C01 Cardápio da semana em rascunho; C06 Nada pendente
-#   RF-INI-RESUMO-005 · C01 Abrir o assistente pelo Início (só Android, que tem o Assistente em dev: DEC-2671)
 #   RF-INI-RESUMO-006 · C01 Módulos futuros não aparecem
 #   RF-INI-PAINEL-001 · C04 Widget leva ao módulo dono
 #   RF-INI-PAINEL-003 · C01 Próxima refeição em destaque; C03 Semana sem cardápio
@@ -27,8 +26,8 @@ onFlowComplete:
 #   RF-INI-ATALHO-001 · C01 Atalho abre o destino; C02 Atalho para uma seção; C03 Sem atalhos
 #   RF-INI-ATALHO-002 · C01 Escolher atalhos; C02 Limite de atalhos
 #   RF-INI-ATALHO-003 · C02 Cinco destinos ou menos; C03 Restaurar padrão
-# Fora desta lista: no iPhone, o passo e a entrada do assistente (não lançado no app de dev). Cada widget é um botão com
-# uma frase só: título, estado e ação.
+# Fora desta lista: o passo e a entrada do assistente (não lançado no app de dev). Cada widget é um botão
+# com uma frase só: título, estado e ação.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -115,29 +114,6 @@ onFlowComplete:
 - waitForAnimationToEnd
 - assertNotVisible: "Atalhos"
 - assertNotVisible: ".*(Calendário|Tarefas).*"
-
-# No Android a entrada do Assistente fecha o Início: abre a conversa com o foco no campo, sem enviar nada (RESUMO-005 C01).
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - scrollUntilVisible:
-          element: "Peça algo ao assistente…"
-          direction: DOWN
-      - tapOn: "Peça algo ao assistente…"
-      - extendedWaitUntil:
-          visible: "Como posso ajudar hoje\\?"
-          timeout: 20000
-      - inputText: "oi"
-      - assertVisible:
-          text: "oi"
-      - assertVisible: "Enviar"
-      - eraseText: 2
-      - hideKeyboard
-      - tapOn: "Início"
-      - extendedWaitUntil:
-          visible: "Seu perfil"
-          timeout: 20000
 
 # O widget Semana de treinos abre Treinos, em Saúde.
 - scrollUntilVisible:
