@@ -186,9 +186,9 @@ class RfAliRestricao004Test : MenuScreenTest() {
         s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
         s.click("Trocar a receita")
         s.clickLast("Frango ao curry com arroz")
-        s.exists("Vegetariana.", substring = true)
+        s.exists("Não combina com a dieta vegetariana de Marina.", substring = true)
         s.exists("Leite.", substring = true)
-        s.absent("de Marina", substring = true)
+        s.exists("Não foi possível ler as restrições de Guilherme e Lia.", substring = true)
     }
 
     @Test
@@ -202,7 +202,8 @@ class RfAliRestricao004Test : MenuScreenTest() {
     fun `(RF-ALI-RESTRICAO-004) C04 a restrição que não pôde ser lida nem de novo pergunta pelo que a lista de agora diz (DIV-2582)`() {
         val s = swappingAfterFailure(again = true)
         s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Leite. Não foi possível ler as restrições de Guilherme.", substring = true)
+        s.exists("Leite.", substring = true)
+        s.exists("Não foi possível ler as restrições de Guilherme.", substring = true)
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
     }
 
