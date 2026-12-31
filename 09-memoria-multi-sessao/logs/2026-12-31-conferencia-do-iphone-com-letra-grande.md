@@ -37,3 +37,4 @@ Falta conferir:
 
 - O desenho aprovado já resolve as abas do guia (README do SegmentedControl) e o título do widget quadrado (README do Widget): conserto escrito em `MfpSegmentedControl` e `MfpWidgetHead`, com testes (suíte do simulador: 66 passaram, 0 falharam).
 - Para o Guilherme decidir na rodada do 07: refeições de "Cardápio de hoje", a arte do canto e os círculos.
+- A decisão é uma pergunta só, `INI-P-27` (`PQ-2380`), que junta os três casos do iPhone e os anéis do Android (`DIV-2635`). O componente Widget continua aprovado e só muda se a sugestão for aceita.
