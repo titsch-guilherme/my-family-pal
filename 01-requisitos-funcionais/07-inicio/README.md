@@ -4,7 +4,7 @@ status: aprovado
 aprovado_em: 2026-12-20   # revisão r10 (INI-01, INI-02); antes aprovado em 2026-12-10, r02
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 00-visao/personas-e-jornadas, 01-requisitos-funcionais/00-compartilhado]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-31
 ---
 
 # 07-inicio
@@ -101,3 +101,4 @@ O Início mostra dados de saúde (próximo treino) e de dependentes quando o mem
 | INI-P-24 | Dia completo e Sequência dependem de Alimentação e de Saúde. O que mostram quando uma falha ou está escondida? (PQ-432) | Se uma falha, mostram erro com "Tentar de novo", nunca zero; com Saúde escondida no ambiente, contam só o diário (decidido em 2026-12-23, INI-P-24) | `RF-INI-PAINEL-007`, `-008`, `RN-INI-PAINEL-008`, `-009`, `-011`; PQ-432 |
 | INI-P-25 | O que acontece com os requisitos do Início atual que o painel contradiz (`RF-INI-PASSOS-001` e `-002`, `RF-INI-RESUMO-003`, `-004` e `-008`)? (PQ-433) | Valem até o painel entrar em cada plataforma e ficam obsoletos nela a partir daí; as janelas de refeição de `RN-INI-RESUMO-003` continuam valendo dentro do painel (decidido em 2026-12-23, INI-P-25) | `RF-INI-PASSOS-001`, `-002`, `RF-INI-RESUMO-003`, `-004`, `-008`; PQ-433 |
 | INI-P-26 | A tela de exemplo mostrava "4 de 9 receitas", mas o guia do cardápio pede 2 + 3 + 2. Qual é o total? (PQ-434) | 7, a soma dos mínimos do guia do cardápio: "4 de 7 receitas" (decidido em 2026-12-23, INI-P-26) | `RF-INI-PASSOS-004`, `RN-INI-PASSOS-005`; PQ-434 |
+| INI-P-27 | Com a letra do celular em 200% ou mais, os textos de alguns widgets do painel são cortados. Como o widget muda para caber? (PQ-2380) | Só com letra de acessibilidade, e sem mudar nada na letra comum: cada widget ocupa a linha inteira; o circular vira retangular, com o anel ao lado do texto; as refeições de "Cardápio de hoje" ficam uma embaixo da outra; o widget vazio não mostra a arte do canto (decidido em 2026-12-31, INI-P-27, `DEC-2388`) | Componente Widget, `RN-INI-PAINEL-001`; `DIV-2393`, `DIV-2635`; PQ-2380 |

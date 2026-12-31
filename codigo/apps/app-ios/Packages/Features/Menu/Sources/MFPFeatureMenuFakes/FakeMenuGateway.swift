@@ -173,6 +173,8 @@ public struct FakeMenuState: Sendable {
     public var failPreviewWith: MenuError?
     /// When set, only the details of a dish fail (its allergens by ingredient).
     public var failDetailsWith: MenuError?
+    /// Only the reading of the members fails: the context comes without them, as from the real gateway (DIV-2583).
+    public var failMembers = false
     /// Members whose restrictions fail to load.
     public var failRestrictionsOf: Set<String> = []
     /// While on, the restrictions are still loading.
@@ -243,7 +245,7 @@ public actor FakeMenuGateway: MenuGateway {
     public func context() async throws -> MenuContext? {
         try check()
         let dependent = state.persona == .dependent
-        return MenuContext(familyId: family, memberId: dependent ? "lia" : "guilherme", canEdit: !dependent, members: fakeMenuMembers)
+        return MenuContext(familyId: family, memberId: dependent ? "lia" : "guilherme", canEdit: !dependent, members: state.failMembers ? [] : fakeMenuMembers)
     }
 
     public func weeklyMenu(familyId: String, weekStart: MenuDay) async throws -> WeeklyMenu? {
