@@ -129,6 +129,7 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("respondendo", "011"),
             Caso("interrompida", "011", "013"),
             Caso("erro", "008"),
+            Caso("falha-parcial", "008"),
             Caso("nao-enviada", "013"),
             Caso("sem-conexao", "013"),
             Caso("limite", "012"),

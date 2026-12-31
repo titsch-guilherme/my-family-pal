@@ -44,6 +44,52 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-assistente-falha-parcial-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "falha-parcial",
+      "rfs": [
+        "RF-IA-CONVERSA-008",
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C02",
+        "RF-IA-LIMITES-011:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Falha parcial",
+      "roteiro": "assistente-falha-parcial",
+      "dados": "app com adaptadores simulados",
+      "sha": "8d8a7814d8",
+      "capturado_em": "2026-12-31T12:54:33",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-assistente-falha-parcial-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Assistente",
+      "estado": "falha-parcial",
+      "rfs": [
+        "RF-IA-CONVERSA-008",
+        "RF-IA-LIMITES-011"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-008:C02",
+        "RF-IA-LIMITES-011:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha parcial",
+      "roteiro": "assistente-falha-parcial",
+      "dados": "app com adaptadores simulados",
+      "sha": "8d8a7814d8",
+      "capturado_em": "2026-12-31T12:54:33",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-assistente-indisponivel-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",

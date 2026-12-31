@@ -73,6 +73,14 @@ class AssistantScreenTest {
     }
 
     @Test
+    fun `(RF-IA-CONVERSA-006) C03 Sugestões para dependente com conta - only about their own data`() {
+        val app = AssistantHarness(compose, start("inicio-dependente"))
+        app.offers("Ver meu treino de hoje", "Registrar o que comi", "Registrar meu peso")
+        app.sees("Em nome de Lia")
+        app.doesNotSee("Convidar alguém", "Montar o cardápio da semana", "Criar um treino")
+    }
+
+    @Test
     fun `(RF-IA-CONVERSA-006) C04 Tocar em uma sugestão - its text is sent as a request`() {
         val app = AssistantHarness(compose)
         app.tap("Convidar alguém")
