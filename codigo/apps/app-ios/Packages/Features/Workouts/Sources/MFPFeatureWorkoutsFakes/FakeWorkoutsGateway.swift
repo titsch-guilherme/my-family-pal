@@ -101,11 +101,19 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         histories[memberId, default: [:]][exerciseId] = entries
     }
     public func workout(_ id: String) -> Workout? { workoutsById[id] }
-    /// Someone else edits the workout at this time.
+    /// Someone else edits the workout at this time, of the clock of the service.
     public func edit(_ id: String, name: String, at time: Date) {
+        let version = nextVersion(id)
         workoutsById[id]?.name = name
         workoutsById[id]?.updatedAt = time
+        workoutsById[id]?.version = version
     }
+    /// The workout as a service that says the version answers it (DIV-2349); from here on each change grows it.
+    public func setVersion(_ id: String, _ version: Int, updatedAt: Date? = nil) {
+        workoutsById[id]?.version = version
+        if let updatedAt { workoutsById[id]?.updatedAt = updatedAt }
+    }
+    private func nextVersion(_ id: String) -> Int? { workoutsById[id]?.version.map { $0 + 1 } }
     public func planOf(_ memberId: String) -> WorkoutPlan? { plans[memberId] }
     /// Tira o plano e os treinos do membro (o estado "sem treinos" com o resto da família semeado).
     public func clear(memberId: String) {
@@ -304,7 +312,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func refuseSaves(_ error: WorkoutsError?) { saveRefusal = error }
 
     @discardableResult
-    public func saveWorkout(_ w: Workout) async throws -> String {
+    public func saveWorkout(_ w: Workout) async throws -> SavedWorkout {
         if holdsNextSave {
             holdsNextSave = false
             await withCheckedContinuation { heldSave = $0 }
@@ -312,9 +320,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         try check()
         if let saveRefusal { throw saveRefusal }
         if workoutsById[w.id] == nil { workoutOrder.append(w.id) }
-        workoutsById[w.id] = w
+        var saved = w
+        saved.version = nextVersion(w.id)
+        workoutsById[w.id] = saved
         try answer()
-        return w.id
+        return SavedWorkout(id: w.id, version: saved.version)
     }
 
     private func answer() throws {
@@ -344,7 +354,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             plans[w.memberId] = p
         }
         createdWorkouts[w.id] = w
-        return try await saveWorkout(w)
+        return try await saveWorkout(w).id
     }
 
     public func deleteWorkout(id: String) async throws {
@@ -487,7 +497,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy {
         try check()
         guard let w = workoutsById[workoutId], let target = membersList.first(where: { $0.id == memberId }) else { throw WorkoutsError(.notFound) }
-        let id = try await saveWorkout(WorkoutRules.copy(w, to: target, by: viewerId, newId: newId("w")))
+        let id = try await saveWorkout(WorkoutRules.copy(w, to: target, by: viewerId, newId: newId("w"))).id
         return WorkoutCopy(workoutIds: [id], planId: nil)
     }
 
@@ -510,9 +520,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         var updated: Bool?
         if let id = s.workoutId, var w = workoutsById[id] {
             w.lastSessionAt = end
-            let asked = options.updateWorkout || options.useTodayLoads, edited = w.updatedAt.map { $0 > s.startedAt } == true
+            let asked = options.updateWorkout || options.useTodayLoads, edited = SessionRules.edited(w, since: s)
             if asked { updated = !edited }
             if !edited { w = SessionRules.updatedWorkout(w, from: s, applyChanges: options.updateWorkout, useLoads: options.useTodayLoads) }
+            if asked, !edited { w.version = nextVersion(id) }
             workoutsById[id] = w
         } else if let name = options.newWorkoutName {
             let w = SessionRules.newWorkout(from: s, id: newId("w"), name: name)

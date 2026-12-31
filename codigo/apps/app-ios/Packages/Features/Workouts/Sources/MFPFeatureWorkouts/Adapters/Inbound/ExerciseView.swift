@@ -83,16 +83,21 @@ public struct ExerciseView: View {
                   backLabel: T.commonBack, onBack: { model.closeForm() })
             .healthPageTop(sizeClass)
         ScrollView {
-            ExerciseForm(draft: $model.draft)
-                .padding(.horizontal, HealthPage.margin(sizeClass))
-                .padding(.top, MfpSpace.s2)
-                .padding(.bottom, 96)
+            VStack(spacing: 0) {
+                ExerciseForm(draft: $model.draft)
+                    .padding(.horizontal, HealthPage.margin(sizeClass))
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, 96)
+                MfpAction(.scrolls) { saveForm(kind) }
+            }
         }
         .mfpScrollsWithKeyboard()
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            MfpActionDock {
-                MfpButton(kind == .duplicate && addLabel != nil ? T.exercisesSaveAndAdd : T.commonSave, busy: model.busy, large: true) { save() }
-            }
+        .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { saveForm(kind) } }
+    }
+
+    private func saveForm(_ kind: ExerciseModel.FormKind) -> some View {
+        MfpActionDock {
+            MfpButton(kind == .duplicate && addLabel != nil ? T.exercisesSaveAndAdd : T.commonSave, busy: model.busy, large: true) { save() }
         }
     }
 
