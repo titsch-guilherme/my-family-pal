@@ -31,6 +31,11 @@ export class TarefasECalendarioDataStack extends Stack {
       timeToLiveAttribute: 'expiresAt',
       dynamoStream: dynamodb.StreamViewType.NEW_IMAGE,
     });
-    this.readTable = new dynamodb.TableV2(this, 'ReadTable', { ...common, tableName: `mfp-${config.name}-${SERVICE}-read` });
+    this.readTable = new dynamodb.TableV2(this, 'ReadTable', {
+      ...common,
+      tableName: `mfp-${config.name}-${SERVICE}-read`,
+      // The mark of a deleted family (30 days, DIV-2347) expires through `expiresAt`.
+      timeToLiveAttribute: 'expiresAt',
+    });
   }
 }

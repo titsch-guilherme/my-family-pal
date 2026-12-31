@@ -93,6 +93,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C10 Registrar o que estava no cardápio | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
 | C10 Registrar o que estava no cardápio | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
 | C11 Receita sem ingrediente flexível | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C01 Ajuste distribuído no dia | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E16 | passou |
+| C07 Ver as próprias quantidades | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E16 | passou |
+| C08 Ver as quantidades de todos e o total a preparar | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E16 | passou |
+| C09 Mudar uma quantidade à mão | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E16 | passou |
+| C10 Registrar o que estava no cardápio | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E16 | passou |
 | C11 Receita sem ingrediente flexível | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Ajuste distribuído no dia | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E14 | passou |
 | C02 Dia que já atende a meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E14 | passou |
@@ -138,6 +143,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-28 | `568a69ec92` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#976, com a main do PR 983 (até 60 avisos e `empty-meal` nos contratos): suíte do módulo 02 inteira no Android, 3.911 testes; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E14 | 2026-12-28 | `568a69ec92` | Local (Vitest, nuvem) | passou | revisão do PR titsch-guilherme/my-family-pal#976, com os contratos do PR 983: `servico-alimentacao` com 497 testes no command-side e 361 no query-side; módulo `menu` do web-app 197 de 197 |
 | E15 | 2026-12-30 | `0b30561cac` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029; pacote `Menu` 190 de 190, com a tela nova de ajustar refeição. C07, C08, C09 e C11 em `RfAliCardapio014Tests`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E16 | 2026-12-30 | `61d04aecf7` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/19 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

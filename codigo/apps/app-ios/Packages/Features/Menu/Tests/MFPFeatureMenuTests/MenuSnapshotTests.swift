@@ -15,8 +15,8 @@ import UIKit
 @MainActor @Suite(.serialized) struct MenuSnapshotTests {
     private let snackbar = MfpSnackbarCenter()
 
-    private func semana(_ id: String, _ m: MenuWeekModel) async throws {
-        try await Captura.gravar(id, moldura: .destino) {
+    private func semana(_ id: String, _ m: MenuWeekModel, pronto: (@MainActor () -> Bool)? = nil) async throws {
+        try await Captura.gravar(id, moldura: .destino, pronto: pronto) {
             MenuWeekView(model: m, sectionNav: Captura.abas(1), snackbar: snackbar, onAdjust: { _ in }, onLink: { _ in })
         }
     }
@@ -94,9 +94,8 @@ import UIKit
     @Test("[RF-ALI-CARDAPIO-006] cardapio-gerar")
     func cardapioGerar() async throws {
         let m = await MenuWorld().withDraft().week(nextWeek)
-        await m.loadRestrictions()
         m.sheet = .generate
-        try await semana("cardapio-gerar", m)
+        try await semana("cardapio-gerar", m) { m.restrictions != nil }  // the sheet reads them as it opens
     }
 
     @Test("[RF-ALI-CARDAPIO-002] [RF-ALI-CARDAPIO-018] C01 cardapio-gerando")
@@ -165,14 +164,14 @@ import UIKit
         try await refeicao("cardapio-refeicao-flexivel-marina", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-015] C04 cardapio-refeicao-flexivel-lia")
+    @Test("[RF-ALI-CARDAPIO-015] C05 cardapio-refeicao-flexivel-lia")
     func cardapioRefeicaoFlexivelLia() async throws {
         let m = await MenuWorld(.flexible).adjust(fakeMenuToday, .lunch)
         m.select("lia")
         try await refeicao("cardapio-refeicao-flexivel-lia", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-015] C05 cardapio-trocar-receita")
+    @Test("[RF-ALI-CARDAPIO-015] cardapio-trocar-receita")
     func cardapioTrocarReceita() async throws {
         let m = await MenuWorld(.flexible).adjust(fakeMenuToday, .dinner)
         await m.choose("Salada de grão-de-bico")
@@ -238,7 +237,7 @@ import UIKit
         try await passo("cardapio-montar-completando", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-016] C07 cardapio-montar-resumo")
+    @Test("[RF-ALI-CARDAPIO-016] C08 cardapio-montar-resumo")
     func montarResumo() async throws {
         try await passo("cardapio-montar-resumo", await montagem().keep(semanaMontada).plan(.summary))
     }

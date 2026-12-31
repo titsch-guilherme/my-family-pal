@@ -89,8 +89,8 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await main(page).getByRole('button', { name: 'Escolher Frango grelhado' }).click();
     await page.getByRole('tab', { name: 'Escolhidos (1)' }).click();
     await expect(main(page).getByRole('button', { name: /^Frango grelhado 1 porção · 227 kcal Receita/ })).toBeVisible();
-    await expect(main(page)).toContainText('Escolhidos: 1 itens · 227 kcal.');
-    await expect(main(page).getByRole('button', { name: 'Registrar 1 itens' })).toBeVisible();
+    await expect(main(page)).toContainText('Escolhido: 1 item · 227 kcal. A quantidade e a medida podem ser ajustadas antes de registrar.');
+    await expect(main(page).getByRole('button', { name: 'Registrar 1 item', exact: true })).toBeVisible();
     await main(page).getByRole('button', { name: 'Tirar Frango grelhado dos escolhidos' }).click();
     await page.getByRole('tab', { name: 'Recentes' }).click();
     await page.getByRole('searchbox', { name: 'Buscar alimento ou receita' }).fill('frango');

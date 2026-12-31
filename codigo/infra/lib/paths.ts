@@ -42,7 +42,7 @@ export const mcpBackofficeDist = (): string => {
   return withoutMocks(path);
 };
 
-/** Lambda bundle of the MCP server of the members (`pnpm --filter @mfp/mcp-membros build`). */
+/** Lambda bundles of the MCP server of the members, `index` and `cleanup` (`pnpm --filter @mfp/mcp-membros build`). */
 export const mcpMembersDist = (): string => {
   const path = join(CODIGO, 'servicos', 'mcp-membros', 'dist', 'lambda');
   if (!existsSync(join(path, 'index.mjs'))) throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/mcp-membros build\` first.`);

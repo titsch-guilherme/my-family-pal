@@ -2,7 +2,7 @@
 id: AUD-DEV-04-assistente-ia
 status: gerado
 deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/04-assistente-ia, 11-especificacoes/04-assistente-ia]
-atualizado: 2026-12-28
+atualizado: 2026-12-31
 ---
 
 # Auditoria de desenvolvimento — 04-assistente-ia
@@ -11,6 +11,7 @@ Gerado por `auditoria_dev.py auditar 04-assistente-ia` (não edite à mão). Pro
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
+| 2026-12-31 | `8cee2022ae` | 0/61 | 72/312 | 492 | [2026-12-31-auditoria-dev.html](2026-12-31-auditoria-dev.html) |
 | 2026-12-28 | `c52225274` | 0/60 | 71/305 | 476 | [2026-12-28-auditoria-dev.html](2026-12-28-auditoria-dev.html) |
 | 2026-12-26 | `e6ed074bc` | 0/60 | 48/305 | 424 | [2026-12-26-auditoria-dev.html](2026-12-26-auditoria-dev.html) |
 | 2026-12-25 | `d5395d1b2` | 0/60 | 48/303 | 408 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |

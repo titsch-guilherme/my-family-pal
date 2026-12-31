@@ -49,7 +49,8 @@ concurrency:
 jobs:
   changes:
     name: changes
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     outputs:
       infra: ${{ steps.filter.outputs.infra }}
@@ -74,7 +75,8 @@ jobs:
     name: verify
     needs: [changes]
     if: needs.changes.outputs.infra == 'true' && github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -98,7 +100,8 @@ jobs:
     if: >-
       needs.changes.outputs.infra == 'true' && vars.MFP_CI_AWS_READY == 'true' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    # The one job with a secret and an AWS role (read only) that may run on our own runners (DEC-2571).
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -127,13 +130,14 @@ jobs:
           role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-plan
           aws-region: us-east-1
           mask-aws-account-id: true
+      # The id that CDK gives to an e-mail subscription is the address without its symbols.
       - name: cdk diff
         id: diff
         working-directory: codigo/infra
         run: |
           set -o pipefail
           npx cdk diff -a "${{ matrix.target.app }}" ${{ matrix.target.context }} ${{ matrix.target.stacks }} --method template --no-color 2>&1 \
-            | sed -E 's/[0-9]{12}/<account>/g; s/(o-|r-|ou-)[a-z0-9-]{4,}/\1<id>/g; s/ssoins-[a-f0-9]{16}/ssoins-<id>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
+            | sed -E 's/[0-9]{12}/<account>/g; s/(o-|r-|ou-)[a-z0-9-]{4,}/\1<id>/g; s/ssoins-[a-f0-9]{16}/ssoins-<id>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g; s/(AWS::SNS::Subscription).*/\1 <id>/' \
             | tee diff.txt
       - name: Publish
         if: always() && steps.diff.outcome != 'skipped'
@@ -180,14 +184,19 @@ jobs:
       # Only dev while prod has no stacks; prod joins the matrix with its first deploy.
       - name: cdk drift (dev)
         working-directory: codigo/infra
-        run: npx cdk drift -c env=dev --all --fail
+        # The first one compares, and the second one tells what is really different from what AWS only writes in another way
+        # (DEC-2463). The output of the first one has the values, and this log is public.
+        run: |
+          npx cdk drift -c env=dev > /dev/null
+          node scripts/drift-report.ts --env dev
 
   resultado:
     name: resultado
     # Not always(): that kept a cancelled run in the queue, waiting for a runner only to report.
     if: ${{ !cancelled() }}
     needs: [changes, verify, diff]
-    runs-on: ubuntu-latest
+    # Our own runners while the variable exists (07-devops/ci-cd section 5.2); never for a fork.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.MFP_CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Report
         run: |

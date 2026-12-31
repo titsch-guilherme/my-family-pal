@@ -2456,14 +2456,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "575da081476483b7"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "58ee66cbe91bd4d1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r35",
-      "data": "2026-12-27",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "575da081476483b7"
+      "hash": "58ee66cbe91bd4d1"
     },
     "RF:RF-ALI-DIARIO-001": {
       "tipo": "RF",
@@ -2646,14 +2654,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0dda01af4bcb022b"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "13863d4de74887ee"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r35",
-      "data": "2026-12-27",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0dda01af4bcb022b"
+      "hash": "13863d4de74887ee"
     },
     "RF:RF-ALI-DIARIO-007": {
       "tipo": "RF",
@@ -2917,14 +2933,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2b3e23f015f92417"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ba5b82171390cf18"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "data": "2026-12-12",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2b3e23f015f92417"
+      "hash": "ba5b82171390cf18"
     },
     "CAP:macros-por-membro": {
       "tipo": "CAP",
@@ -3962,14 +3986,22 @@
           "hash": "216634d5e7230575",
           "hash_anterior": "01ad1d85fefadbb8",
           "feedback": "correção mecânica (DEC-054: valem o componente aprovado EnergySummaryCompact e o RF-ALI-DIARIO-008); DIV-2365"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "617ea22a64726e37"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r34",
-      "data": "2026-12-27",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "216634d5e7230575",
+      "hash": "617ea22a64726e37",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -3986,7 +4018,7 @@
         "RF-ALI-DIARIO-005": "ad1cad88f64f322c",
         "RF-ALI-DIARIO-007": "a2c5308881fb0baf",
         "RF-ALI-DIARIO-009": "891195a5080e567e",
-        "RF-ALI-DIARIO-017": "2b3e23f015f92417",
+        "RF-ALI-DIARIO-017": "ba5b82171390cf18",
         "RF-ALI-DIARIO-019": "f0ad398aadaaed71",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
       }
@@ -4631,19 +4663,27 @@
           "hash": "9decb56a4fdb4ef8",
           "hash_anterior": "ee4b1fd8e06a7207",
           "feedback": "correção mecânica (DEC-054: valem o componente aprovado EnergySummaryCompact e o RF-ALI-DIARIO-008); DIV-2365"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "aebc955c4f175a2c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r34",
-      "data": "2026-12-27",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9decb56a4fdb4ef8",
+      "hash": "aebc955c4f175a2c",
       "rfs_hash": {
         "RF-ALI-COMPRAS-008": "cd6f9cf96b09d227",
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "7a9c0055559205b7",
-        "RF-ALI-DIARIO-006": "0dda01af4bcb022b",
+        "RF-ALI-DIARIO-006": "13863d4de74887ee",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
         "RF-ALI-DIARIO-010": "3aca8777c2475d20",
         "RF-ALI-DIARIO-011": "ba6a39ea256501c8",
@@ -5143,14 +5183,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "124c8cb5f13e2c85"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fc01a89d981d57d8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r34",
-      "data": "2026-12-27",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "124c8cb5f13e2c85",
+      "hash": "fc01a89d981d57d8",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -5166,7 +5214,7 @@
         "RF-ALI-DIARIO-003": "81ebf5e07a2b9aa5",
         "RF-ALI-DIARIO-004": "7ec4a07e7e0f0b57",
         "RF-ALI-DIARIO-005": "ad1cad88f64f322c",
-        "RF-ALI-DIARIO-006": "e3ae7ec3bd569234",
+        "RF-ALI-DIARIO-006": "13863d4de74887ee",
         "RF-ALI-DIARIO-007": "a2c5308881fb0baf",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
         "RF-ALI-DIARIO-009": "891195a5080e567e",
@@ -5177,7 +5225,7 @@
         "RF-ALI-DIARIO-014": "a6c426589df22b81",
         "RF-ALI-DIARIO-015": "781d8ba6b9295d10",
         "RF-ALI-DIARIO-016": "126bb8ad8a43f6f1",
-        "RF-ALI-DIARIO-017": "2b3e23f015f92417",
+        "RF-ALI-DIARIO-017": "ba5b82171390cf18",
         "RF-ALI-DIARIO-018": "4fac8f9ea30dd113",
         "RF-ALI-DIARIO-019": "f0ad398aadaaed71",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
@@ -6858,14 +6906,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6d7b5ab698faf8ea"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4628f69e64e02d25"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r35",
-      "data": "2026-12-27",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6d7b5ab698faf8ea"
+      "hash": "4628f69e64e02d25"
     },
     "CT:RF-ALI-DIARIO-007": {
       "tipo": "CT",
@@ -7201,14 +7257,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cadde9ef5042dfad"
+        },
+        {
+          "rodada": "2026-12-28-r36",
+          "data": "2026-12-28",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0a487cd05c149cbe"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "data": "2026-12-14",
+      "rodada": "2026-12-28-r36",
+      "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cadde9ef5042dfad"
+      "hash": "0a487cd05c149cbe"
     },
     "CT:RF-ALI-MACRO-001": {
       "tipo": "CT",
@@ -10520,6 +10584,20 @@
       "propagado": {
         "em": "2026-12-27T16:20:47",
         "confirmado_por": "Guilherme, thread Montar o cardápio por assistente passo a passo, 2026-12-27 16:20 UTC (R35 aprovado)"
+      }
+    },
+    {
+      "rodada": "2026-12-28-r36",
+      "gerada_em": "2026-12-28T12:24:12",
+      "itens": 340,
+      "registrada_em": "2026-12-28T12:30:40",
+      "revisor": "Guilherme",
+      "aprovados": 8,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-28T12:30:40",
+        "confirmado_por": "Guilherme, mensagem \"aprovado\" na thread, 2026-12-28 12:30 UTC"
       }
     }
   ],

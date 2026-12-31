@@ -16,7 +16,7 @@ Assistente AI Native: conversa com o usuário e opera as funcionalidades **exclu
 | Compute | Alvo **Amazon Bedrock AgentCore Runtime** (sessão isolada por conversa); plano B **Lambda com response streaming** atrás de API Gateway REST — sujeito a PoC ([ADR-0007](../../01-sistema/02-decisoes-adr/0007-compute-api-agente.md); análise em `03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`) |
 | Empacotamento | Servidor HTTP **Fastify** em container com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), ou pacote Lambda do mesmo app, com `@fastify/aws-lambda` em modo de stream (`main/lambda.ts`, ADR-0007) |
 | Linguagem e framework | TypeScript 7.0.2 em Node 26.14.0 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"; ADR-0016). Camadas: [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) |
-| LLM | Amazon Bedrock (ConverseStream com uso de ferramentas) + Guardrails ([ADR-0024](../../01-sistema/02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md)). O modelo é configuração, sempre num perfil de inferência dos Estados Unidos (`us.`, `DEC-1001`); a versão é escolhida com a infraestrutura. Metas de custo aceitas: US$ 1/família/mês, teto US$ 3 (PQ-038, `RNF-CUSTOS-006`) |
+| LLM | Amazon Bedrock (ConverseStream com uso de ferramentas) + Guardrails ([ADR-0024](../../01-sistema/02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md)). O modelo é configuração, sempre num perfil de inferência dos Estados Unidos (`us.`, `DEC-1001`); a versão é escolhida com a infraestrutura. Metas de custo aceitas: US$ 1/família/mês, teto US$ 3 (PQ-038, `RNF-CUSTOS-006`). Em `dev`, o provedor passa a ser a API da Anthropic quando a conta existir ([ADR-0095](../../01-sistema/02-decisoes-adr/0095-modelo-do-assistente-pela-api-da-anthropic.md), `DEC-2530`) |
 | Dados próprios | DynamoDB `mfp-<env>-agente`: conversas, `PendingAction`, auditoria, cotas (CMK; TTL) |
 | Código | `codigo/servicos/api-agente` |
 
@@ -29,7 +29,7 @@ Servidor Fastify hexagonal, **app próprio e isolado** dos serviços CQRS: não 
 | `domain/` + `application/` | `policy/`, `confirmations/`, `quotas/`, `context/`, laço do agente e casos de uso (enviar mensagem, confirmar/rejeitar ação, excluir conversa) |
 | `ports/` | LLM, ferramentas (contratos CQRS), conversas/memória, auditoria, validação de token |
 | `adapters/inbound/` | `http/`: Fastify (`/invocations`, `/ping`, streaming); roteia a ação lógica pelo campo `action` |
-| `adapters/outbound/` | `llm/` (Bedrock + Guardrails), `tools/`/`executor` HTTP (lista de hosts permitidos, token do usuário), DynamoDB `mfp-<env>-agente`, `auth/` (JWKS do Cognito) |
+| `adapters/outbound/` | `llm/` (Bedrock ou API da Anthropic, + Guardrails), `tools/`/`executor` HTTP (lista de hosts permitidos, token do usuário), DynamoDB `mfp-<env>-agente`, `auth/` (JWKS do Cognito) |
 | `main/` | `container.ts` (composition root), `runtime.ts` (entrada na AWS, `app.listen` na 8080), `server.ts` e `local.ts` (só local, ADR-0067) |
 
 Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da tabela):
@@ -43,7 +43,7 @@ codigo/servicos/api-agente/src/
 ├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação (nível efetivo = máximo entre contrato e `agent-controls`), pausa por pessoa/família, marcação de conteúdo de terceiros
 ├── executor/      execução determinística: valida schema, fixa contexto, chama /api com o token do usuário
 ├── confirmations/ PendingAction (hash, expiração, confirmação/rejeição)
-├── llm/           adaptador do Bedrock (modelo por configuração), Guardrails, montagem de prompt
+├── llm/           adaptadores do Bedrock e da API da Anthropic (modelo por configuração), Guardrails, montagem de prompt
 ├── memory/        histórico da conversa (janela + resumo), TTL
 ├── audit/         AgentAuditRecord + métricas
 └── quotas/        limites por usuário/família (mensagens, tokens, ferramentas por turno)
@@ -113,7 +113,7 @@ As ações disponíveis estão na [situação do serviço](../../../codigo/servi
 - JWT validado **em código** em toda chamada, além do autorizador de entrada do runtime (defesa em profundidade), com `aws-jwt-verify`. Falha ao buscar as chaves responde `503`, e não `401`, para não desconectar a pessoa.
 - O escopo `mfp-agent/chat` (ADR-0015) é posto no token pelo gatilho de geração de token do Cognito, e não pedido pelos apps: o login por senha não pede escopos, e as sessões abertas o recebem na próxima renovação. A API e o serviço (`REQUIRED_SCOPE`) o cobram.
 - Ver e apagar o histórico pede sessão, mas não família: quem saiu da família ou está com o assistente pausado continua podendo apagar as próprias conversas (`RN-IA-CONVERSA-010`, `RN-IA-CONVERSA-023`).
-- Para os serviços, o agente **repassa o access token do usuário** (ADR-0017); não tem credencial própria para `/api` nem permissão IAM em tabelas de domínio. Permissões IAM do agente: Bedrock (modelos/guardrail permitidos), tabela própria, KMS da própria chave, logs/traces.
+- Para os serviços, o agente **repassa o access token do usuário** (ADR-0017); não tem credencial própria para `/api` nem permissão IAM em tabelas de domínio. Permissões IAM do agente: Bedrock (modelos/guardrail permitidos; com a API da Anthropic, só o guardrail e o token de identidade para ela), tabela própria, KMS da própria chave, logs/traces.
 - Obtenção do token de saída centralizada em `getDownstreamToken(context)` para permitir a evolução para token derivado (opção B).
 
 ## Comunicação com os serviços

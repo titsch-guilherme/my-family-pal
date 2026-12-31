@@ -1,0 +1,213 @@
+{
+ "modulo": "decisoes",
+ "rodada": "2026-12-28-decisoes-pendentes",
+ "respondido_em": "2026-12-28T12:16:41Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado todas as decisões",
+ "leitura": "os 29 itens valem na opção recomendada da página",
+ "itens": [
+  {
+   "item": 1,
+   "id": "DEC-2021 · PRs 1006, 1008, 1010 e 1011",
+   "titulo": "Disparar a rodada completa de testes da Saúde?",
+   "opcao": "Autorizar, para começar quando os PRs entrarem",
+   "feedback": ""
+  },
+  {
+   "item": 2,
+   "id": "DEC-2382 · branch lote/android-2026-12-28-cardapio",
+   "titulo": "Liberar branches de teste em todas as threads, de agora em diante?",
+   "opcao": "Liberar para todas as threads",
+   "feedback": ""
+  },
+  {
+   "item": 3,
+   "id": "DIV-1981 · RN-APP-TELA-002",
+   "titulo": "No iPhone deitado ou com letra muito grande, o que fica visível: o campo ou o botão?",
+   "opcao": "A. Mostrar o campo",
+   "feedback": ""
+  },
+  {
+   "item": 4,
+   "id": "ADR-0019 e ADR-0078",
+   "titulo": "Como resolver os dados que demoram a aparecer depois de salvar?",
+   "opcao": "B. Entregar o dado por dois caminhos no serviço",
+   "feedback": ""
+  },
+  {
+   "item": 5,
+   "id": "DIV-2472 · RN-ALI-DIARIO-012",
+   "titulo": "Avisar da restrição alimentar também ao registrar vários itens de uma vez?",
+   "opcao": "Um aviso só, com a lista dos itens",
+   "feedback": ""
+  },
+  {
+   "item": 6,
+   "id": "PQ-2490 · DIV-2492",
+   "titulo": "O celular deve tentar de novo sozinho quando o servidor está cheio?",
+   "opcao": "Sim, até duas vezes",
+   "feedback": ""
+  },
+  {
+   "item": 7,
+   "id": "RN-IA-MCP-008",
+   "titulo": "Ler o cardápio da família pelo Claude conta como consulta aos dados de cada dependente?",
+   "opcao": "Não registrar por dependente",
+   "feedback": ""
+  },
+  {
+   "item": 8,
+   "id": "DIV-2338 · RN-SAU-PROGRESSO-008",
+   "titulo": "O peso anotado no mesmo dia, antes de criar o objetivo, entra no histórico dele?",
+   "opcao": "Deixar como está",
+   "feedback": ""
+  },
+  {
+   "item": 9,
+   "id": "DIV-2135 · PRs 984 e 998",
+   "titulo": "Corrigir os registros antigos que ficaram em inglês no Diário?",
+   "opcao": "Deixar os antigos como estão",
+   "feedback": ""
+  },
+  {
+   "item": 10,
+   "id": "DIV-2379 · PRs 969, 983 e 1007",
+   "titulo": "20 textos do cardápio e do diário que as telas não mostravam",
+   "opcao": "Aprovar o grupo",
+   "feedback": ""
+  },
+  {
+   "item": 11,
+   "id": "DIV-1975 · PR 976",
+   "titulo": "2 rótulos de \"Ajustar refeição\", só para leitor de tela",
+   "opcao": "Aprovar o grupo",
+   "feedback": ""
+  },
+  {
+   "item": 12,
+   "id": "DIV-1975 · PR 976",
+   "titulo": "18 textos de \"Ajustar refeição\"",
+   "opcao": "Aprovar o grupo",
+   "feedback": ""
+  },
+  {
+   "item": 13,
+   "id": "PRs 983 e 1007",
+   "titulo": "Montar o cardápio passo a passo",
+   "opcao": "Aprovar o grupo",
+   "feedback": ""
+  },
+  {
+   "item": 14,
+   "id": "PRs 983 e 1007",
+   "titulo": "Frases enquanto o cardápio é gerado",
+   "opcao": "Aprovar o grupo",
+   "feedback": ""
+  },
+  {
+   "item": 15,
+   "id": "PR 983",
+   "titulo": "Limpar o dia e descartar o cardápio",
+   "opcao": "Aprovar o grupo",
+   "feedback": ""
+  },
+  {
+   "item": 16,
+   "id": "DIV-2379 · PR 969",
+   "titulo": "Ingredientes do prato no diário",
+   "opcao": "Aprovar o grupo",
+   "feedback": ""
+  },
+  {
+   "item": 17,
+   "id": "Rodada r21 do 00 · RF-APP-NAV-010 · DIV-2510",
+   "titulo": "Aprovar o desenho novo de \"Personalizar navegação\"?",
+   "opcao": "Aprovar os três pontos",
+   "feedback": ""
+  },
+  {
+   "item": 18,
+   "id": "DEC-2432 · PR 993",
+   "titulo": "O Início novo do iPhone entrou num PR só, acima do limite",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 19,
+   "id": "DEC-2367 · PR 983",
+   "titulo": "O cardápio passo a passo no web também passou do limite",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 20,
+   "id": "DEC-2434 · RF-SAU-EXECUCAO-006, 017 e RF-SAU-EXERCICIO-004",
+   "titulo": "No iPhone, seis testes do resumo do treino esperam o assistente",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 21,
+   "id": "DEC-2435 · PR 987",
+   "titulo": "Oito testes da Saúde no iPhone rodaram num app que já tinha o Início novo",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 22,
+   "id": "DEC-2437 · PR 982",
+   "titulo": "Oito testes da Alimentação no iPhone rodaram nesse mesmo app",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 23,
+   "id": "PR 993 · DIV-1981",
+   "titulo": "Os testes finais do Início rodaram no iPhone 18 Pro Max, não no 18 Pro",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 24,
+   "id": "DEC-1975 e DEC-2366 · PR 976",
+   "titulo": "\"Ajustar refeição\" no Android entrou com uma conferência pendente",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 25,
+   "id": "DEC-2436 · PR 989 · DIV-2470",
+   "titulo": "O conserto do aviso de restrição no Android entrou com a mesma pendência",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 26,
+   "id": "DEC-2455 e DEC-1542 · PR 996",
+   "titulo": "Um PR entrou com um teste do assistente falhando",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 27,
+   "id": "DEC-2456 · DIV-2450 · PR 1002",
+   "titulo": "Registrar comida pelo Claude só pede confirmação quando há conflito com a restrição",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 28,
+   "id": "DEC-2134 · RF-ALI-DIARIO-009 e 019",
+   "titulo": "\"Recentes\" mostra o prato sem o ajuste de ingredientes",
+   "opcao": "Confirmar",
+   "feedback": ""
+  },
+  {
+   "item": 29,
+   "id": "DEC-2344 · DIV-2336 · PRs 974, 979 e 988",
+   "titulo": "Corrigir um objetivo não altera mais o progresso de outro",
+   "opcao": "Confirmar",
+   "feedback": ""
+  }
+ ]
+}

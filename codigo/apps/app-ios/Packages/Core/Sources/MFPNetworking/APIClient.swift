@@ -107,13 +107,11 @@ public struct APIClient: Sendable {
         }
 
         var (data, response) = try await answer(to: urlRequest)
-        if request.kind == .command {
-            // The same request, `Idempotency-Key` included: the service never saw the one the gateway refused.
-            for longest in Self.turnWaits where Self.gatewayRefused(data, response) {
-                do { try await wait(longest * Double.random(in: 0.5...1)) }
-                catch { throw APIError.transport(String(describing: error)) }
-                (data, response) = try await answer(to: urlRequest)
-            }
+        // The same request, a command's `Idempotency-Key` included: the service never saw the one the gateway refused.
+        for longest in request.kind == .command ? Self.commandWaits : Self.queryWaits where Self.gatewayRefused(data, response) {
+            do { try await wait(longest * Double.random(in: 0.5...1)) }
+            catch { throw APIError.transport(String(describing: error)) }
+            (data, response) = try await answer(to: urlRequest)
         }
 
         guard (200..<300).contains(response.statusCode) else {
@@ -136,7 +134,10 @@ public struct APIClient: Sendable {
     /// Longest wait before each new try of a command the gateway refused for too many requests (DIV-2125). The limit is of
     /// everybody together and frees up within a second or two; each wait is from half to the whole time, so that who was
     /// refused together does not come back together.
-    static let turnWaits: [Duration] = [.milliseconds(500), .seconds(1), .seconds(2)]
+    static let commandWaits: [Duration] = [.milliseconds(500), .seconds(1), .seconds(2)]
+
+    /// The same for a query, which the screen waits for still loading (PQ-2490, DIV-2492): the numbers of the Android app.
+    static let queryWaits: [Duration] = [.seconds(1), .seconds(2)]
 
     /// The gateway's own 429 has no `code`; the ones of a service do (`too-many-attempts`), and are an answer, not a wait.
     private static func gatewayRefused(_ data: Data, _ response: HTTPURLResponse) -> Bool {

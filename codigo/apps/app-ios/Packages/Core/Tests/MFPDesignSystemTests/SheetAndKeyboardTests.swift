@@ -135,4 +135,15 @@ import Testing
         #expect(MfpFooterPanel.with(spaceAboveKeyboard: 330) == .hidden)
         #expect(MfpFooterPanel.with(spaceAboveKeyboard: 530, textScale: 2) == .hidden)
     }
+
+    @Test("[RF-APP-TELA-001] C05 Fonte grande e tela baixa: a ação rola com o conteúdo quando o campo não cabe")
+    func actionScrollsWhenTheFieldDoesNotFit() {
+        // Without the keyboard, and on an upright iPhone, the action stays fixed (RN-APP-TELA-002).
+        #expect(MfpActionPlace.with(spaceAboveKeyboard: nil, textScale: 3) == .fixed)
+        #expect(MfpActionPlace.with(spaceAboveKeyboard: 538) == .fixed)
+        #expect(MfpActionPlace.with(spaceAboveKeyboard: 407) == .fixed)
+        // An iPhone 18 Pro on its side with the suggestions bar, at any text size; a small iPhone at 200%.
+        #expect(MfpActionPlace.with(spaceAboveKeyboard: 178) == .scrolls)
+        #expect(MfpActionPlace.with(spaceAboveKeyboard: 407, textScale: 2) == .scrolls)
+    }
 }

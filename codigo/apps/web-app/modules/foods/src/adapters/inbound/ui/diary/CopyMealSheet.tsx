@@ -40,7 +40,7 @@ export function CopyMealSheet(props: { readonly familyId: string; readonly membe
     // "Desfazer" takes the copied items out again (prototype Diario `copiado`, like the undo of RF-ALI-DIARIO-008).
     const ids = result.entryIds;
     snackbar({
-      text: t.diary.copiedCount(String(ids.length), lower(mealName(toMeal))),
+      text: ids.length === 1 ? t.diary.copiedCountOne(lower(mealName(toMeal))) : t.diary.copiedCount(String(ids.length), lower(mealName(toMeal))),
       action: { label: t.nutrition.undo, onAction: () => void action.run(() => Promise.all(ids.map((id) => gateway.deleteDiaryEntry(familyId, id)))) },
     });
   };

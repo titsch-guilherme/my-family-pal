@@ -19,6 +19,7 @@ import Testing
 
     @Test("[RF-ALI-CARDAPIO-003] C01 Cobertura do dia - Meta atendida só com as calorias e todos os macros da meta na faixa")
     func rfAliCardapio003C01Met() async throws {
+        T.portuguese = true
         let ctx = MenuContext(familyId: "familia-exemplo", memberId: "guilherme", canEdit: true, members: fakeMenuMembers)
         func met(_ kcal: Double, _ protein: Double?, _ carbs: Double?, _ fat: Double?) -> Bool? {
             coverageRows(ctx, [Coverage("marina", week, kcal: kcal, protein: protein, carbs: carbs, fat: fat)], date: week).first { $0.id == "marina" }?.met

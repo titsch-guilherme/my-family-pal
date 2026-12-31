@@ -15,7 +15,7 @@ const TEST_CLIENT = 'test-client-id';
 const TEST_ACCOUNT = { sub: 'u-test', email: 'e2e-0123456789ab@e2e.my-family-pal.test' };
 
 const open = async () => undefined;
-const login: MemberMcpLogin = { appClientIds: async () => new Set(['web-client-id', 'android-client-id', 'ios-client-id']), testClientId: async () => TEST_CLIENT };
+const login: MemberMcpLogin = { isApp: async (_, clientId) => ['web-client-id', 'android-client-id', 'ios-client-id'].includes(clientId), testClientId: async () => TEST_CLIENT };
 
 const event = (clientId: string, userAttributes: Record<string, string>, over: Partial<PreTokenEvent> & { scopes?: string[] } = {}): PreTokenEvent => ({
   triggerSource: over.triggerSource ?? 'TokenGeneration_HostedAuth',
@@ -86,7 +86,7 @@ describe('token of the member MCP (RF-IA-MCP-002)', () => {
   });
 
   it('[RF-IA-MCP-002] O token não leva dados pessoais: with the ids of the apps unreadable, nobody gets a token', async () => {
-    const blind = { ...login, appClientIds: () => Promise.reject(new Error('ssm')) };
+    const blind = { ...login, isApp: () => Promise.reject(new Error('ssm')) };
     for (const clientId of [CLAUDE, 'web-client-id']) await expect(createPreTokenHandler(views(), open, undefined, undefined, undefined, blind)(event(clientId, GOOGLE))).rejects.toThrow('ssm');
   });
 

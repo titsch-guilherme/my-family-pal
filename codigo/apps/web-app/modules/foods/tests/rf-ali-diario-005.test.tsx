@@ -32,7 +32,11 @@ describe('RF-ALI-DIARIO-005 Registrar uma receita da família', () => {
     expect(words(item)).toContain('Receita');
     expect(words(item)).toContain('1 porção · 620 kcal');
     fireEvent.click(within(item).getByRole('button', { name: /Escolher/ }));
-    fireEvent.click(await screen.findByRole('button', { name: /^Registrar 1/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Registrar 1 item' }));
+    // One item keeps the warning of one item (RN-ALI-DIARIO-012).
+    const confirm = await screen.findByRole('alertdialog', { name: 'Contém leite: atenção à intolerância à lactose de Guilherme' });
+    expect(confirm.textContent).toContain('Frango ao curry com arroz está marcado com leite. O aviso não impede: registrar mesmo assim?');
+    fireEvent.click(within(confirm).getByRole('button', { name: 'Registrar' }));
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
     expect(h.calls.logFood.mock.calls[0]![1]).toMatchObject({ items: [{ kind: 'recipe', recipeId: CURRY, quantity: 1 }] });
   });
@@ -63,6 +67,19 @@ describe('RF-ALI-DIARIO-005 Registrar uma receita da família', () => {
       expect(h.calls.logFood).not.toHaveBeenCalled();
       arrive();
       const confirm = await screen.findByRole('alertdialog', { name: 'Contém leite: atenção à intolerância à lactose de Guilherme' });
+      expect(h.calls.logFood).not.toHaveBeenCalled();
+      fireEvent.click(within(confirm).getByRole('button', { name: 'Registrar' }));
+      await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
+    });
+
+    it('[RF-ALI-DIARIO-005] C01 receita que não combina com a dieta: avisa na tela e pergunta antes (RN-ALI-DIARIO-012)', async () => {
+      const h = await open({
+        getRecipe: async (...args) => ({ ...(await fake().getRecipe(...args)), allergens: [], notForDiets: ['vegetarian'] }),
+        getDietaryRestrictions: async () => ({ diet: 'vegetarian', restrictions: [], excludedAllergens: [] }),
+      });
+      expect(await screen.findByText('Não combina com a dieta vegetariana de Guilherme')).toBeTruthy();
+      log();
+      const confirm = await screen.findByRole('alertdialog', { name: 'Não combina com a dieta vegetariana de Guilherme' });
       expect(h.calls.logFood).not.toHaveBeenCalled();
       fireEvent.click(within(confirm).getByRole('button', { name: 'Registrar' }));
       await waitFor(() => expect(h.calls.logFood).toHaveBeenCalledTimes(1));
