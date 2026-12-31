@@ -66,11 +66,13 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     const { h, ids, project, event, read } = await setup();
     for (const e of h.commands.repo.outbox) await project(e);
     await project(event('nutrition.WeeklyMenuApproved', 5, { menuId: 'M', weekStart: '2026-12-07' }));
+    await project(event('nutrition.WeeklyMenuDiscarded', 5.5, { menuId: 'M', weekStart: '2026-12-07' }));
     await project(event('health.GoalCreated', 6, { goalId: 'G', memberId: ids.marinaId }, { actortype: 'assistant', actorid: PEOPLE.marina.userId }));
     const { status, body } = await read({ familyId: ids.familyId });
     expect(status).toBe(200);
-    expect(body.items.slice(0, 2)).toMatchObject([
+    expect(body.items.slice(0, 3)).toMatchObject([
       { type: 'health', event: 'GoalCreated', actor: { type: 'agent', name: 'Marina' }, channel: 'agent', subjectMemberId: ids.marinaId },
+      { type: 'nutrition', event: 'WeeklyMenuDiscarded', actor: { type: 'user', name: 'Guilherme Silva' }, subjectMemberId: null },
       { type: 'nutrition', event: 'WeeklyMenuApproved', actor: { type: 'user', name: 'Guilherme Silva' }, subjectMemberId: null },
     ]);
     const names = body.items.map((i) => i.event);

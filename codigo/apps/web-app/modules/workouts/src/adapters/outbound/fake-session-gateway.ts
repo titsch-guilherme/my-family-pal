@@ -177,7 +177,7 @@ function timedInProgress(variant: string): ActiveSession {
   };
 }
 
-const SUMMARY_STATES = ['resumo', 'porFazer', 'corrigir', 'incompleto', 'descartar', 'salvo', 'semRede', 'semRecorde'];
+const SUMMARY_STATES = ['resumo', 'porFazer', 'corrigir', 'incompleto', 'descartar', 'salvo', 'semRede', 'semRecorde', 'variasMudancas'];
 /** Rest of the states that show one, after the first set of "Pullover com halter". */
 const RESTING: Readonly<Record<string, ActiveSession['rest']>> = {
   descanso: { endsAt: NOW + 58_000, totalSeconds: 60, exercise: 3 },
@@ -310,6 +310,11 @@ function pullToSummarize(variant: string): ActiveSession {
     ex('triceps-rope-pushdown', 90, rep(3, d({ loadKg: 22.5, reps: 12 })), { supersetGroup: 1 }),
   ];
   // incompleto: "Concluir com 18 de 21 séries?" / "Faltam Tríceps corda."; semRecorde: nothing done.
+  // variasMudancas (SAU-P-43): "Prancha" added and "Pullover com halter" with 5 sets, one more than in the workout.
+  if (variant === 'variasMudancas') {
+    list[3] = { ...list[3]!, sets: [...list[3]!.sets, d({ loadKg: 14, reps: 12 }), d({ loadKg: 14, reps: 12 })], setsChanged: true, workoutSets: 4 };
+    list.push(ex('plank', 60, rep(3, d({ durationSeconds: 30 })), { added: true }));
+  }
   const exercises = variant === 'semRecorde' ? list.map(pending) : ['incompleto', 'porFazer'].includes(variant) ? list.map((e, i) => (i === 6 ? pending(e) : e)) : list;
   return {
     sessionId: `s-${variant}`,
@@ -364,7 +369,7 @@ export function savedSession(variant: string): SavedSession {
     workoutName: session.workoutName,
     performedAt: at(NOW),
     summary: summarize({ ...session, exercises }, NOW),
-    changes: free || taken ? null : { ...sessionChanges(session), loadsDiffer: true },
+    changes: free || taken ? null : { ...sessionChanges(session), other: false, loadsDiffer: true },
     canSaveAsWorkout: free,
   };
 }

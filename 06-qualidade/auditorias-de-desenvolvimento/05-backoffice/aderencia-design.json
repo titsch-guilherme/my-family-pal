@@ -1679,8 +1679,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a591de51a",
-      "comparado_em": "2026-12-28T02:24:33"
+      "sha": "8d71f5478f",
+      "comparado_em": "2026-12-31T15:56:52"
     },
     {
       "arquivo": "web-bko-ficha-familia-ficha-large.png",
@@ -1702,8 +1702,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a591de51a",
-      "comparado_em": "2026-12-28T02:24:35"
+      "sha": "8d71f5478f",
+      "comparado_em": "2026-12-31T15:56:54"
     },
     {
       "arquivo": "web-bko-ficha-familia-leitura-expanded.png",
@@ -2369,8 +2369,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a591de51a",
-      "comparado_em": "2026-12-28T02:25:33"
+      "sha": "8d71f5478f",
+      "comparado_em": "2026-12-31T15:56:55"
     },
     {
       "arquivo": "web-bko-ficha-usuario-linha-do-tempo-filtrada-expanded.png",
@@ -2386,14 +2386,14 @@
       "ssim": 0.9478,
       "layout": 0.997,
       "cor": 0.9997,
-      "conteudo": 0.3205,
+      "conteudo": 0.3204,
       "aderencia": 0.9729,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a591de51a",
-      "comparado_em": "2026-12-28T02:25:34"
+      "sha": "8d71f5478f",
+      "comparado_em": "2026-12-31T15:56:57"
     },
     {
       "arquivo": "web-bko-ficha-usuario-linha-do-tempo-filtrada-large.png",
@@ -2415,8 +2415,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a591de51a",
-      "comparado_em": "2026-12-28T02:25:36"
+      "sha": "8d71f5478f",
+      "comparado_em": "2026-12-31T15:56:59"
     },
     {
       "arquivo": "web-bko-ficha-usuario-linha-do-tempo-large.png",
@@ -2438,8 +2438,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a591de51a",
-      "comparado_em": "2026-12-28T02:25:38"
+      "sha": "8d71f5478f",
+      "comparado_em": "2026-12-31T15:57:01"
     },
     {
       "arquivo": "web-bko-ficha-usuario-mcp-dependente-expanded.png",

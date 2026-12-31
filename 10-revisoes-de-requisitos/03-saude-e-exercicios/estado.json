@@ -778,15 +778,14 @@
       "id": "saude-e-exercicios/BibliotecaExercicios",
       "titulo": "Biblioteca de exercícios",
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r35",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "055145cdb1055049",
+      "hash": "bea0fa993b7317ba",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
-        "RF-SAU-EXERCICIO-001": "5d32be0ec39cfe88",
+        "RF-SAU-EXERCICIO-001": "fa53498cd32c6d91",
         "RF-SAU-EXERCICIO-002": "a0828110329d5c99",
         "RF-SAU-EXERCICIO-003": "79070c32a631fb4f",
         "RF-SAU-EXERCICIO-004": "1611cf3fa6848c78",
@@ -997,6 +996,14 @@
           "hash": "055145cdb1055049",
           "hash_anterior": "74642d7f8267e7ab",
           "feedback": "correção mecânica (DEC-054: vale o estado filtro da mesma tela, aprovado); DIV-2117"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bea0fa993b7317ba"
         }
       ]
     },
@@ -1005,17 +1012,16 @@
       "id": "saude-e-exercicios/ExecucaoTreino",
       "titulo": "Execução guiada do treino",
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "25a2722492bbdc34",
+      "hash": "a1d889b2e7fa03c2",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
-        "RF-SAU-EXECUCAO-004": "f619151abfc7ebd2",
+        "RF-SAU-EXECUCAO-004": "8918a0d6e884b6b8",
         "RF-SAU-EXECUCAO-005": "c2710143176826b4",
         "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
@@ -1239,6 +1245,14 @@
           "hash": "25a2722492bbdc34",
           "hash_anterior": "925dd14cf87a3bdd",
           "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a1d889b2e7fa03c2"
         }
       ]
     },
@@ -1349,21 +1363,28 @@
           "hash": "3cdc9d509be9fcc2",
           "hash_anterior": "17ff394d07a8379a",
           "feedback": "correção mecânica (DEC-054: o merge junta mudanças já aprovadas, a DEC-1020 (DIV-521 e DIV-522) e a r36 do 03); DIV-521, DIV-522"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "53a6e6184b54a7d3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r36",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3cdc9d509be9fcc2",
+      "hash": "53a6e6184b54a7d3",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
-        "RF-SAU-EXECUCAO-008": "8bbd6bd8957ef621",
+        "RF-SAU-EXECUCAO-008": "02159363c73bd1b2",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
-        "RF-SAU-EXECUCAO-017": "ba1389487a6ae662",
+        "RF-SAU-EXECUCAO-017": "2d7a81b2149d707b",
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
         "RF-SAU-TREINO-007": "a79e504a042f9212"
       }
@@ -1809,14 +1830,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f619151abfc7ebd2"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8918a0d6e884b6b8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r29",
-      "data": "2026-12-19",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f619151abfc7ebd2"
+      "hash": "8918a0d6e884b6b8"
     },
     "RF:RF-SAU-EXECUCAO-005": {
       "tipo": "RF",
@@ -1941,14 +1970,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a46b5161ca595d48"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "02159363c73bd1b2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a46b5161ca595d48"
+      "hash": "02159363c73bd1b2"
     },
     "RF:RF-SAU-EXECUCAO-009": {
       "tipo": "RF",
@@ -2092,25 +2129,33 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "26a22465dff77ab9"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "eb53a640244654ca"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "26a22465dff77ab9"
+      "hash": "eb53a640244654ca"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
       "id": "RF-SAU-EXERCICIO-001",
       "titulo": "Buscar e filtrar exercícios da biblioteca",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5d32be0ec39cfe88",
+      "hash": "fa53498cd32c6d91",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -2151,6 +2196,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5d32be0ec39cfe88"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fa53498cd32c6d91"
         }
       ]
     },
@@ -2304,11 +2357,11 @@
       "id": "CAP-SAU-EXERCICIO",
       "titulo": "exercicios",
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r40",
-      "data": "2026-12-26",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7b62b5d33568686e",
+      "hash": "5ab6956c1489e216",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -2381,6 +2434,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7b62b5d33568686e"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5ab6956c1489e216"
         }
       ]
     },
@@ -2449,14 +2510,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e86d58f3641cdbdd"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d44ccdd0197a1b1f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e86d58f3641cdbdd"
+      "hash": "d44ccdd0197a1b1f"
     },
     "RF:RF-SAU-OBJETIVO-003": {
       "tipo": "RF",
@@ -2528,14 +2597,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9a5aa5e62f94625c"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "141e2385bcea4e6b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r10",
-      "data": "2026-12-12",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9a5aa5e62f94625c"
+      "hash": "141e2385bcea4e6b"
     },
     "RF:RF-SAU-OBJETIVO-006": {
       "tipo": "RF",
@@ -2549,14 +2626,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0a700181987496be"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b18fc9f305791d54"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0a700181987496be"
+      "hash": "b18fc9f305791d54"
     },
     "RF:RF-SAU-OBJETIVO-007": {
       "tipo": "RF",
@@ -2631,14 +2716,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "725a6d51e29940d6"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5e800f24a59362d1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "725a6d51e29940d6"
+      "hash": "5e800f24a59362d1"
     },
     "RF:RF-SAU-PROGRESSO-001": {
       "tipo": "RF",
@@ -4038,22 +4131,29 @@
           "hash": "20b03e47f0d6a97d",
           "hash_anterior": "1ac5c3504aff267a",
           "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f4f3b1cc79d18936"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "20b03e47f0d6a97d",
+      "hash": "f4f3b1cc79d18936",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
-        "RF-SAU-OBJETIVO-002": "e86d58f3641cdbdd",
+        "RF-SAU-OBJETIVO-002": "d44ccdd0197a1b1f",
         "RF-SAU-OBJETIVO-004": "a9707cc7c7e18656",
-        "RF-SAU-OBJETIVO-005": "9a5aa5e62f94625c",
-        "RF-SAU-OBJETIVO-006": "0a700181987496be",
+        "RF-SAU-OBJETIVO-005": "141e2385bcea4e6b",
+        "RF-SAU-OBJETIVO-006": "b18fc9f305791d54",
         "RF-SAU-OBJETIVO-007": "3deda94b15355108",
         "RF-SAU-PROGRESSO-009": "201ec02cd24b5ee3"
       }
@@ -5072,14 +5172,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "048845cb0d3baf82"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1f58f64b18dd2d75"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r26",
-      "data": "2026-12-17",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "048845cb0d3baf82"
+      "hash": "1f58f64b18dd2d75"
     },
     "CT:RF-SAU-EXECUCAO-005": {
       "tipo": "CT",
@@ -5204,14 +5312,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d504275eb8324d2a"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "eb811973aa7ec5b3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d504275eb8324d2a"
+      "hash": "eb811973aa7ec5b3"
     },
     "CT:RF-SAU-EXECUCAO-009": {
       "tipo": "CT",
@@ -5260,11 +5376,11 @@
       "id": "RF-SAU-EXERCICIO-001 · casos de teste",
       "titulo": "Buscar e filtrar exercícios da biblioteca",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r32",
-      "data": "2026-12-20",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7819415858c6bc17",
+      "hash": "1bbf186ba437655e",
       "historico": [
         {
           "rodada": "2026-12-13-r16",
@@ -5305,6 +5421,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7819415858c6bc17"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1bbf186ba437655e"
         }
       ]
     },
@@ -5502,14 +5626,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e54743dbf50a09cd"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7b16b494de75b500"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e54743dbf50a09cd"
+      "hash": "7b16b494de75b500"
     },
     "CT:RF-SAU-OBJETIVO-003": {
       "tipo": "CT",
@@ -7153,14 +7285,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "95b460efe385f2c8"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2d7a81b2149d707b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "95b460efe385f2c8"
+      "hash": "2d7a81b2149d707b"
     },
     "CT:RF-SAU-EXECUCAO-017": {
       "tipo": "CT",
@@ -7174,14 +7314,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "626d18e261c2b05e"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "426baf410632b5ed"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r36",
-      "data": "2026-12-24",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "626d18e261c2b05e"
+      "hash": "426baf410632b5ed"
     },
     "PQ:SAU-P-37": {
       "tipo": "PQ",
@@ -7402,6 +7550,393 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "7021facefdde73c0"
+    },
+    "PQ:SAU-P-43": {
+      "tipo": "PQ",
+      "id": "SAU-P-43",
+      "titulo": "\"Atualizar o treino com essas mudanças\" leva o exercício acrescentado e as séries a mais ou a menos, mas não diz isso na tela. Que linhas mostrar? (DIV-2610, DIV-2633)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3dd44b64e72236c6"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "6ab1d71fdc2d7b65",
+          "hash_anterior": "3dd44b64e72236c6",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6ab1d71fdc2d7b65"
+    },
+    "PQ:SAU-P-44": {
+      "tipo": "PQ",
+      "id": "SAU-P-44",
+      "titulo": "No resumo de um treino **já salvo**, o serviço não diz quais são essas outras mudanças. Mostrar as mesmas linhas ali também? (DIV-2610)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e589991b118f1417"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "b4e56c48c6ee52c9",
+          "hash_anterior": "e589991b118f1417",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b4e56c48c6ee52c9"
+    },
+    "PQ:SAU-P-45": {
+      "tipo": "PQ",
+      "id": "SAU-P-45",
+      "titulo": "O que \"Voltar\" faz no meio de \"Novo objetivo\"? Android e iPhone recuam um passo; o web e o protótipo saem do formulário e perdem o que foi digitado (DIV-2418)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "903a00055cd98db1"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "7d42697319b618c1",
+          "hash_anterior": "903a00055cd98db1",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7d42697319b618c1"
+    },
+    "PQ:SAU-P-46": {
+      "tipo": "PQ",
+      "id": "SAU-P-46",
+      "titulo": "Confirmação: em \"Novo objetivo\" de desempenho, corrigir o nome do exercício apaga a partida e o alvo já digitados. Fica assim? (DIV-2415)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "eee61f8b59d93a5d"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "c50be249e200d71a",
+          "hash_anterior": "eee61f8b59d93a5d",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c50be249e200d71a"
+    },
+    "PQ:SAU-P-47": {
+      "tipo": "PQ",
+      "id": "SAU-P-47",
+      "titulo": "Com o celular deitado e o descanso correndo, nenhuma série aparece no Android nem no iPhone. O que sai do topo? (DIV-2417)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "16449951dcdbd18d"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "1506ff9d6ad8952a",
+          "hash_anterior": "16449951dcdbd18d",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1506ff9d6ad8952a"
+    },
+    "PQ:SAU-P-48": {
+      "tipo": "PQ",
+      "id": "SAU-P-48",
+      "titulo": "Com o celular deitado e o teclado aberto, a busca de exercícios não mostra nenhum resultado. O que sai? (DIV-2612)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0ff119daa41b8d74"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "0b31dd378f320cf6",
+          "hash_anterior": "0ff119daa41b8d74",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0b31dd378f320cf6"
+    },
+    "PQ:SAU-P-49": {
+      "tipo": "PQ",
+      "id": "SAU-P-49",
+      "titulo": "Com o celular deitado e a letra em 200%, o Android corta nomes e quebra palavras nas telas de duas colunas da Saúde. Como arrumar? (DIV-2635)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "63863c91e8461074"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "efba3997c36bb760",
+          "hash_anterior": "63863c91e8461074",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "efba3997c36bb760"
+    },
+    "PQ:SAU-P-50": {
+      "tipo": "PQ",
+      "id": "SAU-P-50",
+      "titulo": "No iPhone, o que a barra acima do teclado numérico diz na série atual? Dois textos aprovados discordam: \"Próximo\" na carga e nada nas repetições, ou \"Registrar série\" nos dois (DIV-2448)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "31b05c0512f500e7"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "22cc8b4263a9647c",
+          "hash_anterior": "31b05c0512f500e7",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "22cc8b4263a9647c"
+    },
+    "PQ:SAU-P-51": {
+      "tipo": "PQ",
+      "id": "SAU-P-51",
+      "titulo": "O que o app diz depois de concluir, arquivar, reativar ou excluir um objetivo? O iPhone mostra só o nome do objetivo (DIV-2187)",
+      "historico": [
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "abb49c35eafa4dda"
+        },
+        {
+          "rodada": "2026-12-31-r42",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)",
+          "divergencias": [
+            "DIV-2610",
+            "DIV-2633",
+            "DIV-2418",
+            "DIV-2415",
+            "DIV-2417",
+            "DIV-2612",
+            "DIV-2635",
+            "DIV-2448",
+            "DIV-2187"
+          ],
+          "hash": "8f23aac83bb77dd4",
+          "hash_anterior": "abb49c35eafa4dda",
+          "feedback": "correção mecânica (DEC-054: as linhas das perguntas passaram a registrar a decisão já aprovada pelo responsável em 2026-12-31 (r42)); DIV-2610, DIV-2633, DIV-2418, DIV-2415, DIV-2417, DIV-2612, DIV-2635, DIV-2448, DIV-2187"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-31-r42",
+      "data": "2026-12-31",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8f23aac83bb77dd4"
     }
   },
   "rodadas": [
@@ -7870,6 +8405,16 @@
         "em": "2026-12-27T12:34:20",
         "confirmado_por": "Guilherme, cartão da thread 'Fechar a Saúde no Android', 2026-12-27 12:33 UTC (Aprovar tudo)"
       }
+    },
+    {
+      "rodada": "2026-12-31-r42",
+      "gerada_em": "2026-12-31T08:54:38",
+      "itens": 228,
+      "registrada_em": "2026-12-31T13:30:49",
+      "revisor": "Guilherme",
+      "aprovados": 28,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

@@ -89,9 +89,9 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
     val confirm = rememberConfirm()
-    var renaming by remember { mutableStateOf(false) }
-    var renamingFamily by remember { mutableStateOf(false) }
-    var unknownLink by remember { mutableStateOf(false) }
+    val renaming by viewModel.renaming.collectAsStateWithLifecycle()
+    val renamingFamily by viewModel.renamingFamily.collectAsStateWithLifecycle()
+    var unknownLink by rememberSaveable { mutableStateOf(false) }
     val training by viewModel.training.state.collectAsStateWithLifecycle()
     var editingTraining by rememberSaveable { mutableStateOf(false) }
     val content = (state as? Load.Ready)?.value
@@ -125,7 +125,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
         // The family's rename pencil stays in the TopBar of the list-detail, over any profile (FamiliaAdaptativa).
         actions = if (wide && content!!.data.viewer.isAdmin) ({
             OfflineGuard(online, viewModel::requireOnline) { enabled ->
-                MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renamingFamily = true }, enabled = enabled)
+                MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { viewModel.renamingFamily.value = true }, enabled = enabled)
             }
         }) else null,
         snackbar = snackbar,
@@ -161,9 +161,9 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
                 // The refused reauthentication goes below the header (PerfilAdulto · reautenticacaoRecusada).
                 if (error != ReauthenticationRefused) ErrorBanner(error)
                 CompositionLocalProvider(LocalWideDetail provides wide) { when {
-                    c.member.status == MemberStatus.Pending -> PendingMember(c, viewModel, confirm, onRename = { renaming = true })
-                    c.member.kind == MemberKind.Dependent -> DependentProfile(c, viewModel, confirm, onRename = { renaming = true }, onTraining = { editingTraining = true })
-                    else -> AdultProfile(c, viewModel, confirm, onRename = { renaming = true })
+                    c.member.status == MemberStatus.Pending -> PendingMember(c, viewModel, confirm, onRename = { viewModel.renaming.value = true })
+                    c.member.kind == MemberKind.Dependent -> DependentProfile(c, viewModel, confirm, onRename = { viewModel.renaming.value = true }, onTraining = { editingTraining = true })
+                    else -> AdultProfile(c, viewModel, confirm, onRename = { viewModel.renaming.value = true })
                 } }
             }
         }
@@ -188,10 +188,10 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             help = { if (pending) resources.getString(R.string.pending_fix_name_help, it) else resources.getString(R.string.adult_edit_name_help) },
             busy = busy,
             error = error,
-            onSave = { viewModel.rename(it) { renaming = false } },
+            onSave = { viewModel.rename(it) },
             onDismiss = {
                 viewModel.clearError()
-                renaming = false
+                viewModel.renaming.value = false
             },
         )
     }
@@ -203,10 +203,10 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             help = { renameHelp },
             busy = busy,
             error = error,
-            onSave = { viewModel.renameFamily(it) { renamingFamily = false } },
+            onSave = { viewModel.renameFamily(it) },
             onDismiss = {
                 viewModel.clearError()
-                renamingFamily = false
+                viewModel.renamingFamily.value = false
             },
         )
     }
