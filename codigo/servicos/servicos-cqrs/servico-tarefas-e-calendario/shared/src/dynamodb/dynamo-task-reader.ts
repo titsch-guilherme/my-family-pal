@@ -41,6 +41,10 @@ export class DynamoTaskReader implements TaskReader {
     return this.#query<TaskSeries>(familyId, 'begins_with(SK, :from)', { ':from': 'OPEN#' });
   }
 
+  everyTask(familyId: string): Promise<TaskSeries[]> {
+    return this.#query<TaskSeries>(familyId, 'begins_with(SK, :from)', { ':from': mainSk('TASK', '') });
+  }
+
   tasks(familyId: string, ids: ReadonlyArray<string>): Promise<TaskSeries[]> {
     return this.#batch<TaskSeries>(familyId, ids.map((id) => mainSk('TASK', id)));
   }

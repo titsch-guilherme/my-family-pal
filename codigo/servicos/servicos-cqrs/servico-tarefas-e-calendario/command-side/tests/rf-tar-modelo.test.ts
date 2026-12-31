@@ -66,6 +66,15 @@ describe('RF-TAR-MODELO-001 Guardar uma tarefa na caixa de tarefas', () => {
     expect(await box(t)).toHaveLength(3);
   });
 
+  it('[RF-TAR-MODELO-001] a template has no end of the repetition, new or changed (TAR-P-26)', async () => {
+    const t = await setup();
+    const recurrence = { ...weekly('MO'), until: '2027-06-30' };
+    expect((await save(t, { ...mala, recurrence })).body).toMatchObject({ status: 400, errors: [{ pointer: '/recurrence/until' }] });
+    const templateId = (await save(t, mala)).body.result.templateId;
+    expect((await t.send('jessica', 'UpdateTaskTemplate', { templateId, changes: { recurrence }, expectedVersion: 1 })).status).toBe(400);
+    expect(await box(t)).toMatchObject([{ recurrence: null, version: 1 }]);
+  });
+
   it('[RF-TAR-MODELO-001] from a task that exists; one that is gone is refused', async () => {
     const t = await setup();
     const seriesId = await t.chore('guilherme', { title: 'Trocar o filtro', date: WED, recurrence: { mode: 'afterCompletion', delay: { unit: 'month', interval: 3 } } });
