@@ -32,6 +32,7 @@ import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTrackChanged
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryRules
@@ -182,7 +183,7 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.diary_planned_sheet_title, FoodsFormat.lower(DiaryFormat.mealName(res, meal))), closeLabel = stringResource(R.string.common_close), busy = busy) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (chosen.any { it.adjusted?.hasFlexible == true }) DaySummaryCompact(chosen.fold(diary) { day, line -> day.with(line.values) }, inSheet = true)
-            if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+            if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
             lines.forEachIndexed { i, line ->
                 key(i) {
                     PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next -> change(i, next) }, onSwap = {

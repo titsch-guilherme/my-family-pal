@@ -26,8 +26,6 @@ import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -49,6 +47,7 @@ import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFieldPlace
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
 import com.myfamilypal.core.designsystem.components.MfpFoodItem
@@ -60,6 +59,7 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpFieldPlace
 import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -124,15 +124,15 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
     // The first field to correct may be far above the button (DIV-1163): a text field gets the focus, a list is scrolled to.
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
-    val focus = remember { listOf(FormField.Name, FormField.Servings, FormField.PrepMinutes).associateWith { FocusRequester() } }
-    val place = remember { listOf(FormField.Meals, FormField.Ingredients).associateWith { BringIntoViewRequester() } }
+    val places = remember { listOf(FormField.Name, FormField.Servings, FormField.PrepMinutes).associateWith { MfpFieldPlace() } }
+    val lists = remember { listOf(FormField.Meals, FormField.Ingredients).associateWith { BringIntoViewRequester() } }
     var attempt by remember { mutableIntStateOf(0) }
     val save = {
         attempt++
         vm.save()
         FormField.entries.firstOrNull { it in errors }?.let { field ->
-            focus[field]?.let { runCatching { it.requestFocus() } }
-            place[field]?.let {
+            places[field]?.let { scope.launch { it.show() } }
+            lists[field]?.let {
                 // Nothing to type in there; and the message of the ingredients only has a place in the next frame.
                 focusManager.clearFocus()
                 scope.launch {
@@ -158,9 +158,9 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
         // RF-ALI-RECEITA-004 C02 (RN-ALI-RECEITA-006): the menus that use it keep the values; generating again uses the new version.
         // The banners sit above the form's stack, 16 dp from it (the page gap), not the 12 of the fields.
         if (s.menuWeeks.isNotEmpty()) MfpBanner(stringResource(R.string.recipes_in_menu_edit_note, RecipesFormat.weeksText(res, s.menuWeeks)), Modifier.padding(bottom = 4.dp), tone = MfpTone.Info)
-        MfpField(label = stringResource(R.string.nutrition_name), value = form.name, onValueChange = { v -> vm.change { it.copy(name = v) } }, Modifier.focusRequester(focus.getValue(FormField.Name)), maxLength = 80, error = shown(FormField.Name))
+        MfpField(label = stringResource(R.string.nutrition_name), value = form.name, onValueChange = { v -> vm.change { it.copy(name = v) } }, Modifier.mfpFieldPlace(places.getValue(FormField.Name)), maxLength = 80, error = shown(FormField.Name))
         // sx-fieldset: the legend in the field label style, the checkboxes and the help, 8 dp apart.
-        Column(Modifier.bringIntoViewRequester(place.getValue(FormField.Meals)), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.bringIntoViewRequester(lists.getValue(FormField.Meals)), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.recipes_meals_question), style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = MfpTheme.colors.textPrimary)
             // The checkbox rows keep their 48 dp targets; the prototype's 44 dp label rows sit 4 dp higher (mfp-checkbox).
             Column(Modifier.trimVertical(top = 4.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -176,11 +176,11 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
         }
         // sx-fields: stacked on the phone, side by side from 600 dp, 16 dp apart.
         val servingsField: @Composable (Modifier) -> Unit = { m ->
-            MfpField(label = stringResource(R.string.recipes_yield_field), value = form.servings, onValueChange = { v -> vm.change { it.copy(servings = v) } }, m.focusRequester(focus.getValue(FormField.Servings)), kind = MfpFieldKind.Integer, error = shown(FormField.Servings))
+            MfpField(label = stringResource(R.string.recipes_yield_field), value = form.servings, onValueChange = { v -> vm.change { it.copy(servings = v) } }, m.mfpFieldPlace(places.getValue(FormField.Servings)), kind = MfpFieldKind.Integer, error = shown(FormField.Servings))
         }
         val prepField: @Composable (Modifier) -> Unit = { m ->
             MfpField(
-                label = stringResource(R.string.recipes_prep_time), value = form.prepMinutes, onValueChange = { v -> vm.change { it.copy(prepMinutes = v) } }, m.focusRequester(focus.getValue(FormField.PrepMinutes)),
+                label = stringResource(R.string.recipes_prep_time), value = form.prepMinutes, onValueChange = { v -> vm.change { it.copy(prepMinutes = v) } }, m.mfpFieldPlace(places.getValue(FormField.PrepMinutes)),
                 kind = MfpFieldKind.Integer, unit = "min", optionalLabel = stringResource(R.string.nutrition_optional), error = shown(FormField.PrepMinutes),
             )
         }
@@ -209,7 +209,7 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
                 }
             }
         }
-        shown(FormField.Ingredients)?.let { Text(it, Modifier.bringIntoViewRequester(place.getValue(FormField.Ingredients)).semantics { liveRegion = LiveRegionMode.Polite }, color = MfpTheme.colors.dangerFg, fontSize = 13.sp) }
+        shown(FormField.Ingredients)?.let { Text(it, Modifier.bringIntoViewRequester(lists.getValue(FormField.Ingredients)).semantics { liveRegion = LiveRegionMode.Polite }, color = MfpTheme.colors.dangerFg, fontSize = 13.sp) }
         MfpButton(stringResource(R.string.recipes_add_ingredient), vm::openSearch, Modifier.fillMaxWidth(), style = MfpButtonStyle.Secondary, icon = RecipeIcons.Plus)
         val servings = form.servings.trim().toIntOrNull()
         if (servings != null && servings in 1..50 && form.ingredients.isNotEmpty()) {
@@ -307,7 +307,7 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
     val measure = measures.first { it.measureId == measureId }
     val typed = RecipeRules.parseQuantity(quantity)
     // What was not typed again stays exactly as kept, without the rounding of the field.
-    val q = if (typed != null && editing != null && quantity == initialQuantity && measureId == editing.measureId) editing.quantity else typed?.let { FoodUnits.storedQuantity(it, measureId) }
+    val q = if (typed != null && editing != null && quantity == initialQuantity && measureId == editing.measureId) editing.quantity else typed?.let { FoodUnits.storedQuantity(it, measureId) }?.takeIf { it <= RecipeRules.MAX_QUANTITY }
     val computed = q?.let { RecipeRules.ingredientValues(food, measure, it) }
     val verified = stringResource(R.string.foods_verified)
     val done = {
@@ -349,7 +349,7 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
         MfpShortFieldRow(howMuch to null, measureLabel to options.firstOrNull { it.first == measureId }?.second, narrow = { short ->
             MfpField(
                 label = howMuch, value = quantity, onValueChange = { quantity = it }, short,
-                kind = MfpFieldKind.Decimal, error = if (tried && q == null) stringResource(if (RecipeRules.isTooMuch(quantity)) R.string.add_food_quantity_too_large else R.string.add_food_quantity_invalid) else null,
+                kind = MfpFieldKind.Decimal, error = if (tried && q == null) stringResource(if (typed != null) R.string.add_food_quantity_too_large else R.string.add_food_quantity_invalid) else null,
             )
         }, wide = { rest -> PickerField(measureLabel, measureId, options, { measureId = it }, rest) })
         if (computed != null) {

@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,6 +46,7 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFieldPlace
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpFoodBadge
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
@@ -66,6 +68,8 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTabs
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpFieldPlace
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -84,6 +88,7 @@ import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.QuickItem
 import com.myfamilypal.feature.foods.domain.RecipeHit
+import kotlinx.coroutines.launch
 
 /** Adicionar alimento (RF-ALI-DIARIO-003, -005, -007, -009, -014 C05, -017): prototype AdicionarAlimento. */
 @Composable
@@ -642,7 +647,7 @@ private fun HowMuchScreen(
                 MfpNutritionFacts(factsRows(food), note = sourceLine(food))
             }
         }
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
     }
     if (asking != null && avoids != null && conflict != null) {
         RestrictionDialog(RestrictionWarning(avoids, listOf(conflict), total = 1), memberName, onConfirm = { onLog(asking) }, onDismiss = onCancel)
@@ -666,6 +671,9 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
     val kcalOk = k != null && !k.isNaN() && k == Math.floor(k) && k >= 1 && k <= 5000
     fun macroOk(text: String) = number(text).let { it == null || (!it.isNaN() && it >= 0 && it <= 500) }
     val valid = kcalOk && macroOk(carbs) && macroOk(protein) && macroOk(fat) && name.trim().length <= 60
+    // The calories, the first field to correct, may be above what is on screen (DIV-2651).
+    val kcalPlace = remember { MfpFieldPlace() }
+    val scope = rememberCoroutineScope()
     val optional = stringResource(R.string.nutrition_optional)
     val macroError = stringResource(R.string.add_food_macro_limit)
     // While it is sent, going back keeps the screen (RF-APP-TELA-002 C05).
@@ -682,6 +690,8 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
                     tried = true
                     if (valid) {
                         onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
+                    } else if (!kcalOk) {
+                        scope.launch { kcalPlace.show() }
                     }
                 }, Modifier.fillMaxWidth(), large = true, busy = busy)
             }
@@ -692,6 +702,7 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
             label = stringResource(R.string.nutrition_calories),
             value = kcalText,
             onValueChange = { kcalText = it },
+            modifier = Modifier.mfpFieldPlace(kcalPlace),
             kind = MfpFieldKind.Integer,
             unit = "kcal",
             error = if (tried && !kcalOk) stringResource(R.string.add_food_quick_limit) else null,
@@ -720,7 +731,7 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
                 }
             }
         }
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
     }
 }
 

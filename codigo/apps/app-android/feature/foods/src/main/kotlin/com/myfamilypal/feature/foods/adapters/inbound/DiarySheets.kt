@@ -42,6 +42,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -180,7 +181,7 @@ internal fun EditEntryScreen(
             }
         },
     ) {
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
         if (dish != null) DaySummaryCompact(diary.with(values, before = entry.values))
         Panel {
             PanelHeading(entry.name)

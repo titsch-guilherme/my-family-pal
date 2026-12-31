@@ -14,6 +14,7 @@ import com.myfamilypal.feature.recipes.domain.Meal
 import com.myfamilypal.feature.recipes.domain.RecipeInput
 import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
+import org.robolectric.annotation.Config
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -64,6 +65,21 @@ class RfAliReceita003Test : RecipesScreenTest() {
         s.click("Salvar receita")
         s.idle(1_000)
         compose.onNodeWithText("ao menos um ingrediente", substring = true).assertIsDisplayed()
+    }
+
+    /** The second time, the name already has the focus. On a short phone, where the whole form rolls. */
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h400dp-port-notnight-xhdpi")
+    fun `(RF-ALI-RECEITA-003) o primeiro campo a corrigir vem para a vista a cada tentativa (DIV-1163)`() {
+        s.form()
+        repeat(2) {
+            compose.onNodeWithContentDescription("Modo de preparo", substring = true).performScrollTo()
+            s.idle()
+            compose.onNodeWithContentDescription("Nome", substring = true).assertIsNotDisplayed()
+            s.click("Salvar receita")
+            s.idle(1_000)
+            compose.onNodeWithContentDescription("Nome", substring = true).assertIsDisplayed().assertIsFocused()
+        }
     }
 
     private fun addIngredient(search: String, name: String, quantity: String) {

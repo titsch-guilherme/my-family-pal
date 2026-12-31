@@ -193,7 +193,7 @@ internal object DiaryFormat {
         typedQuantity(text)?.let { FoodUnits.storedQuantity(it, measureId) }?.takeIf { it > 0 && it <= MAX_QUANTITY }
 
     /** With two decimals at most. */
-    private fun typedQuantity(text: String) = typedNumber(text).toDoubleOrNull()?.let { (it * 100).roundToLong() / 100.0 }
+    private fun typedQuantity(text: String) = typedNumber(text).toDoubleOrNull()?.takeIf { it > 0 }?.let { (it * 100).roundToLong() / 100.0 }
 
     /** Why [parseQuantity] refuses the text: past the limit, a greater number would not help (RF-ALI-DIARIO-003 C05). */
     @StringRes
