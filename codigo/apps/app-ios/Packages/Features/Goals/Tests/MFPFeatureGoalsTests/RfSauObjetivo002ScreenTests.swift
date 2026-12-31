@@ -105,13 +105,38 @@ import ViewInspector
 
         m.initialText = "3"; m.targetText = "5"
         _ = m.back()
-        m.performanceName = "Correr na rua"
+        m.performanceName = " correr "
         m.next()
-        #expect(m.initialText == "3" && m.targetText == "5", "corrigir o nome guarda os valores")
+        #expect(m.initialText == "3" && m.targetText == "5", "o mesmo exercício, escrito de outro jeito")
         _ = m.back()
         m.performanceUnit = "min"
         m.next()
         #expect(m.initialText.isEmpty && m.targetText.isEmpty, "a unidade nova pede valores novos")
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C03 Desempenho: a sugestão de um exercício não passa para outro da mesma unidade (DIV-2415)")
+    func valuesOfAnotherExercise() async throws {
+        let w = World()
+        let draft = GoalDraft(memberId: FakeGoalsGateway.guilherme, type: .performance, measure: .performance("Supino"), unit: "kg",
+                              initialValue: 60, targetValue: 80, deadline: nil, title: "Supino em 80 kg")
+        _ = try await w.useCases.createGoal(try await w.load(), draft)
+        let m = GoalFormModel(useCases: w.useCases, session: GoalsSession())
+        await m.refresh()
+        m.type = .performance
+        m.next()
+        m.performanceName = "Supino"
+        m.performanceUnit = "kg"
+        m.next()
+        #expect(m.initialText == "60")
+        m.targetText = "90"
+        _ = m.back()
+        m.performanceName = "Agachamento"
+        m.next()
+        #expect(m.initialText.isEmpty && m.targetText.isEmpty)
+        _ = m.back()
+        m.performanceName = "Supino"
+        m.next()
+        #expect(m.initialText == "60")
     }
 
     @Test("[RF-SAU-OBJETIVO-002] C02 Medida corporal: trocar de medida ou de pessoa traz o registro dela (DIV-2415)")

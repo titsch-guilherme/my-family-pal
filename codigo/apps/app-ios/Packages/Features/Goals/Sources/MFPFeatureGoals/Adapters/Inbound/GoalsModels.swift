@@ -399,15 +399,15 @@ public final class GoalFormModel: GoalsActionModel {
     /// Whose the values on the screen are: the member, the measure and its unit.
     @ObservationIgnored private var valuesOf: (member: String?, measure: MeasureKey, unit: String)?
 
-    /// The values stay only while the measure is the same: 81,4 kg would become 81,4 km (DIV-2415). In a performance the
-    /// name may be corrected; another unit asks for other values. For another member, the start is the one of that member.
+    /// The values stay only while the measure is the same: 81,4 kg would become 81,4 km, and the 60 kg of one exercise would
+    /// be the start of another (DIV-2415). For another member, the start is the one of that member.
     private func startValues() {
         guard editing == nil, let m = measure else { return }
         if let was = valuesOf {
-            if was.unit != unit || was.measure != m && (was.measure.performanceName == nil || m.performanceName == nil) {
+            if was.unit != unit || !was.measure.same(as: m) {
                 initialText = ""; targetText = ""
                 if !titleEdited { title = "" }
-            } else if was.member != data?.member.memberId || was.measure != m && latest(m) != nil {
+            } else if was.member != data?.member.memberId {
                 initialText = ""
             }
         }
