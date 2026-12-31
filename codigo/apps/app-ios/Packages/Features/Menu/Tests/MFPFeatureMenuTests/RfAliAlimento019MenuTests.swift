@@ -37,9 +37,9 @@ import Testing
         let m = await withFoodBreakfast().adjust(day, .breakfast)
         #expect(MFmt.perServing(try #require(m.content?.shown)) == "1 xícara por porção · 90 kcal")
         await m.choose("Omelete de legumes")
-        if m.confirm != nil { await m.confirmPick() }
-        #expect(m.content?.shown.recipeName == "Omelete de legumes")
-        #expect(m.content?.shown.serving == nil)
+        if m.confirm != nil { _ = await m.confirmPick() }
+        let shown = try #require(m.content?.shown)
+        #expect(shown.recipeName == "Omelete de legumes" && shown.serving == nil)
     }
 
     @Test("[RF-ALI-ALIMENTO-019] C05 Alimento com restrição de um membro - o mesmo aviso de uma receita")

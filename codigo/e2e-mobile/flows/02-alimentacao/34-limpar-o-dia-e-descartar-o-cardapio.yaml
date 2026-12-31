@@ -3,10 +3,11 @@ name: "[RF-ALI-CARDAPIO-019][RF-ALI-CARDAPIO-020][RF-ALI-DIARIO-006] 34 limpar o
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 34 — Limpar um dia e descartar o cardápio da semana (módulo 02, Android; o iPhone entra com a tela dele). Caixa preta contra
+# Jornada 34 — Limpar um dia e descartar o cardápio da semana (módulo 02, Android e iPhone). Caixa preta contra
 # dev (ADR-0066): uma conta de teste vazia. Nada é simulado. O dia limpo é o de hoje, que é o que o Cardápio abre.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
@@ -196,12 +197,13 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (de \\S+ )?(a \\d+ )?de .* · aprovado"
     timeout: 20000
+# No iPhone, cada ação é lida com a linha de baixo dela: "Limpar sábado, 12, Tira as 4 refeições do dia".
 - tapOn: "Mais ações"
 - extendedWaitUntil:
-    visible: "Tira as 4 refeições do dia"
+    visible: "(.*, )?Tira as 4 refeições do dia"
     timeout: 15000
 - takeScreenshot: ${PLAT}-e2e-02-34-mais-acoes
-- tapOn: "Limpar \\S+, \\d+"
+- tapOn: "Limpar \\S+, \\d+(, .*)?"
 - extendedWaitUntil:
     visible: "Limpar \\S+, \\d+\\?"
     timeout: 15000
@@ -222,9 +224,9 @@ onFlowComplete:
     direction: UP
 - tapOn: "Mais ações"
 - extendedWaitUntil:
-    visible: "Tira as 4 refeições do dia"
+    visible: "(.*, )?Tira as 4 refeições do dia"
     timeout: 15000
-- tapOn: "Limpar \\S+, \\d+"
+- tapOn: "Limpar \\S+, \\d+(, .*)?"
 - extendedWaitUntil:
     visible: "Limpar \\S+, \\d+\\?"
     timeout: 15000
@@ -310,9 +312,9 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Mais ações"
 - extendedWaitUntil:
-    visible: "Descartar o cardápio"
+    visible: "Descartar o cardápio(, .*)?"
     timeout: 15000
-- tapOn: "Descartar o cardápio"
+- tapOn: "Descartar o cardápio(, .*)?"
 - extendedWaitUntil:
     visible: "Descartar o cardápio de .*\\?"
     timeout: 15000
@@ -327,9 +329,9 @@ onFlowComplete:
 - waitForAnimationToEnd
 - tapOn: "Mais ações"
 - extendedWaitUntil:
-    visible: "Descartar o cardápio"
+    visible: "Descartar o cardápio(, .*)?"
     timeout: 15000
-- tapOn: "Descartar o cardápio"
+- tapOn: "Descartar o cardápio(, .*)?"
 - extendedWaitUntil:
     visible: "Descartar o cardápio de .*\\?"
     timeout: 15000

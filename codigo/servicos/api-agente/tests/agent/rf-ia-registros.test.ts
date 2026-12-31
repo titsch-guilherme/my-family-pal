@@ -35,6 +35,16 @@ const weigh = (value: number, over: object = {}) => call('record_progress', { me
 const denied = () => Response.json({ code: 'forbidden' }, { status: 403 });
 
 describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
+  it('[RF-IA-CONVERSA-011] C02 Consultando e salvando: only a change that is made right away says "Salvando…"', async () => {
+    const statusOf = async (step: ReturnType<typeof call>) => {
+      const chat = await setup(new ScriptedModel(step, say('Pronto.')));
+      return (await chat.send('oi')).events.flatMap((event) => (event.type === 'tool.started' ? [event.statusKey] : []));
+    };
+    expect(await statusOf(weigh(71.4))).toEqual(['assistant.status.saving']);
+    expect(await statusOf(call('list_family_members'))).toEqual(['assistant.status.reading']);
+    expect(await statusOf(call('delete_progress_entry', { entryId: 'entry-1' }))).toEqual(['assistant.status.reading']);
+  });
+
   it('[RF-IA-CONVERSA-005] C02 Desfazer um registro simples', async () => {
     const chat = await setup(new ScriptedModel(weigh(71.4), say('Registrei.')));
     const { events } = await chat.send('pesei 71,4 hoje');
