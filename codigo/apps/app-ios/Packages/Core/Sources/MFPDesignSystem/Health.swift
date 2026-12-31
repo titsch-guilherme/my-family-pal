@@ -173,11 +173,12 @@ public struct MfpStepProgress: View {
         public init(label: String, current: Bool, enabled: Bool) { self.label = label; self.current = current; self.enabled = enabled }
     }
     let steps: [(Step, String)]
-    let label: String
+    /// Nil: only the bars, with the label and the arrows in `MfpStepNav`, in another place.
+    let label: String?
     let nav: Nav?
     let summary: Summary?
     let onSelect: (Int) -> Void
-    public init(steps: [(Step, String)], label: String, nav: Nav? = nil, summary: Summary? = nil, onSelect: @escaping (Int) -> Void = { _ in }) {
+    public init(steps: [(Step, String)], label: String?, nav: Nav? = nil, summary: Summary? = nil, onSelect: @escaping (Int) -> Void = { _ in }) {
         self.steps = steps; self.label = label; self.nav = nav; self.summary = summary; self.onSelect = onSelect
     }
     public var body: some View {
@@ -204,15 +205,42 @@ public struct MfpStepProgress: View {
                 }
             }
             if let nav {
-                HStack(spacing: 4) {
-                    arrow("M15 6l-6 6 6 6", nav.previous, nav.onPrevious)
-                    Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
-                        .frame(maxWidth: .infinity)
-                    arrow("M9 6l6 6-6 6", nav.next, nav.onNext)
-                }
-            } else {
+                MfpStepNav(label ?? "", nav: nav)
+            } else if let label {
                 Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
             }
+        }
+    }
+    @ViewBuilder private func bar(_ s: Step) -> some View {
+        switch s {
+        case .done: Capsule().fill(MfpColor.successFg).frame(height: 4)
+        case .current: Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6)
+        case .pending: Capsule().fill(MfpColor.progressTrack).frame(height: 4)
+        case .partial:
+            Capsule().fill(MfpColor.progressTrack).frame(height: 4).overlay(alignment: .leading) {
+                GeometryReader { g in Rectangle().fill(MfpColor.successFg).frame(width: g.size.width / 2) }
+            }.clipShape(.capsule)
+        case .skipped:
+            Capsule().fill(.clear).frame(height: 4).overlay {
+                GeometryReader { g in
+                    HStack(spacing: 3) { ForEach(0..<Int(g.size.width / 7) + 1, id: \.self) { _ in Rectangle().fill(MfpColor.borderStrong).frame(width: 4) } }
+                }.clipShape(.capsule)
+            }
+        }
+    }
+}
+
+/// The label between "Exercício anterior" and "Próximo exercício": under the bars, or in the top bar with the phone on its side.
+public struct MfpStepNav: View {
+    let label: String
+    let nav: MfpStepProgress.Nav
+    public init(_ label: String, nav: MfpStepProgress.Nav) { self.label = label; self.nav = nav }
+    public var body: some View {
+        HStack(spacing: 4) {
+            arrow("M15 6l-6 6 6 6", nav.previous, nav.onPrevious)
+            Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+                .frame(maxWidth: .infinity)
+            arrow("M9 6l6 6-6 6", nav.next, nav.onNext)
         }
     }
     private func arrow(_ glyph: String, _ label: String, _ action: (() -> Void)?) -> some View {
@@ -231,23 +259,6 @@ public struct MfpStepProgress: View {
         }
         .opacity(action == nil ? 0.4 : 1)
         .accessibilityLabel(label)
-    }
-    @ViewBuilder private func bar(_ s: Step) -> some View {
-        switch s {
-        case .done: Capsule().fill(MfpColor.successFg).frame(height: 4)
-        case .current: Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6)
-        case .pending: Capsule().fill(MfpColor.progressTrack).frame(height: 4)
-        case .partial:
-            Capsule().fill(MfpColor.progressTrack).frame(height: 4).overlay(alignment: .leading) {
-                GeometryReader { g in Rectangle().fill(MfpColor.successFg).frame(width: g.size.width / 2) }
-            }.clipShape(.capsule)
-        case .skipped:
-            Capsule().fill(.clear).frame(height: 4).overlay {
-                GeometryReader { g in
-                    HStack(spacing: 3) { ForEach(0..<Int(g.size.width / 7) + 1, id: \.self) { _ in Rectangle().fill(MfpColor.borderStrong).frame(width: 4) } }
-                }.clipShape(.capsule)
-            }
-        }
     }
 }
 
@@ -292,9 +303,12 @@ public struct MfpSetRow: View {
     /// The values of a set already done open its correction (RF-SAU-EXECUCAO-002 C07).
     let editLabel: String
     let onEdit: (() -> Void)?
+    /// With the phone on its side, a set already done takes only the 44 pt of its check.
+    let low: Bool
     public init(index: Int, state: State, load: String?, reps: String, hint: String? = nil, recordLabel: String? = nil,
                 checkLabel: String?, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, editLabel: String = "",
-                onEdit: (() -> Void)? = nil, onCheck: (() -> Void)?) {
+                low: Bool = false, onEdit: (() -> Void)? = nil, onCheck: (() -> Void)?) {
+        self.low = low
         self.editLabel = editLabel; self.onEdit = onEdit
         self.index = index; self.state = state; self.load = load; self.reps = reps; self.hint = hint; self.recordLabel = recordLabel
         self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck; self.editor = editor
@@ -326,7 +340,7 @@ public struct MfpSetRow: View {
             }
         }
         .padding(.horizontal, MfpSpace.s4)
-        .frame(minHeight: 56)
+        .frame(minHeight: low && state == .done ? 44 : 56)
         .background(state == .current ? MfpColor.actionSecondaryBg : .clear)
         .overlay(alignment: .leading) {
             if state == .current { UnevenRoundedRectangle(bottomTrailingRadius: 4, topTrailingRadius: 4).fill(MfpColor.actionPrimaryBg).frame(width: 4).padding(.vertical, 8) }
@@ -345,7 +359,8 @@ public struct MfpSetRow: View {
     }
 
     private func cell(_ value: String, hint: String?, label: String, record: String?, field: MfpSetField) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        let across = low && state == .done
+        return (across ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 2))) {
             if state == .current, let editor, let text = field == .load ? editor.load : editor.reps {
                 SetInput(text: text, field: field, focus: editor.focus, decimal: field == .load || editor.decimalReps, time: field == .reps && editor.time, label: label,
                          onSubmit: editor.onSubmit)
@@ -463,14 +478,43 @@ public struct MfpRestTimer: View {
     /// `__actions`: "Pausar" ou "Retomar" e "Usar {tempo} sempre", embaixo da barra.
     let actions: [Adjust]
     let reader: MfpReaderSpot.Focus?
+    /// The low strip of the phone on its side (DEC-2413): the adjustments and "Pausar", always in the same place, and the time.
+    let strip: Bool
     public init(title: String, time: String, next: String, progress: Double, done: Bool, minus: Adjust?, plus: Adjust?, accessibilityText: String,
-                oneLine: Bool = false, skip: Adjust? = nil, paused: Bool = false, actions: [Adjust] = [], reader: MfpReaderSpot.Focus? = nil) {
-        self.reader = reader
+                oneLine: Bool = false, skip: Adjust? = nil, paused: Bool = false, actions: [Adjust] = [], reader: MfpReaderSpot.Focus? = nil, strip: Bool = false) {
+        self.reader = reader; self.strip = strip
         self.oneLine = oneLine; self.skip = skip; self.paused = paused; self.actions = actions
         self.title = title; self.time = time; self.next = next; self.progress = progress; self.done = done
         self.minus = minus; self.plus = plus; self.accessibilityText = accessibilityText
     }
-    public var body: some View { if oneLine { line } else { panel } }
+    public var body: some View { if oneLine { line } else if strip { low } else { panel } }
+
+    /// Touching a button moves neither the others nor the height; with a large text the label is cut, never the time.
+    private var low: some View {
+        HStack(spacing: 10) {
+            if !done {
+                if let minus { adjust(minus, height: 44) }
+                if let plus { adjust(plus, height: 44) }
+                if let first = actions.first { action(first, height: 44) }
+            }
+            Spacer(minLength: 0)
+            HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) {
+                Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85).mfpReader(reader, at: .rest)
+                if done { Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpReader(reader, at: .rest) }
+                Text(time).font(MfpFont.serif(28, .title)).monospacedDigit().opacity(paused ? 0.7 : 1)
+                    .fixedSize().layoutPriority(1).mfpReader(reader, at: .rest)
+            }
+            .lineLimit(1)
+        }
+        .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
+        .padding(.horizontal, MfpSpace.s4).padding(.vertical, 6)
+        .frame(minHeight: 56)
+        .background(done ? MfpColor.successBg : MfpColor.bgBrand)
+        .accessibilityElement(children: done ? .ignore : .contain)
+        .accessibilityLabel(accessibilityText)
+        .accessibilityValue(done ? next : "")
+        .mfpReader(done ? reader : nil, at: .rest)
+    }
 
     /// `kf-rest` of the TecladoEFolhas prototype: 8/16 pt of padding, label and 24 pt time on one baseline, the pill with 44.
     private var line: some View {
@@ -530,13 +574,13 @@ public struct MfpRestTimer: View {
         .mfpReader(done ? reader : nil, at: .rest)
     }
     /// `__action`: pílula de 48 com fundo branco a 16 %, 700 14 e ícone de 18.
-    private func action(_ a: Adjust) -> some View {
+    private func action(_ a: Adjust, height: CGFloat = 48) -> some View {
         Button(action: a.action) {
             HStack(spacing: 6) {
                 if let icon = a.icon { MfpStrokeIcon(icon, size: 18) }
                 Text(a.text).font(MfpFont.sans(14, .subheadline, .bold))
             }
-            .padding(.horizontal, 16).frame(minHeight: 48)
+            .padding(.horizontal, 16).frame(minHeight: height)
             .background(Color.white.opacity(0.16), in: .capsule)
             .contentShape(.capsule)
         }
@@ -575,16 +619,47 @@ public struct MfpSetTimer: View {
     let accessibilityText: String
     let pause: MfpRestTimer.Adjust?
     let cancel: MfpRestTimer.Adjust
+    /// The low strip of the phone on its side, as in the rest.
+    let strip: Bool
     @Environment(\.accessibilityReduceMotion) private var still
 
     public init(title: String, time: String, meta: String?, progress: Double, preparing: Bool, paused: Bool, targetReached: Bool,
-                accessibilityText: String, pause: MfpRestTimer.Adjust?, cancel: MfpRestTimer.Adjust) {
+                accessibilityText: String, pause: MfpRestTimer.Adjust?, cancel: MfpRestTimer.Adjust, strip: Bool = false) {
+        self.strip = strip
         self.title = title; self.time = time; self.meta = meta; self.progress = progress; self.preparing = preparing
         self.paused = paused; self.targetReached = targetReached; self.accessibilityText = accessibilityText
         self.pause = pause; self.cancel = cancel
     }
 
-    public var body: some View {
+    public var body: some View { if strip { low } else { panel } }
+
+    private var low: some View {
+        HStack(spacing: 10) {
+            if let pause { action(pause, quiet: false, height: 44) }
+            action(cancel, quiet: true, height: 44)
+            Spacer(minLength: 0)
+            HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) {
+                Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
+                if let meta {
+                    Text(meta).font(MfpFont.sans(13, .footnote, targetReached ? .bold : .medium))
+                        .foregroundStyle(targetReached ? MfpColor.successFg : MfpColor.textSecondary)
+                }
+                Text(time).font(MfpFont.serif(28, .title)).monospacedDigit()
+                    .foregroundStyle(preparing || paused ? MfpColor.textSecondary : MfpColor.actionPrimaryBg)
+                    .fixedSize().layoutPriority(1)
+            }
+            .lineLimit(1)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(accessibilityText)
+        }
+        .padding(.horizontal, MfpSpace.s4).padding(.vertical, 6)
+        .frame(minHeight: 56)
+        .background(MfpColor.bgSurface)
+        .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+        .accessibilityElement(children: .contain)
+    }
+
+    private var panel: some View {
         VStack(spacing: MfpSpace.s2) {
             VStack(spacing: MfpSpace.s2) {
                 Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
@@ -625,14 +700,14 @@ public struct MfpSetTimer: View {
 
     private static let shape = UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20)   // radius-xl
 
-    private func action(_ a: MfpRestTimer.Adjust, quiet: Bool) -> some View {
+    private func action(_ a: MfpRestTimer.Adjust, quiet: Bool, height: CGFloat = 48) -> some View {
         Button(action: a.action) {
             HStack(spacing: 6) {
                 if let icon = a.icon { MfpStrokeIcon(icon, size: 18) }
                 Text(a.text).font(MfpFont.sans(14, .subheadline, .bold))
             }
             .foregroundStyle(quiet ? MfpColor.textSecondary : MfpColor.actionSecondaryFg)
-            .padding(.horizontal, 16).frame(minHeight: 48)
+            .padding(.horizontal, 16).frame(minHeight: height)
             .background(quiet ? .clear : MfpColor.actionSecondaryBg, in: .capsule)
             .contentShape(.capsule)
         }

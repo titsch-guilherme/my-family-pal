@@ -9,6 +9,7 @@ struct SummaryNumbers: View {
     let regular: Bool
     var editing: SummaryModel?
     @State private var showAll = false
+    @MfpLargeTextOnPhone private var largeText
 
     /// "Mandou bem, Guilherme. Você bateu 2 recordes hoje."
     static func praise(_ name: String, records: Int) -> String {
@@ -17,7 +18,7 @@ struct SummaryNumbers: View {
     }
 
     @ViewBuilder var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: largeText ? 1 : regular ? 4 : 2), spacing: MfpSpace.s3) {
             stat(T.summaryDuration, Fmt.duration(minutes: summary.durationMinutes))
             stat(T.summaryVolume, "\(Fmt.integer(Fmt.shownLoad(summary.volumeKg))) \(Fmt.loadUnit)")
             stat(T.summarySets, "\(summary.sets)")

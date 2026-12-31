@@ -1179,6 +1179,7 @@ private struct SetTargetField: View {
 
 /// "Por estrutura" or "Por dia da semana", and the line that explains the chosen one (RF-SAU-TREINO-010 C09).
 struct PlanModelChoice: View {
+    @MfpLargeTextOnPhone private var largeText
     @Binding var weekly: Bool
 
     var body: some View {
@@ -1190,7 +1191,7 @@ struct PlanModelChoice: View {
                         Text(w ? T.workoutsPlanByWeekday : T.workoutsWorkoutPlanByStructure)
                             .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
                             .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
-                            .lineLimit(1).minimumScaleFactor(0.8)
+                            .lineLimit(largeText ? 2 : 1).minimumScaleFactor(0.8)
                             .frame(maxWidth: .infinity, minHeight: 40)
                             .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
                             .contentShape(.capsule)

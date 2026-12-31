@@ -70,6 +70,7 @@ struct NewWorkoutSheet: View {
 
 /// "Por dia da semana" (RF-SAU-TREINO-006 C01, -010 C08): each weekday gets a workout or a rest, and an optional time.
 struct WeekSheet: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: TrainingModel
 
     var body: some View {
@@ -92,14 +93,14 @@ struct WeekSheet: View {
         let workouts = model.data?.workouts ?? []
         let chosen = form.workouts[d]
         // The boxes line up even where the label of the time takes two lines.
-        return RatioColumns(ratio: 2, spacing: MfpSpace.s2, bottom: true) {
+        return (largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s2)) : AnyLayout(RatioColumns(ratio: 2, spacing: MfpSpace.s2, bottom: true))) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(day).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary).accessibilityHidden(true)
                 Menu {
                     Button(T.workoutsRest) { model.week?.workouts[d] = nil }
                     ForEach(workouts) { w in Button(w.name) { model.week?.workouts[d] = w.id } }
                 } label: {
-                    Text(workouts.first { $0.id == chosen }?.name ?? T.workoutsRest).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
+                    Text(workouts.first { $0.id == chosen }?.name ?? T.workoutsRest).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary).lineLimit(largeText ? nil : 1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 14).frame(minHeight: 48)
                         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))

@@ -218,6 +218,66 @@ import XCTest
         XCTAssertTrue(hittable(field))
     }
 
+    // MARK: RF-SAU-EXECUCAO and RF-SAU-EXERCICIO
+
+    /// "Próximo" over the load, and nothing over the repetitions, the last field (SAU-P-50).
+    func test_RF_SAU_EXECUCAO_002_C04_nextFromTheLoad() {
+        launch()
+        tab("Saúde")
+        let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        let load = field("Carga da série 1"), reps = field("Repetições da série 1")
+        for _ in 0..<6 where !load.exists { tap("Pular exercício"); settle() }
+        XCTAssertTrue(load.exists, "nenhum exercício com carga")
+        load.tap()
+        XCTAssertTrue(nextKey.waitForExistence(timeout: 4))
+        nextKey.tap()
+        waitForFocus(reps)
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "o teclado fechou")
+        XCTAssertTrue(nextKey.waitForNonExistence(timeout: 4), "a barra ficou nas repetições")
+        XCTAssertTrue(app.buttons["Registrar série 1"].firstMatch.exists, "a série foi registrada sem querer")
+    }
+
+    /// The rest going on, the keyboard closed: the current set is whole over the strip, without scrolling (SAU-P-47).
+    func test_RF_SAU_EXECUCAO_004_C13_currentSetOnItsSide() {
+        restInTheWorkout()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        settle()
+        let field = currentSet, more = app.buttons["Mais 15 segundos"].firstMatch, skip = app.buttons["Pular descanso"].firstMatch
+        XCTAssertTrue(hittable(field) && hittable(more) && hittable(skip))
+        XCTAssertLessThanOrEqual(field.frame.maxY, more.frame.minY, "a série atrás da faixa do descanso")
+        XCTAssertLessThanOrEqual(more.frame.maxY, skip.frame.minY)
+        XCTAssertTrue(app.frame.contains(skip.frame), "a ação inteira na tela: \(skip.frame)")
+        // Adjusting shows "Usar … sempre" without moving the buttons under the finger.
+        let before = more.frame
+        more.tap()
+        settle()
+        XCTAssertEqual(more.frame, before)
+        keep("tela-treino-deitado")
+    }
+
+    /// The first result is right under the field, over the keyboard, and everything comes back when it closes (SAU-P-48).
+    func test_RF_SAU_EXERCICIO_001_C08_searchOnItsSide() {
+        openLibrary()
+        let search = field("Buscar exercício")
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        search.tap()
+        search.typeText("remada")
+        settle()
+        XCTAssertFalse(app.buttons["Filtros"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["Voltar"].firstMatch.exists)
+        let first = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'remada'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 4))
+        XCTAssertLessThanOrEqual(first.frame.maxY, keyboardTop(), "o primeiro resultado atrás do teclado")
+        keep("tela-busca-deitada")
+        search.typeText("\n")
+        XCTAssertTrue(app.buttons["Filtros"].firstMatch.waitForExistence(timeout: 4))
+    }
+
     /// The first set logged, with its rest going on.
     private func restInTheWorkout() {
         launch()
