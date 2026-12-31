@@ -3,6 +3,7 @@
 
 import { command, isHttpError, query, readMyContext, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { BoardDay, Member, Occurrence } from '../../domain/board.ts';
+import type { HabitProgress } from '../../domain/habit.ts';
 import type { FoundTask } from '../../domain/search.ts';
 import type { Rewards, Stars } from '../../domain/stars.ts';
 import type { TaskDetail } from '../../domain/task.ts';
@@ -17,7 +18,7 @@ interface MembersPage {
   readonly nextToken?: string | null;
 }
 
-/** Kinds of document GetTaskBoard and GetTask read. */
+/** Kinds of document GetTaskBoard, GetTask and GetHabitProgress read. */
 const BOARD_KINDS = ['task/', 'mark/'];
 
 const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
@@ -92,6 +93,13 @@ export function createHttpTasksGateway(http: HttpClient): TasksGateway {
     async getTask(input, call) {
       try {
         return await read<TaskDetail>('GetTask', input, BOARD_KINDS, call);
+      } catch (error) {
+        throw refusalOf(error);
+      }
+    },
+    async getHabit(input, call) {
+      try {
+        return await read<HabitProgress>('GetHabitProgress', input, BOARD_KINDS, call);
       } catch (error) {
         throw refusalOf(error);
       }

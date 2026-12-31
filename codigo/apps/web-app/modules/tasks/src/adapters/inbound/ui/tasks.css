@@ -10,7 +10,7 @@
 body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
 @media (min-width: 600px) { body:has(.tk-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; } }
 /* The internal screens have no navigation bar. */
-body:has(.tk-balance, .tk-rewards, .tk-form):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
+body:has(.tk-timer, .tk-balance, .tk-rewards, .tk-form):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
 body:has(.tk-template) .mfp-snackbar-host { bottom: 24px; }
 body:has(.tk-page, .tk-form) .mfp-snackbar__text:last-child { padding-right: 10px; }
 .tk-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
@@ -134,3 +134,23 @@ body:has(.tk-page, .tk-form) .mfp-snackbar__text:last-child { padding-right: 10p
 .tk-reward__id h3 { margin: 0 0 6px; font: 700 16px/1.3 var(--mfp-font-sans); overflow-wrap: anywhere; }
 .tk-reward__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
 .tk-reward__foot p { margin: 0; font: 500 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+
+/* History of a routine (Habito). */
+.tk-stats.mfp-stat-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tk-stats .mfp-stat dd small { font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.tk-datenav--wide .tk-datenav__label { flex: 1; }
+
+/* Timer (Cronometro). */
+.tk-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.tk-timer { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0; text-align: center; }
+/* Before it starts, the note stays where it is with the buttons above it. */
+.tk-dial + .tk-note { margin-top: 20px; }
+.tk-dial { position: relative; width: 260px; height: 260px; }
+.tk-dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.tk-dial circle { fill: none; stroke-width: 10; stroke: var(--mfp-bg-subtle); }
+.tk-dial circle + circle { stroke: var(--mfp-action-primary-bg); stroke-linecap: round; }
+.tk-dial__time { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.tk-dial__time strong { font: 600 60px/1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.tk-dial__time span { font: 500 14px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.tk-dial--plain { height: auto; }
+.tk-dial--plain .tk-dial__time { position: static; padding: 40px 0; }

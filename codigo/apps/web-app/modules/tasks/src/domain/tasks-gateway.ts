@@ -1,4 +1,5 @@
 import type { BoardContext, BoardDay, Occurrence } from './board.ts';
+import type { HabitProgress } from './habit.ts';
 import type { FoundTask } from './search.ts';
 import type { RewardContent, Rewards, Stars } from './stars.ts';
 import type { TaskTemplate, TemplateChanges, TemplateContent } from './template.ts';
@@ -50,6 +51,7 @@ export interface TasksGateway {
   getTask(input: Omit<OccurrenceInput, 'occurrenceKey'> & { readonly seriesId: string; readonly occurrenceKey?: string }, call?: Call): Promise<TaskDetail>;
   search(input: { readonly familyId: string; readonly text: string; readonly today: string }, call?: Call): Promise<ReadonlyArray<FoundTask>>;
   /** A month of a routine of one member. */
+  getHabit(input: InFamily & { readonly seriesId: string; readonly memberId: string; readonly month: string; readonly today: string }, call?: Call): Promise<HabitProgress>;
   createRoutine(input: NewRoutine & InFamily): Promise<void>;
   createChore(input: NewChore & InFamily): Promise<void>;
   updateTask(input: TaskUpdate & InFamily): Promise<void>;

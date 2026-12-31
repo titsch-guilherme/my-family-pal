@@ -63,6 +63,7 @@ import { useKeepTask } from './task-box.tsx';
 import './tasks.css';
 import { t } from './texts.ts';
 import { TaskOptions, WhoDid } from './TaskSheets.tsx';
+import { timerPath, type MarkOnBoard } from './TimerPage.tsx';
 import { useBoard, useBoardActions, useBoardContext, useBoardFilter, useToday } from './use-board.ts';
 import { useRewards } from './use-stars.ts';
 import { ChangeDate, PassOn } from './MoveTask.tsx';
@@ -109,6 +110,13 @@ function Task({ view: { context, date, today, onToggle, onOpen }, occurrence: o 
         o.durationMinutes && t.tasks.minutes(o.durationMinutes),
       ]}
       stars={o.stars > 0 ? { count: o.stars, word: starsWord(o.stars) } : undefined}
+      trailing={
+        o.durationMinutes && o.canChange && date === today && (o.state === 'todo' || o.state === 'pending') ? (
+          <Link to={timerPath(o)} className={iconButtonClass()} aria-label={t.tasks.openTimer(o.title)}>
+            <Glyph d={ICON.timer} />
+          </Link>
+        ) : undefined
+      }
     />
   );
 }
@@ -275,6 +283,16 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
   const navigate = useNavigate();
   const { keep, dialog: keepDialog } = useKeepTask(context, today, () => void navigate(BOX_PATH));
   const { run, toggle, celebrating } = useBoardActions(context, date, today, setWhoDid);
+  // The timer leaves the task here to be marked, once.
+  const { state, pathname, search } = useLocation();
+  const toMark = (state as MarkOnBoard | null)?.mark;
+  useEffect(() => {
+    if (!toMark) return;
+    void navigate(`${pathname}${search}`, { replace: true, state: null });
+    const o = findOccurrence(day, toMark);
+    if (o && o.state !== 'done') run({ kind: 'mark', occurrence: o });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [toMark]);
   // A link (a reminder, the search) can point to a task that was deleted since then.
   const missing = openKey !== null && !opened && !reading;
   useEffect(() => {
