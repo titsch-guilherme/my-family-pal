@@ -4,6 +4,7 @@ import SwiftUI
 /// TreinosPlano (RF-SAU-TREINO-001 a -016, RF-SAU-EXECUCAO-001): plano ativo do membro, visão geral do ciclo, detalhe do
 /// dia, folhas de ações/séries/troca, cópia e a sessão em andamento. Em largura ≥ 840 pt, visão geral e dia lado a lado.
 public struct TrainingView: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: TrainingModel
     let sectionNav: AnyView
     let onOpenLibrary: (LibraryPurpose) -> Void
@@ -66,7 +67,7 @@ public struct TrainingView: View {
 
     private var planPage: some View {
         GeometryReader { geo in
-            let wide = geo.size.width >= 840
+            let wide = geo.size.width >= 840 && !largeText
             VStack(spacing: 0) {
                 HealthHeader(overline: own ? T.navHealth : T.healthOverlineMember(data?.member.name ?? ""), title: T.navWorkoutsSection) {
                     Button { onOpenLibrary(.browse) } label: { MfpStrokeIcon(HealthGlyph.search) }
@@ -511,18 +512,21 @@ public struct TrainingView: View {
             HStack(spacing: 10) {
                 MfpStrokeIcon(HealthGlyph.handle, size: 20).foregroundStyle(MfpColor.textDisabled)
                 dayNumber(day, rest: day.isRest)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(day.workout?.name ?? T.workoutsRest).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                        .mfpLineHeight(1.25, size: 16)
-                    Text(dayMeta(day)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                        .mfpLineHeight(1.35, size: 13)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                VStack(alignment: .trailing, spacing: 6) {
-                    if day.isNext { MfpBadge(T.workoutsNext, tone: .success) }
-                    if let w = day.workout, let last = Fmt.lastDone(w.lastSessionAt, now: model.useCases.now) {
-                        Text(last).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary)
+                // With a large text, "Próximo" and the last time go under the name, which keeps the width.
+                (largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 10))) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(day.workout?.name ?? T.workoutsRest).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
+                            .mfpLineHeight(1.25, size: 16)
+                        Text(dayMeta(day)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                            .mfpLineHeight(1.35, size: 13)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: largeText ? .leading : .trailing, spacing: 6) {
+                        if day.isNext { MfpBadge(T.workoutsNext, tone: .success) }
+                        if let w = day.workout, let last = Fmt.lastDone(w.lastSessionAt, now: model.useCases.now) {
+                            Text(last).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary)
+                        }
                     }
                 }
             }
@@ -1099,6 +1103,7 @@ struct SetsSheet: View {
 
 /// TreinosPlano · registrarFeito: date and time of now and the estimate, to change (RF-SAU-TREINO-007 C04, C05).
 private struct LogDoneSheet: View {
+    @MfpLargeTextOnPhone private var largeText
     let model: TrainingModel
     @State private var picking = false
 
@@ -1111,7 +1116,7 @@ private struct LogDoneSheet: View {
                     Text(summary(form)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                         .mfpLineHeight(1.45, size: 14).fixedSize(horizontal: false, vertical: true)
                     // .tp-when: 3fr and 2fr, 8 apart.
-                    RatioColumns(ratio: 1.5, spacing: MfpSpace.s2) {
+                    (largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s4)) : AnyLayout(RatioColumns(ratio: 1.5, spacing: MfpSpace.s2))) {
                         MfpDateField(T.workoutsLogDoneDate, text: relative(form).map { T.healthJoinDot($0, Fmt.fieldDate(form.day)) } ?? Fmt.fieldDate(form.day),
                                      relative: relative(form), error: form.dayOk ? nil : T.workoutsLogDoneDateInvalid, isOpen: $picking)
                         MfpField(T.workoutsLogDoneTime, text: field(\.time), error: form.tried && !form.timeOk ? T.workoutsLogDoneTimeInvalid : nil, maxLength: 5)

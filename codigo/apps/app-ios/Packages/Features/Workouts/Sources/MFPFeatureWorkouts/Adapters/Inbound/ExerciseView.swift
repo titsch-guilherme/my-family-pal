@@ -38,7 +38,7 @@ public struct ExerciseView: View {
                     .healthPageTop(sizeClass)
                     ScrollView {
                         VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                            if history { historyBody(c) } else { detail(c, wide: geo.size.width >= 840) }
+                            if history { historyBody(c) } else { detail(c, wide: geo.size.width >= 840 && !largeText) }
                         }
                         .frame(maxWidth: HealthPage.content, alignment: .leading)
                         .padding(.horizontal, HealthPage.margin(sizeClass))

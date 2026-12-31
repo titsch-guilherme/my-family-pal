@@ -4,6 +4,7 @@ import SwiftUI
 /// ResumoTreino (RF-SAU-EXECUCAO-007, -008, -009): números do treino, recordes, mapa muscular, séries por exercício,
 /// nota e as escolhas antes de salvar; concluir com séries faltando, descartar e salvar sem rede.
 public struct SummaryView: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: SummaryModel
     let onSaved: () -> Void
     let onDiscarded: () -> Void
@@ -30,7 +31,7 @@ public struct SummaryView: View {
                         .healthPageTop(sizeClass)
                     ScrollView {
                         VStack(spacing: 0) {
-                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(s, sum, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
+                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(s, sum, wide: geo.size.width >= 840 && !largeText, regular: sizeClass == .regular) }
                                 .frame(maxWidth: HealthPage.content, alignment: .leading)
                                 .padding(.horizontal, HealthPage.margin(sizeClass))
                                 .padding(.top, MfpSpace.s2)

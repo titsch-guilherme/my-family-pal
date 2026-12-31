@@ -4,6 +4,7 @@ import SwiftUI
 /// ResumoTreino de um treino já salvo (`jaSalvo`, `jaSalvoMarcado`, `jaSalvoAtualizado`, `jaSalvoLivre`), como o assistente
 /// o abre (RF-SAU-EXECUCAO-017): os mesmos números, só para ler, e o cartão "Levar para o treino".
 public struct SavedSummaryView: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: SavedSummaryModel
     let onBack: () -> Void
     @State private var snackbar: MfpSnackbarCenter
@@ -34,7 +35,7 @@ public struct SavedSummaryView: View {
                 case .ready(let c):
                     ScrollView {
                         VStack(spacing: 0) {
-                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840) }
+                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840 && !largeText) }
                                 .frame(maxWidth: HealthPage.content, alignment: .leading)
                                 .padding(.horizontal, HealthPage.margin(sizeClass))
                                 .padding(.top, MfpSpace.s2)
