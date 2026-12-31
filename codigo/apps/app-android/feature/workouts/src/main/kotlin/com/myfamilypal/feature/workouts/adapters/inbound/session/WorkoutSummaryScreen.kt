@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -364,10 +365,12 @@ internal fun ExerciseCard(e: SessionExercise, editing: SummaryEdit? = null, onEd
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text((r.set + 1).toString(), Modifier.width(widths[0]), color = c.textPrimary, style = body)
                         val edit = stringResource(R.string.summary_edit_set, r.set + 1)
-                        Row(
+                        // As in the prototype, "Recorde" goes below the set when it does not fit beside it.
+                        FlowRow(
                             Modifier.width(widths[1]).then(if (onEdit != null) Modifier.clickable(role = Role.Button, onClickLabel = edit) { onEdit(r.set) }.heightIn(min = 44.dp) else Modifier),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                            itemVerticalAlignment = Alignment.CenterVertically,
                         ) {
                             // The underline says the set can be corrected (RF-SAU-EXECUCAO-007 C06).
                             Text(r.text, color = c.textPrimary, style = body, modifier = if (onEdit == null) Modifier else Modifier.drawBehind { drawLine(c.borderStrong, Offset(0f, size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })

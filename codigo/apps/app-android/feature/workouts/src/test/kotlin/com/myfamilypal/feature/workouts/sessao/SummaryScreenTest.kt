@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -132,6 +133,16 @@ class SummaryScreenTest {
         x.summary(onlyPullover(listOf(12 to 18.0, 10 to 10.0, 10 to 10.0)))
         assertEquals(1, x.summary.ui!!.summary.records)
         x.sees("Recorde", "18 kg × 12")
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w1024dp-h3000dp-land-xhdpi")
+    fun `(RF-SAU-EXECUCAO-007) C02 Recordes em destaque - o selo inteiro embaixo da serie na tela larga`() {
+        val s = x.prepare { logAll(sessions.edit(start(PULL1), 0, 2, 7, null), 0) }
+        x.summary(s.copy(exercises = s.exercises.mapIndexed { i, e -> if (i > 0) e else e.copy(sets = e.sets.mapIndexed { j, set -> set.copy(record = j == 2) }) }).also { x.prepare { drafts.put(it); it } })
+        val pill = compose.onNodeWithText("Recorde", useUnmergedTree = true)
+        val set = compose.onNodeWithText("7 repetições", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertTrue(pill.getUnclippedBoundsInRoot().top >= set.bottom, "below the set")
     }
 
     @Test
