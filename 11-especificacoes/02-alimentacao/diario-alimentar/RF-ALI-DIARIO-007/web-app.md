@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
 base: e2ae75f46eed5296
-atualizado: 2026-12-31
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-DIARIO-007 · web-app — Registrar calorias rápidas
@@ -302,4 +302,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-25 | base alterada | Tela `alimentacao/AdicionarAlimento` (e9bbd91c→abb8ffcd) |
 | 2026-12-25 | status a atualizar → implementada |  |
-| 2026-12-31 | status implementada → implementada |  |

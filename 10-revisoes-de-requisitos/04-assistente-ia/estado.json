@@ -323,6 +323,20 @@
           "hash": "68232780cbc5cceb",
           "hash_anterior": "fd21715d813ca483",
           "feedback": "correção mecânica (DEC-054: textos novos dentro de RF aprovado); DIV-2582, DIV-2472, DIV-2473, DIV-2661, DIV-2610, DIV-2187, DIV-2363"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02",
+          "divergencias": [
+            "DIV-2721"
+          ],
+          "hash": "00da7490964c6493",
+          "hash_anterior": "68232780cbc5cceb",
+          "feedback": "correção mecânica (DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02); DIV-2721"
         }
       ],
       "decisao": "aprovado",
@@ -330,7 +344,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "68232780cbc5cceb"
+      "hash": "00da7490964c6493"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
