@@ -18,6 +18,6 @@ name: trocar o texto do campo de um diálogo
     commands:
       - tapOn:
           text: ${ATUAL}
-          below: "Corrigir nome|Editar nome|Renomear a família"
+          below: "Corrigir nome|Editar nome|Nome da família"
 - eraseText: 80
 - inputText: ${NOVO}
