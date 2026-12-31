@@ -166,7 +166,8 @@ export class TarefasECalendarioStack extends Stack {
     pseudonym.grantRead(reminders);
     props.reminderKey.grantEncrypt(reminders);
     reminderQueue.grantSendMessages(reminders);
-    reminders.addEventSource(new SqsEventSource(reminderQueue, { batchSize: 10, maxConcurrency: 5, reportBatchItemFailures: true }));
+    // One message in each call: a change of the family plans every item again, after waiting for the projection.
+    reminders.addEventSource(new SqsEventSource(reminderQueue, { batchSize: 1, maxConcurrency: 5, reportBatchItemFailures: true }));
     subscribeTo(this, 'ReminderEvents', { ...own, ruleName: `${prefix}-reminders`, types: REMINDER_EVENTS, queue: reminderQueue });
     subscribeTo(this, 'ReminderFamilyEvents', { ...family, ruleName: `${prefix}-reminders-family`, types: MEMBER_EVENTS, queue: reminderQueue });
     new events.Rule(this, 'ReminderSchedule', {

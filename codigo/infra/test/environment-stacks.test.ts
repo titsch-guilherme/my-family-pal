@@ -466,6 +466,12 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(mappings).toMatchObject([{ BatchSize: 1, ScalingConfig: { MaximumConcurrency: 5 }, FunctionResponseTypes: ['ReportBatchItemFailures'] }]);
   });
 
+  it('svc-tarefas-e-calendario: the reminders take one message in each call, so that a big family has the whole time of the function', () => {
+    const stack = services.find((s) => s.name === `mfp-${env}-svc-tarefas-e-calendario`)!;
+    const mappings = ofType(stack, 'AWS::Lambda::EventSourceMapping').map(([, m]) => m.Properties as Record<string, unknown>).filter((m) => JSON.stringify(m['EventSourceArn']).includes('RemindersQueue'));
+    expect(mappings).toMatchObject([{ BatchSize: 1, ScalingConfig: { MaximumConcurrency: 5 }, FunctionResponseTypes: ['ReportBatchItemFailures'] }]);
+  });
+
   it('svc-notificacoes: the titles are encrypted by who asks and opened only by the delivery (RNF-PRIV-019)', () => {
     const users = services.flatMap((stack) =>
       statements(stack)
