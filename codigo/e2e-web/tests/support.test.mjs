@@ -4,6 +4,7 @@ import { EventEmitter } from 'node:events';
 import { test } from 'node:test';
 import { check, parseArgs } from '../scripts/check-black-box.mjs';
 import { loadAdminEnv, loadEnv, loadSiteEnv, parseDotenv } from '../support/env.mjs';
+import { hidePasswords } from '../support/hide-passwords-reporter.mjs';
 import { stays, watchVersions } from '../support/journey.mjs';
 import { typeSecret } from '../support/secret.mjs';
 import { createTestAccount, deleteTestAccount, randomPassword } from '../support/test-accounts.mjs';
@@ -155,4 +156,22 @@ test('what was saved must hold for the whole window', async () => {
 test('a field that does not take the password fails without telling it', async () => {
   const field = { fill: async (value) => Promise.reject(new Error(`locator.fill: Timeout. fill("${value}")`)) };
   await assert.rejects(typeSecret(field, 'the-password-of-the-run'), (error) => !/the-password-of-the-run/.test(`${error.stack}${error.cause ?? ''}`));
+});
+
+test('the page Playwright writes on a failure keeps its lines but not what was typed in a password field', () => {
+  const page = [
+    '- textbox "E-mail" [ref=e1]: lia@example.com',
+    '- textbox "Senha" [active] [ref=e2]: segredo-1',
+    '- textbox "Confirmar a senha" [ref=e3]:',
+    '  - /placeholder: Repita',
+    '  - text: "segredo-2: com aspas"',
+    '- textbox "Password" [ref=e4]: "segredo-3"',
+    '- textbox "Senha atual" [ref=e5]',
+    '- button "Entrar com e-mail" [ref=e6]',
+  ].join('\n');
+  const hidden = hidePasswords(page);
+  assert.doesNotMatch(hidden, /segredo/);
+  assert.equal(hidden.split('\n').length, 8);
+  for (const kept of ['lia@example.com', '"Senha" [active] [ref=e2]: (oculto)', '/placeholder: Repita', '- button "Entrar com e-mail" [ref=e6]'])
+    assert.ok(hidden.includes(kept), kept);
 });

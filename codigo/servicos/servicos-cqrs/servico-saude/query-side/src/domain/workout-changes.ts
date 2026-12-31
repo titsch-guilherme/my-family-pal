@@ -5,9 +5,20 @@ import type { Session, SessionExercise, Workout, WorkoutExercise } from './model
 export interface WorkoutChanges {
   readonly swaps: ReadonlyArray<{ readonly from: string; readonly to: string }>;
   readonly rests: ReadonlyArray<{ readonly exerciseName: string; readonly restSeconds: number }>;
-  /** Exercise names of each superset, when the grouping of the day is not the one of the workout. */
+  /** Exercise names of each superset made today; one the workout already has is not a change. */
   readonly supersets: ReadonlyArray<ReadonlyArray<string>>;
-  /** Changes without a line of their own: exercise added, removed or moved, sets added or removed, superset undone. */
+  /** Exercises added today, in order (SAU-P-43, SAU-P-44). */
+  readonly added: ReadonlyArray<string>;
+  /** Sets the exercise goes to the workout with, when they are not as many as there. */
+  readonly setCounts: ReadonlyArray<{ readonly exerciseName: string; readonly setCount: number }>;
+  /** Exercise names of each superset of the workout undone today. */
+  readonly supersetsUndone: ReadonlyArray<ReadonlyArray<string>>;
+  /** The exercises of the workout are in another order. */
+  readonly reordered: boolean;
+  /**
+   * There is a change besides `swaps`, `rests` and `supersets`: the ones listed in the fields above, or an exercise the
+   * session no longer has. Apps from before those fields only know this one.
+   */
   readonly other: boolean;
   readonly loadsDiffer: boolean;
 }
@@ -103,20 +114,48 @@ export const workoutChanges = (session: Session, workout: Workout, nameOf: NameO
 
   const before = groupsOf(workout.exercises.map((e) => e.supersetGroup)).map((members) => members.map((i) => workout.exercises[i]!));
   const now = groupsOf(entering.map(({ today }) => today.supersetGroup)).map((members) => members.map((i) => entering[i]!));
-  const regrouped = before.length !== now.length || now.some((members, g) => members.length !== before[g]!.length || members.some(({ own }, i) => own !== before[g]![i]));
+  // The order inside a superset is not another superset: `reordered` says it.
+  const inBoth = (a: ReadonlyArray<WorkoutExercise | null>, b: ReadonlyArray<WorkoutExercise | null>) => a.length === b.length && a.every((x) => x !== null && b.includes(x));
+  const made = now.filter((members) => !before.some((of) => inBoth(members.map(({ own }) => own), of)));
+  // Undone: no two of its exercises are together today. What only grew or shrank is a superset made today.
+  const undone = before.filter((of) => !now.some((members) => members.filter(({ own }) => own !== null && of.includes(own)).length > 1));
+  const nameOfPlace = (w: WorkoutExercise) => {
+    const today = entering.find(({ own }) => own === w);
+    return today ? nameInWorkout(today) : nameOf(w.exerciseId);
+  };
 
   const positions = entering.flatMap(({ own }) => (own ? [workout.exercises.indexOf(own)] : []));
-  const other =
-    removed ||
-    entering.some(({ own }) => !own) ||
-    positions.some((p, i) => i > 0 && p < positions[i - 1]!) ||
-    // A skipped exercise sent by the phones brings only the sets done, so fewer sets there are not a change.
-    same.some(({ own, today }) => (replaced.has(today) ? false : today.skipped ? today.sets.length > own!.sets.length : today.sets.length !== own!.sets.length)) ||
-    (regrouped && now.length === 0);
+  // One left without any set does not enter the workout, so it has no line; `other` still says there is a change.
+  const added = entering.filter(({ own, today }) => !own && today.sets.length > 0).map(nameInWorkout);
+  const reordered = positions.some((p, i) => i > 0 && p < positions[i - 1]!);
+  const setCounts = entering
+    // A skipped exercise sent by the phones brings only the sets done, so fewer sets there are not a change. With one still
+    // to do, as the web sends it, the list is whole and fewer sets are a change too (DIV-2660). Swapped and skipped, it
+    // gives the place back as it was.
+    .filter(({ own, today }) => {
+      if (!own || replaced.has(today)) return false;
+      if (today.skipped) {
+        const whole = today.sets.some((s) => s.completedAt === undefined);
+        return own.exerciseId === today.exerciseId && (whole ? today.sets.length !== own.sets.length : today.sets.length > own.sets.length);
+      }
+      return today.sets.length > 0 && today.sets.length !== own.sets.length;
+    })
+    .map((pair) => ({ exerciseName: nameInWorkout(pair), setCount: pair.today.sets.length }));
+  const other = removed || entering.some(({ own, today }) => !own || (!today.skipped && today.sets.length === 0)) || reordered || setCounts.length > 0 || undone.length > 0;
   const loadsDiffer = session.exercises.some((e) => {
     const target = workout.exercises.find((w) => w.exerciseId === e.exerciseId);
     return e.sets.some((s) => s.completedAt !== undefined && s.loadKg !== undefined && s.loadKg !== target?.sets[s.setIndex]?.loadKg);
   });
-  if (swaps.length === 0 && rests.length === 0 && !regrouped && !other && !loadsDiffer) return null;
-  return { swaps, rests, supersets: regrouped ? now.map((members) => members.map(nameInWorkout)) : [], other, loadsDiffer };
+  if (swaps.length === 0 && rests.length === 0 && made.length === 0 && !other && !loadsDiffer) return null;
+  return {
+    swaps,
+    rests,
+    supersets: made.map((members) => members.map(nameInWorkout)),
+    added,
+    setCounts,
+    supersetsUndone: undone.map((of) => of.map(nameOfPlace)),
+    reordered,
+    other,
+    loadsDiffer,
+  };
 };

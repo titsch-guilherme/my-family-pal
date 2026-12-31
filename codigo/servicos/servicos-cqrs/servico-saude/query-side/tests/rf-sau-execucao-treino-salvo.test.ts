@@ -7,7 +7,7 @@ import { PEOPLE, makeHarness, session, sessionExercise, sets, workout } from './
 const WHEN = '2026-12-08T10:00:00.000Z';
 const LATER = '2026-12-08T11:00:00.000Z';
 const [PULLOVER, ROW, ONE_ARM, PULL_UP] = ['dumbbell-pullover', 'barbell-bent-over-row', 'one-arm-dumbbell-row', 'pull-up'] as const;
-const NOTHING: WorkoutChanges = { swaps: [], rests: [], supersets: [], other: false, loadsDiffer: false };
+const NOTHING: WorkoutChanges = { swaps: [], rests: [], supersets: [], added: [], setCounts: [], supersetsUndone: [], reordered: false, other: false, loadsDiffer: false };
 
 const target = (loadKg: number) => [{ reps: 10, loadKg }, { reps: 10, loadKg }];
 const done = (loadKg: number) => sets(WHEN, [loadKg, 10], [loadKg, 10]);
@@ -52,16 +52,58 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(await changesOf([{ ...SAME[0]!, restSeconds: 60 }, SAME[1]!])).toEqual({ ...NOTHING, rests: [{ exerciseName: 'Pullover com halter', restSeconds: 60 }] });
     const grouped = SAME.map((e) => ({ ...e, supersetGroup: 1 }));
     expect(await changesOf(grouped)).toEqual({ ...NOTHING, supersets: [['Pullover com halter', 'Remada curvada com barra']] });
-    // The superset undone today has no line of its own.
-    expect(await changesOf(SAME, { workout: { exercises: PLANNED.map((e) => ({ ...e, restSeconds: 90, supersetGroup: 2 })) } })).toEqual({ ...NOTHING, other: true });
+    expect(await changesOf(SAME, { workout: { exercises: PLANNED.map((e) => ({ ...e, restSeconds: 90, supersetGroup: 2 })) } })).toEqual({ ...NOTHING, supersetsUndone: [['Pullover com halter', 'Remada curvada com barra']], other: true });
   });
 
   it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: acrescentar, retirar, mover e mudar as séries', async () => {
     const other = { ...NOTHING, other: true };
-    expect(await changesOf([...SAME, sessionExercise(PULL_UP, sets(WHEN, [null, 8]))])).toEqual(other);
+    expect(await changesOf([...SAME, sessionExercise(PULL_UP, sets(WHEN, [null, 8]))])).toEqual({ ...other, added: [expect.any(String)] });
+    // The app has no way to take an exercise out of the session, so this one has no line.
     expect(await changesOf([SAME[0]!])).toEqual(other);
-    expect(await changesOf([SAME[1]!, SAME[0]!])).toEqual(other);
-    expect(await changesOf([SAME[0]!, { ...SAME[1]!, sets: done(40).slice(0, 1) }])).toEqual(other);
+    expect(await changesOf([SAME[1]!, SAME[0]!])).toEqual({ ...other, reordered: true });
+    expect(await changesOf([SAME[0]!, { ...SAME[1]!, sets: done(40).slice(0, 1) }])).toEqual({ ...other, setCounts: [{ exerciseName: 'Remada curvada com barra', setCount: 1 }] });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo', async () => {
+    const plank = sessionExercise('plank', sets(WHEN, [null, 1]));
+    const third = { ...sessionExercise(PULLOVER, sets(WHEN, [14, 10], [14, 10], [14, 10])) };
+    const all = await changesOf([SAME[1]!, third, { ...plank, exerciseName: 'Prancha', replacesExerciseId: null }]);
+    expect(all).toMatchObject({ added: ['Prancha'], setCounts: [{ exerciseName: 'Pullover com halter', setCount: 3 }], reordered: true, supersetsUndone: [], other: true });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: a troca com séries a mais, e o que não entra no treino', async () => {
+    const swapped = { ...sessionExercise(ONE_ARM, sets(WHEN, [20, 10], [20, 10], [20, 10])), replacesExerciseId: ROW };
+    expect(await changesOf([SAME[0]!, swapped])).toMatchObject({ swaps: [{ from: 'Remada curvada com barra' }], setCounts: [{ setCount: 3 }] });
+    // Without any set, it does not go to the workout: neither the one added today nor the one of the workout has a line.
+    const empty = await changesOf([SAME[0]!, { ...SAME[1]!, sets: [] }, { ...sessionExercise(PULL_UP, []), replacesExerciseId: null }]);
+    expect(empty).toMatchObject({ added: [], setCounts: [], other: true });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: só o superset que mudou', async () => {
+    const FOUR = [PULLOVER, ROW, ONE_ARM, PULL_UP];
+    const planned = FOUR.map((exerciseId, i) => ({ exerciseId, sets: target(10), restSeconds: 90, supersetGroup: i < 2 ? 1 : 2 }));
+    const today = (groups: ReadonlyArray<number | null>) => FOUR.map((id, i) => ({ ...sessionExercise(id, done(10)), supersetGroup: groups[i]! }));
+    const changes = (groups: ReadonlyArray<number | null>) => changesOf(today(groups), { workout: { exercises: planned } });
+    expect(await changes([1, 1, 2, 2])).toBeUndefined();
+    expect(await changes([1, 1, null, null])).toEqual({ ...NOTHING, supersetsUndone: [[expect.any(String), expect.any(String)]], other: true });
+    // Joined, or without one of its exercises: a superset made today, and none undone.
+    expect(await changes([1, 1, 1, 1])).toMatchObject({ supersets: [{ length: 4 }], supersetsUndone: [], other: false });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: série tirada do exercício pulado que ainda tinha série a fazer (DIV-2660)', async () => {
+    const [doneSet] = done(40);
+    const { completedAt: _completedAt, ...toDo } = doneSet!;
+    const skipped = (own: SessionExercise['sets']) => changesOf([SAME[0]!, { ...SAME[1]!, sets: own, skipped: true }]);
+    expect(await skipped([toDo])).toEqual({ ...NOTHING, other: true, setCounts: [{ exerciseName: 'Remada curvada com barra', setCount: 1 }] });
+    // The phones bring only what was done: fewer sets there are not a change.
+    expect(await skipped([doneSet!])).toBeUndefined();
+    expect(await skipped([])).toBeUndefined();
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: mover dentro do superset é só outra ordem', async () => {
+    const planned = PLANNED.map((e) => ({ ...e, restSeconds: 90, supersetGroup: 1 }));
+    const today = SAME.map((e) => ({ ...e, supersetGroup: 1 }));
+    expect(await changesOf([today[1]!, today[0]!], { workout: { exercises: planned } })).toEqual({ ...NOTHING, reordered: true, other: true });
   });
 
   it('[RF-SAU-EXECUCAO-017] C03 Usar as cargas de hoje', async () => {

@@ -25,7 +25,9 @@
         "RF-LND-IDIOMA-006",
         "RF-LND-IDIOMA-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-IDIOMA-001:C01"
+      ],
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "plataformas": [
         "web"
@@ -212,7 +214,9 @@
         "RF-LND-IDIOMA-001",
         "RF-LND-IDIOMA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-IDIOMA-001:C01"
+      ],
       "descricao": "Página inicial em en-US (idioma primário)",
       "plataformas": [
         "web"

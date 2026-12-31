@@ -30,7 +30,7 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
   /** A read of health or nutrition: waits for the documents of the kinds it reads that this session wrote. */
   const getCaughtUp = <T>(service: 'health' | 'nutrition', name: string, params: QueryParams, call?: Call) => {
     const kinds: ReadonlyArray<string> = (service === 'health' ? healthReadScope(name) : nutritionReadScope(name)).kinds;
-    return written.readMany(
+    return (service === 'nutrition' ? readYourWritesOf(http, 'nutrition') : written).readMany(
       (aggregateId) => kinds.some((kind) => aggregateId.startsWith(`${kind}/`)),
       (pending) => get<T>(service, name, { ...params, ...(pending.length > 0 ? { versions: versionsParam(pending) } : {}) }, call),
       call?.signal,
