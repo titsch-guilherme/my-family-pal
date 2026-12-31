@@ -424,6 +424,20 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
     expect(checked()).toEqual(shortcuts);
     expect((screen.getByRole('button', { name: 'Salvar' }) as HTMLButtonElement).disabled).toBe(true);
   });
+
+  it('[RF-APP-NAV-010] C07 restaurar desfaz também só os atalhos mudados, de quem nunca salvou (DIV-2672)', async () => {
+    await renderShell('/settings/navigation');
+    const restore = await screen.findByRole('button', { name: 'Restaurar padrão' });
+    const recipes = () => screen.getByRole('checkbox', { name: /Receitas/ }) as HTMLInputElement;
+    const before = recipes().checked;
+    expect((restore as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(recipes());
+    expect(recipes().checked).toBe(!before);
+    fireEvent.click(restore);
+    fireEvent.click(within(screen.getByRole('alertdialog', { name: 'Restaurar a ordem padrão?' })).getByRole('button', { name: 'Restaurar' }));
+    expect(recipes().checked).toBe(before);
+    expect((restore as HTMLButtonElement).disabled).toBe(true);
+  });
 });
 
 describe('RF-APP-DADOS-005 Preferências sem conexão', () => {

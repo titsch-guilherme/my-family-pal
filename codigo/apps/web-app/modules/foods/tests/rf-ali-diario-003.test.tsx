@@ -83,11 +83,11 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
     fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '' } });
     expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
     expect(within(sheet).getByText('Informe uma quantidade maior que 0.')).toBeTruthy();
-    // ALI-P-72: 10 kg is still taken; above it, the field asks for less.
+    // ALI-P-72: above the most the service takes (RN-ALI-DIARIO-006), the field asks for less.
     fireEvent.change(within(sheet).getByRole('combobox', { name: 'Medida' }), { target: { value: 'gram' } });
-    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '10000' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '9999' } });
     expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(false);
-    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '10001' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '10000' } });
     expect(within(sheet).getByText('Informe uma quantidade menor.')).toBeTruthy();
     expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
   });

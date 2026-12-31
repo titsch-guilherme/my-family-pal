@@ -218,7 +218,7 @@ export function CustomizeNavigationPage() {
         <div>
           <Button
             variant="secondary"
-            disabled={isDefaultOrder(order, available) && isDefaultOrder(draft, available) && chosenShortcuts === null} onClick={() => setConfirming(true)}>
+            disabled={isDefaultOrder(order, available) && isDefaultOrder(draft, available) && chosenShortcuts === null && !shortcutsChanged} onClick={() => setConfirming(true)}>
             {t.navigation.restore}
           </Button>
         </div>

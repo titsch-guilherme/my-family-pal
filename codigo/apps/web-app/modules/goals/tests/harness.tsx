@@ -25,6 +25,8 @@ export interface Harness {
   readonly queryClient: ReturnType<typeof createWebRuntime>['queryClient'];
   /** The back of the browser. */
   readonly back: () => void;
+  /** The forward of the browser. */
+  readonly forward: () => void;
 }
 
 export async function renderGoals(
@@ -44,10 +46,10 @@ export async function renderGoals(
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
   await runtime.session.initialize();
   if (options.cached) runtime.queryClient.setQueryData(['health-goals', 'household'], options.cached.household, { updatedAt: Date.now() - 1 });
-  let back = () => {};
+  let go = (_steps: number) => {};
   const Browser = () => {
     const navigate = useNavigate();
-    back = () => void navigate(-1);
+    go = (steps) => void navigate(steps);
     return null;
   };
   render(
@@ -65,7 +67,7 @@ export async function renderGoals(
       </GoalsDependenciesProvider>
     </WebRuntimeProvider>,
   );
-  return { state, gateway, queryClient: runtime.queryClient, back: () => act(() => back()) };
+  return { state, gateway, queryClient: runtime.queryClient, back: () => act(() => go(-1)), forward: () => act(() => go(1)) };
 }
 
 export const button = (name: string | RegExp) => screen.findByRole('button', { name });

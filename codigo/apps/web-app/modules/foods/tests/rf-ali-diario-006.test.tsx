@@ -140,11 +140,11 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     fireEvent.click(await within(search).findByRole('button', { name: /^Café coado/ }));
     const sheet = await screen.findByRole('dialog', { name: 'Registrar jantar' });
     fireEvent.change(within(sheet).getByRole('combobox', { name: 'Medida' }), { target: { value: 'milliliter' } });
-    // The omelet's calories in black coffee are more than 10,000 mL.
+    // The omelet's calories in black coffee are more than 9,999 mL.
     const quantity = within(sheet).getByLabelText('Quantidade') as HTMLInputElement;
     // Without the thousands separator: with "25.900", deleting a digit would log 2.59 mL.
     expect(quantity.value).toMatch(/^\d{5,}$/);
-    expect(Number(quantity.value)).toBeGreaterThan(10_000);
+    expect(Number(quantity.value)).toBeGreaterThan(9_999);
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
     expect(await within(sheet).findByText('Informe uma quantidade menor.')).toBeTruthy();
     expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();

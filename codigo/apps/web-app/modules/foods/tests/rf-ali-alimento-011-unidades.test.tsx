@@ -82,6 +82,12 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     expect(ounces).toBeTruthy();
     expect([...measure.options].some((o) => o.textContent === 'escumadeira (3,2 oz)')).toBe(true);
     fireEvent.change(measure, { target: { value: ounces.value } });
+    // 352.7 oz are 9,999.04 g, above the most the service takes.
+    fireEvent.change(screen.getByLabelText('Quanto?'), { target: { value: '352,7' } });
+    expect(screen.getByText('Informe uma quantidade menor.')).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText('Quanto?'), { target: { value: '352,6' } });
+    expect((screen.getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(false);
     fireEvent.change(screen.getByLabelText('Quanto?'), { target: { value: '5' } });
     fireEvent.click(screen.getByRole('button', { name: 'Registrar' }));
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());

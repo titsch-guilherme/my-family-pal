@@ -105,7 +105,7 @@ export function GoalCreatePage() {
   const { step } = steps;
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
-  const [values, setValues] = useState<CreationValues>({
+  const [filled, setValues] = useState<CreationValues>({
     start: null,
     target: protoStep === 3 ? '88' : null,
     deadline: protoStep === 3 ? '2027-02-28' : '',
@@ -117,11 +117,11 @@ export function GoalCreatePage() {
   const [tried, setTried] = useState(false);
   const [waiting, setWaiting] = useState(false);
   useUnitsChange((changed) => {
-    const typedIn = type === 'performance' ? values.unit.trim() : (measureById(type === 'body_weight' ? BODY_WEIGHT : measureId)?.unit ?? '');
+    const typedIn = type === 'performance' ? filled.unit.trim() : (measureById(type === 'body_weight' ? BODY_WEIGHT : measureId)?.unit ?? '');
     if (changed(typedIn)) setValues((v) => ({ ...v, start: null, target: null }));
   });
   const draftKey = household.data && member && !proto ? [household.data.viewerMemberId, member.memberId, askedMeasure].join('|') : null;
-  const forgetDraft = useFormDraft('new-goal', draftKey, { type, measureId, steps: steps.kept, values }, (kept, changed) => {
+  const forgetDraft = useFormDraft('new-goal', draftKey, { type, measureId, steps: steps.kept, values: filled }, (kept, changed) => {
     const typedIn = kept.type === 'performance' ? kept.values.unit.trim() : (measureById(kept.type === 'body_weight' ? BODY_WEIGHT : kept.measureId)?.unit ?? '');
     setType(kept.type);
     setMeasureId(kept.measureId);
@@ -138,7 +138,10 @@ export function GoalCreatePage() {
   const back = `${routes.goals.root()}${forMember}`;
   const chosen = type === 'body_weight' ? BODY_WEIGHT : type === 'body_measure' ? measureId : null;
   const measure = measureById(chosen);
-  const now: Subject = chosen ? { measureId: chosen } : { name: values.perfName, unit: values.unit };
+  const now: Subject = chosen ? { measureId: chosen } : { name: filled.perfName, unit: filled.unit };
+  // The step may also change by the history of the browser, without "Continuar" or "Voltar". The name and the unit of a
+  // performance are still being typed: those wait for the person to leave the field.
+  const values = chosen || (filled.typedFor && 'measureId' in filled.typedFor) ? valuesFor(filled, now) : filled;
   const typed = (change: Partial<CreationValues>) => setValues({ ...values, ...change, typedFor: now });
   const settle = () => setValues((v) => valuesFor(v, now));
   const unit = measure?.unit ?? values.unit.trim();
@@ -204,7 +207,7 @@ export function GoalCreatePage() {
     }
     forgetDraft();
     snackbar({ text: t.goals.created(name) });
-    navigate(back);
+    steps.leave(back);
   };
 
   const goBack = () => {

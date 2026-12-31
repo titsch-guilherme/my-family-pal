@@ -27,8 +27,10 @@ export const typedQuantity = (stored: number, measureId: string | undefined) => 
   return base ? shownAmount(stored, base) : stored;
 };
 
-/** The most the service takes, as kept (`maximum` of `quantity` in the commands of `codigo/contratos/nutrition`). */
-export const MAX_QUANTITY = 10_000;
+/** The most the service takes in the diary, as kept (RN-ALI-DIARIO-006); `maximum` in the contracts, 10,000, is above it. */
+export const MAX_QUANTITY = 9_999;
+/** The most of an ingredient of a dish, in g or mL. */
+export const MAX_INGREDIENT = 10_000;
 
 /** What is wrong with a typed quantity that was refused: too much of it, or none (RF-ALI-DIARIO-003 C05). */
 export const quantityError = (text: string) => (Number(withoutThousands(text).replace(',', '.')) > 0 ? t.addFood.quantityTooLarge : t.addFood.quantityInvalid);

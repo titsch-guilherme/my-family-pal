@@ -180,6 +180,38 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(filled()).toEqual(['', '']);
   });
 
+  it('[RF-SAU-OBJETIVO-002] C08 Trocar a medida: pelo voltar e pelo avançar do navegador', async () => {
+    const { back, forward } = await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click(/Medida corporal/, 'radio');
+    await click('Continuar');
+    await click(/^Cintura/, 'radio');
+    await click('Continuar');
+    type('Valor de partida', '96');
+    type('Alvo', '86');
+    back();
+    await click(/gordura/i, 'radio');
+    forward();
+    expect(await screen.findByLabelText('Alvo')).toBeTruthy();
+    expect(filled()).toEqual(['', '']);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C01 depois de criar, o voltar do navegador não abre o formulário vazio', async () => {
+    const { back, state } = await renderGoals('/goals', { edit: (s) => (s.viewerMemberId = MARINA) });
+    await click('Criar o primeiro objetivo');
+    await click(/Medida corporal/, 'radio');
+    await click('Continuar');
+    await click(/^Cintura/, 'radio');
+    await click('Continuar');
+    type('Valor de partida', '96');
+    type('Alvo', '86');
+    await click('Criar objetivo');
+    expect(await screen.findByRole('heading', { name: 'Objetivos', level: 1 })).toBeTruthy();
+    expect(state.goals.filter((g) => g.memberId === MARINA)).toHaveLength(1);
+    back();
+    expect(await screen.findByRole('heading', { name: 'Objetivos', level: 1 })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Continuar' })).toBeNull();
+  });
+
   it('[RF-SAU-OBJETIVO-002] C04 Alvo igual ao valor atual', async () => {
     const { state } = await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
     await click('Continuar');
