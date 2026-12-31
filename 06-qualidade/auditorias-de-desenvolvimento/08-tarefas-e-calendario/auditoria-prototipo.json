@@ -1,7 +1,7 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "sha": "d2bd1607b",
-  "gerado_em": "2026-12-24T03:40:07",
+  "sha": "6a6b12ee99",
+  "gerado_em": "2026-12-31T16:51:24",
   "tamanhos": [
     "compact",
     "medium",
@@ -50,7 +50,7 @@
     "CaixaTarefas": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/CaixaTarefas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "fab39ee69fcb8e59",
+      "hash": "2b3a9c7604858055",
       "estados": [
         "lista",
         "vazia",
@@ -65,8 +65,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 56,
-        "dado": 0,
+        "catalogo": 68,
+        "dado": 14,
         "fora": 0
       },
       "bloqueios": 0
@@ -194,7 +194,7 @@
     "FormularioTarefa": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/FormularioTarefa.dc.html",
       "etapa": "3-aprovado",
-      "hash": "2a9f279da05da627",
+      "hash": "19c830ea5a349b05",
       "estados": [
         "rotina",
         "rotinaPreenchida",
@@ -211,7 +211,6 @@
         "domesticaErros",
         "doModelo",
         "modeloRepetido",
-        "caixaCheia",
         "editar",
         "alcance",
         "alcanceRepeticao",
@@ -221,7 +220,7 @@
         "descartar",
         "salvarErro"
       ],
-      "renderizacoes": 96,
+      "renderizacoes": 92,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
@@ -287,7 +286,7 @@
     "QuadroTarefas": {
       "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "97ae5a33d5fdb76e",
+      "hash": "b27c9dccfd5a9000",
       "estados": [
         "hoje",
         "membro",
@@ -322,6 +321,7 @@
         "adicionar",
         "menu",
         "pedido",
+        "caixaCheia",
         "naoExiste",
         "semConexao",
         "marcarSemConexao",
@@ -329,12 +329,12 @@
         "dependente",
         "dependenteAcoes"
       ],
-      "renderizacoes": 156,
+      "renderizacoes": 160,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 246,
+        "catalogo": 247,
         "dado": 13,
         "fora": 0
       },
@@ -388,8 +388,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1197,
-      "dado": 96,
+      "catalogo": 1210,
+      "dado": 110,
       "fora": 0
     }
   }

@@ -1,5 +1,5 @@
 import { assertLocalEnv, devHeaderIdentity } from '@mfp/service-kit/local';
-import { SAMPLE_FAMILY } from '@mfp/servico-tarefas-e-calendario-shared/memory';
+import { MemoryExternalCopy, SAMPLE_FAMILY } from '@mfp/servico-tarefas-e-calendario-shared/memory';
 import { MemoryReadModel, MemoryWriteModelSource } from '../adapters/outbound/memory/memory-read-model.ts';
 import type { Config } from './config.ts';
 import { createContainer, type Container, type Overrides } from './container.ts';
@@ -14,7 +14,7 @@ export const createLocalContainer = async (config: Config, overrides: Overrides 
   assertLocalEnv(config.env);
   const memory =
     config.store === 'memory'
-      ? { read: new MemoryReadModel(options.seedSampleFamily ? [SAMPLE_FAMILY] : []), source: new MemoryWriteModelSource() }
+      ? { read: new MemoryReadModel(options.seedSampleFamily ? [SAMPLE_FAMILY] : []), source: new MemoryWriteModelSource(), copy: new MemoryExternalCopy() }
       : {};
   return createContainer(config, { ...memory, localIdentity: devHeaderIdentity, ...overrides });
 };

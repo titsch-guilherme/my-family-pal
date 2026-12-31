@@ -35,7 +35,7 @@ codigo/ambiente-local/
 │   ├── jwt.ts              verificação RS256 pelo JWKS do emissor (node:crypto, sem dependência)
 │   ├── bootstrap.ts        cria tabelas (com Streams na `-write`) e filas com DLQ; idempotente
 │   ├── event-router.ts     DynamoDB Streams → itens de outbox → envelope do EventBridge → filas assinantes
-│   └── projector-runner.ts long polling no ElasticMQ → o mesmo handler do projetor da Lambda (resposta parcial de lote)
+│   └── projector-runner.ts long polling no ElasticMQ → o mesmo handler do projetor da Lambda (resposta parcial de lote); com o nome de um worker, uma função do lado command com fila e agendamento próprios (agendas e lembretes do planner)
 ├── seed/                   passos do seed (commands reais, pela borda, com o token da persona); idempotentes
 └── tests/                  roteamento, JWT, transformação de eventos, perfis
 ```

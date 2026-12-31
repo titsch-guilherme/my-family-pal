@@ -1,5 +1,6 @@
 import { createProjector, type Projector } from '../application/projector.ts';
 import { createQueryHandlers, type QueryHandlers } from '../application/queries.ts';
+import type { ExternalCopyReader } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { LocalIdentity } from '@mfp/service-kit';
 import type { Clock, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
@@ -16,6 +17,7 @@ export interface Overrides {
   readonly localIdentity?: LocalIdentity;
   readonly read?: ReadModelRepository;
   readonly source?: WriteModelSource;
+  readonly copy?: ExternalCopyReader;
   readonly clock?: Clock;
 }
 
@@ -29,19 +31,20 @@ const systemClock: Clock = { now: () => new Date() };
  * (ADR-0067). `overrides` serve the tests.
  */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
-  let { read, source } = overrides;
-  if (!read || !source) {
+  let { read, source, copy } = overrides;
+  if (!read || !source || !copy) {
     if (config.store !== 'dynamodb') throw new Error(`STORE=${config.store}: ${AWS}`);
-    const { createDocumentClient, DynamoTaskReader } = await import('@mfp/servico-tarefas-e-calendario-shared/dynamodb');
+    const { createDocumentClient, DynamoExternalCopy, DynamoTaskReader } = await import('@mfp/servico-tarefas-e-calendario-shared/dynamodb');
     const { DynamoReadModel } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
     const client = createDocumentClient();
     read ??= new DynamoReadModel(client, config.tableName as string);
     source ??= new DynamoTaskReader(client, config.writeTableName as string, { consistent: true });
+    copy ??= new DynamoExternalCopy(client, config.tableName as string);
   }
   return {
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
-    handlers: createQueryHandlers({ read, clock: overrides.clock ?? systemClock }),
+    handlers: createQueryHandlers({ read, copy, clock: overrides.clock ?? systemClock }),
     project: createProjector(read, source),
   };
 };
