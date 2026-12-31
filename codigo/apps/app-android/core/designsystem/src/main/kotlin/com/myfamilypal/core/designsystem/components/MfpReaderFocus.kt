@@ -4,15 +4,23 @@ import android.graphics.Rect
 import android.view.View
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.compose.foundation.focusable
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.toSize
+import kotlinx.coroutines.delay
 
 /**
  * Knows whether the focus of the screen reader is inside a part of the screen whose controls are about to be replaced by
@@ -27,11 +35,16 @@ class MfpReaderFocus internal constructor(private val view: View) {
     var inside = false
         private set
 
+    internal val on: Boolean get() = manager?.isTouchExplorationEnabled == true
+
     fun look() {
-        inside = manager?.isTouchExplorationEnabled == true && focused()?.let { place.contains(Offset(it.exactCenterX(), it.exactCenterY())) } == true
+        inside = on && here()
     }
 
-    private fun focused(): Rect? =
+    /** Whether the focus is inside the part now. */
+    internal fun here(): Boolean = focused()?.let { place.contains(Offset(it.exactCenterX(), it.exactCenterY())) } == true
+
+    internal fun focused(): Rect? =
         view.accessibilityNodeProvider?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.let { node -> Rect().also(node::getBoundsInScreen) }
 
     internal fun placed(at: Offset, size: Size) {
@@ -47,3 +60,51 @@ fun rememberMfpReaderFocus(): MfpReaderFocus {
 
 /** The part of the screen [focus] asks about. */
 fun Modifier.mfpReaderFocus(focus: MfpReaderFocus): Modifier = onGloballyPositioned { focus.placed(it.positionOnScreen(), it.size.toSize()) }
+
+/**
+ * One stop for the screen reader, which goes to it when it shows. On a busy phone TalkBack may only notice later that the
+ * control with its focus went away, and jump to the first one of the screen after the request: while the focus has not
+ * been here, the request is made again (DIV-2414). It stops once the focus has been here, once it was in two places
+ * elsewhere (the first is the jump, the second is the person), and once the focus of the keyboard went to another control.
+ */
+@Composable
+internal fun Modifier.takesReaderFocus(turn: Any = Unit): Modifier {
+    val requester = remember { FocusRequester() }
+    val manager = LocalFocusManager.current
+    val reader = rememberMfpReaderFocus()
+    val held = remember { booleanArrayOf(false) }
+    LaunchedEffect(requester, turn) {
+        requester.requestFocus()
+        var jump: Rect? = null
+        repeat(READER_RETRIES) {
+            repeat(READER_CHECKS) {
+                delay(READER_CHECK_MILLIS)
+                if (reader.here()) return@LaunchedEffect
+                val elsewhere = reader.focused()
+                if (jump != null && elsewhere != null && elsewhere != jump) return@LaunchedEffect
+                jump = jump ?: elsewhere
+            }
+            if (!held[0]) return@LaunchedEffect
+            // The reader only hears of a focus that changes: it leaves for as long as that takes to be sent.
+            manager.clearFocus()
+            delay(READER_CHECK_MILLIS * 2)
+            requester.requestFocus()
+        }
+    }
+    return mfpReaderFocus(reader).focusRequester(requester).onFocusChanged { held[0] = it.hasFocus }.focusable().semantics(mergeDescendants = true) {}
+}
+
+/**
+ * Takes the focus of the screen reader when [turn] stops being null, and again at each new value, for a control that stays while the one in use goes away,
+ * as the field of a set that was logged by closing the keyboard: the focus was on a key, and TalkBack has nowhere to go
+ * back to (DIV-2414). Without a screen reader it does nothing.
+ */
+@Composable
+fun Modifier.mfpTakesReaderFocus(turn: Any?): Modifier {
+    val reader = rememberMfpReaderFocus()
+    return if (turn != null && reader.on) takesReaderFocus(turn) else this
+}
+
+private const val READER_RETRIES = 2
+private const val READER_CHECKS = 6
+private const val READER_CHECK_MILLIS = 100L

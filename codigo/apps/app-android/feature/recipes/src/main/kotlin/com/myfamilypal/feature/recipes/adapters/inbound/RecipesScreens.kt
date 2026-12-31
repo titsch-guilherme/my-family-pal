@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -263,9 +264,9 @@ internal fun RecipeDetailScreen(
 ) {
     val navigator = LocalMfpNavigator.current
     val res = LocalContext.current.resources
-    var sheet by remember { mutableStateOf(false) }
-    var confirmDelete by remember { mutableStateOf(false) }
-    var ingredient by remember { mutableStateOf<RecipeIngredient?>(null) }
+    var sheet by retain { mutableStateOf(false) }
+    var confirmDelete by retain { mutableStateOf(false) }
+    var ingredient by retain { mutableStateOf<RecipeIngredient?>(null) }
     val c = (state as? Load.Ready)?.value
     val moreLabel = stringResource(R.string.nutrition_more_actions)
     val log = { c?.let { navigator.navigate(MfpRoute.DiaryAdd("", "", "", it.recipe.recipeId)) } }

@@ -1813,7 +1813,12 @@ public final class SessionModel {
 
     /// What the signals and the screen reader get; the tests listen here.
     var signal: @MainActor (_ cue: SetTimerCue, _ soundOn: Bool) -> Void = { RestSoundPlayer.signal($0, soundOn: $1) }
-    var announce: @MainActor (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
+    var announce: @MainActor (String) -> Void = {
+        // High: the button of the footer changes at the same moment, and VoiceOver would leave the news for the new one.
+        var text = AttributedString($0)
+        text.accessibilitySpeechAnnouncementPriority = .high
+        AccessibilityNotification.Announcement(text).post()
+    }
     private var sounded: SetTimerCue?
     private var said: String?
 
@@ -2094,6 +2099,19 @@ public final class SessionModel {
 
     public func adjustRest(by seconds: Int) { let t = now; mutate(behindPreview: true) { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
     public func skipRest() { mutate(behindPreview: true) { SessionRules.skipRest(&$0) } }
+
+    /// The seconds left in the rest that the screen shows over the main action; nil when it shows none.
+    var restShown: Int? {
+        guard clock == nil, let r = session?.rest, session?.current?.currentSetIndex != nil else { return nil }
+        return r.remaining(at: now)
+    }
+
+    /// The rest got to its end on the screen: the screen reader says it, with the set to do (RN-SAU-EXECUCAO-005).
+    func restChanged(from old: Int?, to new: Int?) -> Bool {
+        guard let old, let new, RestCues.finished(from: old, to: new), let e = session?.current, let i = e.currentSetIndex else { return false }
+        announce(T.sessionRestDoneNotification(i + 1, e.exercise.name(flow.language)))
+        return true
+    }
 
     // MARK: Pausa (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014)
 

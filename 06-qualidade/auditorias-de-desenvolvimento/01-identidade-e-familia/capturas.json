@@ -15341,9 +15341,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:13:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13083)",
+      "sha": "c92d5a9299",
+      "capturado_em": "2026-12-31T09:03:43",
       "origem": "playwright"
     },
     {
@@ -15395,9 +15395,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:13:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13083)",
+      "sha": "c92d5a9299",
+      "capturado_em": "2026-12-31T09:03:49",
       "origem": "playwright"
     },
     {
@@ -15449,9 +15449,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:13:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13083)",
+      "sha": "c92d5a9299",
+      "capturado_em": "2026-12-31T09:03:53",
       "origem": "playwright"
     },
     {
@@ -15503,9 +15503,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:13:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13083)",
+      "sha": "c92d5a9299",
+      "capturado_em": "2026-12-31T09:03:46",
       "origem": "playwright"
     },
     {
@@ -15625,9 +15625,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por quem não é administrador",
       "roteiro": "familia-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:25:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13083)",
+      "sha": "c92d5a9299",
+      "capturado_em": "2026-12-31T09:03:56",
       "origem": "playwright"
     },
     {

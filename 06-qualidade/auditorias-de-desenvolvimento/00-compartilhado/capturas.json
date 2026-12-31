@@ -2489,6 +2489,27 @@
       "origem": "xctest-render"
     },
     {
+      "arquivo": "ios-tela-treino-teclado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "TecladoEFolhas",
+      "estado": "treinoTeclado",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Série em edição durante o descanso, com o teclado numérico",
+      "roteiro": "tela-treino-teclado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a55c371c92",
+      "capturado_em": "2026-12-31T05:22:07",
+      "origem": "xctest-render"
+    },
+    {
       "arquivo": "ios-tela-treino-teclado-iphone-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",

@@ -424,7 +424,8 @@ onFlowComplete:
     element: "Usar as cargas de hoje como alvo"
     direction: DOWN
     centerElement: true
-- tapOn: "Atualizar o treino com essas mudanças"
+# A linha de apoio diz o que vai ao treino, também só o descanso (DIV-2610); o iPhone lê o título e a linha num rótulo só.
+- tapOn: "Atualizar o treino com essas mudanças.*Rosca direta · Descanso 1:45"
 - tapOn: "Usar as cargas de hoje como alvo"
 - tapOn: "Salvar treino"
 - extendedWaitUntil:

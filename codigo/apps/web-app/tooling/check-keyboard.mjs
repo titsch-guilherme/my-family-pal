@@ -42,7 +42,7 @@ const open = async (route, { width = 390, height = 844, scale = 1 } = {}) => {
       viewport.dispatchEvent(new Event('resize'));
     };
   });
-  await page.goto(base + route, { waitUntil: 'networkidle' });
+  await page.goto(new URL(route, base).href, { waitUntil: 'networkidle' });
   const decline = page.getByRole('button', { name: /^(Recusar|Decline)$/ });
   if (await decline.count()) await decline.first().click();
   await page.waitForTimeout(400);
@@ -140,6 +140,8 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
 {
   const page = await open('goals?state=acoes');
   const sheet = page.locator('.mfp-sheet');
+  // The sheet slides in when it opens: measured before the end, its place is 1 px off now and then.
+  await sheet.evaluate((el) => Promise.all(el.getAnimations().map((animation) => animation.finished)));
   const { top, bottom } = await box(sheet);
   const short = await drag(page, between(top + 120, top + 160, 8), 60, sheet);
   check('[RF-APP-TELA-002] C02 Desistir de arrastar: a short drag follows the finger and goes back', short === 'translateY(40px)' && (await box(sheet)).top === top, short);
@@ -387,6 +389,118 @@ for (const [width, font] of [[320, 2], [360, 2], [320, 1], [360, 1]]) {
     return { room: input.getBoundingClientRect().width - 2 * parseFloat(style.borderLeftWidth) - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), value: Math.ceil(text.measureText(input.value).width), beside: Math.abs(input.getBoundingClientRect().top - input.closest('.mfp-nutri-qty').querySelector('select').getBoundingClientRect().top) < 4 };
   });
   check(`"Equivale a" on ${width}, text at ${font * 100}%: "250" is read whole`, seen.room >= seen.value && (font === 2 || seen.beside), seen);
+  await page.context().close();
+}
+
+// --- Food with a larger text (RNF-USAB-005, DIV-2586): the summary of the day stays in its card, no name of a row loses its end,
+// the current section is in view and every destination of the bar is on the screen. 320 px at 100% is the 200% zoom.
+for (const [route, width, font] of [['diary', 390, 2], ['diary', 360, 2], ['diary', 320, 1], ['foods', 320, 1], ['menu/meal?date=2026-12-08&meal=lunch', 360, 2], ['menu/meal?date=2026-12-08&meal=lunch', 320, 1], ['family', 360, 2], ['settings/navigation?persona=semfalha', 360, 2], ['measurements', 360, 2], ['family/preferences', 360, 2]]) {
+  const page = await open(route, { width, height: 740 });
+  if (font === 2) {
+    await doubleFont(page, '#root *');
+    // Chromium keeps the answer of a container query in `em` until the container changes its size.
+    await page.setViewportSize({ width: width + 1, height: 740 });
+    await page.waitForTimeout(150);
+    await page.setViewportSize({ width, height: 740 });
+  }
+  await page.waitForTimeout(300);
+  const seen = await page.evaluate(() => {
+    const ink = (el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect();
+    };
+    const card = document.querySelector('.mfp-energy-summary')?.getBoundingClientRect();
+    const words = [...document.querySelectorAll('.mfp-energy-summary__side, .mfp-energy-summary__center, .mfp-energy-summary__macro dt, .mfp-energy-summary__macro dd')].map((el) => [el.textContent, ink(el)]);
+    const over = words.flatMap(([a, p], i) => words.slice(i + 1).filter(([, q]) => p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1).map(([b]) => `${a} x ${b}`));
+    const track = document.querySelector('.mfp-segmented')?.getBoundingClientRect();
+    const current = document.querySelector('.mfp-segmented [aria-current="page"]')?.getBoundingClientRect();
+    return {
+      page: document.documentElement.scrollWidth - innerWidth,
+      card: Boolean(card),
+      out: card ? words.filter(([, r]) => r.left < card.left || r.right > card.right).map(([w]) => w) : [],
+      over,
+      cut: [...document.querySelectorAll('.mfp-list-item__title')].filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
+      rows: document.querySelectorAll('.mfp-list-item__title').length,
+      // A badge or the buttons of a row are inside it, whole, and under the name with the large text.
+      ends: [...document.querySelectorAll('.mfp-list-item__trailing .mfp-badge, .mfp-list-item__trailing button')].map((el) => [el.getBoundingClientRect(), el.closest('.mfp-list-item')]).filter(([r, row]) => r.width < 20 || r.right > row.getBoundingClientRect().right || r.top < row.querySelector('.mfp-list-item__title').getBoundingClientRect().bottom - 1).length,
+      // The track is placed when the screen opens, before this check doubles the text: only the normal text tells.
+      section: !current || (current.left >= track.left - 1 && current.right <= track.right + 1),
+      bar: [...document.querySelectorAll('.mfp-tab-bar__item')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5).length,
+    };
+  });
+  const drawn = route === 'diary' ? seen.card : route === 'foods' ? true : seen.rows > 0;
+  check(`${route} on ${width}, text at ${font * 100}%: nothing leaves the screen, runs over or loses its end`, drawn && seen.page <= 0 && !seen.out.length && !seen.over.length && !seen.cut.length && (font === 1 || seen.ends === 0) && (font === 2 || seen.section) && seen.bar === 0, seen);
+  await picture(page, `food-${route.replace(/\W.*/, '')}-${width}-${font}`);
+  await page.context().close();
+}
+
+// With the normal text the rows keep the approved drawing: the calories stay beside the name, even in a panel of a 360 px phone.
+for (const width of [360, 390]) {
+  const page = await open('recipes/receita-frango-ao-curry-com-arroz', { width, height: 740 });
+  await page.locator('.mfp-list-item__trailing').first().waitFor();
+  const rows = await page.locator('.mfp-list-item:has(> .mfp-list-item__trailing)').evaluateAll((all) =>
+    all.map((row) => {
+      const [name, end] = ['.mfp-list-item__content', '.mfp-list-item__trailing'].map((part) => row.querySelector(part).getBoundingClientRect());
+      return { height: Math.round(row.getBoundingClientRect().height), beside: end.left >= name.right && end.top < name.bottom };
+    }),
+  );
+  check(`Ingredients of a recipe on ${width}, text at 100%: the calories stay beside the name`, rows.length > 3 && rows.every((r) => r.beside && r.height === 64), rows);
+  await page.context().close();
+}
+
+// The landing draws the same rows in narrow cards. It is another server: run it with `pnpm local:up --only web-app,landing-page`.
+const landing = option('--landing') ?? process.env.MFP_LANDING_BASE ?? 'http://localhost:3300/';
+if (!(await fetch(landing).then((r) => r.ok, () => false))) console.log(`- rows of the landing not checked: nothing answers at ${landing}`);
+else
+  for (const [route, width] of [['pt-br/', 360], ['pt-br/', 840], ['pt-br/', 1280], ['pt-br/features/', 360], ['pt-br/features/', 840]]) {
+    const page = await open(new URL(route, landing).href, { width, height: 800 });
+    await page.locator('.mfp-list-item__trailing').first().waitFor({ state: 'attached' });
+    const rows = await page.locator('.mfp-list-item:has(> .mfp-list-item__trailing)').evaluateAll((all) =>
+      all.filter((row) => row.getClientRects().length).map((row) => row.querySelector('.mfp-list-item__trailing').getBoundingClientRect().left >= row.querySelector('.mfp-list-item__content').getBoundingClientRect().right),
+    );
+    check(`Landing ${route} on ${width}, text at 100%: the badges stay beside the names`, rows.length > 0 && rows.every(Boolean), rows);
+    if (width === 360) {
+      await doubleFont(page, 'body *');
+      // Chromium keeps the answer of a query in `em` until the container changes width.
+      await page.setViewportSize({ width: width + 1, height: 800 });
+      await page.setViewportSize({ width, height: 800 });
+      const cut = await page.locator('.mfp-list-item__title').evaluateAll((all) => all.filter((t) => t.scrollWidth > t.clientWidth).map((t) => t.textContent));
+      check(`Landing ${route} on ${width}, text at 200%: no name of the samples is cut`, cut.length === 0, cut);
+    }
+    await page.context().close();
+  }
+
+// Nothing of the landing leaves the page: 320 px is the 200% zoom, and the text alone may be twice its size (RNF-USAB-005).
+if (await fetch(landing).then((r) => r.ok, () => false))
+  for (const [route, width, font] of [['pt-br/', 320, 1], ['pt-br/', 360, 2], ['pt-br/', 840, 2], ['pt-br/', 1024, 2], ['pt-br/privacy/', 320, 1], ['pt-br/privacy/', 390, 2]]) {
+    const page = await open(new URL(route, landing).href, { width, height: 800 });
+    await page.locator('.mfp-site-footer').waitFor();
+    if (font === 2) {
+      await doubleFont(page, 'body, body *');
+      await page.setViewportSize({ width: width + 1, height: 800 });
+      await page.setViewportSize({ width, height: 800 });
+    }
+    // The emulated phone widens its page to what overflows, so the width asked for is the one to compare with.
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    check(`Landing ${route} on ${width}, text at ${font * 100}%: nothing leaves the page`, wide <= width, wide);
+    await page.context().close();
+  }
+
+// A track that scrolls and is not navigation: the option chosen comes into view (RNF-USAB-005).
+{
+  const page = await open('goals', { width: 360, height: 800 });
+  const track = page.locator('.mfp-segmented[role="tablist"]').first();
+  await track.waitFor();
+  await doubleFont(page, 'body *');
+  // Not Playwright's click, which would scroll the track itself.
+  await track.getByRole('tab').last().evaluate((el) => el.click());
+  await page.waitForTimeout(300);
+  const seen = await track.evaluate((el) => {
+    const [box, at] = [el.getBoundingClientRect(), el.querySelector('[aria-selected="true"]').getBoundingClientRect()];
+    return { scrolls: el.scrollWidth > el.clientWidth, last: el.lastElementChild.getAttribute('aria-selected'), view: at.left >= box.left && at.right <= box.right };
+  });
+  check('Status of the goals on 360, text at 200%: the current option is in view', seen.scrolls && seen.last === 'true' && seen.view, seen);
   await page.context().close();
 }
 
