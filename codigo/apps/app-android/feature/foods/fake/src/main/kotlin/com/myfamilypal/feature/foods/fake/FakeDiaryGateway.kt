@@ -62,7 +62,7 @@ val FAKE_DIARY_NOW: java.time.LocalDateTime = DIARY_TODAY.atTime(16, 10)
 /** An entry of the fake store: whose diary and which day. */
 data class FakeEntry(val memberId: String, val date: LocalDate, val entry: DiaryEntry)
 
-data class FakeRecipe(val recipeId: String, val name: String, val perServing: Macros, val allergens: List<String>, val servings: Int)
+data class FakeRecipe(val recipeId: String, val name: String, val perServing: Macros, val allergens: List<String>, val servings: Int, val notForDiets: List<String> = emptyList())
 
 data class FakeTargets(val targets: Targets?, val history: List<TargetsHistoryItem>)
 
@@ -168,7 +168,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         val r = restrictionsOf(memberId)
         val food = if (e.kind == EntryKind.Food) foods().firstOrNull { it.foodId == e.sourceId } else null
         val allergens = food?.allergens ?: d.recipes.firstOrNull { it.recipeId == e.sourceId }?.allergens.orEmpty()
-        val notFor = food?.notForDiets.orEmpty()
+        val notFor = food?.notForDiets ?: d.recipes.firstOrNull { it.recipeId == e.sourceId }?.notForDiets.orEmpty()
         return allergens.filter { it in r.excludedAllergens }.map { "allergen:$it" } + listOfNotNull(r.diet?.takeIf { it in notFor }?.let { "diet:$it" })
     }
 
@@ -526,12 +526,12 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
 
     override suspend fun searchRecipes(familyId: String, text: String): MfpResult<List<RecipeHit>> = guard {
         val needle = normalize(text)
-        d.recipes.filter { normalize(it.name).contains(needle) }.map { RecipeHit(it.recipeId, it.name, it.perServing, it.servings, it.allergens) }
+        d.recipes.filter { normalize(it.name).contains(needle) }.map { RecipeHit(it.recipeId, it.name, it.perServing, it.servings, it.allergens, it.notForDiets) }
     }
 
     override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeHit> = guard {
         val r = d.recipes.firstOrNull { it.recipeId == recipeId } ?: throw Refused("recipe-not-found")
-        RecipeHit(r.recipeId, r.name, r.perServing, r.servings, r.allergens, recipeIngredients(r.recipeId, r.servings))
+        RecipeHit(r.recipeId, r.name, r.perServing, r.servings, r.allergens, r.notForDiets, recipeIngredients(r.recipeId, r.servings))
     }
 
     override suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions> = guard {

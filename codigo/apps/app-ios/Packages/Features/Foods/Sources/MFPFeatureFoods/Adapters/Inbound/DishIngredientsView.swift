@@ -180,7 +180,7 @@ struct DishIngredients: View {
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(dish.hasFlexible ? T.diaryOtherIngredients : T.recipesIngredients).font(MfpFont.sans(15, .subheadline, .bold))
-                        .foregroundStyle(MfpColor.textPrimary)
+                        .foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.35, size: 15)
                     Note(changes ?? T.diaryIngredientMissing)
                 }
             }

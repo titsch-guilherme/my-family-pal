@@ -12,7 +12,7 @@ const request: ModelRequest = {
   messages: [
     { role: 'user', text: 'veja', photo: { format: 'jpeg', bytes: Uint8Array.from([1, 2, 3]) } },
     { role: 'assistant', blocks: [{ type: 'opaque', value: { type: 'thinking', thinking: '', signature: 's' } }, { type: 'tool_call', id: 'c1', name: 'get_family', input: {} }] },
-    { role: 'tools', answers: [{ callId: 'c1', failed: true, content: '{}' }] },
+    { role: 'tools', answers: [{ callId: 'c1', failed: true, content: '{}' }], note: 'em português' },
   ],
   maxOutputTokens: 500,
 };
@@ -60,7 +60,7 @@ describe('ClaudeLanguageModel', () => {
       messages: [
         { role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'AQID' } }, { type: 'text', text: 'veja' }] },
         { role: 'assistant', content: [{ type: 'thinking', thinking: '', signature: 's' }, { type: 'tool_use', id: 'c1', name: 'get_family', input: {} }] },
-        { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'c1', is_error: true, content: '{}' }] },
+        { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'c1', is_error: true, content: '{}' }, { type: 'text', text: 'em português' }] },
       ],
     });
   });
@@ -108,10 +108,19 @@ describe('ClaudeLanguageModel', () => {
     expect((await run([start, end(reason)])).received).toMatchObject([{ type: 'end', stop }]);
   });
 
+  it('says which reason to stop it does not know', async () => {
+    expect((await run([start, end('something_new')])).received).toMatchObject([{ stop: 'invalid', problem: 'stop_something_new' }]);
+  });
+
+  it('says which reason to stop came with arguments that were cut', async () => {
+    const cut = [start, open(0, { type: 'tool_use', id: 'c', name: 'get_family', input: {} }), piece(0, { type: 'input_json_delta', partial_json: '{"a"' }), end('max_tokens')];
+    expect((await run(cut)).received).toMatchObject([{ stop: 'invalid', problem: 'arguments_max_tokens' }]);
+  });
+
   it('does not send a blank text back, nor go on with a call whose arguments were cut', async () => {
     const tool = open(1, { type: 'tool_use', id: 'c', name: 'get_family', input: {} });
     expect((await run([start, open(0, { type: 'text', text: '' }), piece(0, { type: 'text_delta', text: '\n\n' }), tool, end('tool_use')])).received.at(-1)).toMatchObject({ blocks: [{ type: 'tool_call', id: 'c', input: {} }] });
-    expect((await run([start, tool, piece(1, { type: 'input_json_delta', partial_json: '{"a"' }), end('tool_use')])).received).toMatchObject([{ stop: 'invalid', blocks: [] }]);
+    expect((await run([start, tool, piece(1, { type: 'input_json_delta', partial_json: '{"a"' }), end('tool_use')])).received).toMatchObject([{ stop: 'invalid', blocks: [], problem: 'arguments_tool_use' }]);
   });
 
   const failure = (status: number | undefined, type: string) => APIError.generate(status, { type: 'error', error: { type, message: 'text' } }, 'text', new Headers());

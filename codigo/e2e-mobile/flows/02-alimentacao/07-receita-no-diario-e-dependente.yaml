@@ -133,10 +133,23 @@ onFlowComplete:
     visible: "Escolhidos \\(1\\)"
     timeout: 15000
 - tapOn: "Escolhidos \\(1\\)"
-- extendedWaitUntil:
-    visible: "Escolhidos: 1 itens · 227 kcal.*"
-    timeout: 15000
-- assertVisible: "Registrar 1 itens"
+# Com um item, o texto é singular (DIV-2475). O iPhone recebe os textos novos no PR dele.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolhido: 1 item · 227 kcal.*"
+          timeout: 15000
+      - assertVisible: "Registrar 1 item"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolhidos: 1 itens · 227 kcal.*"
+          timeout: 15000
+      - assertVisible: "Registrar 1 itens"
 - tapOn: "Tirar Frango grelhado dos escolhidos"
 - extendedWaitUntil:
     visible: "Recentes"

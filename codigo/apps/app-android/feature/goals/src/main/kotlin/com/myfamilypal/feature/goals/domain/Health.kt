@@ -129,7 +129,7 @@ data class HealthSnapshot(
     val goals: List<Goal>,
     val entries: List<ProgressEntry>,
     val assessments: List<BodyAssessment>,
-    /** The entries of the goals read on their own, by goal (`goalEntries`); a goal not here shows every entry of its measure. */
+    /** The entries of the goals read on their own, by goal (`goalEntries`); a goal not here follows [history]. */
     val goalEntries: Map<String, Set<String>> = emptyMap(),
 ) {
     val viewer: HealthMember get() = members.first { it.id == viewerId }
@@ -150,9 +150,20 @@ data class HealthSnapshot(
     fun history(memberId: String, metric: Metric): List<ProgressEntry> =
         entries.filter { it.memberId == memberId && it.metric.key == metric.key }.sortedWith(GoalRules.newestFirst)
 
-    /** The history of a goal: without the entry of the measure it started from, which its initial entry repeats (DIV-175). */
-    fun history(goal: Goal): List<ProgressEntry> =
-        history(goal.memberId, goal.metric).let { all -> goalEntries[goal.id]?.let { ids -> all.filter { it.id in ids } } ?: all }
+    /**
+     * The history of a goal: without the entry of the measure it started from, which its initial entry repeats (DIV-175).
+     * When its own read failed, the entries choose themselves by the service's rule, so the list never shows an entry that
+     * "Atual" leaves out: the ones that count for the goal and the ones of the measure from before it started. An entry
+     * from a service that does not say its goals stays. A goal just created may have no entry in the read yet: its own
+     * date says when it started.
+     */
+    fun history(goal: Goal): List<ProgressEntry> {
+        val all = history(goal.memberId, goal.metric)
+        goalEntries[goal.id]?.let { ids -> return all.filter { it.id in ids } }
+        fun counts(e: ProgressEntry) = e.goalIds == null || goal.id in e.goalIds
+        val start = (all.firstOrNull { it.id == goal.initialEntryId } ?: all.lastOrNull(::counts))?.date ?: goal.initialDate
+        return all.filter { counts(it) || it.date < start }
+    }
 
     fun goalsOf(memberId: String): List<Goal> = goals.filter { it.memberId == memberId }
     fun activeGoals(memberId: String, metric: Metric): List<Goal> =

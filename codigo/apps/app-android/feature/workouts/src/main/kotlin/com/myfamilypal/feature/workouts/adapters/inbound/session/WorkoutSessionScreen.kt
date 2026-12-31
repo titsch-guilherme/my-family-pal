@@ -103,6 +103,7 @@ import com.myfamilypal.core.designsystem.components.MfpSetTimerState
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpLowWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -542,6 +543,9 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
     // RN-APP-TELA-003: with the keyboard open the rest is one line with its own "Pular", and the set can be logged.
     val panel = mfpFooterPanel()
     val typing = panel != MfpFooterPanel.Full
+    // On a phone on its side the full panel would take the place of the sets (DIV-2493).
+    val low = mfpLowWindow()
+    val keep = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) }
     // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
     val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
     Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
@@ -564,12 +568,13 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 paused = rest.paused != null,
                 pauseText = stringResource(if (rest.paused != null) R.string.session_resume else R.string.session_pause),
                 onTogglePause = vm::toggleRest,
-                keepText = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) },
+                keepText = keep.takeIf { !low },
                 onKeep = vm::keepRest,
                 oneLine = typing,
                 skipText = stringResource(R.string.session_skip_rest_short),
                 skipLabel = stringResource(R.string.session_skip_rest),
                 onSkip = vm::skipRest,
+                low = low,
             )
         } else if (s.restDone != null) {
             val r = s.restDone
@@ -581,6 +586,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 next = nextSetText(ui, r.exerciseIndex, r.setIndex)?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_set_n, (r.setIndex ?: 0) + 1), it) },
                 done = true,
                 oneLine = typing,
+                low = low,
             )
         }
         // ex-dock: swap + the main action.
@@ -590,6 +596,10 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // In the free start of the dock, where it moves nothing when it comes and goes.
+            if (low && !typing && counting == null && rest != null && keep != null) {
+                Box(Modifier.weight(1f)) { MfpButton(keep, vm::keepRest, style = MfpButtonStyle.Outline) }
+            }
             MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview && !SessionRules.replaced(s.exercises, s.current))
             val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
             when {

@@ -189,6 +189,9 @@ export function macroShares(m: Macros): { readonly macros: Macro[]; readonly lab
 export const macroName = (macro: 'kcal' | 'protein' | 'carbs' | 'fat') =>
   ({ kcal: t.nutrition.calories, protein: t.nutrition.protein, carbs: t.nutrition.carbs, fat: t.nutrition.fat })[macro].toLocaleLowerCase(lang());
 
+/** The text as the start of a sentence: "leite" → "Leite". */
+const sentence = (text: string) => `${text.charAt(0).toLocaleUpperCase(lang())}${text.slice(1)}`;
+
 /** "alergia a amendoim", "dieta vegetariana" of `restrictions:allergen:x,diet:y`. */
 export function restrictionCodeName(code: string): string {
   const [kind, id = ''] = code.split(':');
@@ -216,7 +219,7 @@ export function dishNotice(
     const [kind, id = ''] = code.split(':');
     const who = names((r) => (kind === 'diet' ? r.diet === id : r.excludedAllergens.includes(id)));
     // The restrictions may still be loading: the code alone already says what the dish has.
-    if (!who) return [`${restrictionCodeName(code)}.`];
+    if (!who) return [`${sentence(restrictionCodeName(code))}.`];
     return [kind === 'diet' ? t.menu.plan.dietOf(who) : t.menu.plan.containsFor(allergenName(id), who)];
   });
   const other = dish.meals.length > 0 && !servesMeal(dish, meal) ? [t.menu.plan.otherMeal(listText(dish.meals.map(mealInText)))] : [];
@@ -225,6 +228,13 @@ export function dishNotice(
 
 /** "e" / "and" list of the locale. */
 export const listText = (items: ReadonlyArray<string>) => new Intl.ListFormat(lang(), { type: 'conjunction' }).format(items);
+
+/**
+ * The restrictions of everyone at the table, or null while they are still loading or when the read of somebody, or of the member list, failed: the
+ * screen does not say who has none, nor leave somebody out, without having read them (DIV-2580, DIV-2582).
+ */
+export const restrictionsOfAll = <R extends { readonly memberId: string }>(members: ReadonlyArray<Member>, read: ReadonlyArray<R> | undefined): ReadonlyArray<R> | null =>
+  read && members.length > 0 && members.every((m) => read.some((r) => r.memberId === m.memberId)) ? read : null;
 
 /** What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta
  * vegetariana para Marina e sem amendoim para Lia". */

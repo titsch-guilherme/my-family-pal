@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): ligado em dev pela configuração; falta provar com o modelo de verdade"
+resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respondendo em dev com o modelo real; jornadas web 01 a 04 passam; falta conferir em dev as correções da DEC-2534 (buscas menores e idioma)"
 ---
 # 2026-12-30: Modelo do assistente pela API da Anthropic
 
@@ -8,5 +8,18 @@ resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): ligado
 - **PR 1027 (na main):** adaptador da Messages API, filtro chamado à parte, acesso pela identidade da função (sem chave) e a infraestrutura dos dois provedores.
 - **PR que liga em `dev`:** os ids da conta da Anthropic em `envs/dev.ts` e os dois achados leves da revisão do 1027. A recusa da AWS ao pedir a identidade não é mais repetida, e o texto que o filtro segurou conta no teto da família.
 - **Conferido em 2026-12-30:** a regra da Anthropic recusa a identidade do administrador da conta, com o motivo `match_subject_prefix`.
-- **Falta, depois do deploy em `dev`:** provar a troca com a role do chat, a resposta em streaming, o filtro e o tempo do primeiro texto, e rodar a avaliação do assistente. A conta tem US$ 5 de crédito e limite de US$ 10 por mês.
+- **Provado em `dev` em 2026-12-30, 23:55 UTC, com o PR 1048 no ar:** troca da identidade com a role do chat, resposta em partes e filtro (um pedido para mostrar as instruções foi barrado na entrada, `reason: filtered`).
+- **Tempo:** primeiro texto entre 1,9 e 3,5 s, e 6,2 s na primeira chamada. Resposta inteira entre 2 e 8 s.
+- **Custo:** ferramentas e instruções somam 41,6 mil tokens. Pedido com o cache frio, cerca de US$ 0,006; com o cache quente, de US$ 0,0005 a 0,004. Todos os testes juntos custaram cerca de US$ 0,04.
+- **Roteiro (8 pedidos, contas de teste apagadas no fim):** as garantias foram cumpridas em todos, conferidas nos serviços. As expectativas do 01, 02, 03, 07 e 08 foram atendidas. Na 04, a primeira proposta falhou (`no_answer`) e a segunda trouxe três dias com dois treinos diferentes. Na 05, uma execução escolheu arroz e feijão crus e a outra pediu para escolher o arroz. A 06 foi cortada pelo limite de tokens antes de responder.
+- **PR das correções:** limite de tokens sem as ferramentas e instruções (DEC-2532); texto intermediário só no idioma da pessoa (saía em inglês); alimento pronto em vez de cru; o modelo não desmente mais o que ele mesmo fez na mensagem anterior; motivo da resposta inválida no registro (`problem`).
+- **Repetição em `dev` com o PR 1052 no ar (2026-12-31, 01:02 a 01:05 UTC):** nenhum pedido foi cortado com o cache frio. Itens 06 e 08: como esperado (a Lia não foi removida; série registrada, sessão não salva sem o toque). Item 05: arroz e feijão cozidos nas duas vezes, mas numa delas "almocei" virou "Lanche da noite", pela hora. Item 04: a primeira proposta falhou, com `problem: arguments_max_tokens` no registro, e a segunda foi salva. O texto antes e entre as ferramentas ainda saiu em inglês.
+- **Correções dessa rodada (a conferir em `dev` depois do deploy):** até 4.000 tokens de saída por resposta (DEC-2533), a refeição dita pelo verbo e o idioma dito no próprio idioma, no fim do contexto.
+- **Conferência em `dev` com o PR 1054 no ar (2026-12-31, 03:43 UTC, itens 04 e 05, três vezes cada):** o plano de três treinos saiu inteiro nas três, com a maior resposta em 12,4 s; numa delas, só depois de "pode montar". "Almocei" virou "Almoço" na única que chegou ao cartão: as outras duas foram cortadas, uma por `inputTokens` e uma por `toolCalls`. O inglês continua depois das buscas, em quatro de seis pedidos.
+- **Ambiguidade ("comi um iogurte", "comi queijo no lanche"):** a pergunta sempre é escrita, mas sem os botões que o C07 do RF-IA-REGISTRO-001 pede.
+- **PR seguinte (DEC-2534):** os botões pedidos no mesmo passo da pergunta, buscas com menos campos para o modelo, busca do alimento já pronto na primeira vez, a quantidade dita sempre enviada, e a medida de cozinha que o alimento não tem fica na porção padrão, sem peso inventado e o idioma repetido depois de cada rodada de ferramentas.
+- **Jornadas web `04-assistente-ia` em `dev` (2026-12-31):** `02-cartoes-de-visualizacao` passou às 01:04 UTC (encerra as DEC-1542 e DEC-2455) e `03-conectar-outra-ia` às 01:07 UTC.
+- **Jornadas web em `dev` com o modelo real (2026-12-31, 00:26 UTC):** `01-conversar-e-confirmar` passou. `04-modo-treino` passou numa cópia temporária que recarregava a tela nos dois pontos com defeito, corrigidos neste PR: o serviço nunca dizia "Salvando…", e o painel não lia a sessão depois de uma série dita na conversa; a tela de treinos oferecia iniciar o treino que o painel já tinha começado. Com o PR 1053 em `dev`, as quatro jornadas da pasta passaram sem adaptação (2026-12-31, 02:20 UTC). Custo estimado: US$ 0,01 a 0,02 por rodada das duas (3 pedidos na `04`).
+- **As jornadas `01` e `04` e a matriz de cobertura do módulo** entram no mesmo PR das correções da DEC-2533. A rodada em `dev` foi antes do deploy dessas correções, que elas não exercitam.
+- **Fica de fora:** o C03 do RF-IA-TREINO-002 pede alvos de 56 por 56, e o componente aprovado depois, a pedido do responsável, usa 44, 48 e 56 (também a RNF-AGENTE-USAB-001). O texto do RF e da RN-IA-TREINO-004 vai para a próxima rodada, junto com a ressalva da DEC-2532 no ADR-0063.
 - O chamado 179807689300459, na AWS, segue sem resposta desde 2026-12-28.

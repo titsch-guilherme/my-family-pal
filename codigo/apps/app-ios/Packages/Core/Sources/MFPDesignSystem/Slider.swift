@@ -89,7 +89,7 @@ public struct MfpSlider: View {
             .font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
             .frame(minHeight: 17.5)   // 13/1.35 as the CSS
             if let note {
-                Text(note).font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary).frame(minHeight: 17.5).padding(.top, 2)
+                Text(note).font(MfpFont.meta).monospacedDigit().foregroundStyle(MfpColor.textSecondary).frame(minHeight: 18.5)   // 13/1.4 rounded up to the pixel, straight under the hint
             }
         }
         .opacity(enabled ? 1 : 0.5)

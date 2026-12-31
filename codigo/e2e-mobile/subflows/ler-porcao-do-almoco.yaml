@@ -2,30 +2,17 @@ appId: ${APP_ID}
 name: "ler a porção do almoço no cardápio"
 ---
 # No Cardápio, no dia que está na tela: abre o ajuste do almoço, lê a porção de quem usa o app e volta.
-# env: MEMBRO (o nome dele, que o iPhone mostra). Saída: output.porcao, um número.
+# Saída: output.porcao, um número.
 - runFlow:
     file: ajustar-refeicao-do-cardapio.yaml
     env:
       REFEICAO: "Almoço"
-# No Android a tela abre em quem usa o app, com a porção num campo só dela.
+# A tela abre em quem usa o app, com a porção num campo só dela.
 - runFlow:
-    when:
-      platform: Android
-    commands:
-      - runFlow:
-          file: ler-quantidade-da-refeicao.yaml
-          env:
-            CAMPO: "Porção, em porções"
-      - evalScript: ${output.porcao = output.quantidade}
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - scrollUntilVisible:
-          element: "${MEMBRO}, .* porç(ão|ões)"
-          direction: DOWN
-      - copyTextFrom: "${MEMBRO}, .* porç(ão|ões)"
-      - evalScript: ${output.porcao = Number(maestro.copiedText.match(/([\d,]+) porç/)[1].replace(',', '.'))}
+    file: ler-quantidade-da-refeicao.yaml
+    env:
+      CAMPO: "Porção, em porções"
+- evalScript: ${output.porcao = output.quantidade}
 - assertTrue: ${output.porcao > 0}
 - runFlow: voltar.yaml
 - extendedWaitUntil:

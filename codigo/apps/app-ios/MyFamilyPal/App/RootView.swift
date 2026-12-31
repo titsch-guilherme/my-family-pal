@@ -105,7 +105,8 @@ struct RootView: View {
             let form = NavigationForm.forWidth(geo.size.width)
             let above = sessionBar
             VStack(spacing: 0) {
-                HStack(spacing: 0) {
+                // At the top: over the keyboard on a phone on its side, the rail is taller than what is left for the screen.
+                HStack(alignment: .top, spacing: 0) {
                     if form != .bar {
                         let drawer = form == .drawer
                         MfpNavRail(

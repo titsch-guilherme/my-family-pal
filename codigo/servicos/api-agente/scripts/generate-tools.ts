@@ -329,7 +329,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
   LogFood: {
     tool: 'propose_meal_log',
     description:
-      'Shows a card with a meal the person says they ate, for them to review and log. The app calculates the calories and macros. Search each item first, family before base; use one that matches or ask which one. For "I ate what was planned", use log_planned_meal. To adjust a proposal, call it again with the whole meal.',
+      'Shows a card with a meal the person says they ate, for them to review and log. The app calculates the calories and macros. Search each item first, in the language of the reply and already as it is eaten ("arroz cozido", "frango grelhado"; in English "cooked rice", "grilled chicken"), family before base; use one that matches or ask which one. For "I ate what was planned", use log_planned_meal. To adjust a proposal, call it again with the whole meal.',
     params: ({ properties: { memberId = {}, date = {}, meal = {}, items = {} } }) => {
       const { kind: _kind, quickName, quick, foodId, recipeId, measureId, quantity } = (items.items as Schema).properties;
       const { required: _all, ...macros } = quick as Readonly<Record<string, unknown>>;
@@ -338,7 +338,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
         properties: {
           memberId,
           date: { ...date, description: 'Local day, today or before. Leave out for today.' },
-          meal: { ...meal, description: 'Leave out when the person does not say it and it was today.' },
+          meal: { ...meal, description: 'The meal the person says, also by the verb: "almocei" or "had lunch" is lunch, at any time of the day. Leave out only when nothing says it and it was today.' },
           items: {
             ...items,
             items: {
@@ -348,7 +348,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
                 kind: { enum: ['food', 'recipe', 'quick', 'not_found'], description: 'quick: only calories, when the person says how many. not_found: no match in the catalogs; tell the person they can give its calories or leave it out.' },
                 foodId,
                 recipeId,
-                measureId: { ...measureId, description: 'gram or milliliter, or a measure that get_food lists. Leave out for the default measure.' },
+                measureId: { ...measureId, description: 'gram or milliliter, or a measure that get_food lists. Leave out for the default measure, also when it is the one the person said ("2 xícaras" of a food whose default is cup: only the quantity, 2). For another one, such as a ladle or a plate, use the one get_food lists; if it lists none, leave out the measure and the quantity, and say the card has the default portion: never guess a weight.' },
                 quantity: { ...quantity, maximum: 9999, description: 'How many of the measure, or servings of a recipe. Leave out when the person does not say an amount.' },
                 name: { ...quickName, description: 'Only of quick and not_found: what the person called it.' },
                 quick: { ...macros, required: ['kcal'], properties: { kcal: { type: 'integer', minimum: 1, maximum: 5000 }, ...others }, description: FOOD_VALUES },

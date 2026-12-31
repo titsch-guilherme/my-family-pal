@@ -87,9 +87,10 @@ const messageOf = (message: ModelMessage, isFiltered: boolean): Message => {
     case 'tools':
       return {
         role: 'user',
-        content: message.answers.map(({ callId, failed, content }) => ({
-          toolResult: { toolUseId: callId, status: failed ? 'error' : 'success', content: [{ text: content }] },
-        })),
+        content: [
+          ...message.answers.map(({ callId, failed, content }) => ({ toolResult: { toolUseId: callId, status: failed ? ('error' as const) : ('success' as const), content: [{ text: content }] } })),
+          ...(message.note ? [{ text: message.note }] : []),
+        ],
       };
   }
 };

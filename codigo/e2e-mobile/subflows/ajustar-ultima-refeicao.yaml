@@ -15,17 +15,6 @@ name: "abrir o ajuste da última refeição do dia no cardápio"
 - extendedWaitUntil:
     visible: "Ajustar refeição"
     timeout: 15000
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - extendedWaitUntil:
-          visible: ".* · Jantar · .* kcal por porção"
-          timeout: 15000
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: ".* · Jantar"
-          timeout: 15000
+- extendedWaitUntil:
+    visible: ".* · Jantar · .* kcal por porção"
+    timeout: 15000

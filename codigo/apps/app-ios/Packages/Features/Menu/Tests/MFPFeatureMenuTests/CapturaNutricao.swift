@@ -64,7 +64,7 @@ enum Captura {
 
     /// `secao`: a seção de Alimentação da tela (0 Diário, 1 Cardápio, 2 Receitas, 3 Alimentos), em destaque na gaveta.
     static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 1, largo: (() -> AnyView)? = nil,
-                                @ViewBuilder _ tela: () -> V) async throws {
+                                pronto: (@MainActor () -> Bool)? = nil, @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in Tamanho.allCases {
@@ -100,13 +100,17 @@ enum Captura {
                     .tint(MfpColor.actionPrimaryBg)
                     .environment(\.locale, Locale(identifier: "pt_BR"))
                     .environment(\.mfpDialogHost, host)
-                let vc = UIHostingController(rootView: raiz)
-                let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
-                // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda.
                 var imagem = UIImage()
-                for _ in 0..<2 {
-                    imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
-                        Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                if let pronto {
+                    imagem = try await fotoAberta(raiz, tamanho: tamanho, traits: traits, pronto: pronto)
+                } else {
+                    let vc = UIHostingController(rootView: raiz)
+                    let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
+                    // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda.
+                    for _ in 0..<2 {
+                        imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
+                            Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                        }
                     }
                 }
                 let nome = "ios-\(id)-\(tamanho.rawValue)" + (escuro ? "-escuro" : "") + ".png"
@@ -114,6 +118,40 @@ enum Captura {
                 #expect(imagem.size.width > 0)
                 if let pasta { try png.write(to: pasta.appendingPathComponent(nome)) }
             }
+        }
+    }
+
+    /// The picture of a screen that reads something as it opens, as in the captures of Home: the library opens the screen again
+    /// for each picture and draws it before that reading ends. Here it opens once, and the picture waits for `pronto` to hold.
+    private static func fotoAberta<V: View>(_ raiz: V, tamanho: Tamanho, traits: UITraitCollection, pronto: @MainActor () -> Bool) async throws -> UIImage {
+        let vc = UIHostingController(rootView: raiz)
+        vc.traitOverrides.horizontalSizeClass = traits.horizontalSizeClass
+        vc.traitOverrides.verticalSizeClass = traits.verticalSizeClass
+        vc.traitOverrides.userInterfaceIdiom = traits.userInterfaceIdiom
+        vc.traitOverrides.userInterfaceStyle = traits.userInterfaceStyle
+        vc.traitOverrides.displayScale = traits.displayScale
+        vc.traitOverrides.preferredContentSizeCategory = traits.preferredContentSizeCategory
+        let quadro = CGRect(origin: .zero, size: tamanho.tela)
+        let janela = UIWindow(frame: quadro)
+        janela.rootViewController = vc
+        janela.isHidden = false
+        defer { janela.isHidden = true }
+        janela.layoutIfNeeded()
+        // The safe area of the size, and not the one of the simulator.
+        let margens = vc.view.safeAreaInsets, alvo = tamanho.safeArea
+        vc.additionalSafeAreaInsets = UIEdgeInsets(top: alvo.top - margens.top, left: alvo.left - margens.left,
+                                                   bottom: alvo.bottom - margens.bottom, right: alvo.right - margens.right)
+        // True for 300 ms in a row: the opening takes it back for a moment, and the view needs its turn to draw it.
+        var seguidas = 0
+        for _ in 0..<300 {
+            if seguidas == 15 { break }
+            try await Task.sleep(for: .milliseconds(20))
+            if pronto() { seguidas += 1 } else { seguidas = 0 }
+        }
+        #expect(seguidas == 15)
+        janela.layoutIfNeeded()
+        return UIGraphicsImageRenderer(bounds: quadro, format: UIGraphicsImageRendererFormat(for: traits)).image { contexto in
+            janela.layer.render(in: contexto.cgContext)
         }
     }
 }
