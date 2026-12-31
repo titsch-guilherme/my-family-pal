@@ -313,17 +313,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
       "prototipo_img": "proto-NavegacaoPrincipal-perfilPreferencias-compact-light-and.png",
       "diff_img": "diff-and-nav-mais-personalizar-compact-nativo.png",
-      "ssim": 0.9831,
+      "ssim": 0.9406,
       "layout": 1,
-      "cor": 0.9983,
-      "conteudo": 0.258,
-      "aderencia": 0.9912,
+      "cor": 0.9987,
+      "conteudo": 0.3537,
+      "aderencia": 0.97,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:53:47"
+      "sha": "1ad31d9bcb",
+      "comparado_em": "2026-12-31T14:13:40"
     },
     {
       "arquivo": "and-nav-ordem-salva-compact-nativo.png",
@@ -345,8 +345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:53:48"
+      "sha": "1ad31d9bcb",
+      "comparado_em": "2026-12-31T14:13:41"
     },
     {
       "arquivo": "and-nav-personalizar-compact-nativo.png",
@@ -368,8 +368,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3946baf3bc",
-      "comparado_em": "2026-12-26T04:53:49"
+      "sha": "1ad31d9bcb",
+      "comparado_em": "2026-12-31T14:13:42"
     },
     {
       "arquivo": "and-nav-rail-medium-nativo.png",
