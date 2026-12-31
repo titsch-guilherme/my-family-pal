@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.result.contract.ActivityResultContracts.TakePicture
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -28,7 +29,11 @@ import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.feature.assistant.R
+import com.myfamilypal.feature.assistant.adapters.deletePhotosLeftBehind
 import com.myfamilypal.feature.assistant.adapters.photoAuthority
+import com.myfamilypal.feature.assistant.adapters.photoFolder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 
@@ -52,6 +57,7 @@ internal object SystemPhotoSource : PhotoSource {
     @Composable
     override fun ways(onLeave: () -> Unit, onPicked: (address: String) -> Unit): PhotoWays {
         val context = LocalContext.current
+        LaunchedEffect(context) { withContext(Dispatchers.IO) { deletePhotosLeftBehind(context) } }
         // The app may be closed while the camera is open: the answer still finds where the photo is.
         var taking by rememberSaveable { mutableStateOf<String?>(null) }
         val camera = rememberLauncherForActivityResult(TakePicture()) { taken ->
@@ -87,7 +93,7 @@ internal object SystemPhotoSource : PhotoSource {
 
     /** An empty file of the app for the camera to write. One left behind by a photo never used goes away now. */
     private fun Context.newPhotoPlace(): Uri {
-        val folder = File(cacheDir, "assistant-photos").apply {
+        val folder = photoFolder(this).apply {
             deleteRecursively()
             mkdirs()
         }

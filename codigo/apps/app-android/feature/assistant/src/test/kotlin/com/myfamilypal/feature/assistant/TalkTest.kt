@@ -15,6 +15,7 @@ import com.myfamilypal.feature.assistant.domain.Rating
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.domain.UndoResult
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -88,6 +89,20 @@ class TalkTest {
         assertEquals("c1", talk.now.conversationId)
         assertEquals(listOf("r1", "r1:cut"), talk.now.messages.map { it.messageId })
         assertTrue(talk.now.outdated)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-011) stopping after a workout was saved on the panel still marks the answer as interrupted`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        talk.workoutSaved(PrototypeWorkouts.finished)
+        talk.stop()
+        assertEquals(listOf("r1", "r1:cut", "workout:${PrototypeWorkouts.finished.sessionId}"), talk.now.messages.map { it.messageId })
+        assertEquals(MessageState.Interrupted, talk.now.messages[1].state)
+        gateway.asked[0].says(AnswerEvent.Started("c1", "a1"))
+        runCurrent()
+        assertEquals(listOf("c1" to "a1"), gateway.stopped)
+        assertEquals("c1", talk.now.conversationId)
     }
 
     @Test

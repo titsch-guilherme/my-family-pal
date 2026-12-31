@@ -375,12 +375,16 @@ data class Conversation(
     fun forgotten(clientMessageId: String): Conversation =
         copy(messages = messages.filter { it.messageId != clientMessageId }, activity = null)
 
-    /** The answer stopped before its end: what arrived stays, marked as interrupted, even when nothing had arrived. */
+    /**
+     * The answer stopped before its end: what arrived stays, marked as interrupted, even when nothing had arrived. A workout
+     * saved on the panel meanwhile is no answer: the mark goes before it, right after the request.
+     */
     fun cut(): Conversation {
         val stopped = messages.map { if (it.state == MessageState.Streaming) it.copy(state = MessageState.Interrupted) else it }
-        val request = messages.lastOrNull()?.takeIf { it.role == Role.User }
+        val last = messages.indexOfLast { !it.isWorkoutSaved }
+        val request = messages.getOrNull(last)?.takeIf { it.role == Role.User }
         val mark = request?.let { Message(cutId(it.messageId), Role.Assistant, MessageState.Interrupted, emptyList()) }
-        return copy(messages = stopped + listOfNotNull(mark), activity = null, outdated = true)
+        return copy(messages = stopped.take(last + 1) + listOfNotNull(mark) + stopped.drop(last + 1), activity = null, outdated = true)
     }
 
     /**

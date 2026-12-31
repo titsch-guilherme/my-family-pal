@@ -93,7 +93,7 @@ class Talk(
     private suspend fun stopLate(call: Call, event: AnswerEvent.Started) {
         stopping = null
         // Nothing else was asked meanwhile: what the service did in a new conversation can then be read.
-        val isLast = state.value.messages.lastOrNull()?.messageId == Conversation.cutId(call.request.clientMessageId)
+        val isLast = state.value.messages.lastOrNull { !it.isWorkoutSaved }?.messageId == Conversation.cutId(call.request.clientMessageId)
         if (live == null && isLast) state.value = state.value.copy(conversationId = event.conversationId)
         gateway.stop(event.conversationId, event.messageId)
         currentCoroutineContext().cancel()
