@@ -33,6 +33,38 @@ body,
 /* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep
    their height. */
 .mfp-tabs { flex: none; }
+/* Large text (RNF-USAB-005): 200% text, or 200% zoom down to a 320 px page. The widths are in `em` of the component, so
+   the text decides and not the phone: with the normal text on a phone from 360 px, nothing here applies. */
+/* SegmentedControl: what does not fit scrolls sideways inside the track; the height is kept, as in Tabs. */
+.mfp-segmented { overflow: auto hidden; min-height: calc(var(--mfp-size-control-sm) + 8px); scrollbar-width: none; }
+.mfp-segmented::-webkit-scrollbar { display: none; }
+/* TabBar: every destination stays on the screen; a label that does not fit ends in an ellipsis (README of the TabBar). */
+.mfp-tab-bar { container: mfp-tab-bar / inline-size; }
+@container mfp-tab-bar (max-width: 20.5em) {
+  .mfp-tab-bar__item { flex: 1 1 auto; min-width: 0; padding-inline: 0; }
+  .mfp-tab-bar__icon { max-width: 100%; }
+}
+@container mfp-tab-bar (max-width: 19em) {
+  .mfp-tab-bar__item > span:last-child { position: relative; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+/* ListItem: the title wraps instead of losing its end, and a badge, a value or a group of buttons at the end goes under
+   the content (README of the ListItem). The content starts from 0, so with the normal text the row never breaks. */
+.mfp-list-item { container: mfp-list-item / inline-size; }
+.mfp-list-item:has(> .mfp-list-item__trailing) { flex-wrap: wrap; }
+@container mfp-list-item (max-width: 17em) {
+  .mfp-list-item__title { white-space: normal; overflow-wrap: anywhere; }
+  .mfp-list-item__trailing:is(:has(.mfp-badge), :has(button ~ button), :not(:has(*))) { flex: 1 0 100%; flex-wrap: wrap; box-sizing: border-box; }
+  .mfp-list-item__leading ~ .mfp-list-item__trailing:is(:has(.mfp-badge), :has(button ~ button), :not(:has(*))) { padding-inline-start: 56px; }
+}
+/* EnergySummary: the ring grows with its text; the two sides go under it and the macros one under the other. */
+.mfp-energy-summary__ring { width: 9.25em; }
+@container energy (max-width: 360px) { .mfp-energy-summary__ring { width: 7em; } }
+@container energy (max-width: 15em) {
+  .mfp-energy-summary__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfp-energy-summary__ring { grid-area: 1 / 1 / 2 / 3; justify-self: center; }
+  .mfp-energy-summary__side { grid-row: 2; }
+  .mfp-energy-summary__macros { grid-template-columns: minmax(0, 1fr); }
+}
 .mfp-list-detail { height: 100%; min-height: 0; }
 .mfp-list-detail__list, .mfp-list-detail__detail { height: 100%; min-height: 0; min-width: 0; }
 /* Family list-detail from expanded (FamiliaAdaptativa): one TopBar over both panes; list and profile share one
@@ -234,6 +266,8 @@ body,
 .mfp-nutri-qty { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); }
 .mfp-nutri-qty > * { min-width: 0; flex: 9999 1 7em; }
 .mfp-nutri-qty > :first-child { flex: 1 0 120px; }
+/* "Alterar registro": the measure has a long name ("colher de sopa (15 g)"), so it goes under the quantity sooner. */
+.mfp-nutri-qty--measure > :nth-child(2) { flex-basis: 10em; }
 .mfp-nutri-qty > :only-child { flex: 0 0 120px; }
 .mfp-nutri-segmented { width: 100%; }
 /* Two actions in the dock (prototype `sx-dock`): the primary fills the width in compact, from medium both go right. */

@@ -390,6 +390,48 @@ for (const [width, font] of [[320, 2], [360, 2], [320, 1], [360, 1]]) {
   await page.context().close();
 }
 
+// --- Food with a larger text (RNF-USAB-005, DIV-2586): the summary of the day stays in its card, no name of a row loses its end,
+// the current section is in view and every destination of the bar is on the screen. 320 px at 100% is the 200% zoom.
+for (const [route, width, font] of [['diary', 390, 2], ['diary', 360, 2], ['diary', 320, 1], ['foods', 320, 1], ['menu/meal?date=2026-12-08&meal=lunch', 360, 2], ['menu/meal?date=2026-12-08&meal=lunch', 320, 1], ['family', 360, 2], ['settings/navigation?persona=semfalha', 360, 2]]) {
+  const page = await open(route, { width, height: 740 });
+  if (font === 2) {
+    await doubleFont(page, '#root *');
+    // Chromium keeps the answer of a container query in `em` until the container changes its size.
+    await page.setViewportSize({ width: width + 1, height: 740 });
+    await page.waitForTimeout(150);
+    await page.setViewportSize({ width, height: 740 });
+  }
+  await page.waitForTimeout(300);
+  const seen = await page.evaluate(() => {
+    const ink = (el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect();
+    };
+    const card = document.querySelector('.mfp-energy-summary')?.getBoundingClientRect();
+    const words = [...document.querySelectorAll('.mfp-energy-summary__side, .mfp-energy-summary__center, .mfp-energy-summary__macro dt, .mfp-energy-summary__macro dd')].map((el) => [el.textContent, ink(el)]);
+    const over = words.flatMap(([a, p], i) => words.slice(i + 1).filter(([, q]) => p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1).map(([b]) => `${a} x ${b}`));
+    const track = document.querySelector('.mfp-segmented')?.getBoundingClientRect();
+    const current = document.querySelector('.mfp-segmented [aria-current="page"]')?.getBoundingClientRect();
+    return {
+      page: document.documentElement.scrollWidth - innerWidth,
+      card: Boolean(card),
+      out: card ? words.filter(([, r]) => r.left < card.left || r.right > card.right).map(([w]) => w) : [],
+      over,
+      cut: [...document.querySelectorAll('.mfp-list-item__title')].filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
+      rows: document.querySelectorAll('.mfp-list-item__title').length,
+      // A badge or the buttons of a row are inside it, whole, and under the name with the large text.
+      ends: [...document.querySelectorAll('.mfp-list-item__trailing .mfp-badge, .mfp-list-item__trailing button')].map((el) => [el.getBoundingClientRect(), el.closest('.mfp-list-item')]).filter(([r, row]) => r.width < 20 || r.right > row.getBoundingClientRect().right || r.top < row.querySelector('.mfp-list-item__title').getBoundingClientRect().bottom - 1).length,
+      section: !current || (current.left >= track.left - 1 && current.right <= track.right + 1),
+      bar: [...document.querySelectorAll('.mfp-tab-bar__item')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5).length,
+    };
+  });
+  const drawn = route === 'diary' ? seen.card : route === 'foods' ? true : seen.rows > 0;
+  check(`${route} on ${width}, text at ${font * 100}%: nothing leaves the screen, runs over or loses its end`, drawn && seen.page <= 0 && !seen.out.length && !seen.over.length && !seen.cut.length && (font === 1 || seen.ends === 0) && seen.section && seen.bar === 0, seen);
+  await picture(page, `food-${route.replace(/\W.*/, '')}-${width}-${font}`);
+  await page.context().close();
+}
+
 await browser.close();
 const failures = results.filter((r) => !r.ok);
 if (junit) {

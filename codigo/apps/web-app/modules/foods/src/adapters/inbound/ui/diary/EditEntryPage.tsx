@@ -167,7 +167,7 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
         {/* Above the quantity in a dish, whose bars come next (prototype `editarFlexivel`). */}
         {dish ? total : null}
         {hasQuantity ? (
-          <div className="mfp-nutri-qty">
+          <div className="mfp-nutri-qty mfp-nutri-qty--measure">
             <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
             {measures.length > 0 ? (
               <SelectField label={t.nutrition.measure} value={measureId} onChange={(e) => setMeasureId(e.target.value)} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} />
