@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "marcar um item do cardápio na lista de compras"
+---
+# A caixa de marcar e o nome respondem pelo mesmo texto. No iPhone o toque sem índice cai no nome, que abre o campo; a caixa
+# é o primeiro, por começar mais acima. env: ITEM.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: ${ITEM}
+          index: 0
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: ${ITEM}
+- extendedWaitUntil:
+    notVisible: "Mover ${ITEM}"
+    timeout: 15000

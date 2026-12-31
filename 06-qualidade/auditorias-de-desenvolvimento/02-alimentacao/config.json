@@ -928,12 +928,12 @@
     },
     {
       "arquivo": "ios-diario-futuro-expanded-nativo.png",
-      "decisao": "DEC-2133",
+      "decisao": "DEC-2135",
       "tela": "Diario",
       "estado": "futuro",
       "tamanho": "expanded",
       "tema": "claro",
-      "prototipo_hash": "586985585eccc725",
+      "prototipo_hash": "ebfcd19549e7b9ee",
       "aderencia": 0.9482,
       "regioes": [],
       "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\""
