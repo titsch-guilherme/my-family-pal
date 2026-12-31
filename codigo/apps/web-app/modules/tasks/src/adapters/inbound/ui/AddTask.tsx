@@ -5,7 +5,9 @@ import { t } from './texts.ts';
 
 export const newTaskPath = (type: 'routine' | 'chore', title = '') => `/tasks/new?${new URLSearchParams({ type, ...(title ? { title } : {}) })}`;
 
-/** Routine or chore, with what sets them apart (prototype QuadroTarefas, state adicionar). */
+export const BOX_PATH = '/tasks/box';
+
+/** Routine, chore or one of the task box, with what sets them apart (prototype QuadroTarefas, state adicionar). */
 export function AddTask({ onClose }: { readonly onClose: () => void }) {
   const kinds = [
     ['routine', ICON.repeat, t.planner.routineKind, t.tasks.routineExplain],
@@ -31,6 +33,7 @@ export function AddTask({ onClose }: { readonly onClose: () => void }) {
     <Sheet open title={t.tasks.addTask} closeLabel={t.common.close} onClose={onClose}>
       <ul className="mfp-list">
         {kinds.map(([type, icon, title, explain]) => row(newTaskPath(type), icon, title, explain))}
+        {row(BOX_PATH, ICON.box, t.tasks.fromBox, t.tasks.fromBoxHint)}
       </ul>
     </Sheet>
   );

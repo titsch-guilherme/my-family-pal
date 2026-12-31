@@ -16,6 +16,7 @@ export const keys = {
   day: (familyId: string, date: string, today: string) => ['tasks', familyId, 'day', date, today] as const,
   week: (familyId: string, from: string, today: string) => ['tasks', familyId, 'week', from, today] as const,
   search: (familyId: string, text: string, today: string) => ['tasks', familyId, 'search', text, today] as const,
+  templates: (familyId: string) => ['tasks', familyId, 'templates'] as const,
   task: (familyId: string, occurrenceKey: string, today: string) => ['tasks', familyId, 'task', occurrenceKey, today] as const,
 };
 const CHANGE = ['tasks', 'change'] as const;

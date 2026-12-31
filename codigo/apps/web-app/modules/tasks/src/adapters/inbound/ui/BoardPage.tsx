@@ -50,11 +50,13 @@ import {
   type SectionId,
 } from '../../../domain/board.ts';
 import { filtered, type BoardFilter } from '../../../domain/filter.ts';
-import { AddTask, newTaskPath } from './AddTask.tsx';
+import { AddTask, BOX_PATH, newTaskPath } from './AddTask.tsx';
 import { FilterChip, FilterSheet } from './BoardFilter.tsx';
+import { BoardMenu } from './BoardMenu.tsx';
 import { DeleteTask } from './DeleteTask.tsx';
 import { clockTime, shortDate, weekRange } from './format.ts';
 import { Glyph, ICON, taskIcon } from './icons.tsx';
+import { useKeepTask } from './task-box.tsx';
 import './tasks.css';
 import { t } from './texts.ts';
 import { TaskOptions, WhoDid } from './TaskSheets.tsx';
@@ -267,6 +269,7 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
   const [moving, setMoving] = useState<{ readonly kind: 'person' | 'date'; readonly occurrence: Occurrence } | null>(null);
   const move = (kind: 'person' | 'date', occurrence: Occurrence) => () => { onOpenKey(null); setMoving({ kind, occurrence }); };
   const navigate = useNavigate();
+  const { keep, dialog: keepDialog } = useKeepTask(context, today, () => void navigate(BOX_PATH));
   const { run, toggle, celebrating } = useBoardActions(context, date, today, setWhoDid);
   // A link (a reminder, the search) can point to a task that was deleted since then.
   const missing = openKey !== null && !opened && !reading;
@@ -322,10 +325,11 @@ function Day({ context, day, reading, starting, filter, filterChip, date, today,
           <MemberGroup key={group.memberId} view={view} group={group} celebrating={celebrating === group.memberId} />
         ))}
       </div>
-      {opened ? <TaskOptions context={context} occurrence={opened} date={date} today={today} onChange={run} onWhoDid={setWhoDid} onEdit={() => edit(opened)} onDelete={() => { onOpenKey(null); setDeleting(opened); }} onPassOn={move('person', opened)} onChangeDate={move('date', opened)} onClose={() => onOpenKey(null)} /> : null}
+      {opened ? <TaskOptions context={context} occurrence={opened} date={date} today={today} onChange={run} onWhoDid={setWhoDid} onEdit={() => edit(opened)} onKeep={() => { onOpenKey(null); keep(opened); }} onDelete={() => { onOpenKey(null); setDeleting(opened); }} onPassOn={move('person', opened)} onChangeDate={move('date', opened)} onClose={() => onOpenKey(null)} /> : null}
       {deleting ? <DeleteTask context={context} occurrence={deleting} today={today} onClose={() => setDeleting(null)} /> : null}
       {moving?.kind === 'person' ? <PassOn context={context} occurrence={moving.occurrence} today={today} onClose={() => setMoving(null)} /> : null}
       {moving?.kind === 'date' ? <ChangeDate context={context} occurrence={moving.occurrence} today={today} onClose={() => setMoving(null)} /> : null}
+      {keepDialog}
       {whoDid ? <WhoDid context={context} occurrence={whoDid} onChange={run} onClose={() => setWhoDid(null)} /> : null}
     </>
   );
@@ -355,6 +359,7 @@ export function BoardPage() {
   const [filter, setFilter] = useBoardFilter();
   const [choosing, setChoosing] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [menu, setMenu] = useState(false);
   const context = useBoardContext();
   const sunday = weekStartOf(date);
   // The service answers from 12 months back: the week cut by the limit gives way to the next one.
@@ -404,7 +409,7 @@ export function BoardPage() {
   return (
     <Screen
       gap={4}
-      overlays={choosing && filtering ? <FilterSheet {...filtering} onClose={() => setChoosing(false)} /> : adding ? <AddTask onClose={() => setAdding(false)} /> : undefined}
+      overlays={choosing && filtering ? <FilterSheet {...filtering} onClose={() => setChoosing(false)} /> : adding ? <AddTask onClose={() => setAdding(false)} /> : menu ? <BoardMenu onClose={() => setMenu(false)} /> : undefined}
       dock={
         context.data?.isAdult ? (
           <ActionDock>
@@ -428,6 +433,11 @@ export function BoardPage() {
               <IconButton label={t.planner.filter} disabled={memberIds.length === 0} onClick={() => setChoosing(true)}>
                 <Glyph d={ICON.filter} />
               </IconButton>
+              {context.data?.isAdult ? (
+                <IconButton label={t.planner.moreOptions} onClick={() => setMenu(true)}>
+                  <Glyph d={ICON.more} />
+                </IconButton>
+              ) : null}
             </>
           }
         />
