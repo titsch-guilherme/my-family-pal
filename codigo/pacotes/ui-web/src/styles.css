@@ -338,6 +338,24 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 .mfp-rest-timer--compact .mfp-rest-timer__time { font-size: 24px; }
 .mfp-rest-timer--compact .mfp-rest-timer__adjust { min-height: 44px; }
 
+/* Larger text (RNF-USAB-005, DIV-2585): the column of "Série" grows with its header, and the clock of the rest takes a line
+   of its own when the buttons do not fit beside it. At the usual size nothing changes. */
+@supports (grid-template-columns: subgrid) {
+  .mfp-set-table { display: grid; grid-template-columns: minmax(60px, max-content) repeat(2, minmax(0, 1fr)) 64px; column-gap: 8px; }
+  .mfp-set-table--reps { grid-template-columns: minmax(60px, max-content) minmax(0, 1fr) 64px; }
+  .mfp-set-table > * { grid-column: 1 / -1; }
+  .mfp-set-table > :is(.mfp-set-table__head, .mfp-set-row) { grid-template-columns: subgrid; }
+}
+.mfp-rest-timer:not(.mfp-rest-timer--compact) { container-type: inline-size; }
+@container (max-width: 13em) {
+  .mfp-rest-timer__center { grid-area: 1 / 1 / 2 / -1; }
+  .mfp-rest-timer__actions { grid-area: 2 / 2; }
+}
+@container (max-width: 9.75em) {
+  .mfp-rest-timer__adjust + .mfp-rest-timer__center + .mfp-rest-timer__adjust { grid-column: 3; }
+  .mfp-rest-timer__actions { grid-area: auto / 1 / auto / -1; }
+}
+
 /* Skeleton ready shapes (component Skeleton, "Formatos prontos"). */
 .mfp-skeleton__head { display: flex; align-items: center; gap: var(--mfp-space-3); }
 .mfp-skeleton__card { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
