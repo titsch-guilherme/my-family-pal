@@ -33,14 +33,18 @@ public struct SavedSummaryView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .ready(let c):
                     ScrollView {
-                        VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840) }
-                            .frame(maxWidth: HealthPage.content, alignment: .leading)
-                            .padding(.horizontal, HealthPage.margin(sizeClass))
-                            .padding(.top, MfpSpace.s2)
-                            .padding(.bottom, model.offered ? 96 : MfpSpace.s6)
-                            .frame(maxWidth: .infinity)
+                        VStack(spacing: 0) {
+                            VStack(alignment: .leading, spacing: MfpSpace.s4) { content(c, wide: geo.size.width >= 840) }
+                                .frame(maxWidth: HealthPage.content, alignment: .leading)
+                                .padding(.horizontal, HealthPage.margin(sizeClass))
+                                .padding(.top, MfpSpace.s2)
+                                .padding(.bottom, model.offered ? 96 : MfpSpace.s6)
+                                .frame(maxWidth: .infinity)
+                            MfpAction(.scrolls) { if model.offered { dock } }
+                        }
                     }
-                    .safeAreaInset(edge: .bottom, spacing: 0) { if model.offered { dock } }
+                    .mfpScrollsWithKeyboard()
+                    .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { if model.offered { dock } } }
                 }
             }
             .background(MfpColor.bgApp)
