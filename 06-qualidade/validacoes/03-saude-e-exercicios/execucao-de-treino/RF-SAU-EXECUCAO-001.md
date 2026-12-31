@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXECUCAO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-SAU-EXECUCAO-001 Iniciar sessão guiada
@@ -28,7 +28,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tocar num exercício com o treino em andamento` | `462ff619f7545542` | E19 |
 | RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` | E19 |
 | RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` | E19 |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6d984d273edf072b` | E25 |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `5b6e9f6198de7523` | E32 |
 | Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `ce795f28c836ae18` | E25 |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` | E2 |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `25a2722492bbdc34` | E32 |
@@ -62,18 +62,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Iniciar o próximo dia do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI ci-servicos (Vitest) | E31 | passou |
+| C01 Iniciar o próximo dia do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E34 | passou |
 | C01 Iniciar o próximo dia do plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI ci-app-android (JVM) | E30 | passou |
-| C01 Iniciar o próximo dia do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI ci-web-app (Vitest) | E31 | passou |
-| C02 Iniciar outro treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI ci-servicos (Vitest) | E31 | passou |
+| C01 Iniciar o próximo dia do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E34 | passou |
+| C02 Iniciar outro treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E34 | passou |
 | C02 Iniciar outro treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI ci-app-android (JVM) | E30 | passou |
-| C02 Iniciar outro treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI ci-web-app (Vitest) | E31 | passou |
-| C03 Treino livre | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI ci-servicos (Vitest) | E31 | passou |
+| C02 Iniciar outro treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E34 | passou |
+| C03 Treino livre | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E34 | passou |
 | C03 Treino livre | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI ci-app-android (JVM) | E30 | passou |
-| C03 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI ci-web-app (Vitest) | E31 | passou |
-| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | CI ci-servicos (Vitest) | E31 | passou |
+| C03 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E34 | passou |
+| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E34 | passou |
 | C04 Já há uma sessão em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | CI ci-app-android (JVM) | E30 | passou |
-| C04 Já há uma sessão em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI ci-web-app (Vitest) | E31 | passou |
+| C04 Já há uma sessão em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E34 | passou |
 | C01 Iniciar o próximo dia do plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C02 Iniciar outro treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C02 Iniciar outro treino | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
@@ -81,16 +81,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Treino livre | ios | mockado (modelo da tela, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C04 Já há uma sessão em andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C04 Já há uma sessão em andamento | ios | mockado (SwiftUI, modelo da tela + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
-| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | CI ci-servicos (Vitest) | E31 | passou |
+| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E34 | passou |
 | C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | CI ci-app-android (JVM) | E30 | passou |
 | C01 Iniciar o próximo dia do plano | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C01 Iniciar o próximo dia do plano | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C05 Abrir o treino sem iniciar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C05 Abrir o treino sem iniciar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI ci-web-app (Vitest) | E31 | passou |
+| C05 Abrir o treino sem iniciar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E34 | passou |
 | C05 Abrir o treino sem iniciar | ios | mockado (SwiftUI, modelo da tela + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C05 Abrir o treino sem iniciar | ios | screenshot (comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C06 Tocar num exercício com o treino em andamento | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C06 Tocar num exercício com o treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | CI ci-web-app (Vitest) | E31 | passou |
+| C06 Tocar num exercício com o treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E34 | passou |
 | C06 Tocar num exercício com o treino em andamento | ios | mockado (SwiftUI, modelo da tela + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E32 | passou |
 | C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI ci-app-android (JVM) | E30 | passou |
 | C01 Iniciar o próximo dia do plano | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/57-nota-descanso-e-correcao-na-sessao.yaml` | dev | E29 | passou |
@@ -100,7 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Treino livre | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/50-treino-livre-pausa-e-app-fechado.yaml` | dev | E29 | passou |
 | C04 Já há uma sessão em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI ci-app-android (JVM) | E30 | passou |
 | C04 Já há uma sessão em andamento | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/54-corrigir-anotar-e-sessao-aberta.yaml` | dev | E29 | passou |
-| C04 Já há uma sessão em andamento | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E33 | passou |
+| C04 Já há uma sessão em andamento | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E35 | passou |
 | C05 Abrir o treino sem iniciar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI ci-app-android (JVM) | E30 | passou |
 | C05 Abrir o treino sem iniciar | and | E2E (Maestro caixa preta contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/54-corrigir-anotar-e-sessao-aberta.yaml` | dev | E29 | passou |
 | C06 Tocar num exercício com o treino em andamento | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | CI ci-app-android (JVM) | E30 | passou |
@@ -146,6 +146,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E31 | 2026-12-28 | `7699d9406` | Local Linux (nuvem): Vitest (web-app e servico-saude) | passou | revisão do PR titsch-guilherme/my-family-pal#979, que não muda o web nem o serviço: workouts 505, command-side 330, query-side 185 |
 | E32 | 2026-12-28 | `fdeefaf190` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | PR titsch-guilherme/my-family-pal#979, no lote com os PRs 916, 977 e 987 (DEC-2382): Core 178, Workouts 618 e Goals 203; no simulador, 138 testes de tela e os 3 fluxos simulados. Nenhuma falha |
 | E33 | 2026-12-30 | `9242a4904c` | Local (Vitest) | passou | [PR 1037](https://github.com/titsch-guilherme/my-family-pal/pull/1037); api-agente: 741 testes, sem falha |
+| E34 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: servico-saude command-side 332 e query-side 186; web workouts 507 |
+| E35 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: api-agente 741, com o campo opcional novo do contrato |
 
 ## 3. RNF verificados junto
 
@@ -176,6 +178,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V16 | 2026-12-28 | só sau, web: Tela `saude-e-exercicios/ExecucaoTreino` bf699a3a→25a27224; Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03, C04, C05, C06 | — | E31 |
 | V17 | 2026-12-28 | só and: Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | — | C01: o protótipo só muda o próximo dia no estado registrado (DIV-2150) e esconde Remover série com uma série só, o cenário não passa por esses estados, o Android não mudou, e os testes JVM passaram de novo na E30; C02: o protótipo só muda o próximo dia no estado registrado (DIV-2150) e esconde Remover série com uma série só, o cenário não passa por esses estados, o Android não mudou, e os testes JVM passaram de novo na E30; C03: o protótipo só muda o próximo dia no estado registrado (DIV-2150) e esconde Remover série com uma série só, o cenário não passa por esses estados, o Android não mudou, e os testes JVM passaram de novo na E30; C04: o protótipo só muda o próximo dia no estado registrado (DIV-2150) e esconde Remover série com uma série só, o cenário não passa por esses estados, o Android não mudou, e os testes JVM passaram de novo na E30; C05: o protótipo só muda o próximo dia no estado registrado (DIV-2150) e esconde Remover série com uma série só, o cenário não passa por esses estados, o Android não mudou, e os testes JVM passaram de novo na E30; C06: o protótipo só muda o próximo dia no estado registrado (DIV-2150) e esconde Remover série com uma série só, o cenário não passa por esses estados, o Android não mudou, e os testes JVM passaram de novo na E30 | E30 |
 | V18 | 2026-12-28 | só ios: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01, C02, C03, C04, C05, C06 | — | E32 |
+| V19 | 2026-12-31 | só sau, web: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` 6d984d27→5b6e9f61 | C01, C02, C03, C04, C05, C06 | — | E34 |
+| V20 | 2026-12-31 | só agente: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em agente, and, ios | C04 | — | E35 |
+| V21 | 2026-12-31 | só and: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios | — | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C02: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C03: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C04: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C05: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C06: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E30 |
+| V22 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em ios | — | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C02: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C03: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C04: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C05: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C06: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E32 |
 
 ## 5. Critérios retirados
 

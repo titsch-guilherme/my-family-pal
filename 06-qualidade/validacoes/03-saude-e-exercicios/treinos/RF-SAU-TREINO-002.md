@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-SAU-TREINO-002 Ver treino
@@ -22,7 +22,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RF | `RF-SAU-TREINO-002` | `24d9526f11bdca21` | E2 |
 | Cenário | `Detalhe` | `f65dd5ef880d8ec8` | E2 |
 | RN | `RN-SAU-TREINO-003` | `46570656b9876072` | E11 |
-| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fe24d58f27ec3395` | E11 |
+| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `3a8d51c379842a5b` | E16 |
 | Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E16 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E10 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
@@ -49,13 +49,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Detalhe | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E11 | passou |
+| C01 Detalhe | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E17 | passou |
 | C01 Detalhe | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino002Test.kt` | Local (JVM, Gradle) | E15 | passou |
-| C01 Detalhe | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-002.test.tsx` | Local (Vitest) | E14 | passou |
+| C01 Detalhe | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-002.test.tsx` | Local (Vitest) | E17 | passou |
 | C01 Detalhe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino002Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C01 Detalhe | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreinoEditScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C01 Detalhe | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
-| C01 Detalhe | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E13 | passou |
+| C01 Detalhe | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E18 | passou |
 
 ## 2. Execuções
 
@@ -79,6 +79,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-30 | `610699a451` | Local (Vitest e capturas no Chromium) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: web-app: workouts 506, goals 180, ui-web 138, sem falha; capturas refeitas em `2cde7b2646` e, na tela `treinos-plano-visao-geral`, em `fc0be0b754`, em 97% ou mais; o código dessas telas não mudou até `610699a451` |
 | E15 | 2026-12-30 | `610699a451` | Local (JVM, Gradle e capturas Roborazzi) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-android: 1.219 testes, sem falha; capturas refeitas no PR 1008 |
 | E16 | 2026-12-30 | `610699a451` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); rodada completa do módulo: app-ios: Core 197, Workouts 623, Goals 204 e capturas do 03 138 testes, sem falha; capturas refeitas neste PR |
+| E17 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: servico-saude command-side 332 e query-side 186; web workouts 507 |
+| E18 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: api-agente 741, com o campo opcional novo do contrato |
 
 ## 3. RNF verificados junto
 
@@ -102,6 +104,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-30 | só web: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01 | — | E14 |
 | V10 | 2026-12-30 | só and: Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01 | — | E15 |
 | V11 | 2026-12-30 | só ios: Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01 | — | E16 |
+| V12 | 2026-12-31 | só sau, web: Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` fe24d58f→3a8d51c3 | C01 | — | E17 |
+| V13 | 2026-12-31 | só agente: Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` falta em agente, and, ios | C01 | — | E18 |
+| V14 | 2026-12-31 | só and: Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` falta em and, ios | — | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E15 |
+| V15 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` falta em ios | — | C01: o cenário não mudou, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E16 |
 
 ## 5. Critérios retirados
 

@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 2c10de4a678526c3
-atualizado: 2026-12-28
+base: c3874adfda886500
+atualizado: 2026-12-31
 ---
 
 # RF-SAU-TREINO-002 · servico-saude — Ver treino
@@ -81,7 +81,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-TREINO-002` | `24d9526f11bdca21` |
 | Cenário | `Detalhe` | `f65dd5ef880d8ec8` |
 | RN | `RN-SAU-TREINO-003` | `46570656b9876072` |
-| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fe24d58f27ec3395` |
+| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `3a8d51c379842a5b` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | RN `RN-SAU-TREINO-003` (10c61064→46570656) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (4f55a7ea→fe24d58f) |
 | 2026-12-28 | status a atualizar → implementada |  |
+| 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (fe24d58f→3a8d51c3) |
+| 2026-12-31 | status a atualizar → implementada |  |

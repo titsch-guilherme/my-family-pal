@@ -18,3 +18,4 @@ resumo: "Seis jornadas da alimentação que só o Android tinha passam a rodar n
 - **`registrar-peso`:** salva com um toque, e só toca de novo se a folha continuar aberta.
 - **Armadilha da máquina:** jornadas junto com suítes, comparação de imagens ou início de simulador levaram a carga acima de 100. O app abriu em branco (01/01 e 02/20) e o simulador deixou de responder (02/06 e 02/03). Repetidas com a carga abaixo de 30, passaram.
 - **DEC-2135:** exceção renovada para uma captura do Diário, até o PR da lista de compras.
+- **PR 1058 no lugar do 1013:** mesmos commits, mais a `main` e as provas de entrada, na branch da thread "Levar os RFs novos da alimentação ao iPhone". Escolha do coordenador na ausência do Guilherme, a revisar por ele. O 1013 fica aberto até ele ou a thread que o abriu decidir.
