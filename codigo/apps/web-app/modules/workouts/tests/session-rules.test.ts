@@ -6,7 +6,7 @@ import { createFakeSessionState, sessionsAt } from '../src/adapters/outbound/fak
 import { suggestLoad } from '../src/domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../src/domain/session-pause.ts';
 import { adjustRest, keepRest, restToKeep } from '../src/domain/session-rest.ts';
-import { addExerciseAfter, addSet, canLinkSuperset, groupRest, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetNow, supersetOf, swapExercise, unlinkSuperset, withLastValues, withWorkoutSupersets, type ActiveSession } from '../src/domain/session.ts';
+import { addExerciseAfter, addSet, canLinkSuperset, groupRest, hasChanges, linkSuperset, removeSet, sessionChanges, skipExercise, suggestedLoad, summarize, supersetNow, supersetOf, swapExercise, unlinkSuperset, withLastValues, withWorkoutSupersets, type ActiveSession } from '../src/domain/session.ts';
 import { sessionSteps } from '../src/adapters/inbound/ui/session-steps.ts';
 
 const MIN = 60_000;
@@ -100,7 +100,7 @@ describe('Regras da execução do treino', () => {
     expect(back.current).toBe(3);
     expect(back.exercises[3]).toMatchObject({ exerciseId: pullover.exerciseId, sets: [{ reps: 10, loadKg: 16, completedAt: at }, { reps: 10, loadKg: 16 }, { reps: 10, loadKg: 16 }] });
     expect(back.exercises[3]!.replaced).toBeUndefined();
-    expect(sessionChanges(back)).toMatchObject({ swaps: [], other: false });
+    expect(sessionChanges(back)).toMatchObject({ swaps: [], setCounts: [] });
     // The superset and the rest changed while the other had the place stay: the service refuses a group of one.
     const linked = linkSuperset(swapExercise(started, 3, row), 4);
     const rested: ActiveSession = { ...linked, exercises: linked.exercises.map((e, i) => (i === 4 ? { ...e, restSeconds: 75, restChanged: true } : e)) };
@@ -121,8 +121,8 @@ describe('Regras da execução do treino', () => {
     };
     const before = groupRest(started, curl);
     const swapped = swapExercise(started, curl, { ...by, exerciseId: 'hammer', exerciseName: 'Rosca martelo' });
-    expect(sessionChanges(swapped)).toMatchObject({ swaps: [{ from: 'Rosca direta', to: 'Rosca martelo' }], supersets: [], other: false });
-    expect(sessionChanges(addSet(swapped, curl + 1)).other).toBe(false);
+    expect(sessionChanges(swapped)).toMatchObject({ swaps: [{ from: 'Rosca direta', to: 'Rosca martelo' }], supersets: [], supersetsUndone: [], setCounts: [] });
+    expect(sessionChanges(addSet(swapped, curl + 1)).setCounts).toEqual([]);
     expect(supersetNow(swapped, curl + 1)).toEqual([curl + 1, curl + 2]);
     expect(supersetNow(swapped, curl)).toEqual([curl]);
     expect(groupRest(swapped, curl + 1)).toBe(before);
@@ -161,10 +161,16 @@ describe('Regras da execução do treino', () => {
   it('[RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão (regra)', () => {
     const apart = unlinkSuperset(state('superset'), 5);
     expect(supersetOf(apart, 5).length).toBeLessThan(2);
-    expect(sessionChanges(apart).supersets).toEqual([]);
+    expect(sessionChanges(apart)).toMatchObject({ supersets: [], supersetsUndone: [['Rosca direta', 'Tríceps corda']] });
+    // Together again, as in the workout: nothing to take.
     const together = linkSuperset(apart, 5);
     expect(supersetOf(together, 6)).toEqual([5, 6]);
-    expect(sessionChanges(together).supersets).toEqual([['Rosca direta', 'Tríceps corda']]);
+    expect(sessionChanges(together)).toMatchObject({ supersets: [], supersetsUndone: [] });
+    expect(hasChanges(together)).toBe(false);
+    // One more in the superset of the workout: it changed, it was not undone.
+    const larger = linkSuperset(state('superset'), 4);
+    expect(sessionChanges(larger).supersets).toHaveLength(1);
+    expect(sessionChanges(larger).supersetsUndone).toEqual([]);
   });
 
   it('[RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: de 2 a 4 exercícios (regra)', () => {
@@ -205,14 +211,30 @@ describe('Regras da execução do treino', () => {
     expect(hasChanges(s)).toBe(false);
     const squat = { exerciseId: 'back-squat', exerciseName: 'Agachamento livre', restSeconds: 90 } as Parameters<typeof addExerciseAfter>[2];
     const added = addExerciseAfter(s, 3, squat, {});
-    expect(sessionChanges(added).other).toBe(true);
+    expect(sessionChanges(added).added).toEqual(['Agachamento livre']);
     expect(hasChanges(skipExercise(added, 4))).toBe(false);
     const swapped = { ...s, exercises: s.exercises.map((e, i) => (i === 3 ? { ...e, exerciseName: 'Puxada na polia', restChanged: true, setsChanged: true, swappedFrom: { exerciseId: e.exerciseId, exerciseName: e.exerciseName } } : e)) };
-    expect(sessionChanges(swapped)).toMatchObject({ swaps: [{ from: 'Pullover com halter', to: 'Puxada na polia' }], other: true });
+    expect(sessionChanges(swapped)).toMatchObject({ swaps: [{ from: 'Pullover com halter', to: 'Puxada na polia' }], setCounts: [{ name: 'Puxada na polia', count: swapped.exercises[3]!.sets.length }] });
     expect(hasChanges(skipExercise(swapped, 3))).toBe(false);
     // In a superset, the swapped and skipped one counts by the exercise of the workout.
     const together = skipExercise(linkSuperset(swapped, 3), 3);
     expect(sessionChanges(together).supersets).toContainEqual(['Pullover com halter', s.exercises[4]!.exerciseName]);
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C08 O resumo diz cada mudança: séries, exercício no meio de um superset (regra)', () => {
+    const s = state('superset');
+    const sets = s.exercises[3]!.sets.length;
+    const more = addSet(s, 3);
+    expect(sessionChanges(more).setCounts).toEqual([{ name: s.exercises[3]!.exerciseName, count: sets + 1 }]);
+    // As many as in the workout again: no change.
+    expect(hasChanges(removeSet(more, 3, sets))).toBe(false);
+    // Added in the middle of the superset, it takes it apart, and the summary says both.
+    const squat = { exerciseId: 'back-squat', exerciseName: 'Agachamento livre', restSeconds: 90 } as Parameters<typeof addExerciseAfter>[2];
+    expect(sessionChanges(addExerciseAfter(s, 5, squat, {}))).toMatchObject({ added: ['Agachamento livre'], supersets: [], supersetsUndone: [['Rosca direta', 'Tríceps corda']] });
+    // A session regrouped by a version from before does not know what the workout had: its supersets are still listed.
+    const { workoutSupersets: _kept, ...older } = linkSuperset(s, 4);
+    expect(sessionChanges(older).supersets).toHaveLength(1);
+    expect(sessionChanges(older).supersetsUndone).toEqual([]);
   });
 
   it('[RF-SAU-EXECUCAO-011] C01 Pausar o treino: os dois relógios param (regra)', () => {

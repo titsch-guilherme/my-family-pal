@@ -143,4 +143,67 @@ describe('over the real services', () => {
     expect(answer).toMatchObject({ isError: true });
     expect(JSON.stringify(answer)).not.toMatch(/amendoim|peanut|allergy/i);
   });
+
+  describe('foods made of other foods', () => {
+    /** Coffee, whole milk and sugar of the family, with values per 100 g or mL. */
+    const withIngredients = async () => {
+      const world = await setup();
+      const create = async (name: string, state: string, kcal: number, more: object = {}): Promise<string> =>
+        (await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name, state, basis: { kind: 'per100' }, values: { kcal, proteinG: 0, carbsG: 0, fatG: 0 }, ...more })).foodId;
+      const [coffee, milk, sugar] = [await create('Café coado', 'liquid', 2), await create('Leite integral', 'liquid', 61, { allergens: ['milk'] }), await create('Açúcar', 'solid', 392, { measures: [{ kind: 'custom', name: 'colherinha', baseAmount: 5 }] })];
+      const line = (foodId: string, measureId: string, quantity: number) => ({ foodId, measureId, quantity });
+      const latte = { name: 'Café com leite', servingName: '1 xícara', ingredients: [line(coffee, 'milliliter', 150), line(milk, 'milliliter', 50), line(sugar, 'gram', 10)] };
+      const detail = async (foodId: string) => (await call(world.guilherme, 'get_food', { foodId })).data as { name: string; allergens: string[]; menuMeals: string[]; per100: { kcal: number }; composition: { servingName: string; servingAmount: number; servings: number; ingredients: Array<{ foodId: string; quantity: number }> } };
+      return { ...world, coffee, milk, sugar, line, latte, detail };
+    };
+    const idOf = ({ data }: Said): string => (data.item as { id: string }).id;
+
+    it('[RF-ALI-ALIMENTO-018] C01 Valores pelos ingredientes: one is created here from its ingredients, and the person sees them', async () => {
+      const { guilherme, latte, detail, mcp } = await withIngredients();
+      const made = await call(guilherme, 'create_composite_food', { ...latte, menuMeals: ['breakfast', 'late_snack'] });
+      expect(made).toMatchObject({ kind: 'done', data: { item: { title: 'Café com leite', meta: expect.stringMatching(/^1 xícara \(.+\): 73 kcal · .+ · Café coado .+ · Leite integral .+ · Açúcar .+/) } } });
+      const food = await detail(idOf(made));
+      expect(food).toMatchObject({ name: 'Café com leite', allergens: ['milk'], menuMeals: ['breakfast', 'late_snack'], composition: { servingName: '1 xícara', servingAmount: 210, servings: 1 } });
+      expect(Math.round((food.per100.kcal * 210) / 100)).toBe(73);
+      expect(mcp.records.at(-1)).toMatchObject({ tool: 'create_composite_food', outcome: 'done' });
+    });
+
+    it('[RF-ALI-ALIMENTO-021] C01 Panela dividida em porções: the serving is a part of the sum', async () => {
+      const { guilherme, latte, detail } = await withIngredients();
+      const made = await call(guilherme, 'create_composite_food', { ...latte, servings: 5 });
+      expect(made).toMatchObject({ data: { item: { meta: expect.stringMatching(/: 15 kcal .+ · 5 servings · /) } } });
+      expect((await detail(idOf(made))).composition).toMatchObject({ servings: 5, servingAmount: 42 });
+    });
+
+    it('[RF-ALI-ALIMENTO-018] a measure of the food goes by its id or by its name, and one it does not have is refused with the ones it has', async () => {
+      const { guilherme, latte, sugar, line, detail } = await withIngredients();
+      const using = (measureId: string) => call(guilherme, 'create_composite_food', { ...latte, ingredients: [line(sugar, measureId, 2)] });
+      expect((await detail(idOf(await using('colherinha')))).composition.servingAmount).toBe(10);
+      const refused = await using('cup');
+      expect(refused).toMatchObject({ isError: true });
+      expect(JSON.stringify(refused)).toContain('colherinha');
+      expect(await call(guilherme, 'create_composite_food', { ...latte, ingredients: [line('made-up', 'gram', 2)] })).toMatchObject({ isError: true });
+    });
+
+    it('[RF-ALI-ALIMENTO-018] more ingredients than are read at once keep their order and their amounts', async () => {
+      const { guilherme, onScreen, line, detail } = await withIngredients();
+      const ids: string[] = [];
+      for (let index = 0; index < 12; index += 1) ids.push((await onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: `Item ${index}`, state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 0, carbsG: 0, fatG: 0 } })).foodId);
+      const made = await call(guilherme, 'create_composite_food', { name: 'Mix', servingName: 'pote', ingredients: ids.map((id, index) => line(id, 'gram', index + 1)) });
+      expect((await detail(idOf(made))).composition.ingredients.map(({ foodId, quantity }) => ({ foodId, quantity }))).toEqual(ids.map((foodId, index) => ({ foodId, quantity: index + 1 })));
+    });
+
+    it('[RF-ALI-ALIMENTO-021] C04 Mudar as porções de um alimento que já existe: only what changes is told, and the rest stays', async () => {
+      const { guilherme, latte, coffee, milk, line, detail } = await withIngredients();
+      const foodId = idOf(await call(guilherme, 'create_composite_food', latte));
+      expect(await call(guilherme, 'update_composite_food', { foodId, servings: 2, servingName: 'copo' })).toMatchObject({ kind: 'done', data: { item: { meta: '1 xícara → copo · 1 → 2 servings' } } });
+      expect((await detail(foodId)).composition).toMatchObject({ servings: 2, servingAmount: 105, ingredients: [{}, {}, {}] });
+      expect(await call(guilherme, 'update_composite_food', { foodId, ingredients: [line(coffee, 'milliliter', 100), line(milk, 'milliliter', 50)] })).toMatchObject({ data: { item: { meta: expect.stringMatching(/^Café coado .+ → .+ · − Açúcar$/) } } });
+      expect((await detail(foodId)).composition).toMatchObject({ servings: 2, servingAmount: 75 });
+      expect(await call(guilherme, 'update_composite_food', { foodId, servings: 2 })).toMatchObject({ isError: true });
+      expect(await call(guilherme, 'update_composite_food', { foodId: coffee, name: 'Outro' })).toMatchObject({ isError: true });
+      // Made of itself.
+      expect(await call(guilherme, 'update_composite_food', { foodId, ingredients: [line(foodId, 'gram', 10)] })).toMatchObject({ isError: true });
+    });
+  });
 });

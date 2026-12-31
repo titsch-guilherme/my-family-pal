@@ -220,6 +220,7 @@ stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'pe
     key: data.key,
     writeTable: plannerData.writeTable,
     readTable: plannerData.readTable,
+    calendarKey: plannerData.calendarKey,
     bus: messaging.bus,
     exports: svcData.exports,
     api: api.api,

@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { CloudEvent } from '@mfp/contracts';
-import { applyFamilyEvent, type DocKind } from '@mfp/servico-tarefas-e-calendario-shared';
+import { applyFamilyEvent, connectionIdOf, type DocKind } from '@mfp/servico-tarefas-e-calendario-shared';
 import { DirectoryConflictError, FamilyDeletedError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
@@ -39,7 +39,11 @@ const touchedByStars = (name: string, event: CloudEvent, data: Data): Array<read
 const touched = (event: CloudEvent, data: Data): Array<readonly [DocKind, string]> => {
   const stars = touchedByStars(nameOf(event.type), event, data);
   if (stars) return stars;
-  const { seriesId, occurrenceKey, newSeriesId, templateId } = data;
+  const { seriesId, occurrenceKey, newSeriesId, templateId, eventId, connectionId, calendarId } = data;
+  // "This and the next ones" starts another event, which has an event of its own (CalendarEventCreated).
+  if (typeof eventId === 'string') return [['CALEVENT', eventId]];
+  if (typeof connectionId === 'string') return [['CONNECTION', connectionId]];
+  if (typeof calendarId === 'string') return [['CONNECTION', connectionIdOf(calendarId)]];
   if (typeof templateId === 'string') return [['TEMPLATE', templateId]];
   if (typeof occurrenceKey === 'string') return [['TASK', event.aggregateid as string], ['MARK', occurrenceKey]];
   return typeof seriesId === 'string' ? [seriesId, newSeriesId].flatMap((id) => (typeof id === 'string' ? [['TASK', id] as const] : [])) : [];
@@ -82,7 +86,8 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
     for (const [kind, id] of refs) {
       const doc = await source.get(event.familyid, kind, id);
       if (!doc) continue;
-      await read.putIfNewer(doc);
+      // The account of a connection that ended stays only where the access is given back, which has no event (DEC-1259).
+      await read.putIfNewer(doc.kind === 'CONNECTION' && doc.deleted ? { ...doc, accountLabel: null, calendars: [] } : doc);
       // The requests a deleted reward took with it.
       if (doc.kind === 'REWARD') refs.push(...doc.cancelled.flatMap(({ requestId, memberId }) => [['REQUEST', requestId] as const, ['BALANCE', memberId] as const]));
     }

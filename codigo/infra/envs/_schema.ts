@@ -65,6 +65,16 @@ export interface EnvConfig {
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
+  /**
+   * OAuth client that only reads Google calendars, apart from the one of the sign-in (ADR-0088). Left out, links work and
+   * nobody connects an account. Redirect URIs to register: `<origin>/app/calendar/callback`, and the same with
+   * `/android` and `/ios` at the end.
+   */
+  readonly googleCalendar?: {
+    /** Public id; the secret is in Secrets Manager under this name, encrypted with the environment key. */
+    readonly clientId: string;
+    readonly clientSecretName: string;
+  };
   readonly api: {
     readonly corsOrigins: readonly string[];
     /**

@@ -151,6 +151,7 @@ export const PT_BR = {
     createWithCode: 'Cadastrar com este código',
     searchByName: 'Buscar pelo nome',
     quantityInvalid: 'Informe uma quantidade maior que 0.',
+    quantityTooLarge: 'Informe uma quantidade menor.',
   },
   foods: {
     baseCatalog: 'Catálogo base',
@@ -331,6 +332,7 @@ export const EN_US: Texts = {
     createWithCode: 'Create with this code',
     searchByName: 'Search by name',
     quantityInvalid: 'Enter a quantity greater than 0.',
+    quantityTooLarge: 'Enter a smaller quantity.',
   },
   foods: {
     baseCatalog: 'Base catalog',

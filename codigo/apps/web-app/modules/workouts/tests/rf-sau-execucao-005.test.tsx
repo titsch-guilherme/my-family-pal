@@ -192,8 +192,22 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(await screen.findByRole('timer', { name: 'Descanso: faltam 150 segundos' })).toBeTruthy();
     await waitFor(() => expect(sessionOf(fake).regrouped).toBe(true));
     cleanup();
+    // Together again, as in the workout: there is nothing to take to it.
     await open('/workouts/session/summary', { fake });
-    expect(await screen.findByText('Superset · Rosca direta e Tríceps corda')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^Salvar treino/ })).toBeTruthy();
+    expect(screen.queryByText(/^Superset/)).toBeNull();
+    expect(screen.queryByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: o resumo diz o que foi desfeito', async () => {
+    const fake = await open('/workouts/session?state=superset');
+    await heading('Rosca direta');
+    await click('Mais ações do exercício');
+    await click(/^Desfazer superset/);
+    await waitFor(() => expect(sessionOf(fake).regrouped).toBe(true));
+    cleanup();
+    await open('/workouts/session/summary', { fake });
+    expect(await screen.findByText('Superset desfeito · Rosca direta e Tríceps corda')).toBeTruthy();
     expect(screen.getByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeTruthy();
   });
 
