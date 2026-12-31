@@ -381,6 +381,20 @@
           "hash": "00a4755be4799870",
           "hash_anterior": "61587aaa0a2c99c8",
           "feedback": "correção mecânica (DEC-054: textos dos PRs 1114 e 1117 juntos; cada texto mudou de um lado só); DIV-2721"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02",
+          "divergencias": [
+            "DIV-2721"
+          ],
+          "hash": "b16df1181070f6c6",
+          "hash_anterior": "00a4755be4799870",
+          "feedback": "correção mecânica (DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02); DIV-2721"
         }
       ],
       "decisao": "aprovado",
@@ -388,7 +402,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "00a4755be4799870"
+      "hash": "b16df1181070f6c6"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

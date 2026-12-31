@@ -87,7 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103: suíte de escrita do serviço, com `rf-ali-diario-020`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-31 | `1149d14aa` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1117: suíte `web-app/foods`, com `rf-ali-diario-020`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
-| E3 | 2026-12-31 | `c5a377a90` | Local (Gradle, nuvem) | passou | Branch do Android (PR a abrir depois do titsch-guilherme/my-family-pal#1114): suíte completa do app, com `RfAliDiario020Test`, Lint e `verifyArchitecture`, e capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
+| E3 | 2026-12-31 | `b6f8f645bf` | Local (Gradle, nuvem) | passou | PR das calorias rápidas no Android: 4.892 testes do app em dev, prod e mock, com `RfAliDiario020Test`, Lint e `verifyArchitecture`; capturas `diario-editar-rapidas` e `diario-editar-rapidas-aviso` |
 
 ## 3. RNF verificados junto
 
