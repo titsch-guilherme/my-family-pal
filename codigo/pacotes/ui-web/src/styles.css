@@ -230,7 +230,11 @@ body,
 .mfp-nutri-log-sheet { padding: 0 16px 16px; }
 .mfp-nutri-log-sheet .mfp-energy-summary-compact { padding: 8px 12px; }
 @media (prefers-reduced-motion: reduce) { .mfp-nutri-others__head svg { transition: none; } }
-.mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
+/* 120px and the rest, side by side; with a larger text, where the second does not fit, one under the other. */
+.mfp-nutri-qty { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); }
+.mfp-nutri-qty > * { min-width: 0; flex: 9999 1 7em; }
+.mfp-nutri-qty > :first-child { flex: 1 0 120px; }
+.mfp-nutri-qty > :only-child { flex: 0 0 120px; }
 .mfp-nutri-segmented { width: 100%; }
 /* Two actions in the dock (prototype `sx-dock`): the primary fills the width in compact, from medium both go right. */
 .mfp-nutri-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
@@ -351,6 +355,27 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 .mfp-rest-timer--compact .mfp-rest-timer__center { display: flex; align-items: baseline; gap: 12px; text-align: start; }
 .mfp-rest-timer--compact .mfp-rest-timer__time { font-size: 24px; }
 .mfp-rest-timer--compact .mfp-rest-timer__adjust { min-height: 44px; }
+
+/* Larger text (RNF-USAB-005, DIV-2585): the column of "Série" grows with its header, and the clock of the rest takes a line
+   of its own when the buttons do not fit beside it. At the usual size nothing changes. */
+@supports (grid-template-columns: subgrid) {
+  .mfp-set-table { display: grid; grid-template-columns: minmax(60px, max-content) repeat(2, minmax(0, 1fr)) 64px; column-gap: 8px; }
+  .mfp-set-table--reps { grid-template-columns: minmax(60px, max-content) minmax(0, 1fr) 64px; }
+  .mfp-set-table > * { grid-column: 1 / -1; }
+  .mfp-set-table > :is(.mfp-set-table__head, .mfp-set-row) { grid-template-columns: subgrid; }
+}
+.mfp-set-table__actions { flex-wrap: wrap; }
+/* The room at the end of a field grows with the text and with its unit: 56px at the usual size, and "g" keeps them at 200%. */
+.mfp-field--unit .mfp-field__input { padding-right: max(56px, 18px + var(--mfp-field-unit, 0em)); }
+.mfp-rest-timer:not(.mfp-rest-timer--compact) { container-type: inline-size; }
+@container (max-width: 13em) {
+  .mfp-rest-timer__center { grid-area: 1 / 1 / 2 / -1; }
+  .mfp-rest-timer__actions { grid-area: 2 / 2; }
+}
+@container (max-width: 9.75em) {
+  .mfp-rest-timer__adjust + .mfp-rest-timer__center + .mfp-rest-timer__adjust { grid-column: 3; }
+  .mfp-rest-timer__actions { grid-area: auto / 1 / auto / -1; }
+}
 
 /* Skeleton ready shapes (component Skeleton, "Formatos prontos"). */
 .mfp-skeleton__head { display: flex; align-items: center; gap: var(--mfp-space-3); }
