@@ -23,7 +23,7 @@ class Google {
   account = EMAIL;
   calendars: Json[] = [{ id: 'work', summary: 'Trabalho' }, { id: EMAIL, summary: EMAIL, summaryOverride: 'Pessoal', primary: true }];
   /** The answer to a list of events; `since` is the token of the last reading. */
-  events: (query: URLSearchParams) => { status?: number; body: Json } = () => ({ body: { items: [], nextSyncToken: 's1' } });
+  events: (query: URLSearchParams) => { status?: number; body: Json | string } = () => ({ body: { items: [], nextSyncToken: 's1' } });
   revoked = false;
   down = false;
 
@@ -31,7 +31,7 @@ class Google {
     const url = new URL(input);
     this.seen.push({ url, form: init.body as URLSearchParams, token: new Headers(init.headers).get('authorization') });
     if (this.down) throw new Error(`connect ETIMEDOUT ${input}`);
-    const answer = (body: Json, status = 200) => new Response(JSON.stringify(body), { status });
+    const answer = (body: Json | string, status = 200) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
     if (url.pathname === '/token') {
       if (this.revoked) return answer({ error: 'invalid_grant' }, 400);
       const code = (init.body as URLSearchParams).get('grant_type') === 'authorization_code';
@@ -223,6 +223,18 @@ describe('[RF-TAR-AGENDA-004] Manter as agendas atualizadas: Google', () => {
     expect(await t.sync(work)).toBe('synced');
     expect((await t.shown(work)).map((e) => e.title)).toEqual(['Almoço']);
     expect(t.google.at('/events').every(({ url }) => url.searchParams.has('timeMin'))).toBe(true);
+  });
+
+  it('an answer cut in the middle, on any page, is a failure and takes nothing out', async () => {
+    const t = await setup();
+    const { work } = await t.working();
+    t.google.events = () => ({ body: { items: [timed('a', 'Reunião')] } });
+    await t.sync(work);
+    t.google.events = () => ({ body: '{"items":[{"id":"a","sta' });
+    expect(await t.sync(work)).toBe('failed');
+    t.google.events = (query) => ({ body: query.has('pageToken') ? '<html>' : { items: [], nextPageToken: 'p2' } });
+    expect(await t.sync(work)).toBe('failed');
+    expect((await t.shown(work)).map((e) => e.title)).toEqual(['Reunião']);
   });
 
   it('reads every page; leaves out what the person declined, the place of work and what is outside the period', async () => {

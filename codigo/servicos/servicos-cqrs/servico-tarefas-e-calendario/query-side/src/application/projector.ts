@@ -86,7 +86,8 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
     for (const [kind, id] of refs) {
       const doc = await source.get(event.familyid, kind, id);
       if (!doc) continue;
-      await read.putIfNewer(doc);
+      // The account of a connection that ended stays only where the access is given back, which has no event (DEC-1259).
+      await read.putIfNewer(doc.kind === 'CONNECTION' && doc.deleted ? { ...doc, accountLabel: null, calendars: [] } : doc);
       // The requests a deleted reward took with it.
       if (doc.kind === 'REWARD') refs.push(...doc.cancelled.flatMap(({ requestId, memberId }) => [['REQUEST', requestId] as const, ['BALANCE', memberId] as const]));
     }

@@ -205,7 +205,11 @@ export class GoogleCalendars implements CalendarAccounts, CalendarSource {
 
   async #get<T>(path: string, token: string, signal: AbortSignal): Promise<{ readonly status: number; readonly body: T; readonly reason: string | undefined }> {
     const response = await this.#send(`${API}${path}`, { headers: { authorization: `Bearer ${token}` } }, signal);
-    const body = (await response.json().catch(() => ({}))) as T & { error?: { errors?: ReadonlyArray<{ reason?: string }> } };
+    const body = (await response.json().catch(() => {
+      // An answer cut in the middle, taken as an empty calendar, would erase the copy.
+      if (response.ok) throw new SourceError('unreachable');
+      return {};
+    })) as T & { error?: { errors?: ReadonlyArray<{ reason?: string }> } };
     return { status: response.status, body, reason: body.error?.errors?.[0]?.reason };
   }
 
