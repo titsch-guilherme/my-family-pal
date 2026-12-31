@@ -140,6 +140,8 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
 {
   const page = await open('goals?state=acoes');
   const sheet = page.locator('.mfp-sheet');
+  // The sheet slides in when it opens: measured before the end, its place is 1 px off now and then.
+  await sheet.evaluate((el) => Promise.all(el.getAnimations().map((animation) => animation.finished)));
   const { top, bottom } = await box(sheet);
   const short = await drag(page, between(top + 120, top + 160, 8), 60, sheet);
   check('[RF-APP-TELA-002] C02 Desistir de arrastar: a short drag follows the finger and goes back', short === 'translateY(40px)' && (await box(sheet)).top === top, short);
