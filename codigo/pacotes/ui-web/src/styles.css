@@ -119,6 +119,14 @@ body,
 .mfp-facts dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Reinforced confirmation: list of what changes (the `proto-consequences` of the approved prototypes). */
+/* A question longer than the screen (larger font, browser zoom, phone on its side): the text scrolls under the actions,
+   which stay in view (RNF-USAB-005, DIV-2584). */
+.mfp-dialog { max-height: calc(100vh - 2 * var(--mfp-space-4)); max-height: calc(100dvh - 2 * var(--mfp-space-4)); overflow-y: auto; }
+.mfp-dialog > * { flex-shrink: 0; }
+.mfp-dialog__actions {
+  position: sticky; z-index: 1; bottom: calc(-1 * var(--mfp-space-6)); margin-bottom: calc(-1 * var(--mfp-space-6)); padding-bottom: var(--mfp-space-6);
+  background: var(--mfp-bg-surface-raised);
+}
 .mfp-dialog__consequences { margin: 0; padding-left: 20px; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-primary); display: flex; flex-direction: column; gap: 4px; }
 
 /* Compartilhar convite (web): diálogo mais largo, como o protótipo Compartilhar (share-dialog). */

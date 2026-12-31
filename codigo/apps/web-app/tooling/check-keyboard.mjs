@@ -228,7 +228,7 @@ for (const [width, height, font] of [[360, 640, 2], [640, 360, 2], [180, 320, 1]
   await choose('Granola');
   await page.getByLabel('Buscar alimento ou receita').fill('curry');
   await choose('Frango ao curry com arroz');
-  await page.getByRole('button', { name: 'Escolhidos (3)' }).click();
+  await page.getByText('Escolhidos (3)').click();
   await page.getByRole('button', { name: 'Registrar 3 itens' }).click();
   const dialog = page.locator('.mfp-dialog');
   await dialog.waitFor();
