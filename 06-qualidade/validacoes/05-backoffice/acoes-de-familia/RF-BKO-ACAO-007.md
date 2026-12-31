@@ -62,7 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f617cbef` | Local (Vitest) | passou | PR da exportação dos dados pelo backoffice; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E2 | 2026-12-31 | `1ee29719d` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; a parte do serviço de notificações (DEC-1261) |
+| E2 | 2026-12-31 | `1ee29719d` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1112; a parte do serviço de notificações (DEC-1261) |
 
 ## 3. RNF verificados junto
 
