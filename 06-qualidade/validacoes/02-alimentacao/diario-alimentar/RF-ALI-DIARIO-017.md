@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-30 | `d782723da1` | dev | passou | PR titsch-guilherme/my-family-pal#1034; site e API de dev (entrega `3ed54d8f`): jornada web `05-dieta-e-alergias` passou inteira, com o C03 e o C04 (DEC-2592) |
 | E5 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; aviso único de restrição (DIV-2472) e textos no singular (DIV-2475); suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E6 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; aviso único de restrição (DIV-2472) e textos no singular (DIV-2475); pacote `Foods` do app-ios 340 de 340 |
+| E7 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/11 passou inteira |
 
 ## 3. RNF verificados junto
 

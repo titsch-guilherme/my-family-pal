@@ -114,6 +114,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-30 | `d782723da1` | dev | passou | PR titsch-guilherme/my-family-pal#1034; site e API de dev (entrega `3ed54d8f`): jornada web `23-planejado-no-diario-e-metas` passou inteira, com o C07 de um item (DEC-2592) |
 | E19 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1047; aviso de restrição em "Registrar tudo" (DIV-2472); suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E20 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; aviso de restrição em "Registrar tudo" (DIV-2472); pacote `Foods` do app-ios 340 de 340 |
+| E21 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornadas 02/07, 02/28 e 02/34 passaram inteiras |
 
 ## 3. RNF verificados junto
 

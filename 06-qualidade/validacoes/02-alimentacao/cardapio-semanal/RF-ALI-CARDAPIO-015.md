@@ -93,12 +93,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Pessoa sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C06 Voltar ao calculado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C07 Barra com leitor de tela e teclado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Ver o impacto enquanto arrasta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C02 Trocar de pessoa sem perder o ajuste | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C03 Ajustar a porção pela barra | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C04 Digitar o valor | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C05 Pessoa sem meta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E6 | passou |
-| C06 Voltar ao calculado | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E6 | passou |
+| C01 Ver o impacto enquanto arrasta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
+| C03 Ajustar a porção pela barra | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
+| C04 Digitar o valor | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
+| C05 Pessoa sem meta | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
+| C06 Voltar ao calculado | ios | E2E | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev (Maestro, simulador) | E8 | passou |
 
 ## 2. Execuções
 
@@ -113,6 +113,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-30 | `61d04aecf7` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1029, com a main em 27cfa6fa4f: pacote Menu inteiro, 198 testes; C03 (barra da porção), C04, C05 e C07 passam a provar o cenário do número deles; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E6 | 2026-12-30 | `61d04aecf7` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1029: jornada 02/19 passou; o app é o de `61d04aecf7`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E7 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; "Ajustar refeição" abre sem a lista de membros (DIV-2583), em `MembersUnreadTests`; pacote `Menu` do app-ios 205 de 205 |
+| E8 | 2026-12-31 | `02e226940e` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/19 passou inteira |
 
 ## 3. RNF verificados junto
 
