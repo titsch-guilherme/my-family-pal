@@ -303,6 +303,10 @@ onFlowComplete:
       CAMPO: "Nome do desempenho"
       TEXTO: "Nadar"
 - runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
+- runFlow:
     file: ../../subflows/preencher.yaml
     env:
       CAMPO: "Unidade"
@@ -317,6 +321,10 @@ onFlowComplete:
     env:
       CAMPO: "Valor de partida.*"
       TEXTO: "100"
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/esperar-teclado.yaml
 - runFlow:
     file: ../../subflows/preencher.yaml
     env:
