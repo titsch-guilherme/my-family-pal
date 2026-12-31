@@ -5,7 +5,7 @@ import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2026-12-31.22';
+export const PROMPT_VERSION = '2026-12-31.23';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -52,8 +52,8 @@ How to write
 
 /** Said in the language itself and last, because the model drifts to English between two tools. */
 const WRITE_IN: Readonly<Record<Locale, string>> = {
-  'pt-BR': 'Escreva tudo em português do Brasil, também o que vier antes ou entre as ferramentas. Se não houver nada de útil para a pessoa, use a ferramenta sem escrever nada.',
-  'en-US': 'Write everything in US English, also what comes before or between tools. When there is nothing useful to tell the person, use the tool without writing anything.',
+  'pt-BR': 'Escreva tudo em português do Brasil, também o que vier antes ou entre as ferramentas. Antes de só consultar dados, não precisa escrever nada. Com uma proposta ou opções para escolher, escreva a frase ou a pergunta.',
+  'en-US': 'Write everything in US English, also what comes before or between tools. Before only looking data up, there is no need to write anything. With a proposal or options to choose from, write the sentence or the question.',
 };
 
 /** Goes after the context, only while the person works out (RN-IA-TREINO-004, -008 to -011). */

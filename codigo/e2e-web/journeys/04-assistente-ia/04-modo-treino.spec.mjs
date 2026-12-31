@@ -251,10 +251,12 @@ test('[RF-IA-TREINO-001][RF-IA-TREINO-002][RF-IA-TREINO-003][RF-IA-TREINO-004][R
     await expect(register(page)).toHaveCount(0);
     await finish.click();
     await expect(chat(page).getByText('Treino concluído', { exact: true })).toBeVisible(SETTLED);
+    for (const label of [/^Duração$/, /^Volume$/, /^Séries$/]) await expect(chat(page).getByRole('term').filter({ hasText: label })).toBeVisible();
     await expect(panel(page)).toHaveCount(0);
     await chat(page).getByRole('link', { name: 'Abrir resumo' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Treino concluído' })).toBeVisible(SETTLED);
-    for (const option of await main(page).getByRole('checkbox').all()) await expect(option).not.toBeChecked();
+    // The load went up on the panel, so the option has to be there, and nothing of the plan changes without the person's touch.
+    await expect(main(page).getByRole('checkbox', { name: 'Usar as cargas de hoje como alvo' })).not.toBeChecked(SETTLED);
   });
 
   await test.step('no treino da dependente, o painel diz "Treino de Lia" o tempo todo (TREINO-002 C07)', async () => {
