@@ -186,8 +186,9 @@ class RfAliRestricao004Test : MenuScreenTest() {
         s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
         s.click("Trocar a receita")
         s.clickLast("Frango ao curry com arroz")
-        s.exists("Não combina com a dieta vegetariana de Marina", substring = true)
+        s.exists("Vegetariana.", substring = true)
         s.exists("Leite.", substring = true)
+        s.absent("de Marina", substring = true)
     }
 
     @Test
@@ -203,6 +204,25 @@ class RfAliRestricao004Test : MenuScreenTest() {
         s.exists("Usar “Frango ao curry com arroz” no jantar?")
         s.exists("Leite.", substring = true)
         s.absent("Guilherme.", substring = true)
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 sem ler as de todos, a pergunta não nomeia só quem foi lido (DIV-2582)`() {
+        val world = MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
+                    if (memberId == "marina") MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
+            }
+        }
+        val s = screens(world.withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Leite.", substring = true)
+        s.exists("Vegetariana.", substring = true)
+        s.absent("de Guilherme", substring = true)
         assertEquals(listOf("Omelete de legumes"), s.mealNames())
     }
 
