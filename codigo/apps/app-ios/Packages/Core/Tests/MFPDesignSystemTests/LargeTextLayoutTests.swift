@@ -29,6 +29,26 @@ struct LargeTextLayoutTests {
         #expect(height(summary(macros: true), .accessibility3) > height(summary(macros: false), .accessibility3) + 20)
     }
 
+    // MARK: The tabs of the guide and the title of a square widget (DIV-2393)
+
+    @Test func labelsThatDoNotFitBecomeTabs() {
+        func control(_ options: [String]) -> some View { MfpSegmentedControl("Passos", options: options, selected: 0, inline: true) { _ in } }
+        func tabs(_ options: [String]) -> some View { MfpTabs("Passos", options: options, selected: 0) { _ in } }
+        let guide = ["Família", "Alimentação", "Saúde"], size = DynamicTypeSize.accessibility3
+        #expect(height(control(guide), size) == height(tabs(guide), size))
+        // Short labels still fit, and the segments keep 4 pt around them.
+        #expect(height(control(["A", "B"]), size) != height(tabs(["A", "B"]), size))
+        #expect(height(control(guide), .large) == 48)
+    }
+
+    @Test func theTitleOfASquareWidgetIsNotCut() {
+        func head(_ title: String) -> some View { MfpWidgetHead(title, icon: .stroke("M0 0")) }
+        let short = "Semana de treinos", long = "Semana de treinos da casa"
+        // Two lines and three.
+        #expect(height(head(long), width: 170, .accessibility3) > height(head(short), width: 170, .accessibility3) + 10)
+        #expect(height(head(long), width: 110, .large) == height(head(short), width: 110, .large))
+    }
+
     // MARK: "Dispensar" in the header of the guide
 
     private func guide(dismiss: Bool, action: String? = nil) -> some View {

@@ -851,11 +851,23 @@ public struct MfpSegmentedControl: View {
     public init(_ label: String, options: [String], selected: Int, inline: Bool = false, wraps: Bool = false, onSelect: @escaping (Int) -> Void) {
         self.label = label; self.options = options; self.selected = selected; self.inline = inline; self.wraps = wraps; self.onSelect = onSelect
     }
+    /// With large text, labels that do not fit side by side become tabs that scroll (README of SegmentedControl).
     public var body: some View {
+        if inline && !wraps && typeSize > .large {
+            ViewThatFits(in: .horizontal) {
+                segments
+                MfpTabs(label, options: options, selected: selected, onSelect: onSelect)
+            }
+        } else {
+            segments
+        }
+    }
+
+    private var segments: some View {
         // Three options side by side on a phone fit their longest word up to this size.
         let stacked = wraps && typeSize > .xLarge
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
-        layout {
+        return layout {
             ForEach(Array(options.enumerated()), id: \.offset) { i, text in
                 let on = i == selected
                 Button { onSelect(i) } label: {

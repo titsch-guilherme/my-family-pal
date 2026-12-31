@@ -215,6 +215,7 @@ public struct MfpWidgetHead<Face: View, End: View>: View {
     let end: End
     @Environment(\.widgetLook) private var look
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     public init(_ title: String, icon: MfpWidgetIcon? = nil, @ViewBuilder face: () -> Face, @ViewBuilder end: () -> End) {
         self.title = title; self.icon = icon; self.face = face(); self.end = end()
@@ -237,7 +238,8 @@ public struct MfpWidgetHead<Face: View, End: View>: View {
         return Text(title.uppercased(with: locale)).font(sans(size, .bold)).tracking(size * 0.05)
             .foregroundStyle(MfpColor.textSecondary)
             .multilineTextAlignment(look.circle ? .center : .leading)
-            .lineLimit(2)
+            // The widget grows with large text instead of cutting its title; the circle does not grow (DIV-2393).
+            .lineLimit(typeSize > .large && !look.circle ? nil : 2)
             .mfpLineHeight(1.25, size: size)
             .accessibilityLabel(title)
             .accessibilityAddTraits(.isHeader)
