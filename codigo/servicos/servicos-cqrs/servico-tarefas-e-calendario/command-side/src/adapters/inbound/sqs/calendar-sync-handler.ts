@@ -1,18 +1,8 @@
 import type { CloudEvent } from '@mfp/contracts';
 import { connectionIdOf } from '@mfp/servico-tarefas-e-calendario-shared';
-import { createEventConsumer, createWorker, type SqsEventLike, type Worker } from '@mfp/service-kit';
 import type { CalendarSync, SyncOutcome } from '../../../application/calendar-sync.ts';
-import { SERVICE_NAME } from '../../../service-info.ts';
 import { SYNC_REQUESTED } from '../../outbound/sqs/sync-message.ts';
-
-const parse = (body: string): CloudEvent => {
-  const parsed = JSON.parse(body) as { detail?: unknown } & Partial<CloudEvent>;
-  const event = (parsed.detail ?? parsed) as Partial<CloudEvent>;
-  if (event.specversion !== '1.0' || typeof event.id !== 'string' || typeof event.type !== 'string' || !event.familyid) throw new Error('The message is not a CloudEvent 1.0.');
-  return event as CloudEvent;
-};
-
-const silentWorker = (): Worker => createWorker({ service: 'calendar-sync', side: 'command', env: 'test', stream: { write() {} } });
+import { createWorkerEntry, type EntrySettings } from './worker-entry.ts';
 
 /** What each event means to the connected calendars. Everything here may be delivered twice or late. */
 export const calendarSyncOf =
@@ -43,26 +33,5 @@ export const calendarSyncOf =
     }
   };
 
-export const createCalendarSyncHandler = (calendars: CalendarSync, worker: Worker = silentWorker()) => {
-  const handle = calendarSyncOf(calendars);
-  return createEventConsumer({ worker, projection: 'connected-calendars', parse }, (event) => handle(event));
-};
-
-export interface EntrySettings {
-  readonly env: string;
-  readonly version: string;
-  readonly logLevel: string | undefined;
-  readonly pseudonymSecret: string | undefined;
-}
-
-/** From the queue: reads one calendar and updates its copy. From the schedule: queues the calendars whose time has come. */
-export const createCalendarSyncEntry = (calendars: CalendarSync, { env, version, logLevel, pseudonymSecret }: EntrySettings) => {
-  const worker = createWorker({ service: `${SERVICE_NAME}-calendar-sync`, metricsService: SERVICE_NAME, side: 'command', env, version, ...(logLevel ? { logLevel } : {}), ...(pseudonymSecret ? { pseudonymSecret } : {}) });
-  const consume = createCalendarSyncHandler(calendars, worker);
-  return async (event: SqsEventLike | { readonly Records?: undefined }) => {
-    if (event.Records) return consume(event);
-    const due = await calendars.sweep();
-    worker.log.info({ operation: 'calendar-sweep', outcome: 'ok', due }, 'calendars due');
-    return { due };
-  };
-};
+export const createCalendarSyncEntry = (calendars: CalendarSync, settings: EntrySettings) =>
+  createWorkerEntry({ name: 'calendar-sync', projection: 'connected-calendars', handle: calendarSyncOf(calendars), sweep: calendars.sweep }, settings);

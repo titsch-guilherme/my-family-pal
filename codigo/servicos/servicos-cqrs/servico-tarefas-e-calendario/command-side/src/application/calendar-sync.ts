@@ -1,6 +1,6 @@
 // Keeps the copy of each connected calendar as the provider has it (RF-TAR-AGENDA-004 to -006, ADR-0088). The copy is not
 // written by a command: it is a projection of a calendar that lives somewhere else, so this writes it in the read table.
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import {
   calendarsOf,
   connectionIdOf,
@@ -11,7 +11,6 @@ import {
   type CalendarDetail,
   type CalendarInConnection,
   type CopyRef,
-  type DirectoryMember,
   type ExternalCopy,
   type ExternalEvent,
   type SyncState,
@@ -24,6 +23,7 @@ import { SourceError, type CalendarSource, type SourceAnswer, type SourceEvent, 
 import { ConcurrentUpdateError, type Clock, type IdGenerator, type TaskRepository } from '../ports/task-repository.ts';
 import { cipherContext } from './commands.ts';
 import { plainText } from './plain-text.ts';
+import { SYSTEM, systemMeta } from './system.ts';
 
 export interface SyncDeps {
   readonly repo: TaskRepository;
@@ -53,9 +53,6 @@ const LIMITS = { title: 500, location: 500, notes: 8000 } as const;
 
 /** The state of a calendar that was never read. */
 const NEVER = ({ calendarId }: CopyRef): SyncState => ({ calendarId, lastSyncedAt: null, failingSince: null, reauthRequired: false, cursor: {}, madeFrom: '', readAllAt: null, triedAt: '', nextAt: '', failures: 0, quiet: 0, announced: false });
-
-/** Nobody of the family asked for it. */
-const SYSTEM: DirectoryMember = { memberId: 'system', kind: 'adult', role: null, userId: null, status: 'active', updatedAt: '' };
 
 /** After a reading that did not work. */
 const retryAt = (now: Date, failures: number): string => new Date(now.getTime() + Math.min(FIRST_RETRY * 2 ** (failures - 1), EVERY.link.first) * MINUTE).toISOString();
@@ -112,8 +109,7 @@ export const createCalendarSync = ({ repo, copy, sources, cipher, clock, ids, sy
       const change = work.change();
       if (change.puts.length + change.events.length === 0) return;
       try {
-        const id = ids.next();
-        await repo.commit({ familyId, change, meta: { correlationId: id, causationId: id, traceparent: `00-${randomBytes(16).toString('hex')}-${randomBytes(8).toString('hex')}-01`, actorType: 'system' } });
+        await repo.commit({ familyId, change, meta: systemMeta(ids.next()) });
         return;
       } catch (error) {
         if (!(error instanceof ConcurrentUpdateError) || attempt >= MAX_ATTEMPTS) throw error;

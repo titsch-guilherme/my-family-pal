@@ -818,3 +818,57 @@ Cenário: Tirar todos os ingredientes
 | C11 Tirar um ingrediente do alimento composto | ali | — | — | and, ios, web |
 | C12 Pôr de volta ao alterar | ali | — | — | and, ios, web |
 | C13 Tirar todos os ingredientes | ali, and, ios, web | — | — | — |
+
+### RF-ALI-DIARIO-020 — Alterar os valores de um registro de calorias rápidas
+
+**Como** membro, **quero** mudar as calorias, cada macro ou a descrição de um registro de calorias rápidas que já fiz, um de cada vez, **para** corrigir só o que estava errado, sem apagar e registrar de novo.
+
+- Origem: pedido do responsável em 2026-12-31: "quero editar os valores individualmente do quick log de calorias". Antes, "Alterar registro" só deixava mudar a refeição. Regras: `RN-ALI-DIARIO-023`; `RN-ALI-DIARIO-008`, `-011`, `-019`. Tela: `Diario` (estados `editarRapidas`, `editarRapidasAviso`).
+
+```gherkin
+Cenário: Mudar só as calorias
+  Dado o registro "Café na padaria", com 250 kcal, 8 g de proteína e 30 g de carboidrato, no lanche da tarde
+  Quando "Marina" abre "Alterar registro", troca 250 por 300 e salva
+  Então o registro fica com 300 kcal, 8 g de proteína e 30 g de carboidrato
+  E o consumido do dia sobe 50 kcal
+
+Cenário: Mudar só um macro
+  Dado o mesmo registro, com 250 kcal
+  Quando "Marina" troca a proteína de 8 g por 12 g e salva
+  Então o registro continua com 250 kcal e 30 g de carboidrato
+  E a proteína do dia sobe 4 g
+
+Cenário: Preencher ou apagar um macro
+  Dado o registro "Festa na escola", só com 200 kcal
+  Quando "Guilherme" informa 10 g de gordura e salva
+  Então o registro passa a ter 10 g de gordura, e as calorias continuam 200
+  Quando ele abre de novo, apaga a gordura e salva
+  Então o registro volta a ter só as calorias
+
+Cenário: Mudar a descrição
+  Quando "Marina" troca "Café na padaria" por "Lanche na padaria" e salva
+  Então o diário mostra "Lanche na padaria · 250 kcal"
+  Quando ela apaga a descrição e salva
+  Então o diário mostra "Calorias rápidas · 250 kcal"
+
+Cenário: Macros acima das calorias
+  Dado o mesmo registro, com 250 kcal
+  Quando "Marina" informa 30 g de carboidrato, 12 g de proteína e 20 g de gordura
+  Então o app diz "Pelos macros, seriam cerca de 350 kcal. Vale o que você informou."
+  E "Salvar" continua ativo, e o registro fica com 250 kcal
+
+Cenário: Valor fora do limite ao alterar
+  Quando "Marina" apaga as calorias, informa 0 ou mais de 5.000 kcal, ou mais de 500 g de um macro
+  Então o app não salva e o campo diz o limite
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Mudar só as calorias | ali | — | and, ios, web | and, ios, web |
+| C02 Mudar só um macro | ali, and, ios, web | — | — | and, ios, web |
+| C03 Preencher ou apagar um macro | ali, and, ios, web | — | — | and, ios, web |
+| C04 Mudar a descrição | ali | — | — | and, ios, web |
+| C05 Macros acima das calorias | and, ios, web | — | and, ios, web | — |
+| C06 Valor fora do limite ao alterar | ali, and, ios, web | — | — | and, ios, web |

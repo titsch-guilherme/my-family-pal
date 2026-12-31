@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-31-r39",
+  "gerado_em": "2026-12-31T15:46:14",
+  "exportado_em": "2026-12-31T15:45:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem no chat do projeto em 2026-12-31 15:45 UTC (\"Aprovado\"), em resposta ao resumo da proposta feito pelo coordenador, com a imagem da tela e a pergunta \"Posso programar assim?\". O preenchimento deste arquivo é da thread \"Editar cada valor do registro rápido\".",
+  "itens": {
+    "PQ:ALI-P-85": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66048540507f77b9",
+      "tipo": "PQ",
+      "id": "ALI-P-85",
+      "titulo": "Em calorias rápidas, o que o app faz quando os **macros digitados dariam mais calorias** do que as informadas?"
+    },
+    "RF:RF-ALI-DIARIO-020": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2d6a586a732a260c",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-020",
+      "titulo": "Alterar os valores de um registro de calorias rápidas"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c48280f379e6c414",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "CT:RF-ALI-DIARIO-020": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "03b63f6dbc289716",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-020 · casos de teste",
+      "titulo": "Alterar os valores de um registro de calorias rápidas"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "db6d6e6a5c0e8f76",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    }
+  }
+}

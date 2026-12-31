@@ -170,17 +170,18 @@ describe('profiles', () => {
     expect(memory.find((p) => p.name === 'servico-identidade-familia-query')?.env).toEqual({ SERVICE_ENV: 'local', STORE: 'memory', PORT: '4111' });
   });
 
-  it('the worker of a service has its queue, the key of the command side and only its events', () => {
-    const planner = loadServices().filter(({ worker }) => worker);
+  it('the workers of a service have their queue, the key of the command side and only their events', () => {
+    const planner = loadServices().filter(({ workers }) => workers);
     const consumer = 'servico-tarefas-e-calendario-calendar-sync';
     const specs = processesFor('full', planner, env);
     const vars = (name: string) => specs.find((p) => p.name === `servico-tarefas-e-calendario-${name}`)?.env;
-    expect(vars('worker')).toEqual(vars('command'));
-    expect(vars('worker')).toMatchObject({ CALENDAR_SYNC_QUEUE_URL: `http://localhost:9324/000000000000/mfp-local-${consumer}-projector`, CALENDAR_LOCAL_KEY: expect.stringMatching(/^.{44}$/) });
+    expect(vars('calendar-sync')).toEqual(vars('command'));
+    expect(vars('reminders')).toEqual(vars('command'));
+    expect(vars('calendar-sync')).toMatchObject({ CALENDAR_SYNC_QUEUE_URL: `http://localhost:9324/000000000000/mfp-local-${consumer}-projector`, CALENDAR_LOCAL_KEY: expect.stringMatching(/^.{44}$/) });
     expect(vars('query')).not.toHaveProperty('CALENDAR_LOCAL_KEY');
-    expect(processesFor('memory', planner, env).some((p) => p.name.endsWith('-worker'))).toBe(false);
+    expect(processesFor('memory', planner, env).some((p) => /-(calendar-sync|reminders)$/.test(p.name))).toBe(false);
     expect(consumersFor('mfp.family.MemberLeft.v1', planner)).toContain(consumer);
-    expect(consumersFor('mfp.planner.TaskCreated.v1', planner)).not.toContain(consumer);
+    expect(consumersFor('mfp.planner.TaskCreated.v1', planner)).toEqual(['servico-tarefas-e-calendario', 'servico-tarefas-e-calendario-reminders']);
   });
 
   it('--only keeps the edge and rejects unknown components', () => {
