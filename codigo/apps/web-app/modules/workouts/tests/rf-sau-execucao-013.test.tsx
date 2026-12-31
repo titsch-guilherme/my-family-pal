@@ -118,6 +118,17 @@ describe('RF-SAU-EXECUCAO-013 Carga na unidade do usuário', () => {
     expect(screen.getByText('com 30,9 lb · 2/12')).toBeTruthy();
   });
 
+  it('[RF-SAU-EXECUCAO-013] C02 Corrigir uma série no resumo diz e lê a unidade de quem usa (DIV-520)', async () => {
+    await useUnits();
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    const section = within(screen.getByRole('heading', { name: /Pullover com halter/ }).closest('section')!);
+    fireEvent.click(section.getByRole('button', { name: /^Corrigir a série 1/ }));
+    fireEvent.change(section.getByLabelText('Série 1 · lb'), { target: { value: '35' } });
+    fireEvent.click(section.getByRole('button', { name: 'Pronto' }));
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]!.loadKg).toBe(15.88));
+  });
+
   it('[RF-SAU-EXECUCAO-013] C06 Treino de outro membro na unidade de quem vê', async () => {
     await useUnits();
     await renderWorkouts(`/workouts?member=${MARINA}&workout=w-marina`, {
