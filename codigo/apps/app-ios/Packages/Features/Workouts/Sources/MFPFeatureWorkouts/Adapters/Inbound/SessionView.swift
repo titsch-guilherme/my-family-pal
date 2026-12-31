@@ -15,6 +15,10 @@ public struct SessionView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var field: MfpSetField?
+    @AccessibilityFocusState private var reader: MfpReaderSpot?
+    /// Top of the last open keyboard and the sets done when the typing began, to know what the closing took away.
+    @State private var keyboardTop: CGFloat?
+    @State private var doneAtTyping = 0
     @Environment(\.mfpFooterPanel) private var fixedPanel
     @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
     /// Height of the top of the workout, wherever it stands.
@@ -57,7 +61,39 @@ public struct SessionView: View {
         .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await model.becameActive() } } }
         .onChange(of: model.session, initial: true) { _, _ in model.syncFields() }
         // Fechar o teclado com a série atual preenchida registra a série (RN-SAU-EXECUCAO-004).
-        .onChange(of: field) { old, new in if old != nil, new == nil { model.keyboardClosed() } }
+        .onChange(of: field) { old, new in
+            if old == nil { doneAtTyping = setsDone }
+            if old != nil, new == nil {
+                let place = SessionReader.place(reader, focused: SessionReader.focused, keyboardTop: keyboardTop)
+                model.keyboardClosed()
+                Task { await keyboardLeft(place) }
+            }
+        }
+        .onChange(of: MfpKeyboard.shared.top) { _, top in if let top { keyboardTop = top } }
+    }
+
+    // MARK: Screen reader
+
+    private var setsDone: Int { model.session?.exercises.reduce(0) { $0 + $1.doneCount } ?? 0 }
+
+    /// Half a second after the keyboard closes, when what it took with it is already gone.
+    private func keyboardLeft(_ place: SessionReader.Place) async {
+        guard SessionReader.isOn else { return }
+        let logged = setsDone > doneAtTyping
+        try? await Task.sleep(for: .milliseconds(500))
+        // A sheet that opened meanwhile has the reader, and so does another field.
+        guard model.sheet == nil, field == nil,
+              SessionReader.actionTakes(from: place, lost: SessionReader.focused == nil, logged: logged) else { return }
+        await send(to: .action)
+    }
+
+    /// The part that comes in has the same spot as the one that left, and the focus only moves when the value changes.
+    @discardableResult private func send(to spot: MfpReaderSpot) async -> Bool {
+        reader = nil
+        try? await Task.sleep(for: .milliseconds(100))
+        reader = spot
+        try? await Task.sleep(for: .milliseconds(900))
+        return reader == spot
     }
 
     /// Sem rede depois de reabrir o app, o nome vem guardado com a sessão.
@@ -140,7 +176,16 @@ public struct SessionView: View {
         // the panel, which leaves the screen while there is no room for it.
         .onChange(of: model.restShown) { old, v in
             if let v, old != nil, RestCues.plays(remaining: v, soundOn: model.restSound) { RestSoundPlayer.play() }
-            if model.restChanged(from: old, to: v) { RestSoundPlayer.vibrate() }
+            let takes = SessionReader.restTakes(reader, typing: field != nil)
+            if model.restChanged(from: old, to: v, announces: !takes) {
+                RestSoundPlayer.vibrate()
+                // Not taken there after all: the end is still said.
+                if takes { Task { if await !send(to: .rest) { model.announceRestEnd() } } }
+            }
+        }
+        // Each main action is a button of its own, for a touch that begins on one not to end on another: the reader goes along.
+        .onChange(of: dockAction(s, room: room)) { old, _ in
+            if reader == .action, !(old == .skipRest && model.restShown == 0) { Task { await send(to: .action) } }
         }
     }
 
@@ -377,7 +422,7 @@ public struct SessionView: View {
                          loadLabel: T.healthWeightOfSet(i + 1), repsLabel: timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1),
                          editor: state == .current && !counting && index == model.session?.currentIndex
                             ? .init(load: load ? $model.loadText : nil, reps: $model.repsText, focus: $field, time: timed,
-                                    submitLabel: T.sessionLogSet, onSubmit: logTyped)
+                                    submitLabel: T.sessionLogSet, reader: $reader, onSubmit: logTyped)
                             : nil,
                          editLabel: T.sessionEditSetN(i + 1), onEdit: model.isPreview ? nil : { model.openSet(i) },
                          onCheck: counting ? nil : { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })
@@ -502,7 +547,22 @@ public struct SessionView: View {
                          accessibilityText: remaining == 0 ? T.sessionRestDone : held ? T.sessionRestPausedAt(remaining) : T.sessionRestTimer(remaining),
                          oneLine: room.panel == .oneLine,
                          skip: .init(text: T.sessionSkipRestShort, label: T.sessionSkipRest) { model.skipRest() },
-                         paused: held, actions: restActions(held))
+                         paused: held, actions: restActions(held), reader: $reader)
+        }
+    }
+
+    private enum DockAction { case start, clock, skipRest, addExercise, finish, nextExercise, startClock, logSet }
+
+    private func dockAction(_ s: WorkoutSession, room: MfpTypingRoom) -> DockAction {
+        if model.isPreview { return .start }
+        if model.clock != nil { return .clock }
+        // While a set is typed the action is to log it; the rest is skipped in its line.
+        switch room.panel != .full && model.mainAction == .skipRest ? .logSet : model.mainAction {
+        case .skipRest: return .skipRest
+        case .addExercise: return .addExercise
+        case .finish: return .finish
+        case .nextExercise: return .nextExercise
+        case .logSet: return s.current?.exercise.logType.hasDuration == true && field == nil && room.panel == .full ? .startClock : .logSet
         }
     }
 
@@ -515,26 +575,19 @@ public struct SessionView: View {
                 .accessibilityLabel(T.exercisesSwapTitle)
                 .disabled(s.current?.isReplaced == true)
             Group {
-                if model.isPreview {
-                    MfpButton(T.sessionStartWorkout, large: true) { Task { await model.startWorkout() } }
-                } else if let r = model.clock {
-                    MfpButton(SetClockText.action(r), large: true) { model.nextOfClock() }
-                } else {
-                    // While a set is typed the action is to log it; the rest is skipped in its line.
-                    switch room.panel != .full && model.mainAction == .skipRest ? .logSet : model.mainAction {
-                    case .skipRest: MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
-                    case .addExercise: MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
-                    case .finish: MfpButton(T.sessionFinish, large: true) { model.finish() }
-                    case .nextExercise: MfpButton(T.sessionNextExercise, large: true) { model.goToPending() }
-                    case .logSet:
-                        if let e = s.current, e.exercise.logType.hasDuration, field == nil, room.panel == .full {
-                            MfpButton(e.exercise.usesStopwatch ? T.sessionStartStopwatch : T.sessionStartCountdown, large: true) { startClock() }
-                        } else {
-                            MfpButton(T.sessionLogSet, large: true) { logTyped() }
-                        }
-                    }
+                switch dockAction(s, room: room) {
+                case .start: MfpButton(T.sessionStartWorkout, large: true) { Task { await model.startWorkout() } }
+                case .clock: MfpButton(model.clock.map(SetClockText.action) ?? "", large: true) { model.nextOfClock() }
+                case .skipRest: MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
+                case .addExercise: MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                case .finish: MfpButton(T.sessionFinish, large: true) { model.finish() }
+                case .nextExercise: MfpButton(T.sessionNextExercise, large: true) { model.goToPending() }
+                case .startClock:
+                    MfpButton(s.current?.exercise.usesStopwatch == true ? T.sessionStartStopwatch : T.sessionStartCountdown, large: true) { startClock() }
+                case .logSet: MfpButton(T.sessionLogSet, large: true) { logTyped() }
                 }
             }
+            .mfpReader($reader, at: .action)
             .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
         }
         .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 16)

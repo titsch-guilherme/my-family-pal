@@ -53,6 +53,41 @@ import ViewInspector
         #expect(said == ["Descanso acabou: série 2 de Pullover com halter"] && ended == 1)
     }
 
+    @Test("[RF-SAU-EXECUCAO-004] C01 Com o leitor de tela no descanso, o fim leva o foco ao painel, que diz o fim sem o anúncio junto")
+    func restEndTakesTheReader() async throws {
+        for spot in [MfpReaderSpot.rest, .action] {
+            #expect(SessionReader.restTakes(spot, typing: false) && !SessionReader.restTakes(spot, typing: true))
+        }
+        #expect(!SessionReader.restTakes(.field, typing: false) && !SessionReader.restTakes(nil, typing: false))
+        let (w, m, _) = try await pullover()
+        m.announce = { Issue.record("anunciou \($0)") }
+        w.clock.advance(60)
+        #expect(m.restShown == 0 && m.restChanged(from: 1, to: 0, announces: false))
+        // Without the focus there after all, it is said.
+        var said: [String] = []
+        m.announce = { said.append($0) }
+        m.announceRestEnd()
+        #expect(said == ["Descanso acabou: série 2 de Pullover com halter"])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C08 Fechar o teclado leva o leitor de tela ao botão principal só quando ele ficou sem lugar")
+    func keyboardClosedAndTheReader() {
+        typealias R = SessionReader
+        // A key and the line of the rest leave with the keyboard, whether or not a set was logged.
+        for logged in [true, false] {
+            #expect(R.actionTakes(from: .key, lost: false, logged: logged) && R.actionTakes(from: .restLine, lost: false, logged: logged))
+            // Another control, chosen by the person: the reader stays, unless it is nowhere.
+            #expect(!R.actionTakes(from: .elsewhere, lost: false, logged: logged) && R.actionTakes(from: .elsewhere, lost: true, logged: logged))
+        }
+        #expect(R.actionTakes(from: .field, lost: false, logged: true) && !R.actionTakes(from: .field, lost: false, logged: false))
+        // The keyboard is known by its place on the screen.
+        let key = CGRect(x: 0, y: 600, width: 100, height: 50), above = CGRect(x: 0, y: 200, width: 100, height: 50)
+        #expect(R.place(nil, focused: key, keyboardTop: 560) == .key && R.place(nil, focused: above, keyboardTop: 560) == .elsewhere)
+        #expect(R.place(nil, focused: nil, keyboardTop: 560) == .elsewhere && R.place(nil, focused: key, keyboardTop: nil) == .elsewhere)
+        #expect(R.place(.field, focused: above, keyboardTop: 560) == .field && R.place(.rest, focused: above, keyboardTop: 560) == .restLine)
+        #expect(R.place(.action, focused: above, keyboardTop: 560) == .elsewhere)
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] C02 Pular ou encurtar o descanso não anuncia o fim")
     func skippedRestIsNotAnnounced() async throws {
         let (_, m, _) = try await pullover()
