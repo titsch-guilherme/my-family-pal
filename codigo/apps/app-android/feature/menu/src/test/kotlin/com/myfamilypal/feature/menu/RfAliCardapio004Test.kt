@@ -57,4 +57,13 @@ class RfAliCardapio004Test : MenuScreenTest() {
         s.click("Usar mesmo assim")
         assertEquals(listOf("Mamão com aveia"), s.mealNames())
     }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-004) C03 mais de um motivo - cada um é uma frase (DIV-2622)`() {
+        val s = screens(MenuWorld().withDraft())
+        s.meal(wed, Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        s.exists("lactose de Guilherme. Não combina com a dieta vegetariana de Marina.", substring = true)
+    }
 }
