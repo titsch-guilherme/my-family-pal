@@ -82,6 +82,12 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     expect(ounces).toBeTruthy();
     expect([...measure.options].some((o) => o.textContent === 'escumadeira (3,2 oz)')).toBe(true);
     fireEvent.change(measure, { target: { value: ounces.value } });
+    // 352.8 oz are 10,001.71 g, above the most the service takes.
+    fireEvent.change(screen.getByLabelText('Quanto?'), { target: { value: '352,8' } });
+    expect(screen.getByText('Informe uma quantidade menor.')).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText('Quanto?'), { target: { value: '352,7' } });
+    expect((screen.getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(false);
     fireEvent.change(screen.getByLabelText('Quanto?'), { target: { value: '5' } });
     fireEvent.click(screen.getByRole('button', { name: 'Registrar' }));
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
@@ -166,7 +172,7 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     // 400 oz are 11,340 g, above the 10,000 the service takes.
     type('Quanto?', '400');
     await click('Adicionar');
-    expect(await screen.findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
+    expect(await screen.findByText('Informe uma quantidade menor.')).toBeTruthy();
   });
 
   it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - a preferência que chega ao escolher um alimento mantém a quantidade em fatias', async () => {

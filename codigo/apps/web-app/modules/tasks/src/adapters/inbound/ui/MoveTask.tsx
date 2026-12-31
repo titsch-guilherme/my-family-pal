@@ -5,6 +5,7 @@ import { Avatar, Button, ListItem, Sheet, useOnlineStatus, useSnackbar } from '@
 import { useState } from 'react';
 import type { BoardContext, Occurrence } from '../../../domain/board.ts';
 import type { TaskChanges, TaskDetail } from '../../../domain/task.ts';
+import { dateChange } from '../../../domain/task-form.ts';
 import { TaskRefusedError } from '../../../domain/tasks-gateway.ts';
 import { TaskDate } from './TaskFormFields.tsx';
 import { t } from './texts.ts';
@@ -80,7 +81,7 @@ export function ChangeDate(props: MoveProps) {
       onClose={onClose}
       closeLabel={t.common.close}
       actions={
-        <Button busy={busy} disabled={!task} onClick={() => task && (date === (o.date ?? '') ? onClose() : move({ date: date || null }, task))}>
+        <Button busy={busy} disabled={!task} onClick={() => task && (date === (o.date ?? '') ? onClose() : move(dateChange(task, date), task))}>
           {t.common.save}
         </Button>
       }

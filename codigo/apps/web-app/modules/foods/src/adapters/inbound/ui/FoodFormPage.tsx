@@ -75,7 +75,9 @@ export function FoodFormPage() {
   const context = useFoodsContext();
   const food = useFood(context.data, foodId ?? '');
   const returnTo = editing ? null : recipeReturn(searchParams.get('returnTo'));
-  const [empty] = useState<FoodForm>(() => (returnTo && codeParam ? labelForm(codeParam) : emptyForm(codeParam)));
+  // Whoever read the code has the label in hand, and a food made of ingredients keeps no code (ALI-P-73).
+  const byLabel = !!returnTo && !!codeParam;
+  const [empty] = useState<FoodForm>(() => (byLabel ? labelForm(codeParam) : emptyForm(codeParam)));
   const [basisChosen, setByIngredients] = useState<boolean | undefined>();
   const fromDiary = editing ? null : diaryAddFrom(searchParams);
   const back = editing ? routes.foods.food(foodId!) : ((returnTo && codeParam ? `${returnTo}?picking=1` : returnTo) ?? fromDiary ?? routes.foods.root());
@@ -94,7 +96,7 @@ export function FoodFormPage() {
   const draftKey = [familyContext.familyId, familyContext.memberId, pathname + search].join('|');
   // Also kept when the way to give the values changes between typing them and the ingredients.
   const draft = loadFoodDraft(draftKey);
-  const byIngredients = basisChosen ?? draft?.byIngredients ?? false;
+  const byIngredients = !byLabel && (basisChosen ?? draft?.byIngredients ?? false);
   const common = { context: familyContext, title, back, done, replace: !!returnTo, draftKey };
   if (byIngredients || food.data?.composition) {
     return (
@@ -129,11 +131,15 @@ export function FoodFormPage() {
       onSaved={(id) => void navigate(done(id), { replace: !!returnTo })}
       initial={draft?.form ?? (editing ? formFromFood(food.data!, uiLocale() === 'pt-BR' ? ',' : '.') : empty)}
       foodId={foodId}
-      onIngredients={(form) => {
-        const composite = loadFoodDraft(draftKey)?.composite;
-        keepFoodDraft(draftKey, { form, byIngredients: true, ...(composite ? { composite: { ...composite, name: form.name, category: form.category } } : {}) });
-        setByIngredients(true);
-      }}
+      {...(byLabel
+        ? {}
+        : {
+            onIngredients: (form: FoodForm) => {
+              const composite = loadFoodDraft(draftKey)?.composite;
+              keepFoodDraft(draftKey, { form, byIngredients: true, ...(composite ? { composite: { ...composite, name: form.name, category: form.category } } : {}) });
+              setByIngredients(true);
+            },
+          })}
     />
   );
 }

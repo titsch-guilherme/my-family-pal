@@ -42,7 +42,7 @@ import { t } from '../texts.ts';
 import { useFoodFormsOver } from '../food-draft.ts';
 import { errorCode, searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { baseAmountText, kcal, mealName, measureLabel, quantityText } from './diary-format.ts';
-import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
+import { plainMeasureBase, quantityError, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
 import { DaySummaryCompact, dayWith, DishIngredients } from './dish-ingredients.tsx';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 import { RestrictionDialog, conflictOf, useRestrictionCheck } from './restriction-check.tsx';
@@ -673,10 +673,13 @@ function HowMuchScreen(props: {
   // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.
   const recipeConflict = item.kind === 'recipe' && item.servings && conflict.allergens.length > 0 ? conflict.allergens[0]! : null;
   const recipeRestriction = recipeConflict ? restrictionOf(recipeConflict, own.data?.restrictions ?? []) : undefined;
+  const restrictionText = recipeConflict ? lower(recipeRestriction ? restrictionName(recipeRestriction) : allergenName(recipeConflict)) : '';
   const note =
     item.kind === 'recipe'
       ? recipeConflict
-        ? t.addFood.recipeSubtitle(String(item.servings), lower(allergenName(recipeConflict)), recipeRestriction ? lower(restrictionName(recipeRestriction)) : lower(allergenName(recipeConflict)), memberName)
+        ? item.servings === 1
+          ? t.addFood.recipeSubtitleOne(lower(allergenName(recipeConflict)), restrictionText, memberName)
+          : t.addFood.recipeSubtitle(String(item.servings), lower(allergenName(recipeConflict)), restrictionText, memberName)
         : null
       : food.data
         ? [food.data.category ? categoryName(food.data.category) : null, ...(isBranded(food.data) ? [food.data.brand, food.data.barcode ? t.foods.barcodeLine(food.data.barcode) : null] : []), food.data.state === 'liquid' ? t.foods.liquidHint : null].filter(Boolean).join(' · ')
@@ -757,7 +760,7 @@ function HowMuchScreen(props: {
             ))
           : null}
         <div className="mfp-nutri-qty">
-          <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
+          <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? quantityError(quantity) : undefined} />
           {measures.length > 0 ? (
             <SelectField label={t.nutrition.measure} value={chosenMeasureId} onChange={(e) => setMeasureId(e.target.value)} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} />
           ) : (

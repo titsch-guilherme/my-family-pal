@@ -322,6 +322,7 @@ class Component extends DCLogic {
       ['acoes', 'Ações do objetivo'],
       ['editar', 'Editar nome, alvo ou prazo (RF-SAU-OBJETIVO-004)'],
       ['concluidos', 'Concluídos'],
+      ['arquivado', 'Objetivo arquivado: aviso (SAU-P-51)'],
       ['arquivados', 'Arquivados'],
       ['excluir', 'Excluir com outros registros: confirmação reforçada (RF-SAU-OBJETIVO-006)'],
       ['excluirSimples', 'Excluir só com o registro de partida: confirmação simples'],
@@ -363,7 +364,7 @@ class Component extends DCLogic {
       .map(([label, href, id]) => ({ label, href, pressed: String(id === SECTION) }));
     const sessionStates = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
     const session = sessionStates.indexOf(state) >= 0;
-    const listStates = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo', 'lista', 'criado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente', 'outroAdulto', 'dependenteProprio'];
+    const listStates = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo', 'lista', 'criado', 'arquivado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente', 'outroAdulto', 'dependenteProprio'];
     const isList = listStates.indexOf(state) >= 0;
     const tab = state === 'concluidos' ? 'done' : (state === 'arquivados' ? 'arch' : 'active');
     const statuses = [['Ativos', 'active', 'lista'], ['Concluídos', 'done', 'concluidos'], ['Arquivados', 'arch', 'arquivados']]
@@ -371,7 +372,7 @@ class Component extends DCLogic {
     const create = ['criarTipo', 'criarMedida', 'criarValores'].indexOf(state) >= 0;
     const steps = { criarTipo: 'Passo 1 de 3 · Tipo', criarMedida: 'Passo 2 de 3 · Medida', criarValores: 'Passo 3 de 3 · Valores' };
     const docks = {
-      lista: ['Novo objetivo', self('criarTipo')], vazio: ['Criar o primeiro objetivo', self('criarTipo')], criado: ['Novo objetivo', self('criarTipo')],
+      lista: ['Novo objetivo', self('criarTipo')], vazio: ['Criar o primeiro objetivo', self('criarTipo')], criado: ['Novo objetivo', self('criarTipo')], arquivado: ['Novo objetivo', self('criarTipo')],
       criarTipo: ['Continuar', self('criarMedida')], criarMedida: ['Continuar', self('criarValores')], criarValores: ['Criar objetivo', self('criado')],
       editar: ['Salvar', self('lista')], concluidos: ['Novo objetivo', self('criarTipo')], arquivados: ['Novo objetivo', self('criarTipo')],
       dependente: ['Novo objetivo para o Theo', self('avisoDependente')],
@@ -387,13 +388,13 @@ class Component extends DCLogic {
       ...common, railTabs, members, showMembers: members.length > 1, sections, statuses,
       tbc: 'SAU-P-06 (tipos), SAU-P-10 (concluir), SAU-P-11 (dependentes), SAU-P-12 (excluir); TRE-04 (decisão de 2026-12-15)',
       overline: other ? 'Saúde · Guilherme' : (who === 'theo' && !ownDependent ? 'Saúde · Theo' : 'Saúde'), title: titles[state] || 'Objetivos',
-      backHref: create || state === 'editar' ? self('lista') : '', moreHref: '',
+      backHref: state === 'criarValores' ? self('criarMedida') : state === 'criarMedida' ? self('criarTipo') : create || state === 'editar' ? self('lista') : '', moreHref: '',
       showStatus: isList && who === 'me', isActive: isList && who === 'me' && tab === 'active', isDone: tab === 'done', isArchived: tab === 'arch',
       isTheo: who === 'theo', isGuardian: who === 'theo' && !ownDependent, isEmpty: state === 'vazio',
       isCreate: create, createStep: steps[state] || '', isCreateType: state === 'criarTipo', isCreateMeasure: state === 'criarMedida', isCreateValues: state === 'criarValores',
       isEdit: state === 'editar', isActions: state === 'acoes', isReached: state === 'alvoAtingido', isDelete: state === 'excluir', isDeleteSimple: state === 'excluirSimples',
       isDependentWarning: state === 'avisoDependente',
-      snack: state === 'criado' ? 'Objetivo criado: Reduzir a cintura para 86 cm.' : '',
+      snack: ({ criado: 'Objetivo criado: Reduzir a cintura para 86 cm.', arquivado: 'Objetivo arquivado.' })[state] || '',
       dockLabel: d[0], dockHref: d[1],
       showTabs: isList || state === 'vazio',
       hasSession: session,
