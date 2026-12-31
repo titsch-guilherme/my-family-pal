@@ -625,6 +625,7 @@ internal fun GoalDialogs(dialog: GoalDialog?, s: HealthSnapshot, vm: HealthViewM
                     dismiss = if (active) stringResource(R.string.goals_archive) else stringResource(R.string.common_cancel),
                     onConfirm = vm::confirmDelete,
                     onDismiss = { if (active) vm.archive(goal.id) else vm.dismissDialog() },
+                    onBack = vm::dismissDialog,
                     danger = true,
                     busy = busy,
                     confirmEnabled = dialog.understood,
