@@ -4275,7 +4275,8 @@
       "cenario": "C07",
       "titulo": "Alimento que não combina com a dieta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-DIARIO-004",
@@ -4599,7 +4600,8 @@
       "cenario": "C08",
       "titulo": "Prato que saiu do catálogo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "21-receita-em-uso"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -5797,6 +5799,111 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "27-ingredientes-no-diario"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C01",
+      "titulo": "Mudar só as calorias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C01",
+      "titulo": "Mudar só as calorias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C01",
+      "titulo": "Mudar só as calorias",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C02",
+      "titulo": "Mudar só um macro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C02",
+      "titulo": "Mudar só um macro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C02",
+      "titulo": "Mudar só um macro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C03",
+      "titulo": "Preencher ou apagar um macro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C03",
+      "titulo": "Preencher ou apagar um macro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C03",
+      "titulo": "Preencher ou apagar um macro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C04",
+      "titulo": "Mudar a descrição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C04",
+      "titulo": "Mudar a descrição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C04",
+      "titulo": "Mudar a descrição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C06",
+      "titulo": "Valor fora do limite ao alterar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C06",
+      "titulo": "Valor fora do limite ao alterar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-020",
+      "cenario": "C06",
+      "titulo": "Valor fora do limite ao alterar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",

@@ -72,6 +72,7 @@ export interface Harness {
   readonly state: FakeTasksState;
   readonly calls: { [K in keyof TasksGateway]: ReturnType<typeof vi.fn> };
   readonly location: () => string;
+  readonly queryClient: ReturnType<typeof createWebRuntime>['queryClient'];
 }
 
 export interface HarnessOptions {
@@ -109,7 +110,7 @@ export async function renderTasks(path = '/tasks', options: HarnessOptions = {})
       </SnackbarProvider>
     </WebRuntimeProvider>,
   );
-  return { state, calls, location: () => current };
+  return { state, calls, location: () => current, queryClient: runtime.queryClient };
 }
 
 export const group = (name: string) => screen.findByRole('region', { name: `Tarefas de ${name}` });

@@ -1,5 +1,5 @@
 {
-  "$comment": "CQRS services started by the full profile. Ports are the base ports (before MFP_LOCAL_PORT_OFFSET). Tables mirror ADR-0020 (PK/SK; the write table has Streams for the outbox). Subscriptions: event type -> consumer queue, as EventBridge rules do in AWS (ADR-0019).",
+  "$comment": "CQRS services started by the full profile. Ports are the base ports (before MFP_LOCAL_PORT_OFFSET). Tables mirror ADR-0020 (PK/SK; the write table has Streams for the outbox). Subscriptions: event type -> consumer queue, as EventBridge rules do in AWS (ADR-0019). Workers: functions of the command side with their own queue, also called every `everySeconds` as the AWS schedule does; `queueVariable` and `keyVariable` name the variables with the queue and the local key, and `keyOf` names a key that two services share.",
   "services": [
     {
       "name": "servico-identidade-familia",
@@ -36,7 +36,18 @@
       "queryPort": 4141,
       "subscriptions": [
         { "eventTypePrefix": "mfp.planner.", "consumer": "servico-tarefas-e-calendario" },
-        { "eventTypePrefix": "mfp.family.", "consumer": "servico-tarefas-e-calendario" }
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-tarefas-e-calendario" },
+        { "eventTypePrefix": "mfp.planner.ExternalCalendar", "consumer": "servico-tarefas-e-calendario-calendar-sync" },
+        { "eventTypePrefix": "mfp.planner.CalendarAccountDisconnected.", "consumer": "servico-tarefas-e-calendario-calendar-sync" },
+        { "eventTypePrefix": "mfp.family.Member", "consumer": "servico-tarefas-e-calendario-calendar-sync" },
+        { "eventTypePrefix": "mfp.family.FamilyDeleted.", "consumer": "servico-tarefas-e-calendario-calendar-sync" },
+        { "eventTypePrefix": "mfp.planner.Task", "consumer": "servico-tarefas-e-calendario-reminders" },
+        { "eventTypePrefix": "mfp.planner.CalendarEvent", "consumer": "servico-tarefas-e-calendario-reminders" },
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-tarefas-e-calendario-reminders" }
+      ],
+      "workers": [
+        { "consumer": "servico-tarefas-e-calendario-calendar-sync", "entry": "src/main/calendar-sync-local.ts", "everySeconds": 60, "queueVariable": "CALENDAR_SYNC_QUEUE_URL", "keyVariable": "CALENDAR_LOCAL_KEY" },
+        { "consumer": "servico-tarefas-e-calendario-reminders", "entry": "src/main/reminders-local.ts", "everySeconds": 60, "queueVariable": "REMINDER_QUEUE_URL", "keyVariable": "REMINDER_LOCAL_KEY", "keyOf": "reminders" }
       ]
     }
   ]

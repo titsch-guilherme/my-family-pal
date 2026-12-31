@@ -98,11 +98,13 @@ export interface FamilyRecordsOptions {
   readonly directoryTable: string;
   /** Kinds that are only of the inner workings of the service. */
   readonly ignore: ReadonlyArray<string>;
+  /** Kinds with data of someone else that `aboutMember` cannot tell apart: what this member may have of a record. */
+  readonly only?: Readonly<Record<string, (record: Readonly<Record<string, unknown>>, memberId: string) => Readonly<Record<string, unknown>> | undefined>>;
 }
 
 /** Everything a service with one partition per family keeps about the member that represents the account. */
 export const familyRecords =
-  ({ recordTable, directoryTable, ignore }: FamilyRecordsOptions, client: DocumentClientLike = DynamoDBDocumentClient.from(new DynamoDBClient({}))): CollectPersonData =>
+  ({ recordTable, directoryTable, ignore, only = {} }: FamilyRecordsOptions, client: DocumentClientLike = DynamoDBDocumentClient.from(new DynamoDBClient({}))): CollectPersonData =>
   async ({ userId, familyId }) => {
     if (!familyId) return null;
     const PK = `FAMILY#${familyId}`;
@@ -123,7 +125,9 @@ export const familyRecords =
       for (const { PK: _pk, SK, ...item } of page.Items ?? []) {
         const kind = SK.split('#', 1)[0] ?? SK;
         if (kind === 'EVENT' || ignore.includes(kind)) continue;
-        const own = aboutMember(item.data ?? item, memberId, others);
+        const record = item.data ?? item;
+        const allowed = only[kind] ? only[kind](record, memberId) : record;
+        const own = allowed && aboutMember(allowed, memberId, others);
         if (own) (found[kind.toLowerCase()] ??= []).push(own);
       }
       start = page.LastEvaluatedKey;

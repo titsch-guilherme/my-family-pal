@@ -1020,7 +1020,8 @@
     "TEXTO:opsAudit.opUpdateMenuMeal": "73c06ab79bcb634e",
     "TEXTO:opsAudit.opUpdateRecipe": "b0f93599be1ee5e5",
     "TEXTO:opsAudit.opUpdateWorkout": "e76a8e4c61d37e34",
-    "TEXTO:opsCatalog.duplicateBarcode": "9a39d63051342ae2"
+    "TEXTO:opsCatalog.duplicateBarcode": "9a39d63051342ae2",
+    "TEXTO:opsTimeline.eventWeeklyMenuDiscarded": "cc321c1beb2a5414"
   },
   "mudancas": [
     {
@@ -7007,6 +7008,15 @@
       "sha": "17a748f14",
       "de": "1ba0fe2ef9cb9f11",
       "para": "7e41d9e8e03bdb9d"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWeeklyMenuDiscarded",
+      "classe": "mecanica",
+      "ref": "DIV-2363",
+      "em": "2026-12-31T16:07:30",
+      "sha": "93373951d0",
+      "de": "",
+      "para": "cc321c1beb2a5414"
     }
   ]
 }

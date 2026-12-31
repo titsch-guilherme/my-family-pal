@@ -4,7 +4,7 @@ status: gerado
 rf: RF-TAR-LEMBRETE-003
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes]
 afeta: [servico-tarefas-e-calendario, servico-notificacoes, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # RF-TAR-LEMBRETE-003 — Lembrar de um evento
@@ -17,7 +17,7 @@ Requisito: [RF-TAR-LEMBRETE-003](../../../../01-requisitos-funcionais/08-tarefas
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-tarefas-e-calendario` | [servico-tarefas-e-calendario.md](servico-tarefas-e-calendario.md) | a fazer | pronta |
+| `servico-tarefas-e-calendario` | [servico-tarefas-e-calendario.md](servico-tarefas-e-calendario.md) | em implementação | pronta |
 | `servico-notificacoes` | [servico-notificacoes.md](servico-notificacoes.md) | a fazer | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |

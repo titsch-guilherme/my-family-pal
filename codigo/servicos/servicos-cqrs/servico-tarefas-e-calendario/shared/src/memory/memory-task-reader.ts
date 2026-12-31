@@ -1,5 +1,6 @@
 import { parseKey } from '../keys.ts';
-import type { AnyDoc, DocKind, DocMap, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
+import { copySks, eventRanges } from '../layout.ts';
+import type { AnyDoc, CalendarConnection, CalendarEvent, DocKind, DocMap, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
 import { shownOn } from '../occurrences.ts';
 import type { StatementPage, TaskReader } from '../window.ts';
 
@@ -60,5 +61,14 @@ export class MemoryTaskReader implements TaskReader {
 
   requests(familyId: string, declinedSince: string): Promise<RewardRequest[]> {
     return Promise.resolve(this.#all(familyId, 'REQUEST').filter((r) => r.status === 'waiting' || (r.status === 'declined' && (r.decidedAt ?? '') >= declinedSince)));
+  }
+
+  events(familyId: string, from: string, to: string): Promise<CalendarEvent[]> {
+    const ranges = eventRanges(from, to);
+    return Promise.resolve(this.#all(familyId, 'CALEVENT').filter((e) => copySks(e).some((sk) => ranges.some(([low, high]) => sk >= low && sk <= high))));
+  }
+
+  connections(familyId: string): Promise<CalendarConnection[]> {
+    return Promise.resolve(this.#all(familyId, 'CONNECTION').filter((c) => !c.deleted));
   }
 }

@@ -4,7 +4,7 @@ import { FakeDynamo } from '../../shared/tests/fake-dynamo.ts';
 import { createProjectorHandler } from '../src/adapters/inbound/sqs/projector-handler.ts';
 import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
 import { DirectoryConflictError } from '../src/ports/read-model.ts';
-import { chore, DIRECTORY, done, event, FAMILY, setup, WED } from './helpers.ts';
+import { chore, connection, DIRECTORY, done, event, FAMILY, setup, WED } from './helpers.ts';
 
 const key = 'S1~2026-12-21~guilherme';
 const completed = event('mfp.planner.TaskOccurrenceCompleted.v1', { occurrenceKey: key }, { aggregateid: 'S1' });
@@ -24,7 +24,15 @@ describe('projector (SQS -> read table)', () => {
     expect(await t.read.get(FAMILY, 'TASK', 'S1')).toMatchObject({ version: 2, finished: true, title: 'S1' });
     expect((await t.board('guilherme')).body.days[0]?.members[0]?.progress).toEqual({ done: 1, total: 1 });
     expect(await t.container.project(event('mfp.health.GoalCreated.v1', {}))).toBe('ignored');
-    expect(await t.container.project(event('mfp.planner.EventCreated.v1', { eventId: 'E1' }))).toBe('ignored');
+    expect(await t.container.project(event('mfp.planner.SomethingNew.v1', {}))).toBe('ignored');
+  });
+
+  it('[RF-TAR-AGENDA-006] a connection that ended leaves the account and its calendars out of the read table', async () => {
+    const t = await setup();
+    const ended = event('mfp.planner.CalendarAccountDisconnected.v1', { connectionId: 'G1', reason: 'requested' }, { aggregateid: 'G1' });
+    t.source.put(connection('G1', [{ name: 'Terapia' }], { provider: 'google', accountLabel: 'outra.conta@example.com', version: 2, deleted: true }));
+    await t.container.project(ended);
+    expect(await t.read.get(FAMILY, 'CONNECTION', 'G1')).toMatchObject({ deleted: true, accountLabel: null, calendars: [] });
   });
 
   it('keeps the members from the identity events, in the order they joined', async () => {
