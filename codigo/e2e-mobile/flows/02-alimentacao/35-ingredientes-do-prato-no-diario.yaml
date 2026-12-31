@@ -577,6 +577,13 @@ onFlowComplete:
     direction: UP
 - copyTextFrom: "(.*, )?Do cardápio · .* kcal"
 - evalScript: ${output.kcalAntes = Number(maestro.copiedText.replace(/.* · /, '').replace(/\D/g, ''))}
+# No iPhone a linha é uma caixa de marcar, e a leitura traz o valor dela, não o texto: "Restam" muda na mesma medida.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom: "Restam .* kcal"
+      - evalScript: ${output.kcalAntes = -Number(maestro.copiedText.replace(/\D/g, ''))}
 - runFlow:
     file: ../../subflows/centralizar-no-iphone.yaml
     env:
@@ -594,6 +601,12 @@ onFlowComplete:
     direction: UP
 - copyTextFrom: "(.*, )?Do cardápio · .* kcal"
 - evalScript: ${output.kcalDepois = Number(maestro.copiedText.replace(/.* · /, '').replace(/\D/g, ''))}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom: "Restam .* kcal"
+      - evalScript: ${output.kcalDepois = -Number(maestro.copiedText.replace(/\D/g, ''))}
 - assertTrue: ${Math.abs(output.kcalAntes - output.kcalDepois - (output.noCardapio - 20) * 1.3) <= 2}
 - scrollUntilVisible:
     element: "Outros ingredientes(, .*)?"
