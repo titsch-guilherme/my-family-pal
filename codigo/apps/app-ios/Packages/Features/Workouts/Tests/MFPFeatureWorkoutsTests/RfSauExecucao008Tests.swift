@@ -128,7 +128,7 @@ import Testing
         s.exercises[0].sets[0].done = false
         check(s, sets: count - 1)
         // More sets done than the workout has go to it.
-        s = try await w.start("w-pull1")
+        s = try await World().start("w-pull1")
         SessionRules.addSet(&s, exercise: 0)
         for i in s.exercises[0].sets.indices { s.exercises[0].sets[i].done = true }
         s.exercises[0].skipped = true
