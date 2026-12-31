@@ -4,8 +4,8 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, parsePath, useNavigate } from 'react-router';
 import { forgetDependentNotices } from '../src/adapters/inbound/ui/dependent-notice.tsx';
 import { forgetFormDrafts } from '../src/adapters/inbound/ui/form-draft.ts';
 import { createFakeHealthGateway, createFakeState, MARINA, type FakeState, type FakeVariant } from '../src/adapters/outbound/fake-health-gateway.ts';
@@ -17,10 +17,14 @@ import { click, type } from './steps.ts';
 // The scenarios are written against the pt-BR texts.
 document.documentElement.lang = 'pt-BR';
 
+let visits = 0;
+
 export interface Harness {
   readonly state: FakeState;
   readonly gateway: HealthGateway;
   readonly queryClient: ReturnType<typeof createWebRuntime>['queryClient'];
+  /** The back of the browser. */
+  readonly back: () => void;
 }
 
 export async function renderGoals(
@@ -40,11 +44,19 @@ export async function renderGoals(
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
   await runtime.session.initialize();
   if (options.cached) runtime.queryClient.setQueryData(['health-goals', 'household'], options.cached.household, { updatedAt: Date.now() - 1 });
+  let back = () => {};
+  const Browser = () => {
+    const navigate = useNavigate();
+    back = () => void navigate(-1);
+    return null;
+  };
   render(
     <WebRuntimeProvider runtime={runtime}>
       <GoalsDependenciesProvider gateway={gateway} protoStates={options.protoStates ?? true}>
         <SnackbarProvider>
-          <MemoryRouter initialEntries={[path]}>
+          {/* An entry of its own, as each visit has in the browser. */}
+          <MemoryRouter initialEntries={[{ ...parsePath(path), key: `visit-${visits++}` }]}>
+            <Browser />
             <Routes>
               <Route path="*" element={<StandaloneModuleRoutes module={goalsModule} />} />
             </Routes>
@@ -53,7 +65,7 @@ export async function renderGoals(
       </GoalsDependenciesProvider>
     </WebRuntimeProvider>,
   );
-  return { state, gateway, queryClient: runtime.queryClient };
+  return { state, gateway, queryClient: runtime.queryClient, back: () => act(() => back()) };
 }
 
 export const button = (name: string | RegExp) => screen.findByRole('button', { name });

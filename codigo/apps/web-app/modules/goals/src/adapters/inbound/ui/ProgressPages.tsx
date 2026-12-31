@@ -28,7 +28,7 @@ import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfold
 import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { useFormsOver } from './form-draft.ts';
 import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, subjectName, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
-import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
+import { DeleteGoalDialog, GoalActionsSheet, statusNotice } from './GoalsPage.tsx';
 import { useAssessments, useCommand, useDeleteGoal, useGoal, useHistory, useHousehold, useMeasuresOverview, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
 
@@ -401,6 +401,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
     } catch {
       return notSaved();
     }
+    snackbar({ text: statusNotice(next) });
     navigate(`${routes.goals.root()}?${new URLSearchParams({ ...(member.memberId !== household.viewerMemberId ? { member: member.memberId } : {}), ...(next === 'active' ? {} : { status: next }) }).toString()}`);
   };
 
@@ -521,6 +522,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
           } catch {
             return notSaved();
           }
+          snackbar({ text: t.goals.deletedNotice });
           navigate(props.back);
         }}
       />
