@@ -11,12 +11,13 @@ import UIKit
     private func scroll(_ size: CGSize, _ type: DynamicTypeSize, keyboard: CGFloat = 0, body: String, field: Bool = false) throws -> (frame: CGRect, content: CGFloat) {
         let window = UIWindow(frame: CGRect(origin: .zero, size: size))
         let dialog = MfpDialog("Atenção a 3 itens", actions: [MfpDialogAction("Cancelar") {}, MfpDialogAction("Registrar", variant: .primary) {}]) {
-            MfpDialogBody(body)
+            // `MfpDialogBody` follows the size set on the device, which a test cannot change; `MfpConsequences`, the one set here.
+            MfpConsequences([body])
             if field { TextField("Nome", text: .constant("Família")).frame(minHeight: 48) }
         }
-        let host = UIHostingController(rootView: dialog.dynamicTypeSize(type))
-        // The system takes the keyboard from the safe area.
-        host.additionalSafeAreaInsets.bottom = keyboard
+        // The space the keyboard takes, without the margins of the device the tests run on (its notch, also on its side).
+        let host = UIHostingController(rootView: dialog.padding(.bottom, keyboard).dynamicTypeSize(type))
+        host.safeAreaRegions = []
         window.rootViewController = host
         window.isHidden = false
         window.layoutIfNeeded()
@@ -33,7 +34,9 @@ import UIKit
     func long(_ size: CGSize) throws {
         let s = try scroll(size, .accessibility3, body: long)
         #expect(s.content > s.frame.height)
-        #expect(s.frame.minY >= MfpSpace.s6 && s.frame.maxY + under <= size.height)
+        // The card is in the middle of the screen: as far from the top as from the bottom.
+        let bottom = size.height - (s.frame.minY - MfpSpace.s6)
+        #expect(s.frame.minY >= MfpSpace.s4 + MfpSpace.s6 - 0.5 && s.frame.maxY + under <= bottom + 0.5)
         // Something of the text shows.
         #expect(s.frame.height >= 60)
     }

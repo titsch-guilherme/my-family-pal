@@ -369,8 +369,9 @@ public struct MfpDialog<Content: View>: View {
     let content: Content
     @Environment(\.colorScheme) private var scheme
 
+    /// `content` has no default: with one, a block after the call would be `onDismiss`, and the dialog would show no content.
     public init(_ title: String, danger: Bool = false, actions: [MfpDialogAction], onDismiss: (() -> Void)? = nil,
-                @ViewBuilder content: () -> Content = { EmptyView() }) {
+                @ViewBuilder content: () -> Content) {
         self.title = title; self.danger = danger; self.actions = actions; self.onDismiss = onDismiss; self.content = content()
     }
 

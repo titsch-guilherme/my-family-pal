@@ -195,17 +195,20 @@ struct ProfileView: View {
                 MfpDialogAction(A.profileSignOut, variant: .primary) { signingOut = false; Task { await model.signOut() } },
             ], onDismiss: { signingOut = false }) { MfpDialogBody(A.profileSignOutBody) }
         }
-        .mfpDialog(isPresented: $deleting) {
-            MfpDialog(A.profileDeleteTitle, danger: true, actions: [
-                MfpDialogAction(A.commonCancel) { deleting = false },
-                MfpDialogAction(A.profileDeleteConfirm, variant: .danger) { deleting = false; Task { await model.deleteAccount() } },
-            ]) { MfpConsequences([A.profileDeleteItem1, A.profileDeleteItem2, A.profileDeleteItem3]) }
-        }
+        .mfpDialog(isPresented: $deleting) { deletion }
         .mfpDialog(isPresented: $model.needsReauth) {
             MfpDialog(A.profileReauthTitle, actions: [
                 MfpDialogAction(A.commonCancel) { model.needsReauth = false },
                 MfpDialogAction(A.profileReauthConfirm, variant: .primary) { Task { await model.reauthenticate() } },
             ], onDismiss: { model.needsReauth = false }) { MfpDialogBody(A.profileReauthBody) }
         }
+    }
+
+    /// The reinforced confirmation of "Excluir conta": what is lost, before the button that deletes.
+    var deletion: some View {
+        MfpDialog(A.profileDeleteTitle, danger: true, actions: [
+            MfpDialogAction(A.commonCancel) { deleting = false },
+            MfpDialogAction(A.profileDeleteConfirm, variant: .danger) { deleting = false; Task { await model.deleteAccount() } },
+        ]) { MfpConsequences([A.profileDeleteItem1, A.profileDeleteItem2, A.profileDeleteItem3]) }
     }
 }
