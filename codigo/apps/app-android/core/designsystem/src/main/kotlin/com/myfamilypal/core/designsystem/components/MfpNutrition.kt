@@ -1006,9 +1006,9 @@ internal fun MfpTabsWhenCut(label: String, options: List<String>, selected: Int,
     }
 }
 
-/** 22 dp avatar inside a member chip (`.mfp-nutri-members .mfp-avatar`), in the tone of [MfpAvatar]. */
+/** 22 dp avatar inside a member chip (`.mfp-nutri-members .mfp-avatar`), in the tone of [MfpAvatar]; 20 dp under the Composer. */
 @Composable
-fun MfpMiniAvatar(name: String, tone: Int) {
+fun MfpMiniAvatar(name: String, tone: Int, size: Dp = 22.dp, initialSize: Float = 11f) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
         2 -> c.avatar2Bg to c.avatar2Fg
@@ -1016,9 +1016,9 @@ fun MfpMiniAvatar(name: String, tone: Int) {
         4 -> c.avatar4Bg to c.avatar4Fg
         else -> c.avatar1Bg to c.avatar1Fg
     }
-    Box(Modifier.size(22.dp).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-        val size = mfpInitialSize(11f, 22.dp)
-        Text(avatarInitial(name), color = fg, modifier = Modifier.wrapContentSize(unbounded = true), style = sans(11f, 1f, FontWeight.Bold).copy(fontSize = size, lineHeight = size))
+    Box(Modifier.size(size).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        val letter = mfpInitialSize(initialSize, size)
+        Text(avatarInitial(name), color = fg, modifier = Modifier.wrapContentSize(unbounded = true), style = sans(initialSize, 1f, FontWeight.Bold).copy(fontSize = letter, lineHeight = letter))
     }
 }
 

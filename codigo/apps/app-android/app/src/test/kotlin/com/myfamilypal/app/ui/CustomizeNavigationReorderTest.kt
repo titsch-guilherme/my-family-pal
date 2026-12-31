@@ -72,7 +72,7 @@ class CustomizeNavigationReorderTest {
     }
 
     @Test
-    fun `(RF-APP-NAV-010) C01 Reordenar os destinos - the same drag goes from the bar into Mais`() {
+    fun `(RF-APP-NAV-010) C01 Reordenar os destinos - the same drag goes from one end of the list to the other`() {
         open()
         val before = rows()
         drag(before[0], 100 * before.size)
