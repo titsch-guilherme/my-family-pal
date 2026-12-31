@@ -1,4 +1,4 @@
-// Domain events of the tasks. `data` follows `codigo/contratos/planner/events/<Name>.v1.json`: ids, dates and types only,
+// Domain events of the tasks and of the calendar. `data` follows `codigo/contratos/planner/events/<Name>.v1.json`: ids, dates and types only,
 // never a title or a description (RNF-PRIV-019). The CloudEvent envelope is built by the outbox.
 import type { StarKind, TaskType } from '@mfp/servico-tarefas-e-calendario-shared';
 
@@ -20,6 +20,9 @@ export interface EventDataMap {
   readonly RewardRequested: { readonly requestId: string; readonly rewardId: string; readonly memberId: string };
   readonly RewardRedeemed: { readonly rewardId: string; readonly memberId: string; readonly cost: number };
   readonly RewardRequestDeclined: { readonly requestId: string; readonly memberId: string };
+  readonly CalendarEventCreated: { readonly eventId: string; readonly memberIds: ReadonlyArray<string> };
+  readonly CalendarEventUpdated: { readonly eventId: string; readonly scope: 'this' | 'thisAndFollowing' | 'all' };
+  readonly CalendarEventDeleted: { readonly eventId: string; readonly scope: 'this' | 'thisAndFollowing' | 'all' };
   readonly TaskDayCompleted: { readonly memberId: string; readonly date: string };
 }
 

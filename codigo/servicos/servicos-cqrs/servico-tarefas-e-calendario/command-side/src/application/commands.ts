@@ -1,6 +1,7 @@
 import { actingMember, assertToday, loadWindow, occurrencesOf, parseKey, type AnyDoc, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
+import * as calendar from '../domain/calendar.ts';
 import * as changes from '../domain/changes.ts';
 import * as marks from '../domain/marks.ts';
 import * as rewards from '../domain/rewards.ts';
@@ -184,7 +185,36 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     );
   };
 
+  /** A change to a calendar event: everything about it is in its own document. */
+  const onEvent = (env: CommandEnvelope, { familyId, eventId }: Fam & { readonly eventId: string }, apply: (work: Work) => object | undefined) =>
+    run(
+      deps,
+      env,
+      familyId,
+      async () => {
+        const event = await repo.get(familyId, 'CALEVENT', eventId);
+        return { docs: event ? [event] : [], read: undefined };
+      },
+      (work) => {
+        const result = apply(work);
+        return { aggregateId: eventId, ...(result ? { result } : {}) };
+      },
+    );
+
   return {
+    createEvent: (env: CommandEnvelope, body: Fam & calendar.CreateEventInput) =>
+      run(
+        deps,
+        env,
+        body.familyId,
+        async () => ({ docs: [], read: undefined }),
+        (work) => {
+          const eventId = calendar.createEvent(work, body);
+          return { aggregateId: eventId, result: { eventId } };
+        },
+      ),
+    updateEvent: (env: CommandEnvelope, body: Fam & calendar.UpdateEventInput) => onEvent(env, body, (work) => calendar.updateEvent(work, body)),
+    deleteEvent: (env: CommandEnvelope, body: Fam & calendar.DeleteEventInput) => onEvent(env, body, (work) => void calendar.deleteEvent(work, body)),
     updateTask: (env: CommandEnvelope, body: OnSeries & changes.UpdateInput) => onSeries(env, body, (work, window, active) => changes.updateTask(work, window, body, active)),
     deleteTask: (env: CommandEnvelope, body: OnSeries & changes.DeleteInput) => onSeries(env, body, (work, window) => void changes.deleteTask(work, window, body)),
     createRoutine: (env: CommandEnvelope, body: Fam & tasks.RoutineInput) => createTask(env, body, (work, active) => tasks.createRoutine(work, active, body)),

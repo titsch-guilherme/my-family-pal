@@ -3,8 +3,10 @@ import AdjustStars from '@mfp/contracts/planner/commands/AdjustStars.v1.json' wi
 import ClaimTaskOccurrence from '@mfp/contracts/planner/commands/ClaimTaskOccurrence.v1.json' with { type: 'json' };
 import CompleteTaskOccurrence from '@mfp/contracts/planner/commands/CompleteTaskOccurrence.v1.json' with { type: 'json' };
 import CreateChore from '@mfp/contracts/planner/commands/CreateChore.v1.json' with { type: 'json' };
+import CreateEvent from '@mfp/contracts/planner/commands/CreateEvent.v1.json' with { type: 'json' };
 import CreateRoutine from '@mfp/contracts/planner/commands/CreateRoutine.v1.json' with { type: 'json' };
 import DecideRewardRequest from '@mfp/contracts/planner/commands/DecideRewardRequest.v1.json' with { type: 'json' };
+import DeleteEvent from '@mfp/contracts/planner/commands/DeleteEvent.v1.json' with { type: 'json' };
 import DeleteReward from '@mfp/contracts/planner/commands/DeleteReward.v1.json' with { type: 'json' };
 import DeleteTask from '@mfp/contracts/planner/commands/DeleteTask.v1.json' with { type: 'json' };
 import DeleteTaskTemplate from '@mfp/contracts/planner/commands/DeleteTaskTemplate.v1.json' with { type: 'json' };
@@ -14,6 +16,7 @@ import SaveReward from '@mfp/contracts/planner/commands/SaveReward.v1.json' with
 import SaveTaskTemplate from '@mfp/contracts/planner/commands/SaveTaskTemplate.v1.json' with { type: 'json' };
 import SkipTaskOccurrence from '@mfp/contracts/planner/commands/SkipTaskOccurrence.v1.json' with { type: 'json' };
 import UnskipTaskOccurrence from '@mfp/contracts/planner/commands/UnskipTaskOccurrence.v1.json' with { type: 'json' };
+import UpdateEvent from '@mfp/contracts/planner/commands/UpdateEvent.v1.json' with { type: 'json' };
 import UpdateTask from '@mfp/contracts/planner/commands/UpdateTask.v1.json' with { type: 'json' };
 import UpdateTaskTemplate from '@mfp/contracts/planner/commands/UpdateTaskTemplate.v1.json' with { type: 'json' };
 import { registerCommand, type CommandOutput, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
@@ -52,6 +55,9 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['CreateChore', CreateChore, handlers.createChore],
     ['UpdateTask', UpdateTask, handlers.updateTask],
     ['DeleteTask', DeleteTask, handlers.deleteTask],
+    ['CreateEvent', CreateEvent, handlers.createEvent],
+    ['UpdateEvent', UpdateEvent, handlers.updateEvent],
+    ['DeleteEvent', DeleteEvent, handlers.deleteEvent],
     ['SaveTaskTemplate', SaveTaskTemplate, handlers.saveTaskTemplate],
     ['UpdateTaskTemplate', UpdateTaskTemplate, handlers.updateTaskTemplate],
     ['DeleteTaskTemplate', DeleteTaskTemplate, handlers.deleteTaskTemplate],

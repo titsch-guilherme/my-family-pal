@@ -21,6 +21,7 @@ import {
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
+import { entriesOf, eventOf, searchEvents, type CalendarEntries, type EventDetails, type FoundEntries } from './calendar.ts';
 import { habitOf, type HabitProgress } from './habits.ts';
 import type { Clock, ReadModelRepository } from '../ports/read-model.ts';
 import { assertCaughtUp } from './read-your-writes.ts';
@@ -78,6 +79,23 @@ export interface HabitParams {
   readonly memberId: string;
   readonly month: string;
   readonly today: string;
+  readonly versions?: string;
+}
+
+export interface CalendarParams {
+  readonly familyId: string;
+  readonly from: string;
+  readonly to: string;
+  readonly today: string;
+  readonly includeChores?: boolean;
+  readonly versions?: string;
+}
+
+export interface EventParams {
+  readonly familyId: string;
+  readonly eventId: string;
+  readonly occurrenceDate?: string;
+  readonly minVersion?: number;
   readonly versions?: string;
 }
 
@@ -177,6 +195,27 @@ export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
       const { member } = await authorize(actor, familyId);
       await assertCaughtUp(read, familyId, versions);
       return listRewards(read, familyId, member, clock.now());
+    },
+
+    /** RF-TAR-CALENDARIO-001, -006, -007. */
+    listCalendarEntries: async ({ actor }: Caller, { familyId, versions, ...period }: CalendarParams): Promise<CalendarEntries> => {
+      const { directory, member } = await authorize(actor, familyId, period.today);
+      await assertCaughtUp(read, familyId, versions);
+      return entriesOf(read, directory, member, period);
+    },
+
+    /** RF-TAR-CALENDARIO-001. */
+    getEvent: async ({ actor }: Caller, { familyId, eventId, occurrenceDate, minVersion, versions }: EventParams): Promise<EventDetails> => {
+      const { member } = await authorize(actor, familyId);
+      await assertCaughtUp(read, familyId, [minVersion ? `calevent/${eventId}:${minVersion}` : '', versions].filter(Boolean).join(','));
+      return eventOf(read, familyId, member, eventId, occurrenceDate);
+    },
+
+    /** RF-TAR-CALENDARIO-005. */
+    searchCalendar: async ({ actor }: Caller, { familyId, text, today, nextToken, versions }: SearchParams): Promise<FoundEntries> => {
+      const { directory, member } = await authorize(actor, familyId, today);
+      await assertCaughtUp(read, familyId, versions);
+      return searchEvents(read, directory.familyId, member, { text, today, nextToken });
     },
 
     /** RF-TAR-MODELO-002: the task box, the newest first. Only adults see it (RN-TAR-MODELO-004). */

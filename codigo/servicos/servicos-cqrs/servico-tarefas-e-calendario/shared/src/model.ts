@@ -216,6 +216,50 @@ export interface RewardRequest extends Doc {
   readonly decidedAt: string | null;
 }
 
+export type EventWhen =
+  | { readonly allDay: false; readonly start: string; readonly end: string | null }
+  /** Dates only, the same in every zone (DEC-1244); the last day is included. */
+  | { readonly allDay: true; readonly startDate: string; readonly endDate: string };
+
+export type EventReminder = 'atStart' | '10min' | '30min' | '1hour' | '1day' | 'dayBeforeAt9';
+
+/** A change to one occurrence only (RN-TAR-CALENDARIO-007). A field that is absent follows the event. */
+export interface EventChange {
+  readonly deleted?: true;
+  readonly title?: string;
+  readonly when?: EventWhen;
+  readonly memberIds?: ReadonlyArray<string>;
+  readonly location?: string | null;
+  readonly notes?: string | null;
+  readonly reminders?: ReadonlyArray<EventReminder>;
+  readonly timeZone?: string | null;
+}
+
+/** An event of the family calendar. `EVENT#` is the outbox, so the kind is another word. */
+export interface CalendarEvent extends Doc {
+  readonly kind: 'CALEVENT';
+  readonly title: string;
+  /** The first occurrence. */
+  readonly when: EventWhen;
+  /** Empty: the whole family (RN-TAR-CALENDARIO-006). */
+  readonly memberIds: ReadonlyArray<string>;
+  readonly location: string | null;
+  readonly notes: string | null;
+  /** "This and the next ones" ends it on the day before (`until`) and starts another event. */
+  readonly recurrence: ScheduledRecurrence | null;
+  readonly reminders: ReadonlyArray<EventReminder>;
+  /** Zone of the device that created it; a reminder at 9 o'clock needs it (PQ-1265). */
+  readonly timeZone: string | null;
+  /** Changes to one occurrence only, by its original date. */
+  readonly exceptions: Readonly<Record<string, EventChange>>;
+  /** Only the id and the version stay. */
+  readonly deleted: boolean;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
@@ -225,6 +269,7 @@ export interface DocMap {
   readonly STAR: StarEntry;
   readonly REWARD: Reward;
   readonly REQUEST: RewardRequest;
+  readonly CALEVENT: CalendarEvent;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];

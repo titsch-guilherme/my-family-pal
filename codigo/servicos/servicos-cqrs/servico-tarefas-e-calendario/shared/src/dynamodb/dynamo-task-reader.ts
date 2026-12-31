@@ -1,6 +1,6 @@
 import { BatchGetCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import { askedRange, dayRange, familyPk, mainSk } from '../layout.ts';
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
+import { askedRange, dayRange, eventRanges, familyPk, mainSk } from '../layout.ts';
+import type { AnyDoc, CalendarEvent, DocKind, DocMap, FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
 import type { StatementPage, TaskReader } from '../window.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
@@ -95,6 +95,11 @@ export class DynamoTaskReader implements TaskReader {
   requests(familyId: string, declinedSince: string): Promise<RewardRequest[]> {
     const [low, high] = askedRange(declinedSince);
     return this.#query<RewardRequest>(familyId, 'SK BETWEEN :from AND :to', { ':from': low, ':to': high });
+  }
+
+  async events(familyId: string, from: string, to: string): Promise<CalendarEvent[]> {
+    const ranges = eventRanges(from, to).map(([low, high]) => this.#query<CalendarEvent>(familyId, 'SK BETWEEN :from AND :to', { ':from': low, ':to': high }));
+    return (await Promise.all(ranges)).flat();
   }
 
   async #query<D>(familyId: string, condition: string, values: Item): Promise<D[]> {

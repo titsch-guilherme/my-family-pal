@@ -3,7 +3,7 @@
 import { DomainError, ValidationError } from '@mfp/service-kit/errors';
 
 const DAY_MS = 86_400_000;
-const WEEKDAYS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
+export const WEEKDAYS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
 export type Weekday = (typeof WEEKDAYS)[number];
 
 const startOf = (date: string): number => Date.parse(`${date}T00:00:00.000Z`);

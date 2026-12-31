@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # servico-tarefas-e-calendario
 
-Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão, a busca, a caixa de tarefas (modelos), as estrelas e as recompensas. Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
+Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão, a busca, a caixa de tarefas (modelos), as estrelas, as recompensas, os hábitos e o calendário da família (sem as agendas conectadas). Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
 
 | Pasta | Pacote | O que é |
 |---|---|---|
