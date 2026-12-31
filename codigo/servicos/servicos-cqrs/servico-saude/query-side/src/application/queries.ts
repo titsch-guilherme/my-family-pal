@@ -181,7 +181,7 @@ const handlersOf = (deps: QueryDeps) => {
     // --- exercícios -------------------------------------------------------------------------------------------
     searchExercises: async (
       { actor, locale }: Caller,
-      q: { familyId: string; memberId?: string; text?: string; muscle?: MuscleGroup; equipment?: Equipment; similarTo?: string; locale?: Locale; limit?: number; nextToken?: string },
+      q: { familyId: string; memberId?: string; text?: string; muscle?: MuscleGroup; equipment?: Equipment; curated?: boolean; similarTo?: string; locale?: Locale; limit?: number; nextToken?: string },
     ) => {
       if (q.memberId) await reader(deps, actor, q.familyId, q.memberId);
       else await membership(deps, actor, q.familyId);
@@ -194,6 +194,7 @@ const handlersOf = (deps: QueryDeps) => {
         ...(q.text ? { text: q.text } : {}),
         ...(q.muscle ? { muscle: q.muscle } : {}),
         ...(q.equipment ? { equipment: q.equipment } : {}),
+        ...(q.curated ? { curated: true } : {}),
         ...(similarTo ? { similarTo } : {}),
         lastUsed,
       }, lang, (items, text, used, locale) => searchExercises(items, text, { used, locale }), rankSwaps);
