@@ -407,6 +407,23 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Restaurar' }));
     expect(store.get('dev-user')).toBeNull();
   });
+
+  it('[RF-APP-NAV-010] C07 restaurar desfaz a ordem e os atalhos mudados na tela, também de quem nunca salvou (DIV-2672)', async () => {
+    await renderShell('/settings/navigation');
+    const list = () => screen.getAllByRole('button', { name: /^Mover .* para cima$/ }).map((b) => b.getAttribute('aria-label'));
+    const checked = () => screen.getAllByRole('checkbox').filter((c) => (c as HTMLInputElement).checked).map((c) => c.closest('label')?.textContent);
+    await screen.findByRole('button', { name: 'Restaurar padrão' });
+    const [before, shortcuts] = [list(), checked()];
+    fireEvent.click(screen.getByRole('checkbox', { name: /Receitas/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mover Assistente para cima' }));
+    expect(list()).not.toEqual(before);
+    expect(checked()).not.toEqual(shortcuts);
+    fireEvent.click(screen.getByRole('button', { name: 'Restaurar padrão' }));
+    fireEvent.click(within(screen.getByRole('alertdialog', { name: 'Restaurar a ordem padrão?' })).getByRole('button', { name: 'Restaurar' }));
+    expect(list()).toEqual(before);
+    expect(checked()).toEqual(shortcuts);
+    expect((screen.getByRole('button', { name: 'Salvar' }) as HTMLButtonElement).disabled).toBe(true);
+  });
 });
 
 describe('RF-APP-DADOS-005 Preferências sem conexão', () => {

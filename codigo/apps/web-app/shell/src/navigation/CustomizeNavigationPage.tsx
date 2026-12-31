@@ -13,6 +13,7 @@ import {
   MAX_HOME_SHORTCUTS,
   moveDestination,
   placeDestination,
+  resolveShortcuts,
   routes,
   shortcutOptions,
   toggleShortcut,
@@ -162,6 +163,9 @@ export function CustomizeNavigationPage() {
               <Button
                 onClick={() => {
                   restoreDefault();
+                  // What was changed here and not saved goes too: for who never saved, nothing else tells this screen (DIV-2672).
+                  setDraft(available);
+                  setPicked(resolveShortcuts(null, available.map((id) => icon(id)!)).map((s) => s.id));
                   setConfirming(false);
                 }}
               >
