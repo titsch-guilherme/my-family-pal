@@ -1120,15 +1120,15 @@
       "diff_img": "diff-ios-painel-andamento-compact-escuro-nativo.png",
       "ssim": 0.9758,
       "layout": 1,
-      "cor": 0.9834,
+      "cor": 0.9835,
       "conteudo": 0.7469,
       "aderencia": 0.9846,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:30:52"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:30"
     },
     {
       "arquivo": "ios-painel-andamento-compact-nativo.png",
@@ -1143,15 +1143,15 @@
       "diff_img": "diff-ios-painel-andamento-compact-nativo.png",
       "ssim": 0.975,
       "layout": 1,
-      "cor": 0.9943,
+      "cor": 0.9944,
       "conteudo": 0.7782,
       "aderencia": 0.9864,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:30:54"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:31"
     },
     {
       "arquivo": "ios-painel-andamento-expanded-escuro-nativo.png",
@@ -1166,15 +1166,15 @@
       "diff_img": "diff-ios-painel-andamento-expanded-escuro-nativo.png",
       "ssim": 0.9793,
       "layout": 1,
-      "cor": 0.9866,
+      "cor": 0.9868,
       "conteudo": 0.6038,
       "aderencia": 0.987,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:30:55"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:33"
     },
     {
       "arquivo": "ios-painel-andamento-expanded-nativo.png",
@@ -1191,13 +1191,13 @@
       "layout": 0.9999,
       "cor": 0.9889,
       "conteudo": 0.5738,
-      "aderencia": 0.9855,
+      "aderencia": 0.9856,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:30:56"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:34"
     },
     {
       "arquivo": "ios-painel-andamento-large-escuro-nativo.png",
@@ -1212,15 +1212,15 @@
       "diff_img": "diff-ios-painel-andamento-large-escuro-nativo.png",
       "ssim": 0.9789,
       "layout": 1,
-      "cor": 0.99,
-      "conteudo": 0.4573,
-      "aderencia": 0.9874,
+      "cor": 0.9901,
+      "conteudo": 0.4574,
+      "aderencia": 0.9875,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:30:58"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:35"
     },
     {
       "arquivo": "ios-painel-andamento-large-nativo.png",
@@ -1233,7 +1233,7 @@
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "prototipo_img": "proto-InicioPainel-andamento-large-light-ios.png",
       "diff_img": "diff-ios-painel-andamento-large-nativo.png",
-      "ssim": 0.9758,
+      "ssim": 0.9759,
       "layout": 0.9999,
       "cor": 0.9913,
       "conteudo": 0.4349,
@@ -1242,8 +1242,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:30:59"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:37"
     },
     {
       "arquivo": "ios-painel-andamento-medium-escuro-nativo.png",
@@ -1258,15 +1258,15 @@
       "diff_img": "diff-ios-painel-andamento-medium-escuro-nativo.png",
       "ssim": 0.9733,
       "layout": 1,
-      "cor": 0.9893,
-      "conteudo": 0.6091,
+      "cor": 0.9894,
+      "conteudo": 0.609,
       "aderencia": 0.9845,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:31:01"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:38"
     },
     {
       "arquivo": "ios-painel-andamento-medium-nativo.png",
@@ -1281,15 +1281,15 @@
       "diff_img": "diff-ios-painel-andamento-medium-nativo.png",
       "ssim": 0.9684,
       "layout": 0.9999,
-      "cor": 0.9896,
+      "cor": 0.9895,
       "conteudo": 0.5999,
       "aderencia": 0.9821,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7b9e0500b5",
-      "comparado_em": "2026-12-28T11:31:02"
+      "sha": "f8ff18c8c2",
+      "comparado_em": "2026-12-30T22:09:39"
     },
     {
       "arquivo": "ios-painel-carregando-compact-escuro-nativo.png",

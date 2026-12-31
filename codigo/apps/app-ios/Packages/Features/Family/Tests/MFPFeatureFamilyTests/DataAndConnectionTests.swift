@@ -5,6 +5,9 @@ import MFPStorage
 import Testing
 @testable import MFPFeatureFamily
 
+private let busy = FamilyError(.network)
+private let refused = FamilyError(.forbidden, "not-a-family-member")
+
 /// Data and connection on the Family screen and on the profiles (00-compartilhado, RF-APP-DADOS-001 to -004; prototype
 /// compartilhado/DadosEConexao): stored state, pull to refresh, offline and unavailable actions.
 @MainActor
@@ -148,6 +151,59 @@ struct DataWorld {
         await again.load()
         #expect(again.state.value?.member.displayName.hasPrefix("Lia") == true)
         #expect(again.offlineText(hasData: true) != nil)
+    }
+
+    // DIV-2490: what the service refused does not come back from the device.
+
+    private func open(_ d: DataWorld, _ gateway: FlakyGateway, _ id: String) async -> MemberModel {
+        let model = MemberModel(memberId: id, useCases: FamilyUseCases(gateway: gateway), flash: d.w.flash, session: d.w.session, env: d.env)
+        await model.load()
+        return model
+    }
+
+    @Test("[RF-IDF-FAMILIA-002] C03 o perfil recusado não volta do aparelho quando a leitura seguinte falha de passagem (DIV-2490)",
+          arguments: [FamilyError(.notFound, "member-not-found"), refused])
+    func refusedProfileLeavesTheDevice(refusal: FamilyError) async {
+        let d = DataWorld(), gateway = FlakyGateway(base: d.w.gateway)
+        _ = await open(d, gateway, "m-marina1")
+        let lia = await open(d, gateway, "m-lia1")
+        gateway.connection.profile = refusal
+        await lia.refresh()
+        #expect(lia.state == .failed(refusal))
+        gateway.connection.profile = busy
+        #expect(await open(d, gateway, "m-lia1").state == .failed(busy))
+        // Only the refused profile leaves: the others still open from the device.
+        #expect(await open(d, gateway, "m-marina1").state.value?.member.memberId == "m-marina1")
+    }
+
+    @Test("[RF-IDF-FAMILIA-006] C01 quem foi removido deixa de ver a família, mesmo com a leitura da conta fora do ar (DIV-2490)", arguments: [false, true])
+    func removedMemberSeesNothing(accountDown: Bool) async {
+        let d = DataWorld(), gateway = FlakyGateway(base: d.w.gateway)
+        let list = FamilyListModel(useCases: FamilyUseCases(gateway: gateway), flash: d.w.flash, env: d.env)
+        await list.load()
+        let lia = await open(d, gateway, "m-lia1")
+        // The account answers and still names the family (the projection is behind), or fails.
+        gateway.connection.failure = refused
+        if accountDown { gateway.connection.account = busy } else { gateway.connection.accountAnswers = true }
+        await list.refresh()
+        await lia.refresh()
+        #expect(list.state == .failed(refused) && lia.state == .failed(refused))
+        gateway.connection.failure = busy
+        gateway.connection.accountAnswers = false
+        let again = FamilyListModel(useCases: FamilyUseCases(gateway: gateway), flash: d.w.flash, env: d.env)
+        await again.load()
+        #expect(again.state == .failed(busy), "nothing of the family is left on the device")
+        #expect(!(await d.env.hasFamily()))
+    }
+
+    @Test("[RF-APP-DADOS-003] a recusa só dos convites não tira a família da tela (DIV-2490)")
+    func refusedInvitesKeepTheFamily() async {
+        let d = DataWorld(), gateway = FlakyGateway(base: d.w.gateway)
+        let list = FamilyListModel(useCases: FamilyUseCases(gateway: gateway), flash: d.w.flash, env: d.env)
+        await list.load()
+        gateway.connection.invites = FamilyError(.forbidden, "not-allowed")
+        await list.refresh()
+        #expect(list.state.value != nil && list.refreshFailed)
     }
 
     @Test("[RF-APP-DADOS-001] C01 o próprio perfil só abre pela conta quando ele está guardado, e nada fica depois de sair da família ou da conta (DIV-2166)")
