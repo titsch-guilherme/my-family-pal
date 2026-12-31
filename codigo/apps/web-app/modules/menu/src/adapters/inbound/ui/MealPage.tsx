@@ -13,7 +13,7 @@ import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
 import { DishSheet } from './dish-sheet.tsx';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, dishNotice, foodPortion, kcalText, mealInText, mealName, memberName, restrictionName, weekdayInText } from './format.ts';
+import { allergenName, dayLong, dietName, dishNotice, foodPortion, kcalText, mealInText, mealName, memberName, restrictionName, restrictionsOfAll, weekdayInText } from './format.ts';
 import { WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { useMemberUnits } from './menu-view.tsx';
@@ -77,7 +77,7 @@ function useRecipePick(context: MenuContext, meal: Meal, dishes: ReturnType<type
   const gateway = useMenuGateway();
   const [confirm, setConfirm] = useState<{ readonly dish: Dish; readonly reasons: string[] } | null>(null);
   const pick = async (picked: Dish) => {
-    const known = (list: ReadonlyArray<MemberRestrictions> | undefined) => context.members.every((m) => list?.some((x) => x.memberId === m.memberId));
+    const known = (list: ReadonlyArray<MemberRestrictions> | undefined) => restrictionsOfAll(context.members, list) !== null;
     // What was not read yet, or failed, is read again: a member whose restrictions are not known is not a member without any.
     const own = (restrictions.isFetching || !known(restrictions.data) ? (await restrictions.refetch({ cancelRefetch: false })).data : restrictions.data) ?? [];
     // The service already says in the list which restrictions the dish conflicts with, whoever they are of.
@@ -91,10 +91,16 @@ function useRecipePick(context: MenuContext, meal: Meal, dishes: ReturnType<type
       const [kind, id = ''] = code.split(':');
       return !!info && own.some((x) => context.members.some((m) => m.memberId === x.memberId) && (kind === 'diet' ? x.diet === id && info.notForDiets.includes(id) : x.excludedAllergens.includes(id) && info.allergens.includes(id)));
     };
-    const others = dishNotice({ warnings: r.warnings.filter((code) => !explained(code)), meals: [] }, meal, context.members, own);
+    // Without everyone's restrictions the question says what the dish has and names nobody: the names of some would leave
+    // somebody out (DIV-2582). What was read still counts, as the list may be from before a restriction.
+    const everyone = known(own);
+    const read = [...(info?.notForDiets ?? []).map((id) => `diet:${id}`), ...(info?.allergens ?? []).map((id) => `allergen:${id}`)].filter(explained);
+    const others = everyone
+      ? dishNotice({ warnings: r.warnings.filter((code) => !explained(code)), meals: [] }, meal, context.members, own)
+      : dishNotice({ warnings: [...new Set([...r.warnings, ...read])], meals: [] }, meal, context.members, []);
     const reasons = [
       ...(r.meals.length > 0 && !servesMeal(r, meal) ? [t.menu.incompatibleMeal(r.meals.map(mealInText).join(', '), mealInText(meal))] : []),
-      ...restrictionWarnings(info, own, context),
+      ...(everyone ? restrictionWarnings(info, own, context) : []),
       ...(others ? [others] : []),
     ];
     if (reasons.length > 0) setConfirm({ dish: r, reasons });
