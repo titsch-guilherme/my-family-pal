@@ -463,7 +463,9 @@ public struct TrainingView: View {
             }
         }
         .foregroundStyle(rest ? MfpColor.textSecondary : MfpColor.moduleSaudeFg)
-        .frame(width: 56, height: 56)
+        .fixedSize(horizontal: largeText, vertical: largeText)
+        .padding(largeText ? MfpSpace.s1 : 0)
+        .frame(minWidth: 56, maxWidth: largeText ? nil : 56, minHeight: 56, maxHeight: largeText ? nil : 56)
         .background(rest ? MfpColor.bgSubtle : MfpColor.moduleSaudeBg, in: .rect(cornerRadius: MfpRadius.md))
         .accessibilityHidden(true)
     }
