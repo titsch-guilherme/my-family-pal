@@ -1,16 +1,16 @@
 import { DeleteCommand, GetCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
-import { choicesKey, DEFAULT_CHOICES, DEVICE_PREFIX, deviceKey, ownerKey, userKey, type Key, type ReminderChoices } from '@mfp/servico-notificacoes-shared';
+import { cancellationCodes, sendPastConflicts } from '@mfp/service-kit/transactions';
+import { ACCESS_SK, choicesKey, DEFAULT_CHOICES, DEVICE_PREFIX, deviceKey, ownerKey, userAccessKey, userKey, type Key, type ReminderChoices } from '@mfp/servico-notificacoes-shared';
 import { readAll, type DocumentClientLike } from '@mfp/servico-notificacoes-shared/dynamodb';
 import type { Device } from '../../../domain/reminder.ts';
 import { ConcurrentUpdateError, type Account, type AccountStore, type Registration } from '../../../ports/account-store.ts';
 import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
+import { putAccess, type Access } from './access.ts';
 import { idempotencyItem } from './dynamo-idempotency-store.ts';
 
 type StoredChoices = Key & ReminderChoices & { readonly version: number };
-
-const failedCondition = (error: unknown): boolean => error instanceof Error && error.name === 'ConditionalCheckFailedException';
 
 export class DynamoAccountStore implements AccountStore {
   readonly #client: DocumentClientLike;
@@ -29,6 +29,7 @@ export class DynamoAccountStore implements AccountStore {
     return {
       choices: { chores, events, hideDetails },
       version: stored?.version ?? 0,
+      blocked: items.some((item) => item.SK === ACCESS_SK && (item as unknown as Access).blocked),
       devices: devices.map(({ deviceId, platform, pushToken, locale, registeredAt }) => ({ deviceId, platform, pushToken, locale, registeredAt })),
     };
   }
@@ -62,33 +63,48 @@ export class DynamoAccountStore implements AccountStore {
       },
       { Put: { TableName: this.#table, Item: { ...deviceKey(userId, device.deviceId), entity: 'Device', ...device } } },
       ...(previousOwner !== undefined && previousOwner !== userId ? [gone(deviceKey(previousOwner, device.deviceId))] : []),
-      ...leaving.flatMap((id) => [gone(deviceKey(userId, id)), gone(ownerKey(id))]),
+      ...leaving.flatMap((id) => [
+        gone(deviceKey(userId, id)),
+        { Delete: { TableName: this.#table, Key: ownerKey(id), ConditionExpression: 'attribute_not_exists(PK) OR userId = :u', ExpressionAttributeValues: { ':u': userId } } },
+      ]),
       ...(event ? [{ Put: { TableName: this.#table, Item: toOutboxItem(toCloudEvent(event, meta)) } }] : []),
     ]);
   }
 
   async unregister(userId: string, deviceId: string): Promise<void> {
-    // First whose it is: if the device changed hands in the meantime, it stays with the new account.
-    await this.#deleteIf(ownerKey(deviceId), 'userId = :x', userId);
-    await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: deviceKey(userId, deviceId) }));
+    await this.#release(userId, deviceId);
   }
 
   async dropRefused(userId: string, { deviceId, pushToken }: Device): Promise<void> {
-    if (await this.#deleteIf(deviceKey(userId, deviceId), 'pushToken = :x', pushToken)) await this.#deleteIf(ownerKey(deviceId), 'userId = :x', userId);
+    await this.#release(userId, deviceId, ['pushToken = :x', pushToken]);
+  }
+
+  async endSessions(userId: string, at: string): Promise<void> {
+    const before = (await this.account(userId)).devices.filter(({ registeredAt }) => registeredAt <= at);
+    for (const { deviceId, registeredAt } of before) await this.#release(userId, deviceId, ['registeredAt = :x', registeredAt]);
+  }
+
+  async setBlocked(userId: string, blocked: boolean, order: string): Promise<void> {
+    await putAccess(this.#client, this.#table, userAccessKey(userId), blocked, order);
   }
 
   async erase(userId: string): Promise<void> {
-    for (const { deviceId } of (await this.account(userId)).devices) await this.unregister(userId, deviceId);
-    await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: choicesKey(userId) }));
+    for (const { deviceId } of (await this.account(userId)).devices) await this.#release(userId, deviceId);
+    for (const key of [choicesKey(userId), userAccessKey(userId)]) await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: key }));
   }
 
-  async #deleteIf(Key: Key, ConditionExpression: string, value: string): Promise<boolean> {
+  /**
+   * The device and whose it is leave together or not at all: apart, one of them could stay behind and the next account
+   * on the device would get the reminders of this one. Nothing happens when it is of somebody else by now.
+   */
+  async #release(userId: string, deviceId: string, still?: readonly [condition: string, value: string]): Promise<void> {
+    const gone = (Key: Key, ConditionExpression: string, value: string) => ({ Delete: { TableName: this.#table, Key, ConditionExpression, ExpressionAttributeValues: { ':x': value } } });
+    const device = deviceKey(userId, deviceId);
+    const writes = [gone(ownerKey(deviceId), 'userId = :x', userId), still ? gone(device, ...still) : { Delete: { TableName: this.#table, Key: device } }];
     try {
-      await this.#client.send(new DeleteCommand({ TableName: this.#table, Key, ConditionExpression, ExpressionAttributeValues: { ':x': value } }));
-      return true;
+      await sendPastConflicts(this.#client, new TransactWriteCommand({ TransactItems: writes }));
     } catch (error) {
-      if (failedCondition(error)) return false;
-      throw error;
+      if (!cancellationCodes(error).includes('ConditionalCheckFailed')) throw error;
     }
   }
 
@@ -98,10 +114,9 @@ export class DynamoAccountStore implements AccountStore {
     try {
       await this.#client.send(new TransactWriteCommand({ TransactItems: [once, ...writes] as never }));
     } catch (error) {
-      const reasons = (error as { CancellationReasons?: ReadonlyArray<{ Code?: string }> }).CancellationReasons;
-      if (!(error instanceof Error) || error.name !== 'TransactionCanceledException' || !reasons) throw error;
-      if (reasons[0]?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
-      if (reasons.some(({ Code }) => Code === 'ConditionalCheckFailed' || Code === 'TransactionConflict')) throw new ConcurrentUpdateError();
+      const codes = cancellationCodes(error);
+      if (codes[0] === 'ConditionalCheckFailed') throw new DuplicateRequestError();
+      if (codes.some((code) => code === 'ConditionalCheckFailed' || code === 'TransactionConflict')) throw new ConcurrentUpdateError();
       throw error;
     }
   }

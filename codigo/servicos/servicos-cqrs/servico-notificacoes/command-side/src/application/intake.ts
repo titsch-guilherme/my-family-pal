@@ -8,7 +8,7 @@ import type { Delivery, Schedules } from '../ports/delivery.ts';
 import type { ReminderStore } from '../ports/reminder-store.ts';
 
 export interface IntakeDeps {
-  readonly accounts: Pick<AccountStore, 'erase'>;
+  readonly accounts: Pick<AccountStore, 'erase' | 'endSessions' | 'setBlocked'>;
   readonly reminders: ReminderStore;
   readonly schedules: Schedules;
   readonly clock: Clock;
@@ -24,7 +24,7 @@ interface ScheduledData {
   readonly encryptedTitle: string;
 }
 
-export type IntakeOutcome = 'scheduled' | 'cancelled' | 'member' | 'erased' | 'older' | 'late' | 'ignored';
+export type IntakeOutcome = 'scheduled' | 'cancelled' | 'member' | 'access' | 'signed-out' | 'erased' | 'older' | 'late' | 'ignored';
 
 export const createIntake = ({ accounts, reminders, schedules, clock }: IntakeDeps) => {
   const deliveryOf = (familyId: string, reminderId: string, fireAt: string): Delivery => ({ familyId, reminderId, fireAt, attempt: 0 });
@@ -72,7 +72,8 @@ export const createIntake = ({ accounts, reminders, schedules, clock }: IntakeDe
       await reminders.saveMember(familyId, { memberId: data.memberId as string, ...state }, order);
       return 'member';
     };
-    switch (type.replace(/^mfp\.|\.v\d+$/g, '')) {
+    const name = type.replace(/^mfp\.|\.v\d+$/g, '');
+    switch (name) {
       case 'planner.ReminderScheduled':
         return scheduled(event, event.data as ScheduledData);
       case 'planner.ReminderCancelled':
@@ -90,6 +91,19 @@ export const createIntake = ({ accounts, reminders, schedules, clock }: IntakeDe
       case 'family.FamilyDeleted':
         for (const { memberId } of await reminders.members(familyId)) await reminders.saveMember(familyId, { memberId, userId: null, active: false }, order);
         return 'member';
+      // Checked again when a reminder goes out (ADR-0089, item 5; RN-BKO-ACAO-003).
+      case 'family.UserBlocked':
+      case 'family.UserUnblocked':
+        await accounts.setBlocked(data.userId as string, name === 'family.UserBlocked', order);
+        return 'access';
+      case 'family.FamilyBlocked':
+      case 'family.FamilyUnblocked':
+        await reminders.setBlocked(familyId, name === 'family.FamilyBlocked', order);
+        return 'access';
+      // Somebody who lost the phone: it must stop showing the titles (RF-BKO-ACAO-003, RN-TAR-LEMBRETE-002).
+      case 'family.UserSessionsEnded':
+        await accounts.endSessions(data.userId as string, new Date(time).toISOString());
+        return 'signed-out';
       case 'family.UserAccountDeleted':
         await accounts.erase(data.userId as string);
         return 'erased';

@@ -1,10 +1,11 @@
 import type { CloudEvent } from '@mfp/contracts';
+import { applyFamilyEvent } from '@mfp/servico-tarefas-e-calendario-shared';
 import { createLocalFieldCipher } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { createRemindersEntry, remindersOf } from '../src/adapters/inbound/sqs/reminders-handler.ts';
 import { MemoryReminderPlans } from '../src/adapters/outbound/memory/memory-reminder-plans.ts';
 import { planMessage } from '../src/adapters/outbound/sqs/plan-message.ts';
-import { createReminders, reminderContext } from '../src/application/reminders.ts';
+import { createReminders, ProjectionBehindError, reminderContext } from '../src/application/reminders.ts';
 import type { PlanRef } from '../src/ports/reminder-plans.ts';
 import { daily, FAMILY, members, setup as commands, weekly, WED } from './helpers.ts';
 
@@ -27,6 +28,8 @@ const setup = async () => {
   const cipher = createLocalFieldCipher(Buffer.alloc(32, 9).toString('base64'));
   const queued: PlanRef[] = [];
   const ids = { n: 0 };
+  /** What happens each time it waits for the projection of the members. */
+  const waits: Array<() => Promise<unknown>> = [];
   const reminders = createReminders({
     repo: t.repo,
     directory: t.members,
@@ -35,6 +38,7 @@ const setup = async () => {
     clock: { now: t.now },
     ids: { next: () => `R${(ids.n += 1)}` },
     requests: { request: (refs) => Promise.resolve(void queued.push(...refs)) },
+    wait: () => (waits.shift() ?? (() => Promise.resolve()))(),
   });
   const handle = remindersOf(reminders);
   let read = 0;
@@ -54,9 +58,20 @@ const setup = async () => {
     await deliver();
     return [...waiting.values()].filter((r) => Date.parse(r.fireAt) > t.now().getTime()).sort((a, b) => (a.fireAt < b.fireAt ? -1 : 1));
   };
+  const familyEvent = (name: string, data: object, at = '2026-12-23T15:00:00.000Z') =>
+    ({ specversion: '1.0', id: 'E', source: 'mfp/x', type: `mfp.family.${name}.v1`, time: at, familyid: FAMILY, data }) as unknown as CloudEvent;
+  /** The projection of the members gets the event. */
+  const project = async (name: string, data: object, at = '2026-12-23T15:00:00.000Z') => {
+    const known = t.members.families.get(FAMILY);
+    const next = name === 'FamilyDeleted' || !known ? undefined : applyFamilyEvent(known, name, data as Record<string, unknown>, at);
+    if (!next) t.members.families.delete(FAMILY);
+    else if (next !== 'unchanged') t.members.families.set(FAMILY, next);
+  };
   return {
     ...t,
     reminders,
+    waits,
+    project,
     handle,
     queued,
     shown,
@@ -69,7 +84,13 @@ const setup = async () => {
       for (const ref of queued.splice(0)) await handle(planMessage('m', ref, t.now()) as CloudEvent);
       await deliver();
     },
-    family: (name: string, data: object, at = '2026-12-23T15:00:00.000Z') => handle({ specversion: '1.0', id: 'E', source: 'mfp/x', type: `mfp.family.${name}.v1`, time: at, familyid: FAMILY, data } as unknown as CloudEvent),
+    /** Only this service gets it. */
+    family: (name: string, data: object, at?: string) => handle(familyEvent(name, data, at)),
+    /** The projection got it first, as it almost always does. */
+    known: async (name: string, data: object, at?: string) => {
+      await project(name, data, at);
+      return handle(familyEvent(name, data, at));
+    },
     trash: (body: object = {}) => t.chore('guilherme', { title: 'Levar o lixo', date: WED, time: `${WED}T21:30:00Z`, ...body }),
     event: async (body: object = {}) =>
       (await t.send<{ eventId: string }>('jessica', 'CreateEvent', { title: 'Consulta da Maya', when: timed('2026-12-24T13:00:00Z'), memberIds: ['jessica'], reminders: ['1hour'], timeZone: NY, ...body })).body.result.eventId,
@@ -201,17 +222,67 @@ describe('[RF-TAR-LEMBRETE-002] Lembrar de uma tarefa doméstica com hora', () =
     expect(t.events('ReminderScheduled')).toHaveLength(1);
   });
 
-  it('whoever leaves stops being called, whoever gets an account starts, even before the member projection knows', async () => {
+  it('whoever leaves stops being called, whoever gets an account starts', async () => {
     const t = await setup();
     await t.trash({ assignment: { kind: 'open' } });
     await t.event({ memberIds: [], when: timed('2026-12-26T13:00:00Z') });
     await t.shown();
-    await t.family('MemberLeft', { memberId: 'jessica' });
+    await t.known('MemberLeft', { memberId: 'jessica' });
     expect(await t.list()).toEqual([`${WED}T21:30:00Z guilherme`, '2026-12-26T12:00:00Z guilherme,theo']);
-    await t.family('AccountLinkedToMember', { memberId: 'maya', userId: 'U-maya' });
-    expect((await t.list())[1]).toBe('2026-12-26T12:00:00Z guilherme,jessica,theo,maya');
-    await t.family('FamilyDeleted', {});
+    await t.known('AccountLinkedToMember', { memberId: 'maya', userId: 'U-maya' });
+    expect((await t.list())[1]).toBe('2026-12-26T12:00:00Z guilherme,theo,maya');
+    await t.known('FamilyDeleted', {});
     expect(await t.list()).toEqual([]);
+  });
+
+  it('two changes of the family with the projection behind: each one waits for it, and nobody is left out', async () => {
+    const t = await setup();
+    await t.event({ memberIds: ['jessica', 'maya'], when: timed('2026-12-26T13:00:00Z') });
+    await t.shown();
+    const linked = ['AccountLinkedToMember', { memberId: 'maya', userId: 'U-maya' }] as const;
+    const left = ['MemberLeft', { memberId: 'theo' }] as const;
+    // It does not plan with members it knows to be old: the queue keeps the message.
+    await expect(t.family(...linked)).rejects.toThrow(ProjectionBehindError);
+    await expect(t.family(...left)).rejects.toThrow(ProjectionBehindError);
+    // In the meantime somebody changes the event, still without the account of Maya.
+    const eventId = (t.events('CalendarEventCreated').at(-1)?.data as { eventId: string }).eventId;
+    const version = t.repo.docs.get(`${FAMILY}|CALEVENT|${eventId}`)?.version;
+    expect((await t.send('jessica', 'UpdateEvent', { eventId, scope: 'all', expectedVersion: version, changes: { title: 'Consulta' } })).status).toBe(200);
+    expect(await t.list()).toEqual(['2026-12-26T12:00:00Z jessica']);
+    // The projection catches up while the first one waits.
+    t.waits.push(() => t.project(...linked), () => t.project(...left));
+    await t.family(...linked);
+    expect(await t.list()).toEqual(['2026-12-26T12:00:00Z jessica,maya']);
+    await t.project(...left);
+    await t.family(...left);
+    expect(await t.list()).toEqual(['2026-12-26T12:00:00Z jessica,maya']);
+  });
+
+  it('an older change that writes last does not undo the newer one', async () => {
+    const t = await setup();
+    await t.event({ memberIds: ['jessica', 'maya'], when: timed('2026-12-26T13:00:00Z') });
+    await t.shown();
+    const link = { memberId: 'maya', userId: 'U-maya' };
+    // Planned with the account of Maya; before it writes, she no longer has one, and that change finds nothing to do.
+    t.repo.beforeNextCommit = () => t.known('AccountUnlinkedFromMember', { memberId: 'maya' }, '2026-12-23T15:00:01.000Z');
+    await t.known('AccountLinkedToMember', link);
+    expect(await t.list()).toEqual(['2026-12-26T12:00:00Z jessica']);
+  });
+
+  it('a mark undone while the plan of the finished chore is being written leaves the reminder', async () => {
+    const t = await setup();
+    const seriesId = await t.trash();
+    const key = `${seriesId}~${WED}~guilherme`;
+    await t.shown();
+    const before = t.repo.outbox.length;
+    await t.mark('guilherme', key);
+    const completed = t.repo.outbox.slice(before)[0] as CloudEvent;
+    t.repo.beforeNextCommit = async () => {
+      await t.act('guilherme', 'Reopen', key);
+      await t.reminders.plan({ familyId: FAMILY, planId: `task~${seriesId}` });
+    };
+    await t.handle(completed);
+    expect(await t.list()).toEqual([`${WED}T21:30:00Z guilherme`]);
   });
 
   it('the function takes messages of the queue and, on its schedule, queues what is due', async () => {

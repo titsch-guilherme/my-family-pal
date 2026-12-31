@@ -12,7 +12,7 @@ import { createWorker } from '@mfp/service-kit';
 
 const delivery = { familyId: 'F1', reminderId: 'S1~2026-12-24~open~', fireAt: '2026-12-24T18:30:00.000Z', attempt: 0 };
 const device: Device = { deviceId: 'phone-0001', platform: 'android', pushToken: 'T', locale: 'pt-BR', registeredAt: '' };
-const notification: Notification = { familyId: 'F1', reminderId: 'r1', category: 'chore', target: { kind: 'task' }, details: { title: 'Levar o lixo', itemAt: delivery.fireAt } };
+const notification: Notification = { familyId: 'F1', reminderId: 'r1', fireAt: delivery.fireAt, category: 'chore', target: { kind: 'task' }, details: { title: 'Levar o lixo', itemAt: delivery.fireAt } };
 
 describe('EventBridge Scheduler', () => {
   const make = (now: string, error?: string) => {
@@ -65,7 +65,7 @@ describe('FCM', () => {
 
   it('sends the message of the HTTP v1 API', async () => {
     const { requests, sender } = answering(200, { name: 'm' });
-    expect(await sender.send(device, notification)).toBe('accepted');
+    expect(await sender.send(device, notification)).toEqual({ outcome: 'accepted' });
     expect(requests[0]?.url).toBe('https://fcm.googleapis.com/v1/projects/project/messages:send');
     expect((requests[0]?.init.headers as Record<string, string>).authorization).toBe('Bearer access');
   });
@@ -73,7 +73,8 @@ describe('FCM', () => {
   it.each([
     [404, fcm('UNREGISTERED'), 'refused'],
     [403, fcm('SENDER_ID_MISMATCH'), 'refused'],
-    [400, fcm('INVALID_ARGUMENT'), 'refused'],
+    // Too large, a bad key or a bad time: FCM uses the same code, and does not always say which field.
+    [400, fcm('INVALID_ARGUMENT'), 'failed'],
     [400, fcm('INVALID_ARGUMENT', [{ fieldViolations: [{ field: 'message.token' }] }]), 'refused'],
     // Our mistake, not of the device: it must not cost everybody their devices.
     [400, fcm('INVALID_ARGUMENT', [{ fieldViolations: [{ field: 'message.data[0].value' }] }]), 'failed'],
@@ -81,7 +82,21 @@ describe('FCM', () => {
     [429, fcm('QUOTA_EXCEEDED'), 'busy'],
     [503, fcm('UNAVAILABLE'), 'failed'],
   ])('answer %i %o is %s', async (status, body, outcome) => {
-    expect(await answering(status, body).sender.send(device, notification)).toBe(outcome);
+    expect(await answering(status, body).sender.send(device, notification)).toMatchObject({ outcome, status });
+  });
+
+  it('says why, and nothing of the token or of the answer', async () => {
+    const { sender } = answering(401, { error: { status: 'UNAUTHENTICATED', message: 'token T is wrong', details: [{ errorCode: 'THIRD_PARTY_AUTH_ERROR' }] } });
+    expect(await sender.send(device, notification)).toEqual({ outcome: 'failed', status: 401, code: 'THIRD_PARTY_AUTH_ERROR' });
+    expect(await answering(503, { error: { status: 'UNAVAILABLE' } }).sender.send(device, notification)).toEqual({ outcome: 'failed', status: 503, code: 'UNAVAILABLE' });
+  });
+
+  it('nobody keeps trying past an hour after the time, however late it goes out', () => {
+    const late = new Date('2026-12-24T19:29:00.000Z');
+    const android = messageOf(device, notification, late) as Record<string, any>;
+    expect(android.android).toEqual({ priority: 'HIGH', ttl: '60s' });
+    const ios = messageOf({ ...device, platform: 'ios' }, notification, late) as Record<string, any>;
+    expect(ios.apns.headers['apns-expiration']).toBe(String(Date.parse('2026-12-24T19:30:00.000Z') / 1000));
   });
 
   it('Android gets data only; iOS gets the title and lets the app fill in the time', () => {
@@ -126,8 +141,10 @@ describe('queues', () => {
     expect(got).toEqual(['mfp.family.MemberJoined.v1']);
   });
 
-  it('measures each push by its outcome', () => {
-    measureOf(worker)('accepted', 1.5);
+  it('measures each push by its outcome, and says why one was not accepted', () => {
+    measureOf(worker)({ outcome: 'failed', status: 401, code: 'THIRD_PARTY_AUTH_ERROR' }, 1);
+    expect(JSON.parse(lines.at(-1) as string)).toMatchObject({ outcome: 'failed', status: 401, code: 'THIRD_PARTY_AUTH_ERROR' });
+    measureOf(worker)({ outcome: 'accepted' }, 1.5);
     expect(JSON.parse(lines.at(-1) as string)).toMatchObject({ ReminderPushSeconds: 1.5, outcome: 'accepted' });
   });
 });

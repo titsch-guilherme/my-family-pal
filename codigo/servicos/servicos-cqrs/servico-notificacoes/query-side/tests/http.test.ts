@@ -1,6 +1,6 @@
 import GetReminderPreferences from '@mfp/contracts/notifications/queries/GetReminderPreferences.v1.json' with { type: 'json' };
 import { PutCommand } from '@aws-sdk/lib-dynamodb';
-import { choicesKey, deviceKey, memberKey } from '@mfp/servico-notificacoes-shared';
+import { choicesKey, deviceKey, familyAccessKey, memberKey, userAccessKey } from '@mfp/servico-notificacoes-shared';
 import { MemoryTable } from '@mfp/servico-notificacoes-shared/memory';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
@@ -43,6 +43,15 @@ describe('GetReminderPreferences (RF-TAR-LEMBRETE-005)', () => {
     expect((await get(undefined)).statusCode).toBe(401);
     expect((await get('U2')).statusCode).toBe(403);
     expect((await get('U1', '')).statusCode).toBe(400);
+  });
+
+  it('[RF-BKO-ACAO-001] [RF-BKO-ACAO-002] refuses a blocked account and a blocked family, and answers once unblocked', async () => {
+    for (const key of [userAccessKey('U1'), familyAccessKey('F1')]) {
+      const refused = await (await setup([{ ...key, blocked: true }]))('U1');
+      expect(refused.statusCode).toBe(403);
+      expect(refused.json()).toMatchObject({ code: 'account-blocked' });
+      expect((await (await setup([{ ...key, blocked: false }]))('U1')).statusCode).toBe(200);
+    }
   });
 
   it('the AWS composition refuses the memory store (ADR-0067)', () => {

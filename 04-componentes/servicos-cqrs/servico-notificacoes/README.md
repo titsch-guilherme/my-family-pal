@@ -3,7 +3,7 @@ id: COMP-servico-notificacoes
 status: proposto
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes, 03-arquitetura/02-por-componente/servicos-cqrs, ADR-0089]
 afeta: [servico-tarefas-e-calendario, web-app, app-android, app-ios]
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # servico-notificacoes
@@ -36,5 +36,6 @@ Publicar `ReminderScheduled` com um id estável, a hora em UTC, os membros que r
 | Mensagem em `mfp-<env>-notificacoes-delivery-dlq` | Um lembrete não saiu depois de todas as tentativas. Reenviar só adianta na primeira hora; depois ele é descartado por atraso |
 | Mensagem em `mfp-<env>-notificacoes-intake-dlq` | Um pedido ou uma mudança de membro não foi gravado. Corrigir a causa e devolver a mensagem à fila |
 | Métrica `ReminderPushSeconds` | Tempo entre a hora do lembrete e a resposta do FCM, por resultado (meta: `RNF-DISP-010`) |
+| Log `reminder push not accepted` | O FCM recusou ou não respondeu: `status` e `code` dizem por quê, sem token nem resposta. `401` ou `THIRD_PARTY_AUTH_ERROR` é configuração (federação ou chave do APNs) |
 
 CI: `.github/workflows/ci-servicos.yml` (matriz por serviço) e `ci-contratos.yml`. Ambiente local: [`codigo/ambiente-local`](../../../codigo/ambiente-local/README.md), onde a notificação sai no log em vez do FCM.

@@ -37,6 +37,7 @@ export interface Device {
 export interface Notification {
   readonly familyId: string;
   readonly reminderId: string;
+  readonly fireAt: string;
   readonly category: Category;
   readonly target: Readonly<Record<string, unknown>>;
   readonly details: { readonly title: string; readonly itemAt: string | null } | null;

@@ -1,8 +1,9 @@
 import { DeleteCommand, GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb';
-import { familyKey, MEMBER_PREFIX, memberKey, reminderKey, sentKey } from '@mfp/servico-notificacoes-shared';
+import { familyAccessKey, familyKey, MEMBER_PREFIX, memberKey, reminderKey, sentKey } from '@mfp/servico-notificacoes-shared';
 import { readAll, type DocumentClientLike } from '@mfp/servico-notificacoes-shared/dynamodb';
 import type { Member, Reminder } from '../../../domain/reminder.ts';
 import type { ReminderStore } from '../../../ports/reminder-store.ts';
+import { putAccess, type Access } from './access.ts';
 
 type Stored<T> = T & { readonly PK: string; readonly SK: string; readonly entity: string };
 
@@ -23,6 +24,15 @@ export class DynamoReminderStore implements ReminderStore {
 
   async saveMember(familyId: string, member: Member, order: string): Promise<void> {
     await this.#put({ ...memberKey(familyId, member.memberId), entity: 'Member', ...member, changeOrder: order }, 'attribute_not_exists(PK) OR changeOrder < :x', order);
+  }
+
+  async isBlocked(familyId: string): Promise<boolean> {
+    const { Item } = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: familyAccessKey(familyId), ConsistentRead: true }))) as { Item?: Access };
+    return Item?.blocked === true;
+  }
+
+  async setBlocked(familyId: string, blocked: boolean, order: string): Promise<void> {
+    await putAccess(this.#client, this.#table, familyAccessKey(familyId), blocked, order);
   }
 
   async reminder(familyId: string, reminderId: string): Promise<Reminder | undefined> {

@@ -1,7 +1,7 @@
 import { createEventConsumer, createWorker, type Worker } from '@mfp/service-kit';
 import type { Deliver } from '../../../application/delivery.ts';
 import type { Intake } from '../../../application/intake.ts';
-import type { PushOutcome } from '../../../ports/delivery.ts';
+import type { PushAnswer } from '../../../ports/delivery.ts';
 import { SERVICE_NAME } from '../../../service-info.ts';
 import { deliveryOf } from '../../outbound/sqs/delivery-message.ts';
 import { parseEvent } from './parse-event.ts';
@@ -23,8 +23,10 @@ export const createIntakeConsumer = (intake: Intake, worker: Worker) =>
 /** Reminders whose time came. */
 export const createDeliveryConsumer = (deliver: Deliver, worker: Worker) => createEventConsumer({ worker, projection: 'delivery', parse: parseEvent }, (event) => deliver(deliveryOf(event)));
 
-/** Accepted by FCM or not, and how long after the time of the reminder (RNF-DISP-010). */
+/** Accepted by FCM or not, and how long after the time of the reminder (RNF-DISP-010); the log says why not. */
 export const measureOf =
-  ({ metrics }: Worker) =>
-  (outcome: PushOutcome, seconds: number): void =>
+  ({ log, metrics }: Worker) =>
+  ({ outcome, status, code }: PushAnswer, seconds: number): void => {
     metrics.record('ReminderPushSeconds', seconds, 'Seconds', { outcome });
+    if (outcome !== 'accepted') log.warn({ outcome, status, code }, 'reminder push not accepted');
+  };
