@@ -700,7 +700,8 @@
     "TEXTO:tasks.ruleAt": "a96562de29ff4c54",
     "TEXTO:timer.lastMinute": "0510cd9e6d158178",
     "TEXTO:timer.left": "2a13e04930e2e8ce",
-    "TEXTO:timer.started": "43d770d4ae2ad403"
+    "TEXTO:timer.started": "43d770d4ae2ad403",
+    "TEXTO:rewards.membersChanged": "a144cfab7a8d5847"
   },
   "mudancas": [
     {
@@ -2268,6 +2269,15 @@
       "sha": "56bb820486",
       "de": "8fae4247a9e19b50",
       "para": "eb9227815ac9a8de"
+    },
+    {
+      "item": "TEXTO:rewards.membersChanged",
+      "classe": "decisao",
+      "ref": "DEC-1265",
+      "em": "2026-12-31T23:49:50",
+      "sha": "5b7e387bb3",
+      "de": "",
+      "para": "a144cfab7a8d5847"
     }
   ]
 }

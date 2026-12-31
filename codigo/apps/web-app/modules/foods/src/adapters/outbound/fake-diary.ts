@@ -417,6 +417,12 @@ export function fakeDiaryMethods(
           next = rescaled({ ...next, quantity, values: scale(e.values, k), ...(e.baseAmount !== undefined ? { baseAmount: round2(e.baseAmount * k) } : {}), nutrients: Object.fromEntries(Object.entries(e.nutrients ?? {}).map(([n, v]) => [n, round2(v * k)])) }, e);
         }
       }
+      if (changes.quick || changes.quickName !== undefined) {
+        if (e.kind !== 'quick') throw new FoodsError('not-quick-calories');
+        const values = { ...e.values, ...changes.quick };
+        if (!(values.kcal >= 1 && values.kcal <= 5000)) throw new FoodsError('invalid-quick-calories');
+        next = { ...next, values, ...(changes.quickName === undefined ? {} : { name: changes.quickName ?? 'Calorias rápidas' }) };
+      }
       if (changes.ingredientAmounts) next = changeIngredients(next, changes.ingredientAmounts);
       state.entries = state.entries.map((x) => (x.entryId === entryId ? next : x));
     },

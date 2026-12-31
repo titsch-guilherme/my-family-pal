@@ -231,6 +231,10 @@ class GoalsScreenshotTest(private val v: Variante) {
                 updateCreate { it.copy(target = "86", deadline = LocalDate.of(2027, 2, 28)) }
                 submitCreate("Reduzir a cintura para 86 cm")
             }, abas = true, preparar = { s -> s.goals.removeAll { it.id == "g-waist" || it.id == "g-swim-2k" } }),
+            // The list of the prototype without the goal that left it.
+            Caso(listOf("RF-SAU-OBJETIVO-005"), "objetivos-arquivado", objetivos { archive("g-archive") }, abas = true, preparar = { s ->
+                s.goals.add(s.goals.first { it.id == "g-waist" }.copy(id = "g-archive"))
+            }),
             Caso(listOf("RF-SAU-OBJETIVO-005"), "objetivos-alvo-atingido", objetivos { openGoal("g-swim-2k") }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-004"), "objetivos-acoes", objetivos { openActions("g-weight") }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-004"), "objetivos-editar", objetivos { startEdit("g-weight") }),

@@ -376,11 +376,12 @@ data class MfpSetCell(
 /**
  * Set table head: "Série · Carga · Reps · ✓" in 12 sp medium `text-secondary`, 32 dp. With `repsOnly` the table has
  * three columns (44 · 2fr · 48), as `.mfp-set-table--reps`. "Carga (kg)" takes a second line with a large font (DIV-2636).
+ * [dense]: 24 dp, for a phone on its side (SAU-P-47).
  */
 @Composable
-fun MfpSetTableHead(columns: List<String>, modifier: Modifier = Modifier, repsOnly: Boolean = false) {
+fun MfpSetTableHead(columns: List<String>, modifier: Modifier = Modifier, repsOnly: Boolean = false, dense: Boolean = false) {
     val c = MfpTheme.colors
-    SetGrid(modifier.heightIn(min = 32.dp), repsOnly) { slot ->
+    SetGrid(modifier.heightIn(min = if (dense) 24.dp else 32.dp), repsOnly) { slot ->
         val text = if (slot == SLOT_CHECK) columns.getOrNull(if (repsOnly) 2 else 3) else columns.getOrNull(slot)
         if (text != null) Text(text, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.24.sp), maxLines = 2)
     }
@@ -389,7 +390,8 @@ fun MfpSetTableHead(columns: List<String>, modifier: Modifier = Modifier, repsOn
 /**
  * SetRow: a line of the set table (target in the workout or log in the session). 56 dp, top border, 20 sp values;
  * `Current` row in `action-secondary-bg` with the 4 dp bar on the start edge; `Done` check in success; `Skipped` struck
- * through. `record` shows the rosé "Recorde" pill under the first value.
+ * through. `record` shows the rosé "Recorde" pill under the first value. [dense]: a set done takes 44 dp, with the pill
+ * beside the value, for a phone on its side (SAU-P-47).
  */
 @Composable
 fun MfpSetRow(
@@ -404,8 +406,10 @@ fun MfpSetRow(
     onCheck: (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    dense: Boolean = false,
 ) {
     val c = MfpTheme.colors
+    val low = dense && state == MfpSetState.Done
     val base = when (state) {
         MfpSetState.Planned -> c.textSecondary
         MfpSetState.Current, MfpSetState.Done -> c.textPrimary
@@ -430,25 +434,28 @@ fun MfpSetRow(
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
     ) {
         HorizontalDivider(color = c.borderDefault)
-        SetGrid(Modifier.heightIn(min = 55.dp), repsOnly) { slot ->
+        SetGrid(Modifier.heightIn(min = if (low) 44.dp else 55.dp), repsOnly) { slot ->
             when (slot) {
                 0 -> Text(index, color = if (state == MfpSetState.Skipped) c.textDisabled else c.textPrimary, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold))
                 SLOT_CHECK -> if (trailing != null) trailing() else if (checkLabel != null) SetCheck(state, checkLabel, onCheck) else Spacer(Modifier.size(44.dp))
                 else -> {
                     val cell = cells.getOrNull(slot - 1)
                     if (cell != null) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        if (cell.input) SetInput(cell) else Text(
-                            cell.value,
-                            color = base,
-                            maxLines = 1,
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium,
-                                textDecoration = if (state == MfpSetState.Skipped) TextDecoration.LineThrough else null,
-                                fontFeatureSettings = "tnum",
-                            ),
-                        )
+                        if (cell.input) SetInput(cell) else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                cell.value,
+                                color = base,
+                                maxLines = 1,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium,
+                                    textDecoration = if (state == MfpSetState.Skipped) TextDecoration.LineThrough else null,
+                                    fontFeatureSettings = "tnum",
+                                ),
+                            )
+                            if (low && record != null && slot == (if (repsOnly) 1 else 2)) MfpRecordPill(record)
+                        }
                         if (cell.hint != null) Text(cell.hint, color = c.textSecondary, maxLines = 1, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 14.4.sp, fontWeight = FontWeight.Normal))
-                        if (record != null && slot == (if (repsOnly) 1 else 2)) MfpRecordPill(record)
+                        if (!low && record != null && slot == (if (repsOnly) 1 else 2)) MfpRecordPill(record)
                     }
                 }
             }
@@ -608,7 +615,7 @@ private fun SetTableAction(icon: ImageVector, text: String, onClick: () -> Unit,
  * the top corners, ±15 s outlined pills (64 × 48), "DESCANSO" overline, Fraunces 48 time, next set, and the 4 dp track
  * with the remaining fraction. `done` switches to `success-bg/fg` and announces it. Under the track, [pauseText]
  * ("Pausar", or "Retomar" while [paused], with the time dimmed) and [keepText] ("Usar 1:15 sempre", after ±15 s).
- * [low]: ±15 s, [pauseText] and the 24 time in a strip of one line, with no track, for a phone on its side, where the
+ * [low]: ±15 s, [pauseText] and the 28 time in a strip of one line, with no track, for a phone on its side, where the
  * panel would leave no height for the sets. [keepText] does not fit it: the screen puts it beside the main action.
  */
 @Composable
@@ -662,15 +669,15 @@ fun MfpRestTimer(
     if (low) {
         // The buttons come first and the text takes what is left, so no tap moves a button nor changes the height.
         Row(
-            modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 48.dp)
+            modifier.fillMaxWidth().background(c.bgApp).background(bg, shape).padding(horizontal = 16.dp, vertical = 6.dp).heightIn(min = 48.dp)
                 .then(announce),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (!done) RestAdjust(minusText, minusLabel, fg, onMinus)
             if (!done) RestAdjust(plusText, plusLabel, fg, onPlus)
             if (!done && pauseText != null) RestAction(pauseText, if (paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, fg, onTogglePause)
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { RestLine(label, time, fg, dimmed = paused) }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { RestLine(label, time, fg, dimmed = paused, size = 28.sp) }
         }
         return
     }
@@ -703,12 +710,12 @@ fun MfpRestTimer(
     }
 }
 
-/** The label and the 24 sp time on one baseline. */
+/** The label and the time on one baseline. */
 @Composable
-private fun RestLine(label: String, time: String, color: Color, modifier: Modifier = Modifier, dimmed: Boolean = false) {
+private fun RestLine(label: String, time: String, color: Color, modifier: Modifier = Modifier, dimmed: Boolean = false, size: TextUnit = 24.sp) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(label.uppercase(), color = color.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).alignByBaseline(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-        Text(time, color = if (dimmed) color.copy(alpha = 0.7f) else color, maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = 24.sp, lineHeight = 25.2.sp, fontFeatureSettings = "tnum"))
+        Text(time, color = if (dimmed) color.copy(alpha = 0.7f) else color, maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = size, lineHeight = size * 1.05f, fontFeatureSettings = "tnum"))
     }
 }
 
@@ -742,7 +749,8 @@ enum class MfpSetTimerState { Running, Prepare, Paused, TargetReached }
  * SetTimer: the clock of a set done by time, in the place of the RestTimer (never both). `bg-surface` with the 72 sp
  * Fraunces digits in `action-primary-bg`, to be read from the floor, dimmed while preparing or paused; the 8 dp track has
  * what is left of a countdown or what is done of a stopwatch's target. It does not announce each second: the screen has a
- * region of its own for that. [pauseText] null: nothing to pause (taking position).
+ * region of its own for that. [pauseText] null: nothing to pause (taking position). [low]: the actions, [label] and [time]
+ * in a strip of one line, as the RestTimer on a phone on its side (SAU-P-47).
  */
 @Composable
 fun MfpSetTimer(
@@ -757,10 +765,26 @@ fun MfpSetTimer(
     state: MfpSetTimerState = MfpSetTimerState.Running,
     pauseText: String? = null,
     onTogglePause: () -> Unit = {},
+    low: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
     val digits = if (state == MfpSetTimerState.Prepare || state == MfpSetTimerState.Paused) c.textSecondary else c.actionPrimaryBg
+    if (low) {
+        Row(
+            modifier.fillMaxWidth().background(c.bgApp).background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
+                .padding(horizontal = 16.dp, vertical = 6.dp).heightIn(min = 48.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (pauseText != null) SetTimerAction(pauseText, if (state == MfpSetTimerState.Paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, c.actionSecondaryFg, c.actionSecondaryBg, onTogglePause)
+            SetTimerAction(cancelText, MfpGlyphs.Close, c.textSecondary, Color.Transparent, onCancel)
+            Box(Modifier.weight(1f).clearAndSetSemantics { contentDescription = description }, contentAlignment = Alignment.Center) {
+                RestLine(label, time, if (state == MfpSetTimerState.TargetReached) c.successFg else digits, size = 28.sp)
+            }
+        }
+        return
+    }
     Column(
         modifier.fillMaxWidth()
             .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))

@@ -6,7 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -106,12 +107,14 @@ fun MfpCardBody(text: String, modifier: Modifier = Modifier) {
 
 /**
  * Card actions (mfp-card__actions): 16 dp above (4 from the card + 12), 8 between buttons; up to two buttons, at most one
- * primary per view. `stacked` stacks the buttons at the card width (dependent's Google account).
+ * primary per view. When the two do not fit in one line, as with a large font, the second goes to the next one instead
+ * of splitting its word (DIV-2652). `stacked` stacks the buttons at the card width (dependent's Google account).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MfpCardActions(modifier: Modifier = Modifier, stacked: Boolean = false, content: @Composable () -> Unit) {
     if (stacked) Column(modifier.padding(top = 12.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
-    else Row(modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    else FlowRow(modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }
 
 /** One action of a danger zone: the button and the line saying what it deletes or takes away (`mfp-card__danger-note`). */

@@ -5212,6 +5212,193 @@
    "como_chegar": "Diario, estado `editar` do protótipo: Alterar um registro"
   },
   {
+   "id": "diario-editar-rapidas",
+   "tela": "Diario",
+   "estado": "editarRapidas",
+   "rfs": [
+    "RF-ALI-DIARIO-020"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alterar calorias rápidas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Calorias rápidas"
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "250"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Descrição (opcional)",
+       "valor": "Café na padaria"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato (opcional)",
+       "valor": "30"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína (opcional)",
+       "valor": "8"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Ver diário"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "clicar": "Café na padaria"
+     },
+     {
+      "clicar": {
+       "texto": "Alterar registro",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Até 60 caracteres"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `editarRapidas` do protótipo: Alterar calorias rápidas"
+  },
+  {
+   "id": "diario-editar-rapidas-aviso",
+   "tela": "Diario",
+   "estado": "editarRapidasAviso",
+   "rfs": [
+    "RF-ALI-DIARIO-020"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Alterar calorias rápidas, com os macros acima das calorias",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Calorias rápidas"
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "250"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Descrição (opcional)",
+       "valor": "Café na padaria"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato (opcional)",
+       "valor": "30"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína (opcional)",
+       "valor": "8"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Ver diário"
+     },
+     {
+      "pausa": 6500
+     },
+     {
+      "clicar": "Café na padaria"
+     },
+     {
+      "clicar": {
+       "texto": "Alterar registro",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Até 60 caracteres"
+     },
+     {
+      "preencher": {
+       "campo": "Proteína (opcional)",
+       "valor": "12"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura (opcional)",
+       "valor": "20"
+      }
+     },
+     {
+      "esperar": "Pelos macros"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `editarRapidasAviso` do protótipo: Alterar calorias rápidas, com os macros acima das calorias"
+  },
+  {
    "id": "diario-removido",
    "tela": "Diario",
    "estado": "removido",
