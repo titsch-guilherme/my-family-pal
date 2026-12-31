@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 // The meal with several foods in the plan, in the week and in "Ajustar refeição". The search is tested in the foods module.
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { itemsOfPlan, keepPlan } from './plan-steps.ts';
+import { AmountBars } from '../src/adapters/inbound/ui/adjust-view.tsx';
 import { createFakeMenuGateway, createFakeMenuState, FAKE_PLATE_FOODS } from '../src/adapters/outbound/fake-menu-gateway.ts';
-import { carried, changesOf, portionOf, valuesOf, withQuantity, withServings } from '../src/domain/adjust.ts';
-import { contentOf, withItems, type MealChoice, type MenuItem, type MenuMeal, type PickedItem } from '../src/domain/menu.ts';
+import { carried, changesOf, portionOf, valuesOf, withQuantity, withServings, type Portion } from '../src/domain/adjust.ts';
+import { contentOf, withItems, type MealChoice, type MenuContext, type MenuItem, type MenuMeal, type PickedItem } from '../src/domain/menu.ts';
 import { choicesToSend, copySource, copyWholeDay, FIRST_MEALS, parsePlan, repeatConflicts, withCatalog, withoutLost, type PlanDraft } from '../src/domain/plan.ts';
 import { amountField, dishName, ofEach, pickPerson, typeIn } from './adjust-steps.ts';
 import { click, leaveSearch, NEXT_WEEK, pickInSearch, pickOf, renderMenu, searchedFor, WEEK, words } from './harness.tsx';
@@ -296,6 +297,21 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
     expect(changesOf(meal, 'a', start, { ...start, amounts: { ...start.amounts, 'curry|rice': 100 } })).toEqual({ servings: [], itemAmounts: [], ingredientAmounts: [{ memberId: 'a', itemId: 'curry', foodId: 'rice', amount: 100 }] });
     // An item taken out by hand stays out when the plate grows.
     expect(withServings(withQuantity(start, salad, 0), 2, meal.items).amounts['salad']).toBe(0);
+  });
+
+  it('[RF-ALI-CARDAPIO-021] C04 quem fica com 0 da receita não tem a barra do ingrediente dela, e só o item é salvo', () => {
+    const start = portionOf(meal, 'a');
+    const none = withQuantity(start, curry, 0);
+    expect(changesOf(meal, 'a', start, none)).toEqual({ servings: [], itemAmounts: [{ memberId: 'a', itemId: 'curry', quantity: 0 }], ingredientAmounts: [] });
+    const context = { members: [{ memberId: 'a', displayName: 'Ana' }], memberId: 'a' } as unknown as MenuContext;
+    const bars = (portion: Portion) => <AmountBars context={context} meal={meal} portion={portion} portionFor={() => portion} busy={false} onChange={() => {}} onSwap={() => {}} onRemove={() => {}} />;
+    const { rerender } = render(bars(start));
+    expect(screen.getByRole('slider', { name: 'Arroz' })).toBeTruthy();
+    rerender(bars(none));
+    expect(screen.queryByRole('slider', { name: 'Arroz' })).toBeNull();
+    expect(screen.getByRole('slider', { name: 'Curry' })).toBeTruthy();
+    // Back in the plate, the ingredient is what the recipe gives.
+    expect(withQuantity(none, curry, 1).amounts['curry|rice']).toBe(curry.flexibleIngredients![0]!.amountPerServing);
   });
 
   it('[RN-ALI-CARDAPIO-020] o que não foi salvo de uma refeição de uma receita só segue com ela quando ganha outro item', () => {

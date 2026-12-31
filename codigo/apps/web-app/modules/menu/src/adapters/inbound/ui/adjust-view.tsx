@@ -188,7 +188,8 @@ function ItemBar(props: AmountBarsProps & { readonly item: MenuItem; readonly al
           </Button>
         </div>
       )}
-      {(item.flexibleIngredients ?? []).map((i) => (
+      {/* Who does not eat the item has nothing to change in it (ADR-0096). */}
+      {(quantity > 0 ? (item.flexibleIngredients ?? []) : []).map((i) => (
         <IngredientBar key={`${i.foodId}:${amountUnitName(i)}`} {...props} dish={item} ingredient={i} amountKey={flexibleKey(item.itemId, i.foodId)} servings={quantity} />
       ))}
     </div>

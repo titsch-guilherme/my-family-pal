@@ -154,7 +154,8 @@ export function changesOf(meal: MenuMeal, memberId: string, calculated: Portion,
       const quantity = portion.amounts[item.itemId]!;
       return quantity !== (moved ? quantityAt(item, portion.servings) : calculated.amounts[item.itemId]) ? [{ memberId, itemId: item.itemId, quantity }] : [];
     }),
-    ingredientAmounts: meal.items ? meal.items.flatMap((item) => ingredients(item, item.itemId)) : ingredients(meal),
+    // Of an item the member does not eat, the service keeps no ingredient.
+    ingredientAmounts: meal.items ? meal.items.flatMap((item) => (portion.amounts[item.itemId]! > 0 ? ingredients(item, item.itemId) : [])) : ingredients(meal),
   };
 }
 
