@@ -12,7 +12,7 @@ const request: ModelRequest = {
   messages: [
     { role: 'user', text: 'veja', photo: { format: 'jpeg', bytes: Uint8Array.from([1, 2, 3]) } },
     { role: 'assistant', blocks: [{ type: 'opaque', value: { type: 'thinking', thinking: '', signature: 's' } }, { type: 'tool_call', id: 'c1', name: 'get_family', input: {} }] },
-    { role: 'tools', answers: [{ callId: 'c1', failed: true, content: '{}' }] },
+    { role: 'tools', answers: [{ callId: 'c1', failed: true, content: '{}' }], note: 'em português' },
   ],
   maxOutputTokens: 500,
 };
@@ -60,7 +60,7 @@ describe('ClaudeLanguageModel', () => {
       messages: [
         { role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'AQID' } }, { type: 'text', text: 'veja' }] },
         { role: 'assistant', content: [{ type: 'thinking', thinking: '', signature: 's' }, { type: 'tool_use', id: 'c1', name: 'get_family', input: {} }] },
-        { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'c1', is_error: true, content: '{}' }] },
+        { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'c1', is_error: true, content: '{}' }, { type: 'text', text: 'em português' }] },
       ],
     });
   });

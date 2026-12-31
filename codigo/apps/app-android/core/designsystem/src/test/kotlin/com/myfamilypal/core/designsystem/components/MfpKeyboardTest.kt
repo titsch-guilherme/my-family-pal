@@ -202,6 +202,19 @@ class MfpKeyboardTest {
         }
     }
 
+    /** RN-APP-TELA-001: the help is part of the field, also when the top bar and the field alone do not fit. */
+    @Test
+    @Config(sdk = [36], qualifiers = "w740dp-h360dp-land-xhdpi", fontScale = 1.15f)
+    fun `(RF-APP-TELA-001) C07 Celular deitado, com letra maior o campo sai inteiro`() {
+        form(topBar = true)
+        listOf(0, 4, 8).forEach { i ->
+            field(i).performScrollTo().performClick()
+            keyboard(landscapeKeyboard)
+            assertFieldAboveKeyboard(i, landscapeKeyboard)
+            keyboard(0)
+        }
+    }
+
     /** RN-APP-TELA-003: the panel leaves the footer in the same moment, so the action is shorter than it was. */
     @Test
     @Config(sdk = [36], qualifiers = "w844dp-h390dp-land-xhdpi")

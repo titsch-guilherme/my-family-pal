@@ -181,13 +181,13 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     /** What was asked of the generator. */
     data class Generation(val weekStart: LocalDate, val replaceExisting: Boolean, val includeLateSnack: Boolean)
 
-    /** What the generate sheet shows: the recipes and the restrictions the generator works with. */
-    data class Extras(val recipes: Int, val restrictions: List<MemberRestrictions>)
-
     private val _state = MutableStateFlow<Load<State>>(Load.Loading)
     val state: StateFlow<Load<State>> = _state.asStateFlow()
-    private val _extras = MutableStateFlow<Extras?>(null)
-    val extras: StateFlow<Extras?> = _extras.asStateFlow()
+    private val _tableRestrictions = MutableStateFlow<List<MemberRestrictions>?>(null)
+
+    /** The restrictions of everyone at the table, for the generate sheet's note; null while they are read, or when someone's could not be. */
+    val tableRestrictions: StateFlow<List<MemberRestrictions>?> = _tableRestrictions.asStateFlow()
+    private var readingTable: Job? = null
     private val _pastWeeks = MutableStateFlow<Load<List<WeeklyMenu>>>(Load.Loading)
     val pastWeeks: StateFlow<Load<List<WeeklyMenu>>> = _pastWeeks.asStateFlow()
 
@@ -291,14 +291,12 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         _state.value = Load.Ready(s.copy(day = day))
     }
 
-    /** Recipes and restrictions for the generate sheet's note. */
-    fun loadExtras() {
+    /** Reads them again each time the sheet opens: someone may have changed theirs, or a read may have failed. */
+    fun loadTableRestrictions() {
         val s = current() ?: return
-        if (_extras.value != null) return
-        viewModelScope.launch {
-            val recipes = (useCases.recipes(s.context) as? MfpResult.Success)?.value?.size ?: 0
-            _extras.value = Extras(recipes, useCases.restrictions(s.context))
-        }
+        _tableRestrictions.value = null
+        readingTable?.cancel()
+        readingTable = viewModelScope.launch { _tableRestrictions.value = useCases.tableRestrictions(s.context) }
     }
 
     fun loadPastWeeks() {

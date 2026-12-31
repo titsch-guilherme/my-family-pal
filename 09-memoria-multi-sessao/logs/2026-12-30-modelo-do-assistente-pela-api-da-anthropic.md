@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respondendo em dev com o modelo real; jornadas web 01 a 04 passam; falta conferir em dev as correções da DEC-2533"
+resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respondendo em dev com o modelo real; jornadas web 01 a 04 passam; falta conferir em dev as correções da DEC-2534 (buscas menores e idioma)"
 ---
 # 2026-12-30: Modelo do assistente pela API da Anthropic
 
@@ -15,6 +15,9 @@ resumo: "Modelo do assistente pela API da Anthropic (ADR-0095, DEC-2530): respon
 - **PR das correções:** limite de tokens sem as ferramentas e instruções (DEC-2532); texto intermediário só no idioma da pessoa (saía em inglês); alimento pronto em vez de cru; o modelo não desmente mais o que ele mesmo fez na mensagem anterior; motivo da resposta inválida no registro (`problem`).
 - **Repetição em `dev` com o PR 1052 no ar (2026-12-31, 01:02 a 01:05 UTC):** nenhum pedido foi cortado com o cache frio. Itens 06 e 08: como esperado (a Lia não foi removida; série registrada, sessão não salva sem o toque). Item 05: arroz e feijão cozidos nas duas vezes, mas numa delas "almocei" virou "Lanche da noite", pela hora. Item 04: a primeira proposta falhou, com `problem: arguments_max_tokens` no registro, e a segunda foi salva. O texto antes e entre as ferramentas ainda saiu em inglês.
 - **Correções dessa rodada (a conferir em `dev` depois do deploy):** até 4.000 tokens de saída por resposta (DEC-2533), a refeição dita pelo verbo e o idioma dito no próprio idioma, no fim do contexto.
+- **Conferência em `dev` com o PR 1054 no ar (2026-12-31, 03:43 UTC, itens 04 e 05, três vezes cada):** o plano de três treinos saiu inteiro nas três, com a maior resposta em 12,4 s; numa delas, só depois de "pode montar". "Almocei" virou "Almoço" na única que chegou ao cartão: as outras duas foram cortadas, uma por `inputTokens` e uma por `toolCalls`. O inglês continua depois das buscas, em quatro de seis pedidos.
+- **Ambiguidade ("comi um iogurte", "comi queijo no lanche"):** a pergunta sempre é escrita, mas sem os botões que o C07 do RF-IA-REGISTRO-001 pede.
+- **PR seguinte (DEC-2534):** os botões pedidos no mesmo passo da pergunta, buscas com menos campos para o modelo, busca do alimento já pronto na primeira vez, a quantidade dita sempre enviada, e a medida de cozinha que o alimento não tem fica na porção padrão, sem peso inventado e o idioma repetido depois de cada rodada de ferramentas.
 - **Jornadas web `04-assistente-ia` em `dev` (2026-12-31):** `02-cartoes-de-visualizacao` passou às 01:04 UTC (encerra as DEC-1542 e DEC-2455) e `03-conectar-outra-ia` às 01:07 UTC.
 - **Jornadas web em `dev` com o modelo real (2026-12-31, 00:26 UTC):** `01-conversar-e-confirmar` passou. `04-modo-treino` passou numa cópia temporária que recarregava a tela nos dois pontos com defeito, corrigidos neste PR: o serviço nunca dizia "Salvando…", e o painel não lia a sessão depois de uma série dita na conversa; a tela de treinos oferecia iniciar o treino que o painel já tinha começado. Com o PR 1053 em `dev`, as quatro jornadas da pasta passaram sem adaptação (2026-12-31, 02:20 UTC). Custo estimado: US$ 0,01 a 0,02 por rodada das duas (3 pedidos na `04`).
 - **As jornadas `01` e `04` e a matriz de cobertura do módulo** entram no mesmo PR das correções da DEC-2533. A rodada em `dev` foi antes do deploy dessas correções, que elas não exercitam.
