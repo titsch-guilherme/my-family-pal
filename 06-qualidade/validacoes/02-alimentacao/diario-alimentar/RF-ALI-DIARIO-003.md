@@ -102,7 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-28 | `af8cd7cae0` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#998; "Registrar" espera as restrições e os detalhes e lê de novo o que falhou, e a receita de "Recentes" avisa; pacote `Foods` do app-ios 321 de 321 |
 | E7 | 2026-12-31 | `d4ebf4f71c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1079; "Quanto?" avisa também da dieta (DIV-2472); pacote `Foods` do app-ios 340 de 340 |
 | E8 | 2026-12-31 | `2d7034bc0f` | dev (Maestro, simulador iPhone 18 Pro Max, iOS 27.2) | passou | PR titsch-guilherme/my-family-pal#1079: jornada 02/03 passou inteira; em `02e226940e`, ela tinha falhado por um passo do roteiro, que rolou a lista antes de a busca responder, e a 02/11 e a 02/14 passaram |
-| E9 | 2026-12-31 | `61dade16e8` | Local (Gradle, JDK 25, nuvem) | passou | Suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
+| E9 | 2026-12-31 | `b4aba2891f` | Local (Gradle, JDK 25, nuvem) | passou | PR titsch-guilherme/my-family-pal#1114; suíte do Android inteira, sem falha; telas novas da r37 (ALI-P-68 a 74) no app Android |
 
 ## 3. RNF verificados junto
 
