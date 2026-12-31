@@ -14,17 +14,18 @@ Continua `2026-12-31-letra-grande-no-inicio-do-iphone.md` (PR 1080).
 Conferido no iPhone 18 Pro Max simulado, com o app Mock:
 
 - Início em pé e deitado, em 200%: abas do guia e "Semana de treinos" inteiras; o que falta está na `DIV-2393`.
-- Letra máxima (AX5): Início em pé e deitado e Família em pé e deitada (só o topo da lista). As iniciais saíam do círculo.
+- Letra máxima (AX5): Início em pé e deitado e Família em pé e deitada (só o topo da lista).
 - Árvore de acessibilidade em 200%: cada texto aparece uma vez, na ordem título, "Dispensar", abas e passos; em Família, cada membro é lido de uma vez. As palavras escondidas que medem o item de lista não aparecem.
 - Diário do módulo 02 cortado em 200%: `DIV-2394`.
+
+- Seu perfil, Preferências e "Personalizar navegação" deitado, em 200%: textos inteiros e "Salvar" à vista.
+- Abas do guia em 200%: um teste de interface temporário encontrou os três botões e a aba escolhida inteira na tela. A ferramenta de inspeção não lista botões dentro de uma área de rolagem.
+- Iniciais dentro do círculo na letra máxima, no topo e em "Treino de hoje".
 
 Falta conferir:
 
 - iPad mini e iPad de 13 polegadas em 200%: a ferramenta espera a permissão de uso desses simuladores no Mac.
-- Preferências e "Personalizar navegação" em 200%, deitado.
-- Se o leitor de tela alcança cada aba do guia: a ferramenta mostra a área de rolagem "Primeiros passos" sem os botões, e faz o mesmo com "De quem são os dados" no Diário. Um teste de interface resolve a dúvida.
-- A aba escolhida inteira na tela e a inicial dentro do círculo, depois do próximo build.
-- O número do selo cobre parte do ícone de Família na barra em 200%.
+- O número do selo cobre parte do ícone de Família na barra em 200%: sem correção aqui.
 
 ## Só num iPhone de verdade
 
