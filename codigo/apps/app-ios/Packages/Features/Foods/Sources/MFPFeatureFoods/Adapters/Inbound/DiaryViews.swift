@@ -409,7 +409,7 @@ private struct MealBlock: View {
                     .disabled(model.busy)
             }
         } actions: {
-            HStack(spacing: 4) {
+            MfpActionRow(spacing: 4, stackedAlignment: .leading) {
                 MfpButton(T.nutritionAdd, variant: .text, size: .small, glyph: MfpGlyph.add, fullWidth: false) { if model.canChange() { onNavigate(.add(meal: meal)) } }
                 MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, glyph: FoodGlyph.copy, fullWidth: false) { onCopy(meal) }
             }

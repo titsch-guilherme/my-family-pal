@@ -683,7 +683,7 @@ public struct MfpMealLog<PlannedAction: View, Actions: View>: View {
             HStack(alignment: range == nil ? .top : .center, spacing: MfpSpace.s3) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                    if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
+                    if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 .padding(.top, range == nil ? 3 : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1134,4 +1134,30 @@ public struct MfpQuantityRow<Fields: View>: View {
         let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s3)) : AnyLayout(HStackLayout(alignment: .top, spacing: MfpSpace.s3))
         layout { fields(stacked ? nil : 120) }
     }
+}
+
+/// Buttons side by side; with accessibility text, one below the other when their labels do not fit in one line each (at half
+/// the width of a phone, "Adicionar" breaks inside the word).
+public struct MfpActionRow<Actions: View>: View {
+    private let spacing: CGFloat
+    private let stackedAlignment: HorizontalAlignment
+    private let actions: Actions
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    public init(spacing: CGFloat, stackedAlignment: HorizontalAlignment = .center, @ViewBuilder actions: () -> Actions) {
+        self.spacing = spacing; self.stackedAlignment = stackedAlignment; self.actions = actions()
+    }
+
+    public var body: some View {
+        if typeSize.isAccessibilitySize {
+            ViewThatFits(in: .horizontal) {
+                row
+                VStack(alignment: stackedAlignment, spacing: spacing) { actions }
+            }
+        } else {
+            row
+        }
+    }
+
+    private var row: some View { HStack(spacing: spacing) { actions } }
 }

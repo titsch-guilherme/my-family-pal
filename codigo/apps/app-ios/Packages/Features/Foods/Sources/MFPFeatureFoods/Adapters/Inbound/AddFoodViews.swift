@@ -318,6 +318,7 @@ private struct HowMuchPage: View {
     /// The ingredients as the member changed them; nil until then (RF-ALI-DIARIO-019).
     @State private var changed: Dish?
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
         self.model = model; self.s = s; self.item = item; self.snackbar = snackbar; self.close = close
@@ -365,11 +366,16 @@ private struct HowMuchPage: View {
         return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, spacing: MfpSpace.s3, snackbar: snackbar) {
             if h.dish != nil { DaySummaryCompact(targets: s.diary.targets, totals: s.diary.totals.with(values)) }
             HStack(spacing: 6) {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
-                    if let food, food.branded, food.allergens.isEmpty { Note(T.nutritionAllergensMissing) }
+                // With accessibility text the badge goes under the line: beside it, "Verificado" breaks inside the word.
+                let stacked = typeSize.isAccessibilitySize
+                let line = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
+                line {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(note + (food?.verified == true && !note.isEmpty && !stacked ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                        if let food, food.branded, food.allergens.isEmpty { Note(T.nutritionAllergensMissing) }
+                    }
+                    if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
                 }
-                if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
                 Spacer(minLength: MfpSpace.s2)
                 Button { Task { await model.setFavorite(item, !favorite) } } label: {
                     // Marked: the filled heart in a tonal circle (prototype AdicionarAlimento `detalhe`).
@@ -419,8 +425,8 @@ private struct HowMuchPage: View {
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: {
             MfpActionDock {
-                HStack(spacing: 10) {
-                    MfpButton(T.addFoodChooseOne, variant: .outline, large: true, fullWidth: false) { model.choose(next()); close() }
+                MfpActionRow(spacing: 10) {
+                    MfpButton(T.addFoodChooseOne, variant: .outline, large: true, fullWidth: typeSize.isAccessibilitySize) { model.choose(next()); close() }
                         .disabled(q == nil)
                     MfpButton(T.nutritionLog, busy: model.busy || model.checking, large: true) { Task { await log() } }
                     .disabled(q == nil)

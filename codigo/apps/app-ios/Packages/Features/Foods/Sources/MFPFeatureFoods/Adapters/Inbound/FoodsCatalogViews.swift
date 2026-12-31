@@ -416,7 +416,7 @@ struct FoodFormView: View {
             PickerField(label: T.foodsCategory, value: f.category, options: categoryOptions, chevron: false) { picking = true }
             basis(c)
             if !c.editing {
-                MfpSegmentedControl(T.foodsUnitLabel, options: [T.foodsSolid, T.foodsLiquid], selected: f.liquid ? 1 : 0) { i in model.edit { $0.liquid = i == 1 } }
+                MfpSegmentedControl(T.foodsUnitLabel, options: [T.foodsSolid, T.foodsLiquid], selected: f.liquid ? 1 : 0, wraps: true) { i in model.edit { $0.liquid = i == 1 } }
             }
             macros(errors)
             GroupHeading(T.foodsOtherNutrientsOptional)

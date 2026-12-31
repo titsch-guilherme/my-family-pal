@@ -66,6 +66,17 @@ struct LargeTextLayoutTests {
         #expect(row(.accessibility1) == 92)
     }
 
+    // MARK: Buttons side by side
+
+    @Test func theButtonsGoOneBelowTheOtherOnlyWhenTheirLabelsDoNotFit() {
+        func row(_ size: DynamicTypeSize, _ width: CGFloat) -> CGFloat {
+            height(MfpActionRow(spacing: 4) { Text("Adicionar").font(.body).frame(minHeight: 40); Text("Copiar de outro dia").font(.body).frame(minHeight: 40) }, width: width, size)
+        }
+        #expect(row(.large, 370) == 40)
+        #expect(row(.accessibility2, 900) < 60)
+        #expect(row(.accessibility2, 370) > 80)
+    }
+
     // MARK: The sections of a destination (DIV-2394)
 
     @Test func theSectionsTakeTheirRowAndStayOnOneLine() {
