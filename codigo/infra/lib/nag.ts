@@ -13,6 +13,7 @@ export const WILDCARD_RESOURCE_ACTIONS: readonly string[] = [
   'xray:PutTelemetryRecords',
   'route53:ListHostedZones',
   'ec2:DescribeInstances',
+  'sts:GetWebIdentityToken',
 ];
 
 const EVERY_STACK: Ack[] = [
@@ -159,6 +160,14 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
         reason:
           'The pre sign-up trigger cannot name the user pool it belongs to (circular dependency), so its Cognito ' +
           'actions use userpool/* in the account.',
+      },
+    ],
+    PreToken: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason:
+          'The pre token trigger cannot name its user pool either (circular dependency): it only reads app clients, and ' +
+          'only of the pools with the tag of the families\' one.',
       },
     ],
   },

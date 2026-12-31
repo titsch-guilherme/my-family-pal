@@ -30,8 +30,19 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
         #expect(progress.caption == "Dia 1 de 7" && progress.steps.first?.1 == "Segunda, 14 (atual)")
     }
 
-    @Test("[RF-ALI-CARDAPIO-016] C02 Escolher as refeições a planejar - sem nenhuma, não começa; o lanche da noite entra na ordem do dia")
+    @Test("[RF-ALI-CARDAPIO-016] C02 Gerar direto, sem o passo a passo - monta a semana inteira sem pedir nenhuma escolha")
     func c02() async throws {
+        let w = MenuWorld(.planning)
+        let m = await w.week(nextWeek)
+        #expect(m.menu == nil)
+        _ = await m.generate(replaceExisting: false, includeLateSnack: false)
+        let menu = try #require(await w.menu(nextWeek))
+        #expect(menu.status == .draft && Set(menu.meals.map(\.date)) == Set(MenuRules.weekDays(nextWeek)))
+        #expect(await w.kept() == nil)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C01 escolher as refeições a planejar - sem nenhuma, não começa; o lanche da noite entra na ordem do dia")
+    func meals() async throws {
         let w = MenuWorld(.planning)
         let m = await w.plan()
         for meal in PlanDraft.firstMeals { m.toggle(meal) }
@@ -237,6 +248,18 @@ private func day(_ date: MenuDay, dinner: String? = omelette) -> [MealChoice] {
         m.go(.day(mon))
         await m.loadPreviews()
         #expect(m.openMeal == .dinner)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-016] C12 a receita excluída depois de calculada, ao criar, reabre a refeição em vez de falhar sempre")
+    func c12OnCreate() async throws {
+        let w = await MenuWorld(.planning).keep(day(mon) + day(tue, dinner: porridge))
+        let m = await w.plan(.summary)
+        #expect(m.plan?.openMeals(mon) == [])
+        await w.edit { $0.recipes.removeAll { $0.recipeId == omelette } }
+        #expect(await !m.create())
+        #expect(m.error?.code == "recipe-not-found" && !m.replacing)
+        #expect(m.plan?.openMeals(mon) == [.dinner] && m.plan?.openMeals(tue) == [])
+        #expect(await m.create())
     }
 
     @Test("[RF-ALI-CARDAPIO-016] C12 ao continuar, o prato que passou a ter conflito volta a ficar sem escolha, menos o escolhido com o aviso (RN-ALI-CARDAPIO-022)")

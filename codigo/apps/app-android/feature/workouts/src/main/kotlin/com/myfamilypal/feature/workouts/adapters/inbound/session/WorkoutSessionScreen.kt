@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.core.designsystem.components.MfpFixedPart
+import com.myfamilypal.core.designsystem.components.mfpFixedPart
 import com.myfamilypal.core.designsystem.components.MfpFooterPanel
 import com.myfamilypal.core.designsystem.components.mfpFooterPanel
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
@@ -101,6 +103,7 @@ import com.myfamilypal.core.designsystem.components.MfpSetTimerState
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpLowWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -216,48 +219,50 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
     val e = s.currentExercise
     val compact = mfpCompactWindow()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        if (ui.context.guardian) {
-            // ex-for: "Treino do Theo · registrado por você", always visible (RN-SAU-EXECUCAO-011).
-            Row(
-                Modifier.fillMaxWidth().background(c.infoBg).padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(MfpHealthGlyphs.Bodyweight, contentDescription = null, tint = c.infoFg, modifier = Modifier.size(14.dp))
-                val by = if (ui.context.loggedBy.id == s.loggedBy && ui.context.loggedBy.id != ui.context.member.id) stringResource(R.string.session_logged_by_you) else ui.context.loggedBy.name
-                Text(
-                    stringResource(R.string.health_join_dot, stringResource(R.string.session_member_workout, ui.context.member.name), by),
-                    color = c.infoFg,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Bold),
-                )
+        Column(Modifier.mfpFixedPart(MfpFixedPart.TopBar)) {
+            if (ui.context.guardian) {
+                // ex-for: "Treino do Theo · registrado por você", always visible (RN-SAU-EXECUCAO-011).
+                Row(
+                    Modifier.fillMaxWidth().background(c.infoBg).padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(MfpHealthGlyphs.Bodyweight, contentDescription = null, tint = c.infoFg, modifier = Modifier.size(14.dp))
+                    val by = if (ui.context.loggedBy.id == s.loggedBy && ui.context.loggedBy.id != ui.context.member.id) stringResource(R.string.session_logged_by_you) else ui.context.loggedBy.name
+                    Text(
+                        stringResource(R.string.health_join_dot, stringResource(R.string.session_member_workout, ui.context.member.name), by),
+                        color = c.infoFg,
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Bold),
+                    )
+                }
             }
-        }
-        // ex-top: back, the workout and the time, more actions.
-        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_exit), navigator::back)
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                val name = if (s.free) stringResource(R.string.workouts_free_workout) else if (ui.context.guardian) stringResource(R.string.health_join_dot, s.workoutName, ui.context.member.name) else s.workoutName
-                Text(name, color = c.textPrimary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.semantics { heading() })
-                if (started) WorkoutClock(ui, vm::toggleWorkout)
-                else Text(stringResource(R.string.session_overview, s.exercises.size, s.exercises.sumOf { it.sets.size }), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold))
+            // ex-top: back, the workout and the time, more actions.
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_exit), navigator::back)
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    val name = if (s.free) stringResource(R.string.workouts_free_workout) else if (ui.context.guardian) stringResource(R.string.health_join_dot, s.workoutName, ui.context.member.name) else s.workoutName
+                    Text(name, color = c.textPrimary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.semantics { heading() })
+                    if (started) WorkoutClock(ui, vm::toggleWorkout)
+                    else Text(stringResource(R.string.session_overview, s.exercises.size, s.exercises.sumOf { it.sets.size }), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold))
+                }
+                MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.session_exercise_actions), vm::openMenu, enabled = e != null)
             }
-            MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.session_exercise_actions), vm::openMenu, enabled = e != null)
-        }
-        // ex-progress: one segment per exercise and the summary; ex-nav: the same moves without the gesture.
-        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
-            val label = if (s.exercises.isEmpty()) {
-                stringResource(R.string.health_join_dot, stringResource(R.string.workouts_free_workout), stringResource(R.string.session_no_exercises_yet))
-            } else {
-                val step = stringResource(R.string.session_step, s.current + 1, s.exercises.size)
-                val skipped = s.exercises.take(s.current).lastOrNull { it.skipped }
-                if (skipped != null) stringResource(R.string.health_join_dot, step, stringResource(R.string.session_skipped, skipped.item.name)) else step
-            }
-            if (s.exercises.isNotEmpty()) SessionSteps(s, s.current, label = null, started = started, onSelect = vm::goTo)
-            val last = s.current >= s.exercises.lastIndex
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_previous_exercise), vm::previousExercise, enabled = s.current > 0)
-                Text(label, Modifier.weight(1f), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
-                MfpIconButton(MfpIcons.ChevronRight, stringResource(if (last && started) R.string.session_summary_page else R.string.session_next_exercise), vm::nextExercise, enabled = s.exercises.isNotEmpty() && (started || !last))
+            // ex-progress: one segment per exercise and the summary; ex-nav: the same moves without the gesture.
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
+                val label = if (s.exercises.isEmpty()) {
+                    stringResource(R.string.health_join_dot, stringResource(R.string.workouts_free_workout), stringResource(R.string.session_no_exercises_yet))
+                } else {
+                    val step = stringResource(R.string.session_step, s.current + 1, s.exercises.size)
+                    val skipped = s.exercises.take(s.current).lastOrNull { it.skipped }
+                    if (skipped != null) stringResource(R.string.health_join_dot, step, stringResource(R.string.session_skipped, skipped.item.name)) else step
+                }
+                if (s.exercises.isNotEmpty()) SessionSteps(s, s.current, label = null, started = started, onSelect = vm::goTo)
+                val last = s.current >= s.exercises.lastIndex
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_previous_exercise), vm::previousExercise, enabled = s.current > 0)
+                    Text(label, Modifier.weight(1f), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
+                    MfpIconButton(MfpIcons.ChevronRight, stringResource(if (last && started) R.string.session_summary_page else R.string.session_next_exercise), vm::nextExercise, enabled = s.exercises.isNotEmpty() && (started || !last))
+                }
             }
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::previousExercise, vm::nextExercise), contentAlignment = Alignment.TopCenter) {
@@ -538,9 +543,12 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
     // RN-APP-TELA-003: with the keyboard open the rest is one line with its own "Pular", and the set can be logged.
     val panel = mfpFooterPanel()
     val typing = panel != MfpFooterPanel.Full
+    // On a phone on its side the full panel would take the place of the sets (DIV-2493).
+    val low = mfpLowWindow()
+    val keep = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) }
     // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
     val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
         ClockAnnouncer(ui)
         if (panel == MfpFooterPanel.Hidden) Unit else if (counting != null) {
             SetClock(counting, s.exercises[s.current], onTogglePause = vm::toggleClock, onCancel = vm::cancelClock)
@@ -560,12 +568,13 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 paused = rest.paused != null,
                 pauseText = stringResource(if (rest.paused != null) R.string.session_resume else R.string.session_pause),
                 onTogglePause = vm::toggleRest,
-                keepText = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) },
+                keepText = keep.takeIf { !low },
                 onKeep = vm::keepRest,
                 oneLine = typing,
                 skipText = stringResource(R.string.session_skip_rest_short),
                 skipLabel = stringResource(R.string.session_skip_rest),
                 onSkip = vm::skipRest,
+                low = low,
             )
         } else if (s.restDone != null) {
             val r = s.restDone
@@ -577,6 +586,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 next = nextSetText(ui, r.exerciseIndex, r.setIndex)?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_set_n, (r.setIndex ?: 0) + 1), it) },
                 done = true,
                 oneLine = typing,
+                low = low,
             )
         }
         // ex-dock: swap + the main action.
@@ -586,6 +596,10 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // In the free start of the dock, where it moves nothing when it comes and goes.
+            if (low && !typing && counting == null && rest != null && keep != null) {
+                Box(Modifier.weight(1f)) { MfpButton(keep, vm::keepRest, style = MfpButtonStyle.Outline) }
+            }
             MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview && !SessionRules.replaced(s.exercises, s.current))
             val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
             when {

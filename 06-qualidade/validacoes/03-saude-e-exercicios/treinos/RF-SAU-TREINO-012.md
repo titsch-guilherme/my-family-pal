@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-TREINO-012
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-012
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2026-12-30
 ---
 
 # Validação — RF-SAU-TREINO-012 Reordenar exercícios do treino
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Reordenar sem arrastar (acessibilidade) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012ScreenTests.swift` | Local (swift test, macOS) | E20 | passou |
 | C03 Superset se move junto | ios | mockado (modelo da tela, serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E20 | passou |
 | C01 Arrastar | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (xcodebuild, simulador iPhone) | E20 | passou |
+| C01 Arrastar | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E21 | passou |
 
 ## 2. Execuções
 
@@ -100,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-28 | `9bd1bbddad` | CI ci-app-android (JVM, na `main`) | passou | [run 52226541154](https://github.com/titsch-guilherme/my-family-pal/actions/runs/52226541154); o PR 979 não muda o Android |
 | E19 | 2026-12-28 | `7699d9406` | Local Linux (nuvem): Vitest (web-app e servico-saude) | passou | revisão do PR titsch-guilherme/my-family-pal#979, que não muda o web nem o serviço: workouts 505, command-side 330, query-side 185 |
 | E20 | 2026-12-28 | `fdeefaf190` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | PR titsch-guilherme/my-family-pal#979, no lote com os PRs 916, 977 e 987 (DEC-2382): Core 178, Workouts 618 e Goals 203; no simulador, 138 testes de tela e os 3 fluxos simulados. Nenhuma falha |
+| E21 | 2026-12-30 | `610699a451` | Local (Vitest) | passou | [PR 1031](https://github.com/titsch-guilherme/my-family-pal/pull/1031); api-agente: 732 testes, sem falha, com o arquivo `rf-sau.test.ts` deste PR sobre esse commit |
 
 ## 3. RNF verificados junto
 

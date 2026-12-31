@@ -652,7 +652,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
     },
     async getRestrictions(_familyId, memberId) {
       await wait(latency);
-      return RESTRICTIONS[memberId] ?? null;
+      return RESTRICTIONS[memberId] ?? { memberId, diet: null, restrictions: [], excludedAllergens: [] };
     },
     // RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts).
     async getSetupGuide() {

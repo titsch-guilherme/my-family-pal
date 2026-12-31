@@ -6381,6 +6381,18 @@
         "web:foods"
       ]
     },
+    "addFood.chosenSummaryOne": {
+      "en-US": "Selected: 1 item · {kcal} kcal. You can adjust its amount and measure before logging.",
+      "pt-BR": "Escolhido: 1 item · {kcal} kcal. A quantidade e a medida podem ser ajustadas antes de registrar.",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
     "addFood.discardTitle": {
       "en-US": "Discard {count} selected items?",
       "pt-BR": "Descartar {count} itens escolhidos?",
@@ -6393,11 +6405,32 @@
         "web:foods"
       ]
     },
+    "addFood.discardTitleOne": {
+      "en-US": "Discard 1 selected item?",
+      "pt-BR": "Descartar 1 item escolhido?",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
     "addFood.discardBody": {
       "en-US": "{names} have not been logged yet.",
       "pt-BR": "{names} ainda não foram registrados.",
       "parametros": [
         "names"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.discardBodyOne": {
+      "en-US": "{name} has not been logged yet.",
+      "pt-BR": "{name} ainda não foi registrado.",
+      "parametros": [
+        "name"
       ],
       "destinos": [
         "android:foods",
@@ -6441,6 +6474,15 @@
       "parametros": [
         "count"
       ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.logCountOne": {
+      "en-US": "Log 1 item",
+      "pt-BR": "Registrar 1 item",
       "destinos": [
         "android:foods",
         "ios:foods",
@@ -6603,6 +6645,7 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
         "ios:foods",
         "web:foods"
       ]
@@ -6611,6 +6654,7 @@
       "en-US": "Check 1 item",
       "pt-BR": "Atenção a 1 item",
       "destinos": [
+        "android:foods",
         "ios:foods",
         "web:foods"
       ]
@@ -6622,6 +6666,7 @@
         "total"
       ],
       "destinos": [
+        "android:foods",
         "ios:foods",
         "web:foods"
       ]
@@ -7873,6 +7918,18 @@
       "pt-BR": "{count} itens copiados para o {meal}.",
       "parametros": [
         "count",
+        "meal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copiedCountOne": {
+      "en-US": "1 item copied to {meal}.",
+      "pt-BR": "1 item copiado para o {meal}.",
+      "parametros": [
         "meal"
       ],
       "destinos": [

@@ -450,7 +450,7 @@ export function AddFoodPage() {
             />
           ))}
         </div>
-        <p className="mfp-nutri-note">{t.addFood.chosenSummary(String(chosen.length), kcal(total))}</p>
+        <p className="mfp-nutri-note">{chosen.length === 1 ? t.addFood.chosenSummaryOne(kcal(total)) : t.addFood.chosenSummary(String(chosen.length), kcal(total))}</p>
       </>
     );
   } else {
@@ -480,7 +480,7 @@ export function AddFoodPage() {
     chosen.length > 0 ? (
       <ActionDock className="mfp-nutri-action-dock">
         <Button size="lg" busy={action.busy || check.reading} onClick={() => void check.ask(chosen, () => void log(chosen))}>
-          {t.addFood.logCount(String(chosen.length))}
+          {chosen.length === 1 ? t.addFood.logCountOne : t.addFood.logCount(String(chosen.length))}
         </Button>
       </ActionDock>
     ) : undefined;
@@ -530,8 +530,8 @@ export function AddFoodPage() {
           <Dialog
             open={discardOpen}
             alert
-            title={t.addFood.discardTitle(String(chosen.length))}
-            body={t.addFood.discardBody(joinNames(chosen.map((c) => c.name)))}
+            title={chosen.length === 1 ? t.addFood.discardTitleOne : t.addFood.discardTitle(String(chosen.length))}
+            body={chosen.length === 1 ? t.addFood.discardBodyOne(chosen[0]!.name) : t.addFood.discardBody(joinNames(chosen.map((c) => c.name)))}
             onClose={() => setDiscardOpen(false)}
             actions={
               <>

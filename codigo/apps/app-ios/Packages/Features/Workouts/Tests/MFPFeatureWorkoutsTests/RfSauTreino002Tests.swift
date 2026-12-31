@@ -2,7 +2,8 @@ import Foundation
 import Testing
 @testable import MFPFeatureWorkouts
 
-@Suite struct RfSauTreino002Tests {
+// On the main actor: `T.portuguese` is one value for the whole process, and other suites read it there (DIV-2444).
+@MainActor @Suite struct RfSauTreino002Tests {
     init() { T.portuguese = true }
 
     @Test("[RF-SAU-TREINO-002] C01 Detalhe")

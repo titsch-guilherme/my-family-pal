@@ -88,6 +88,19 @@ describe('management operations of the identity service', () => {
     expect(actionsOn(template, 'AdminCommand', 'identity').filter((a) => a.startsWith('cognito-idp:')).sort()).toEqual(['cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
   });
 
+  it('lets only the command of the people publish the early copy, and only the projector of the family take it (ADR-0019)', () => {
+    const publishers = Object.entries(template.findResources('AWS::IAM::Policy'))
+      .filter(([, policy]) => (policy['Properties'].PolicyDocument.Statement as Statement[]).some((s) => [s.Action].flat().includes('events:PutEvents')))
+      .map(([id]) => id.replace(/ServiceRole.*|Role.*/, ''));
+    expect(publishers.sort()).toEqual(['Command', 'OutboxPipe']);
+    const onBus = Object.values(template.findResources('AWS::Lambda::Function')).map((f) => f['Properties']).filter((f) => f.Environment?.Variables?.EVENT_BUS_NAME);
+    expect(onBus.map((f) => f.FunctionName)).toEqual([expect.stringMatching(/-identidade-familia-command$/)]);
+    const early = Object.values(template.findResources('AWS::Events::Rule')).map((r) => r['Properties']).filter((r) => JSON.stringify(r.EventPattern ?? {}).includes('direct.'));
+    expect(early.map((r) => [r.Name, r.EventPattern['detail-type']])).toEqual([
+      [expect.stringMatching(/-identidade-familia-projector$/), [{ prefix: 'mfp.family.' }, { prefix: 'direct.mfp.family.' }]],
+    ]);
+  });
+
   it('keeps the timeline from the events of the three services, and reads the trail only by family or account', () => {
     const rules = Object.values(template.findResources('AWS::Events::Rule')).map((r) => r['Properties']);
     expect(rules.filter((r) => String(r.Name).includes('-timeline-')).map((r) => r.EventPattern['detail-type'][0].prefix).sort()).toEqual(['mfp.family.', 'mfp.health.', 'mfp.nutrition.']);

@@ -226,6 +226,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
         viewModelScope.launch {
+            showOpenSession()
             refresh(entering = true)
             val member = ui?.overview?.member?.id ?: return@launch
             when (val back = workouts.takeReturnToPlan(member)) {
@@ -235,6 +236,17 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             }
             workouts.takeChangedFromLibrary(member)?.let { showUpdated(it) }
         }
+    }
+
+    /**
+     * Back from the session, the plan on screen gets the "Treino em andamento" notice before the service is read again: the
+     * session is on the device, and a notice that came with the read pushed the list away from a tap (DIV-2412). One that
+     * ended goes with the read, so "Iniciar treino" does not offer again the workout just done.
+     */
+    private suspend fun showOpenSession() {
+        val shown = ui?.overview?.member?.id?.takeIf { memberId == null || it == memberId } ?: return
+        val open = workouts.openSession(shown) ?: return
+        edit { if (it.overview.member.id == shown) it.copy(overview = it.overview.copy(activeSession = open)) else it }
     }
 
     /** "Tentar de novo", for the same person. */

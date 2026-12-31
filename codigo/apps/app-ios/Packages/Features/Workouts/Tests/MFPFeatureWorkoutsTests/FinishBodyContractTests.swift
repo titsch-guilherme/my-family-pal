@@ -70,6 +70,20 @@ import Testing
         #expect(sent.dropFirst(2).allSatisfy { $0["replacesExerciseId"] == nil })
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C07 O corpo leva a versão do treino que a sessão copiou, e só quando o serviço a disse (DIV-2349)", arguments: [3, nil] as [Int?])
+    func workoutVersion(version: Int?) async throws {
+        let w = await World()
+        if let version { await w.gateway.setVersion("w-pull1", version) }
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        // As kept on the device, where the session waits for the network.
+        let kept = try JSONDecoder().decode(WorkoutSession.self, from: JSONEncoder().encode(s))
+        let sent = try Self.json(JSONEncoder().encode(HTTPWorkoutsGateway.finishRequest(kept, familyId: "f-1", options: .init())))
+        #expect(sent["workoutVersion"] as? Int == version)
+        // An older service refuses the field, even null.
+        #expect((sent["workoutVersion"] == nil) == (version == nil))
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] C10 O novo descanso vai com o treino salvo (DIV-230)")
     func restSent() async throws {
         let w = await World()

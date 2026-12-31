@@ -212,9 +212,8 @@ onFlowComplete:
       ALIMENTO: "Cebola da casa"
       GRAMAS: "20"
 - tapOn: "Salvar receita"
-# O app ainda escreve "1 porções" nesta linha; com o singular corrigido, volta a exigir "1 porção".
 - extendedWaitUntil:
-    visible: "1 porç(ão|ões) · Para Almoço e jantar"
+    visible: "1 porção · Para Almoço e jantar"
     timeout: 20000
 - runFlow:
     file: ../../subflows/marcar-ingrediente-flexivel.yaml
@@ -430,6 +429,14 @@ onFlowComplete:
 - tapOn: "Buscar alimento ou receita"
 - inputText: "café com"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone, rolar antes de a busca responder deixa a linha atrás do relógio, e o toque ali só volta ao topo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolher Café com leite"
+          timeout: 20000
 - scrollUntilVisible:
     element: "Café com leite(, .*)?"
     direction: DOWN
@@ -476,6 +483,14 @@ onFlowComplete:
 - tapOn: "Buscar alimento ou receita"
 - inputText: "café com"
 - runFlow: ../../subflows/fechar-teclado.yaml
+# No iPhone, rolar antes de a busca responder deixa a linha atrás do relógio, e o toque ali só volta ao topo.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolher Café com leite"
+          timeout: 20000
 - scrollUntilVisible:
     element: "Café com leite(, .*)?"
     direction: DOWN
@@ -562,6 +577,13 @@ onFlowComplete:
     direction: UP
 - copyTextFrom: "(.*, )?Do cardápio · .* kcal"
 - evalScript: ${output.kcalAntes = Number(maestro.copiedText.replace(/.* · /, '').replace(/\D/g, ''))}
+# No iPhone a linha é uma caixa de marcar, e a leitura traz o valor dela, não o texto: "Restam" muda na mesma medida.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom: "Restam .* kcal"
+      - evalScript: ${output.kcalAntes = -Number(maestro.copiedText.replace(/\D/g, ''))}
 - runFlow:
     file: ../../subflows/centralizar-no-iphone.yaml
     env:
@@ -579,6 +601,12 @@ onFlowComplete:
     direction: UP
 - copyTextFrom: "(.*, )?Do cardápio · .* kcal"
 - evalScript: ${output.kcalDepois = Number(maestro.copiedText.replace(/.* · /, '').replace(/\D/g, ''))}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - copyTextFrom: "Restam .* kcal"
+      - evalScript: ${output.kcalDepois = -Number(maestro.copiedText.replace(/\D/g, ''))}
 - assertTrue: ${Math.abs(output.kcalAntes - output.kcalDepois - (output.noCardapio - 20) * 1.3) <= 2}
 - scrollUntilVisible:
     element: "Outros ingredientes(, .*)?"
@@ -729,6 +757,15 @@ onFlowComplete:
     file: ../../subflows/ir-para-secao.yaml
     env:
       SECAO: "Receitas"
+# A mesma espera da busca acima, pela lista de receitas.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Prato da casa(, .*)?"
+          timeout: 20000
+          optional: true
 - scrollUntilVisible:
     element: "Prato da casa"
     direction: DOWN
@@ -744,6 +781,14 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Creme da casa"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/centralizar-no-iphone.yaml
+          env:
+            ALVO: "Creme da casa(, .*)?"
 - tapOn: "Creme da casa(, .*)?"
 - extendedWaitUntil:
     visible: "Quanto\\?(, .+)?"

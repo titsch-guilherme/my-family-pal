@@ -5,7 +5,7 @@ import MFPFeatureMenu
 
 extension FakeMenuGateway {
     private var catalog: [FakeMenuRecipe] { state.recipes + state.foods }
-    private func known(_ id: String?) -> FakeMenuRecipe? { catalog.first { $0.recipeId == id } }
+    func known(_ id: String?) -> FakeMenuRecipe? { catalog.first { $0.recipeId == id } }
 
     /// The meals of the menu after CMD-UpdateMenuMeal, or as its preview shows them.
     func changed(_ menu: WeeklyMenu, _ change: MealChange) throws -> [MenuMeal] {

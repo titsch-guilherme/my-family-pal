@@ -507,6 +507,20 @@ class HttpHealthStoreTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-008) C07 O treino mudou durante a sessão - a versão do treino vai só quando o serviço a deu (DIV-2349)`() = runTest {
+        assertEquals(null, store.workoutRepository.get("w-1").ok().version, "a service of before")
+        assertTrue("workoutVersion" !in HttpSessionArchive.body(fixtureSession.copy(workoutId = "w-1")), "which refuses a field it does not know")
+        workout = workout.replace("\"updatedAt\"", "\"version\":3,\"updatedAt\"")
+        val read = store.workoutRepository.get("w-1").ok()
+        assertEquals(3, read.version)
+        assertEquals(null, store.workoutRepository.save(read.copy(name = "Pull 1B")).ok().version, "the version read is not of the new content")
+        val sent = HttpSessionArchive.body("f-1", fixtureSession.copy(workoutId = "w-1", workoutVersion = 3))
+        assertEquals(JsonPrimitive(3), sent["workoutVersion"])
+        assertEquals(emptyList(), ContractSchemas.commandErrors("health", "FinishWorkoutSession", sent).toList())
+        assertTrue("workoutVersion" !in HttpSessionArchive.body(fixtureSession.copy(workoutVersion = 3)), "a free workout has none")
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-009) C02 the Finish body is the shared fixture the service accepts`() {
         val file = java.io.File(ContractSchemas.root, "health/fixtures/FinishWorkoutSession.android.json")
         val fixture = Json.parseToJsonElement(file.readText()).jsonObject["body"]!!.jsonObject

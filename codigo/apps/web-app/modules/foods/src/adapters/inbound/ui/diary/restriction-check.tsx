@@ -58,7 +58,7 @@ const IDLE: Check = { step: 'idle' };
 const notFound = (error: unknown) => /-not-found$/.test(errorCode(error) ?? '');
 
 /**
- * Reads the items and the member's restrictions, then logs, or asks first when something conflicts. A read that failed
+ * Reads the member's restrictions and, when there are any, the items; then logs, or asks first when something conflicts. A read that failed
  * is not "no restriction" (RN-ALI-RESTRICAO-006): nothing is logged and the screen says so. `cancel` drops a request
  * whose items changed while the reads were on their way.
  */
@@ -96,11 +96,11 @@ export function useRestrictionCheck(context: FoodsContext | null | undefined, me
     };
     let conflicts: readonly Conflict[];
     try {
-      const [own, marks] = await Promise.all([
-        client.fetchQuery({ ...read, queryKey: diaryKeys.restrictions(familyId, memberId), queryFn: ({ signal }) => gateway.getDietaryRestrictions(familyId, memberId, { signal }) }),
-        Promise.all(items.map(marksOf)),
-      ]);
-      conflicts = items.map((item, i) => conflictOf(item.name, marks[i]!, own, memberName)).filter((c) => c.reasons.length > 0);
+      const own = await client.fetchQuery({ ...read, queryKey: diaryKeys.restrictions(familyId, memberId), queryFn: ({ signal }) => gateway.getDietaryRestrictions(familyId, memberId, { signal }) });
+      // Nothing can conflict: the member logs even what the catalog no longer has, from the menu's copy.
+      const free = own.excludedAllergens.length === 0 && !own.diet;
+      const marks = free ? [] : await Promise.all(items.map(marksOf));
+      conflicts = items.map((item, i) => conflictOf(item.name, marks[i] ?? {}, own, memberName)).filter((c) => c.reasons.length > 0);
     } catch {
       if (mine === request.current) setCheck({ step: 'unread' });
       return;

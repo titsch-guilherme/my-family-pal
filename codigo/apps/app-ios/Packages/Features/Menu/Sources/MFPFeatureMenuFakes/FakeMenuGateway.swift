@@ -268,6 +268,7 @@ public actor FakeMenuGateway: MenuGateway {
         if isPast(weekStart) { throw refuse("past-week") }
         if state.recipes.isEmpty, state.foods.isEmpty { throw refuse("no-recipes") }
         if state.menus[weekStart] != nil && !replaceExisting { throw refuse("menu-exists") }
+        if let choices, choices.contains(where: { $0.recipeId != nil && known($0.recipeId) == nil }) { throw refuse("recipe-not-found") }
         let (meals, warnings) = choices.map { planned(weekStart, $0, lateSnack: includeLateSnack) }
             ?? planWeek(state.recipes + state.foods, MenuRules.weekDays(weekStart), lateSnack: includeLateSnack)
         let low: [String] = choices != nil ? [] : [(1, 82), (3, 85), (5, 88)].map { "coverage:marina:\(weekStart.adding(days: $0.0).iso):protein:\($0.1)" }
@@ -337,7 +338,7 @@ public actor FakeMenuGateway: MenuGateway {
         try check()
         while state.holdRestrictions { try await Task.sleep(for: .milliseconds(1)) }
         if state.failRestrictionsOf.contains(memberId) { throw MenuError(.network) }
-        return fakeMenuRestrictions[memberId]
+        return fakeMenuRestrictions[memberId] ?? MemberRestrictions(memberId, diet: nil, restrictions: [], excludedAllergens: [])
     }
 
     /// RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts).

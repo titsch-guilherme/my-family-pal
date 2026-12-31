@@ -84,6 +84,11 @@
                     "null"
                   ]
                 },
+                "workoutVersion": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Versão do treino que a sessão copiou ao abrir; ausente no treino livre e nas sessões abertas antes deste campo."
+                },
                 "startedAt": {
                   "type": "string",
                   "format": "date-time"

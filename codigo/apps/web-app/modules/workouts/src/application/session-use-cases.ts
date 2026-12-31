@@ -185,12 +185,15 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     async workoutNow(s: ActiveSession, call?: Call): Promise<{ readonly loadsDiffer: boolean; readonly edited: boolean }> {
       if (!s.workoutId) return { loadsDiffer: false, edited: false };
       try {
-        const { exercises, updatedAt } = await library.getWorkout(s.workoutId, call);
+        const { exercises, updatedAt, version } = await library.getWorkout(s.workoutId, call);
         const loadsDiffer = s.exercises.some((e) => {
           const target = exercises.find((w) => w.exerciseId === e.exerciseId);
           return e.sets.some((x, i) => x.completedAt && x.loadKg !== undefined && x.loadKg !== target?.sets[i]?.loadKg);
         });
-        return { loadsDiffer, edited: Date.parse(updatedAt) > Date.parse(s.startedAt) };
+        // By version: the start is of the clock of this device and the edit of the clock of the service (DIV-2349). The
+        // hours are left for sessions and services from before the version.
+        const edited = version !== undefined && s.workoutVersion !== undefined ? version > s.workoutVersion : Date.parse(updatedAt) > Date.parse(s.startedAt);
+        return { loadsDiffer, edited };
       } catch {
         return { loadsDiffer: true, edited: false };
       }

@@ -31,7 +31,7 @@ import Testing
         let before = await w.state().entries.count
         let quick = m.current!.quick.recent
         for name in ["Pão italiano", "Banana"] { if let q = quick.first(where: { $0.name == name }) { m.toggle(.of(q)) } }
-        #expect(T.addFoodDiscardTitle(String(m.current!.chosen.count)) == "Descartar 2 itens escolhidos?")
+        #expect(DiaryFmt.discardTitle(m.current!.chosen.count) == "Descartar 2 itens escolhidos?")
         #expect(await w.state().entries.count == before)
         #expect(!m.done)
     }
@@ -140,5 +140,15 @@ import Testing
         await w.gateway.update { $0.recipes.removeAll { $0.recipeId == Curry.recipe } }
         await m.logChosen()
         #expect(m.warning == nil && m.error?.code == "recipe-not-found")
+    }
+
+    @Test("[RF-ALI-DIARIO-017] Com um item escolhido, os textos ficam no singular (DIV-2475)") func singular() {
+        #expect(DiaryFmt.logChosen(1) == "Registrar 1 item")
+        #expect(DiaryFmt.logChosen(2) == "Registrar 2 itens")
+        #expect(DiaryFmt.chosenSummary(1, kcal: 227) == "Escolhido: 1 item · 227 kcal. A quantidade e a medida podem ser ajustadas antes de registrar.")
+        #expect(DiaryFmt.chosenSummary(2, kcal: 227) == "Escolhidos: 2 itens · 227 kcal. Quantidade e medida de cada um podem ser ajustadas antes de registrar.")
+        #expect(DiaryFmt.discardTitle(1) == "Descartar 1 item escolhido?")
+        #expect(DiaryFmt.discardBody(["Iogurte"]) == "Iogurte ainda não foi registrado.")
+        #expect(DiaryFmt.discardBody(["Pão", "Banana"]) == "Pão e Banana ainda não foram registrados.")
     }
 }

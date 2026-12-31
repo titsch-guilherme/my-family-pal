@@ -3,8 +3,7 @@ name: "montar um plano por dia da semana com um treino"
 ---
 # De Treinos aberto no membro certo, sem treinos: cria o plano por estrutura com um treino de "Barra fixa" e passa ao
 # plano por dia da semana, com o treino só no dia pedido. Na mudança, o primeiro treino do ciclo cai na segunda.
-# Pendência para o iPhone (nenhuma jornada dele passa por aqui ainda): o texto "Segunda: .*", da volta ao topo da folha,
-# só existe no Android; lá, com DIA diferente de segunda, o passo precisa procurar "Horário de Segunda".
+# O dia é lido de um jeito em cada um: "Segunda: <treino>" no Android; no iPhone, a jornada procura "Horário de Segunda".
 # env: PLANO (nome), TREINO (nome), DIA (como na folha: "Segunda", "Terça"…) e HORARIO (HH:MM; vazio, sem horário).
 - runFlow:
     file: plano-criar-plano.yaml
@@ -23,9 +22,21 @@ name: "montar um plano por dia da semana com um treino"
           env:
             DIA: ${DIA}
             TREINO: ${TREINO}
-      - scrollUntilVisible:
-          element: "Segunda: .*"
-          direction: UP
+      - runFlow:
+          when:
+            platform: Android
+          commands:
+            - scrollUntilVisible:
+                element: "Segunda: .*"
+                direction: UP
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - scrollUntilVisible:
+                element: "Horário de Segunda"
+                direction: UP
+            - waitForAnimationToEnd
       - runFlow:
           file: plano-treino-no-dia.yaml
           env:
@@ -43,11 +54,29 @@ name: "montar um plano por dia da semana com um treino"
           env:
             CAMPO: "Horário de ${DIA}"
       - inputText: ${HORARIO}
-      - runFlow: fechar-teclado.yaml
+      - runFlow:
+          when:
+            platform: Android
+          commands:
+            - runFlow: fechar-teclado.yaml
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - runFlow: esperar-teclado.yaml
+            - runFlow: fechar-teclado-da-folha.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     notVisible: "Segunda: .*|Horário de Segunda"
     timeout: 20000
+# No iPhone a folha pode estar rolada, com a segunda já fora da tela: espera sumir o horário de qualquer dia.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          notVisible: "Horário de .*"
+          timeout: 20000
 - runFlow:
     file: plano-reler-ate-ver.yaml
     env:

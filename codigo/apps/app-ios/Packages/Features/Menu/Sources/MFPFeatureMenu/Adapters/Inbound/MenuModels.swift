@@ -139,7 +139,7 @@ public final class MenuWeekModel: MenuCommandModel {
     }
 
     public private(set) var state: Load<State> = .loading
-    /// What the generator respects, for the note of the generate sheet.
+    /// What the generator respects, for the note of the generate sheet; nil until everyone's were read.
     public private(set) var restrictions: [MemberRestrictions]?
     public private(set) var pastWeeks: Load<[WeeklyMenu]> = .loading
     /// The source week waiting for "Substituir?" after `menu-exists` (DEC-104 item 1).
@@ -240,9 +240,12 @@ public final class MenuWeekModel: MenuCommandModel {
 
     public func selectDay(_ day: MenuDay) { update { $0.day = day } }
 
+    /// Read again every time the sheet opens: the week stays alive behind the other tabs, and they may have changed.
     public func loadRestrictions() async {
-        guard let s = current, restrictions == nil else { return }
-        restrictions = await useCases.restrictions(s.context)
+        guard let s = current else { return }
+        restrictions = nil
+        let read = await useCases.restrictionsOfEveryone(s.context)
+        if !Task.isCancelled { restrictions = read }
     }
 
     public func loadPastWeeks() async {

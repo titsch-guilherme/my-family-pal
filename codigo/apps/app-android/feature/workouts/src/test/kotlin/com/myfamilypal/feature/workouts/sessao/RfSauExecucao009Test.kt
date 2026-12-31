@@ -26,6 +26,7 @@ class RfSauExecucao009Test {
             override suspend fun clear() = map.clear()
             override suspend fun clearExcept(keep: Set<String>) { map.keys.retainAll(keep) }
         }
+        w.store.workouts[PULL1] = w.store.workouts.getValue(PULL1).copy(version = 3)
         val first = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-1" }
         val started = (first.start(GUILHERME, PULL1).ok() as com.myfamilypal.feature.workouts.application.session.StartResult.Started).session
         var s = first.goTo(started, pullover)
@@ -36,6 +37,7 @@ class RfSauExecucao009Test {
         val again = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-2" }
         val back = assertNotNull(again.open(GUILHERME), "the session comes back")
         assertEquals(pullover, back.current, "in the same exercise")
+        assertEquals(3, back.workoutVersion, "with the version of the workout it copied")
         assertEquals(2, back.exercises[pullover].doneSets, "with the sets logged")
         assertEquals(40, back.rest!!.remainingSeconds(w.clock.instant()), "with the rest that was left")
     }

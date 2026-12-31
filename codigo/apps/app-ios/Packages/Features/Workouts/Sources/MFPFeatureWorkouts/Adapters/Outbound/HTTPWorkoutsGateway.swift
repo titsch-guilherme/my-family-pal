@@ -108,6 +108,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return id
     }
 
+    /// The version the command left the workout in, from `versions` of the `CommandAccepted` (ADR-0078).
+    static func version(of workoutId: String, in data: Data) -> Int? {
+        (try? JSONDecoder().decode(CommandAccepted.self, from: data))?.versions?.last { $0.aggregateId == "workout/\(workoutId)" }?.version
+    }
+
     /// Resposta do CopyWorkout (DEC-050): a cópia em `aggregateId` e os treinos e o plano novos em `result`.
     static func copyResult(_ data: Data) throws -> WorkoutCopy {
         guard let a = try? JSONDecoder().decode(CopyWorkoutAccepted.self, from: data) else {
@@ -182,10 +187,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     private func readViewer(_ asked: Int) async throws -> Viewer {
-        let first: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
-        // Whose account it is comes in the first read. If this run wrote that account (an invite just accepted), the read
-        // that counts waits for it (ADR-0078): the first one may still bring the previous family (DIV-2108).
-        let d = await client.written.minVersion(first.userId) == nil ? first : try await query(FamilyContracts.getMyContextPath, [:], of: first.userId)
+        // Right after "Criar família" or an accepted invite, a plain read could come without the family (DIV-2108, DIV-2346).
+        let d = try await mapped { try await client.myContext() }
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
         if asked == account {
@@ -354,6 +357,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     // MARK: Treinos e plano
 
+    /// `GetWorkout` said a version once: this service takes `workoutVersion` in FinishWorkoutSession. The `versions` of the commands
+    /// are older than that and do not prove it (DIV-2349).
+    private var comparesVersions = false
+
     public func workouts(memberId: String) async throws -> [Workout] {
         let fid = try await familyId()
         if exerciseCache.isEmpty { _ = try await exercises() }
@@ -361,6 +368,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         var out: [Workout] = []
         for item in list.items {
             let d: WorkoutDTO = try await query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": item.workoutId])
+            if d.version != nil { comparesVersions = true }
             let items = d.exercises.enumerated().map { i, x in
                 let e = exerciseCache[x.exerciseId] ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
                                                                  equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family,
@@ -371,21 +379,22 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             }
             out.append(Workout(id: d.workoutId, memberId: d.memberId, name: d.name,
                                manualMinutes: d.estimatedMinutesSource == "manual" ? d.estimatedMinutes : nil, items: items,
-                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom, updatedAt: Self.date(d.updatedAt)))
+                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom, updatedAt: Self.date(d.updatedAt),
+                               version: d.version))
         }
         return out
     }
 
     @discardableResult
-    public func saveWorkout(_ w: Workout) async throws -> String {
+    public func saveWorkout(_ w: Workout) async throws -> SavedWorkout {
         let fid = try await familyId()
         let existing = try await workouts(memberId: w.memberId).contains { $0.id == w.id }
         if existing {
-            try await command(HealthWorkoutsContracts.updateWorkoutPath, UpdateWorkoutRequest(
+            let answer = try await command(HealthWorkoutsContracts.updateWorkoutPath, UpdateWorkoutRequest(
                 familyId: fid, workoutId: w.id, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)))
-            return w.id
+            return SavedWorkout(id: w.id, version: comparesVersions ? Self.version(of: w.id, in: answer) : nil)
         }
-        return try await createWorkout(w, placement: nil)
+        return SavedWorkout(id: try await createWorkout(w, placement: nil))
     }
 
     @discardableResult
@@ -537,7 +546,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                            updateWorkout: options.updateWorkout ? true : nil, useTodayLoadsAsTargets: options.useTodayLoads ? true : nil,
                                            saveAsNewWorkoutName: options.newWorkoutName,
                                            recordedBy: s.recordedBy == s.memberId ? nil : s.recordedBy,
-                                           pausedSeconds: paused > 0 ? paused : nil)
+                                           pausedSeconds: paused > 0 ? paused : nil, workoutVersion: s.isFree ? nil : s.workoutVersion)
     }
 
     public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {

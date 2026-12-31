@@ -112,7 +112,8 @@ export const createEventConsumer =
         const result = await handle(cloudEvent, { log, trace });
         const produced = Date.parse(cloudEvent.time);
         const lagSeconds = Number.isFinite(produced) ? Math.max(0, (now() - produced) / 1000) : undefined;
-        if (lagSeconds !== undefined) worker.metrics.record('ProjectionLagSeconds', lagSeconds, 'Seconds', { projection });
+        // `skipped`: the read model already had it, from an earlier delivery, and this one says nothing about the wait.
+        if (lagSeconds !== undefined && result !== 'skipped') worker.metrics.record('ProjectionLagSeconds', lagSeconds, 'Seconds', { projection });
         log.info({ outcome: 'ok', ...(result ? { result } : {}), lag_seconds: lagSeconds }, 'event processed');
       } catch (error) {
         log.error({ outcome: 'error', error_code: error instanceof Error ? error.name : 'unknown' }, 'event failed');

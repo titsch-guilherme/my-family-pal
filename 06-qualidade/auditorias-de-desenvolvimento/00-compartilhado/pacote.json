@@ -4,7 +4,7 @@
   "sha": "0d8c8a972",
   "itens": {
     "TELA:DadosEConexao": "025b2951c1eb445e",
-    "TELA:NavegacaoPrincipal": "0c1053d92ff36da2",
+    "TELA:NavegacaoPrincipal": "28b3a3d7ff69d0fa",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
@@ -123,7 +123,7 @@
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
-    "ROTEIRO": "3a87019568a17d07",
+    "ROTEIRO": "2bdbbba3b3f2748b",
     "TEXTO:keyboard.next": "e65281752feb677d",
     "TEXTO:calendar.title": "ecd09b2703f8d09f",
     "TEXTO:tasks.title": "39117743065a10c0",
@@ -767,6 +767,24 @@
       "sha": "2ee8021550",
       "de": "3063abaa37cb5e20",
       "para": "f5270325693a55c5"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2510",
+      "em": "2026-12-30T21:24:56",
+      "sha": "751ccd7685",
+      "de": "3a87019568a17d07",
+      "para": "2bdbbba3b3f2748b"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "mecanica",
+      "ref": "DIV-2510",
+      "em": "2026-12-30T21:25:01",
+      "sha": "751ccd7685",
+      "de": "0c1053d92ff36da2",
+      "para": "28b3a3d7ff69d0fa"
     }
   ]
 }

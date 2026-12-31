@@ -267,6 +267,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - scrollUntilVisible:
     element: "Jantar"
     direction: DOWN
@@ -388,12 +393,13 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "(.*, )?Sem meta: só o total do dia\\.(.*)?"
     direction: UP
-# No iPhone o Maestro também lê a barra de status, com a carga da bateria em porcentagem: ali vale o texto da cobertura.
+# O Maestro também lê a barra de status, com a carga da bateria em porcentagem ("Bateria carregando: 100%." no Android):
+# vale o texto da cobertura e o da meta, não qualquer porcentagem.
 - runFlow:
     when:
       platform: Android
     commands:
-      - assertNotVisible: ".*\\d+%.*"
+      - assertNotVisible: ".*((Prot|Carb|Gord)\\. \\d+%|\\d+% da meta).*"
 - runFlow:
     when:
       platform: iOS

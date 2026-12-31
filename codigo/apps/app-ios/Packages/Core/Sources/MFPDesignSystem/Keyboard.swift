@@ -48,6 +48,35 @@ public enum MfpFooterPanel: Sendable {
     static let minimumHeight: CGFloat = 338
 }
 
+/// RF-APP-TELA-001 C05: where the main action of a screen stands with the keyboard open. Fixed over the keyboard
+/// (RN-APP-TELA-002) while the field being edited fits above it; when it does not (an iPhone on its side, or a large text on
+/// a small one), the action goes to the end of what scrolls: the field stays in view, and the action is reached by scrolling.
+public enum MfpActionPlace: Sendable {
+    case fixed, scrolls
+
+    public static func with(spaceAboveKeyboard space: CGFloat?, textScale: CGFloat = 1) -> MfpActionPlace {
+        guard let space else { return .fixed }
+        return space / max(textScale, 1) >= minimumHeight ? .fixed : .scrolls
+    }
+
+    /// Top bar (64), the field with its label and help (130) and the action (84).
+    static let minimumHeight: CGFloat = 278
+}
+
+/// The main action of a screen, in one of its two places (RF-APP-TELA-001 C05 and C07). A screen writes it twice, at the end of
+/// what scrolls (`.scrolls`) and in the bottom safe area inset (`.fixed`); only one of them shows.
+public struct MfpAction<Dock: View>: View {
+    let place: MfpActionPlace
+    let dock: Dock
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
+
+    public init(_ place: MfpActionPlace, @ViewBuilder dock: () -> Dock) { self.place = place; self.dock = dock() }
+
+    public var body: some View {
+        if MfpActionPlace.with(spaceAboveKeyboard: MfpKeyboard.shared.top, textScale: textScale) == place { dock }
+    }
+}
+
 public extension EnvironmentValues {
     /// Fixes the panel, for the capture tests, which have no keyboard.
     @Entry var mfpFooterPanel: MfpFooterPanel? = nil

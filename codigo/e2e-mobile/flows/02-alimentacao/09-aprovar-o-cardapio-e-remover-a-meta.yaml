@@ -124,6 +124,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - scrollUntilVisible:
     element: "Rascunho\\. Ajuste o que quiser e aprove para a família ver como cardápio da semana\\."
     direction: DOWN
@@ -260,6 +265,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - scrollUntilVisible:
     element: "Ninguém da família tem meta"
     direction: DOWN

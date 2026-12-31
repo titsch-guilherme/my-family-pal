@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-24
+atualizado: 2026-12-30
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -46,7 +46,7 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Restaurar tabela DynamoDB (PITR) e objetos S3 (versionamento) | Perda/corrupção de dados |
 | Rotacionar segredos (Google OAuth, provedores de mensagem; pseudonimização em 3.1) | Vazamento ou rotina |
 | Indisponibilidade do Google/Cognito no login | Falha de IdP |
-| Indisponibilidade ou cota do provedor de LLM (Bedrock proposto; ADR-0024 adiado) | Assistente degradado |
+| Indisponibilidade ou cota do provedor de LLM (Bedrock, ADR-0024, ou API da Anthropic, ADR-0095) | Assistente degradado |
 | Alarme de orçamento/anomalia de custo | Gasto inesperado (consultar o dashboard de custos, 1.1; LLM acima do teto por família aciona a degradação de RNF-CUSTOS-006) |
 | Incluir/remover testador do `dev` | Mudança na allowlist de e-mails (parâmetro SSM `/mfp/dev/auth/allowed-emails`; PQ-073) |
 | Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
@@ -88,17 +88,25 @@ Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos
 3. Se `agreementAvailability.status` não for `AVAILABLE`, fazer a primeira chamada, que inicia a assinatura: `aws bedrock-runtime converse --model-id us.anthropic.claude-haiku-5-5 --messages '[{"role":"user","content":[{"text":"oi"}]}]' --region us-east-1 --profile mfp-dev`. A assinatura pode levar até 15 minutos; enquanto isso, a resposta é `AccessDeniedException`.
 4. **Passa** quando o passo 3 devolver um texto. Depois, mandar uma mensagem ao assistente em dev e ver o painel `mfp-dev-assistente` no CloudWatch.
 
+**Pela API da Anthropic** (ADR-0095, só em `dev`). Os passos 1 a 3 são do responsável: criam conta, cobrança e uma permissão entre as duas contas. Nenhuma chave de API é criada.
+
+1. Em [platform.claude.com](https://platform.claude.com), criar a conta da organização, com cartão, crédito e um limite de gasto mensal, e um espaço de trabalho para `dev`.
+2. Na conta `mfp-dev`, em IAM → Account settings, ligar **Outbound web identity federation** e copiar o endereço do emissor (`https://<uuid>.tokens.sts.global.api.aws`).
+3. Em [Workload identity](https://platform.claude.com/keys/workload-identity) → Connect workload → AWS, registrar o emissor e uma regra com o ARN **exato** da role da função `mfp-dev-agente-chat`, sem `*`, a audiência `https://api.anthropic.com` e o espaço de trabalho de `dev`.
+4. Num PR, trocar `assistant.model` em `envs/dev.ts` para `provider: 'anthropic'`, com o id do modelo sem o `us.` e os quatro ids em `access`. Eles não são segredo.
+5. **Passa** quando o assistente em `dev` responder a uma mensagem. A regra aceita só a role do chat: o mesmo pedido com outra identidade, mesmo de administrador, recebe 401 (`match_subject_prefix` no histórico). Se a função for recriada, o nome da role muda e a regra precisa do novo ARN. Se responder que está indisponível, o motivo da recusa aparece no histórico da página Workload identity.
+
 ### 3.4 Ligar, trocar o token ou desligar os runners próprios
 
 O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652).
 
 1. **Token:** o responsável cria no GitHub um *fine-grained token* só do repositório `my-family-pal`, com **Administration: Read and write** (registra a máquina) e **Actions: Read** (lê a fila), e o guarda no segredo `mfp/dev/ci-runners/github-token` do Secrets Manager, na conta `mfp-dev`. O token não passa por chat, PR nem log. Ele vence: a troca é um valor novo no mesmo segredo, sem deploy.
 2. **PRs de fork:** em Settings → Actions → General, pedir aprovação para todo colaborador externo (`all_external_contributors`).
-3. **Ligar:** `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Vale para os jobs que ainda não começaram a esperar um runner.
+3. **Ligar:** para a fila do Android, `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Quando o GitHub não entrega runner nenhum, `gh variable set MFP_CI_RUNNER --body mfp-ci`, que leva todos os jobs dos `ci-*.yml`, menos o `drift` ([`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652)). Vale para as rodadas criadas depois: as que já esperam precisam ser canceladas e disparadas de novo.
 4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
-5. **Desligar:** `gh variable delete MFP_ANDROID_RUNNER`. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo.
+5. **Desligar:** `gh variable delete` com o nome da variável ligada. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo. **Cancelar é obrigatório para parar o gasto:** enquanto houver job à espera do rótulo, o lançador liga máquinas, mesmo sem a variável e mesmo que o GitHub não entregue job nenhum. Cada uma se apaga depois de uns 5 minutos sem job, e outra entra no lugar: seis ligadas sem parar, até US$ 1,60 por hora. Conferir no EC2 que não sobrou nenhuma `mfp-dev-ci-runner`.
 
-Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
+Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. `machines left without a job` quer dizer que uma máquina esperou 5 minutos e o GitHub não lhe entregou job: até um job rodar, o lançador tenta com uma máquina por vez. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
 
 ### 3.5 Primeiro deploy do serviço de tarefas e calendário numa conta
 

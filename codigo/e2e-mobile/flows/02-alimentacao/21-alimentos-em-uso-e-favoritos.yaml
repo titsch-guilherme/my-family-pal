@@ -3,10 +3,11 @@ name: "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-007][RF-ALI-RECEITA-001] 21 aliment
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 21 — O alimento que já é da família, o que está em uso e o favorito (módulo 02, Android). Caixa preta contra dev
+# Jornada 21 — O alimento que já é da família, o que está em uso e o favorito (módulo 02, Android e iPhone). Caixa preta contra dev
 # (ADR-0066): uma conta de teste vazia. Nada é simulado. Porte de passos das jornadas web 01, 02, 20 e 21.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:

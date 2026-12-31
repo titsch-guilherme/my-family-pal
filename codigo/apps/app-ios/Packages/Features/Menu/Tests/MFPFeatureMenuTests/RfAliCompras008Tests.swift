@@ -25,6 +25,18 @@ import ViewInspector
         #expect(backs == 1 && menus == 0)
     }
 
+    /// The button itself is covered by RF-ALI-COMPRAS-001 C03; here, where it leads.
+    @Test("[RF-ALI-COMPRAS-008] C03 \"Ver cardápio\" na lista aberta por outra seção - fecha a lista e abre o Cardápio na semana")
+    func viewMenu() throws {
+        let module = MenuModule(gateway: FakeMenuGateway())
+        module.flow.push(.shopping)
+        var steps: [String] = []
+        let list = module.makeShoppingList(connectivity: FixedConnectivity(), onBack: { steps.append("back") }, onOpenMenu: { steps.append("menu") })
+        try list.inspect().find(ShoppingView.self).actualView().onViewMenu()
+        #expect(steps == ["back", "menu"])
+        #expect(module.flow.stack.isEmpty)
+    }
+
     @Test("[RF-ALI-COMPRAS-008] C04 Tela interna não mostra o ícone - a refeição aberta")
     func c04() {
         let w = MenuWorld()

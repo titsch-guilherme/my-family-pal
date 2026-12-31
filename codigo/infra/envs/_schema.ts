@@ -43,6 +43,8 @@ export interface EnvConfig {
     readonly memberMcp?: {
       /** Callbacks of the client of the E2E, which only takes test accounts (RF-IA-MCP-009). Never in prod. */
       readonly testClientCallbacks?: readonly string[];
+      /** Registrations of clients that one address may make in ten minutes. Paid (AWS WAF, about US$ 7 a month). */
+      readonly registrationsPerAddress?: number;
     };
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
@@ -100,10 +102,21 @@ export interface EnvConfig {
   readonly assistant?: {
     /** Requests per second of the whole environment, before the quota per person of the service. */
     readonly throttle: { readonly rate: number; readonly burst: number };
-    /** Needs its regions allowed in the organization (DEC-1004) and one first call in the account (07-devops/operacao). */
-    readonly model?: {
-      /** Inference profile that stays in the United States (DEC-1001). */
-      readonly id: `us.${string}`;
+    readonly model?: (
+      | {
+          /** Needs its regions allowed in the organization (DEC-1004) and one first call in the account (07-devops/operacao). */
+          readonly provider: 'bedrock';
+          /** Inference profile that stays in the United States (DEC-1001). */
+          readonly id: `us.${string}`;
+        }
+      | {
+          /** The API of Anthropic (ADR-0095). Needs the role of the chat registered there (07-devops/operacao). */
+          readonly provider: 'anthropic';
+          readonly id: `claude-${string}`;
+          /** Ids of the account of Anthropic. They are not secrets: only the role of the chat gets a token with them. */
+          readonly access: { readonly organizationId: string; readonly federationRuleId: string; readonly serviceAccountId: string; readonly workspaceId: string };
+        }
+    ) & {
       /** US dollars per million tokens, for the monthly limit of a family. */
       readonly prices: { readonly input: number; readonly output: number; readonly cacheRead: number; readonly cacheWrite: number };
       /** Options that only this model knows, such as how much it reasons. */
@@ -115,8 +128,8 @@ export interface EnvConfig {
   /** Disposable GitHub Actions runners in EC2 (DEC-1652). Only in dev: jobs run the code of pull requests. */
   readonly ciRunners?: {
     readonly repository: string;
-    /** Only this workflow is looked at, so a job of another one never waits for a machine. */
-    readonly workflow: string;
+    /** Only these workflows get a machine: a job of another one that asks for the label waits forever. */
+    readonly workflows: readonly string[];
     readonly label: string;
     readonly max: number;
     /** In order of preference, x86_64. */
@@ -141,7 +154,7 @@ export interface EnvConfig {
     readonly logRetentionDays: 14 | 30;
     /** X-Ray sampling rule (ADR-0014 §3): dev 100%; prod 1 req/s reserved + 10% of the rest. */
     readonly traceSampling: { readonly reservoirPerSecond: number; readonly fixedRate: number };
-    /** E-mail of the alarm topic (personal data: from `MFP_ALARM_EMAIL_<ENV>`, never committed). Empty = no subscription. */
+    /** E-mail of the alarm topic (personal data: from `MFP_ALARM_EMAIL_PROD`, never committed). Empty, as in dev = no subscription. */
     readonly alarmEmail: string;
     /** CloudWatch Logs data protection policy of the account, the second barrier after redaction at the source (prod). */
     readonly dataProtection: boolean;
@@ -183,6 +196,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
   const { memberMcp } = config.auth;
   if (config.name === 'prod' && memberMcp?.testClientCallbacks) throw new Error('prod never has the test client of the member MCP (RF-IA-MCP-009).');
+  if (config.name === 'prod' && memberMcp && !memberMcp.registrationsPerAddress) throw new Error('prod limits who registers AI clients (ADR-0093): set registrationsPerAddress.');
   if (memberMcp && config.auth.loginPages !== 'managed') throw new Error('The member MCP needs the managed login pages (DEC-947).');
   if (memberMcp?.testClientCallbacks && !config.auth.testAccounts) throw new Error('The test client of the member MCP only takes test accounts, which are off.');
   if (memberMcp && !config.assistant) throw new Error('The member MCP needs the assistant: its record and its pause are there (ADR-0084).');

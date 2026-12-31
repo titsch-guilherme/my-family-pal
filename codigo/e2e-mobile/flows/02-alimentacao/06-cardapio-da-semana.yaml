@@ -148,6 +148,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - scrollUntilVisible:
     element: "Ninguém da família tem meta"
     direction: DOWN
@@ -258,6 +263,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 30000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - scrollUntilVisible:
     element: "Meta de proteína de Marina Teste não atendida"
     direction: DOWN
@@ -655,6 +665,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/esperar-o-cardapio-gerado.yaml
 - runFlow: ../../subflows/abrir-avisos-do-cardapio.yaml
 - scrollUntilVisible:
     element: "Mais limitaram: .*amendoim.*"

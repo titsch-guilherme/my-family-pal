@@ -349,6 +349,11 @@ public final class MenuPlanModel: MenuCommandModel {
                                             choices: plan.toSend(s.days))
         }
         replacing = !ok && error?.code == "menu-exists"
+        if !ok, let code = error?.code, code != "menu-exists", code != "network" {
+            // C12: a dish deleted after its day was calculated. The answers kept would say it is still there.
+            answers = [:]
+            await loadPreviews()
+        }
         guard ok else { return false }
         await useCases.forgetPlan(s.context, s.weekStart)
         changes.changed(.planCreated(s.weekStart))
