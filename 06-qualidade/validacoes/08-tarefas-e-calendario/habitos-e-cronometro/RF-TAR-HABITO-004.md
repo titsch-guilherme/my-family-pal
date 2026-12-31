@@ -57,6 +57,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Terminar antes | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-habito.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Fim sem marcar | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-habito.test.tsx` | Local (Vitest) | E1 | passou |
 | C06 Movimento reduzido e leitor de tela | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-habito.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Contagem até o fim | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Pausar e retomar | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
+| C03 App em segundo plano | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Terminar antes | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Fim sem marcar | web | unitário | `codigo/apps/web-app/modules/tasks/tests/timer.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -64,7 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-31 | `86d1c9472f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E1 | 2026-12-31 | `56bb820486` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

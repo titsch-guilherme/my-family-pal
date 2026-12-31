@@ -4,15 +4,15 @@
   "sha": "64255db71",
   "itens": {
     "TELA:AgendasConectadas": "615b329bcd08e528",
-    "TELA:CaixaTarefas": "fab39ee69fcb8e59",
+    "TELA:CaixaTarefas": "2b3a9c7604858055",
     "TELA:Calendario": "5157780514eed2cf",
     "TELA:Cronometro": "754e7beca8059afe",
     "TELA:Estrelas": "882f5245506506e9",
     "TELA:FormularioEvento": "f93f89bc534851d1",
-    "TELA:FormularioTarefa": "2a9f279da05da627",
+    "TELA:FormularioTarefa": "19c830ea5a349b05",
     "TELA:Habito": "8778a082059daf36",
     "TELA:Lembretes": "4665b9e03f5c1f21",
-    "TELA:QuadroTarefas": "97ae5a33d5fdb76e",
+    "TELA:QuadroTarefas": "b27c9dccfd5a9000",
     "TELA:Recompensas": "9cc12bc7f6f3f6ca",
     "TEXTO:addFood.search": "07fa7160ccc9f1c3",
     "TEXTO:agendas.accessRemoved": "e283bcc5c6600864",
@@ -622,7 +622,7 @@
     "TEXTO:timer.start": "627b2fdb7fcbd636",
     "TEXTO:timer.title": "2880e26e7b4e7ab0",
     "DADOS": "3f59bc117c9365db",
-    "ROTEIRO": "8fae4247a9e19b50",
+    "ROTEIRO": "eb9227815ac9a8de",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
     "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
@@ -2232,6 +2232,42 @@
       "sha": "73134ed34d",
       "de": "1757823af13ba70e",
       "para": "85addec90cc43251"
+    },
+    {
+      "item": "TELA:CaixaTarefas",
+      "classe": "mecanica",
+      "ref": "DIV-1251",
+      "em": "2026-12-31T19:20:38",
+      "sha": "56bb820486",
+      "de": "fab39ee69fcb8e59",
+      "para": "2b3a9c7604858055"
+    },
+    {
+      "item": "TELA:FormularioTarefa",
+      "classe": "mecanica",
+      "ref": "DIV-1251",
+      "em": "2026-12-31T19:20:40",
+      "sha": "56bb820486",
+      "de": "2a9f279da05da627",
+      "para": "19c830ea5a349b05"
+    },
+    {
+      "item": "TELA:QuadroTarefas",
+      "classe": "mecanica",
+      "ref": "DIV-1251",
+      "em": "2026-12-31T19:20:41",
+      "sha": "56bb820486",
+      "de": "97ae5a33d5fdb76e",
+      "para": "b27c9dccfd5a9000"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1251",
+      "em": "2026-12-31T19:21:32",
+      "sha": "56bb820486",
+      "de": "8fae4247a9e19b50",
+      "para": "eb9227815ac9a8de"
     }
   ]
 }
