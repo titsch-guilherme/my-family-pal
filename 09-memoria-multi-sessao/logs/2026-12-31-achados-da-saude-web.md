@@ -8,5 +8,8 @@ pedido: 98-prompt/2026-12-31-achados-da-saude-web.md
 # 2026-12-31: três achados da Saúde no Android, conferidos no web
 
 - **Novo objetivo (DIV-2415):** não acontece no web. "Voltar" sai do formulário, e o que foi digitado some; não há como trocar o tipo com valores na tela. Há teste. A ajuda de "Valor de partida" aparece inteira com a letra em 200%.
-- **Execução do treino (DIV-2585):** corrigidos o anúncio do fim do descanso, o foco, o cabeçalho "Série" e o botão "+15 s" com a letra em 200%.
+- **Execução do treino (DIV-2585):** corrigidos o anúncio do fim do descanso, o foco, o cabeçalho "Série" e os botões "+15 s" e "Remover série" com a letra em 200%.
 - Para a próxima rodada do 03: no Android, "Voltar" em "Novo objetivo" volta um passo; no web, sai do formulário e perde o que foi digitado.
+- `check-keyboard.mjs` mede a execução em 360 x 640 e 320 x 568, em letra normal e em 200%: os nomes das colunas não se encostam e nenhum botão ou campo sai da tela. Sem o conserto, os dois casos de 200% falham.
+- Provas: `workouts` 509, `goals` 181, `foods` 356, `ui-web` 138 e `check-keyboard.mjs` 49, sem falha. As dez telas dos dois RFs foram recapturadas, de 99,5% a 100% do protótipo. Três telas do treino no assistente, que usam o mesmo relógio, ficaram de 97,8% a 99%; essas capturas não entram no PR.
+- Não testado: leitor de tela de verdade e a letra grande de um telefone de verdade.
