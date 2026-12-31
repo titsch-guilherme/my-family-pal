@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -147,7 +148,7 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
     val snackbar = remember { SnackbarHostState() }
     val navigator = LocalMfpNavigator.current
     val kept by viewModel.keptStale.collectAsStateWithLifecycle()
-    var removeOpen by remember { mutableStateOf(false) }
+    var removeOpen by retain { mutableStateOf(false) }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     // Who left the family with the dialog open gave place to the user: it would remove the wrong target (DIV-2148).

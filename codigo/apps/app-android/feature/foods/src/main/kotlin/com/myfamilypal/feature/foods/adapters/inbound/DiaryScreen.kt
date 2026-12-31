@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,10 +21,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -146,9 +149,9 @@ internal fun DiaryScreen(
     val day = (state as? Load.Ready)?.value
     var addOpen by rememberSaveable { mutableStateOf(false) }
     var moreOpen by rememberSaveable { mutableStateOf(false) }
-    var itemOpen by remember { mutableStateOf<DiaryEntry?>(null) }
-    var copyTo by remember { mutableStateOf<Meal?>(null) }
-    var planned by remember { mutableStateOf<List<PlannedMeal>?>(null) }
+    var itemOpen by retain { mutableStateOf<DiaryEntry?>(null) }
+    var copyTo by retain { mutableStateOf<Meal?>(null) }
+    var planned by retain { mutableStateOf<List<PlannedMeal>?>(null) }
     var pickDate by rememberSaveable { mutableStateOf(false) }
     val addLabel = stringResource(R.string.nutrition_add)
 
@@ -503,11 +506,13 @@ private fun MealBlock(
         },
         plannedAction = plan?.let { { MfpButton(stringResource(R.string.diary_ate_planned), { onPlanned(planned) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
         actions = if (day.canLog) ({
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            val buttons = @Composable {
                 // Prototype Diario: the meal's text buttons carry the add and copy icons.
                 MfpButton(stringResource(R.string.nutrition_add), { if (actions.canChange()) navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = MfpGlyphs.Add)
                 MfpButton(stringResource(R.string.diary_copy_from_other_day), { onCopy(meal) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = FoodIcons.CopyDay)
             }
+            // In a larger font, the one that does not fit goes to the next line.
+            if (LocalDensity.current.fontScale > 1f) FlowRow { buttons() } else Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { buttons() }
         }) else null,
     )
 }

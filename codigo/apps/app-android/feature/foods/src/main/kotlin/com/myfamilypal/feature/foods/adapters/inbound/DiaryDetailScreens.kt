@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -156,7 +157,7 @@ fun MealDetailRoute(memberId: String, date: String, meal: String, viewModel: Dia
 private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, viewModel: DiaryViewModel) {
     val res = LocalContext.current.resources
     val navigator = LocalMfpNavigator.current
-    var copying by remember { mutableStateOf(false) }
+    var copying by retain { mutableStateOf(false) }
     val entries = diary.entries.filter { it.meal == meal }
     val summary = diary.meals.firstOrNull { it.meal == meal }
     val sum = total(entries)

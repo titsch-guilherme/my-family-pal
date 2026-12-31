@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
@@ -131,13 +132,15 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
         PickedFood(food.name, food.source, food.verified, FoodsFormat.basis(food.liquid), food.per100)
         if (error != null) MfpBanner(error, tone = MfpTone.Danger)
         if (duplicate) MfpBanner(stringResource(R.string.foods_duplicate_ingredient), tone = MfpTone.Danger)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val howMuch = stringResource(R.string.add_food_how_much)
+        val measureLabel = stringResource(R.string.nutrition_measure)
+        val options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, food.liquid) }
+        MfpShortFieldRow(howMuch to null, measureLabel to options.firstOrNull { it.first == measure.measureId }?.second, narrow = { short ->
             MfpField(
-                stringResource(R.string.add_food_how_much), quantity, { quantity = it }, Modifier.width(120.dp),
+                howMuch, quantity, { quantity = it }, short,
                 kind = MfpFieldKind.Decimal, error = if (tried && typed == null) stringResource(R.string.add_food_quantity_invalid) else null,
             )
-            PickerField(stringResource(R.string.nutrition_measure), measure.measureId, measures.map { it.measureId to DiaryFormat.measureOption(res, it, food.liquid) }, { measureId = it }, Modifier.weight(1f))
-        }
+        }, wide = { rest -> PickerField(measureLabel, measure.measureId, options, { measureId = it }, rest) })
         if (ingredient != null) {
             val v = ingredient.values
             Note(
