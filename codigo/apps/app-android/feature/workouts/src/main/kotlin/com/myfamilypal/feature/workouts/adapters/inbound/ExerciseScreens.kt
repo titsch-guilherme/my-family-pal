@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -70,6 +72,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpIcons
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
@@ -100,6 +104,7 @@ import com.myfamilypal.core.designsystem.components.MfpRemovableChip
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpLowWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -166,6 +171,7 @@ internal fun <T> LoadBody(state: Load<T>, onRetry: () -> Unit, content: @Composa
 // ------------------------------------------------------------------------------------------------ Library
 
 /** BibliotecaExercicios · lista, filtro, trocar, vazio (RF-SAU-EXERCICIO-001, RF-SAU-TREINO-003/-014). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLibraryViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -178,15 +184,18 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
     val overline = if (swap && ui?.swapping != null && ui.workout != null) stringResource(R.string.health_join_dot, ui.swapping.name, ui.workout.name) else ui?.newName ?: stringResource(R.string.health_overline_workouts)
     val failure = ui?.failure?.let { stringResource(if (it == SaveFailure.Place) R.string.workouts_place_refused else R.string.workouts_save_failed) }
     LaunchedEffect(failure) { if (failure != null) snackbar.showSnackbar(MfpSnackbarVisuals(failure)) }
+    // A phone on its side with the keyboard open: only "Voltar", the field and the results fit (RN-SAU-EXERCICIO-004).
+    val tight = mfpLowWindow() && WindowInsets.isImeVisible
     HealthFrame(
         title = title,
         overline = overline,
         snackbar = snackbar,
         snackbarAboveDock = true,
+        titled = !tight,
         scroll = false,
         padded = false,
         scrim = ui?.filtersOpen == true,
-        dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
+        dock = if (tight) null else if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size
             val text = if (ui.dayNumber != null) stringResource(R.string.exercises_add_count_to_day, count, stringResource(R.string.workouts_day_n, ui.dayNumber)) else stringResource(R.string.exercises_add_count, count)
             val newName = stringResource(R.string.workouts_new_workout)
@@ -200,7 +209,7 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
         ScrollToTopOnReselect { list.animateScrollToItem(0) }
         KeepPlaceOnPick(list, ui?.selected.orEmpty())
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = framePadding()) {
-            if (ui == null) item(key = "state") { LoadBody(state, { viewModel.load(route) }) {} } else libraryItems(ui, viewModel)
+            if (ui == null) item(key = "state") { LoadBody(state, { viewModel.load(route) }) {} } else libraryItems(ui, viewModel, tight)
         }
     }
     if (ui?.filtersOpen == true) FiltersSheet(ui, viewModel)
@@ -224,10 +233,10 @@ private fun KeepPlaceOnPick(list: LazyListState, selected: List<String>) {
     }
 }
 
-private fun LazyListScope.libraryItems(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+private fun LazyListScope.libraryItems(s: LibraryUi, vm: ExerciseLibraryViewModel, tight: Boolean) {
     val rows = s.rows
     // The key keeps the search field, and its focus, while the results change under it.
-    item(key = "search") { LibraryHead(s, vm, empty = rows.isEmpty()) }
+    item(key = "search") { LibraryHead(s, vm, empty = rows.isEmpty(), tight) }
     if (rows.isEmpty()) {
         item(key = "empty") {
             MfpEmptyState(
@@ -247,11 +256,19 @@ private fun LazyListScope.libraryItems(s: LibraryUi, vm: ExerciseLibraryViewMode
 
 /** The search, the filters and what the rows below are, each 16 apart, as in the other screens. */
 @Composable
-private fun LibraryHead(s: LibraryUi, vm: ExerciseLibraryViewModel, empty: Boolean) = Column(
-    Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
+private fun LibraryHead(s: LibraryUi, vm: ExerciseLibraryViewModel, empty: Boolean, tight: Boolean) = Column(
+    Modifier.padding(bottom = if (tight) 4.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
 ) {
     val vocabulary = s.data.catalog.vocabulary
-    SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
+    val navigator = LocalMfpNavigator.current
+    // The field keeps its place in the row, and with it the focus and the keyboard, when "Voltar" comes and goes.
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (tight) MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.common_back), navigator::back, style = MfpIconButtonStyle.Outline)
+        Box(Modifier.weight(1f)) {
+            SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
+        }
+    }
+    if (tight) return@Column
     SearchTools(s, vm)
     if (!empty) when {
         s.mode == LibraryMode.Swap -> {
