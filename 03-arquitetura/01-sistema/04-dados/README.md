@@ -174,7 +174,7 @@ Dependentes: a LGPD (art. 14) exige tratamento no melhor interesse da criança/a
 | Dados de domínio | Enquanto a conta/família existir | Exclusão por `EVT-UserAccountDeleted` / `EVT-MemberRemoved` / `EVT-FamilyDeleted` (cada serviço apaga ou anonimiza o que é seu). **Excluir conta apaga também os dados do usuário dentro da família** (PQ-030; fluxo no ADR-0015, evolução decidida) |
 | Convites | Até 30 dias após expirar/usar | TTL DynamoDB |
 | Eventos no outbox | 90 dias | TTL DynamoDB |
-| Arquivo de eventos (EventBridge Archive) | 30 dias | Retenção do archive |
+| Arquivo de eventos (EventBridge Archive) | 30 dias. O código usa 30 dias em `dev` e 365 em `prod` (`codigo/infra/lib/messaging-stack.ts`); qual vale em `prod` ainda precisa de decisão | Retenção do archive |
 | Conversas do assistente | 90 dias (padrão proposto em `RNF-PRIV-007`), ou menos se o usuário apagar | TTL + exclusão sob demanda |
 | Marcações de tarefas (TAR-P-17) | 12 meses; séries e eventos até serem excluídos | TTL DynamoDB |
 | Eventos de agendas conectadas (proposto) | Janela de 1 mês atrás a 12 à frente; apagados em até 24 h após desconectar (`RNF-PRIV-018`) | Sincronização e exclusão sob demanda |

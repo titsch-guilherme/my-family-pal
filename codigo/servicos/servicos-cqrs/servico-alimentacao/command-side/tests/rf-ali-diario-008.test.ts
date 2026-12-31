@@ -37,7 +37,7 @@ describe('RF-ALI-DIARIO-008 Editar e remover um registro', () => {
     expect(again.body.code).toBe('entry-not-found');
   });
 
-  it('[RF-ALI-DIARIO-008] calorias rápidas mudam só de refeição; o dependente não mexe no diário de outro', async () => {
+  it('[RF-ALI-DIARIO-008] calorias rápidas não têm quantidade; o dependente não mexe no diário de outro', async () => {
     const h = await makeHarness();
     const { entryIds } = await h.ok<{ entryIds: string[] }>(PEOPLE.marina, 'LogFood', logBody([{ kind: 'quick', quick: { kcal: 200, proteinG: 0, carbsG: 0, fatG: 0 } }]));
     const r = await h.send(PEOPLE.marina, 'UpdateDiaryEntry', { familyId: FAMILY, entryId: entryIds[0], quantity: 2 });

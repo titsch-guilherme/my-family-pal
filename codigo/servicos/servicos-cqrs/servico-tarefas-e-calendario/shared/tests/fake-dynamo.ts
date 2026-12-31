@@ -42,7 +42,7 @@ export class FakeDynamo implements DocumentClientLike {
         return { Item: this.table(input.TableName as string).get(id(input.Key as Item)) };
       case 'QueryCommand': {
         const values = input.ExpressionAttributeValues as Record<string, string>;
-        const [pk, from, to] = [values[':pk'], values[':from'] as string, values[':to']];
+        const [pk, from, to] = [values[':pk'], values[':from'] ?? '', values[':to']];
         const inside = (sk: string) => (to === undefined ? sk.startsWith(from) : sk >= from && sk <= to);
         const back = input.ScanIndexForward === false;
         const start = input.ExclusiveStartKey ? String((input.ExclusiveStartKey as Item).SK) : undefined;
@@ -63,6 +63,16 @@ export class FakeDynamo implements DocumentClientLike {
           Responses: { [table]: now.flatMap((key) => this.table(table).get(id(key)) ?? []) },
           ...(later.length > 0 ? { UnprocessedKeys: { [table]: { Keys: later } } } : {}),
         };
+      }
+      case 'BatchWriteCommand': {
+        const [[table, requests]] = Object.entries(input.RequestItems as Record<string, Array<{ PutRequest?: { Item: Item }; DeleteRequest?: { Key: Item } }>>) as [[string, Array<{ PutRequest?: { Item: Item }; DeleteRequest?: { Key: Item } }>]];
+        if (requests.length > 25) throw new Error('Too many items requested for the BatchWriteItem call');
+        for (const { PutRequest, DeleteRequest } of requests.slice(0, this.pageSize)) {
+          if (PutRequest) this.table(table).set(id(PutRequest.Item), PutRequest.Item);
+          if (DeleteRequest) this.table(table).delete(id(DeleteRequest.Key));
+        }
+        const later = requests.slice(this.pageSize);
+        return later.length > 0 ? { UnprocessedItems: { [table]: later } } : {};
       }
       case 'PutCommand':
         if (!this.#allowed(input as unknown as Write)) throw Object.assign(new Error('refused'), { name: 'ConditionalCheckFailedException' });

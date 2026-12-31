@@ -23,9 +23,12 @@ export function AllergenBadges({ allergens, excluded, member, lead }: { readonly
   );
 }
 
+/** "4 porções", or "1 porção" (DIV-2473). */
+export const servingsText = (servings: number) => (servings === 1 ? `1 ${t.nutrition.serving}` : t.recipes.servingsCount(String(servings)));
+
 /** "4 porções · 40 min · 620 kcal por porção". */
 export function summaryNote(r: Pick<RecipeSummary, 'servings' | 'prepMinutes' | 'perServing'>, prep: (m: number) => string): string {
-  return [r.servings ? t.recipes.servingsCount(String(r.servings)) : null, r.prepMinutes ? prep(r.prepMinutes) : null, t.nutrition.kcalPerServing(kcal(r.perServing.kcal))].filter(Boolean).join(' · ');
+  return [r.servings ? servingsText(r.servings) : null, r.prepMinutes ? prep(r.prepMinutes) : null, t.nutrition.kcalPerServing(kcal(r.perServing.kcal))].filter(Boolean).join(' · ');
 }
 
 export const macroLine = (m: Macros) => t.recipes.macroLine(num(m.proteinG, 0), num(m.carbsG, 0), num(m.fatG, 0));

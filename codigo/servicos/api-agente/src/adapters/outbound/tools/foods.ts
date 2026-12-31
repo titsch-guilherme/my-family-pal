@@ -90,7 +90,7 @@ const changed = (title: DirectCommand['title'], food: Pick<Food, 'foodId' | 'nam
   return { title, value: joined(food.name, meta), result: { title: food.name, meta, link: { destination: 'nutrition.food', entityId: food.foodId } } };
 };
 
-const arrow = (before: string | null | undefined, after: string): string => (before ? `${before} → ${after}` : after);
+export const arrow = (before: string | null | undefined, after: string): string => (before ? `${before} → ${after}` : after);
 
 export const updateFood: DescribeDirect = async (args, context, read) => {
   const { locale } = context;
@@ -140,7 +140,7 @@ export const setFoodAllergens: DescribeDirect = async (args, { locale }, read) =
   ]);
 };
 
-interface Ingredient {
+export interface Ingredient {
   readonly foodId: string;
   readonly measureId: string;
   readonly quantity: number;
@@ -148,17 +148,19 @@ interface Ingredient {
   readonly flexible?: boolean;
 }
 
+export type RecipeIngredient = Ingredient & { readonly name: string; readonly measureName: string; readonly values: Values };
+
 interface Recipe {
   readonly name: string;
   readonly servings: number;
   readonly meals: readonly Meal[];
-  readonly ingredients: ReadonlyArray<Ingredient & { readonly name: string; readonly measureName: string; readonly values: Values }>;
+  readonly ingredients: readonly RecipeIngredient[];
   readonly instructions?: string | null;
   readonly prepMinutes?: number | null;
 }
 
 /** What comes in, what goes out, what has another amount and what turns flexible or fixed. Names and measures come from the catalogs. */
-const ingredientChanges = async (read: Read, before: Recipe['ingredients'], after: readonly Ingredient[], context: ToolContext): Promise<string[] | Refusal> => {
+export const ingredientChanges = async (read: Read, before: readonly RecipeIngredient[], after: readonly Ingredient[], context: ToolContext): Promise<string[] | Refusal> => {
   const lines: string[] = [];
   const flexible = textOf('recipes.flexible', context.locale);
   for (const ingredient of after) {

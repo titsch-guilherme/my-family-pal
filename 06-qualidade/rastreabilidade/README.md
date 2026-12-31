@@ -393,6 +393,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | and, ios, web, ali | CMD-LogFood, QRY-ListRecentAndFavoriteItems | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 AdicionarAlimento |
 | RF-ALI-DIARIO-018 | Ver no diário os ingredientes de cada prato | and, ios, web, ali | CMD-LogFood, CMD-LogPlannedMeal, QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0092 | R1 Diario |
 | RF-ALI-DIARIO-019 | Ajustar os ingredientes ao registrar | and, ios, web, ali | CMD-LogFood, CMD-LogPlannedMeal, CMD-UpdateDiaryEntry | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0092 | R1 Diario, AdicionarAlimento |
+| RF-ALI-DIARIO-020 | Alterar os valores de um registro de calorias rápidas | and, ios, web, ali | CMD-UpdateDiaryEntry | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 Diario |
 
 #### Preferências e restrições (`preferencias-e-restricoes`)
 

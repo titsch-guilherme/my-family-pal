@@ -3,7 +3,7 @@ id: HU-ALI-RESTRICAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-31
 ---
 
 # historias-de-usuario — preferencias-e-restricoes
@@ -120,6 +120,20 @@ Cenário: Troca manual de receita
   Dado um cardápio gerado
   Quando alguém troca uma receita por outra que tem amendoim
   Então o app avisa que "Lia" tem alergia a amendoim e pede confirmação antes de trocar
+
+Cenário: Restrições de alguém não lidas na página da refeição
+  Dado que o app não conseguiu ler as restrições de "Lia"
+  E que o almoço tem leite, e "Guilherme" é intolerante à lactose
+  Quando o usuário abre o almoço no cardápio
+  Então vê "Não foi possível ler as restrições de Lia.", com "Tentar de novo"
+  E continua vendo o aviso do leite para "Guilherme"
+
+Cenário: Trocar a receita sem ler as restrições de alguém
+  Dado que o app não conseguiu ler as restrições de "Lia"
+  E que "Strogonoff leve de frango" tem leite, e "Guilherme" é intolerante à lactose
+  Quando o usuário escolhe "Strogonoff leve de frango" para o almoço
+  Então o app pede confirmação, avisa do leite para "Guilherme" e diz que não leu as restrições de "Lia"
+  E pede a confirmação também quando a receita não tem conflito com quem foi lido
 ```
 
 **Casos de teste**
@@ -130,6 +144,8 @@ Cenário: Troca manual de receita
 | C02 Dieta de um membro | ali | — | — | and, ios, web |
 | C03 Poucas receitas compatíveis | ali | — | and, ios, web | and, ios, web |
 | C04 Troca manual de receita | ali | — | — | and, ios, web |
+| C05 Restrições de alguém não lidas na página da refeição | and, ios, web | — | and, ios, web | — |
+| C06 Trocar a receita sem ler as restrições de alguém | and, ios, web | — | and, ios, web | — |
 
 ### RF-ALI-RESTRICAO-005 — Avisos de restrição no alimento, na receita e no diário
 

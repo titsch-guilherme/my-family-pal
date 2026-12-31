@@ -31,11 +31,21 @@ export function useTaskCommand(context: BoardContext) {
   const client = useQueryClient();
   // Without waiting: the board shows its own loading, and a slow read must not hold the form.
   const readAgain = () => void client.invalidateQueries({ queryKey: keys.family(context.familyId), predicate: ({ queryKey }) => queryKey[2] !== 'edit' });
+  // A second click comes before `isPending` reaches the screen, and the service would do it all again.
+  const running = useRef(false);
   const command = useMutation({
     mutationFn: (run: (gateway: TasksGateway, familyId: string) => Promise<void>) => run(gateway, context.familyId),
     onSuccess: readAgain,
+    onSettled: () => {
+      running.current = false;
+    },
   });
-  return { ...command, readAgain } as const;
+  const mutate: typeof command.mutate = (...call) => {
+    if (running.current) return;
+    running.current = true;
+    command.mutate(...call);
+  };
+  return { ...command, mutate, readAgain } as const;
 }
 
 /** Takes whoever tried to save to the first field that is missing; the ref goes around the fields. */

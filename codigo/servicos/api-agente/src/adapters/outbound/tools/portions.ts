@@ -81,6 +81,8 @@ interface MeasuredFood {
   readonly food: Food;
   /** "1 fatia (50 g)". */
   readonly portion: string;
+  /** In g or mL. */
+  readonly base: number;
   readonly values: Values;
   readonly chosen: { readonly measureId: string; readonly quantity: number };
 }
@@ -106,6 +108,7 @@ export const measuredFood = async (read: Read, { foodId, name, measureId, quanti
   return {
     food,
     portion: chosen === plain ? portion : `${portion} (${foodAmountLabel(base, food.state === 'liquid' ? 'mL' : 'g', context)})`,
+    base,
     values: times(food.per100, base / 100),
     chosen: { measureId: measure.measureId, quantity: amount },
   };
