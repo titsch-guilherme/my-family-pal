@@ -317,6 +317,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         LaunchedEffect(closed) {
             val now = closed ?: return@LaunchedEffect
             var nowhere = false
+            var given = 0
             repeat((KEYBOARD_LOG_MILLIS / KEYBOARD_LOOK_MILLIS).toInt()) { look ->
                 delay(KEYBOARD_LOOK_MILLIS)
                 if (now.takes) return@LaunchedEffect
@@ -335,7 +336,14 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                         now.takes = true
                         return@LaunchedEffect
                     }
-                } else if (at != now.control) footer.giveBack(now.control)
+                } else if (at != now.control) {
+                    // TalkBack goes to the field once or twice as the keyboard closes. After that it is the person, who went back to it.
+                    if (at == now.field && ++given > GIVE_BACKS) {
+                        closed = null
+                        return@LaunchedEffect
+                    }
+                    footer.giveBack(now.control)
+                }
                 nowhere = at == null || at == now.field
             }
             closed = null
@@ -865,6 +873,9 @@ private const val LAST_SECONDS = 10
 private const val KEYBOARD_LOG_MILLIS = 2_000L
 private const val KEYBOARD_SETTLE_MILLIS = 500L
 private const val KEYBOARD_LOOK_MILLIS = 100L
+
+/** How many times the reader is taken from the field back to the control that it was on when the keyboard closed. */
+private const val GIVE_BACKS = 2
 
 /** The control the screen reader was on and the field in use, while the keyboard was open. */
 private class BeforeClosing {
