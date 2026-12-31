@@ -107,6 +107,20 @@ struct LargeTextLayoutTests {
         #expect(abs(added("responsabilidades") - (6 + height(MfpBadge(badge).fixedSize(), width: 1000, size))) <= 1)
     }
 
+    @Test func theSeparatorCountsWithTheWordItStaysWith() {
+        // The line has room for "Google", but not for "Google ·", which does not break.
+        let size = DynamicTypeSize.accessibility5, badge = "Ok"
+        func wide(_ view: some View) -> CGFloat {
+            UIHostingController(rootView: view.fixedSize().dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: 1000, height: 1000)).width
+        }
+        let word = wide(Text("Google").font(MfpFont.meta)), piece = wide(Text("Google\u{00A0}·").font(MfpFont.meta))
+        #expect(piece > word + 4)
+        // 30: the edges of the row.
+        let row = 30 + (word + piece) / 2 + MfpSpace.s3 + wide(MfpBadge(badge))
+        let added = height(item(meta: "Google · Eu", badge: badge), width: row, size) - height(item(meta: "Google · Eu"), width: row, size)
+        #expect(abs(added - (6 + height(MfpBadge(badge).fixedSize(), width: 1000, size))) <= 1)
+    }
+
     /// The end of a row of "Personalizar navegação": several controls, each of them still drawn.
     @Test func severalControlsGoBelowTogether() {
         func row(_ count: Int) -> some View {

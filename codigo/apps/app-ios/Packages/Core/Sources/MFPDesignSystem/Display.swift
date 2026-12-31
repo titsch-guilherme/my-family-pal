@@ -234,8 +234,8 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                 MfpBesideOrBelow(gap: MfpSpace.s3, belowGap: 6) {
                     content(titleLines: nil)
                     HStack(spacing: MfpSpace.s2) { trailing }
-                    longestWord(title, MfpFont.sans(16, .body, .bold))
-                    longestWord(meta ?? "", MfpFont.meta)
+                    words(title, MfpFont.sans(16, .body, .bold))
+                    words(shownMeta ?? "", MfpFont.meta)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             } else {
@@ -271,6 +271,9 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
         }
     }
 
+    /// mfp-list-item__meta: o separador " · " quebra depois do ponto, como no navegador.
+    private var shownMeta: String? { meta?.replacingOccurrences(of: " · ", with: "\u{00A0}· ") }
+
     private func content(titleLines: Int?) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             if let seal { MfpBadge(seal, tone: .success).padding(.bottom, 4) }
@@ -278,9 +281,9 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
             // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
             Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(titleLines)
                 .mfpLineHeight(seal == nil && notice == nil ? MfpFont.sansNaturalLineHeight : 1.3, size: 16)
-            // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
-            if let meta {
-                Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
+            // mfp-list-item__meta 13/1.4.
+            if let shownMeta {
+                Text(shownMeta).font(MfpFont.meta)
                     .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
             }
             if let notice {
@@ -293,13 +296,16 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
         }
     }
 
-    /// Only measured: beside `trailing`, the text must have room for its longest word.
-    private func longestWord(_ text: String, _ font: Font) -> some View {
-        Text(text.split(separator: " ").max { $0.count < $1.count } ?? "").font(font).lineLimit(1).hidden().accessibilityHidden(true)
+    /// Only measured: as wide as the widest piece of the text that no line can break ("Google ·" is one).
+    private func words(_ text: String, _ font: Font) -> some View {
+        VStack(spacing: 0) {
+            ForEach(Array(text.split(separator: " ").enumerated()), id: \.offset) { Text($0.element).font(font).lineLimit(1) }
+        }
+        .hidden().accessibilityHidden(true)
     }
 }
 
-/// The text and what ends its row: side by side while the text keeps half of the width and its longest words (the subviews
+/// The text and what ends its row: side by side while the text keeps half of the width and its widest words (the subviews
 /// after the second, never seen); otherwise the second goes below the text.
 struct MfpBesideOrBelow: Layout {
     let gap: CGFloat
@@ -328,7 +334,7 @@ struct MfpBesideOrBelow: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let p = plan(bounds.width, subviews)
-        subviews[0].place(at: CGPoint(x: bounds.minX, y: p.below ? bounds.minY : bounds.midY - p.text.height / 2), proposal: ProposedViewSize(p.text))
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: p.below ? bounds.minY : bounds.midY - p.text.height / 2), proposal: ProposedViewSize(width: p.text.width, height: nil))
         let x = p.below ? bounds.minX : bounds.maxX - p.end.width
         subviews[1].place(at: CGPoint(x: x, y: p.below ? bounds.maxY - p.end.height : bounds.midY - p.end.height / 2), proposal: ProposedViewSize(p.end))
         for word in subviews.dropFirst(2) { word.place(at: bounds.origin, proposal: .zero) }
