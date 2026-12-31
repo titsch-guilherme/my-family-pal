@@ -31,6 +31,8 @@ Falta conferir:
 
 Em 2026-12-31 o responsável aceitou a `INI-P-27`. Suíte Core no simulador: 70 testes, nenhuma falha. No iPhone 18 Pro Max, dia em andamento: em 200% em pé e deitado, e na letra máxima em pé, os círculos viram cartão com o anel ao lado, as refeições mostram o nome inteiro e nenhum widget corta texto. Na letra comum, o topo do painel está como antes.
 
+No iPad, com o mesmo dia: em 200%, o iPad mini em pé e o iPad Pro de 13 polegadas em pé e deitado; na letra máxima, parte do painel no iPad mini em pé. Cada widget ocupa a linha inteira, nada corta texto e o selo não cobre o ícone na navegação lateral.
+
 Falta ver com letra grande: widgets vazios, dia completo, erro e carregando.
 
 ## Só num iPhone de verdade
