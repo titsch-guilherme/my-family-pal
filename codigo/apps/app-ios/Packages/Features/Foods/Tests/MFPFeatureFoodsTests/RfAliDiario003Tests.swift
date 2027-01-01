@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import Testing
 @testable import MFPFeatureFoods
 @testable import MFPFeatureFoodsFakes
@@ -80,8 +81,37 @@ import Testing
         let banana = try await open(m, "banana", "Banana")
         #expect(HowMuch(banana, food: m.detailFood, quantity: "0").quantity == nil)
         #expect(HowMuch(banana, food: m.detailFood, quantity: "").quantity == nil)
-        #expect(T.addFoodQuantityInvalid == "Informe uma quantidade maior que 0.")
+        #expect(FoodUnits.quantityError("0") == "Informe uma quantidade maior que 0.")
+        #expect(FoodUnits.quantityError("") == "Informe uma quantidade maior que 0.")
+        // Above what the diary takes, it says the opposite (ALI-P-72).
+        for text in ["10000", "10.000", "12000"] {
+            #expect(HowMuch(banana, food: m.detailFood, measureId: "gram", quantity: text).quantity == nil)
+            #expect(FoodUnits.quantityError(text) == "Informe uma quantidade menor.")
+        }
+        #expect(HowMuch(banana, food: m.detailFood, measureId: "gram", quantity: "9999").quantity == 9999)
+        UnitsInUse.$override.withValue(.imperial) {
+            // 352.8 oz are 10,001.71 g, which the service refuses; 352.7 oz are 9,998.88 g.
+            #expect(HowMuch(banana, food: m.detailFood, measureId: "gram", quantity: "352,8").quantity == nil)
+            #expect(HowMuch(banana, food: m.detailFood, measureId: "gram", quantity: "352,7").quantity != nil)
+        }
         #expect(!m.done)
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C07 Alimento que não combina com a dieta - o aviso pergunta se registra mesmo assim")
+    func rfAliDiario003C07() {
+        T.portuguese = true
+        let own = DietaryRestrictions(diet: "vegetarian", restrictions: [], excludedAllergens: [])
+        let c = RestrictionConflict("Frango grelhado", allergens: ["milk"], notForDiets: ["vegetarian"], own: own, member: "Marina")
+        #expect(c.title == "Não combina com a dieta vegetariana de Marina")
+        #expect(c.question == "O aviso não impede: registrar mesmo assim?")
+    }
+
+    @Test("[RF-ALI-DIARIO-003] A receita que rende uma porção só diz \"rende 1 porção\" (ALI-P-74)")
+    func recipeOfOneServing() {
+        T.portuguese = true
+        #expect(DiaryFmt.recipeSubtitle(servings: 1, "leite", "intolerância à lactose", "Guilherme")
+            == "Receita da família · rende 1 porção · contém leite: atenção à intolerância à lactose de Guilherme")
+        #expect(DiaryFmt.recipeSubtitle(servings: 4, "leite", "intolerância à lactose", "Guilherme").contains("rende 4 porções"))
     }
 
     @Test("[RF-ALI-DIARIO-003] C06 Alimento com restrição do membro") func rfAliDiario003C06() async throws {

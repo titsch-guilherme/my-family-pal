@@ -5,7 +5,7 @@
 // último lugar de cada destino e tocar no destino atual.
 
 import { AboveNavigationProvider, BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useKeyboardOpen, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
-import { arrangeDestinations, destinationOf, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
+import { arrangeDestinations, currentDestination, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
 import { DestinationSectionsProvider, MainNavigationProvider, type DestinationSectionsValue, type MainNavigationValue } from '@mfp/web-navigation/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
@@ -131,7 +131,7 @@ export function AppLayout() {
   const badges = useDestinationBadges();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const current = destinationOf(pathname, destinations);
+  const current = currentDestination(pathname, location.search, destinations);
   const currentSection = current ? sectionOf(current, pathname) : null;
   const memory = useDestinationMemory(current, pathname, location.search);
   useDestinationScroll(isBarePath(pathname) ? null : current, `${pathname}${location.search}`);

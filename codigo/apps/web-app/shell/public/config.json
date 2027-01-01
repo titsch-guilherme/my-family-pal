@@ -14,7 +14,8 @@
     "goals": "http://localhost:3108/app/remotes/goals/mf-manifest.json",
     "assistant": "http://localhost:3109/app/remotes/assistant/mf-manifest.json",
     "onboarding": "http://localhost:3110/app/remotes/onboarding/mf-manifest.json",
-    "tasks": "http://localhost:3111/app/remotes/tasks/mf-manifest.json"
+    "tasks": "http://localhost:3111/app/remotes/tasks/mf-manifest.json",
+    "calendar": "http://localhost:3112/app/remotes/calendar/mf-manifest.json"
   },
   "flags": { "dev.fakeAdapters": true },
   "telemetry": { "sink": "console", "sampleRate": 1 }

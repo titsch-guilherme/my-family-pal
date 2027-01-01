@@ -622,7 +622,7 @@
     "TEXTO:timer.start": "627b2fdb7fcbd636",
     "TEXTO:timer.title": "2880e26e7b4e7ab0",
     "DADOS": "3f59bc117c9365db",
-    "ROTEIRO": "eb9227815ac9a8de",
+    "ROTEIRO": "e13fbb3a8e06d4ba",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
     "TEXTO:menu.dayGroup": "d128e81d43b67a86",
@@ -701,7 +701,8 @@
     "TEXTO:timer.lastMinute": "0510cd9e6d158178",
     "TEXTO:timer.left": "2a13e04930e2e8ce",
     "TEXTO:timer.started": "43d770d4ae2ad403",
-    "TEXTO:rewards.membersChanged": "a144cfab7a8d5847"
+    "TEXTO:rewards.membersChanged": "a144cfab7a8d5847",
+    "TEXTO:reminders.privacy": "0a8c3275d40c272d"
   },
   "mudancas": [
     {
@@ -2280,6 +2281,24 @@
       "para": "a144cfab7a8d5847"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1259",
+      "em": "2026-12-31T23:58:12",
+      "sha": "41d97167ce",
+      "de": "eb9227815ac9a8de",
+      "para": "b28fbd6e888def6d"
+    },
+    {
+      "item": "TEXTO:reminders.privacy",
+      "classe": "decisao",
+      "ref": "DEC-1265",
+      "em": "2026-12-31T23:58:13",
+      "sha": "41d97167ce",
+      "de": "",
+      "para": "0a8c3275d40c272d"
+    },
+    {
       "item": "TEXTO:menu.dayGroup",
       "classe": "decisao",
       "ref": "DEC-2700",
@@ -2287,6 +2306,15 @@
       "sha": "90ab1f90c",
       "de": "6b8e6d83a8969c60",
       "para": "d128e81d43b67a86"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1259",
+      "em": "2027-01-01T00:12:40",
+      "sha": "fb989c0515",
+      "de": "b28fbd6e888def6d",
+      "para": "e13fbb3a8e06d4ba"
     }
   ]
 }

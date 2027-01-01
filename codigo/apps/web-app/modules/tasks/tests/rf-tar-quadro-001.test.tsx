@@ -21,6 +21,15 @@ describe('RF-TAR-QUADRO-001 Ver o dia de cada membro', () => {
     expect(within(guilherme).getByText('45 min')).toBeTruthy();
   });
 
+  it('[RF-TAR-QUADRO-001] "Mais opções" leads to the reminders, which know they were opened from the board', async () => {
+    await renderTasks();
+    await group('Guilherme');
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }));
+    const menu = within(await screen.findByRole('dialog', { name: 'Mais opções' }));
+    expect(menu.getAllByRole('link').map((l) => l.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Estrelas', 'Recompensas', 'Caixa de tarefas', 'Lembretes']);
+    expect(menu.getByRole('link', { name: 'Lembretes' }).getAttribute('href')).toContain('/calendar/reminders?from=tasks');
+  });
+
   it('[RF-TAR-QUADRO-001] C02 a marked task counts in the progress and stays in place, looking done', async () => {
     await renderTasks();
     const guilherme = await group('Guilherme');

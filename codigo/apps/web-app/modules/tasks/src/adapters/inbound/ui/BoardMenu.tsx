@@ -1,4 +1,5 @@
 import { ListItemContent, ListItemIcon, Sheet, listItemClass } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
 import { Link } from 'react-router';
 import { BOX_PATH } from './AddTask.tsx';
 import { Glyph, ICON, rewardIcon } from './icons.tsx';
@@ -11,6 +12,7 @@ export function BoardMenu({ requests, onClose }: { readonly requests: number; re
     [STARS_PATH, ICON.star, t.stars.title, t.tasks.starsMenuHint],
     [requests > 0 ? REQUESTS_PATH : REWARDS_PATH, rewardIcon(null), t.rewards.title, requests === 0 ? undefined : requests === 1 ? t.tasks.requestsWaitingOne : t.tasks.requestsWaiting(requests)],
     [BOX_PATH, ICON.box, t.taskBox.title, t.tasks.boxMenuHint],
+    [routes.calendar.reminders('tasks'), ICON.bell, t.reminders.title, undefined],
   ] as const;
   return (
     <Sheet open title={t.planner.moreOptions} closeLabel={t.common.close} onClose={onClose}>

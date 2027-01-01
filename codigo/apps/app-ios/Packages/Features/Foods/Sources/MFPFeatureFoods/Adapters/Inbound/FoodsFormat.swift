@@ -124,14 +124,21 @@ enum FoodUnits {
     /// The quantity of a measure as typed on the screen: in oz or fl oz for the plain measures in US, else as kept.
     static func typedQuantity(_ stored: Double, _ measureId: String?) -> Double { plainBase(measureId).map { shown(stored, $0) } ?? stored }
 
-    /// The most the service takes, as kept (`maximum` of `quantity` in the commands of `codigo/contratos/nutrition`).
+    /// The most of an ingredient that the service takes, as kept (`maximum` of `quantity` in `codigo/contratos/nutrition`).
     static let maxQuantity = 10_000.0
+    /// The most the diary takes in one entry, as kept (RN-ALI-DIARIO-006).
+    static let maxDiaryQuantity = 9_999.0
 
     /// The quantity typed for a measure, as kept: back to g or mL for the plain measures. Nil above the limit, which in oz
     /// comes sooner.
-    static func storedQuantity(_ typed: Double, _ measureId: String?) -> Double? {
+    static func storedQuantity(_ typed: Double, _ measureId: String?, max: Double = maxDiaryQuantity) -> Double? {
         let kept = plainBase(measureId).map { stored(typed, $0) } ?? typed
-        return kept <= maxQuantity ? kept : nil
+        return kept <= max ? kept : nil
+    }
+
+    /// What is wrong with a typed quantity that was refused: too much of it, or none (RF-ALI-DIARIO-003 C05).
+    static func quantityError(_ text: String) -> String {
+        (Double(TypedNumber.normalized(text, portuguese: Fmt.pt)) ?? 0) > 0 ? T.addFoodQuantityTooLarge : T.addFoodQuantityInvalid
     }
 
     /// The weight of a measure in a line, whole in g or mL, one decimal in oz or fl oz ("100 g", "3,5 oz").

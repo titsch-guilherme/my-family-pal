@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createFakeTasksGateway, createFakeTasksState } from '../src/adapters/outbound/fake-tasks-gateway.ts';
 import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
@@ -7,6 +7,18 @@ import { renderTasks } from './harness.tsx';
 
 const type = async (value: string) => fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar' }), { target: { value } });
 const rows = () => [...document.querySelectorAll('.mfp-list-item')].map((e) => [e.querySelector('.mfp-list-item__title')?.textContent, e.querySelector('.mfp-list-item__meta')?.textContent]);
+
+/** Keys so close together that nothing else runs in between; each one goes after what the field shows by then. */
+const typeFast = (field: HTMLInputElement, keys: ReadonlyArray<string>) =>
+  act(() => {
+    for (const key of keys) {
+      const typed = `${field.value}${key}`;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(field, typed);
+      field.dispatchEvent(new InputEvent('input', { bubbles: true, data: key }));
+      // What was just typed is still there when the handler ends.
+      expect(field.value).toBe(typed);
+    }
+  });
 
 describe('RF-TAR-QUADRO-004 Buscar uma tarefa', () => {
   it('[RF-TAR-QUADRO-004] C01 finds by the name, with the type, who does it and the next date', async () => {
@@ -21,6 +33,14 @@ describe('RF-TAR-QUADRO-004 Buscar uma tarefa', () => {
       ]),
     );
     expect(location()).toBe('/tasks/search?q=LAVAR');
+  });
+
+  it('[RF-TAR-QUADRO-004] typing fast loses no letter, and the address follows', async () => {
+    const { location } = await renderTasks('/tasks/search');
+    const field = (await screen.findByRole('searchbox', { name: 'Buscar' })) as HTMLInputElement;
+    typeFast(field, [...'lavar as mãos']);
+    expect(field.value).toBe('lavar as mãos');
+    await waitFor(() => expect(new URLSearchParams(location().split('?')[1]).get('q')).toBe('lavar as mãos'));
   });
 
   it('[RF-TAR-QUADRO-004] C01 a result opens the task on its day', async () => {

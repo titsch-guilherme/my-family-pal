@@ -93,6 +93,9 @@ enum T {
     static func menuWithoutFor(_ what: String, _ member: String) -> String { pick("sem \(what) para \(member)", "without \(what) for \(member)") }
     static func menuDietFor(_ diet: String, _ member: String) -> String { pick("dieta \(diet) para \(member)", "\(diet) diet for \(member)") }
     static var menuNoRestrictionsAtTable: String { pick("sem restrições à mesa", "with no restrictions at the table") }
+    static func menuRestrictionsUnread(_ member: String) -> String { pick("Não foi possível ler as restrições de \(member).", "We couldn't read \(member)'s restrictions.") }
+    static var menuRestrictionsUnreadAll: String { pick("Não foi possível ler as restrições de todos.", "We couldn't read everyone's restrictions.") }
+    static func menuRestrictionsUnreadMany(_ members: String) -> String { pick("Não foi possível ler as restrições de \(members).", "We couldn't read the restrictions of \(members).") }
     static var menuDraftBanner: String { pick("Rascunho. Ajuste o que quiser e aprove para a família ver como cardápio da semana.", "Draft. Adjust anything you want and approve it so the family sees it as the week's menu.") }
     static var menuApprove: String { pick("Aprovar", "Approve") }
     static func menuProteinNotMetTitle(_ name: String) -> String { pick("Meta de proteína de \(name) não atendida", "\(name)'s protein target not met") }

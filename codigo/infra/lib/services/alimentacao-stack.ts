@@ -25,7 +25,7 @@ import { catalogFilesParameter } from '../backoffice-web-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
-import { DIRECT_FAMILY_EVENTS, dataExport, direct, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory, type ServiceSides } from './cqrs-service.ts';
+import { DIRECT_FAMILY_EVENTS, dataErasure, dataExport, direct, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory, type ServiceSides } from './cqrs-service.ts';
 import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 
@@ -174,6 +174,7 @@ export class AlimentacaoStack extends Stack {
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
     serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
+    dataErasure(this, prefix, fn, { bus: props.bus, alarms: props.alarms, service: SERVICE, key: props.key, variables: { TABLE_NAME: props.writeTable.tableName, READ_TABLE_NAME: props.readTable.tableName }, tables: [props.writeTable.tableArn, props.readTable.tableArn], pseudonym });
     if (props.exports) {
       const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
         TABLE_NAME: props.writeTable.tableName,

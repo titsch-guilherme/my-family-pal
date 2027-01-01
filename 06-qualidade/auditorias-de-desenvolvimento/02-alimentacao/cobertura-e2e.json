@@ -4478,7 +4478,8 @@
       "cenario": "C07",
       "titulo": "Alimento que não combina com a dieta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -4804,7 +4805,8 @@
       "cenario": "C08",
       "titulo": "Prato que saiu do catálogo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "28-alimento-no-cardapio"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -6025,7 +6027,8 @@
       "cenario": "C01",
       "titulo": "Mudar só as calorias",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6047,7 +6050,8 @@
       "cenario": "C02",
       "titulo": "Mudar só um macro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6069,7 +6073,8 @@
       "cenario": "C03",
       "titulo": "Preencher ou apagar um macro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6091,7 +6096,8 @@
       "cenario": "C04",
       "titulo": "Mudar a descrição",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",
@@ -6113,7 +6119,8 @@
       "cenario": "C06",
       "titulo": "Valor fora do limite ao alterar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-020",

@@ -102,6 +102,22 @@ import UIKit
         try await gravar("diario-editar") { EditEntryPage(model: m, entry: e, who: DiaryFmt.who(day, e), close: {}) }
     }
 
+    /// "Café na padaria" of the prototype (`editarRapidas`, `editarRapidasAviso`).
+    private func rapidas(_ id: String, _ values: Macros) async throws {
+        let w = FoodsWorld()
+        await w.add(meal: .afternoonSnack).logQuick(values, name: "Café na padaria", defaultName: T.addFoodQuickCalories)
+        let m = await w.diary()
+        let day = try #require(m.day)
+        let e = try #require(day.diary.value?.entries.first { $0.name == "Café na padaria" })
+        try await gravar(id) { EditEntryPage(model: m, entry: e, who: DiaryFmt.who(day, e), close: {}) }
+    }
+
+    @Test("[RF-ALI-DIARIO-020] diario-editar-rapidas")
+    func diarioEditarRapidas() async throws { try await rapidas("diario-editar-rapidas", Macros(250, 8, 30, 0)) }
+
+    @Test("[RF-ALI-DIARIO-020] diario-editar-rapidas-aviso")
+    func diarioEditarRapidasAviso() async throws { try await rapidas("diario-editar-rapidas-aviso", Macros(250, 12, 30, 20)) }
+
     @Test("[RF-ALI-DIARIO-008] diario-removido")
     func diarioRemovido() async throws {
         let m = await FoodsWorld().diary()

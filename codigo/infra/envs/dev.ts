@@ -65,9 +65,9 @@ export const dev: EnvConfig = {
   // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
   // Prod keeps it hidden until each capability passes its own G0.
   // The Assistant has been shown in dev since before its model answered (DEC-1651).
-  // Tasks (module 08) stays hidden until all its screens and its service are there. When it comes in, the assistant also
-  // offers it in the navigation and in the shortcuts (api-agente, src/domain/navigation.ts).
-  webApp: { hiddenModules: ['tasks'] },
+  // Tasks and Calendar (module 08) stay hidden until all their screens and services are there. When they come in, the assistant also
+  // offers them in the navigation and in the shortcuts (api-agente, src/domain/navigation.ts).
+  webApp: { hiddenModules: ['tasks', 'calendar'] },
   assistant: {
     throttle: { rate: 5, burst: 10 },
     dependentPhotos: true,
