@@ -28,6 +28,11 @@ class FakeSessionProvider(
         }
         return nextSignIn
     }
+    var accountChoices = 0
+    override suspend fun signInWithAnotherAccount(): SignInOutcome {
+        accountChoices++
+        return signIn()
+    }
     var reauthentications = 0
     override suspend fun reauthenticate(): SignInOutcome {
         reauthentications++

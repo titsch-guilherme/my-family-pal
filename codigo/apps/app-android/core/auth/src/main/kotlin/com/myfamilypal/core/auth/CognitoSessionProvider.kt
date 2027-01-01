@@ -38,8 +38,8 @@ class CognitoSessionProvider(
     private val blockedState = MutableStateFlow(false)
     override val blocked: StateFlow<Boolean> = blockedState.asStateFlow()
 
-    /** [reauthenticate] adds `prompt=login`: the managed login asks for the sign-in again instead of reusing the session. */
-    fun authorizeUrl(challenge: String, stateValue: String, reauthenticate: Boolean = false): String {
+    /** [prompt] is for the sign-ins that cannot reuse the session of the browser: [SIGN_IN_AGAIN] and [CHOOSE_ACCOUNT]. */
+    fun authorizeUrl(challenge: String, stateValue: String, prompt: String? = null): String {
         val params = linkedMapOf(
             "response_type" to "code",
             "client_id" to config.clientId,
@@ -50,19 +50,21 @@ class CognitoSessionProvider(
             "code_challenge_method" to "S256",
             "state" to stateValue,
         )
-        if (reauthenticate) params["prompt"] = "login"
+        if (prompt != null) params["prompt"] = prompt
         return "${config.domain}/oauth2/authorize?" + params.entries.joinToString("&") { (k, v) -> "$k=${URLEncoder.encode(v, "UTF-8").replace("+", "%20")}" }
     }
 
-    override suspend fun signIn(): SignInOutcome = authorize(reauthenticate = false)
+    override suspend fun signIn(): SignInOutcome = authorize()
 
-    override suspend fun reauthenticate(): SignInOutcome = authorize(reauthenticate = true)
+    override suspend fun signInWithAnotherAccount(): SignInOutcome = authorize(prompt = CHOOSE_ACCOUNT)
 
-    private suspend fun authorize(reauthenticate: Boolean): SignInOutcome {
+    override suspend fun reauthenticate(): SignInOutcome = authorize(reauthenticate = true, prompt = SIGN_IN_AGAIN)
+
+    private suspend fun authorize(reauthenticate: Boolean = false, prompt: String? = null): SignInOutcome {
         val verifier = Pkce.verifier()
         val expectedState = Pkce.state()
         val redirect = AuthRedirects.begin()
-        browser.open(authorizeUrl(Pkce.challenge(verifier), expectedState, reauthenticate))
+        browser.open(authorizeUrl(Pkce.challenge(verifier), expectedState, prompt))
         val url = redirect.await() ?: return SignInOutcome.Cancelled
         val query = parseQuery(url)
         if (query["state"] != expectedState) return SignInOutcome.Failed
@@ -215,6 +217,12 @@ class CognitoSessionProvider(
 
     private companion object {
         const val REFRESH_MARGIN_MS = 60_000L
+
+        /** The managed login asks for the sign-in instead of reusing its session. */
+        const val SIGN_IN_AGAIN = "login"
+
+        /** And Google asks which account, even with a single one in the browser. */
+        const val CHOOSE_ACCOUNT = "login select_account"
 
         fun parseQuery(url: String): Map<String, String> =
             url.substringAfter('?', "").substringBefore('#').split('&').filter { it.contains('=') }.associate {

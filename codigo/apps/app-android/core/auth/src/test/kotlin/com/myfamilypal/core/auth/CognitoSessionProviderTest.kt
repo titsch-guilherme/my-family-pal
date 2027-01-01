@@ -67,6 +67,21 @@ class CognitoSessionProviderTest {
         assertTrue(!provider.authorizeUrl("c", "s").contains("prompt="))
     }
 
+    @Test
+    fun `(RF-IDF-CONVITE-014) C03 another account is asked of the managed login and of Google, and takes the place of the first (DIV-2781)`() = runTest {
+        val ana = Tokens(jwt("""{"sub":"s-1","mfp:uid":"u-ana","exp":4102444800}"""), null, "refresh-ana", Long.MAX_VALUE)
+        val bia = jwt("""{"sub":"s-2","mfp:uid":"u-bia","exp":4102444800}""")
+        var opened = ""
+        val provider = CognitoSessionProvider(config, FakeEndpoint(TokenResponse(bia, null, "refresh-bia", 3600)), MemoryStore(ana), { opened = it })
+        provider.signOut()
+        val result = async { provider.signInWithAnotherAccount() }
+        yield()
+        assertTrue(opened.contains("prompt=login%20select_account") && opened.contains("identity_provider=Google"))
+        AuthRedirects.deliver("com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Success, result.await())
+        assertEquals("u-bia", provider.session.value?.userId)
+    }
+
     /** The outcome of a reauthentication that comes back with [response], over the session of [store]. */
     private suspend fun TestScope.reauthenticated(endpoint: FakeEndpoint, store: MemoryStore): Pair<SignInOutcome, CognitoSessionProvider> {
         var opened = ""

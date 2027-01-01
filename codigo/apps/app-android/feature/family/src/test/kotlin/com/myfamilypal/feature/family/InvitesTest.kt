@@ -446,6 +446,7 @@ class InvitesTest {
         w.session.nextSignIn = SignInOutcome.Cancelled
         vm.signInWithOtherAccount()
         advanceUntilIdle()
+        assertEquals(1, w.session.accountChoices, "sem pedir a escolha, a mesma conta pode voltar (DIV-2781)")
         assertIs<State.SignedOut>(vm.state.value)
     }
 }

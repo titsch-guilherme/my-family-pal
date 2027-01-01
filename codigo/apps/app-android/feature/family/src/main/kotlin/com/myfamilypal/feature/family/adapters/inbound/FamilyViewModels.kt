@@ -1076,7 +1076,7 @@ class InviteViewModel @Inject constructor(
     fun signInWithOtherAccount() {
         viewModelScope.launch {
             session.signOut()
-            if (session.signIn() == SignInOutcome.Success) refresh()
+            if (session.signInWithAnotherAccount() == SignInOutcome.Success) refresh()
         }
     }
 
