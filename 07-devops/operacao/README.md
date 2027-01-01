@@ -136,6 +136,15 @@ A cópia (`DEC-1212`) fica na `mfp-security`, em `mfp-security-backoffice-audit-
 
 O Stream só entrega o que foi gravado depois de ligado. Se a fila `mfp-<env>-backoffice-audit-archiver-dlq` tiver mensagem, corrija a causa e copie de novo os registros do período: a tabela guarda tudo, na partição `DAY#<data>`, e copiar um registro que já está lá não muda nada.
 
+### 3.7 A limpeza de dados parou numa DLQ
+
+Uma mensagem em `mfp-<env>-<serviço>-data-erasure-dlq` é uma família excluída (`DEC-2740`) ou uma pessoa que saiu dela (`DEC-2741`) com dados ainda guardados naquele serviço. Em `prod`, a fila tem alarme. Em `dev`, quem avisa é o `mfp-dev-high-consumer-failures`: as 5 tentativas levam cerca de 48 minutos e cabem na janela de uma hora dele.
+
+1. Ache a causa nos logs da função `data-erasure` do serviço. Eles só trazem `family_hash`.
+2. Corrija a causa. Um evento sem família, ou com uma no envelope e outra nos dados, falha sempre: não o devolva à fila.
+3. Em Tarefas, a limpeza espera o acesso ao Google ser devolvido. Se houver mensagem também em `mfp-<env>-tarefas-e-calendario-calendar-sync-dlq`, devolva primeiro a dela e espere a fila esvaziar.
+4. Devolva a mensagem da limpeza (`aws sqs start-message-move-task`, com o perfil do ambiente; em `prod`, com o ok do responsável). Apagar de novo o que já saiu não muda nada.
+
 ## 4. Backups e recuperação
 
 - DynamoDB: PITR nas tabelas de `prod` (35 dias); backups sob demanda antes de migrações.
