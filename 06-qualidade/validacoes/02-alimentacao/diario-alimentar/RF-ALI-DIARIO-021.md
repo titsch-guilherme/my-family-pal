@@ -51,10 +51,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sair enquanto o app ainda lê | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Sair, e o item tem restrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Sair, e não dá para gravar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Sair com vários itens escolhidos | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Sair enquanto o app ainda lê | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Sair, e o item tem restrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Sair, e não dá para gravar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Sair com vários itens escolhidos | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2027-01-01 | `0994f4d90` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1141: suíte `web-app/foods`, 407 de 407, com `rf-ali-diario-021` |
+| E2 | 2027-01-01 | `bfeea7cc5` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1141: suíte `web-app/foods`, 413 de 413, depois da primeira revisão |
 
 ## 3. RNF verificados junto
 
