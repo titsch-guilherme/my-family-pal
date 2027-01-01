@@ -1712,6 +1712,14 @@ export const TEXTS = {
       "Ciclo de {days} dias · {workouts}, {rests}"
     ]
   },
+  "workouts.cycleSummaryOne": {
+    "en-US": [
+      "{days}-day cycle · {workouts}, {rests}"
+    ],
+    "pt-BR": [
+      "Ciclo de {days} dia · {workouts}, {rests}"
+    ]
+  },
   "workouts.createWorkoutPlan": {
     "en-US": [
       "Create workout plan"
@@ -1806,6 +1814,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "O ciclo fica com {days} dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres."
+    ]
+  },
+  "workouts.removeFromPlanCycleBodyOne": {
+    "en-US": [
+      "The cycle goes down to {days} day and the days after it are renumbered. The workout and its sessions stay, in Free workouts."
+    ],
+    "pt-BR": [
+      "O ciclo fica com {days} dia e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres."
     ]
   },
   "workouts.removeFromPlanTitle": {
