@@ -81,6 +81,11 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(digestIn(transcriptOf([...old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual([{ done: 'meal_log: Almoço: Arroz: Feijão' }, { done: 'recipes.deleteTitle: Sopa' }]);
   });
 
+  it.each(['start', 'log_set', 'finish', 'discard'])('tells "%s" sent to the app as closed, never as waiting: only the phone knows what became of it (DIV-2811)', (action) => {
+    const entries = transcriptOf([message(1, 'user', text('pedido')), message(2, 'assistant', { type: 'session_action', action, meta: 'Puxar 1', state: 'proposed' })]);
+    expect(entries.at(-1)?.text).toBe(`[card ${JSON.stringify({ workout: action, what: 'Puxar 1', closed: true })}]`);
+  });
+
   it('has a limit: the oldest go first', () => {
     const turns = (HISTORY_FOR_MODEL + EARLIER_FOR_MODEL) / 2;
     const [entry] = transcriptOf(talk(turns, undefined, (turn) => `${turn} ${'a'.repeat(140)}`));
