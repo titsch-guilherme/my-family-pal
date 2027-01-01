@@ -66,15 +66,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E13 | passou |
+| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
 | C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E13 | passou |
+| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
 | C02 A cópia da família mantém a fonte | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
-| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E13 | passou |
+| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E16 | passou |
 | C03 Alérgenos que a fonte não informa | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E13 | passou |
 | C04 Alimento genérico antes do produto de marca | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
@@ -124,6 +124,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-30 | `889289dc3e` | Local (Vitest, nuvem) | passou | [PR 1051](https://github.com/titsch-guilherme/my-family-pal/pull/1051): servico-alimentacao command-side 499 e query-side 365; web-app foods 356, menu 205, recipes 82 e shell 223, sem falha |
 | E14 | 2026-12-30 | `53e05ba78d` | Local (JVM, Gradle, nuvem) | passou | [PR 1047](https://github.com/titsch-guilherme/my-family-pal/pull/1047): suíte do módulo 02 no Android, 4.286 testes sem falha |
 | E15 | 2026-12-31 | `24e35a763e` | Local (swift test, macOS) | passou | [PR 1029](https://github.com/titsch-guilherme/my-family-pal/pull/1029): Menu 198, Foods 321 e Recipes 73, sem falha |
+| E16 | 2027-01-01 | `e1b8f71e63` | Local (Vitest e Playwright, nuvem) | passou | branch `claude/project-thread-s2rp83` (PR das rodadas r41 e r42 da Alimentação): web-app foods 413, menu 232, recipes 84, shell 226, ui-web 144 e teclado 70, sem falha; capturas de `detalheMarca` refeitas com o código 0078000000016 |
 
 ## 3. RNF verificados junto
 
