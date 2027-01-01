@@ -59,6 +59,7 @@ import com.myfamilypal.core.navigation.LocalAvailableDestinations
 import com.myfamilypal.core.navigation.LocalDestinationReselections
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.LocalMfpNotice
 import com.myfamilypal.core.navigation.LocalNavigationOrderStore
 import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.core.navigation.MfpDestinationBadges
@@ -180,13 +181,14 @@ fun MfpApp(
     val snackbars = remember { SnackbarHostState() }
     val docks = remember { MfpDocks() }
     val scope = rememberCoroutineScope()
+    val notice: (String) -> Unit = remember(scope) { { text -> scope.launch { snackbars.showSnackbar(MfpSnackbarVisuals(text)) } } }
     val savedText = stringResource(R.string.navigation_saved)
     val provider = entryProvider<NavKey> {
         entryInstallers.forEach { it.install(this) }
         entry<MfpRoute.NavigationSettings> { 
             CustomizeNavigationScreen(
                 navigationOrderStore, available, memberPreferences,
-                onSaved = { scope.launch { snackbars.showSnackbar(MfpSnackbarVisuals(savedText)) } },
+                onSaved = { notice(savedText) },
                 onBack = navigator::back,
             )
         }
@@ -219,6 +221,7 @@ fun MfpApp(
     ) {
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,
+            LocalMfpNotice provides notice,
             LocalMfpSheetTexts provides MfpSheetTexts(stringResource(R.string.sheet_discard_title), stringResource(R.string.sheet_keep_editing), stringResource(R.string.sheet_discard)),
             LocalMfpDocks provides docks,
             LocalMfpAboveNavigation provides aboveContent,

@@ -10,6 +10,9 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
@@ -102,6 +105,22 @@ class NavigationSectionsMockedTest {
         signIn()
         tap("Saúde")
         onSection("Treinos")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) the goal deleted on its own screen is said by the app on the one the person goes back to`() {
+        signIn()
+        tap("Saúde")
+        tap("Objetivos")
+        tap("Chegar a 78 kg")
+        see(hasContentDescription("Mais ações"))
+        app.onNode(hasContentDescription("Mais ações")).performClick()
+        tap("Excluir")
+        see("Excluir “Chegar a 78 kg”?")
+        app.onNode(hasText("Entendo que", substring = true) and hasClickAction()).performClick()
+        app.onAllNodesWithText("Excluir").onLast().performClick()
+        see("Objetivo excluído.")
+        onSection("Objetivos")
     }
 
     @Test

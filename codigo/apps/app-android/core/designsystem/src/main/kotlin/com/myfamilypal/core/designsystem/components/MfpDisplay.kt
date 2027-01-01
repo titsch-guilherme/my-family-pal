@@ -579,10 +579,7 @@ fun MfpActionDock(
     content: @Composable () -> Unit,
 ) {
     val bg = MfpTheme.colors.bgApp
-    val docks = LocalMfpDocks.current
-    val self = remember { Any() }
-    DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
-    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).onSizeChanged { docks?.heights?.set(self, it.height) }) {
+    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).mfpCountsAsDock()) {
         BoxWithConstraints(
             Modifier
                 .fillMaxWidth()
@@ -617,6 +614,15 @@ class MfpDocks {
 }
 
 val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
+
+/** What a screen keeps at its bottom edge: the notices of the app itself stay above it ([MfpDocks]). */
+@Composable
+internal fun Modifier.mfpCountsAsDock(): Modifier {
+    val docks = LocalMfpDocks.current
+    val self = remember { Any() }
+    DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
+    return onSizeChanged { docks?.heights?.set(self, it.height) }
+}
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
 @Composable

@@ -58,6 +58,7 @@ import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.LocalMfpNotice
 import com.myfamilypal.feature.goals.R
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.EntrySource
@@ -85,6 +86,7 @@ import java.util.Locale
 @Composable
 internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: SnackbarHostState) {
     val navigator = LocalMfpNavigator.current
+    val notice = LocalMfpNotice.current
     val loc = locale()
     val created = stringResource(R.string.goals_created, "%s")
     val recorded = stringResource(R.string.progress_recorded, "%s")
@@ -107,7 +109,6 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
         HealthMessage.EntryDeleted -> entryDeleted
         HealthMessage.NotSaved -> notSaved
     }
-    LaunchedEffect(Unit) { NoticeForNextScreen.take()?.let { snackbar.showSnackbar(text(it)) } }
     LaunchedEffect(effects) {
         // Not waited for: a tap on another goal opens it with the notice still on the screen.
         fun say(message: HealthMessage) {
@@ -119,6 +120,10 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
                 is HealthEffect.Navigate -> navigator.navigate(effect.route)
                 is HealthEffect.Replace -> navigator.replace(effect.route)
                 HealthEffect.Back -> navigator.back()
+                is HealthEffect.BackSaying -> {
+                    notice(text(effect.message))
+                    navigator.back()
+                }
                 is HealthEffect.Snackbar -> say(effect.message)
             }
         }
