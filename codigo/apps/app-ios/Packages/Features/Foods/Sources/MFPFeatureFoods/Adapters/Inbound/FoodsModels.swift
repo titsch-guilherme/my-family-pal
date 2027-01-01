@@ -146,9 +146,10 @@ public final class FoodsChanges {
     }
 
     /// "Ver diário" of what was said: the day and the person of the log, and not the ones on screen.
-    public func view(_ s: Said) {
-        memberId = s.memberId
-        date = s.date
+    public func view(_ s: Said) { view(memberId: s.memberId, date: s.date) }
+    func view(memberId: String, date: DiaryDay) {
+        self.memberId = memberId
+        self.date = date
         // Chosen, and not "today", also when the day turned since the log.
         dateToday = nil
         dayAsks += 1

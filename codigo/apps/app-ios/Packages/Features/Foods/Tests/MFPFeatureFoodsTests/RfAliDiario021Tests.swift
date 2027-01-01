@@ -291,7 +291,7 @@ import ViewInspector
         #expect(w.changes.dayAsks == asks + 1)
         try root.inspect().find(where: { (try? $0.callOnChange(oldValue: asks, newValue: w.changes.dayAsks)) != nil })
         #expect(flow.stack.isEmpty)
-        await diary.followAsked()
+        await diary.followAsked()?.value
         #expect(diary.day?.date == today.date.adding(days: -1) && diary.day?.memberId == today.memberId)
         #expect(diary.d.entries.contains { $0.name == "Banana" && $0.meal == .breakfast })
     }
