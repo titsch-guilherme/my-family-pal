@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-PROGRESSO-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-PROGRESSO-002 Ver histórico e gráfico de progresso
@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Poucos dados` | `6d144b6286f740be` | E2 |
 | RN | `RN-SAU-PROGRESSO-005` | `150ab7132407c802` | E2 |
 | Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `f3935e3109010ee7` | E24 |
-| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E24 |
+| Tela | `saude-e-exercicios/Progresso` | `fdd0ac5756bf6647` | E24 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -127,6 +127,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V11 | 2026-12-28 | só web: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02, C03 | — | E22 |
 | V12 | 2026-12-28 | só ios: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | — | C01: a tela da r41 passou neste app na E23, do PR 955, e o contrato só ganhou goalIds, campo opcional que a leitura do histórico no iPhone ainda ignora; C02: a tela da r41 passou neste app na E23, do PR 955, e o contrato só ganhou goalIds, campo opcional que a leitura do histórico no iPhone ainda ignora; C03: a tela da r41 passou neste app na E23, do PR 955, e o contrato só ganhou goalIds, campo opcional que a leitura do histórico no iPhone ainda ignora | E23 |
 | V13 | 2026-12-28 | só and: Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` falta em and; Tela `saude-e-exercicios/Progresso` falta em and | C01, C02, C03 | — | E24 |
+| V14 | 2027-01-01 | Tela `saude-e-exercicios/Progresso` 9c383552→fdd0ac57 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E24 |
 
 ## 5. Critérios retirados
 

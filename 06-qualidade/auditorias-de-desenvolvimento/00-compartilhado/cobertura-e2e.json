@@ -494,8 +494,9 @@
       "cenario": "C04",
       "titulo": "Cinco destinos ou menos",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O caso pede cinco destinos, e com Tarefas e Calendário à vista o web-app de dev tem sete. Os testes de componente seguem cobrindo."
     },
     {
       "rf": "RF-APP-NAV-010",

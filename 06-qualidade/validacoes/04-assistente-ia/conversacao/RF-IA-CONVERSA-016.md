@@ -103,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Sem dados | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem dados | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ViewCardsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Sem dados | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C07 Sem dados | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/01-conversar-e-confirmar.yaml` | dev | E4 | passou |
 | C07 Sem dados | ios |  |  |  |  |  |
 | C07 Sem dados | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cartoes-de-visualizacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Sem dados | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
@@ -122,6 +123,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `bd72e0db` | Local Linux (nuvem): Vitest (api-agente, servico-alimentacao e servico-saude) | passou | PR titsch-guilherme/my-family-pal#511; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `ec372411` | Local Linux (nuvem): Vitest (web-app: assistant 111, ui-web 122) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#563; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E3 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E4 | 2027-01-01 | `1c7e1c9c3e` | dev | passou | PR titsch-guilherme/my-family-pal#1123; jornada 04/01 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

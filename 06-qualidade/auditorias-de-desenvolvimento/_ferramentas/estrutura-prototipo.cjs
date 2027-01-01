@@ -91,6 +91,17 @@ function telasDoModulo(design, F) {
 }
 
 // ---------------------------------------------------------------- o que roda dentro da página
+// Animação lenta (frases de "gerando", de 1,6 em 1,6 s) anda um passo e para: sem isto a célula dependia de quanto a
+// página demorou a abrir, e a base, lida pelo git, saía um passo à frente (DIV-2750).
+function umPassoSo() {
+  const original = window.setInterval.bind(window);
+  window.setInterval = (fn, ms, ...args) => {
+    if (typeof fn !== 'function' || !(ms >= 1000)) return original(fn, ms, ...args);
+    const id = original(() => { window.clearInterval(id); fn(...args); }, 50);
+    return id;
+  };
+}
+
 function estrutura(janela) {
   // Protótipo que responde à janela (FamiliaAdaptativa) não tem a moldura `.proto-screen`: a tela é a página inteira,
   // sem os controles do protótipo (`.proto-dock`), e a janela do navegador é que tem o tamanho pedido.
@@ -223,6 +234,7 @@ function servir(F) {
         const abrir = async (janela) => {
           const pg = await navegador.newPage({ viewport: janela ? { width: w, height: h } : { width: Math.max(w + 420, 1500), height: h + 320 } });
           try {
+            await pg.addInitScript(umPassoSo);
             await pg.goto(`http://127.0.0.1:${porta}/${t.rel}?state=${encodeURIComponent(e)}&size=${z}&theme=light`, { waitUntil: 'load', timeout: 30000 });
             await pg.waitForSelector(janela ? '.proto' : '.proto-screen', { timeout: janela || t.janela ? 10000 : 3000 }).catch(() => {});
             await pg.waitForTimeout(450);    // a folha entra com animação de 280 ms

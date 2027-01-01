@@ -13,9 +13,18 @@ import javax.inject.Singleton
  * `minVersion`; while the projection is behind, the service answers 409 `projection-behind` and the read is asked again
  * after 1, 2, 4 and 8 s. After the last wait it is asked without `minVersion` and shows what comes: a delay never becomes
  * an error on screen. The version is forgotten on the first read that answers. One per app, kept in memory only.
+ *
+ * The other services learn of the family from its events, and no `minVersion` of theirs speaks of it: right after "Criar
+ * família" or an accepted invite they may still answer 403 `not-a-family-member`. For [JOINING_MS] after this run wrote an
+ * account or a family, that refusal is waited for in the same way (DIV-2761); at any other time it stands at once.
  */
 @Singleton
-class ReadYourWrites @Inject constructor() {
+class ReadYourWrites(private val nowMs: () -> Long) {
+    @Inject constructor() : this({ System.nanoTime() / 1_000_000 })
+
+    /** When this run last wrote an account or a family, whose ids have no `<kind>/` before them. */
+    private var joinedAt: Long? = null
+
     /** In the order written: a newer version is put back at the end, so [readMany] takes the newest writes. */
     private val written = linkedMapOf<String, Int>()
 
@@ -30,6 +39,7 @@ class ReadYourWrites @Inject constructor() {
 
     /** Keeps the highest version of each aggregate; true when the reply had any. */
     fun record(versions: List<AggregateVersion>): Boolean = synchronized(written) {
+        if (versions.any { '/' !in it.aggregateId }) joinedAt = nowMs()
         for ((aggregateId, version) in versions) {
             if (version > (written[aggregateId] ?: 0)) {
                 written.remove(aggregateId)
@@ -45,6 +55,7 @@ class ReadYourWrites @Inject constructor() {
         written.clear()
         latest.clear()
         seen.clear()
+        joinedAt = null
     }
 
     /** The version a read of the aggregate waits for, if a command of this run wrote it and no read has caught up. */
@@ -104,6 +115,7 @@ class ReadYourWrites @Inject constructor() {
             },
             caughtUp = { asked.forEach { forget(it.aggregateId, it.version) } },
             plain = { read(emptyList()) },
+            behind = { it.isProjectionBehind() || (it.isNotAMemberYet() && joinedJustNow()) },
         )
     }
 
@@ -116,12 +128,14 @@ class ReadYourWrites @Inject constructor() {
         }
     }
 
-    /** Asks [attempt] until it answers, waiting between the `projection-behind` answers; then the [plain] read (ADR-0078 §5). */
-    private suspend fun <T> waiting(attempt: suspend () -> MfpResult<T>, caughtUp: () -> Unit, plain: suspend () -> MfpResult<T>): MfpResult<T> {
+    private fun joinedJustNow(): Boolean = synchronized(written) { joinedAt?.let { nowMs() - it < JOINING_MS } ?: false }
+
+    /** Asks [attempt] until it answers, waiting between the answers of a projection that is behind; then the [plain] read (ADR-0078 §5). */
+    private suspend fun <T> waiting(attempt: suspend () -> MfpResult<T>, caughtUp: () -> Unit, plain: suspend () -> MfpResult<T>, behind: (MfpResult<T>) -> Boolean = { it.isProjectionBehind() }): MfpResult<T> {
         for (wait in listOf(0L) + DELAYS_MS) {
             if (wait > 0) delay(wait)
             val answer = attempt()
-            if (!answer.isProjectionBehind()) {
+            if (!behind(answer)) {
                 if (answer is MfpResult.Success) caughtUp()
                 return answer
             }
@@ -142,6 +156,11 @@ class ReadYourWrites @Inject constructor() {
 
         const val PROJECTION_BEHIND = "projection-behind"
 
+        const val NOT_A_MEMBER = "not-a-family-member"
+
+        /** How long after joining a family the other services may not know it yet. */
+        const val JOINING_MS = 60_000L
+
         /** Most pairs one read carries (the health contracts cap `versions` at 50). */
         const val MAX_VERSIONS_PER_READ = 50
 
@@ -153,5 +172,7 @@ class ReadYourWrites @Inject constructor() {
             if (minVersion == null) this else this + ("minVersion" to minVersion.toString())
 
         fun MfpResult<*>.isProjectionBehind(): Boolean = this is MfpResult.Failure && (error as? MfpError.Conflict)?.code == PROJECTION_BEHIND
+
+        private fun MfpResult<*>.isNotAMemberYet(): Boolean = this is MfpResult.Failure && (error as? MfpError.Forbidden)?.code == NOT_A_MEMBER
     }
 }

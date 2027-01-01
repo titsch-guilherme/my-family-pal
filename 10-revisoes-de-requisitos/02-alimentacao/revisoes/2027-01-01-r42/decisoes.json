@@ -1,0 +1,75 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2027-01-01-r42",
+  "gerado_em": "2027-01-01T05:33:44",
+  "exportado_em": "2027-01-01T04:35:00Z",
+  "revisor": "Coordenador, por delegação do Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador em 2027-01-01 04:35 UTC, com a delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"), pelo resumo da thread, sem abrir a página item a item. DEC-2723. O Cardapio entra aqui só pela DIV-2602 (trocarSemLista mostra só \"Você\"), que o coordenador aceitou às 04:29 UTC (DEC-2722), depois do registro da r41. Para o Guilherme revisar quando voltar.",
+  "itens": {
+    "RF:RF-ALI-ALIMENTO-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7d31479da28d9791",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-016",
+      "titulo": "Cadastrar alimento com os valores de uma porção do rótulo"
+    },
+    "RF:RF-ALI-RECEITA-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "abaee4a189e0bd8d",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-009",
+      "titulo": "Valores por ingrediente e nutrientes por porção"
+    },
+    "RF:RF-ALI-RESTRICAO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3b2914884236bddb",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-006",
+      "titulo": "Marcar alérgenos e dietas de um alimento da família"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cd61588430d08b39",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0b85665f226ece6a",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "33c0b402a880c905",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "FLUXO:alimentacao/01-registrar-no-diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ba3dc3de008adc85",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "titulo": "Fluxo 01. Registrar o que comeu"
+    },
+    "FLUXO:alimentacao/03-meta-restricoes-e-catalogo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "09d021757fa3bab1",
+      "tipo": "FLUXO",
+      "id": "alimentacao/03-meta-restricoes-e-catalogo",
+      "titulo": "Fluxo 03. Definir metas e restrições e cuidar dos alimentos da família"
+    }
+  }
+}

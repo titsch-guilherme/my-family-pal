@@ -1,0 +1,1781 @@
+{
+  "modulo": "08-tarefas-e-calendario",
+  "plataformas": [
+    "and",
+    "ios",
+    "web",
+    "mcp-mem"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C01",
+      "titulo": "Link válido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C01",
+      "titulo": "Link válido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C01",
+      "titulo": "Link válido",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C02",
+      "titulo": "Link que não é de agenda",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C02",
+      "titulo": "Link que não é de agenda",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C02",
+      "titulo": "Link que não é de agenda",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C04",
+      "titulo": "Ajuda para achar o link",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C04",
+      "titulo": "Ajuda para achar o link",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-002",
+      "cenario": "C04",
+      "titulo": "Ajuda para achar o link",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-006",
+      "cenario": "C03",
+      "titulo": "Tirar um link",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-006",
+      "cenario": "C03",
+      "titulo": "Tirar um link",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-AGENDA-006",
+      "cenario": "C03",
+      "titulo": "Tirar um link",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-MODELO-001",
+      "cenario": "C01",
+      "titulo": "Guardar ao criar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-001",
+      "cenario": "C01",
+      "titulo": "Guardar ao criar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-001",
+      "cenario": "C01",
+      "titulo": "Guardar ao criar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-MODELO-002",
+      "cenario": "C01",
+      "titulo": "Usar um modelo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-002",
+      "cenario": "C01",
+      "titulo": "Usar um modelo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-002",
+      "cenario": "C01",
+      "titulo": "Usar um modelo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-MODELO-002",
+      "cenario": "C02",
+      "titulo": "Caixa vazia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-002",
+      "cenario": "C02",
+      "titulo": "Caixa vazia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-002",
+      "cenario": "C02",
+      "titulo": "Caixa vazia",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-MODELO-003",
+      "cenario": "C01",
+      "titulo": "Mudar um modelo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-003",
+      "cenario": "C01",
+      "titulo": "Mudar um modelo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-003",
+      "cenario": "C01",
+      "titulo": "Mudar um modelo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-MODELO-003",
+      "cenario": "C02",
+      "titulo": "Excluir um modelo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-003",
+      "cenario": "C02",
+      "titulo": "Excluir um modelo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-MODELO-003",
+      "cenario": "C02",
+      "titulo": "Excluir um modelo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C01",
+      "titulo": "Mês",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C01",
+      "titulo": "Mês",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C01",
+      "titulo": "Mês",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C02",
+      "titulo": "Semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C02",
+      "titulo": "Semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C02",
+      "titulo": "Semana",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C03",
+      "titulo": "Agenda",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C03",
+      "titulo": "Agenda",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-001",
+      "cenario": "C03",
+      "titulo": "Agenda",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C01",
+      "titulo": "Evento com hora",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C01",
+      "titulo": "Evento com hora",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C01",
+      "titulo": "Evento com hora",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C02",
+      "titulo": "Dia inteiro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C02",
+      "titulo": "Dia inteiro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C02",
+      "titulo": "Dia inteiro",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C03",
+      "titulo": "Repetição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C03",
+      "titulo": "Repetição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C03",
+      "titulo": "Repetição",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C04",
+      "titulo": "Fim antes do início",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C04",
+      "titulo": "Fim antes do início",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-002",
+      "cenario": "C04",
+      "titulo": "Fim antes do início",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-003",
+      "cenario": "C01",
+      "titulo": "Mudar só uma vez",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-003",
+      "cenario": "C01",
+      "titulo": "Mudar só uma vez",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-003",
+      "cenario": "C01",
+      "titulo": "Mudar só uma vez",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-003",
+      "cenario": "C02",
+      "titulo": "Excluir os próximos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-003",
+      "cenario": "C02",
+      "titulo": "Excluir os próximos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-003",
+      "cenario": "C02",
+      "titulo": "Excluir os próximos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-004",
+      "cenario": "C01",
+      "titulo": "Por membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-004",
+      "cenario": "C01",
+      "titulo": "Por membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-004",
+      "cenario": "C01",
+      "titulo": "Por membro",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-005",
+      "cenario": "C01",
+      "titulo": "Achar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-005",
+      "cenario": "C01",
+      "titulo": "Achar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-005",
+      "cenario": "C01",
+      "titulo": "Achar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-005",
+      "cenario": "C02",
+      "titulo": "Nada encontrado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-005",
+      "cenario": "C02",
+      "titulo": "Nada encontrado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-005",
+      "cenario": "C02",
+      "titulo": "Nada encontrado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-006",
+      "cenario": "C01",
+      "titulo": "Camadas desligadas no começo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-006",
+      "cenario": "C01",
+      "titulo": "Camadas desligadas no começo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-006",
+      "cenario": "C01",
+      "titulo": "Camadas desligadas no começo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-006",
+      "cenario": "C02",
+      "titulo": "Ligar tarefas domésticas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-006",
+      "cenario": "C02",
+      "titulo": "Ligar tarefas domésticas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-006",
+      "cenario": "C02",
+      "titulo": "Ligar tarefas domésticas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-calendario-e-agendas-por-link"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-007",
+      "cenario": "C01",
+      "titulo": "O que ele vê",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-007",
+      "cenario": "C01",
+      "titulo": "O que ele vê",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-007",
+      "cenario": "C01",
+      "titulo": "O que ele vê",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-007",
+      "cenario": "C02",
+      "titulo": "Só leitura",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-007",
+      "cenario": "C02",
+      "titulo": "Só leitura",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CALENDARIO-007",
+      "cenario": "C02",
+      "titulo": "Só leitura",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-001",
+      "cenario": "C01",
+      "titulo": "Tarefa com estrelas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-001",
+      "cenario": "C01",
+      "titulo": "Tarefa com estrelas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-001",
+      "cenario": "C01",
+      "titulo": "Tarefa com estrelas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-002",
+      "cenario": "C01",
+      "titulo": "Tarefa feita",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-002",
+      "cenario": "C01",
+      "titulo": "Tarefa feita",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-002",
+      "cenario": "C01",
+      "titulo": "Tarefa feita",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-003",
+      "cenario": "C01",
+      "titulo": "Saldo e histórico",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-003",
+      "cenario": "C01",
+      "titulo": "Saldo e histórico",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-003",
+      "cenario": "C01",
+      "titulo": "Saldo e histórico",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C01",
+      "titulo": "Criar uma recompensa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C01",
+      "titulo": "Criar uma recompensa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C01",
+      "titulo": "Criar uma recompensa",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C02",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C02",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C02",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C04",
+      "titulo": "Excluir",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C04",
+      "titulo": "Excluir",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-004",
+      "cenario": "C04",
+      "titulo": "Excluir",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-005",
+      "cenario": "C01",
+      "titulo": "Adulto resgata",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-005",
+      "cenario": "C01",
+      "titulo": "Adulto resgata",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-005",
+      "cenario": "C01",
+      "titulo": "Adulto resgata",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-005",
+      "cenario": "C02",
+      "titulo": "Dependente pede",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-005",
+      "cenario": "C02",
+      "titulo": "Dependente pede",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-005",
+      "cenario": "C02",
+      "titulo": "Dependente pede",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-006",
+      "cenario": "C01",
+      "titulo": "Estrelas extras",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-006",
+      "cenario": "C01",
+      "titulo": "Estrelas extras",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ESTRELA-006",
+      "cenario": "C01",
+      "titulo": "Estrelas extras",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-HABITO-001",
+      "cenario": "C01",
+      "titulo": "Mês do hábito",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-HABITO-001",
+      "cenario": "C01",
+      "titulo": "Mês do hábito",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-HABITO-001",
+      "cenario": "C01",
+      "titulo": "Mês do hábito",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-HABITO-004",
+      "cenario": "C01",
+      "titulo": "Contagem até o fim",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-HABITO-004",
+      "cenario": "C01",
+      "titulo": "Contagem até o fim",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-HABITO-004",
+      "cenario": "C01",
+      "titulo": "Contagem até o fim",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C01",
+      "titulo": "Um grupo por membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C01",
+      "titulo": "Um grupo por membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C01",
+      "titulo": "Um grupo por membro",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C02",
+      "titulo": "Progresso do dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C02",
+      "titulo": "Progresso do dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C02",
+      "titulo": "Progresso do dia",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C03",
+      "titulo": "Escolher um membro no celular",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C03",
+      "titulo": "Escolher um membro no celular",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C03",
+      "titulo": "Escolher um membro no celular",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C04",
+      "titulo": "Mostrar só uma parte do dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C04",
+      "titulo": "Mostrar só uma parte do dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C04",
+      "titulo": "Mostrar só uma parte do dia",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C07",
+      "titulo": "Família sem tarefas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C07",
+      "titulo": "Família sem tarefas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-001",
+      "cenario": "C07",
+      "titulo": "Família sem tarefas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C01",
+      "titulo": "Dia seguinte",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C01",
+      "titulo": "Dia seguinte",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C01",
+      "titulo": "Dia seguinte",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C03",
+      "titulo": "Voltar para hoje",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C03",
+      "titulo": "Voltar para hoje",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C03",
+      "titulo": "Voltar para hoje",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C04",
+      "titulo": "Semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C04",
+      "titulo": "Semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-002",
+      "cenario": "C04",
+      "titulo": "Semana",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-003",
+      "cenario": "C01",
+      "titulo": "Esconder concluídas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-003",
+      "cenario": "C01",
+      "titulo": "Esconder concluídas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-003",
+      "cenario": "C01",
+      "titulo": "Esconder concluídas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-003",
+      "cenario": "C02",
+      "titulo": "Esconder um membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-003",
+      "cenario": "C02",
+      "titulo": "Esconder um membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-003",
+      "cenario": "C02",
+      "titulo": "Esconder um membro",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-004",
+      "cenario": "C01",
+      "titulo": "Achar pelo nome",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-004",
+      "cenario": "C01",
+      "titulo": "Achar pelo nome",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-004",
+      "cenario": "C01",
+      "titulo": "Achar pelo nome",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-004",
+      "cenario": "C02",
+      "titulo": "Nada encontrado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-004",
+      "cenario": "C02",
+      "titulo": "Nada encontrado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-004",
+      "cenario": "C02",
+      "titulo": "Nada encontrado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C01",
+      "titulo": "Marcar com um toque",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C01",
+      "titulo": "Marcar com um toque",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C01",
+      "titulo": "Marcar com um toque",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C02",
+      "titulo": "Desmarcar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C02",
+      "titulo": "Desmarcar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C02",
+      "titulo": "Desmarcar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C03",
+      "titulo": "Marcar para outra pessoa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C03",
+      "titulo": "Marcar para outra pessoa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-005",
+      "cenario": "C03",
+      "titulo": "Marcar para outra pessoa",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-006",
+      "cenario": "C01",
+      "titulo": "Pular",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-006",
+      "cenario": "C01",
+      "titulo": "Pular",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-006",
+      "cenario": "C01",
+      "titulo": "Pular",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-006",
+      "cenario": "C02",
+      "titulo": "Desfazer",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-006",
+      "cenario": "C02",
+      "titulo": "Desfazer",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-006",
+      "cenario": "C02",
+      "titulo": "Desfazer",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-007",
+      "cenario": "C01",
+      "titulo": "Só esta vez",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-007",
+      "cenario": "C01",
+      "titulo": "Só esta vez",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-007",
+      "cenario": "C01",
+      "titulo": "Só esta vez",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-007",
+      "cenario": "C02",
+      "titulo": "Desta em diante",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-007",
+      "cenario": "C02",
+      "titulo": "Desta em diante",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-007",
+      "cenario": "C02",
+      "titulo": "Desta em diante",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-008",
+      "cenario": "C01",
+      "titulo": "Excluir a repetição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-008",
+      "cenario": "C01",
+      "titulo": "Excluir a repetição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-008",
+      "cenario": "C01",
+      "titulo": "Excluir a repetição",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-008",
+      "cenario": "C02",
+      "titulo": "Excluir tudo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-008",
+      "cenario": "C02",
+      "titulo": "Excluir tudo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-008",
+      "cenario": "C02",
+      "titulo": "Excluir tudo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C01",
+      "titulo": "Marcar as próprias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C01",
+      "titulo": "Marcar as próprias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C01",
+      "titulo": "Marcar as próprias",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C02",
+      "titulo": "Pegar uma tarefa livre",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C02",
+      "titulo": "Pegar uma tarefa livre",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C02",
+      "titulo": "Pegar uma tarefa livre",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C03",
+      "titulo": "Sem criar nem mudar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C03",
+      "titulo": "Sem criar nem mudar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-009",
+      "cenario": "C03",
+      "titulo": "Sem criar nem mudar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-estrelas-e-dependente-com-conta"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-010",
+      "cenario": "C01",
+      "titulo": "Última tarefa do dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-010",
+      "cenario": "C01",
+      "titulo": "Última tarefa do dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-QUADRO-010",
+      "cenario": "C01",
+      "titulo": "Última tarefa do dia",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C01",
+      "titulo": "Rotina diária",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C01",
+      "titulo": "Rotina diária",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C01",
+      "titulo": "Rotina diária",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C02",
+      "titulo": "Dias da semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C02",
+      "titulo": "Dias da semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C02",
+      "titulo": "Dias da semana",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C04",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C04",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-001",
+      "cenario": "C04",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-002",
+      "cenario": "C01",
+      "titulo": "No dia seguinte ela volta limpa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-002",
+      "cenario": "C01",
+      "titulo": "No dia seguinte ela volta limpa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-002",
+      "cenario": "C01",
+      "titulo": "No dia seguinte ela volta limpa",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-003",
+      "cenario": "C01",
+      "titulo": "Cada um marca a sua",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-003",
+      "cenario": "C01",
+      "titulo": "Cada um marca a sua",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-ROTINA-003",
+      "cenario": "C01",
+      "titulo": "Cada um marca a sua",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-quadro-e-rotinas"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C01",
+      "titulo": "Com data",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C01",
+      "titulo": "Com data",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C01",
+      "titulo": "Com data",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C02",
+      "titulo": "Com hora",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C02",
+      "titulo": "Com hora",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C02",
+      "titulo": "Com hora",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C03",
+      "titulo": "Sem data",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C03",
+      "titulo": "Sem data",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C03",
+      "titulo": "Sem data",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C04",
+      "titulo": "Toda semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C04",
+      "titulo": "Toda semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C04",
+      "titulo": "Toda semana",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C05",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C05",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-001",
+      "cenario": "C05",
+      "titulo": "Campos obrigatórios",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "cenario": "C01",
+      "titulo": "Passou do dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "cenario": "C01",
+      "titulo": "Passou do dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "cenario": "C01",
+      "titulo": "Passou do dia",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "cenario": "C02",
+      "titulo": "Fazer depois",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "cenario": "C02",
+      "titulo": "Fazer depois",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-002",
+      "cenario": "C02",
+      "titulo": "Fazer depois",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-003",
+      "cenario": "C01",
+      "titulo": "Começou um novo ciclo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-003",
+      "cenario": "C01",
+      "titulo": "Começou um novo ciclo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-003",
+      "cenario": "C01",
+      "titulo": "Começou um novo ciclo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-004",
+      "cenario": "C01",
+      "titulo": "Um tempo depois",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-004",
+      "cenario": "C01",
+      "titulo": "Um tempo depois",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-004",
+      "cenario": "C01",
+      "titulo": "Um tempo depois",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C01",
+      "titulo": "Aparece em \"Livres\"",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C01",
+      "titulo": "Aparece em \"Livres\"",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C01",
+      "titulo": "Aparece em \"Livres\"",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C02",
+      "titulo": "Quem fez",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C02",
+      "titulo": "Quem fez",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C02",
+      "titulo": "Quem fez",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C03",
+      "titulo": "Pegar para mim",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C03",
+      "titulo": "Pegar para mim",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-005",
+      "cenario": "C03",
+      "titulo": "Pegar para mim",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-006",
+      "cenario": "C01",
+      "titulo": "Uma para cada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-006",
+      "cenario": "C01",
+      "titulo": "Uma para cada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-006",
+      "cenario": "C01",
+      "titulo": "Uma para cada",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    },
+    {
+      "rf": "RF-TAR-CHORE-007",
+      "cenario": "C01",
+      "titulo": "Uma vez de cada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-007",
+      "cenario": "C01",
+      "titulo": "Uma vez de cada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-TAR-CHORE-007",
+      "cenario": "C01",
+      "titulo": "Uma vez de cada",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-tarefas-domesticas-e-caixa"
+    }
+  ]
+}

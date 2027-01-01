@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-ALIMENTO-019
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario]
-afeta: []
+afeta: [, app-android]
 rf: RF-ALI-ALIMENTO-019
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01
@@ -25,14 +25,14 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `O cardápio usa o alimento nas refeições marcadas` | `77713d42fcb41164` | E1 | — |
 | Cenário | `Alimento sem refeição marcada` | `146cd15397e2252b` | E1 | — |
 | Cenário | `Alimento com restrição de um membro` | `cc4871622a09ce8a` | E1 | — |
-| RN | `RN-ALI-ALIMENTO-021` | `5b55b0e7b5ca13dd` | E27 | and, ios |
+| RN | `RN-ALI-ALIMENTO-021` | `5b55b0e7b5ca13dd` | E28 | ios |
 | Contrato | `codigo/contratos/nutrition/events/FoodMenuMealsSet.v1.json` | `4cf71f34ab8b6466` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E27 | and, ios |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E28 | ios |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E20 | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `296a8c240494d03e` | E27 | and, ios |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E27 | and, ios |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `296a8c240494d03e` | E28 | ios |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E28 | ios |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 | — |
-| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E20 | — |
+| Tela | `alimentacao/Alimentos` | `0b85665f226ece6a` | E28 | ios, web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
@@ -54,6 +54,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Snackbar` | `4043294fb5739ed8` | E3 | — |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Fluxo | `alimentacao/03-meta-restricoes-e-catalogo` | `09d021757fa3bab1` | E28 | ios, web |
 
 ## 1. Critérios de aceite → testes
 
@@ -76,11 +77,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E26 | passou |
 | C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E27 | passou |
 | C04 Alimento sem refeição marcada | and | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o Android só mostra o cardápio pronto | — | — | — |
-| C05 Alimento com restrição de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C01 Marcar as refeições de um alimento da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E24 | passou |
-| C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E24 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C05 Alimento com restrição de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle, nuvem) | E28 | passou |
+| C01 Marcar as refeições de um alimento da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle, nuvem) | E28 | passou |
+| C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle, nuvem) | E28 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle, nuvem) | E28 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle, nuvem) | E28 | passou |
 | C01 Marcar as refeições de um alimento da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E25 | passou |
 | C02 Marcar um alimento do catálogo base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento019Tests.swift` | Local (swift test, macOS) | E25 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliAlimento019MenuTests.swift` | Local (swift test, macOS) | E25 | passou |
@@ -121,6 +122,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E25 | 2026-12-28 | `3c0307b525` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#984; o alimento aberto pelo cardápio vem no idioma do app (DIV-2135); pacotes `Foods` 281 de 281 e `Menu` 123 de 123 do app-ios |
 | E26 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 | E27 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
+| E28 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 
 ## 3. RNF verificados junto
 
@@ -167,6 +169,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V32 | 2026-12-28 | só ios, web: Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ios, web; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios, web | — | C01: os contratos do cardápio só ganharam o limite de 60 avisos e o código `empty-meal`, que este RF não usa; C02: os contratos do cardápio só ganharam o limite de 60 avisos e o código `empty-meal`, que este RF não usa; C03: os contratos do cardápio só ganharam o limite de 60 avisos e o código `empty-meal`, que este RF não usa; C04: os contratos do cardápio só ganharam o limite de 60 avisos e o código `empty-meal`, que este RF não usa; C05: os contratos do cardápio só ganharam o limite de 60 avisos e o código `empty-meal`, que este RF não usa | E23 |
 | V33 | 2026-12-31 | só ali: RN `RN-ALI-ALIMENTO-021` 150df074→5b55b0e7; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` dcec9ebe→de0288b9; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` ab3bb882→296a8c24; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 92f8b102→a891ebeb | C01, C02, C03, C04, C05 | — | E26 |
 | V34 | 2027-01-01 | só web: RN `RN-ALI-ALIMENTO-021` falta em and, ios, web; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios, web | C01, C02, C03, C04, C05 | — | E27 |
+| V35 | 2027-01-01 | só and: RN `RN-ALI-ALIMENTO-021` falta em and, ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios | C01, C02, C03, C04, C05 | — | E28 |
+| V36 | 2027-01-01 | só and: RN `RN-ALI-ALIMENTO-021` falta em ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Tela `alimentacao/Alimentos` c1985651→0b85665f; Fluxo `alimentacao/03-meta-restricoes-e-catalogo` novo | — | C01: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C02: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C03: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C04: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C05: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue | E28 |
 
 ## 5. Critérios retirados
 

@@ -56,14 +56,18 @@ export interface StoredItem extends Key {
   readonly [attribute: string]: unknown;
 }
 
+/** Whether the data of an event name the member, alone or with others. Who did something (`…By`) does not count (PQ-215). */
+const names = (data: unknown, memberId: string): boolean =>
+  data === memberId || (typeof data === 'object' && data !== null && Object.entries(data).some(([key, value]) => !key.endsWith('By') && names(value, memberId)));
+
 /**
- * Whether the item is of the member alone: the id in its key starts with theirs (`<KIND>#<memberId>…`), or its content, or
- * the event it holds, is about them.
+ * Whether the item is of the member alone: the id in its key starts with theirs (`<KIND>#<memberId>…`), or its content is
+ * about them. An event of the outbox goes as soon as it names them: it was already published, and nobody reads it again.
  */
 export const isOfMember = (item: StoredItem, memberId: string): boolean => {
   const about = (content: unknown) => (content as { readonly memberId?: unknown } | null | undefined)?.memberId === memberId;
   const { data, detail } = item as { readonly data?: unknown; readonly detail?: { readonly data?: unknown } };
-  return item.SK.split('#')[1] === memberId || about(item) || about(data) || about(detail?.data);
+  return item.SK.split('#')[1] === memberId || about(item) || about(data) || names(detail?.data, memberId);
 };
 
 /** Each item of the family: of the member alone it goes, and a shared one is written again without them. */
@@ -114,20 +118,26 @@ export interface FamilyErasureOptions {
   readonly before?: (familyId: string) => Promise<ReadonlyArray<string>>;
   /** Also reacts to a member who left or was removed. */
   readonly withoutMember?: MemberErasure;
+  /** What the service changes by its own commands, before anything is erased. It runs in every try, so what is done stays as it is. */
+  readonly beforeMember?: (familyId: string, memberId: string) => Promise<void>;
+  /** What follows from the items written again without a member. It runs in every try, so it has to give the same twice. */
+  readonly afterMember?: (familyId: string) => Promise<void>;
 }
 
 export type ErasureOutcome = 'erased' | 'ignored';
 
 /** Reaction to `FamilyDeleted` and, with `withoutMember`, to `MemberLeft` and `MemberRemoved`. Erasing again what is already gone changes nothing. */
 export const createFamilyErasure =
-  (client: ErasureClient, { tables, directoryTable, before, withoutMember }: FamilyErasureOptions) =>
+  (client: ErasureClient, { tables, directoryTable, before, withoutMember, beforeMember, afterMember }: FamilyErasureOptions) =>
   async ({ type, data, familyid }: Pick<CloudEvent, 'type' | 'data' | 'familyid'>): Promise<ErasureOutcome> => {
     if (withoutMember && MEMBER_GONE.test(type)) {
       const { memberId } = (data ?? {}) as { readonly memberId?: unknown };
       if (typeof memberId !== 'string' || memberId === '' || !familyid) throw new Error('Event of a member without memberId or family.');
       const PK = `FAMILY#${familyid}`;
       if (await isActive(client, directoryTable, PK, memberId)) throw new Error('The member is still active in the family: nothing was erased.');
+      await beforeMember?.(familyid, memberId);
       for (const table of tables) await eraseMember(client, table, PK, memberId, withoutMember);
+      await afterMember?.(familyid);
       return 'erased';
     }
     if (!FAMILY_DELETED.test(type)) return 'ignored';

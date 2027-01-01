@@ -199,6 +199,7 @@ Cenário: Alimento do catálogo base
   Dado um item do catálogo base com alérgenos informados pela fonte
   Quando é adicionado ao catálogo da família
   Então os alérgenos são copiados com os valores (RN-ALI-ALIMENTO-003)
+```
 
 **Casos de teste**
 

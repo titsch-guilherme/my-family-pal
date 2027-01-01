@@ -911,6 +911,75 @@
    "como_chegar": "AdicionarAlimento, estado `caloriasRapidas` do protótipo: Calorias rápidas"
   },
   {
+   "id": "adicionar-alimento-calorias-rapidas-aviso",
+   "tela": "AdicionarAlimento",
+   "estado": "caloriasRapidasAviso",
+   "rfs": [
+    "RF-ALI-DIARIO-020"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Calorias rápidas, com os macros acima das calorias",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Calorias rápidas"
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "300"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Descrição (opcional)",
+       "valor": "Festa na escola"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato (opcional)",
+       "valor": "40"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína (opcional)",
+       "valor": "10"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura (opcional)",
+       "valor": "20"
+      }
+     },
+     {
+      "esperar": "Pelos macros"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `caloriasRapidasAviso` do protótipo: Calorias rápidas, com os macros acima das calorias"
+  },
+  {
    "id": "adicionar-alimento-receita-flexivel",
    "tela": "AdicionarAlimento",
    "estado": "receitaFlexivel",
@@ -1144,7 +1213,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/off-00078000000017",
+    "rota": "foods/off-00078000000016",
     "tamanhos": [
      "compact",
      "medium",
@@ -1152,7 +1221,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, estado `detalheMarca` do protótipo: digitar o código 0078000000017 e abrir o detalhe"
+   "como_chegar": "Alimentos, estado `detalheMarca` do protótipo: digitar o código 0078000000016 e abrir o detalhe"
   },
   {
    "id": "alimentos-detalhe-marca-familia",
@@ -1176,7 +1245,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/off-00078000000017",
+    "rota": "foods/off-00078000000016",
     "passos": [
      {
       "clicar": "Adicionar ao catálogo da família"
@@ -8174,10 +8243,12 @@
    "tela": "AdicionarAlimento",
    "estado": "cardapioBusca",
    "rfs": [
-    "RF-ALI-CARDAPIO-021"
+    "RF-ALI-CARDAPIO-021",
+    "RF-ALI-CARDAPIO-016"
    ],
    "criterios": [
-    "RF-ALI-CARDAPIO-021:C01"
+    "RF-ALI-CARDAPIO-021:C01",
+    "RF-ALI-CARDAPIO-016:C05"
    ],
    "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
    "plataformas": [
@@ -8585,7 +8656,8 @@
    },
    "como_chegar": "Busca do cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ]
   },
   {
@@ -8638,7 +8710,8 @@
    },
    "como_chegar": "Busca do cardápio sem a lista de membros (persona `sem-lista` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ]
   }
  ]

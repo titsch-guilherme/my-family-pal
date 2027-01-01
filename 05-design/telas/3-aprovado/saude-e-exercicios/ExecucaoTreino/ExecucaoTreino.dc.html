@@ -119,7 +119,7 @@
   <div class="mfp-app proto-screen">
    <div class="proto-shell">
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{shortTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
@@ -438,8 +438,17 @@ class Component extends DCLogic {
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', href: base + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === 'health' ? 'page' : 'false' }));
+    // Navegação (RN-APP-NAV-002): a gaveta lista os sete destinos; o rail e a barra, quatro e "Mais", que fica como atual
+    // quando o destino aberto está nele. Android e iPhone mostram cinco até terem Tarefas e Calendário (RF-APP-NAV-001).
+    const five = ['and', 'ios'].indexOf(q.get('plataforma')) >= 0;
+    const allTabs = five ? tabs : tabs.concat([
+      { id: 'tasks', label: 'Tarefas', href: keep('../../tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html?state=hoje'), module: '', current: 'false', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+      { id: 'calendar', label: 'Calendário', href: keep('../../tarefas-e-calendario/Calendario/Calendario.dc.html?state=mes'), module: '', current: 'false', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+    ]);
+    const fifth = tabs[4];
+    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', href: keep('../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto'), module: '', current: fifth.current, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
     const common = {
-      theme, themes, size, sizes, state, tabs,
+      theme, themes, size, sizes, state, tabs, allTabs, shortTabs,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value })
     };
@@ -492,7 +501,7 @@ class Component extends DCLogic {
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = [['Treinos', '../TreinosPlano/TreinosPlano.dc.html', 'visaoGeral'], ['Objetivos', '../Objetivos/Objetivos.dc.html', 'lista'], ['Medidas', '../Progresso/Progresso.dc.html', 'medidas']]
       .map(([label, path, s]) => ({ label, href: keep(path + '?state=' + s), current: label === 'Treinos' ? 'page' : 'false' }));
-    const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
+    const railTabs = allTabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     // Lista lateral (expanded e maiores): o exercício atual e o progresso de cada um, como a barra de passos do estado (r12).
     const sideNames = ['Barra fixa', 'Remada curvada com barra', 'Remada unilateral com halter', 'Pullover com halter', 'Puxada na polia', 'Rosca direta', 'Tríceps corda'];
     const sideProg = last ? ['3 de 3', '3 de 3', '3 de 3', '3 de 3', '3 de 3', '3 de 3', '3 de 3'] : notStarted ? ['3 séries', '3 séries', '3 séries', '3 séries', '3 séries', '3 séries', '3 séries'] : bw ? ['2 de 3', '0 de 3', '0 de 3', '0 de 3', '0 de 3', '0 de 3', '0 de 3']

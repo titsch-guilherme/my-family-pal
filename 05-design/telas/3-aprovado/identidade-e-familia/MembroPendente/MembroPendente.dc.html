@@ -19,7 +19,7 @@
   <div class="mfp-app proto-screen">
    <div class="proto-shell">
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{shortTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
@@ -28,7 +28,7 @@
     </nav>
     <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{allTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
@@ -164,6 +164,15 @@ class Component extends DCLogic {
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', href: keep('../Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
+    // Navegação (RN-APP-NAV-002): a gaveta lista os sete destinos; o rail e a barra, quatro e "Mais", que fica como atual
+    // quando o destino aberto está nele. Android e iPhone mostram cinco até terem Tarefas e Calendário (RF-APP-NAV-001).
+    const five = ['and', 'ios'].indexOf(q.get('plataforma')) >= 0;
+    const allTabs = five ? tabs : tabs.concat([
+      { id: 'tasks', label: 'Tarefas', href: keep('../../tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html?state=hoje'), module: '', current: 'false', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+      { id: 'calendar', label: 'Calendário', href: keep('../../tarefas-e-calendario/Calendario/Calendario.dc.html?state=mes'), module: '', current: 'false', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+    ]);
+    const last = tabs[4];
+    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', href: keep('../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto'), module: '', current: last.current, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
     const state = st.state || q.get('state') || 'valido';
     const defs = [
       ['valido', 'Convite válido (Pedro)'],
@@ -181,7 +190,7 @@ class Component extends DCLogic {
     const renameValue = st.rename !== undefined ? st.rename : (state === 'corrigirNome' && who === 'pedro' && names.pedro === 'Pedro' ? 'Pedro H.' : person.name);
     const back = expired ? 'expirado' : 'valido';
     return {
-      theme, themes, size, sizes, tabs, state,
+      theme, themes, size, sizes, tabs, allTabs, shortTabs, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => { const v = e.target.value; this.setState({ state: v, rename: undefined, person: v === 'expirado' ? 'ana' : (v === 'valido' ? 'pedro' : who) }); },
       tbc: expired ? '': '',
