@@ -53,7 +53,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Criar e voltar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
-| C01 Criar e voltar | and | E2E | `codigo/e2e-mobile/flows/00-compartilhado/01-navegacao-e-dados.yaml` | dev (Maestro, emulador) | E9 | passou |
+| C01 Criar e voltar | and | E2E | `codigo/e2e-mobile/flows/00-compartilhado/01-navegacao-e-dados.yaml` | dev (Maestro, emulador) | E15 | passou |
 | C01 Criar e voltar | ios | E2E | `codigo/e2e-mobile/flows/00-compartilhado/01-navegacao-e-dados.yaml` | dev (Maestro, simulador) | E9 | passou |
 | C01 Criar e voltar | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 | C02 A lista já tinha itens | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
@@ -102,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-25 | `5f0e528e8` | Local (JVM, Gradle, na nuvem) | passou | PR titsch-guilherme/my-family-pal#717; Android: 1310 testes do módulo 00; as versões gravadas são apagadas ao sair da conta (`ReadYourWritesTest`) e o detalhe excluído não é relido (`RfAliAlimento007Test`, `RfAliReceita005Test`); captura `dados-voltou-da-criacao` 97,8% |
 | E13 | 2027-01-01 | `7bb3109ff5` | Local (JVM, Gradle, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); app-android: 2162 testes do módulo 00, sem falha; quem acabou de entrar na família espera a Saúde e a Alimentação saberem (DIV-2761); captura `dados-voltou-da-criacao` refeita, 97,8% do protótipo |
 | E14 | 2027-01-01 | `7bb3109ff5` | Local (Vitest e Chromium, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); web: família 240, objetivos 190, receitas 84, web-networking 62 e teclado 70, sem falha (DIV-2761); captura `dados-voltou-da-criacao` refeita, 99,4% do protótipo |
+| E15 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 00/01 contra dev, na primeira tentativa |
 
 ## 3. RNF verificados junto
 
