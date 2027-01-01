@@ -8,6 +8,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDefaultQueryClient, createWebRuntime } from '../src/index.ts';
 import { WebRuntimeProvider } from '../src/react/index.tsx';
+import { usePasswordSignInEnabled } from '../src/react/password-sign-in.ts';
 
 afterEach(cleanup);
 
@@ -71,5 +72,27 @@ describe('WebRuntimeProvider', () => {
       </WebRuntimeProvider>,
     );
     expect(await screen.findByText('local:7')).toBeTruthy();
+  });
+});
+
+function PasswordSignIn() {
+  return <p>{String(usePasswordSignInEnabled())}</p>;
+}
+
+describe('the session could not be renewed now (DIV-2786)', () => {
+  it('[RF-IDF-AUTH-006] C01 the public flags are still read, without a token', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ flags: { 'auth.password-sign-in.enabled': true } }));
+    const auth = { mode: 'cognito', domain: 'https://auth.dev.my-family-pal.com', clientId: 'c', redirectPath: '/app/auth/callback', logoutPath: '/app/', scopes: ['openid'] };
+    const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'dev', auth }), { app: 'web-app', origin: 'http://localhost', fetch: fetchMock });
+    vi.spyOn(runtime.session, 'getAccessToken').mockRejectedValue(new Error('not renewed'));
+    render(
+      <WebRuntimeProvider runtime={runtime}>
+        <PasswordSignIn />
+      </WebRuntimeProvider>,
+    );
+    expect(await screen.findByText('true')).toBeTruthy();
+    const flags = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/GetFeatureFlags'))!;
+    expect(new Headers(flags[1]?.headers).has('authorization')).toBe(false);
+    await expect(query(runtime.http.api, { service: 'family', name: 'GetMyContext' })).rejects.toMatchObject({ kind: 'network' });
   });
 });

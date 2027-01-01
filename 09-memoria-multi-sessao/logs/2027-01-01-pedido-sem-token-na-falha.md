@@ -14,6 +14,7 @@ atualizado: 2027-01-01
 
 - `getAccessToken` recusa com `not-renewed` quando a pessoa continua na conta mas a renovação falhou. `null` segue querendo dizer "sem sessão".
 - O cliente HTTP trata essa recusa como `network` e não envia o pedido. As leituras se repetem pela regra do app.
+- As duas rotas públicas do serviço (`GetFeatureFlags` e `GetInvitePreview`) não dependem da renovação. O convite passou a sair sem token: antes ele pedia o token e, com este conserto, deixaria de abrir. O serviço não usa a conta nele.
 
 ## No Chromium, com o treino sem conexão (achado 1 da revisão do PR 1200)
 
