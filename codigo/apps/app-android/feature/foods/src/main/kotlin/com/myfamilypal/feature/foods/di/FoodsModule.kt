@@ -70,6 +70,7 @@ object FoodsModule {
         scope.entry<MfpRoute.FoodCreateWithCode> { FoodFormRoute(null, barcode = it.barcode, ingredientFor = it.ingredientFor) }
         scope.entry<MfpRoute.FoodBarcode> { FoodBarcodeRoute() }
         scope.entry<MfpRoute.IngredientBarcode> { FoodBarcodeRoute(ingredientFor = it.ingredientFor) }
+        scope.entry<MfpRoute.AssistantBarcode> { FoodBarcodeRoute(givesCode = true) }
         scope.entry<MfpRoute.FoodEdit> { FoodFormRoute(it.foodId) }
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
         scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }

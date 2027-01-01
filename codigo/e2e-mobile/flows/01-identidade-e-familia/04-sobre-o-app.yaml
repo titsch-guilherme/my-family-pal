@@ -134,9 +134,17 @@ onFlowComplete:
     timeout: 15000
 - assertVisible: "(?i)Família e convites"
 - assertVisible: "(?i)Saúde e treinos"
-- assertVisible: "(?i)Conta e privacidade"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "(?i)Conta e privacidade"
 - assertVisible: "(?i)Alimentação"
-- assertNotVisible: "(?i)Assistente"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertNotVisible: "(?i)Assistente"
 - assertNotVisible: "Na tela Família, toque em Adicionar membro.*"
 - tapOn: "Como convido alguém para a família\\?"
 - extendedWaitUntil:
@@ -149,6 +157,20 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Na tela Família, toque em Adicionar membro.*"
     timeout: 10000
+# O app Android de dev tem o Assistente (DEC-2671): o grupo dele deixa o último fora da primeira tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "(?i)Assistente"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "(?i)Conta e privacidade"
+          direction: DOWN
+      - scrollUntilVisible:
+          element: "Pergunte ao assistente"
+          direction: DOWN
 # Fim da lista: o contato por e-mail.
 - scrollUntilVisible:
     element: "Escreva para support@my-family-pal.com"

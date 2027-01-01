@@ -111,6 +111,8 @@ data class HomeActions(
     val retry: () -> Unit = {},
     val dismissNotice: (String) -> Unit = {},
     val dismissGuide: () -> Unit = {},
+    /** The assistant opens with the focus on its field (RF-INI-RESUMO-005). */
+    val askAssistant: () -> Unit = {},
     /** An action that changes family data, offline (RF-INI-RESUMO-007 C04). */
     val offlineAction: () -> Unit = {},
 )
@@ -145,6 +147,7 @@ fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
             retry = viewModel::retry,
             dismissNotice = viewModel::dismissNotice,
             dismissGuide = viewModel::dismissGuide,
+            askAssistant = viewModel::askAssistant,
             offlineAction = { offlineMessage++ },
         ),
         offlineMessage = offlineMessage,
@@ -329,7 +332,12 @@ private fun HomeBody(state: HomeUiState, shortcuts: List<ShortcutOption>, action
         if (panel != null) HomePanel(panel, open, onGenerate = { changingFamilyData(MfpRoute.Menu) }, retry = actions.retry)
         // By the window, as the web media queries (RN-INI-RESUMO-008): two per row and four from 600 dp.
         if (shortcuts.isNotEmpty()) Shortcuts(shortcuts, actions, LocalConfiguration.current.screenWidthDp >= 600)
-        if (state.assistantLaunched) AssistantEntry { actions.navigate(MfpRoute.Assistant) }
+        if (state.assistantLaunched) {
+            AssistantEntry {
+                actions.askAssistant()
+                actions.navigate(MfpRoute.Assistant)
+            }
+        }
     }
 }
 

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-LIMITES-011
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-LIMITES-011 Pedidos em lote
@@ -56,15 +56,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Muitas alterações em um pedido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Muitas alterações em um pedido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Muitas alterações em um pedido | and, ios |  |  |  |  |  |
+| C01 Muitas alterações em um pedido | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DecisionCardsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Muitas alterações em um pedido | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C01 Muitas alterações em um pedido | ios |  |  |  |  |  |
 | C01 Muitas alterações em um pedido | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Muitas alterações em um pedido | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Lote com ação destrutiva | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C02 Lote com ação destrutiva | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Lote com ação destrutiva | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Lote com ação destrutiva | ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Lote com ação destrutiva | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Falha no meio do lote | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Falha no meio do lote | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Falha no meio do lote | and, ios |  |  |  |  |  |
+| C03 Falha no meio do lote | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/DecisionCardsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Falha no meio do lote | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E3 | passou |
+| C03 Falha no meio do lote | ios |  |  |  |  |  |
 | C03 Falha no meio do lote | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Falha no meio do lote | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
@@ -76,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `c75680a8` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#448; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

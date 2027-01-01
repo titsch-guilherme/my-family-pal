@@ -6,23 +6,40 @@ import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
 import com.myfamilypal.feature.assistant.domain.CardLink
+import com.myfamilypal.feature.assistant.domain.CardState
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
+import com.myfamilypal.feature.assistant.domain.ProposalFlag
+import com.myfamilypal.feature.assistant.domain.ProposalItem
+import com.myfamilypal.feature.assistant.domain.ProposalKind
+import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.Role
+import com.myfamilypal.feature.assistant.domain.SaidSet
 import com.myfamilypal.feature.assistant.domain.ToolState
+import com.myfamilypal.feature.assistant.domain.ViewKind
+import com.myfamilypal.feature.assistant.domain.ViewRow
+import com.myfamilypal.feature.assistant.domain.ViewRowState
+import com.myfamilypal.feature.assistant.domain.ViewStat
+import com.myfamilypal.feature.assistant.domain.ViewTarget
+import com.myfamilypal.feature.assistant.domain.ViewTone
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.float
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import java.time.Instant
 import java.time.LocalDate
 
 // The JSON of the assistant contracts read into the domain. A part, an event or a value of a newer service is not an error:
@@ -41,6 +58,7 @@ internal fun JsonObject.toAssistantStart(): AssistantStart {
         pausedUntil = textOrNull("pausedUntil")?.let(LocalDate::parse),
         actingAs = ActingAs(actor.text("memberId"), actor.text("displayName")),
         suggestions = getValue("suggestions").jsonArray.map { it.jsonPrimitive.content },
+        takesPhotos = getValue("photoInput").jsonPrimitive.boolean,
     )
 }
 
@@ -60,10 +78,12 @@ private fun JsonObject.toMessage() = Message(
         else -> MessageState.Complete
     },
     parts = getValue("parts").jsonArray.map { it.jsonObject.toPart() },
+    isDictated = textOrNull("inputMode") == "voice",
 )
 
 private fun JsonObject.toPart(): MessagePart = when (text("type")) {
     "text" -> MessagePart.Text(text("text"))
+    "attachment" -> MessagePart.Attachment
     "tool_status" -> MessagePart.ToolStatus(
         statusKey = text("statusKey"),
         state = when (text("state")) {
@@ -82,10 +102,181 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
         title = text("title"),
         meta = textOrNull("meta"),
         targetName = get("target")?.jsonObject?.text("displayName"),
-        link = get("link")?.jsonObject?.let { CardLink(it.text("destination"), it.textOrNull("entityId")) },
+        link = link(),
     )
     "notice" -> toNotice()
+    "confirmation" -> MessagePart.Confirmation(
+        pendingActionId = text("pendingActionId"),
+        isReinforced = text("level") == "reinforced",
+        titleKey = text("titleKey"),
+        titleParams = params("titleParams"),
+        details = getValue("details").jsonArray.map { detail -> detail.jsonObject.let { MessagePart.Confirmation.Detail(it.text("labelKey"), it.text("value")) } },
+        consequenceKey = textOrNull("consequenceKey"),
+        confirmLabelKey = text("confirmLabelKey"),
+        actor = text("actor"),
+        state = cardState(),
+        expiresAt = textOrNull("expiresAt")?.let(Instant::parse),
+    )
+    "proposal" -> toProposal()
+    "view_card" -> toView()
+    "choice" -> MessagePart.Choice(
+        choiceId = text("choiceId"),
+        options = getValue("options").jsonArray.map { option -> option.jsonObject.let { MessagePart.Choice.Option(it.text("optionId"), it.text("label")) } },
+        selectedOptionId = textOrNull("selectedOptionId"),
+    )
+    "session_action" -> toSessionAction()
+    "device_action" -> when (text("action")) {
+        "open_screen" -> if (textOrNull("labelKey") == "assistant.workout.openFull") MessagePart.OpenWorkout else link()?.let { MessagePart.OpenScreen(it) }
+        "share_invite" -> textOrNull("payloadRef")?.let { MessagePart.ShareInvite(it) }
+        "pick_photo" -> MessagePart.PickPhoto
+        "open_barcode_scanner" -> MessagePart.OpenScanner
+        // The other actions of the device are not on this version yet.
+        else -> null
+    } ?: MessagePart.Unknown
     else -> MessagePart.Unknown
+}
+
+private fun JsonObject.toSessionAction(): MessagePart {
+    val action = when (text("action")) {
+        "start" -> MessagePart.SessionAction.Action.Start
+        "log_set" -> MessagePart.SessionAction.Action.LogSet
+        "finish" -> MessagePart.SessionAction.Action.Finish
+        "discard" -> MessagePart.SessionAction.Action.Discard
+        // Of a newer service: the workout stays as it is.
+        else -> return MessagePart.Unknown
+    }
+    return MessagePart.SessionAction(
+        sessionId = text("sessionId"),
+        sessionRevision = getValue("sessionRevision").jsonPrimitive.int,
+        action = action,
+        workoutId = textOrNull("workoutId"),
+        target = target(),
+        set = get("set")?.jsonObject?.let { set ->
+            SaidSet(
+                exerciseIndex = set.getValue("exerciseIndex").jsonPrimitive.int,
+                setIndex = set.getValue("setIndex").jsonPrimitive.int,
+                reps = set["reps"]?.jsonPrimitive?.int,
+                loadKg = set["weightKg"]?.jsonPrimitive?.double,
+                seconds = set["durationSeconds"]?.jsonPrimitive?.int,
+            )
+        },
+        titleKey = text("titleKey"),
+        titleParams = params("titleParams"),
+        meta = textOrNull("meta"),
+    )
+}
+
+private fun JsonObject.target(): ViewTarget? = get("target")?.jsonObject?.let { ViewTarget(it.text("memberId"), it.text("displayName")) }
+
+private fun JsonObject.toProposal(): MessagePart {
+    val kind = when (text("kind")) {
+        "workout_plan" -> ProposalKind.WorkoutPlan
+        "meal_log" -> ProposalKind.MealLog
+        "recipe" -> ProposalKind.Recipe
+        // Of a newer service: there is no name for what the button would save.
+        else -> return MessagePart.Unknown
+    }
+    return MessagePart.Proposal(
+        pendingActionId = text("pendingActionId"),
+        kind = kind,
+        title = text("title"),
+        subtitle = textOrNull("subtitle"),
+        targetName = get("target")?.jsonObject?.text("displayName"),
+        items = getValue("items").jsonArray.map { it.jsonObject.toProposalItem() },
+        total = textOrNull("total"),
+        noticeKey = textOrNull("noticeKey"),
+        hasNoticeEmphasis = get("noticeEmphasis")?.jsonPrimitive?.booleanOrNull == true,
+        isSaveEnabled = getValue("saveEnabled").jsonPrimitive.boolean,
+        state = cardState(),
+        expiresAt = textOrNull("expiresAt")?.let(Instant::parse),
+        link = link(),
+    )
+}
+
+private fun JsonObject.toView(): MessagePart {
+    val kind = when (text("kind")) {
+        "day_summary" -> ViewKind.DaySummary
+        "week_menu" -> ViewKind.WeekMenu
+        "todays_workout" -> ViewKind.TodaysWorkout
+        "exercise_guide" -> ViewKind.ExerciseGuide
+        "workout_summary" -> ViewKind.WorkoutSummary
+        "measure_trend" -> ViewKind.MeasureTrend
+        // Of a newer service: there is no name for what it shows.
+        else -> return MessagePart.Unknown
+    }
+    return MessagePart.View(
+        kind = kind,
+        title = text("title"),
+        subtitle = textOrNull("subtitle"),
+        target = target(),
+        stats = list("stats") { it.jsonObject.toViewStat() },
+        rows = list("rows") { it.jsonObject.toViewRow() },
+        tags = list("tags") { it.jsonPrimitive.content },
+        steps = list("steps") { it.jsonPrimitive.content },
+        series = list("series") { it.jsonObject.getValue("value").jsonPrimitive.double },
+        isNotSynced = textOrNull("syncState") == "not_synced",
+        emptyKey = textOrNull("emptyKey"),
+        link = link(),
+        startsWorkoutId = get("action")?.jsonObject?.takeIf { it.text("kind") == "start_workout" && it.text("state") == "available" }?.textOrNull("entityId"),
+    )
+}
+
+private fun JsonObject.toViewStat() = ViewStat(
+    labelKey = text("labelKey"),
+    value = text("value"),
+    goal = textOrNull("goal"),
+    ratio = get("ratio")?.jsonPrimitive?.float ?: 0f,
+    tone = when (textOrNull("tone")) {
+        "energy" -> ViewTone.Energy
+        "carbs" -> ViewTone.Carbs
+        "protein" -> ViewTone.Protein
+        "fat" -> ViewTone.Fat
+        "record" -> ViewTone.Record
+        else -> null
+    },
+)
+
+private fun JsonObject.toViewRow() = ViewRow(
+    title = text("title"),
+    detail = textOrNull("detail"),
+    trailing = textOrNull("trailing"),
+    state = when (textOrNull("state")) {
+        "done" -> ViewRowState.Done
+        "pending" -> ViewRowState.Pending
+        "skipped" -> ViewRowState.Skipped
+        "record" -> ViewRowState.Record
+        else -> null
+    },
+)
+
+private fun JsonObject.toProposalItem() = ProposalItem(
+    title = text("title"),
+    detail = textOrNull("detail"),
+    flag = when (textOrNull("flag")) {
+        "default_measure" -> ProposalFlag.DefaultMeasure
+        "not_found" -> ProposalFlag.NotFound
+        "no_quantity" -> ProposalFlag.NoQuantity
+        "restriction" -> ProposalFlag.Restriction
+        else -> null
+    },
+    lines = get("lines")?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty(),
+)
+
+/** A state of a newer service can no longer be decided here. */
+private fun JsonObject.cardState(): CardState = when (text("state")) {
+    "pending" -> CardState.Pending
+    "confirmed", "saved" -> CardState.Done
+    "cancelled", "discarded" -> CardState.Rejected
+    "superseded" -> CardState.Superseded
+    else -> CardState.Expired
+}
+
+internal fun JsonObject.toResolution(): Resolution = when (val state = text("state")) {
+    "confirmed", "saved" -> Resolution.Done
+    "cancelled", "discarded" -> Resolution.Rejected
+    "expired" -> Resolution.Expired
+    "failed" -> Resolution.Failed
+    else -> throw SerializationException("Resolution out of the contract: $state")
 }
 
 private fun JsonObject.toNotice() = MessagePart.Notice(
@@ -101,7 +292,7 @@ private fun JsonObject.toNotice() = MessagePart.Notice(
         else -> NoticeKind.Error
     },
     messageKey = text("messageKey"),
-    params = get("params")?.jsonObject?.mapValues { it.value.jsonPrimitive.content }.orEmpty(),
+    params = params("params"),
     retry = get("retry")?.jsonPrimitive?.booleanOrNull == true,
 )
 
@@ -124,6 +315,9 @@ internal fun answerEventOf(data: String): AnswerEvent? {
     }
 }
 
+private fun JsonObject.link(): CardLink? = get("link")?.jsonObject?.let { CardLink(it.text("destination"), it.textOrNull("entityId")) }
+private fun <T> JsonObject.list(key: String, read: (JsonElement) -> T): List<T> = get(key)?.jsonArray?.map(read).orEmpty()
+private fun JsonObject.params(key: String): Map<String, String> = get(key)?.jsonObject?.mapValues { it.value.jsonPrimitive.content }.orEmpty()
 private fun JsonObject.index(): Int = getValue("partIndex").jsonPrimitive.int
-private fun JsonObject.text(key: String): String = getValue(key).jsonPrimitive.content
+internal fun JsonObject.text(key: String): String = getValue(key).jsonPrimitive.content
 private fun JsonObject.textOrNull(key: String): String? = (get(key) as? JsonPrimitive)?.contentOrNull

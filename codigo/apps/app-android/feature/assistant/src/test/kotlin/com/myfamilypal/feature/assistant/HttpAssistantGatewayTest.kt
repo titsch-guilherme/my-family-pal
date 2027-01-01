@@ -7,6 +7,7 @@ import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.contracts.MfpHeaders
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.SignedUploads
 import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.assistant.adapters.outbound.HttpAssistantGateway
@@ -16,11 +17,21 @@ import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
 import com.myfamilypal.feature.assistant.domain.CardLink
+import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
+import com.myfamilypal.feature.assistant.domain.Photo
+import com.myfamilypal.feature.assistant.domain.Resolution
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import com.myfamilypal.feature.assistant.domain.isNotInFamily
+import com.myfamilypal.feature.assistant.domain.SaidSet
+import com.myfamilypal.feature.assistant.domain.SessionContext
+import com.myfamilypal.feature.assistant.domain.ViewTarget
+import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
+import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
@@ -44,6 +55,8 @@ import kotlin.test.assertTrue
 /** The HTTP adapter against the contracts of `codigo/contratos/agent` and the recorded answers of the example data. */
 class HttpAssistantGatewayTest {
     private val requests = mutableListOf<HttpRequestData>()
+    private val uploads = mutableListOf<HttpRequestData>()
+    private var uploadStatus = HttpStatusCode.OK
 
     private fun gateway(body: String, status: HttpStatusCode = HttpStatusCode.OK, type: String = "application/json") = HttpAssistantGateway(
         ApiClient(
@@ -56,6 +69,10 @@ class HttpAssistantGatewayTest {
                 },
             ),
         ),
+        SignedUploads(MockEngine { request ->
+            uploads += request
+            respond("", uploadStatus)
+        }),
     )
 
     private fun examples(query: String): JsonArray {
@@ -106,6 +123,107 @@ class HttpAssistantGatewayTest {
         assertEquals(MessagePart.Notice(NoticeKind.Error, "assistant.error.partial", mapOf("item" to "Treino de sexta"), retry = true), answer.parts.last())
     }
 
+    /**
+     * Without the ids and the time to answer, which the recorded data and the fakes choose each on its own, nor where
+     * the recorded data is behind the service, which puts the notice of a failed save in the message of the proposal and
+     * gives emphasis to the one of a restriction.
+     */
+    private fun shownIn(talk: Conversation) = talk.messages.flatMap { message ->
+        message.parts.map { part ->
+            when (part) {
+                is MessagePart.Notice -> part.copy(retry = false)
+                is MessagePart.Confirmation -> part.copy(pendingActionId = "", expiresAt = null)
+                is MessagePart.Proposal -> part.copy(
+                    pendingActionId = "", expiresAt = null, hasNoticeEmphasis = part.hasNoticeEmphasis || part.noticeKey == "assistant.proposal.restrictionNotice",
+                )
+                // The recorded data counts two changes for each set.
+                is MessagePart.SessionAction -> part.copy(sessionRevision = 0)
+                is MessagePart.Choice -> part.copy(choiceId = "", options = part.options.map { it.copy(optionId = "") })
+                else -> part
+            }
+        }
+    }
+
+    @Test
+    fun `reads the cards as the screens draw them`() = runTest {
+        // A photo that the device refuses never leaves it, and an old photo is not in the recorded data. That the workout changed is found
+        // by the device, not said by the service.
+        val withCards = (PrototypeConversations.byState - "foto-recusada" - "foto-historico" - "treino-desatualizado").filterValues { talk ->
+            talk.messages.any { message -> message.parts.any { it is MessagePart.Card || it is MessagePart.Choice || it is MessagePart.OpenScreen || it is MessagePart.View || it == MessagePart.OpenScanner || it is MessagePart.Attachment || it == MessagePart.PickPhoto || it is MessagePart.SessionAction || it == MessagePart.OpenWorkout } }
+        }
+        assertEquals(47, withCards.size)
+        for ((state, talk) in withCards) {
+            val read = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", state)).conversation("c1"), state).value
+            assertEquals(shownIn(talk), shownIn(read), state)
+        }
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-010) the button to share an invite reads its link only when asked`() = runTest {
+        val (_, heard) = hear("""{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"device_action","action":"share_invite","labelKey":"assistant.card.shareInvite","payloadRef":"inv-1","state":"available"}}""")
+        assertEquals<List<AnswerEvent>>(listOf(AnswerEvent.PartAdded("m1", 0, MessagePart.ShareInvite("inv-1"))), heard)
+        requests.clear()
+        // Both readings get the same body, each taking from it what it needs.
+        val family = """{"familyId":"f1","name":"Família Castro","memberId":"m1","kind":"adult","role":"admin"}"""
+        val body = """{"userId":"u1","displayName":"Guilherme Castro","family":$family,"inviteId":"inv-1","url":"https://my-family-pal.com/i/abc","expiresAt":"2027-01-07T00:00:00Z"}"""
+        assertEquals(MfpResult.Success(SharedInvite("https://my-family-pal.com/i/abc", "Guilherme", "Família Castro")), gateway(body).invite("inv-1"))
+        assertEquals(listOf("GetMyContext", "GetInviteShareLink"), requests.map { it.url.encodedPath.substringAfterLast('/') })
+        assertEquals("f1" to "inv-1", requests.last().url.parameters.let { it["familyId"] to it["inviteId"] })
+    }
+
+    @Test
+    fun `the touch on a card and on a button goes as the contract asks`() = runTest {
+        val answers = mapOf(
+            "confirmed" to Resolution.Done, "saved" to Resolution.Done, "cancelled" to Resolution.Rejected, "discarded" to Resolution.Rejected,
+            "expired" to Resolution.Expired, "failed" to Resolution.Failed,
+        )
+        for ((state, resolution) in answers) {
+            val decision = if (resolution == Resolution.Rejected) Decision.Reject else Decision.Confirm
+            assertEquals(MfpResult.Success(resolution), gateway("""{"state":"$state"}""").decide("pa-1", decision), state)
+        }
+        gateway("", type = "text/event-stream").send(AssistantRequest("Iogurte grego", "r1", "pt-BR", choice = Chosen("ch-1", "opt-1")), "c1") {}
+        val bodies = requests.map { Json.parseToJsonElement((it.body as OutgoingContent.ByteArrayContent).bytes().decodeToString()) }
+        for ((request, body) in requests.zip(bodies)) {
+            val name = request.url.encodedPath.substringAfterLast('/')
+            assertEquals(emptyList(), ContractSchemas.commandErrors("agent", name, body), name)
+        }
+        assertEquals(listOf("confirm", "confirm", "reject", "reject", "confirm", "confirm"), bodies.dropLast(1).map { it.jsonObject.getValue("decision").jsonPrimitive.content })
+        assertEquals("""{"choiceId":"ch-1","optionId":"opt-1"}""", bodies.last().jsonObject.getValue("choice").toString())
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) the workout of the device goes with the request, and what was understood comes back for it`() = runTest {
+        val api = gateway("", type = "text/event-stream")
+        val context = SessionContext(
+            sessionId = "ses-1", revision = 7, workoutName = "Puxar 1", target = ViewTarget("lia", "Lia Castro"), exerciseIndex = 4, exerciseCount = 7, exerciseId = "lat-pulldown",
+            exerciseName = "Puxada na polia", setIndex = 1, setCount = 4, suggestedWeightKg = 30.0, suggestedReps = 10, remainingSets = 3, remainingExercises = 2, startedAt = PrototypeWorkouts.now,
+        )
+        for (sent in listOf(context, context.copy(target = null, suggestedWeightKg = null, suggestedReps = null))) {
+            requests.clear()
+            api.send(AssistantRequest("fiz 10", "r1", "pt-BR", sessionContext = sent), "c1") {}
+            val body = requests.single().json
+            assertEquals(emptyList(), ContractSchemas.commandErrors("agent", "SendMessage", body))
+            assertEquals(sent.suggestedWeightKg != null, "suggestedWeightKg" in body.getValue("sessionContext").jsonObject)
+        }
+
+        val set = """{"exerciseIndex":4,"setIndex":1,"reps":10,"weightKg":30}"""
+        fun action(name: String, more: String = "") = """{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"session_action","sessionId":"ses-1","sessionRevision":7,"action":"$name","titleKey":"assistant.workout.setLogged"$more}}"""
+        val (_, heard) = hear(
+            action("start", ""","workoutId":"wk-1","target":{"memberId":"lia","displayName":"Lia Castro"}"""), action("log_set", ""","titleParams":{"n":2},"meta":"Puxada","set":$set"""),
+            action("finish"), action("discard"), action("dance"),
+            """{"type":"part.added","messageId":"m1","partIndex":0,"part":{"type":"device_action","action":"open_screen","labelKey":"assistant.workout.openFull","payloadRef":"health.session","state":"available"}}""",
+        )
+        fun read(action: MessagePart.SessionAction.Action) = MessagePart.SessionAction("ses-1", 7, action, titleKey = "assistant.workout.setLogged")
+        assertEquals(
+            listOf(
+                read(MessagePart.SessionAction.Action.Start).copy(workoutId = "wk-1", target = ViewTarget("lia", "Lia Castro")),
+                read(MessagePart.SessionAction.Action.LogSet).copy(titleParams = mapOf("n" to "2"), meta = "Puxada", set = SaidSet(4, 1, 10, 30.0, null)),
+                read(MessagePart.SessionAction.Action.Finish), read(MessagePart.SessionAction.Action.Discard), MessagePart.Unknown, MessagePart.OpenWorkout,
+            ),
+            heard.map { assertIs<AnswerEvent.PartAdded>(it).part },
+        )
+    }
+
     @Test
     fun `an answer out of the contract is a failure, not a crash`() = runTest {
         assertIs<MfpError.Unknown>(assertIs<MfpResult.Failure>(gateway("{}").start()).error)
@@ -154,5 +272,33 @@ class HttpAssistantGatewayTest {
         val (result, heard) = hear("""{"type":"message.started","conversationId":"c1","messageId":"a1"}""", """{"type":"text.delta"}""")
         assertIs<MfpResult.Failure>(result)
         assertEquals(1, heard.size)
+    }
+
+    private val place = """{"attachmentId":"at-1","uploadUrl":"https://store.example/at-1?sig=abc","expiresAt":"2026-01-01T00:00:00Z"}"""
+    private val HttpRequestData.json get() = Json.parseToJsonElement((body as OutgoingContent.ByteArrayContent).bytes().decodeToString()).jsonObject
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) the photo goes straight to the store, with nothing of the person, and the request says which it is`() = runTest {
+        var asked = 0
+        gateway(place).send(AssistantRequest("", "r1", "pt-BR", photo = Photo(byteArrayOf(1, 2, 3))), "c1", onAsked = { asked = requests.size }) {}
+        val upload = uploads.single()
+        assertEquals("PUT https://store.example/at-1?sig=abc", "${upload.method.value} ${upload.url}")
+        assertEquals("image/jpeg" to 3L, upload.body.contentType.toString() to upload.body.contentLength)
+        assertEquals(emptySet(), upload.headers.names().filter { it.startsWith("X-", ignoreCase = true) || it == HttpHeaders.Authorization }.toSet())
+        val (ask, send) = requests
+        assertEquals(emptyList(), ContractSchemas.commandErrors("agent", "CreateAttachmentUpload", ask.json))
+        assertEquals(emptyList(), ContractSchemas.commandErrors("agent", "SendMessage", send.json))
+        assertEquals("at-1", send.json.getValue("attachmentId").jsonPrimitive.content)
+        assertEquals(false, "text" in send.json)
+        assertEquals(1, asked)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) a photo that did not go up - nothing is asked`() = runTest {
+        uploadStatus = HttpStatusCode.Forbidden
+        var asked = false
+        val result = gateway(place).send(AssistantRequest("oi", "r1", "pt-BR", photo = Photo(byteArrayOf(1))), null, onAsked = { asked = true }) {}
+        assertIs<MfpResult.Failure>(result)
+        assertEquals(1 to false, requests.size to asked)
     }
 }

@@ -818,6 +818,7 @@
       "en-US": "Close",
       "pt-BR": "Fechar",
       "destinos": [
+        "android:assistant",
         "android:family",
         "ios:family",
         "web:family",
@@ -2696,6 +2697,7 @@
       "pt-BR": "Compartilhar convite",
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family",
         "web:family",
         "web:assistant"
@@ -2715,6 +2717,7 @@
       ],
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family"
       ]
     },
@@ -2723,6 +2726,7 @@
       "pt-BR": "Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.",
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family",
         "web:family",
         "web:assistant"
@@ -18180,6 +18184,7 @@
       "en-US": "lb",
       "pt-BR": "lb",
       "destinos": [
+        "android:assistant",
         "android:foods",
         "android:workouts",
         "ios:workouts",
@@ -18253,6 +18258,7 @@
         "minutes:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -18970,6 +18976,7 @@
       "en-US": "Estimated 1RM",
       "pt-BR": "1RM estimado",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -18980,6 +18987,7 @@
       "en-US": "Heaviest weight",
       "pt-BR": "Maior carga",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19025,6 +19033,7 @@
       "en-US": "Most reps",
       "pt-BR": "Mais repetições",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19640,6 +19649,7 @@
       "en-US": "Empty workout",
       "pt-BR": "Treino livre",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19817,6 +19827,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19831,6 +19842,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",

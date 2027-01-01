@@ -168,7 +168,7 @@ class FoodsScreens(
     }
 
     fun list() = FoodsListViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
-    fun barcode(ingredientFor: IngredientFor? = null) = FoodBarcodeViewModel(world.diary, world.useCases, world.changes, world.createdFood).also { vm -> show { FoodBarcodeRoute(vm, ingredientFor) } }
+    fun barcode(ingredientFor: IngredientFor? = null, givesCode: Boolean = false) = FoodBarcodeViewModel(world.diary, world.useCases, world.changes, world.createdFood).also { vm -> show { FoodBarcodeRoute(vm, ingredientFor, givesCode) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
     fun form(id: String? = null, barcode: String? = null, ingredientFor: IngredientFor? = null) =
         FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, ingredientFor) } }

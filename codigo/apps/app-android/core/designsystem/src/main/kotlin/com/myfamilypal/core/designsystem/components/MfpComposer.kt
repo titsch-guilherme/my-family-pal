@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -54,7 +55,7 @@ data class MfpComposerLabels(val input: String, val placeholder: String, val sen
 /**
  * Message box of the assistant (Composer): suggestions, a field that grows up to 144 dp, and one button that sends or, while
  * an answer arrives ([responding]), stops it, with the field free for the next message. [onSend] receives the text without
- * the spaces around it, and is not called while there is nothing to send, over the limit or [enabled] is off.
+ * the spaces around it, empty only with an [attachment], and is not called while there is nothing to send, over the limit or [enabled] is off.
  */
 @Composable
 fun MfpComposer(
@@ -74,13 +75,23 @@ fun MfpComposer(
     overLimit: String? = null,
     /** Suggestion chips, in a row that scrolls to the edges of the screen. */
     suggestions: (@Composable () -> Unit)? = null,
+    /** Before the text, inside the bar: the button that adds something to the message. */
+    leading: (@Composable () -> Unit)? = null,
+    /** After the text, beside the button that sends: out of the way while an answer arrives. */
+    trailing: (@Composable () -> Unit)? = null,
+    /** What the field is doing ("Ouvindo…"), under it and announced. */
+    status: String? = null,
+    /** What goes with the message, over the bar. With it, the text may be empty. */
+    attachment: (@Composable () -> Unit)? = null,
+    /** Something of the message is still being prepared: it cannot go yet. */
+    waiting: Boolean = false,
     focus: FocusRequester = remember { FocusRequester() },
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
 ) {
     val c = MfpTheme.colors
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
-    val canSend = enabled && value.isNotBlank() && overLimit == null
+    val canSend = enabled && !waiting && (value.isNotBlank() || attachment != null) && overLimit == null
     val send = { if (canSend && !responding) onSend(value.trim()) }
     val small = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)
     val fieldStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 22.4.sp, color = if (enabled) c.textPrimary else c.textDisabled)
@@ -88,6 +99,7 @@ fun MfpComposer(
         if (suggestions != null) {
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(contentPadding).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { suggestions() }
         }
+        if (attachment != null) Box(Modifier.padding(contentPadding)) { attachment() }
         val bar = RoundedCornerShape(26.dp)
         Row(
             Modifier.padding(contentPadding).fillMaxWidth().heightIn(min = 54.dp)
@@ -98,6 +110,7 @@ fun MfpComposer(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
+            leading?.invoke()
             BasicTextField(
                 value = value,
                 onValueChange = onValueChange,
@@ -112,6 +125,8 @@ fun MfpComposer(
                     }
                     .semantics {
                         contentDescription = labels.input
+                        // The hint says more than the name when it asks something else ("O que você quer mudar?").
+                        if (value.isEmpty() && !labels.input.startsWith(labels.placeholder)) stateDescription = labels.placeholder
                         if (overLimit != null) error(overLimit)
                     },
                 textStyle = fieldStyle,
@@ -127,12 +142,21 @@ fun MfpComposer(
                     }
                 },
             )
+            if (!responding) trailing?.invoke()
             MfpIconButton(
                 icon = if (responding) MfpGlyphs.Stop else MfpGlyphs.Send,
                 label = if (responding) labels.stop else labels.send,
                 onClick = if (responding) onStop else send,
                 enabled = responding || canSend,
                 style = MfpIconButtonStyle.Filled,
+            )
+        }
+        if (status != null) {
+            Text(
+                status,
+                Modifier.padding(contentPadding).padding(horizontal = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                style = small.copy(fontSize = 13.sp, lineHeight = 18.85.sp, fontWeight = FontWeight.Normal),
+                color = c.textSecondary,
             )
         }
         if (overLimit != null) {

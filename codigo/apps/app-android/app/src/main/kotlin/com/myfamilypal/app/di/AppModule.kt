@@ -114,6 +114,13 @@ object AppModule {
         sessions.active(memberId)?.let { com.myfamilypal.feature.home.domain.OpenWorkout(it.sessionId, it.workoutId) }
     }
 
+    /** The assistant goes along with the same session, which lives on this device (RF-IA-TREINO, ADR-0065). */
+    @Provides
+    @Singleton
+    fun provideWorkoutOnDevice(
+        sessions: com.myfamilypal.feature.workouts.application.session.SessionUseCases,
+    ): com.myfamilypal.feature.assistant.domain.WorkoutOnDevice = com.myfamilypal.app.assistant.SessionOnDevice(sessions)
+
     /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */
     @Provides
     @Singleton

@@ -1,0 +1,50 @@
+appId: ${APP_ID}
+name: "[RF-IA-CONVERSA-014] 02 foto na conversa"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 — Mandar uma foto ao assistente (módulo 04, Android). Caixa preta contra dev (ADR-0066), com o modelo de
+# verdade: uma conta de teste vazia escolhe uma foto da galeria, remove, escolhe de novo e envia. O que o modelo escreve
+# nunca é conferido, só o que o sistema desenha. Nada é simulado: a foto (`media/prato.jpg`, um desenho feito para o
+# teste) entra na galeria do aparelho e é escolhida no seletor do próprio Android.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-CONVERSA-014 · C01 Anexar uma foto; C02 Foto enviada
+# Fora desta lista: "Tirar foto", que só é conferida como opção, porque a câmera muda de um aparelho para outro.
+
+# Pré-voo: a foto na galeria; conta de teste vazia, com a família criada.
+- addMedia:
+    - ../../media/prato.jpg
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+
+# O botão de foto oferece a câmera e a galeria; a miniatura aparece no campo e pode ser removida (C01).
+- runFlow: ../../subflows/escolher-foto-da-galeria.yaml
+- takeScreenshot: ${PLAT}-e2e-04-02-anexada
+- tapOn: "Remover foto"
+- extendedWaitUntil:
+    notVisible: "A foto não fica guardada\\."
+    timeout: 10000
+
+# Enviada, a mensagem leva a marca, e o campo volta a ficar sem foto (C02).
+- runFlow: ../../subflows/escolher-foto-da-galeria.yaml
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "O que aparece nesta foto?"
+- assertNotVisible: "Remover foto"
+- scrollUntilVisible:
+    element: ".*Foto enviada.*"
+    direction: UP
+- takeScreenshot: ${PLAT}-e2e-04-02-enviada

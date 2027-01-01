@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
+    <string name="common_close">Close</string>
     <string name="assistant_error">Couldn\'t load. Try again in a moment.</string>
 
     <string name="assistant_title">Assistant</string>
+
+    <string name="share_chooser">Share invite</string>
+    <string name="share_message">%1$s invited you to join %2$s on My Family Pal. Tap to join: %3$s</string>
+    <string name="share_unknown_link">Couldn\'t get this invite\'s link. Try again, or cancel the invite and create another.</string>
 
     <string name="assistant_greeting">How can I help today?</string>
     <string name="assistant_input_label">Message to the assistant</string>
@@ -271,4 +276,15 @@
     <string name="assistant_voice_dictated">Dictated</string>
     <string name="assistant_view_pending">Not logged</string>
     <string name="assistant_input_short">Message</string>
+
+    <string name="health_unit_lb">lb</string>
+    <string name="health_duration_minutes">%1$s min</string>
+
+    <string name="exercises_metric1rm">Estimated 1RM</string>
+    <string name="exercises_metric_heaviest">Heaviest weight</string>
+    <string name="exercises_record_most_reps">Most reps</string>
+
+    <string name="workouts_free_workout">Empty workout</string>
+    <string name="workouts_count_exercises">%1$s exercises</string>
+    <string name="workouts_count_exercises_one">%1$s exercise</string>
 </resources>

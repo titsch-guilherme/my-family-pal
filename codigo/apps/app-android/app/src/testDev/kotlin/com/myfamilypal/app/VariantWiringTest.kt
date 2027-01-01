@@ -17,14 +17,16 @@ class VariantWiringTest {
     }
 
     @Test
-    fun `dev esconde o que ainda não tem serviço`() {
-        assertEquals(setOf(MfpDestination.Home, MfpDestination.Nutrition, MfpDestination.Health, MfpDestination.Family), LiveModule.provideAvailableDestinations().destinations)
+    fun `dev mostra os cinco módulos lançados, o Assistente incluído (DEC-2671), e nada além deles`() {
+        val shown = setOf(MfpDestination.Home, MfpDestination.Nutrition, MfpDestination.Assistant, MfpDestination.Health, MfpDestination.Family)
+        assertEquals(shown, LiveModule.provideAvailableDestinations().destinations)
     }
 
     @Test
     fun `nenhuma classe simulada no classpath de dev`() {
         val fakes = listOf(
             "com.myfamilypal.core.auth.fake.InMemorySessionProvider",
+            "com.myfamilypal.feature.assistant.fake.PrototypeConversations",
             "com.myfamilypal.feature.account.fake.FakeAccountGateway",
             "com.myfamilypal.feature.family.fake.FakeFamilyGateway",
             "com.myfamilypal.feature.home.fake.FakeHomeGateway",

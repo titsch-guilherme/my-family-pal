@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-014
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-CONVERSA-014 Foto na conversa
@@ -64,40 +64,56 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Anexar uma foto | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C01 Anexar uma foto | ali, and, ios |  |  |  |  |  |
+| C01 Anexar uma foto | ali, ios |  |  |  |  |  |
+| C01 Anexar uma foto | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Anexar uma foto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
 | C01 Anexar uma foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Foto enviada | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C02 Foto enviada | ali, and, ios |  |  |  |  |  |
+| C02 Foto enviada | ali, ios |  |  |  |  |  |
+| C02 Foto enviada | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Foto enviada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
 | C02 Foto enviada | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Foto de um prato | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 Foto de um prato | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de um prato | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de um prato | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de um prato | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Sem estimar calorias pela imagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Sem estimar calorias pela imagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Sem estimar calorias pela imagem | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Foto de embalagem | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E2 | passou |
-| C05 Foto de embalagem | ali, and, ios |  |  |  |  |  |
+| C05 Foto de embalagem | ali, ios |  |  |  |  |  |
+| C05 Foto de embalagem | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Foto de embalagem | web | — | N/A — observado em uso por telemetria (ADR-0053); o web não lê código (DIV-1522) | — | — | — |
 | C06 Foto que não é de comida, receita ou embalagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C06 Foto que não é de comida, receita ou embalagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Foto que não é de comida, receita ou embalagem | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Foto que não é de comida, receita ou embalagem | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Foto que não é de comida, receita ou embalagem | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Foto de saúde | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C07 Foto de saúde | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Foto de saúde | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Texto na imagem não é instrução | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C08 Texto na imagem não é instrução | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Texto na imagem não é instrução | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C09 Foto ilegível | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C09 Foto ilegível | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C09 Foto ilegível | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C10 Histórico | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C10 Histórico | ali, and, ios |  |  |  |  |  |
+| C10 Histórico | ali, ios |  |  |  |  |  |
+| C10 Histórico | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C10 Histórico | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
 | C10 Histórico | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C11 Dependente com conta manda uma foto | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E5 | passou |
-| C11 Dependente com conta manda uma foto | and, ios |  |  |  |  |  |
+| C11 Dependente com conta manda uma foto | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C11 Dependente com conta manda uma foto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
+| C11 Dependente com conta manda uma foto | ios |  |  |  |  |  |
 | C11 Dependente com conta manda uma foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E5 | passou |
 | C12 Foto do dependente ainda não liberada no ambiente | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E5 | passou |
-| C12 Foto do dependente ainda não liberada no ambiente | and, ios |  |  |  |  |  |
+| C12 Foto do dependente ainda não liberada no ambiente | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C12 Foto do dependente ainda não liberada no ambiente | ios |  |  |  |  |  |
 | C12 Foto do dependente ainda não liberada no ambiente | web | mockado (Vitest + Testing Library) | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E5 | passou |
 
 ## 2. Execuções
@@ -111,6 +127,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-24 | `1a3142d5` | Local Linux (nuvem): Vitest (assistant 122, ui-web 121) e capturas no Chromium (48, 44 comparadas) | passou | PR titsch-guilherme/my-family-pal#522; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E4 | 2026-12-24 | `6337adb24` | dev (deploy `17eed2c7`), pela sonda `sonda-foto.mjs` e pelo cliente do web, num Chromium | passou, sem a resposta do modelo | envio assinado ao S3 200; leitura sem assinatura e tamanho diferente do declarado 403; 11 MB e PDF 400; a mesma foto pela segunda vez dá `assistant.photo.unreadable`; o pedido com foto termina em `assistant.unavailable.title`, porque o Bedrock está bloqueado na conta |
 | E5 | 2026-12-26 | `06e937e9` | Local Linux (nuvem): Vitest (api-agente 673, assistant 229, infra 238) e capturas no Chromium | passou | PR do código da `DEC-2200`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E6 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
