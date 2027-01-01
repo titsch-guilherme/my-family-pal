@@ -40,7 +40,7 @@ const of = (familyId: string, cipher: string | null) =>
   ] as const;
 const keys = (rows: ReturnType<typeof of>) => rows.map(([name, pk, sk]) => `${name}|${pk}|${sk}`);
 const eraseIn = (client: ReturnType<typeof table>) => createFamilyErasure(client, { tables: ['write', 'read'], directoryTable: 'read', before: eraseOutsidePartition(client, 'write', 'read') });
-const DELETED = { type: 'mfp.family.FamilyDeleted.v1', data: { familyId: 'F1' } };
+const DELETED = { type: 'mfp.family.FamilyDeleted.v1', familyid: 'F1', data: { familyId: 'F1' } };
 const MARK = 'read|FAMILY#F1|DIRECTORY#DELETED';
 
 describe('[RNF-PRIV-006] a deleted family', () => {

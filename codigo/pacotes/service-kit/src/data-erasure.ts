@@ -66,10 +66,11 @@ export type ErasureOutcome = 'erased' | 'ignored';
 /** Reaction to `FamilyDeleted`. Erasing again what is already gone changes nothing. */
 export const createFamilyErasure =
   (client: ErasureClient, { tables, directoryTable, before }: FamilyErasureOptions) =>
-  async ({ type, data }: Pick<CloudEvent, 'type' | 'data'>): Promise<ErasureOutcome> => {
+  async ({ type, data, familyid }: Pick<CloudEvent, 'type' | 'data' | 'familyid'>): Promise<ErasureOutcome> => {
     if (!FAMILY_DELETED.test(type)) return 'ignored';
     const { familyId } = (data ?? {}) as { readonly familyId?: unknown };
-    if (typeof familyId !== 'string' || familyId === '') throw new Error('FamilyDeleted without familyId.');
+    // What is erased does not come back: an event that is not consistent about its family erases nothing.
+    if (typeof familyId !== 'string' || familyId === '' || familyid !== familyId) throw new Error('FamilyDeleted without familyId, or with another one in the envelope.');
     const PK = `FAMILY#${familyId}`;
     await deleteFamilyDirectory(client, directoryTable, PK);
     const needed = (await before?.(familyId)) ?? [];

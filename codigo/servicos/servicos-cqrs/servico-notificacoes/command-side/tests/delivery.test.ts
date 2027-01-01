@@ -175,7 +175,7 @@ describe('[RNF-PRIV-019] devices and accounts', () => {
     expect(of(`FAMILY#${FAMILY}|SENT#`)).not.toEqual([]);
     const people = of('USER#');
     const erase = createFamilyErasure(t.table, { tables: ['memory'], directoryTable: 'memory' });
-    expect(await erase({ type: 'mfp.family.FamilyDeleted.v1', data: { familyId: FAMILY } })).toBe('erased');
+    expect(await erase({ type: 'mfp.family.FamilyDeleted.v1', familyid: FAMILY, data: { familyId: FAMILY } })).toBe('erased');
     expect(of('FAMILY#')).toEqual(['FAMILY#FAMILY-2|MEMBER#rafa', `FAMILY#${FAMILY}|DIRECTORY#DELETED`]);
     expect(of('USER#')).toEqual(people);
   });

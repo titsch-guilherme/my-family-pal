@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createFamilyErasure, deleteItems, writeAndReadTables } from '../src/data-erasure.ts';
 
-const DELETED = { type: 'mfp.family.FamilyDeleted.v1', data: { familyId: 'F1' } };
+const DELETED = { type: 'mfp.family.FamilyDeleted.v1', familyid: 'F1', data: { familyId: 'F1' } };
 const MARK = 'read|FAMILY#F1|DIRECTORY#DELETED';
 
 /** Two tables with pages of 30 items, which leave some of a batch for the next try when told. */
@@ -63,11 +63,12 @@ describe('[RNF-PRIV-006] erasure of a deleted family', () => {
     expect([...client.items]).toEqual([MARK]);
   });
 
-  it('any other event erases nothing, and one that does not say the family fails', async () => {
+  it('any other event erases nothing, and one that does not say the family, or says two, fails', async () => {
     const client = tables(['write', 'FAMILY#F1', 'TASK#1']);
     const erase = createFamilyErasure(client, options);
     for (const type of ['mfp.family.MemberLeft.v1', 'mfp.family.FamilyDeletedByMistake.v1']) expect(await erase({ ...DELETED, type })).toBe('ignored');
     await expect(erase({ ...DELETED, data: {} })).rejects.toThrow('without familyId');
+    for (const familyid of ['F10', '', undefined as unknown as string]) await expect(erase({ ...DELETED, familyid })).rejects.toThrow('another one in the envelope');
     expect(client.sent).toEqual([]);
   });
 

@@ -165,7 +165,7 @@ Código: [`projector.ts da identidade`](../../../codigo/servicos/servicos-cqrs/s
 
 - **AccountErasure** apaga o usuário no Cognito quando a conta é excluída. Não toca em tabela.
 - **DataExport** lê das tabelas do serviço os dados da pessoa e grava a parte dele no bucket das exportações, a pedido do titular (`RF-BKO-ACAO-007`, `DEC-1490`). O `api-agente` tem a mesma reação.
-- **DataErasure** apaga tudo o que o serviço guarda de uma família excluída (`RN-IDF-FAMILIA-009`, `RNF-PRIV-006`, `DEC-2740`), nas duas tabelas: registros, cópias e outbox. Fica só a marca `DIRECTORY#DELETED`, por 30 dias, que impede um evento atrasado de trazer a família de volta. A fila espera 15 minutos antes da primeira leitura, para o que estava em andamento terminar antes. Em Tarefas, apaga também as cópias das agendas conectadas e os horários dos lembretes, que ficam fora da partição da família, e espera o acesso ao Google ser devolvido. Existe em todo ambiente. O `api-agente` tem a própria reação.
+- **DataErasure** apaga tudo o que o serviço guarda de uma família excluída (`RN-IDF-FAMILIA-009`, `RNF-PRIV-006`, `DEC-2740`), nas duas tabelas: registros, cópias e outbox. Na partição fica a marca `DIRECTORY#DELETED`, por 30 dias, que impede um evento atrasado de trazer a família de volta. Ficam também, só com ids, a resposta guardada de cada comando (`IDEMP#`, 24 horas) e a lápide que um evento velho, reenviado depois da limpeza, grava de novo na leitura (na Saúde, sem prazo). Evento sem família, ou com uma no envelope e outra nos dados, falha sem apagar nada. A fila espera 15 minutos antes da primeira leitura, para o que estava em andamento terminar antes. Em Tarefas, apaga também as cópias das agendas conectadas e os horários dos lembretes, que ficam fora da partição da família, e espera o acesso ao Google ser devolvido. Existe em todo ambiente. O `api-agente` tem a própria reação.
 - **Mailer** lê a inscrição e envia o e-mail de confirmação da lista de espera pelo SES ([ADR-0037](../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md)).
 
 ### O que atravessa de um serviço para outro
@@ -260,7 +260,7 @@ Se a alimentação estiver fora do ar no passo 5, a saúde não percebe. As mens
 
 **Para recuperar:**
 
-- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas. Reenviar `FamilyDeleted` a uma regra `…-data-erasure` apaga de vez o que restou das famílias excluídas; nenhum reenvio a outra regra apaga dados.
+- **Projeção errada ou consumidor novo:** replay do archive só para a regra do consumidor, com [`replay-to-subscriber.ts`](../../../codigo/infra/scripts/replay-to-subscriber.ts). É seguro porque os projetores são idempotentes. As reações [22] repetem o efeito, então confira antes de reenviar para elas. Reenviar `FamilyDeleted` a uma regra `…-data-erasure` apaga de vez o que restou das famílias excluídas, e é o último reenvio a fazer: um evento velho reenviado depois grava lápides de novo. Nenhum reenvio, a esta ou a outra regra, apaga dado de família que existe; nas outras, `FamilyDeleted` só tira as cópias de membros da família excluída.
 - **Pipe recriado:** republicar os itens `EVENT#` da janela perdida (`TRV-007`).
 
 ## 10. Onde a documentação e o código divergem
