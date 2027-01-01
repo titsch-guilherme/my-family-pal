@@ -3,7 +3,7 @@ id: GOV-BACKLOG
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 08-governanca/backlog/revisoes/2026-12-13-situacao-dos-requisitos.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
 afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade, 09-memoria-multi-sessao/decisoes-adiadas.md, 10-revisoes-de-requisitos]
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # Backlog
@@ -564,6 +564,7 @@ Depende de: pacote carimbado (`pronto 02`, DEC-053), merge do PR 68 para os dois
 |---|---|---|
 | Serviço, web, Android e iOS dos 47 RFs; gate de fechamento 47/47 | PR 68 | feito no PR, aguarda merge (`DEC-021`: módulo fechado vai para a `main` antes do próximo) |
 | Treino em segundo plano (Live Activity, notificação fixa) e privacidade | ADR-0039, ADR-0040 | no PR 68 |
+| **Ouvir a execução do treino com o VoiceOver num iPhone de verdade**, porque o simulador não tem VoiceOver. Conferir: (1) no fim do descanso, "Descanso acabou" é falado inteiro e o foco vai para o painel; (2) ao fechar o teclado, o foco vai para o botão principal; (3) com letra grande e o celular deitado, quem está no botão de trocar exercício não perde o lugar quando o descanso começa ou acaba. Pronto quando os três pontos tiverem resultado na DIV-2414 e, se algum falhar, a correção tiver dono | [DIV-2414](divergencias/DIV-2414.md); RN-SAU-EXECUCAO-005; PR 1124 | backlog; o Guilherme trata depois (2027-01-01, chat do projeto) |
 
 ### EP-25 — Módulo 07: início
 

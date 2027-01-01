@@ -57,3 +57,5 @@ src/
 ## Exportação dos dados do titular
 
 Reação `data-export` (`src/main/data-export-lambda.ts`): consome `EVT-UserDataExportRequested` e grava no bucket das exportações a parte deste serviço nos dados da pessoa (`RF-BKO-ACAO-007`, `DEC-1490`), com fila, retentativa e DLQ. Só lê as tabelas do serviço, e só existe em ambiente com backoffice.
+
+Reação `data-erasure` (`src/main/data-erasure-lambda.ts`): consome `EVT-FamilyDeleted`, 15 minutos depois, e apaga tudo o que era da família nas duas tabelas (`RNF-PRIV-006`, `DEC-2740`), com fila, retentativa e DLQ. Apaga também as cópias das agendas conectadas e os horários dos lembretes (`outside-partition.ts`). Enquanto o acesso ao Google não for devolvido, a conexão fica e a mensagem volta à fila.
