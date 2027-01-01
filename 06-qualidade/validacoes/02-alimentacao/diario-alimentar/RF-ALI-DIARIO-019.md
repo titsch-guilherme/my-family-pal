@@ -141,6 +141,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; suíte `foods` do web-app 356 de 356, que inclui `rf-ali-diario-019`, com o aviso único de restrição (DIV-2472) |
 | E7 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103; suíte do serviço de alimentação, 505 de 505 na escrita, com `rf-ali-diario-019`; o contrato só ganhou campos opcionais de calorias rápidas |
 | E8 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
+| E9 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; pacote `Foods` do app-ios 354 de 354, com `RfAliDiario019Tests` |
+| E10 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornada 02/35 passou inteira na primeira vez |
 
 ## 3. RNF verificados junto
 

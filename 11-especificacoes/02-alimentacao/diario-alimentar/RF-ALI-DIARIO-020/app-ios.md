@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-DIARIO-020-app-ios
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-DIARIO-020
@@ -275,3 +275,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-31 | criada | gerada a partir do RF aprovado |
+| 2026-12-31 | status em implementação → implementada |  |

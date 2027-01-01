@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-RESTRICAO-004-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RESTRICAO-004
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
 base: 7ed477fd02d6889f
-atualizado: 2026-12-26
+atualizado: 2026-12-31
 ---
 
 # RF-ALI-RESTRICAO-004 · app-ios — Cardápio respeita as restrições de quem come
@@ -281,3 +281,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `alimentacao/Cardapio` (0b7b890f→c3860d37) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |
 | 2026-12-26 | base alterada | Tela `alimentacao/Cardapio` (c3860d37→e7483a7e) |
+| 2026-12-31 | status a atualizar → implementada |  |
