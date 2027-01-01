@@ -132,6 +132,26 @@ describe('a workout plan put together on request, with the real services', () =>
     expect((await world.read(conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'superseded' });
   });
 
+  it('a question about the plan already saved is answered, without a notice that nothing was changed (DIV-2830)', async () => {
+    const world = await setup();
+    const { card, conversationId } = await propose(world, CYCLE);
+    const ask = async (text: string, ...answers: Parameters<typeof world.model.add>) => {
+      world.model.add(...answers);
+      return (await world.send({ text, conversationId }, guilherme)).events.at(-1)?.type;
+    };
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('saved');
+    for (const text of ['o que esse plano inclui?', 'você salvou o plano?']) expect(await ask(text, say('O plano está salvo.'), say('Sim.'))).toBe('message.completed');
+    // Something asked for, and not done, is still said.
+    expect(await ask('apaga o treino B', say('Treino B apagado.'), say('Sim.'))).toBe('message.failed');
+    // Also with a verb that is not in the list of requests, and when the second answer takes the first one back.
+    expect(await ask('renomeia o treino B', say('Treino B renomeado.'), say('Sim.'))).toBe('message.failed');
+    expect(await ask('você registrou o jantar?', say('Sim, registrei o jantar.'), say('Não registrei o jantar.'))).toBe('message.failed');
+    // And so is one that was never saved.
+    const { conversationId: other } = await propose(world, CYCLE);
+    world.model.add(say('O plano está salvo.'), say('Sim.'));
+    expect((await world.send({ text: 'você salvou o plano?', conversationId: other }, guilherme)).events.at(-1)?.type).toBe('message.failed');
+  });
+
   it('[RF-IA-PLANOS-001] C06 Salvar', async () => {
     const world = await setup();
     const { guilhermeId } = world.family;

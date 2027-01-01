@@ -23,6 +23,17 @@ describe('RF-IA-CONVERSA-002 Pedido em linguagem natural', () => {
     expect(chat.model.requests[2]?.context).toContain('Escreva tudo em português do Brasil');
   });
 
+  it('asks for no reasoning in what the person reads, before and after the tools (RN-IA-CONVERSA-002, DIV-2832)', async () => {
+    const chat = await makeChat(new ScriptedModel(call('search_exercises', { text: 'squat' }), say('You have one.')));
+    await chat.send({ text: 'Which squats are there?', locale: 'en-US' });
+    expect(chat.model.requests[0]?.context).toContain('never write your reasoning');
+    expect(chat.model.requests[1]?.messages.at(-1)).toMatchObject({ note: expect.stringContaining('never write your reasoning') });
+
+    chat.model.add(say('Oi!'));
+    await chat.send('Oi');
+    expect(chat.model.requests[2]?.context).toContain('nunca escreva o seu raciocínio');
+  });
+
   it('asks for the dates as people say them, before and after the tools (RN-IA-CONVERSA-002, DIV-2776)', async () => {
     const chat = await makeChat(new ScriptedModel(call('search_exercises', { text: 'squat' }), say('You have one.')));
     await chat.send({ text: 'Which squats are there?', locale: 'en-US' });
