@@ -70,7 +70,7 @@ private fun FamilyFoodFrame(
     ) {
         when (val s = state) {
             Load.Loading -> FoodsLoading(FoodsShape.Item)
-            is Load.Failed -> FoodsLoadError(null)
+            is Load.Failed -> FoodsLoadError(viewModel::retry)
             is Load.Ready -> content(s.value, error)
         }
     }

@@ -11,10 +11,13 @@ import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MfpHeaders
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.testing.FakeSessionProvider
+import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.engine.mock.toByteArray
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.HttpRequestData
+import io.ktor.client.request.get
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
@@ -25,7 +28,15 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.Serializable
 
 class MfpHttpClientTest {
@@ -348,6 +359,92 @@ class MfpHttpClientTest {
             assertEquals(1, captured.size)
         }
         assertTrue(pauses.isEmpty())
+    }
+
+    // ---- DIV-2805: a query that did not reach the service
+
+    /** The first [failures] tries do not reach the service; [before] runs at each one. */
+    private fun unreachableApi(tries: MutableList<HttpRequestData>, failures: Int, connectivity: FixedConnectivity, before: (Int) -> Unit = {}) = ApiClient(
+        MfpHttpClient.create(
+            config,
+            FakeSessionProvider(),
+            MockEngine { request ->
+                tries += request
+                before(tries.size)
+                if (tries.size <= failures) throw java.net.UnknownHostException("dev.my-family-pal.com")
+                respond("""{"ok":true}""", HttpStatusCode.OK, json)
+            },
+            pause = { pauses += it },
+            isOnline = { connectivity.online.value },
+        ),
+    )
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 the read that began without connection and fails after it returned goes again`() = runTest {
+        val tries = mutableListOf<HttpRequestData>()
+        val connectivity = FixedConnectivity(online = false)
+        val result = unreachableApi(tries, failures = 1, connectivity) { connectivity.set(true) }.query<Ping>(getRecipe, mapOf("recipeId" to "r-1"))
+        assertEquals(MfpResult.Success(Ping()), result)
+        assertEquals(listOf<String?>("r-1", "r-1"), tries.map { it.url.parameters["recipeId"] })
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 a read is done at most three times, with a wait between them`() = runTest {
+        val tries = mutableListOf<HttpRequestData>()
+        assertEquals(MfpResult.Success(Ping()), unreachableApi(tries, failures = 2, FixedConnectivity()).query<Ping>(getRecipe))
+        assertEquals(3, tries.size)
+        assertEquals(2, pauses.size)
+        tries.clear()
+        val failed = assertIs<MfpResult.Failure>(unreachableApi(tries, failures = Int.MAX_VALUE, FixedConnectivity()).query<Ping>(getRecipe))
+        assertIs<MfpError.Network>(failed.error)
+        assertEquals(3, tries.size)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 without connection a read fails at once, and a command is never sent again`() = runTest {
+        val tries = mutableListOf<HttpRequestData>()
+        assertIs<MfpResult.Failure>(unreachableApi(tries, failures = 1, FixedConnectivity(online = false)).query<Ping>(getRecipe))
+        assertEquals(1, tries.size)
+        tries.clear()
+        assertIs<MfpResult.Failure>(unreachableApi(tries, failures = 1, FixedConnectivity()).command<Ping, Ping>(createRecipe, Ping()))
+        assertEquals(1, tries.size)
+        assertTrue(pauses.isEmpty())
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 an answer is not read again, whatever it is`() = runTest {
+        for (status in listOf(HttpStatusCode.NotFound, HttpStatusCode.Forbidden, HttpStatusCode.ServiceUnavailable)) {
+            val tries = mutableListOf<HttpRequestData>()
+            assertIs<MfpResult.Failure>(throttledApi(tries, refusals = 1, Triple("{}", status, json)).query<Ping>(getRecipe))
+            assertEquals(1, tries.size)
+        }
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 the longest time of a request is of all its tries together`() = runBlocking {
+        var tries = 0
+        val engine = MockEngine {
+            tries++
+            if (tries == 1) throw java.net.ConnectException()
+            awaitCancellation()
+        }
+        val client = HttpClient(engine) {
+            install(HttpTimeout) { requestTimeoutMillis = 300 }
+            install(ThrottledRequests) { pause = { } }
+        }
+        val failed = withTimeout(5_000) { safeCall { client.get("https://dev.my-family-pal.com/x") } }
+        assertIs<MfpError.Network>(assertIs<MfpResult.Failure>(failed).error)
+        assertEquals(2, tries)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) C02 who leaves the screen stops the read while it waits`() = runTest {
+        val tries = mutableListOf<HttpRequestData>()
+        val api = ApiClient(MfpHttpClient.create(config, FakeSessionProvider(), MockEngine { tries += it; throw java.net.ConnectException() }, pause = { awaitCancellation() }))
+        val reading = launch { api.query<Ping>(getRecipe) }
+        withContext(Dispatchers.Default) { withTimeout(5_000) { while (tries.isEmpty()) delay(5) } }
+        reading.cancelAndJoin()
+        assertEquals(1, tries.size)
     }
 
     @Test
