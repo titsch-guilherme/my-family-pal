@@ -144,6 +144,25 @@ describe('[RNF-PRIV-006] [TAR-P-18] what is of who stays, when a member leaves',
     expect(JSON.stringify((await t.day(kind === 'on dates' ? THU : WED)))).toContain('Regar a horta');
   });
 
+  it.each(
+    [[['theo']], [['theo', 'jessica']]].flatMap(([owners]) => (['members', 'rotation'] as const).flatMap((kind) => (['this', 'thisAndFollowing'] as const).map((scope) => [kind, owners as string[], scope] as const))).filter(([kind, owners]) => kind === 'members' || owners.length > 1),
+  )('after completion, a time of Theo given to Maya and then deleted does not come back (%s %s, %s)', async (kind, owners, scope) => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Regar as plantas', { assignment: { kind, memberIds: owners }, date: WED, recurrence: { mode: 'afterCompletion', delay: null } }));
+    const link = (n: number) => occurrenceKey({ seriesId: id, date: WED, link: n, memberId: 'theo', dayPart: null });
+    // One was done before, so that deleting from here on keeps the series; in a rotation the next turn of Theo is two later.
+    expect((await t.mark('guilherme', link(0))).status).toBe(200);
+    if (kind === 'rotation') await t.mark('guilherme', occurrenceKey({ seriesId: id, date: WED, link: 1, memberId: 'jessica', dayPart: null }));
+    const turn = link(kind === 'rotation' ? 2 : 1);
+    expect((await t.update('guilherme', id, { assignment: members('maya') }, { scope: 'this', occurrenceKey: turn })).status).toBe(200);
+    expect((await t.day()).list('maya')).toEqual(['Regar as plantas: todo']);
+    expect((await t.remove('guilherme', id, scope, turn)).status).toBe(200);
+    if (kind === 'rotation') await t.leave('jessica');
+    await t.leave('theo');
+    expect((await t.day()).list('maya')).toEqual([]);
+    expect((await t.day()).open.filter((o) => o.state === 'todo')).toHaveLength(scope === 'this' ? (kind === 'rotation' || owners.length === 1 ? 1 : 0) : 0);
+  });
+
   it('a second delivery changes nothing of what others took over', async () => {
     const t = await family();
     const turn = await t.chore('guilherme', chore('Pôr a mesa', { assignment: { kind: 'rotation', memberIds: ['theo', 'jessica'] }, date: WED, recurrence: weekly('WE') }));
