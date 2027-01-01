@@ -251,7 +251,7 @@ export function DiaryPage() {
   const memberName = params.self ? t.nutrition.you : (params.member?.displayName ?? '');
   const future = date > today;
   const canLog = !future && date <= addDays(today, 1);
-  const addLink = (meal: Meal) => `${routes.diary.root()}/add${params.query({ meal })}`;
+  const addLink = (meal: Meal) => `${routes.diary.root()}/add${params.onward({ meal })}`;
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
   const memberLabel = params.member?.displayName ?? context.memberNames[memberId] ?? '';
 
@@ -388,7 +388,7 @@ export function DiaryPage() {
           <ListItem
             as="button"
             title={itemOpen.kind === 'quick' || !itemOpen.sourceId ? t.diary.editEntry : t.diary.editEntryHint}
-            onClick={whenOnline(() => void navigate(`${routes.diary.root()}/entry/${encodeURIComponent(itemOpen.entryId)}${params.query()}`))}
+            onClick={whenOnline(() => void navigate(`${routes.diary.root()}/entry/${encodeURIComponent(itemOpen.entryId)}${params.onward()}`))}
           />
         </li>
         {itemOpen.kind === 'food' && itemOpen.sourceId ? (

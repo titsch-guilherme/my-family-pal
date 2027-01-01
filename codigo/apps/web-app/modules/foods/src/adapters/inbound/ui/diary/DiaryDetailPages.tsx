@@ -105,7 +105,7 @@ export function MealDetailPage() {
   const split = calorieSplit(sum);
   const sums = sumNutrients(entries);
   const statusText = summary?.status === 'within' ? t.diary.withinRange : summary?.status === 'below' ? t.diary.belowRange : summary?.status === 'above' ? t.diary.aboveRange : null;
-  const addLink = `${routes.diary.root()}/add${params.query({ meal })}`;
+  const addLink = `${routes.diary.root()}/add${params.onward({ meal })}`;
 
   const range = summary?.range;
   const progress = range && range.maxKcal > 0 ? Math.round((sum.kcal / range.maxKcal) * 100) : null;

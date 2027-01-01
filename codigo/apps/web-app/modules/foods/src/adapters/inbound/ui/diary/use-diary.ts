@@ -32,6 +32,11 @@ export interface DiaryParams {
   readonly now: Date;
   /** Search string that keeps member and date (for links between the diary screens). */
   readonly query: (extra?: Record<string, string>) => string;
+  /**
+   * `query` for a screen that goes on with what is being logged: the address always names the day, today included, so
+   * midnight does not change it on the way there or back (RN-ALI-CARDAPIO-028).
+   */
+  readonly onward: (extra?: Record<string, string>) => string;
 }
 
 /**
@@ -68,6 +73,14 @@ export function useDiaryParams(follow = false): DiaryParams & { readonly context
   }, [today, rawDate, setParams]);
   const rawMeal = params.get('meal');
   const meal = isMeal(rawMeal) ? rawMeal : mealOfHour(now, date);
+  const query = (extra: Record<string, string> = {}) => {
+    const q = new URLSearchParams();
+    if (memberId && memberId !== context?.memberId) q.set('member', memberId);
+    if (date !== today) q.set('date', date);
+    for (const [k, v] of Object.entries(extra)) q.set(k, v);
+    const s = q.toString();
+    return s ? `?${s}` : '';
+  };
   return {
       contextQuery,
       context,
@@ -79,14 +92,8 @@ export function useDiaryParams(follow = false): DiaryParams & { readonly context
       today,
       meal,
       now,
-      query: (extra: Record<string, string> = {}) => {
-        const q = new URLSearchParams();
-        if (memberId && memberId !== context?.memberId) q.set('member', memberId);
-        if (date !== today) q.set('date', date);
-        for (const [k, v] of Object.entries(extra)) q.set(k, v);
-        const s = q.toString();
-        return s ? `?${s}` : '';
-      },
+      query,
+      onward: (extra = {}) => query({ date, ...extra }),
   };
 }
 

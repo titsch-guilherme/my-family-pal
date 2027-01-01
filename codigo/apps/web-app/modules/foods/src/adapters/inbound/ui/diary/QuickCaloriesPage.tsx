@@ -25,7 +25,7 @@ export function QuickCaloriesPage() {
   const action = useFoodAction();
   const { texts, set } = useQuickTexts();
   const [tried, setTried] = useState(false);
-  const addLink = `${routes.diary.root()}/add${params.query({ meal })}`;
+  const addLink = `${routes.diary.root()}/add${params.onward({ meal })}`;
   const topBar = (
     <TopBar
       large

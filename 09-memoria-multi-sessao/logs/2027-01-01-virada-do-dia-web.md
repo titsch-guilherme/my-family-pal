@@ -16,11 +16,12 @@ atualizado: 2027-01-01
 - Diário, página da refeição, nutrientes, Cardápio e "Hoje" acompanham o dia. Com um painel aberto ou algo a gravar, esperam.
 - Adicionar alimento, editar registro, metas, "Ajustar refeição" e o passo a passo ficam no dia em que a pessoa começou.
 - Endereço com o dia que era hoje também passa; outro dia, escolhido pela pessoa, continua.
+- A caminho de registrar (Adicionar, Calorias rápidas, código de barras, cadastrar alimento ou receita, alterar um registro), o endereço sempre leva o dia, também o de hoje: a virada no meio do caminho não muda o dia do registro. Achado da revisão do PR 1148: sem o dia no endereço, a tela seguinte abria no domingo.
 - "Ajustar refeição" de hoje volta para `/menu`, sem o dia no endereço: a mesma tela, e já no dia novo se ele virou.
 
 ## Limites
 
-- Quem sai da tela para cadastrar um alimento e volta depois da meia-noite começa de novo no dia novo: o dia de hoje não vai no endereço.
+- Quem salva numa tela de registro aberta depois da virada, com o dia de sábado no endereço, volta ao sábado no Diário.
 - O Início (módulo 07) não faz parte da regra.
 - Android e iPhone: no PR de cada app.
 - PR 1148. O PR também traz os exemplos de resposta que faltavam nos dados do módulo (`DIV-2702`) e encerra a `DEC-2702`.
