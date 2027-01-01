@@ -27,7 +27,7 @@ class RfAppDados003Test : FoodsScreenTest() {
         s.absent(FAILED)
         service.down = false
         s.world.connectivity.set(true)
-        s.settle(400)
+        s.idle(400)
         s.absent(OFFLINE)
         s.absent(FAILED)
     }
@@ -74,7 +74,7 @@ class RfAppDados003Test : FoodsScreenTest() {
         service.down = true
         opensWhenItReturns {
             s.type("Buscar", "arroz")
-            s.settle(400)
+            s.idle(400)
         }
         s.exists("Arroz", substring = true)
     }
