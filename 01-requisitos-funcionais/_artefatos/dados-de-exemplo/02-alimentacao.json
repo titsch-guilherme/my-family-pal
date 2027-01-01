@@ -2294,6 +2294,220 @@
     }
    }
   ],
+  "SearchBaseRecipes": [
+   {
+    "caso": "catalogoBase",
+    "telas": [
+     "Receitas: catalogoBase"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "items": [
+      {
+       "baseRecipeId": "receita-arroz-branco-soltinho",
+       "name": "Arroz branco soltinho",
+       "servings": 4,
+       "meals": [
+        "lunch",
+        "dinner"
+       ],
+       "perServing": {
+        "kcal": 198,
+        "proteinG": 4,
+        "carbsG": 40,
+        "fatG": 4
+       },
+       "allergens": [],
+       "familyRecipeId": "receita-arroz-branco-soltinho"
+      },
+      {
+       "baseRecipeId": "receita-cuscuz-de-milho-com-manteiga",
+       "name": "Cuscuz de milho com manteiga",
+       "servings": 4,
+       "meals": [
+        "breakfast"
+       ],
+       "perServing": {
+        "kcal": 230,
+        "proteinG": 4,
+        "carbsG": 38,
+        "fatG": 7
+       },
+       "allergens": [
+        "milk"
+       ],
+       "familyRecipeId": null
+      },
+      {
+       "baseRecipeId": "receita-feijao-caseiro",
+       "name": "Feijão caseiro",
+       "servings": 7,
+       "meals": [
+        "lunch",
+        "dinner"
+       ],
+       "perServing": {
+        "kcal": 195,
+        "proteinG": 11,
+        "carbsG": 32,
+        "fatG": 3
+       },
+       "allergens": [],
+       "familyRecipeId": null
+      },
+      {
+       "baseRecipeId": "receita-peito-de-frango-grelhado",
+       "name": "Peito de frango grelhado",
+       "servings": 3,
+       "meals": [
+        "lunch",
+        "dinner"
+       ],
+       "perServing": {
+        "kcal": 240,
+        "proteinG": 38,
+        "carbsG": 1,
+        "fatG": 9
+       },
+       "allergens": [],
+       "familyRecipeId": null
+      }
+     ],
+     "nextCursor": null
+    }
+   }
+  ],
+  "GetBaseRecipe": [
+   {
+    "caso": "feijaoCaseiro",
+    "telas": [
+     "Receitas: detalheBase"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "baseRecipeId": "receita-feijao-caseiro",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "baseRecipeId": "receita-feijao-caseiro",
+     "name": "Feijão caseiro",
+     "servings": 7,
+     "meals": [
+      "lunch",
+      "dinner"
+     ],
+     "perServing": {
+      "kcal": 195,
+      "proteinG": 11,
+      "carbsG": 32,
+      "fatG": 3
+     },
+     "ingredients": [
+      {
+       "foodId": "alimento-feijao-carioca-cru",
+       "measureId": "gram",
+       "name": "Feijão-carioca cru",
+       "measureName": "gram",
+       "quantity": 360,
+       "values": {
+        "kcal": 1180,
+        "proteinG": 74.9,
+        "carbsG": 210.6,
+        "fatG": 4.4
+       },
+       "baseAmount": 360,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-cebola",
+       "measureId": "gram",
+       "name": "Cebola",
+       "measureName": "gram",
+       "quantity": 110,
+       "values": {
+        "kcal": 44,
+        "proteinG": 1.2,
+        "carbsG": 10.3,
+        "fatG": 0.1
+       },
+       "baseAmount": 110,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-alho",
+       "measureId": "gram",
+       "name": "Alho",
+       "measureName": "gram",
+       "quantity": 9,
+       "values": {
+        "kcal": 13,
+        "proteinG": 0.6,
+        "carbsG": 3,
+        "fatG": 0
+       },
+       "baseAmount": 9,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-folha-de-louro",
+       "measureId": "gram",
+       "name": "Folha de louro",
+       "measureName": "gram",
+       "quantity": 0.4,
+       "values": {
+        "kcal": 1,
+        "proteinG": 0,
+        "carbsG": 0.3,
+        "fatG": 0
+       },
+       "baseAmount": 0.4,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-azeite",
+       "measureId": "gram",
+       "name": "Azeite",
+       "measureName": "gram",
+       "quantity": 13,
+       "values": {
+        "kcal": 115,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 13
+       },
+       "baseAmount": 13,
+       "baseUnit": "g",
+       "allergens": []
+      },
+      {
+       "foodId": "alimento-sal",
+       "measureId": "gram",
+       "name": "Sal",
+       "measureName": "gram",
+       "quantity": 9,
+       "values": {
+        "kcal": 0,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 0
+       },
+       "baseAmount": 9,
+       "baseUnit": "g",
+       "allergens": []
+      }
+     ],
+     "allergens": [],
+     "familyRecipeId": null
+    }
+   }
+  ],
   "GetWeeklyMenu": [
    {
     "caso": "semana",
@@ -5725,6 +5939,617 @@
       ],
       "coverage": []
      }
+    }
+   }
+  ],
+  "PreviewMenuDay": [
+   {
+    "caso": "montarAlmocoComQuatroItens",
+    "telas": [
+     "Cardapio: montar (almoço com quatro itens, lanche da tarde aberto)"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "date": "2026-12-14",
+     "choices": [
+      {
+       "date": "2026-12-14",
+       "meal": "breakfast",
+       "recipeId": "receita-pao-com-ovos-mexidos"
+      },
+      {
+       "date": "2026-12-14",
+       "meal": "lunch",
+       "items": [
+        {
+         "itemKind": "food",
+         "itemId": "alimento-arroz-integral-cozido",
+         "measureId": "gram",
+         "quantity": 150
+        },
+        {
+         "itemKind": "food",
+         "itemId": "alimento-feijao-preto-cozido",
+         "measureId": "medida-concha",
+         "quantity": 1
+        },
+        {
+         "itemKind": "food",
+         "itemId": "alimento-ovo-cozido",
+         "measureId": "medida-unidade",
+         "quantity": 1
+        },
+        {
+         "itemKind": "food",
+         "itemId": "alimento-salada-de-folhas",
+         "measureId": "gram",
+         "quantity": 60
+        }
+       ]
+      }
+     ],
+     "suggestFor": "afternoon_snack"
+    },
+    "result": {
+     "date": "2026-12-14",
+     "partial": true,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "itemKind": "recipe",
+       "recipeId": "receita-pao-com-ovos-mexidos",
+       "recipeName": "Pão com ovos mexidos",
+       "servings": [
+        {
+         "memberId": "guilherme",
+         "servings": 1
+        },
+        {
+         "memberId": "marina",
+         "servings": 1
+        },
+        {
+         "memberId": "lia",
+         "servings": 1
+        }
+       ],
+       "perServing": {
+        "kcal": 380,
+        "proteinG": 28.5,
+        "carbsG": 42.8,
+        "fatG": 10.6
+       },
+       "flexibleIngredients": [
+        {
+         "foodId": "alimento-pao-frances",
+         "name": "Pão francês",
+         "unit": "g",
+         "amountPerServing": 60,
+         "members": [
+          {
+           "memberId": "guilherme",
+           "amount": 55
+          },
+          {
+           "memberId": "marina",
+           "amount": 30
+          },
+          {
+           "memberId": "lia",
+           "amount": 60
+          }
+         ]
+        }
+       ],
+       "warnings": []
+      },
+      {
+       "meal": "lunch",
+       "itemKind": "food",
+       "serving": {
+        "quantity": 150,
+        "measureId": "gram",
+        "measureName": "gram",
+        "baseAmount": 150,
+        "baseUnit": "g"
+       },
+       "recipeId": "alimento-arroz-integral-cozido",
+       "recipeName": "Arroz integral cozido",
+       "servings": [
+        {
+         "memberId": "guilherme",
+         "servings": 2
+        },
+        {
+         "memberId": "marina",
+         "servings": 1.75
+        },
+        {
+         "memberId": "lia",
+         "servings": 1
+        }
+       ],
+       "perServing": {
+        "kcal": 406.5,
+        "proteinG": 19.97,
+        "carbsG": 64.29,
+        "fatG": 7.42
+       },
+       "warnings": [],
+       "items": [
+        {
+         "itemKind": "food",
+         "itemId": "alimento-arroz-integral-cozido",
+         "name": "Arroz integral cozido",
+         "quantity": 150,
+         "perServing": {
+          "kcal": 184.5,
+          "proteinG": 4.05,
+          "carbsG": 37.95,
+          "fatG": 1.5
+         },
+         "members": [
+          {
+           "memberId": "guilherme",
+           "quantity": 300,
+           "manual": false
+          },
+          {
+           "memberId": "marina",
+           "quantity": 265,
+           "manual": false
+          },
+          {
+           "memberId": "lia",
+           "quantity": 150,
+           "manual": false
+          }
+         ],
+         "totalQuantity": 715,
+         "warnings": [],
+         "serving": {
+          "quantity": 150,
+          "measureId": "gram",
+          "measureName": "gram",
+          "baseAmount": 150,
+          "baseUnit": "g"
+         }
+        },
+        {
+         "itemKind": "food",
+         "itemId": "alimento-feijao-preto-cozido",
+         "name": "Feijão preto cozido",
+         "quantity": 1,
+         "perServing": {
+          "kcal": 132,
+          "proteinG": 8.9,
+          "carbsG": 23.7,
+          "fatG": 0.5
+         },
+         "members": [
+          {
+           "memberId": "guilherme",
+           "quantity": 2,
+           "manual": false
+          },
+          {
+           "memberId": "marina",
+           "quantity": 1.75,
+           "manual": false
+          },
+          {
+           "memberId": "lia",
+           "quantity": 1,
+           "manual": false
+          }
+         ],
+         "totalQuantity": 4.75,
+         "warnings": [],
+         "serving": {
+          "quantity": 1,
+          "measureId": "medida-concha",
+          "measureName": "concha",
+          "baseAmount": 100,
+          "baseUnit": "g"
+         }
+        },
+        {
+         "itemKind": "food",
+         "itemId": "alimento-ovo-cozido",
+         "name": "Ovo cozido",
+         "quantity": 1,
+         "perServing": {
+          "kcal": 78,
+          "proteinG": 6.3,
+          "carbsG": 0.6,
+          "fatG": 5.3
+         },
+         "members": [
+          {
+           "memberId": "guilherme",
+           "quantity": 2,
+           "manual": false
+          },
+          {
+           "memberId": "marina",
+           "quantity": 1.75,
+           "manual": false
+          },
+          {
+           "memberId": "lia",
+           "quantity": 1,
+           "manual": false
+          }
+         ],
+         "totalQuantity": 4.75,
+         "warnings": [],
+         "serving": {
+          "quantity": 1,
+          "measureId": "medida-unidade",
+          "measureName": "unit",
+          "baseAmount": 50,
+          "baseUnit": "g"
+         }
+        },
+        {
+         "itemKind": "food",
+         "itemId": "alimento-salada-de-folhas",
+         "name": "Salada de folhas",
+         "quantity": 60,
+         "perServing": {
+          "kcal": 12,
+          "proteinG": 0.72,
+          "carbsG": 2.04,
+          "fatG": 0.12
+         },
+         "members": [
+          {
+           "memberId": "guilherme",
+           "quantity": 120,
+           "manual": false
+          },
+          {
+           "memberId": "marina",
+           "quantity": 105,
+           "manual": false
+          },
+          {
+           "memberId": "lia",
+           "quantity": 60,
+           "manual": false
+          }
+         ],
+         "totalQuantity": 285,
+         "warnings": [],
+         "serving": {
+          "quantity": 60,
+          "measureId": "gram",
+          "measureName": "gram",
+          "baseAmount": 60,
+          "baseUnit": "g"
+         }
+        }
+       ]
+      }
+     ],
+     "coverage": [
+      {
+       "memberId": "guilherme",
+       "date": "2026-12-14",
+       "percent": {
+        "kcal": 94,
+        "protein": 86,
+        "carbs": 119,
+        "fat": 61
+       }
+      },
+      {
+       "memberId": "marina",
+       "date": "2026-12-14",
+       "percent": {
+        "kcal": 99,
+        "protein": 97,
+        "carbs": 122,
+        "fat": 65
+       }
+      }
+     ],
+     "suggestions": [
+      {
+       "recipeId": "receita-vitamina-de-morango",
+       "name": "Vitamina de morango com soja",
+       "perServing": {
+        "kcal": 230,
+        "proteinG": 14,
+        "carbsG": 30,
+        "fatG": 6
+       },
+       "flexibleNames": []
+      },
+      {
+       "recipeId": "receita-fruta-com-castanhas",
+       "name": "Fruta com castanhas",
+       "perServing": {
+        "kcal": 210,
+        "proteinG": 5,
+        "carbsG": 26,
+        "fatG": 11
+       },
+       "flexibleNames": []
+      },
+      {
+       "recipeId": "receita-sanduiche-de-homus",
+       "name": "Sanduíche de homus",
+       "perServing": {
+        "kcal": 290,
+        "proteinG": 12,
+        "carbsG": 40,
+        "fatG": 9
+       },
+       "flexibleNames": [
+        "Pão francês"
+       ]
+      }
+     ],
+     "unavailable": []
+    }
+   },
+   {
+    "caso": "ajustarAlmocoComOvo",
+    "telas": [
+     "Cardapio: refeicao (ajustar o almoço de hoje, com mais um item)"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "date": "2026-12-08",
+     "choices": [],
+     "adjust": {
+      "meal": "lunch",
+      "items": [
+       {
+        "itemKind": "recipe",
+        "itemId": "receita-frango-ao-curry-com-arroz",
+        "quantity": 1
+       },
+       {
+        "itemKind": "food",
+        "itemId": "alimento-ovo-cozido",
+        "measureId": "medida-unidade",
+        "quantity": 1
+       }
+      ]
+     }
+    },
+    "result": {
+     "date": "2026-12-08",
+     "partial": true,
+     "meals": [],
+     "coverage": [],
+     "suggestions": [],
+     "unavailable": [],
+     "adjusted": {
+      "meal": {
+       "date": "2026-12-08",
+       "meal": "lunch",
+       "itemKind": "recipe",
+       "recipeId": "receita-frango-ao-curry-com-arroz",
+       "recipeName": "Frango ao curry com arroz",
+       "servings": [
+        {
+         "memberId": "guilherme",
+         "servings": 1,
+         "manual": false
+        },
+        {
+         "memberId": "marina",
+         "servings": 1,
+         "manual": false
+        },
+        {
+         "memberId": "lia",
+         "servings": 1,
+         "manual": false
+        }
+       ],
+       "perServing": {
+        "kcal": 698,
+        "proteinG": 49.3,
+        "carbsG": 65.6,
+        "fatG": 24.3
+       },
+       "items": [
+        {
+         "itemKind": "recipe",
+         "itemId": "receita-frango-ao-curry-com-arroz",
+         "name": "Frango ao curry com arroz",
+         "quantity": 1,
+         "perServing": {
+          "kcal": 620,
+          "proteinG": 43,
+          "carbsG": 65,
+          "fatG": 19
+         },
+         "members": [
+          {
+           "memberId": "guilherme",
+           "quantity": 1,
+           "manual": false
+          },
+          {
+           "memberId": "marina",
+           "quantity": 1,
+           "manual": false
+          },
+          {
+           "memberId": "lia",
+           "quantity": 1,
+           "manual": false
+          }
+         ],
+         "totalQuantity": 3,
+         "warnings": []
+        },
+        {
+         "itemKind": "food",
+         "itemId": "alimento-ovo-cozido",
+         "name": "Ovo cozido",
+         "quantity": 1,
+         "perServing": {
+          "kcal": 78,
+          "proteinG": 6.3,
+          "carbsG": 0.6,
+          "fatG": 5.3
+         },
+         "members": [
+          {
+           "memberId": "guilherme",
+           "quantity": 1,
+           "manual": false
+          },
+          {
+           "memberId": "marina",
+           "quantity": 1,
+           "manual": false
+          },
+          {
+           "memberId": "lia",
+           "quantity": 1,
+           "manual": false
+          }
+         ],
+         "totalQuantity": 3,
+         "warnings": [],
+         "serving": {
+          "quantity": 1,
+          "measureId": "medida-unidade",
+          "measureName": "unit",
+          "baseAmount": 50,
+          "baseUnit": "g"
+         }
+        }
+       ]
+      },
+      "dayTotals": [
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-08",
+        "values": {
+         "kcal": 2219.45,
+         "proteinG": 159.3,
+         "carbsG": 214.6,
+         "fatG": 78.3
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-08",
+        "values": {
+         "kcal": 1898.025,
+         "proteinG": 134.3,
+         "carbsG": 179.6,
+         "fatG": 68.8
+        }
+       },
+       {
+        "memberId": "lia",
+        "date": "2026-12-08",
+        "values": {
+         "kcal": 1722.3,
+         "proteinG": 125.3,
+         "carbsG": 155.6,
+         "fatG": 64.3
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "GetMenuSetupGuide": [
+   {
+    "caso": "guia",
+    "telas": [
+     "Cardapio: guia"
+    ],
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "visible": true,
+     "completedSteps": 1,
+     "steps": [
+      {
+       "step": "targets",
+       "done": false,
+       "count": 1,
+       "required": 2,
+       "memberId": "marina"
+      },
+      {
+       "step": "breakfast",
+       "done": false,
+       "count": 1,
+       "required": 2,
+       "memberId": null
+      },
+      {
+       "step": "lunch_dinner",
+       "done": true,
+       "count": 3,
+       "required": 3,
+       "memberId": null
+      },
+      {
+       "step": "snack",
+       "done": false,
+       "count": 0,
+       "required": 2,
+       "memberId": null
+      }
+     ]
+    }
+   },
+   {
+    "caso": "jaTemCardapio",
+    "telas": [
+     "Cardapio: semana (o guia não aparece)"
+    ],
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "visible": false,
+     "completedSteps": 4,
+     "steps": [
+      {
+       "step": "targets",
+       "done": true,
+       "count": 2,
+       "required": 2,
+       "memberId": null
+      },
+      {
+       "step": "breakfast",
+       "done": true,
+       "count": 3,
+       "required": 2,
+       "memberId": null
+      },
+      {
+       "step": "lunch_dinner",
+       "done": true,
+       "count": 5,
+       "required": 3,
+       "memberId": null
+      },
+      {
+       "step": "snack",
+       "done": true,
+       "count": 2,
+       "required": 2,
+       "memberId": null
+      }
+     ]
     }
    }
   ],
