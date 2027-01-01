@@ -34,6 +34,11 @@ onFlowComplete:
     timeout: 20000
 - assertVisible: "Em nome de Ana"
 - assertVisible: "Mensagem para o assistente"
+# As sugestões ficam numa linha que rola de lado, e "Convidar alguém" é a quarta. O scrollUntilVisible arrastaria o meio da tela.
+- swipe:
+    from:
+      text: "Registrar o que comi"
+    direction: LEFT
 - assertVisible: "Convidar alguém"
 - takeScreenshot: ${PLAT}-e2e-04-01-inicio
 

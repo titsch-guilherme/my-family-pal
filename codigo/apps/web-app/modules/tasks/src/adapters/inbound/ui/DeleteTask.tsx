@@ -7,6 +7,7 @@ import type { BoardContext, Occurrence } from '../../../domain/board.ts';
 import type { TaskDeletion } from '../../../domain/task.ts';
 import { TaskRefusedError } from '../../../domain/tasks-gateway.ts';
 import { recurrenceText } from './format.ts';
+import { refusalText } from './refusal-text.ts';
 import { t } from './texts.ts';
 import { useTaskDetail } from './use-board.ts';
 import { useTaskCommand } from './use-task-form.ts';
@@ -35,9 +36,13 @@ export function DeleteTask({ context, occurrence: o, today, onClose }: DeletePro
         if (scope !== 'this') snackbar({ text: t.tasks.deletedToast(o.title) });
       },
       onError: (error) => {
-        const gone = error instanceof TaskRefusedError && error.reason === 'gone';
-        if (gone) onClose();
-        snackbar({ text: gone ? t.tasks.gone : t.common.network });
+        const reason = error instanceof TaskRefusedError ? error.reason : null;
+        // Marked or deleted meanwhile: what was on the screen no longer holds.
+        if (reason === 'gone' || reason === 'marked') {
+          command.readAgain();
+          onClose();
+        }
+        snackbar({ text: reason === 'gone' ? t.tasks.gone : (refusalText(reason) ?? t.common.network) });
       },
     });
   };

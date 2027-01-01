@@ -7,8 +7,8 @@ rf: RF-TAR-QUADRO-007
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 4abf8c6d5beef26e
-atualizado: 2026-12-24
+base: b5814ed7aa4e10dd
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-QUADRO-007 · servico-tarefas-e-calendario — Editar uma tarefa
@@ -24,9 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r03 (2026-12-24) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r10 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: TAR-P-28 |
 
 **Pronta.**
 
@@ -51,7 +52,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|
 | `RN-TAR-QUADRO-012` | Todo **adulto** da família vê, cria, edita, pula, exclui e marca tarefas de qualquer membro, e o autor fica registrado (`RNF-PRIV-017`). |
 | `RN-TAR-QUADRO-015` | Editar uma tarefa que se repete pergunta o alcance: **só esta** ou **esta e as próximas**. Mudar a repetição só aceita "esta e as próximas". O que já passou nunca muda. Em tarefa de vários membros, a edição pergunta também se vale para um ou para todos. |
-| `RN-TAR-QUADRO-017` | Os limites do formulário valem na criação e na edição: título de 1 a 60 caracteres e descrição de até 500. Quem salva uma tarefa que outra pessoa mudou ou excluiu é avisado e não sobrescreve sem saber. |
+| `RN-TAR-QUADRO-017` | Os limites do formulário valem na criação e na edição: título de 1 a 60 caracteres e descrição de até 500. Quem salva uma tarefa que outra pessoa mudou ou excluiu é avisado e não sobrescreve sem saber. Quem salva "só esta" numa tarefa que alguém marcou enquanto isso lê "Esta tarefa já foi marcada. Nada foi salvo." (decidido em 2026-12-31, TAR-P-28). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/regras-de-negocio/README.md).
 
@@ -68,6 +69,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Desta em diante | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-007.test.ts` |
 | C03 Tarefa de vários membros | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-007.test.ts` |
 | C04 Tarefa excluída enquanto era editada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-007.test.ts` |
+| C05 Tarefa marcada enquanto era editada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-007.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-TAR-QUADRO-007] <título do cenário>`, para `grep -r RF-TAR-QUADRO-007 codigo/` achar todos.
 
@@ -88,12 +90,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Só esta vez` | `a6482798e2b51243` |
 | Cenário | `Tarefa de vários membros` | `12d28351c0ec18c3` |
 | Cenário | `Tarefa excluída enquanto era editada` | `6b26e5ba733200ee` |
+| Cenário | `Tarefa marcada enquanto era editada` | `42c2d50574d8ac2a` |
 | RN | `RN-TAR-QUADRO-012` | `4546c39752440606` |
 | RN | `RN-TAR-QUADRO-015` | `b555d45763131c36` |
-| RN | `RN-TAR-QUADRO-017` | `0b8acc4108b4df47` |
-| Contrato | `codigo/contratos/planner/commands/UpdateTask.v1.json` | `4ef71bc35bbea6a6` |
+| RN | `RN-TAR-QUADRO-017` | `e57a33533a35c682` |
+| Contrato | `codigo/contratos/planner/commands/UpdateTask.v1.json` | `6e05f9f69a48331e` |
 | Contrato | `codigo/contratos/planner/events/TaskUpdated.v1.json` | `d817f58fddb8b389` |
-| Contrato | `codigo/contratos/planner/queries/GetTask.v1.json` | `a5c2858743e7db6d` |
+| Contrato | `codigo/contratos/planner/queries/GetTask.v1.json` | `f070dc0f2cbcbff7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -108,3 +111,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Cenário `Tarefa marcada enquanto era editada` (novo); Contrato `codigo/contratos/planner/commands/UpdateTask.v1.json` (4ef71bc3→6e05f9f6); Contrato `codigo/contratos/planner/queries/GetTask.v1.json` (a5c28587→f070dc0f); RN `RN-TAR-QUADRO-017` (0b8acc41→e57a3353) |
+| 2027-01-01 | status a atualizar → em implementação |  |

@@ -36924,6 +36924,13 @@
         "web:tasks"
       ]
     },
+    "taskForm.remindHintOpen": {
+      "en-US": "For all adults",
+      "pt-BR": "Para todos os adultos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "taskForm.noDateHint": {
       "en-US": "Shows every day under “No date” until someone does it.",
       "pt-BR": "Aparece todos os dias em “Sem data”, até alguém fazer.",
@@ -37482,6 +37489,20 @@
       "parametros": [
         "n:number"
       ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.tooManyChanges": {
+      "en-US": "Too many one-time changes in this task. Change this and the following ones.",
+      "pt-BR": "Muitas mudanças de uma vez só nesta tarefa. Mude esta e as próximas.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.alreadyMarked": {
+      "en-US": "This task was already marked. Nothing was saved.",
+      "pt-BR": "Esta tarefa já foi marcada. Nada foi salvo.",
       "destinos": [
         "web:tasks"
       ]
@@ -39378,6 +39399,20 @@
         "web:calendar"
       ]
     },
+    "eventForm.tooLong": {
+      "en-US": "A repeating event lasts one year at most.",
+      "pt-BR": "Um evento que se repete dura no máximo um ano.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.tooManyChanges": {
+      "en-US": "Too many one-time changes in this event. Change this and the following ones.",
+      "pt-BR": "Muitas mudanças de uma vez só neste evento. Mude este e os próximos.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
     "eventForm.scopeTitle": {
       "en-US": "Change which events?",
       "pt-BR": "Mudar quais eventos?",
@@ -40117,6 +40152,17 @@
     "reminders.askBody": {
       "en-US": "We notify you on your phone at {time}, only whoever is responsible. You can change it later in Reminders.",
       "pt-BR": "Avisamos no celular às {time}, só para quem é responsável. Dá para mudar depois em Lembretes.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
+    "reminders.askBodyOpen": {
+      "en-US": "We notify all adults on their phones at {time}. You can change it later in Reminders.",
+      "pt-BR": "Avisamos no celular às {time}, para todos os adultos. Dá para mudar depois em Lembretes.",
       "parametros": [
         "time"
       ],
