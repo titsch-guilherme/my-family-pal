@@ -18477,9 +18477,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:16:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8400)",
+      "sha": "df19ad1c54",
+      "capturado_em": "2027-01-01T20:03:46",
       "origem": "playwright"
     },
     {
@@ -18519,9 +18519,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:16:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8400)",
+      "sha": "df19ad1c54",
+      "capturado_em": "2027-01-01T20:03:49",
       "origem": "playwright"
     },
     {
@@ -18538,9 +18538,9 @@
       "tema": "claro",
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:27:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8400)",
+      "sha": "df19ad1c54",
+      "capturado_em": "2027-01-01T20:03:52",
       "origem": "playwright"
     },
     {
@@ -18557,9 +18557,9 @@
       "tema": "claro",
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:27:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8400)",
+      "sha": "df19ad1c54",
+      "capturado_em": "2027-01-01T20:03:54",
       "origem": "playwright"
     },
     {
@@ -18576,9 +18576,9 @@
       "tema": "claro",
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:27:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8400)",
+      "sha": "df19ad1c54",
+      "capturado_em": "2027-01-01T20:03:58",
       "origem": "playwright"
     },
     {
@@ -18595,9 +18595,9 @@
       "tema": "claro",
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:27:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8400)",
+      "sha": "df19ad1c54",
+      "capturado_em": "2027-01-01T20:04:02",
       "origem": "playwright"
     },
     {
