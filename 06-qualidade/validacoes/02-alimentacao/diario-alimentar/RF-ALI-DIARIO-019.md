@@ -114,17 +114,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C12 Pôr de volta ao alterar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C13 Tirar todos os ingredientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Comi o planejado, com ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C01 Comi o planejado, com ajuste | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C02 Registrar uma receita com flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C02 Registrar uma receita com flexíveis | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C03 Mudar a porção depois do ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C03 Mudar a porção depois do ajuste | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C04 Não comeu o ingrediente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C04 Não comeu o ingrediente | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C05 Receita sem flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C06 Alterar depois de registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C06 Alterar depois de registrar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C07 O ajuste é só meu | and | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
 | C08 Registro rápido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C08 Registro rápido | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C09 Tirar um ingrediente que não usei | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C09 Tirar um ingrediente que não usei | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C10 Mudar a quantidade de um ingrediente não flexível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C11 Tirar um ingrediente do alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C11 Tirar um ingrediente do alimento composto | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C12 Pôr de volta ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C12 Pôr de volta ao alterar | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/35-ingredientes-do-prato-no-diario.yaml` | dev | E17 | passou |
 | C13 Tirar todos os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E16 | passou |
 
 ## 2. Execuções
@@ -149,6 +159,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2027-01-01 | `747e78436c` | Local (Vitest, Playwright e capturas do web, nuvem) | passou | [PR 1167](https://github.com/titsch-guilherme/my-family-pal/pull/1167); um ingrediente mudado leva junto a porção que a pessoa viu, se ela mudou em outro aparelho (caso novo do C06); 11 capturas do diário refeitas, 95,9% a 99,9%; web-app: foods 428, menu 239, recipes 84, shell 226, ui-web 144, teclado 70, sem falha |
 | E15 | 2027-01-01 | `c60f6137cb` | dev (Playwright, web-app publicado) | passou | [PR 1167](https://github.com/titsch-guilherme/my-family-pal/pull/1167), já publicado; jornada web `27-ingredientes-no-diario` passou inteira na primeira vez, em 1,2 min; inclui alterar os ingredientes depois de registrar |
 | E16 | 2027-01-01 | `e7efae44e4` | Local (JVM, Gradle, nuvem) | passou | [PR 1177](https://github.com/titsch-guilherme/my-family-pal/pull/1177); "Alterar registro" envia só o que a pessoa mudou, também com o registro mudado em outro aparelho (DIV-2676); suíte completa do app Android: 5.414 testes, nenhuma falha |
+| E17 | 2027-01-01 | `78a48a70e9` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/35 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
