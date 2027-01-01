@@ -891,7 +891,12 @@ fun MfpSnackbarHost(
  */
 @Composable
 private fun MfpSnackbarSlot(state: SnackbarHostState, modifier: Modifier, snackbar: @Composable (SnackbarData) -> Unit) {
-    val current = state.currentSnackbarData
+    // A screen that opens already saying something: TalkBack does not speak a text that comes with the live region itself,
+    // so the region shows first and the Snackbar after it (DIV-2735). Without a screen reader it does not wait.
+    val reader = rememberMfpReaderFocus()
+    var heard by remember { mutableStateOf(!reader.on) }
+    if (!heard) LaunchedEffect(Unit) { delay(READER_NEW_SCREEN_MILLIS); heard = true }
+    val current = state.currentSnackbarData.takeIf { heard }
     val accessibility = LocalAccessibilityManager.current
     LaunchedEffect(current) {
         if (current == null) return@LaunchedEffect
@@ -915,6 +920,9 @@ private fun MfpSnackbarSlot(state: SnackbarHostState, modifier: Modifier, snackb
         }
     }
 }
+
+/** Time for TalkBack to take in a screen that opened. */
+private const val READER_NEW_SCREEN_MILLIS = 1_000L
 
 @Composable
 private fun MfpSnackbar(data: SnackbarData) {

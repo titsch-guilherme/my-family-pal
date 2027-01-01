@@ -41,7 +41,11 @@ class ActionsReaderFocusTest {
         }
     }
 
-    private fun opened() = HealthScreens(compose).apply { goal("g-weight") }
+    private fun opened() = HealthScreens(compose).apply {
+        goal("g-weight")
+        // The notices of a screen that just opened wait for the reader (DIV-2735).
+        compose.mainClock.advanceTimeBy(1_500)
+    }
 
     @Test
     fun `(RNF-USAB-006) after the goal is completed and reactivated the reader is on the actions of the goal`() {
