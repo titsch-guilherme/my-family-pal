@@ -115,56 +115,86 @@ enum MFmt {
         return lower(NutritionNames.universalMeasures.first { $0.id == (liquid ? "milliliter" : "gram") }?.name(pt) ?? (liquid ? "mL" : "g"))
     }
 
-    /// RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; nil without any.
-    static func ownAmounts(_ ingredients: [FlexibleIngredient], _ memberId: String) -> String? {
-        let own = ingredients.compactMap { i -> String? in
-            guard let mine = i.members.first(where: { $0.memberId == memberId }), mine.adjusted else { return nil }
-            return amountOfFood(mine.amount, i)
+    /// RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe, and every item of a meal
+    /// that has them (RN-ALI-CARDAPIO-026 d); nil without any.
+    static func ownAmounts(_ meal: MenuMeal, _ memberId: String) -> String? {
+        let items = meal.items.compactMap { item -> String? in
+            let quantity = item.quantity(of: memberId)
+            return quantity > 0 ? ownItem(quantity, item) : nil
         }
+        let ingredients = (meal.flexible + meal.items.flatMap(\.flexible)).compactMap { i -> String? in
+            guard let mine = i.members.first(where: { $0.memberId == memberId }), mine.adjusted else { return nil }
+            return amountOfFood(mine.amount, i, i.name)
+        }
+        let own = items + ingredients
         return own.isEmpty ? nil : T.menuOwnAmounts(listText(own))
     }
 
+    /// "265 g de arroz integral", and only the number when it is counted in units ("1,75 ovo").
+    private static func ownItem(_ quantity: Double, _ item: MenuItem) -> String {
+        item.serving?.measureName == "unit" ? "\(amountNumber(quantity, ItemMeasure(item))) \(nameInText(item.name))" : amountOfFood(quantity, ItemMeasure(item), item.name)
+    }
+
+    /// The name inside a sentence; an acronym stays as it is.
+    static func nameInText(_ name: String) -> String {
+        name.prefix(2).filter(\.isUppercase).count == 2 ? name : name.prefix(1).lowercased(with: locale) + name.dropFirst()
+    }
+
+    /// The items by name: up to three, or two and how many are left (RN-ALI-CARDAPIO-026 d).
+    static func plateName(_ names: [String]) -> String {
+        let inside = names.enumerated().map { $0 > 0 && pt ? nameInText($1) : $1 }
+        return inside.count > 3 ? T.menuPlateMore(inside[0], inside[1], String(inside.count - 2)) : listText(inside)
+    }
+
+    static func mealTitle(_ meal: MenuMeal) -> String { meal.items.isEmpty ? meal.recipeName : plateName(meal.items.map(\.name)) }
+
     // The amount of a flexible ingredient: in g or mL, or in the food's own measure when the recipe uses it (RN-ALI-CARDAPIO-017).
+    // And the amount of an item of a meal, in the measure it was picked in.
 
     private static func inMeasure(_ value: Double, _ m: IngredientMeasure) -> Double { (value / m.baseAmount * 100).rounded() / 100 }
 
     /// "80 g", "1,6 oz", or "1,5 fatia".
-    static func amountText(_ value: Double, _ i: FlexibleIngredient) -> String { "\(amountNumber(value, i)) \(amountUnit(value, i))" }
+    static func amountText(_ value: Double, _ i: some Measured) -> String { "\(amountNumber(value, i)) \(amountUnit(value, i))" }
 
     /// The same, only the number: "80", "1,5". Without the thousands separator, as its field reads it back.
-    static func amountNumber(_ value: Double, _ i: FlexibleIngredient) -> String {
+    static func amountNumber(_ value: Double, _ i: some Measured) -> String {
         guard let m = i.measure else { return ingredientQuantity(value, liquid: i.liquid) }
         return inMeasure(value, m).formatted(.number.precision(.fractionLength(0...2)).grouping(.never).locale(locale))
     }
 
     /// The same, only the unit: "g", "fatia".
-    static func amountUnit(_ value: Double, _ i: FlexibleIngredient) -> String {
+    static func amountUnit(_ value: Double, _ i: some Measured) -> String {
         if let m = i.measure { return MeasureText.label(m.measureName, quantity: inMeasure(value, m), pt: pt) }
         return UnitsInUse.shared.units.food == .us ? (i.liquid ? T.nutritionUnitFlOz : T.nutritionUnitOz) : (i.liquid ? "mL" : "g")
     }
 
     /// Spoken with the field: "gramas", "fatias".
-    static func amountUnitName(_ i: FlexibleIngredient) -> String {
+    static func amountUnitName(_ i: some Measured) -> String {
         i.measure.map { MeasureText.label($0.measureName, quantity: 2, pt: pt) } ?? ingredientUnitName(liquid: i.liquid)
     }
 
     /// What was typed, in g or mL; nil when it cannot be read or is over what the service stores.
-    static func typedAmount(_ text: String, _ i: FlexibleIngredient) -> Double? {
+    static func typedAmount(_ text: String, _ i: some Measured) -> Double? {
         guard let typed = MenuRules.parseAmount(text, portuguese: pt) else { return nil }
         let stored = i.measure.map { typed * $0.baseAmount } ?? storedIngredient(typed, liquid: i.liquid)
         return stored <= MenuRules.amountMax ? (stored * 100).rounded() / 100 : nil
     }
 
     /// "80 g de arroz branco cru".
-    private static func amountOfFood(_ value: Double, _ i: FlexibleIngredient) -> String {
-        T.menuAmountOfFood(amountText(value, i), i.name.prefix(1).lowercased(with: locale) + i.name.dropFirst())
-    }
+    private static func amountOfFood(_ value: Double, _ i: some Measured, _ name: String) -> String { T.menuAmountOfFood(amountText(value, i), nameInText(name)) }
 
     /// What a member eats of a dish being planned: "80 g de arroz", or "1,25 porção" without flexible ingredients.
     static func plannedAmount(_ meal: MenuMeal, _ memberId: String) -> String {
-        let servings = MenuRules.servingOf(meal, memberId)
-        guard !meal.flexible.isEmpty else { return portionText(servings) }
-        return listText(meal.flexible.map { i in amountOfFood(i.members.first { $0.memberId == memberId }?.amount ?? i.amountPerServing, i) })
+        flexibleAmounts(meal.flexible, memberId) ?? portionText(MenuRules.servingOf(meal, memberId))
+    }
+
+    /// The same of an item of the meal: "265 g", "1,75 concha".
+    static func plannedItem(_ item: MenuItem, _ memberId: String) -> String {
+        flexibleAmounts(item.flexible, memberId) ?? amountText(item.quantity(of: memberId), ItemMeasure(item))
+    }
+
+    private static func flexibleAmounts(_ ingredients: [FlexibleIngredient], _ memberId: String) -> String? {
+        ingredients.isEmpty ? nil : listText(ingredients.map { i in amountOfFood(i.members.first { $0.memberId == memberId }?.amount ?? i.amountPerServing, i, i.name) })
     }
 
     /// "+72", "−120", with the sign always.
@@ -176,11 +206,10 @@ enum MFmt {
     /// "1,25 porção".
     static func portionText(_ servings: Double) -> String { "\(servingText(servings)) \(servingUnit(servings))" }
 
-    /// What to know before choosing a dish: "Não combina com a dieta de Marina. Contém leite: Guilherme.", and the meals it
-    /// is for when it is not for this one (RN-ALI-CARDAPIO-021). `meal` nil: only the restrictions. Nil without anything to say.
-    static func dishNotice(_ dish: Dish, _ meal: Meal?, _ members: [Member], _ restrictions: [MemberRestrictions]) -> String? {
-        let codes = dish.warnings.filter { $0.hasPrefix("diet:") } + dish.warnings.filter { !$0.hasPrefix("diet:") }
-        var notices = codes.map { code -> String in
+    /// What to know before copying a meal: "Não combina com a dieta de Marina. Contém leite: Guilherme."; nil without anything to say.
+    static func restrictionNotice(_ warnings: [String], _ members: [Member], _ restrictions: [MemberRestrictions]) -> String? {
+        let codes = warnings.filter { $0.hasPrefix("diet:") } + warnings.filter { !$0.hasPrefix("diet:") }
+        let notices = codes.map { code -> String in
             let parts = code.split(separator: ":", maxSplits: 1).map(String.init)
             let id = parts.count == 2 ? parts[1] : "", diet = parts.first == "diet"
             let who = members.filter { m in restrictions.contains { $0.memberId == m.memberId && (diet ? $0.diet == id : $0.excludedAllergens.contains(id)) } }
@@ -189,7 +218,6 @@ enum MFmt {
             let names = listText(who.map(\.displayName))
             return diet ? T.menuPlanDietOf(names) : T.menuPlanContainsFor(allergenName(id), names)
         }
-        if let meal, !dish.meals.isEmpty, !dish.serves(meal) { notices.append(T.menuPlanOtherMeal(listText(dish.meals.map(mealInText)))) }
         return notices.isEmpty ? nil : notices.joined(separator: " ")
     }
 
@@ -219,7 +247,7 @@ enum MFmt {
 
     /// "234 kcal por porção", or "1 xícara por porção · 90 kcal" of a food (RF-ALI-ALIMENTO-019).
     static func perServing(_ meal: MenuMeal) -> String {
-        guard let s = meal.serving else { return T.nutritionKcalPerServing(kcal(meal.perServing.kcal)) }
+        guard let s = meal.serving, meal.items.count < 2 else { return T.nutritionKcalPerServing(kcal(meal.perServing.kcal)) }
         return T.menuFoodPerServing(foodPortion(s), kcal(meal.perServing.kcal))
     }
 
@@ -273,6 +301,22 @@ enum MFmt {
     static func weekLine(_ weekStart: MenuDay, menu: WeeklyMenu?) -> String {
         guard let menu else { return weekRange(weekStart) }
         return T.menuWeekLine(weekRange(weekStart), statusName(menu.status))
+    }
+}
+
+/// How an amount is measured: g or mL, or a measure of the food's own.
+protocol Measured {
+    var liquid: Bool { get }
+    var measure: IngredientMeasure? { get }
+}
+extension FlexibleIngredient: Measured {}
+
+/// Grams and millilitres as an ingredient, and any other in the item's own measure ("1,75 concha", "1 porção").
+struct ItemMeasure: Measured {
+    let liquid: Bool, measure: IngredientMeasure?
+    init(_ item: MenuItem) {
+        liquid = item.serving?.measureId == "milliliter"
+        measure = liquid || item.serving?.measureId == "gram" ? nil : IngredientMeasure(measureId: item.serving?.measureId ?? "serving", measureName: item.serving?.measureName ?? "serving", baseAmount: 1)
     }
 }
 

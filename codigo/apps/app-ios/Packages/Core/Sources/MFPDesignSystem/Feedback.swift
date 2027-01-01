@@ -414,12 +414,7 @@ public struct MfpDialog<Content: View>: View {
     }
 
     private var row: some View {
-        ViewThatFits(in: .horizontal) {
-            // No Spacer here: it would add one more 8 pt gap to the width the row needs, and two actions that
-            // fit side by side (as in the prototype) would stack.
-            HStack(spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
-            VStack(alignment: .trailing, spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
-        }
+        MfpWrapToEnd(gap: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
     }
 
     @ViewBuilder private var buttons: some View {
@@ -428,6 +423,47 @@ public struct MfpDialog<Content: View>: View {
             MfpButton(a.label, variant: a.variant, busy: a.busy, fullWidth: false, action: a.action)
                 .disabled(a.disabled)
                 .fixedSize()
+        }
+    }
+}
+
+/// Actions of a dialog (`flex-wrap: wrap; justify-content: flex-end`): as many as fit in each line, every line at the end.
+struct MfpWrapToEnd: Layout {
+    let gap: CGFloat
+
+    private func lines(_ width: CGFloat?, _ sizes: [CGSize]) -> [[Int]] {
+        var lines: [[Int]] = [], used: CGFloat = 0
+        for (i, size) in sizes.enumerated() {
+            // Half a point for the rounding of the texts: what fits in the prototype does not wrap here.
+            if !lines.isEmpty, used + gap + size.width <= (width ?? .infinity) + 0.5 {
+                lines[lines.count - 1].append(i); used += gap + size.width
+            } else {
+                lines.append([i]); used = size.width
+            }
+        }
+        return lines
+    }
+
+    private func height(_ line: [Int], _ sizes: [CGSize]) -> CGFloat { line.map { sizes[$0].height }.max() ?? 0 }
+    private func width(_ line: [Int], _ sizes: [CGSize]) -> CGFloat { line.reduce(0) { $0 + sizes[$1].width } + gap * CGFloat(line.count - 1) }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }, lines = lines(proposal.width, sizes)
+        return CGSize(width: lines.map { width($0, sizes) }.max() ?? 0,
+                      height: lines.reduce(0) { $0 + height($1, sizes) } + gap * CGFloat(max(lines.count - 1, 0)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        var y = bounds.minY
+        for line in lines(bounds.width, sizes) {
+            let tall = height(line, sizes)
+            var x = bounds.maxX - width(line, sizes)
+            for i in line {
+                subviews[i].place(at: CGPoint(x: x, y: y + (tall - sizes[i].height) / 2), proposal: ProposedViewSize(sizes[i]))
+                x += sizes[i].width + gap
+            }
+            y += tall + gap
         }
     }
 }

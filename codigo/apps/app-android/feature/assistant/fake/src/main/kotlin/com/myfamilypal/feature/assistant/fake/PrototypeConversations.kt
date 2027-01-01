@@ -10,8 +10,10 @@ import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
+import com.myfamilypal.feature.assistant.domain.Rating
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.domain.ToolState
+import com.myfamilypal.feature.assistant.domain.UndoState
 import java.time.LocalDate
 
 /**
@@ -48,6 +50,11 @@ object PrototypeConversations {
     private fun workout(actionId: String, title: String, workoutId: String) =
         MessagePart.ResultCard(actionId, ActionDomain.Health, title, "Criado", link = CardLink("health.workout", workoutId))
 
+    private fun weight(state: String, undo: UndoState) = exchange(
+        state, WEIGHT, MessageState.Complete, text("Pronto. Registrei 62 kg para a Marina hoje."),
+        MessagePart.ResultCard("act-$state", ActionDomain.Health, "Peso da Marina", "62 kg · hoje", link = CardLink("health.progress", "marina"), undo = MessagePart.ResultCard.Undo(undo)),
+    )
+
     val byState: Map<String, Conversation> = PrototypeDecisions.byState + PrototypeViews.byState + PrototypePhotos.byState + PrototypeWorkouts.conversations + mapOf(
         "pensando" to exchange("pensando", WEIGHT, MessageState.Streaming, MessagePart.ToolStatus("assistant.status.thinking", ToolState.Running)),
         "respondendo" to exchange("respondendo", CHICKEN, MessageState.Streaming, MessagePart.ToolStatus("assistant.status.reading", ToolState.Running), text(CHICKEN_PART)),
@@ -61,6 +68,14 @@ object PrototypeConversations {
             workout("act-051", "Treino de segunda", "wk-seg"),
             workout("act-052", "Treino de quarta", "wk-qua"),
             MessagePart.Notice(NoticeKind.Error, "assistant.error.partial", mapOf("item" to "Treino de sexta"), retry = true),
+        ),
+        "resultado" to weight("resultado", UndoState.Available),
+        "desfeito" to weight("desfeito", UndoState.Done),
+        "avaliada" to weight("avaliada", UndoState.Expired).rated("avaliada-2", Rating.Helped),
+        "nao-ajudou" to exchange("nao-ajudou", "me mostra o treino de perna", MessageState.Complete, text("Não encontrei um treino com esse nome.")),
+        "planejado" to exchange(
+            "planejado", "jantei o que estava no cardápio", MessageState.Complete, text("Registrei o jantar planejado de hoje."),
+            MessagePart.ResultCard("act-011", ActionDomain.Nutrition, "Jantar · Sopa de legumes", "1 porção · 310 kcal", link = CardLink("nutrition.diary"), undo = MessagePart.ResultCard.Undo(UndoState.Available)),
         ),
         "nao-enviada" to Conversation(messages = listOf(Message("nao-enviada-1", Role.User, MessageState.NotSent, listOf(text("o que tem no cardápio de hoje?"))))),
         "sem-conexao" to exchange("sem-conexao", CHICKEN, MessageState.Complete, text("Vocês têm 3 receitas com frango."), text("Frango ao curry com arroz integral, Frango grelhado com legumes e Salada de frango.")),

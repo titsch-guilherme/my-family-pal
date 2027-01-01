@@ -1,0 +1,168 @@
+appId: ${APP_ID}
+name: "[RF-IA-CONVERSA-005][RF-IA-CONVERSA-009][RF-IA-CONVERSA-017][RF-IA-LIMITES-013] 05 historico, desfazer e avaliar"
+tags:
+  - 04-assistente-ia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 05 — O que fica da conversa com o assistente (módulo 04, Android). Caixa preta contra dev (ADR-0066), com o modelo
+# de verdade: uma conta nova registra um peso pela conversa, desfaz, avalia duas respostas, reabre a conversa pela lista e
+# apaga tudo. Só dois pedidos chamam o modelo. O que ele escreve nunca é conferido, só o que o sistema desenha.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IA-CONVERSA-005 · C02 Desfazer um registro simples
+#   RF-IA-CONVERSA-009 · C01 Lista de conversas; C03 Retomar uma conversa; C04 Nova conversa; C05 Apagar uma conversa;
+#                        C06 Apagar todas as conversas
+#   RF-IA-CONVERSA-017 · C01 Avaliar; C02 Não ajudou; C04 Trocar ou retirar; C05 Sem obrigação
+#   RF-IA-LIMITES-013  · C01 Minhas ações; C02 Resultado de cada ação; C05 Sem valores de saúde; C06 Nenhuma ação
+# Fora desta lista: o histórico privado e o que outra pessoa pediu sobre um dependente, que pedem uma segunda conta.
+
+# Pré-voo: conta de teste nova; entra, aceita os termos e cria a família.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+
+# Antes do primeiro pedido, as duas listas dizem que não há nada (LIMITES-013 C06).
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: "Nenhuma conversa guardada"
+    timeout: 20000
+- tapOn: "Ações do assistente"
+- extendedWaitUntil:
+    visible: "O assistente ainda não fez nada em seu nome"
+    timeout: 20000
+- back
+- extendedWaitUntil:
+    visible: "Nenhuma conversa guardada"
+    timeout: 20000
+- back
+
+# O peso registrado sem confirmação traz "Desfazer"; o toque o exclui (CONVERSA-005 C02).
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Registra meu peso de hoje: 82 quilos"
+- scrollUntilVisible:
+    element: "Desfazer"
+    direction: DOWN
+- tapOn: "Desfazer"
+- extendedWaitUntil:
+    visible: "Desfeito"
+    timeout: 20000
+- assertNotVisible: "Desfazer"
+- takeScreenshot: ${PLAT}-e2e-04-05-desfeito
+
+# "Ajudou" agradece; tocar de novo retira a avaliação (CONVERSA-017 C01 e C04).
+- scrollUntilVisible:
+    element: "Ajudou"
+    direction: DOWN
+- tapOn: "Ajudou"
+- extendedWaitUntil:
+    visible: "Obrigado pelo retorno\\."
+    timeout: 10000
+- tapOn: "Ajudou"
+- extendedWaitUntil:
+    notVisible: "Obrigado pelo retorno\\."
+    timeout: 10000
+
+# Sem avaliação, a conversa nova começa vazia, com as sugestões (CONVERSA-009 C04, CONVERSA-017 C05).
+- tapOn: "Nova conversa"
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 10000
+- assertVisible: "Registrar o que comi"
+
+# "Não ajudou" pergunta o que aconteceu, e nada ali é obrigatório (CONVERSA-017 C02).
+- runFlow:
+    file: ../../subflows/pedir-ao-assistente.yaml
+    env:
+      PEDIDO: "Responda so com um bom dia"
+- scrollUntilVisible:
+    element: "Não ajudou"
+    direction: DOWN
+- tapOn: "Não ajudou"
+- extendedWaitUntil:
+    visible: "O que aconteceu\\?"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Enviar esta conversa para a equipe analisar"
+    direction: DOWN
+- tapOn: "Outro"
+- takeScreenshot: ${PLAT}-e2e-04-05-nao-ajudou
+# O "Enviar" do painel vem antes do "Enviar" do campo de mensagem.
+- tapOn:
+    text: "Enviar"
+    index: 0
+- extendedWaitUntil:
+    visible: "Obrigado pelo retorno\\."
+    timeout: 10000
+
+# As duas conversas estão na lista; abrir a primeira traz as mensagens e o cartão já desfeito (CONVERSA-009 C01 e C03).
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: ".*Responda so com um bom dia.*"
+    timeout: 20000
+- assertVisible: ".*Registra meu peso de hoje.*"
+- assertVisible: ".*Hoje, \\d\\d:\\d\\d.*"
+- takeScreenshot: ${PLAT}-e2e-04-05-conversas
+- tapOn: ".*Registra meu peso de hoje.*"
+- extendedWaitUntil:
+    visible: "Desfeito"
+    timeout: 20000
+- assertNotVisible: "Desfazer"
+
+# Em "Ações do assistente" o peso está uma vez, desfeito, e sem o valor (LIMITES-013 C01, C02 e C05).
+- tapOn: "Conversas"
+- extendedWaitUntil:
+    visible: "Ações do assistente"
+    timeout: 20000
+- tapOn: "Ações do assistente"
+- extendedWaitUntil:
+    visible: "(?i).*peso.*"
+    timeout: 20000
+- assertVisible: "(?s).*Desfeita.*"
+- assertNotVisible: "(?s).*82(,0)? ?(kg|quilos).*"
+- takeScreenshot: ${PLAT}-e2e-04-05-acoes
+- back
+
+# Apagar uma conversa a tira da lista (CONVERSA-009 C05). A mais recente é a do bom dia.
+- extendedWaitUntil:
+    visible: ".*Responda so com um bom dia.*"
+    timeout: 20000
+- tapOn:
+    text: "Apagar conversa"
+    index: 0
+- extendedWaitUntil:
+    visible: "Apagar esta conversa\\?"
+    timeout: 10000
+- tapOn: "Apagar"
+- extendedWaitUntil:
+    visible: "Conversa apagada"
+    timeout: 20000
+- assertNotVisible: ".*Responda so com um bom dia.*"
+- assertVisible: ".*Registra meu peso de hoje.*"
+- extendedWaitUntil:
+    notVisible: "Conversa apagada"
+    timeout: 15000
+
+# Apagar todas deixa a lista vazia, e o que o assistente fez continua registrado (CONVERSA-009 C05 e C06).
+- tapOn: "Apagar todas as conversas"
+- extendedWaitUntil:
+    visible: "Apagar tudo"
+    timeout: 10000
+- tapOn: "Apagar tudo"
+- extendedWaitUntil:
+    visible: "Nenhuma conversa guardada"
+    timeout: 20000
+- tapOn: "Ações do assistente"
+- extendedWaitUntil:
+    visible: "(?s).*Desfeita.*"
+    timeout: 20000

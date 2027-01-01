@@ -1,8 +1,13 @@
 package com.myfamilypal.feature.family
 
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpDestination
@@ -22,6 +27,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /** Who enters a family starts the app over: a screen left open below would still show the data of the family before. */
 @RunWith(RobolectricTestRunner::class)
@@ -51,6 +57,23 @@ class EnterFamilyNavigationTest {
         compose.waitForIdle()
         assertNotNull(w.state.users.getValue("u-casey").familyId)
         startsOver()
+    }
+
+    @Test
+    fun `(RN-IDF-AUTH-007) the session ends with the question of the invite open - nothing names the family any more (DIV-2773)`() {
+        val w = World("u-casey")
+        runBlocking { w.useCases.createFamily("Casa da Casey") }
+        val vm = InviteViewModel(w.useCases, w.session, testConfig)
+        show(MfpRoute.Invite(PEDRO_TOKEN)) { InviteRoute(PEDRO_TOKEN, viewModel = vm) }
+        val text = { id: Int -> ApplicationProvider.getApplicationContext<Context>().getString(id) }
+        compose.onNodeWithText(text(R.string.accept_switch)).performClick()
+        compose.waitForIdle()
+        val named = { compose.onAllNodesWithText("Casa da Casey", substring = true).fetchSemanticsNodes().size }
+        assertTrue(named() > 1)
+        runBlocking { w.session.signOut() }
+        compose.waitForIdle()
+        assertEquals(0, named())
+        compose.onNodeWithText(text(R.string.accept_sign_in_and_accept)).assertExists()
     }
 
     private val nav = MfpNavState(MfpRoute.Home)

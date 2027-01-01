@@ -182,9 +182,10 @@ internal fun ContainedSheet(
     title: String?,
     onDismiss: () -> Unit,
     scrolls: Boolean = true,
+    searches: Boolean = false,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
-) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), scrolls = scrolls, actions = actions, content = content)
+) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), scrolls = scrolls, searches = searches, actions = actions, content = content)
 
 /** List item of the sheets (mfp-list-item in a list): bordered card with the 44 dp glyph tile, title and help. */
 @Composable

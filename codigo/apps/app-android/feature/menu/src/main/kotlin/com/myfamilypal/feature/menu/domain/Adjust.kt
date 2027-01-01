@@ -87,7 +87,7 @@ private fun cents(value: Double) = Math.round(value * 100) / 100.0
 
 /** 5 g or 5 mL, or a quarter of any other measure (RN-ALI-CARDAPIO-026 c). */
 private val MenuItem.step get() = if (serving?.measureId in listOf("gram", "milliliter")) 5.0 else 0.25
-private fun MenuItem.measurable(quantity: Double) = maxOf(step, Math.round(quantity / step) * step)
+private fun MenuItem.measurable(quantity: Double) = (Math.round(quantity / step) * step).coerceIn(step, MenuRules.ITEM_QUANTITY_MAX)
 
 /** What [servings] of the plate give of an item: one is what was picked, as it was picked. */
 fun MenuItem.quantityAt(servings: Double) = if (servings == 1.0) quantity else measurable(quantity * servings)
@@ -95,8 +95,11 @@ fun MenuItem.quantityAt(servings: Double) = if (servings == 1.0) quantity else m
 object Adjust {
     val SERVING_BAR = BarScale(MenuRules.SERVING_MIN, MenuRules.SERVING_MAX, step = 0.25, mark = 1.0)
 
+    /** What [servings] of the recipe give of its flexible ingredient. */
+    fun usual(ingredient: FlexibleIngredient, servings: Double) = cents(ingredient.amountPerServing * servings)
+
     private fun given(flexible: List<FlexibleIngredient>, memberId: String, servings: Double, keyOf: (foodId: String) -> String) =
-        flexible.associate { i -> keyOf(i.foodId) to (i.members.firstOrNull { it.memberId == memberId }?.amount ?: cents(i.amountPerServing * servings)) }
+        flexible.associate { i -> keyOf(i.foodId) to (i.members.firstOrNull { it.memberId == memberId }?.amount ?: usual(i, servings)) }
 
     fun portionOf(meal: MenuMeal, memberId: String): Portion {
         val servings = MenuRules.servingOf(meal, memberId)
@@ -108,6 +111,43 @@ object Adjust {
                 all + (item.itemId to quantity) + given(item.flexibleIngredients, memberId, quantity) { flexibleKey(item.itemId, it) }
             },
         )
+    }
+
+    /**
+     * The portion of the member in the meal [to] that the service answered with, when it was asked with [before] on screen in
+     * [from] and it is [now] what is there: only what changed while it worked goes on top of the answer (DEC-2770). [touched]
+     * are the amounts whose own bar was moved; the others only followed the serving, rounded at each step of it, and follow it
+     * again from the answer. Null when nothing changed.
+     */
+    fun rebased(from: MenuMeal, to: MenuMeal, memberId: String, before: Portion, now: Portion, touched: Set<String>): Portion? {
+        val given = portionOf(to, memberId)
+        val moved = now.servings != before.servings
+        val mine = now.amounts.filterKeys { it in touched }
+        val answer = when {
+            // A dish alone that is now one of the items: its serving is the quantity of that item.
+            from.items.isEmpty() && to.items.isNotEmpty() -> {
+                val quantity = (from.recipeId to cents(now.servings * (from.serving?.quantity ?: 1.0))).takeIf { moved }
+                given.withAmounts(mine.mapKeys { flexibleKey(from.recipeId, it.key) } + listOfNotNull(quantity), to.items)
+            }
+            // And the other way round; none of the only dish of a meal is not a serving of it.
+            from.items.isNotEmpty() && to.items.isEmpty() -> {
+                val own = flexibleKey(to.recipeId, "")
+                val followed = if (moved) before.withServings(now.servings, from.items) else before
+                val quantity = mine[to.recipeId] ?: followed.amounts[to.recipeId]
+                if (quantity == null || quantity == 0.0) return null
+                val servings = (quantity / (to.serving?.quantity ?: 1.0)).coerceIn(MenuRules.SERVING_MIN, MenuRules.SERVING_MAX)
+                (if (quantity != before.amounts[to.recipeId]) given.withServings(servings) else given)
+                    .withAmounts(mine.filterKeys { it.startsWith(own) }.mapKeys { it.key.removePrefix(own) }, to.items)
+            }
+            else -> (if (moved) given.withServings(now.servings, to.items) else given).withAmounts(mine, to.items)
+        }
+        return answer.takeIf { it != given }
+    }
+
+    /** With these [amounts], of what the portion has: the ingredients of an item follow it, unless they are said too. */
+    private fun Portion.withAmounts(amounts: Map<String, Double>, items: List<MenuItem>): Portion {
+        val ofItems = items.fold(this) { portion, item -> amounts[item.itemId]?.let { portion.withQuantity(item, it) } ?: portion }
+        return ofItems.copy(amounts = ofItems.amounts + amounts.filterKeys { it in ofItems.amounts })
     }
 
     /** What the amount of an ingredient is worth; null in a menu from before the values were kept. */
@@ -177,7 +217,7 @@ object Adjust {
     }
 
     /** 0 to 3 times the picked quantity; the mark is what one serving of the plate has (RN-ALI-CARDAPIO-026 e). */
-    fun itemBar(item: MenuItem): BarScale = BarScale(0.0, ceil(item.quantity * 3 / item.step - 1e-6) * item.step, item.step, item.quantity)
+    fun itemBar(item: MenuItem): BarScale = BarScale(0.0, minOf(ceil(item.quantity * 3 / item.step - 1e-6) * item.step, MenuRules.ITEM_QUANTITY_MAX), item.step, item.quantity)
 
     /** 0 to 3 times the recipe, by 5 g or mL, or by a quarter of the food's own measure. The mark follows the serving. */
     fun ingredientBar(ingredient: FlexibleIngredient, servings: Double): BarScale {

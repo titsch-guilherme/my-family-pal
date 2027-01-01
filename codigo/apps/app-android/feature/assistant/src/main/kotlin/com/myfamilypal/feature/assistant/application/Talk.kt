@@ -7,6 +7,9 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Feedback
+import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.Rating
 import com.myfamilypal.feature.assistant.domain.WorkoutDone
 import com.myfamilypal.feature.assistant.domain.isConversationGone
 import kotlinx.coroutines.CoroutineScope
@@ -18,6 +21,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * One conversation on the screen: sends one request at a time and keeps what the person sees up to date. [scope] runs on
@@ -35,6 +40,11 @@ class Talk(
         var isUploading = request.photo != null
     }
 
+    /** The ratings of an answer still on their way, and the last one the service took. */
+    private class Rated(var taken: Rating?) {
+        var onTheWay = 0
+    }
+
     private val state = MutableStateFlow(initial)
     val conversation: StateFlow<Conversation> = state.asStateFlow()
 
@@ -43,6 +53,10 @@ class Talk(
 
     /** Stopped before the service said which answer it is: heard only until then, to stop it there too. */
     private var stopping: Call? = null
+
+    /** One rating at a time, in the order of the touches: the last one is what counts. */
+    private val rating = Mutex()
+    private val unrated = mutableMapOf<String, Rated>()
 
     /** Ignored while an answer arrives (RF-IA-CONVERSA-011). */
     fun ask(request: AssistantRequest) {
@@ -79,7 +93,7 @@ class Talk(
     private suspend fun stopLate(call: Call, event: AnswerEvent.Started) {
         stopping = null
         // Nothing else was asked meanwhile: what the service did in a new conversation can then be read.
-        val isLast = state.value.messages.lastOrNull()?.messageId == Conversation.cutId(call.request.clientMessageId)
+        val isLast = state.value.messages.lastOrNull { !it.isWorkoutSaved }?.messageId == Conversation.cutId(call.request.clientMessageId)
         if (live == null && isLast) state.value = state.value.copy(conversationId = event.conversationId)
         gateway.stop(event.conversationId, event.messageId)
         currentCoroutineContext().cancel()
@@ -118,13 +132,41 @@ class Talk(
         }
     }
 
+    /** The touch on "Desfazer" (RF-IA-CONVERSA-005). */
+    fun undo(actionId: String) {
+        val now = state.value
+        if (now.isBusy) return
+        state.value = now.undoing(actionId)
+        scope.launch {
+            val result = (gateway.undo(actionId) as? MfpResult.Success)?.value
+            if (state.value.conversationId == now.conversationId && state.value.undoing == actionId) state.value = state.value.undone(result)
+        }
+    }
+
+    /** What the person says of an answer (RF-IA-CONVERSA-017). It shows right away, and goes back when it does not arrive. */
+    fun rate(messageId: String, feedback: Feedback) {
+        val now = state.value
+        val conversationId = now.conversationId ?: return
+        val waiting = unrated.getOrPut(messageId) { Rated(now.messages.find { it.messageId == messageId }?.rating) }
+        waiting.onTheWay++
+        state.value = now.rated(messageId, feedback.rating)
+        scope.launch {
+            val hasArrived = rating.withLock { gateway.rate(conversationId, messageId, feedback) is MfpResult.Success }
+            if (hasArrived) waiting.taken = feedback.rating
+            // A newer touch is on its way: it is the one that counts.
+            if (--waiting.onTheWay > 0) return@launch
+            unrated -= messageId
+            if (!hasArrived && state.value.conversationId == conversationId) state.value = state.value.rated(messageId, waiting.taken).copy(notRated = messageId)
+        }
+    }
+
     /** Reads the conversation from the service: what was really done (RF-IA-CONVERSA-013). The error is of who asks. */
     suspend fun reload(): MfpError? {
         val conversationId = state.value.conversationId
-        if (conversationId == null || live != null || state.value.deciding != null) return null
+        if (conversationId == null || live != null || state.value.isChanging) return null
         val result = gateway.conversation(conversationId)
         // Something newer than what was read began meanwhile.
-        if (live != null || state.value.deciding != null || state.value.conversationId != conversationId) return null
+        if (live != null || state.value.isChanging || state.value.conversationId != conversationId) return null
         when (result) {
             is MfpResult.Success -> state.value = state.value.readAgain(result.value)
             is MfpResult.Failure -> if (result.error.isConversationGone) state.value = state.value.gone() else return result.error
@@ -139,6 +181,13 @@ class Talk(
 
     fun workoutSent(sessionId: String) {
         state.value = state.value.workoutSent(sessionId)
+    }
+
+    /** Goes on with a conversation of the history, as the service keeps it (RF-IA-CONVERSA-009). */
+    fun resume(stored: Conversation) {
+        hangUp()
+        // Its last answer may still be being written: it is read again until it ends.
+        state.value = if (stored.messages.any { it.state == MessageState.Streaming }) stored.cut() else stored
     }
 
     /** Empty again. An answer still being written ends on the service, out of sight. */

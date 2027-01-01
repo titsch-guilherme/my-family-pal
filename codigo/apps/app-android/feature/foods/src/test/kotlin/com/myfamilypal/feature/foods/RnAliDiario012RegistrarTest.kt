@@ -134,7 +134,7 @@ class RnAliDiario012RegistrarTest : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-RESTRICAO-005, RN-ALI-DIARIO-012) voltar antes de a resposta chegar desiste de registrar`() {
+    fun `(RF-ALI-RESTRICAO-005, RN-ALI-DIARIO-012) voltar antes de a resposta chegar não pergunta nem registra o que tem restrição`() {
         slow.world
         slow.add(meal = "breakfast")
         reads.hold = CompletableDeferred()

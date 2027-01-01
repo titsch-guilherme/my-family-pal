@@ -35,6 +35,13 @@ interface SessionProvider {
     suspend fun signIn(): SignInOutcome
 
     /**
+     * Login that lets the person pick another Google account (RF-IDF-CONVITE-014 C03). [signOut] ends only the session of
+     * the app: the browser keeps its own, and a plain [signIn] could come back with the same account without asking
+     * (DIV-2781). Defaults to [signIn].
+     */
+    suspend fun signInWithAnotherAccount(): SignInOutcome = signIn()
+
+    /**
      * Signs in again even with a live session, so the new token carries a fresh `auth_time`: the reauthentication of
      * destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002). Signing in with another account,
      * with a blocked one, or refused by the provider, is [SignInOutcome.Refused] and keeps the current session (DIV-2140,

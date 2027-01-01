@@ -157,7 +157,7 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) abrir Quanto durante a leitura desiste - a quantidade nova é a que vale depois`() {
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) abrir Quanto durante a leitura não pergunta por cima - a quantidade nova é a que vale depois`() {
         val before = s.before
         leaving { s.click("Iogurte natural integral") }
         s.absent("Atenção a 2 itens")
@@ -194,26 +194,12 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) Calorias rápidas durante a leitura desiste do aviso`() {
+    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) Calorias rápidas durante a leitura não mostra a pergunta, e os três voltam aos escolhidos`() {
         val before = s.before
         leaving { s.click("Calorias rápidas") }
         s.tap("Voltar")
         s.absent("Atenção a 2 itens")
         s.exists("Registrar 3 itens")
-        assertEquals(before, s.before)
-    }
-
-    @Test
-    fun `(RF-ALI-DIARIO-017, RN-ALI-DIARIO-012) sem restrição, sair durante a leitura também não registra`() {
-        diary.restrictions["guilherme"] = DietaryRestrictions(null, emptyList(), emptyList())
-        val before = s.before
-        val restrictions = CompletableDeferred<Unit>()
-        reads.holdRestrictions = restrictions
-        chooseThree()
-        s.click("Registrar 3 itens")
-        s.click("Granola")
-        restrictions.complete(Unit)
-        s.idle()
         assertEquals(before, s.before)
     }
 

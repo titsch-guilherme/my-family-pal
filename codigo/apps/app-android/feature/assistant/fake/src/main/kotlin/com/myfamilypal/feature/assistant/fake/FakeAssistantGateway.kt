@@ -3,17 +3,21 @@ package com.myfamilypal.feature.assistant.fake
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantAction
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.ConversationSummary
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Feedback
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.domain.SharedInvite
+import com.myfamilypal.feature.assistant.domain.UndoResult
 import kotlinx.coroutines.delay
 
 /**
@@ -23,9 +27,12 @@ import kotlinx.coroutines.delay
 class FakeAssistantGateway(
     private val start: AssistantStart = PrototypeConversations.start("inicio"),
     private val stepMs: Long = 180,
+    private val actions: List<AssistantAction> = PrototypeHistory.actions,
+    conversations: List<ConversationSummary> = PrototypeHistory.conversations,
 ) : AssistantGateway {
     private val stored = PrototypeConversations.byState.values.mapNotNull { talk -> talk.conversationId?.let { it to talk } }.toMap().toMutableMap()
     private var answers = 0
+    private val listed = conversations.toMutableList()
 
     override suspend fun start(): MfpResult<AssistantStart> = MfpResult.Success(start)
 
@@ -66,6 +73,33 @@ class FakeAssistantGateway(
         val resolution = if (decision == Decision.Confirm) Resolution.Done else Resolution.Rejected
         stored.replaceAll { _, talk -> talk.copy(deciding = pendingActionId).decided(resolution).copy(outdated = false) }
         return MfpResult.Success(resolution)
+    }
+
+    override suspend fun undo(actionId: String): MfpResult<UndoResult> {
+        delay(stepMs)
+        stored.replaceAll { _, talk -> talk.undoing(actionId).undone(UndoResult.Done) }
+        return MfpResult.Success(UndoResult.Done)
+    }
+
+    override suspend fun rate(conversationId: String, messageId: String, feedback: Feedback): MfpResult<Unit> {
+        stored.computeIfPresent(conversationId) { _, talk -> talk.rated(messageId, feedback.rating) }
+        return MfpResult.Success(Unit)
+    }
+
+    override suspend fun conversations(): MfpResult<List<ConversationSummary>> = MfpResult.Success(listed.toList())
+
+    override suspend fun actions(): MfpResult<List<AssistantAction>> = MfpResult.Success(actions)
+
+    override suspend fun deleteConversation(conversationId: String): MfpResult<Unit> {
+        listed.removeAll { it.conversationId == conversationId }
+        stored -= conversationId
+        return MfpResult.Success(Unit)
+    }
+
+    override suspend fun deleteAllConversations(): MfpResult<Unit> {
+        listed.clear()
+        stored.clear()
+        return MfpResult.Success(Unit)
     }
 
     override suspend fun invite(inviteId: String): MfpResult<SharedInvite> = MfpResult.Success(SharedInvite("https://my-family-pal.com/i/$inviteId", "Guilherme", "Família Castro"))
