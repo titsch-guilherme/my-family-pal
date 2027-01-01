@@ -49,26 +49,15 @@ sealed interface HealthMessage {
     data object NotSaved : HealthMessage
 }
 
-/**
- * What the screen that closes has to say on the one the person goes back to: its own Snackbar goes away with it. Only for
- * a moment, so that a screen opened much later does not say it.
- */
-internal object NoticeForNextScreen {
-    private const val VALID_NANOS = 5_000_000_000L
-
-    @Volatile private var left: Pair<HealthMessage, Long>? = null
-
-    fun leave(message: HealthMessage) { left = message to System.nanoTime() }
-
-    fun take(): HealthMessage? = left.also { left = null }?.takeIf { System.nanoTime() - it.second < VALID_NANOS }?.first
-}
-
 sealed interface HealthEffect {
     data class Navigate(val route: MfpRoute) : HealthEffect
 
     /** Goes to [route] and takes the current screen out of the stack: it is finished and must not come back. */
     data class Replace(val route: MfpRoute) : HealthEffect
     data object Back : HealthEffect
+
+    /** Closes the screen, and [message] is said on the one the person goes back to, whatever it is. */
+    data class BackSaying(val message: HealthMessage) : HealthEffect
     data class Snackbar(val message: HealthMessage) : HealthEffect
 }
 

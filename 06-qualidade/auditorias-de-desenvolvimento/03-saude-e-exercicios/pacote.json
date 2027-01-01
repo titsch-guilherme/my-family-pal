@@ -6,9 +6,9 @@
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
     "TELA:BibliotecaExercicios": "c37232bc3bc70175",
     "TELA:ExecucaoTreino": "65daa2d4ed29f6a3",
-    "TELA:Objetivos": "9fa267f412d090f9",
+    "TELA:Objetivos": "e769a6a9925bf3c6",
     "TELA:Progresso": "82a67e8f87a35795",
-    "TELA:ResumoTreino": "cba31240c97d83f5",
+    "TELA:ResumoTreino": "663296b18a20de97",
     "TELA:TreinosPlano": "e59a94652200c4ef",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "7504fadfe9ef8126",
@@ -10422,6 +10422,24 @@
       "sha": "af3d7e0ac5",
       "de": "86014415975bda60",
       "para": "bc406679a3e01876"
+    },
+    {
+      "item": "TELA:Objetivos",
+      "classe": "mecanica",
+      "ref": "DIV-2736",
+      "em": "2027-01-01T05:32:04",
+      "sha": "5cbb47c56",
+      "de": "9fa267f412d090f9",
+      "para": "e769a6a9925bf3c6"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "mecanica",
+      "ref": "DIV-2736",
+      "em": "2027-01-01T05:32:07",
+      "sha": "5cbb47c56",
+      "de": "cba31240c97d83f5",
+      "para": "663296b18a20de97"
     }
   ]
 }

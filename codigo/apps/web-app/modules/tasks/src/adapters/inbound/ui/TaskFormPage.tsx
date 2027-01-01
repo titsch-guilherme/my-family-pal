@@ -15,6 +15,7 @@ import { FormShell } from './FormShell.tsx';
 import { Glyph, ICON } from './icons.tsx';
 import { MoreOptions, TitleAndIcon, WhoDoes, When } from './TaskFormFields.tsx';
 import './tasks.css';
+import { refusalText } from './refusal-text.ts';
 import { t } from './texts.ts';
 import { useBoardContext, useToday } from './use-board.ts';
 import { DuplicateTemplate, keepTemplate, useTemplates, type IfExists } from './task-box.tsx';
@@ -84,7 +85,8 @@ function FormScreen({ context, today, initial, task: opened, fromTemplate = fals
         return refused(again);
       }
     }
-    return setFailure(reason === 'dateOutsideCycle' ? t.taskForm.dateOutsideCycle : reason === 'tooMany' ? t.taskForm.tooManyTasks(MAX_TASKS) : t.common.network);
+    if (reason === 'marked') command.readAgain();
+    return setFailure(refusalText(reason) ?? (reason === 'tooMany' ? t.taskForm.tooManyTasks(MAX_TASKS) : t.common.network));
   };
   // The template goes first, while the answer about an equal one can still come before the task exists. It is not
   // `saveAsTemplate` because the service does not know the local hour of a chore that does not repeat (DIV-1246).

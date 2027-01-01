@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { EventRefusedError } from '../src/domain/calendar-gateway.ts';
 import { instantOf } from '../src/domain/dates.ts';
 import { movingClock } from './clock.ts';
 import { cell, day, dialog, line, pickDate, press, renderNew, setOnline, sheet, tick, titles, type } from './harness.tsx';
@@ -20,6 +21,17 @@ describe('RF-TAR-CALENDARIO-002 Criar um evento', () => {
     await waitFor(() => expect(location()).toBe('/calendar?date=2026-12-29'));
     expect(sent(calls)).toMatchObject({ title: 'Consulta da Lia', when: { allDay: false, start: instantOf('2026-12-29', '10:00'), end: instantOf('2026-12-29', '11:00') }, memberIds: ['lia', 'marina'], location: 'Clínica Girassol', reminders: ['30min'] });
     expect(line(await day(/^Terça-feira, 29 de dezembro/), 'Consulta da Lia').textContent).toMatch(/10h.*11h/);
+  });
+
+  it.each([
+    ['tooLong', 'Um evento que se repete dura no máximo um ano.'],
+    ['tooManyChanges', 'Muitas mudanças de uma vez só neste evento. Mude este e os próximos.'],
+  ] as const)('[RF-TAR-CALENDARIO-002] refused as %s, the form says why and keeps what was filled in (TAR-P-35)', async (reason, text) => {
+    await renderNew(undefined, { gateway: { createEvent: async () => Promise.reject(new EventRefusedError(reason)) } });
+    type('Título', 'Mudança');
+    press('Salvar');
+    await screen.findByText(text);
+    expect(screen.getByLabelText<HTMLInputElement>(/^Título/).value).toBe('Mudança');
   });
 
   it('[RF-TAR-CALENDARIO-002] C02 of the whole day: no hour, on top of the day, with the reminder of the day before', async () => {
