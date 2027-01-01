@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -202,6 +203,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
         }
         editing != null -> {
             val goal = s.goal(editing.first)
+            BackHandler(onBack = vm::cancelEdit)
             HealthFrame(
                 title = stringResource(R.string.goals_edit_title),
                 snackbar = snackbar,
@@ -347,14 +349,19 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
             NowValue(formatMeasured(goal.metric, p.current, loc), goal.metric.shownSymbol)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, module = MfpModule.Saude, showLabel = false)
-                Row {
-                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary, modifier = Modifier.weight(1f))
+                ProgressTexts {
+                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary)
                     Text(trailing, style = ProgressLabel, color = c.textSecondary)
                 }
             }
         }
     }
 }
+
+/** The two texts under a progress bar, at the ends of the line; the second goes below when both do not fit (DIV-2657). */
+@Composable
+internal fun ProgressTexts(modifier: Modifier = Modifier, texts: @Composable () -> Unit) =
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { texts() }
 
 internal val ProgressLabel @Composable get() = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Medium)
 

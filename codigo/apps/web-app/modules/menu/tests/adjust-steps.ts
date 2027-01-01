@@ -3,7 +3,7 @@ import { fireEvent, screen } from '@testing-library/react';
 
 export const dishName = () => document.querySelector('.mfp-menu-dish')?.textContent ?? null;
 export const pickPerson = async (name: string) => fireEvent.click(await screen.findByRole('button', { name }));
-export const amountField = (name: string) => screen.findByRole<HTMLInputElement>('textbox', { name });
+export const amountField = (name: string | RegExp) => screen.findByRole<HTMLInputElement>('textbox', { name });
 export const portionField = () => amountField('Porção, em porções');
 export const typeIn = (field: HTMLInputElement, value: string) => {
   fireEvent.change(field, { target: { value } });

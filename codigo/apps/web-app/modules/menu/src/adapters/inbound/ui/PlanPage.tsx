@@ -2,16 +2,16 @@
 // meals to plan, a step for each day (PlanDay) and the summary that creates the draft. RF-ALI-CARDAPIO-016.
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, IconButton, Screen, StepProgress, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { pickedFoods, routes } from '@mfp/web-navigation';
 import { useQueries } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
 import { addDays, isPastWeek, isTargetMet, MEALS, type Coverage, type Meal, type MenuContext } from '../../../domain/menu.ts';
-import { choiceOf, choicesToSend, choose, FIRST_MEALS, isDayReady, missingCount, nextDay, planDays, reopen, withCatalog, type PlanDraft } from '../../../domain/plan.ts';
+import { choiceAt, choicesToSend, choose, FIRST_MEALS, isDayReady, isPlanned, missingCount, nextDay, planDays, withCatalog, withoutLost, type PlanDraft } from '../../../domain/plan.ts';
 import { planStore } from '../../outbound/browser-plan-store.ts';
 import { commandErrorText } from './error-text.ts';
-import { dayInText, dayLong, listText, mealName, restrictionsOfAll, tableRestrictionsText, weekRange, weekRangeShort, weekTitle } from './format.ts';
+import { dayInText, dayLong, listText, mealName, plateName, restrictionsOfAll, tableRestrictionsText, weekRange, weekRangeShort, weekTitle } from './format.ts';
 import { GeneratingPanel } from './generating.tsx';
 import { BackIcon, NextIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
@@ -67,8 +67,10 @@ function Plan({ context, weekStart, today, step }: { readonly context: MenuConte
   };
   // C12: only on coming back. During the plan the service says which dish is gone (`unavailable`).
   const checked = useRef(!resumed);
+  const { state } = useLocation();
   useEffect(() => {
-    if (checked.current || !dishes.data || dishes.isFetching || !plan) return;
+    // What was just picked in the search goes in first (PlanDay).
+    if (pickedFoods(state) || checked.current || !dishes.data || dishes.isFetching || !plan) return;
     checked.current = true;
     const valid = withCatalog(plan, dishes.data);
     if (valid !== plan) save(valid);
@@ -104,8 +106,8 @@ function Plan({ context, weekStart, today, step }: { readonly context: MenuConte
       setWaiting(null);
       return;
     }
-    const gone = reopen(plan, done.value.unavailable);
-    save(choose(gone, (done.value.completed ?? []).filter((c) => c.recipeId !== null && plan.meals.includes(c.meal) && days.includes(c.date) && choiceOf(gone, c.date, c.meal) === undefined)));
+    const gone = withoutLost(plan, done.value.unavailable);
+    save(choose(gone, (done.value.completed ?? []).filter((c) => c.recipeId !== null && plan.meals.includes(c.meal) && days.includes(c.date) && !choiceAt(gone, c.date, c.meal))));
     setWaiting('ready');
   };
   const create = async (replaceExisting: boolean) => {
@@ -120,8 +122,8 @@ function Plan({ context, weekStart, today, step }: { readonly context: MenuConte
           const seen = await gateway.previewDay(context.familyId, { date: days[0]!, choices: options.choices, includeLateSnack: options.includeLateSnack }).catch(() => undefined);
           // The person may have chosen something else while the answer was on its way: that stays.
           const latest = planStore.read(context.familyId, context.memberId, weekStart) ?? plan;
-          const gone = (seen?.unavailable ?? []).filter((x) => choiceOf(latest, x.date, x.meal) === choiceOf(plan, x.date, x.meal));
-          if (gone.length > 0) save(reopen(latest, gone));
+          const kept = withoutLost(latest, seen?.unavailable ?? [], plan);
+          if (kept !== latest) save(kept);
         }
         throw e;
       }
@@ -189,7 +191,7 @@ function Plan({ context, weekStart, today, step }: { readonly context: MenuConte
   }
 
   const missing = missingCount(plan, days);
-  const nothing = !choicesToSend(plan, days).some((c) => c.recipeId !== null);
+  const nothing = !choicesToSend(plan, days).some(isPlanned);
   return (
     <Screen
       centered
@@ -314,8 +316,10 @@ function PlanStart(props: { readonly context: MenuContext; readonly weekStart: s
 function WeekSummary({ context, plan, days, nameOf }: { readonly context: MenuContext; readonly plan: PlanDraft; readonly days: ReadonlyArray<string>; readonly nameOf: (recipeId: string) => string }) {
   const previews = usePlanPreviews(context, plan, days);
   const chosen = (date: string, meal: Meal) => {
-    const id = choiceOf(plan, date, meal);
-    return id === undefined ? t.menu.plan.noChoice : id === null ? t.menu.plan.skipped : nameOf(id);
+    const choice = choiceAt(plan, date, meal);
+    if (!choice) return t.menu.plan.noChoice;
+    if (choice.items) return plateName(choice.items.map((i) => i.name ?? nameOf(i.itemId)));
+    return choice.recipeId ? nameOf(choice.recipeId) : t.menu.plan.skipped;
   };
   const coverageOf = (i: number, memberId: string): Coverage | undefined => previews[i]?.data?.coverage.find((c) => c.memberId === memberId);
   const failed = previews.find((p) => p.isError);

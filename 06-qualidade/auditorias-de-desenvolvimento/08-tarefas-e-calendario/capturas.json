@@ -1,0 +1,2749 @@
+{
+  "modulo": "08-tarefas-e-calendario",
+  "capturas": [
+    {
+      "arquivo": "web-caixa-tarefas-acoes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções do modelo",
+      "roteiro": "caixa-tarefas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-caixa-tarefas-editar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "editar",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mudar o modelo",
+      "roteiro": "caixa-tarefas-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-caixa-tarefas-excluido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "excluido",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modelo excluído",
+      "roteiro": "caixa-tarefas-excluido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-caixa-tarefas-excluir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir o modelo",
+      "roteiro": "caixa-tarefas-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-caixa-tarefas-guardada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "guardada",
+      "rfs": [
+        "RF-TAR-MODELO-001"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modelo guardado",
+      "roteiro": "caixa-tarefas-guardada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-caixa-tarefas-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-MODELO-002"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modelos da família",
+      "roteiro": "caixa-tarefas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-caixa-tarefas-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-MODELO-002"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modelos da família",
+      "roteiro": "caixa-tarefas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-caixa-tarefas-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-TAR-MODELO-002"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Caixa vazia: como guardar o primeiro",
+      "roteiro": "caixa-tarefas-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-contando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "contando",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Contando até o fim",
+      "roteiro": "cronometro-contando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-fim-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "fim",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C01",
+        "RF-TAR-HABITO-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O tempo acabou: oferece marcar, não marca sozinho",
+      "roteiro": "cronometro-fim",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-pausado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "pausado",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Em pausa",
+      "roteiro": "cronometro-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-pronto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "pronto",
+      "rfs": [
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pronto para começar",
+      "roteiro": "cronometro-pronto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-pronto-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "pronto",
+      "rfs": [
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-003:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Pronto para começar",
+      "roteiro": "cronometro-pronto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Marcar sem conexão: explica e não marca",
+      "roteiro": "cronometro-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-sem-duracao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "semDuracao",
+      "rfs": [
+        "RF-TAR-HABITO-003"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tarefa sem duração: conta para a frente",
+      "roteiro": "cronometro-sem-duracao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cronometro-sem-movimento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cronometro",
+      "estado": "semMovimento",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Movimento reduzido: só números",
+      "roteiro": "cronometro-sem-movimento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-ajustado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "ajustado",
+      "rfs": [
+        "RF-TAR-ESTRELA-006"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajuste no histórico, com o nome de quem fez",
+      "roteiro": "estrelas-ajustado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-ajustar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-TAR-ESTRELA-006"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar: dar ou tirar, com motivo",
+      "roteiro": "estrelas-ajustar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-ajustar-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "ajustarErro",
+      "rfs": [
+        "RF-TAR-ESTRELA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar sem motivo",
+      "roteiro": "estrelas-ajustar-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-ESTRELA-003"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Theo, com conta própria: só as dele",
+      "roteiro": "estrelas-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-negativo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "negativo",
+      "rfs": [
+        "RF-TAR-ESTRELA-002"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-002:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saldo negativo depois de desmarcar",
+      "roteiro": "estrelas-negativo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-reservadas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "reservadas",
+      "rfs": [
+        "RF-TAR-ESTRELA-002"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Theo, com estrelas reservadas num pedido",
+      "roteiro": "estrelas-reservadas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-saldo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "saldo",
+      "rfs": [
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-006"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-002:C01",
+        "RF-TAR-ESTRELA-003:C01",
+        "RF-TAR-ESTRELA-003:C04",
+        "RF-TAR-ESTRELA-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saldo e histórico da Lia",
+      "roteiro": "estrelas-saldo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-saldo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "saldo",
+      "rfs": [
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-006"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-002:C01",
+        "RF-TAR-ESTRELA-003:C01",
+        "RF-TAR-ESTRELA-003:C04",
+        "RF-TAR-ESTRELA-006:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Saldo e histórico da Lia",
+      "roteiro": "estrelas-saldo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-estrelas-sem-estrelas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Estrelas",
+      "estado": "semEstrelas",
+      "rfs": [
+        "RF-TAR-ESTRELA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Membro ainda sem estrelas",
+      "roteiro": "estrelas-sem-estrelas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-alcance-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "alcance",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C01",
+        "RF-TAR-QUADRO-007:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Editar: só esta ou esta e as próximas",
+      "roteiro": "formulario-tarefa-alcance",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-alcance-membros-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "alcanceMembros",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tarefa de vários: para um ou para todos",
+      "roteiro": "formulario-tarefa-alcance-membros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-alcance-repeticao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "alcanceRepeticao",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mudou a repetição: só vale daqui para a frente",
+      "roteiro": "formulario-tarefa-alcance-repeticao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-cada-um-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "cadaUm",
+      "rfs": [
+        "RF-TAR-CHORE-006"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Vários membros, uma para cada",
+      "roteiro": "formulario-tarefa-cada-um",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-descartar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "descartar",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sair sem salvar",
+      "roteiro": "formulario-tarefa-descartar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-do-modelo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "doModelo",
+      "rfs": [
+        "RF-TAR-MODELO-002"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aberto da caixa: preenchido, sem membro",
+      "roteiro": "formulario-tarefa-do-modelo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-domestica-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "domestica",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C01",
+        "RF-TAR-CHORE-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nova tarefa doméstica, com data e hora",
+      "roteiro": "formulario-tarefa-domestica",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-domestica-erros-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "domesticaErros",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Título vazio e fim antes do início",
+      "roteiro": "formulario-tarefa-domestica-erros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-domestica-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "domestica",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C01",
+        "RF-TAR-CHORE-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Nova tarefa doméstica, com data e hora",
+      "roteiro": "formulario-tarefa-domestica",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-editar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "editar",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Editar",
+      "roteiro": "formulario-tarefa-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-excluida-por-outro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "excluidaPorOutro",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluída por outra pessoa enquanto era editada",
+      "roteiro": "formulario-tarefa-excluida-por-outro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-icone-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "icone",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolher o ícone",
+      "roteiro": "formulario-tarefa-icone",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:33:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-livre-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "livre",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Livre para qualquer um",
+      "roteiro": "formulario-tarefa-livre",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-mais-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "mais",
+      "rfs": [
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-HABITO-003"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mais opções: descrição, estrelas e duração",
+      "roteiro": "formulario-tarefa-mais",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-modelo-repetido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "modeloRepetido",
+      "rfs": [
+        "RF-TAR-MODELO-001"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Já existe um modelo com esse nome",
+      "roteiro": "formulario-tarefa-modelo-repetido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-mudada-por-outro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "mudadaPorOutro",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mudada por outra pessoa enquanto era editada",
+      "roteiro": "formulario-tarefa-mudada-por-outro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-repetir-conclusao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "repetirConclusao",
+      "rfs": [
+        "RF-TAR-CHORE-004"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-004:C01",
+        "RF-TAR-CHORE-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repetir depois de feita",
+      "roteiro": "formulario-tarefa-repetir-conclusao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-repetir-data-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "repetirData",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repetir pela data, com fim",
+      "roteiro": "formulario-tarefa-repetir-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-revezar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "revezar",
+      "rfs": [
+        "RF-TAR-CHORE-007"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Revezamento, com a ordem",
+      "roteiro": "formulario-tarefa-revezar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-rotina-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "rotina",
+      "rfs": [
+        "RF-TAR-ROTINA-001"
+      ],
+      "criterios": [
+        "RF-TAR-ROTINA-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nova rotina",
+      "roteiro": "formulario-tarefa-rotina",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-rotina-erros-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "rotinaErros",
+      "rfs": [
+        "RF-TAR-ROTINA-001"
+      ],
+      "criterios": [
+        "RF-TAR-ROTINA-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Campos que faltam",
+      "roteiro": "formulario-tarefa-rotina-erros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-rotina-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "rotina",
+      "rfs": [
+        "RF-TAR-ROTINA-001"
+      ],
+      "criterios": [
+        "RF-TAR-ROTINA-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Nova rotina",
+      "roteiro": "formulario-tarefa-rotina",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-rotina-preenchida-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "rotinaPreenchida",
+      "rfs": [
+        "RF-TAR-ROTINA-001",
+        "RF-TAR-ROTINA-003"
+      ],
+      "criterios": [
+        "RF-TAR-ROTINA-001:C03",
+        "RF-TAR-ROTINA-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Rotina de vários membros, em duas partes do dia e com fim",
+      "roteiro": "formulario-tarefa-rotina-preenchida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-salvar-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "salvarErro",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Salvar sem conexão: nada se perde",
+      "roteiro": "formulario-tarefa-salvar-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-sem-data-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "semData",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem data",
+      "roteiro": "formulario-tarefa-sem-data",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Theo vê o próprio hábito",
+      "roteiro": "habito-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-hoje-por-fazer-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "hojePorFazer",
+      "rfs": [
+        "RF-TAR-HABITO-002"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Hoje ainda por fazer: a sequência continua",
+      "roteiro": "habito-hoje-por-fazer",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-mes-anterior-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "mesAnterior",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mês anterior",
+      "roteiro": "habito-mes-anterior",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-mes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-001:C01",
+        "RF-TAR-HABITO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mês, sequência e recorde",
+      "roteiro": "habito-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-mes-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-001:C01",
+        "RF-TAR-HABITO-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mês, sequência e recorde",
+      "roteiro": "habito-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-nao-previstos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "naoPrevistos",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Só terças e quintas-feiras: os outros dias apagados",
+      "roteiro": "habito-nao-previstos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-novo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "novo",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Rotina criada hoje",
+      "roteiro": "habito-novo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-recomeco-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "recomeco",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-001:C02",
+        "RF-TAR-HABITO-002:C03",
+        "RF-TAR-HABITO-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Depois de dias em branco: recomeça em 1, sem cobrança",
+      "roteiro": "habito-recomeco",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-habito-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Habito",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: último histórico carregado",
+      "roteiro": "habito-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-caixa-cheia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "caixaCheia",
+      "rfs": [
+        "RF-TAR-MODELO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "A caixa está cheia: a tarefa é criada",
+      "roteiro": "formulario-tarefa-caixa-cheia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-TAR-QUADRO-006",
+        "RF-TAR-QUADRO-007",
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções de uma tarefa que se repete",
+      "roteiro": "quadro-tarefas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-dia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoesDia",
+      "rfs": [
+        "RF-TAR-QUADRO-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-005:C02",
+        "RF-TAR-QUADRO-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções de uma tarefa feita: por quem conta e quem marcou",
+      "roteiro": "quadro-tarefas-acoes-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-TAR-QUADRO-006",
+        "RF-TAR-QUADRO-007",
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Opções de uma tarefa que se repete",
+      "roteiro": "quadro-tarefas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-livre-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoesLivre",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções de uma tarefa livre",
+      "roteiro": "quadro-tarefas-acoes-livre",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-pega-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoesPega",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções da livre que você pegou: “Devolver” no lugar de “Pegar para mim”",
+      "roteiro": "quadro-tarefas-acoes-pega",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-pulada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoesPulada",
+      "rfs": [
+        "RF-TAR-QUADRO-006"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções de uma pulada: “Desfazer pulo” no lugar de “Pular desta vez”",
+      "roteiro": "quadro-tarefas-acoes-pulada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-rotina-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoesRotina",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções de uma rotina, com histórico",
+      "roteiro": "quadro-tarefas-acoes-rotina",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-acoes-unica-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "acoesUnica",
+      "rfs": [
+        "RF-TAR-QUADRO-006"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções de uma tarefa que não se repete: sem “Pular”",
+      "roteiro": "quadro-tarefas-acoes-unica",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-adicionar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionar: rotina, tarefa doméstica ou da caixa",
+      "roteiro": "quadro-tarefas-adicionar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-amanha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "amanha",
+      "rfs": [
+        "RF-TAR-QUADRO-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C01",
+        "RF-TAR-QUADRO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Dia seguinte: só o previsto",
+      "roteiro": "quadro-tarefas-amanha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-busca-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "busca",
+      "rfs": [
+        "RF-TAR-QUADRO-004"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Busca",
+      "roteiro": "quadro-tarefas-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-busca-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "buscaVazia",
+      "rfs": [
+        "RF-TAR-QUADRO-004"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Busca sem resultado",
+      "roteiro": "quadro-tarefas-busca-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-carregando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "carregando",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Carregando",
+      "roteiro": "quadro-tarefas-carregando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-comemoracao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "comemoracao",
+      "rfs": [
+        "RF-TAR-QUADRO-010"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-010:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tudo feito hoje: comemoração",
+      "roteiro": "quadro-tarefas-comemoracao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-dependente-acoes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "dependenteAcoes",
+      "rfs": [
+        "RF-TAR-QUADRO-009"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-009:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções do Theo: sem criar, editar, pular nem excluir",
+      "roteiro": "quadro-tarefas-dependente-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-QUADRO-009"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-009:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O quadro do Theo, com conta própria",
+      "roteiro": "quadro-tarefas-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-dependente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-QUADRO-009"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-009:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "O quadro do Theo, com conta própria",
+      "roteiro": "quadro-tarefas-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-dependente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-QUADRO-009"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-009:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "O quadro do Theo, com conta própria",
+      "roteiro": "quadro-tarefas-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-dependente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-QUADRO-009"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-009:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "O quadro do Theo, com conta própria",
+      "roteiro": "quadro-tarefas-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-excluida-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "excluida",
+      "rfs": [
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluída a partir de hoje",
+      "roteiro": "quadro-tarefas-excluida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-excluir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir: alcance",
+      "roteiro": "quadro-tarefas-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-excluir-tudo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "excluirTudo",
+      "rfs": [
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-008:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir tudo: diz o que será perdido",
+      "roteiro": "quadro-tarefas-excluir-tudo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-filtrado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "filtrado",
+      "rfs": [
+        "RF-TAR-QUADRO-003"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-003:C01",
+        "RF-TAR-QUADRO-003:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Filtro ligado, com indicação",
+      "roteiro": "quadro-tarefas-filtrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-filtro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "filtro",
+      "rfs": [
+        "RF-TAR-QUADRO-003"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Filtro",
+      "roteiro": "quadro-tarefas-filtro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-hoje-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "hoje",
+      "rfs": [
+        "RF-TAR-QUADRO-001",
+        "RF-TAR-ROTINA-002",
+        "RF-TAR-CHORE-002",
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C01",
+        "RF-TAR-QUADRO-001:C02",
+        "RF-TAR-ROTINA-002:C01",
+        "RF-TAR-ROTINA-002:C03",
+        "RF-TAR-CHORE-002:C01",
+        "RF-TAR-CHORE-002:C03",
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Hoje: livres e um grupo por membro, com a pendência primeiro",
+      "roteiro": "quadro-tarefas-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-hoje-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "hoje",
+      "rfs": [
+        "RF-TAR-QUADRO-001",
+        "RF-TAR-ROTINA-002",
+        "RF-TAR-CHORE-002",
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C01",
+        "RF-TAR-QUADRO-001:C02",
+        "RF-TAR-ROTINA-002:C01",
+        "RF-TAR-ROTINA-002:C03",
+        "RF-TAR-CHORE-002:C01",
+        "RF-TAR-CHORE-002:C03",
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Hoje: livres e um grupo por membro, com a pendência primeiro",
+      "roteiro": "quadro-tarefas-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-hoje-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "hoje",
+      "rfs": [
+        "RF-TAR-QUADRO-001",
+        "RF-TAR-ROTINA-002",
+        "RF-TAR-CHORE-002",
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C01",
+        "RF-TAR-QUADRO-001:C02",
+        "RF-TAR-ROTINA-002:C01",
+        "RF-TAR-ROTINA-002:C03",
+        "RF-TAR-CHORE-002:C01",
+        "RF-TAR-CHORE-002:C03",
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Hoje: livres e um grupo por membro, com a pendência primeiro",
+      "roteiro": "quadro-tarefas-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-hoje-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "hoje",
+      "rfs": [
+        "RF-TAR-QUADRO-001",
+        "RF-TAR-ROTINA-002",
+        "RF-TAR-CHORE-002",
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C01",
+        "RF-TAR-QUADRO-001:C02",
+        "RF-TAR-ROTINA-002:C01",
+        "RF-TAR-ROTINA-002:C03",
+        "RF-TAR-CHORE-002:C01",
+        "RF-TAR-CHORE-002:C03",
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Hoje: livres e um grupo por membro, com a pendência primeiro",
+      "roteiro": "quadro-tarefas-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-ja-pega-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "jaPega",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alguém pegou antes",
+      "roteiro": "quadro-tarefas-ja-pega",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-livre-feita-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "livreFeita",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Livre marcada: conta para quem fez, e dá para trocar",
+      "roteiro": "quadro-tarefas-livre-feita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-marcada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "marcada",
+      "rfs": [
+        "RF-TAR-QUADRO-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Marcar com um toque: “Treinar”",
+      "roteiro": "quadro-tarefas-marcada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-marcar-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "marcarSemConexao",
+      "rfs": [
+        "RF-TAR-QUADRO-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-005:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Marcar sem conexão: nada muda",
+      "roteiro": "quadro-tarefas-marcar-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "membro",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Só o grupo de um membro",
+      "roteiro": "quadro-tarefas-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-menu-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "menu",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mais opções: estrelas, recompensas, caixa e lembretes",
+      "roteiro": "quadro-tarefas-menu",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-nao-existe-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "naoExiste",
+      "rfs": [
+        "RF-TAR-LEMBRETE-004"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O lembrete era de uma tarefa que não existe mais",
+      "roteiro": "quadro-tarefas-nao-existe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-novo-ciclo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "novoCiclo",
+      "rfs": [
+        "RF-TAR-CHORE-003"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sexta-feira: o novo ciclo de “Levar o lixo” encerrou o de terça",
+      "roteiro": "quadro-tarefas-novo-ciclo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-ontem-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "ontem",
+      "rfs": [
+        "RF-TAR-QUADRO-002",
+        "RF-TAR-QUADRO-005",
+        "RF-TAR-ROTINA-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C02",
+        "RF-TAR-QUADRO-005:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Dia passado: o que foi feito, sem cobrança",
+      "roteiro": "quadro-tarefas-ontem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-parte-escondida-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "parteEscondida",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Manhã escondida no grupo da Marina",
+      "roteiro": "quadro-tarefas-parte-escondida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-pedido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "pedido",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aviso discreto de um pedido de recompensa",
+      "roteiro": "quadro-tarefas-pedido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-pega-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "pega",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "“Pegar para mim”: a livre passa para o grupo",
+      "roteiro": "quadro-tarefas-pega",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-pulada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "pulada",
+      "rfs": [
+        "RF-TAR-QUADRO-006"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pulada desta vez, com desfazer",
+      "roteiro": "quadro-tarefas-pulada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-quem-fez-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "quemFez",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar quem fez a tarefa livre",
+      "roteiro": "quadro-tarefas-quem-fez",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: último quadro carregado",
+      "roteiro": "quadro-tarefas-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-sem-movimento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "semMovimento",
+      "rfs": [
+        "RF-TAR-QUADRO-010"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-010:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tudo feito hoje, com movimento reduzido",
+      "roteiro": "quadro-tarefas-sem-movimento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-semana-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-QUADRO-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "quadro-tarefas-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-semana-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-QUADRO-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "quadro-tarefas-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-semana-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-QUADRO-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "quadro-tarefas-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-semana-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-QUADRO-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "quadro-tarefas-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-vazio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família sem tarefas",
+      "roteiro": "quadro-tarefas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-vazio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Família sem tarefas",
+      "roteiro": "quadro-tarefas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-vazio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Família sem tarefas",
+      "roteiro": "quadro-tarefas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-quadro-tarefas-vazio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "QuadroTarefas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Família sem tarefas",
+      "roteiro": "quadro-tarefas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:34:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-aceito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "aceito",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedido aceito",
+      "roteiro": "recompensas-aceito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-acoes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Opções da recompensa",
+      "roteiro": "recompensas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-aguardando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "aguardando",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "“Aguardando um adulto”, com as estrelas reservadas",
+      "roteiro": "recompensas-aguardando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Theo escolhe uma recompensa",
+      "roteiro": "recompensas-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-excluir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-ESTRELA-004"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir recompensa",
+      "roteiro": "recompensas-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C01",
+        "RF-TAR-ESTRELA-005:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Recompensas para a Lia, com o que falta",
+      "roteiro": "recompensas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C01",
+        "RF-TAR-ESTRELA-005:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Recompensas para a Lia, com o que falta",
+      "roteiro": "recompensas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-nao-aceito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "naoAceito",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O pedido do Theo não foi aceito",
+      "roteiro": "recompensas-nao-aceito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-nova-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "nova",
+      "rfs": [
+        "RF-TAR-ESTRELA-004"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nova recompensa",
+      "roteiro": "recompensas-nova",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-nova-erros-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "novaErros",
+      "rfs": [
+        "RF-TAR-ESTRELA-004"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Título e custo faltando",
+      "roteiro": "recompensas-nova-erros",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:35:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-pedidos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "pedidos",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedido do Theo para aceitar ou recusar",
+      "roteiro": "recompensas-pedidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-pedir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "pedir",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Theo confirma o pedido",
+      "roteiro": "recompensas-pedir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-recusado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "recusado",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedido recusado: as estrelas voltam",
+      "roteiro": "recompensas-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-resgatada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "resgatada",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Resgate feito, com o saldo novo",
+      "roteiro": "recompensas-resgatada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-resgatar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "resgatar",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmar o resgate",
+      "roteiro": "recompensas-resgatar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-saldo-mudou-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "saldoMudou",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O saldo mudou em outro aparelho",
+      "roteiro": "recompensas-saldo-mudou",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recompensas-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Recompensas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nenhuma recompensa ainda",
+      "roteiro": "recompensas-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
+      "sha": "a7b033e9d4",
+      "capturado_em": "2026-12-31T19:36:09",
+      "origem": "playwright"
+    }
+  ]
+}

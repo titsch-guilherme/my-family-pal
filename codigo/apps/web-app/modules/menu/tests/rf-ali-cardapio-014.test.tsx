@@ -2,7 +2,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { amountField, dishName, ofEach, pickPerson, typeIn } from './adjust-steps.ts';
-import { click, renderMenu, words } from './harness.tsx';
+import { click, pickInSearch, renderMenu, words } from './harness.tsx';
 import { forgetUnits, useUnits } from './units.ts';
 
 const SATURDAY = '2026-12-12';
@@ -77,8 +77,8 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
   it('[RN-ALI-CARDAPIO-018] trocar a receita tira as barras dos ingredientes da receita de antes', async () => {
     await renderMenu(lunch, { persona: 'flexible' });
     await rice();
-    await click('Trocar a receita');
-    fireEvent.click(await within(await screen.findByRole('dialog', { name: 'Escolher a receita' })).findByRole('button', { name: /^Salada de grão-de-bico/ }));
+    await click('Trocar');
+    await pickInSearch('Salada de grão-de-bico');
     await waitFor(() => expect(dishName()).toBe('Salada de grão-de-bico'));
     expect(screen.queryByRole('textbox', { name: /^Arroz/ })).toBeNull();
     expect(screen.getAllByRole('slider')).toHaveLength(1);

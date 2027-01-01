@@ -282,7 +282,7 @@ Atualização (revisão geral, 2026-12-13): o módulo 01 já tem "Sair da famíl
 | Item | Origem |
 |---|---|
 | Exportação dos dados do titular (não há contrato nem código) | RNF-PRIV-005, RNF-CQRS-PRIV-001 |
-| Exclusão de conta propagada ao `servico-alimentacao` e ao `servico-saude` | RNF-PRIV-006, RNF-SEG-017, RNF-CQRS-PRIV-001 |
+| Exclusão de conta e de família propagada ao `servico-alimentacao`, ao `servico-saude` e ao `servico-tarefas-e-calendario` | RNF-PRIV-006, RNF-SEG-017, RNF-CQRS-PRIV-001 |
 | Privacy manifest e rótulos de privacidade do iOS | RNF-IOS-PRIV-001 |
 | Checklist COPPA e leis estaduais dos EUA | RNF-PRIV-016 |
 | Plano de resposta a incidentes e encarregado (DPO) | RNF-PRIV-010, RNF-PRIV-012 |

@@ -28,6 +28,8 @@ export interface WorkerOptions {
 export interface Worker {
   readonly log: WorkerLogger;
   readonly metrics: Metrics;
+  /** Same numbers of every service under one name, for an alarm of the whole environment (ADR-0073). */
+  readonly totals: Metrics;
   readonly pseudonymize: (value: string) => string;
 }
 
@@ -43,11 +45,13 @@ export const createWorker = (options: WorkerOptions): Worker => {
     stream: options.stream,
   }) as Record<string, unknown> & { stream?: { write(line: string): void } };
   const log = stream ? pino(loggerOptions, stream) : pino(loggerOptions);
+  const toStream = options.stream ? { stream: options.stream } : {};
   return {
     log,
+    totals: createMetrics({ namespace: 'MyFamilyPal', service: 'all', env: options.env, ...toStream }),
     metrics:
       options.metrics ??
-      createMetrics({ service: options.metricsService ?? options.service, env: options.env, ...(options.stream ? { stream: options.stream } : {}) }),
+      createMetrics({ service: options.metricsService ?? options.service, env: options.env, ...toStream }),
     pseudonymize: createPseudonymizer(options.pseudonymSecret ?? 'local-dev-secret'),
   };
 };
@@ -83,7 +87,8 @@ export interface EventConsumerOptions {
 /**
  * SQS consumer of CloudEvents. Per message: continues the producer's trace (linked span), logs one line with the
  * outcome (no payload, no exception message: they may carry user data), publishes `ProjectionLagSeconds` (event time to
- * processed) and, on failure, `ProjectionFailed` and the message in `batchItemFailures` (retries, then the DLQ).
+ * processed) and, on failure, `ProjectionFailed` and the message in `batchItemFailures` (retries, then the DLQ). The
+ * function itself succeeds then, and `AWS/Lambda Errors` does not see it: `EventFailed` counts it for the environment.
  */
 export const createEventConsumer =
   <TOutcome extends string | void>(options: EventConsumerOptions, handle: (event: CloudEvent, scope: EventScope) => Promise<TOutcome>) =>
@@ -118,6 +123,7 @@ export const createEventConsumer =
       } catch (error) {
         log.error({ outcome: 'error', error_code: error instanceof Error ? error.name : 'unknown' }, 'event failed');
         worker.metrics.count('ProjectionFailed', { projection });
+        worker.totals.count('EventFailed');
         failures.push({ itemIdentifier: record.messageId });
       }
     }

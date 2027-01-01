@@ -89,7 +89,8 @@ export function destinationOf(path: string, destinations: readonly Destination[]
 
 /** Section of a destination that contains the path. */
 export function sectionOf(destination: Destination, path: string): DestinationSection | null {
-  const first = firstSegment(path);
+  // The search of foods for a meal of the menu lives in the foods module, but the person is still in Cardápio (RF-ALI-CARDAPIO-021).
+  const first = /^\/*foods\/for-menu(?:[/?#]|$)/.test(path) ? 'menu' : firstSegment(path);
   return destination.sections.find((s) => firstSegment(s.to) === first) ?? null;
 }
 

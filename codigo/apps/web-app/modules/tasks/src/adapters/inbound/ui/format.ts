@@ -83,6 +83,16 @@ const weekdaysShort = (days: ReadonlyArray<Weekday>): string => {
   return weekdaysText(days);
 };
 
+/** "terças e quintas-feiras", "Tuesdays and Thursdays". */
+export const weekdaysPlural = (days: ReadonlyArray<Weekday>): string => {
+  const names = WEEK.filter((d) => days.includes(d)).map((d) => formatDay(addDays('2026-12-07', WEEK.indexOf(d)), { weekday: 'long' }));
+  const last = names.findLastIndex((n) => n.endsWith('-feira'));
+  return listText(names.map((n, i) => (n.endsWith('-feira') ? `${n.replace('-feira', '')}s${i === last ? '-feiras' : ''}` : `${n}s`)));
+};
+
+/** "Dezembro de 2026", of a `YYYY-MM`. */
+export const monthTitle = (month: string): string => capital(formatDay(`${month}-01`, { month: 'long', year: 'numeric' }));
+
 const isWeekend = (days: ReadonlyArray<Weekday>) => days.every((d) => d === 'SA' || d === 'SU');
 
 /** "todo dia", "toda terça e sexta-feira", "a cada 3 dias". */

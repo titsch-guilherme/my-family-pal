@@ -38,7 +38,7 @@ describe('RF-TAR-QUADRO-006 Pular uma vez', () => {
     await renderTasks();
     const sheet = await openTask(await group('Guilherme'), 'Levar o carro à revisão');
     expect(within(sheet).getByText('Tarefa doméstica · Guilherme · pendente desde seg., 7 de dez.')).toBeTruthy();
-    expect(options(sheet)).toEqual(['Marcar como feita', 'Mudar a data', 'Passar para outra pessoa', 'Editar', 'Guardar na caixa de tarefas', 'Excluir']);
+    expect(options(sheet)).toEqual(['Marcar como feita', 'Mudar a data', 'Passar para outra pessoa', 'Abrir cronômetro', 'Editar', 'Guardar na caixa de tarefas', 'Excluir']);
     expect(within(sheet).getByText('Conta no dia de hoje')).toBeTruthy();
   });
 
@@ -47,6 +47,6 @@ describe('RF-TAR-QUADRO-006 Pular uma vez', () => {
     const sheet = await openTask(await group('Guilherme'), 'Café');
     expect(within(sheet).getByText(/^Feita por Guilherme/).textContent).toMatch(/^Feita por GuilhermeMarcada por Marina, hoje às 7h12$/);
     expect(await within(sheet).findByText('Rotina · Guilherme · todo dia, de manhã')).toBeTruthy();
-    expect(options(sheet)).toEqual(['Desmarcar', 'Editar', 'Excluir']);
+    expect(options(sheet)).toEqual(['Desmarcar', 'Histórico', 'Editar', 'Excluir']);
   });
 });

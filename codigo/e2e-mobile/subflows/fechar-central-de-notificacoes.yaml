@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: fechar a central de notificações do Android, se ela ficou aberta
+---
+# Um fluxo que falha com a central aberta a deixa sobre o app, e o fluxo seguinte não acha nem a tela de entrada.
+# "Gerenciar" (pelo id, sem depender do idioma) só existe com a central aberta. O primeiro Back pode só recolher uma
+# notificação expandida.
+- repeat:
+    times: 3
+    while:
+      visible:
+        id: "com.android.systemui:id/manage_text"
+    commands:
+      - pressKey: Back
