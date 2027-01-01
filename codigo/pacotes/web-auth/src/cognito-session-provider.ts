@@ -472,6 +472,29 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       return renewed && !withheld && sameAccount(accountOfSession(session), accountOfSession(renewed)) ? token : null;
     },
 
+    async checkSession() {
+      if (!handlerUrl || renewInMemory || store.getSnapshot().status !== 'authenticated') return;
+      const ask = async (): Promise<string | null> => {
+        try {
+          const tokens = await callHandler('refresh');
+          // Signed out or blocked here while the answer was on its way.
+          if (store.getSnapshot().status !== 'authenticated') return null;
+          if (tokens) return applyTokens(tokens, store.getSnapshot().session).accessToken;
+          store.set(null);
+        } catch (error) {
+          if (isBlockedError(error)) endBlocked();
+          else return store.getSnapshot().session?.accessToken ?? null;
+        }
+        return null;
+      };
+      // A refresh already on its way may have been answered before the other tab signed out.
+      await refreshing;
+      refreshing ??= ask().finally(() => {
+        refreshing = null;
+      });
+      await refreshing;
+    },
+
     withholdTokens() {
       withheld = true;
     },
