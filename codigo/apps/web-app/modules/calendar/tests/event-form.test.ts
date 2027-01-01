@@ -88,6 +88,20 @@ describe('form of an event', () => {
     expect(changesRepetition(before, tenth)).toBe(true);
     expect(withDate(tenth, '2027-02-20', true)).not.toHaveProperty('monthDay');
     expect(changesRepetition(before, { ...before, interval: 2 })).toBe(true);
+    // One moved only that time goes back to its day: the repetition is still the same.
+    const early = { ...tenth, startDate: '2027-02-09' };
+    expect(changesRepetition(early, { ...early, ...withDate(early, '2027-02-10', true) })).toBe(false);
+    // Another date and, after it, the 1st: the repetition that was chosen is sent.
+    const first = { ...before, ...withDate(before, '2027-02-10', true), monthDay: 1 };
+    expect(changesOf(before, first, ZONE)).toMatchObject({ recurrence: { monthDay: 1 } });
+  });
+
+  it('the end of a monthly one comes after its first time, which can be in a later month', () => {
+    const monday = form({ repeats: true, unit: 'month', startDate: '2026-12-22', endDate: '2026-12-22', monthWeek: { week: 'first', weekday: 'MO' } });
+    expect(validate({ ...monday, until: '2026-12-30' })).toEqual(['until']);
+    expect(validate({ ...monday, until: '2027-01-04' })).toEqual([]);
+    expect(validate({ ...monday, interval: 2, until: '2027-01-04' })).toEqual(['until']);
+    expect(validate({ ...monday, interval: 2, until: '2027-02-01' })).toEqual([]);
   });
 });
 

@@ -72,6 +72,12 @@ describe('RF-TAR-QUADRO-007 only what changed is sent', () => {
     expect(changesRepetition(lastTuesday, moved)).toBe(false);
     expect(changesOf(lastTuesday, moved, 'thisAndFollowing', 'UTC')).toEqual({ date: '2027-02-10', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, week: 'second', weekday: 'WE' } });
     expect(changesRepetition(lastTuesday, { ...lastTuesday, monthBy: 'day' })).toBe(true);
+    // One moved only that time goes back to its day: the repetition is still the same.
+    const early = { ...lastTuesday, date: '2027-02-22' };
+    expect(changesRepetition(early, { ...early, ...withDate(early, '2027-02-23', true) })).toBe(false);
+    // Another date and another day of the month, chosen after it: a new repetition, whatever it is.
+    expect(changesRepetition(lastTuesday, { ...moved, monthWeek: { week: 'first', weekday: 'SU' } })).toBe(true);
+    expect(changesRepetition(before, { ...before, ...withDate(before, '2027-02-25', true), monthDay: 1 })).toBe(true);
   });
   it('a task that does not repeat keeps the hour of the clock across daylight saving time', () => {
     vi.stubEnv('TZ', 'America/New_York');

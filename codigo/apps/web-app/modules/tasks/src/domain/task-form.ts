@@ -288,8 +288,9 @@ export const changesRepetition = (before: TaskForm, after: TaskForm): boolean =>
   const turns = (form: TaskForm) => (assignmentOf(form).kind === 'rotation' ? comparable(form) : null);
   // Moving only this one of a monthly task to another day is not a new repetition.
   const moved = before.date !== after.date;
-  const rule = (form: TaskForm) => [recurrenceOf(moved && monthFollows(form) ? { ...form, monthDay: 1, monthWeek: { week: 'first', weekday: 'SU' } } : form), form.monthBy];
-  return !same(rule(before), rule(after)) || !same(turns(before), turns(after));
+  const rule = (form: TaskForm) => (moved && form.repeats && !form.afterDone && form.unit === 'month' && monthFollows(form) ? [form.interval, form.until, form.monthBy] : recurrenceOf(form));
+  const sameRule = same(recurrenceOf(before), recurrenceOf(after)) || same(rule(before), rule(after));
+  return !sameRule || !same(turns(before), turns(after));
 };
 
 /** Another date for one occurrence, at the hour the clock already showed. */
