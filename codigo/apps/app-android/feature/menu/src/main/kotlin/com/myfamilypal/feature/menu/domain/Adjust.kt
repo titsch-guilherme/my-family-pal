@@ -87,7 +87,7 @@ private fun cents(value: Double) = Math.round(value * 100) / 100.0
 
 /** 5 g or 5 mL, or a quarter of any other measure (RN-ALI-CARDAPIO-026 c). */
 private val MenuItem.step get() = if (serving?.measureId in listOf("gram", "milliliter")) 5.0 else 0.25
-private fun MenuItem.measurable(quantity: Double) = maxOf(step, Math.round(quantity / step) * step)
+private fun MenuItem.measurable(quantity: Double) = (Math.round(quantity / step) * step).coerceIn(step, MenuRules.ITEM_QUANTITY_MAX)
 
 /** What [servings] of the plate give of an item: one is what was picked, as it was picked. */
 fun MenuItem.quantityAt(servings: Double) = if (servings == 1.0) quantity else measurable(quantity * servings)
@@ -217,7 +217,7 @@ object Adjust {
     }
 
     /** 0 to 3 times the picked quantity; the mark is what one serving of the plate has (RN-ALI-CARDAPIO-026 e). */
-    fun itemBar(item: MenuItem): BarScale = BarScale(0.0, ceil(item.quantity * 3 / item.step - 1e-6) * item.step, item.step, item.quantity)
+    fun itemBar(item: MenuItem): BarScale = BarScale(0.0, minOf(ceil(item.quantity * 3 / item.step - 1e-6) * item.step, MenuRules.ITEM_QUANTITY_MAX), item.step, item.quantity)
 
     /** 0 to 3 times the recipe, by 5 g or mL, or by a quarter of the food's own measure. The mark follows the serving. */
     fun ingredientBar(ingredient: FlexibleIngredient, servings: Double): BarScale {

@@ -39,6 +39,7 @@ import com.myfamilypal.feature.menu.domain.RecipeInfo
 import com.myfamilypal.feature.menu.domain.ServingChange
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.Unavailable
+import com.myfamilypal.feature.menu.domain.quantityAt
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import com.myfamilypal.feature.menu.fake.FAKE_PLATE
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
@@ -387,6 +388,8 @@ class RfAliCardapio021Test : MenuScreenTest() {
         s.whileWorking({ click("Voltar ao calculado") }) { type(BEANS, "3") }
         // The fake works out one serving of the plate.
         assertEquals(listOf("150", "3"), listOf(RICE, BEANS).map(::field))
+        s.click("Salvar")
+        assertEquals(listOf(150.0, 3.0), s.saved().items.take(2).map { i -> i.members.first { it.memberId == "guilherme" }.quantity })
     }
 
     /** The rice, saved as 50 g, after "Voltar ao calculado" with the plate going through [servings] before the answer. */
@@ -429,6 +432,13 @@ class RfAliCardapio021Test : MenuScreenTest() {
         assertEquals(Portion(2.0, mapOf("rice" to 160.0)), Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 2.0), setOf("curry")))
         // None of the only dish is not a serving: what the service gave stays.
         assertNull(Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 0.0), setOf("curry")))
+    }
+
+    @Test
+    fun `(RN-ALI-CARDAPIO-026) a barra do item e a porção do prato também param em 9999 (DIV-2678)`() {
+        val rice = MenuWorld().withSeveral().meal(FAKE_MENU_TODAY, Meal.Lunch)!!.items.first().copy(quantity = 4_000.0)
+        assertEquals(9_999.0, Adjust.itemBar(rice).max)
+        assertEquals(listOf(8_000.0, 9_999.0), listOf(2.0, 3.0).map(rice::quantityAt))
     }
 
     @Test

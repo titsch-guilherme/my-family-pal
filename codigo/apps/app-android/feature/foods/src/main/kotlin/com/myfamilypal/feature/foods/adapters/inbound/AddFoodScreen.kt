@@ -13,7 +13,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -35,6 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -112,12 +114,26 @@ private fun AddFoodContentOf(viewModel: AddFoodViewModel) {
     val detailFood by viewModel.detailFood.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
-    LaunchedEffect(Unit) { viewModel.shown() }
-    // Turning the device draws it again, and is not leaving.
-    val activity = LocalContext.current.activity()
-    DisposableEffect(Unit) { onDispose { if (activity?.isChangingConfigurations != true) viewModel.leftScreen() } }
+    LeavingScreen(viewModel)
     ShowNotice(viewModel::takeNotice, snackbar)
     AddFoodScreen(state, busy, error, detailFood, snackbar, viewModel)
+}
+
+/**
+ * Tells [viewModel] when the person goes to another screen of the app: as the change starts, and not when this one is gone, at
+ * the end of its animation, or an answer in between would speak on a screen that is going away. Turning the device, or leaving
+ * the app, pauses the activity as well, and is not leaving.
+ */
+@Composable
+private fun LeavingScreen(viewModel: AddFoodViewModel) {
+    val activity = LocalContext.current.activity()
+    LaunchedEffect(Unit) { viewModel.shown() }
+    LifecycleResumeEffect(viewModel) {
+        viewModel.inFront()
+        onPauseOrDispose {
+            if ((activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != false) viewModel.leftScreen()
+        }
+    }
 }
 
 @Composable
@@ -294,8 +310,9 @@ internal fun AddFoodScreen(
             danger = false,
             onConfirm = {
                 discardOpen = false
-                // Discarding takes back a "Registrar" still reading.
+                // Discarding takes back a "Registrar" still reading, and its question if it came meanwhile.
                 vm.giveUp()
+                vm.cancelChosen()
                 navigator.back()
             },
             onDismiss = { discardOpen = false },

@@ -651,6 +651,11 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         r.waiting?.cancel()
     }
 
+    /** The screen is the open one, also after a gesture to leave it that was given up. */
+    fun inFront() {
+        onScreen = true
+    }
+
     /** Another screen of the app is open now, over this one or in its place. */
     fun leftScreen() {
         onScreen = false

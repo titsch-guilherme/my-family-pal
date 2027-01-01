@@ -280,6 +280,18 @@ class RfAliDiario021Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-021) C04 a pergunta que chega com Descartar aberto vai embora com ele`() {
+        val reads = waiting()
+        s.tap("Escolher Iogurte natural integral")
+        s.click("Registrar 1 item")
+        s.tap("Voltar")
+        reads.arrive()
+        s.click("Descartar")
+        assertEquals(1, s.world.navigator.backs)
+        s.absent("registrar mesmo assim?", substring = true)
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-021) C01 Descartar fala só do que não está a caminho`() {
         s.world
         free()
