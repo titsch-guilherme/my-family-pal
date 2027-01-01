@@ -2219,15 +2219,25 @@ public final class SessionModel {
             let back = s.exercises[i - 1].exercise
             if !out.contains(back.id) { list = [back] + list.filter { $0.id != back.id } }
         }
+        clearSearch()
         sheet = .swap(list)
         sheetExerciseId = ex.id
     }
 
     /// "Adicionar exercício depois deste" (RF-SAU-EXECUCAO-005): folha com a busca.
     public func openAdd() {
-        query = ""; found = []; searched = nil
+        clearSearch()
         sheet = .add
     }
+
+    /// "Buscar outro exercício": the search in the place of the suggestions.
+    public func searchForSwap() {
+        clearSearch()
+        swapSearching = true
+    }
+
+    /// A search starts with nothing of the one before: what "Adicionar exercício" found includes what is already in the session.
+    private func clearSearch() { query = ""; found = []; searched = nil }
 
     /// Busca da biblioteca pelo nome (sem nada digitado, nenhum resultado).
     public func search() async {

@@ -806,7 +806,7 @@ public struct SessionView: View {
                     Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
                         .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
                     exerciseList(Array(list.prefix(3))) { x in Task { await model.swap(to: x) } }
-                    MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) { model.query = ""; model.swapSearching = true }
+                    MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) { model.searchForSwap() }
                 }
             }
             .padding(.top, MfpSpace.s2)
@@ -895,8 +895,6 @@ public struct SessionView: View {
                        placeholder: T.exercisesSearchPlaceholder)
     }
 
-    /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
-    /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
     /// What the search of the sheet found or, without anything, only the words, with no "Criar exercício da família":
     /// creating here would take the person out of the workout (RN-SAU-EXECUCAO-006).
     @ViewBuilder private func foundList(pick: @escaping (Exercise) -> Void) -> some View {
@@ -908,6 +906,8 @@ public struct SessionView: View {
         }
     }
 
+    /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
+    /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
         // The box is of the visible area, closed at the bottom while the rows roll inside it. Over 20 rows never fit a sheet.
         if list.count > 20 {

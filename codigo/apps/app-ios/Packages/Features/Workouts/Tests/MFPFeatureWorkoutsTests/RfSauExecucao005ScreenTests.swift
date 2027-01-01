@@ -40,6 +40,25 @@ import ViewInspector
         #expect(!(try texts(view)).contains(T.exercisesEmptyTitle))
     }
 
+    @Test("[RF-SAU-EXECUCAO-005] C02 \"Buscar outro exercício\" começa vazia, sem o que \"Adicionar exercício\" achou")
+    func swapSearchStartsEmpty() async throws {
+        let (_, m, view) = try await open(swap: false)
+        let already = try #require(m.session?.exercises.last?.exercise)
+        m.query = already.name(Fmt.language)
+        await m.search()
+        #expect(m.found.contains { $0.id == already.id })
+        m.sheet = nil
+        await m.openSwap()
+        #expect(m.query.isEmpty && m.found.isEmpty)
+        // Typed while the suggestions are on screen or not, the search itself opens with nothing either.
+        m.query = already.name(Fmt.language)
+        await m.search()
+        try view.inspect().find(ViewType.Button.self, where: { b in
+            b.findAll(ViewType.Text.self).contains { (try? $0.string()) == T.workoutsSearchOther }
+        }).tap()
+        #expect(m.swapSearching && m.query.isEmpty && m.found.isEmpty && !m.nothingFound)
+    }
+
     @Test("[RF-SAU-EXECUCAO-005] C14 uma busca que falhou não diz que o exercício não existe", arguments: [true, false])
     func failedSearchOnScreen(swap: Bool) async throws {
         let (w, m, view) = try await open(swap: swap)
