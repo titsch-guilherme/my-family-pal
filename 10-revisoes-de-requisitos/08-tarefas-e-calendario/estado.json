@@ -822,14 +822,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cdead03f2de5f7a5"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9747124cdc26b6a4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r09",
+      "rodada": "2027-01-01-r10",
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cdead03f2de5f7a5"
+      "hash": "9747124cdc26b6a4"
     },
     "RF:RF-TAR-CALENDARIO-001": {
       "tipo": "RF",
@@ -1547,14 +1555,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ada7e6618eecdf4c"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "282346f31b15960e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ada7e6618eecdf4c"
+      "hash": "282346f31b15960e"
     },
     "RF:RF-TAR-QUADRO-008": {
       "tipo": "RF",
@@ -1568,14 +1584,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "53c1e69060c85122"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "23b6d94332f53547"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "53c1e69060c85122"
+      "hash": "23b6d94332f53547"
     },
     "RF:RF-TAR-QUADRO-009": {
       "tipo": "RF",
@@ -1639,14 +1663,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8b0771d04c5463aa"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e75d2b6f3d1252dc"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r08",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8b0771d04c5463aa"
+      "hash": "e75d2b6f3d1252dc"
     },
     "RF:RF-TAR-ROTINA-001": {
       "tipo": "RF",
@@ -2737,14 +2769,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0a25049f2299bffb"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d0fdf00cdbe107ec"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0a25049f2299bffb"
+      "hash": "d0fdf00cdbe107ec"
     },
     "CT:RF-TAR-QUADRO-008": {
       "tipo": "CT",
@@ -2758,14 +2798,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "224d8c3d24fc38ff"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f3b0fec7b09448be"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r03",
-      "data": "2026-12-24",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "224d8c3d24fc38ff"
+      "hash": "f3b0fec7b09448be"
     },
     "CT:RF-TAR-QUADRO-009": {
       "tipo": "CT",
@@ -4299,6 +4347,111 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "47332998fb3cdd20"
+    },
+    "PQ:TAR-P-33": {
+      "tipo": "PQ",
+      "id": "TAR-P-33",
+      "titulo": "Quando alguém liga uma agenda do Google, com que detalhe ela começa? Hoje começa em \"Tudo\", e a família vê os títulos até a pessoa mudar",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3b8dbb1a25de5fe5"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1264"
+          ],
+          "hash": "e6710db501e60384",
+          "hash_anterior": "3b8dbb1a25de5fe5",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1264"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e6710db501e60384"
+    },
+    "PQ:TAR-P-34": {
+      "tipo": "PQ",
+      "id": "TAR-P-34",
+      "titulo": "No web, onde o fim do cronômetro avisa? Hoje só avisa dentro de Tarefas; quem está em Alimentação não vê",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8d865bc5a4869596"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1264"
+          ],
+          "hash": "457f846b3644e97d",
+          "hash_anterior": "8d865bc5a4869596",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1264"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "457f846b3644e97d"
+    },
+    "PQ:TAR-P-35": {
+      "tipo": "PQ",
+      "id": "TAR-P-35",
+      "titulo": "Estes textos novos, em português e em inglês, podem ficar assim?",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0660490a6c701dc1"
+        },
+        {
+          "rodada": "2027-01-01-r10",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: registrar a decisão já dada não reabre o item",
+          "divergencias": [
+            "DIV-1264"
+          ],
+          "hash": "90838d9b267de0cd",
+          "hash_anterior": "0660490a6c701dc1",
+          "feedback": "correção mecânica (DEC-054: registrar a decisão já dada não reabre o item); DIV-1264"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r10",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "90838d9b267de0cd"
     }
   },
   "rodadas": [
@@ -4414,6 +4567,20 @@
       "propagado": {
         "em": "2027-01-01T01:00:10",
         "confirmado_por": "Guilherme, chat do projeto, 2027-01-01 00:57 UTC: \"R9 aprovado\""
+      }
+    },
+    {
+      "rodada": "2027-01-01-r10",
+      "gerada_em": "2027-01-01T01:40:00",
+      "itens": 200,
+      "registrada_em": "2027-01-01T03:16:47",
+      "revisor": "Guilherme",
+      "aprovados": 9,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T03:16:47",
+        "confirmado_por": "Guilherme, chat do projeto, 2027-01-01 03:16 UTC: \"R10 aprovado\""
       }
     }
   ],

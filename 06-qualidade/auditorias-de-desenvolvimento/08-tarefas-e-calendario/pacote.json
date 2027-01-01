@@ -722,7 +722,13 @@
     "TEXTO:planner.weekendLast": "81709f22288675d0",
     "TEXTO:planner.weekendSecond": "3407183113baa386",
     "TEXTO:planner.weekendSecondToLast": "08d804cf8ce70a9d",
-    "TEXTO:planner.weekendThird": "7738e41ca23962b6"
+    "TEXTO:planner.weekendThird": "7738e41ca23962b6",
+    "TEXTO:eventForm.tooLong": "a8569fdd1b708341",
+    "TEXTO:eventForm.tooManyChanges": "ed0da5af6003fefb",
+    "TEXTO:reminders.askBodyOpen": "cb4f487e519b92c9",
+    "TEXTO:taskForm.alreadyMarked": "bd9b97c95af7a0a1",
+    "TEXTO:taskForm.remindHintOpen": "a60d0841fcb3099d",
+    "TEXTO:taskForm.tooManyChanges": "9ace46a226e99e0c"
   },
   "mudancas": [
     {
@@ -2560,6 +2566,60 @@
       "sha": "9aad1af3a0",
       "de": "",
       "para": "7738e41ca23962b6"
+    },
+    {
+      "item": "TEXTO:eventForm.tooLong",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:25",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "a8569fdd1b708341"
+    },
+    {
+      "item": "TEXTO:eventForm.tooManyChanges",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:26",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "ed0da5af6003fefb"
+    },
+    {
+      "item": "TEXTO:reminders.askBodyOpen",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:28",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "cb4f487e519b92c9"
+    },
+    {
+      "item": "TEXTO:taskForm.alreadyMarked",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:29",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "bd9b97c95af7a0a1"
+    },
+    {
+      "item": "TEXTO:taskForm.remindHintOpen",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:31",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "a60d0841fcb3099d"
+    },
+    {
+      "item": "TEXTO:taskForm.tooManyChanges",
+      "classe": "mecanica",
+      "ref": "DIV-1264",
+      "em": "2027-01-01T03:33:32",
+      "sha": "40f7b5be5f",
+      "de": "",
+      "para": "9ace46a226e99e0c"
     },
     {
       "item": "TEXTO:common.close",

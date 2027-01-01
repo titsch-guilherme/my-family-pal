@@ -7,8 +7,8 @@ rf: RF-TAR-MODELO-002
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 0871547824e09b68
-atualizado: 2026-12-24
+base: 32264ba3cf6a3a7a
+atualizado: 2027-01-01
 ---
 
 # RF-TAR-MODELO-002 · servico-tarefas-e-calendario — Criar uma tarefa a partir da caixa
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-TAR-MODELO-001` | A **caixa de tarefas** é da família. Um modelo guarda tipo, título, ícone, descrição, repetição e partes do dia ou hora. Não guarda data nem membros. |
+| `RN-TAR-MODELO-001` | A **caixa de tarefas** é da família. Um modelo guarda tipo, título, ícone, descrição, repetição e partes do dia ou hora. Não guarda data nem membros, nem a data em que a repetição termina: quem cria a tarefa escolhe o fim, e o serviço recusa um modelo que o traga (decidido em 2026-12-31, TAR-P-26). Numa repetição por mês, guarda e mostra o jeito escolhido (`RN-TAR-CHORE-016`): a semana e o dia da semana, ou o número do dia. |
 | `RN-TAR-MODELO-003` | Modelo e tarefa são independentes: mudar ou excluir um não muda o outro. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/regras-de-negocio/README.md).
@@ -83,11 +83,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-TAR-MODELO-002` | `cdd7cc2024edd3a2` |
 | Cenário | `Caixa vazia` | `7bd418874640fc74` |
 | Cenário | `Usar um modelo` | `0173217a444b013b` |
-| RN | `RN-TAR-MODELO-001` | `097be5b9d80edc86` |
+| RN | `RN-TAR-MODELO-001` | `ec36848cc2cfac5f` |
 | RN | `RN-TAR-MODELO-003` | `022d1e46c2ca798a` |
-| Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `fe64695f38cfbdfe` |
+| Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `efc1be83671188cd` |
 | Contrato | `codigo/contratos/planner/commands/CreateRoutine.v1.json` | `34046f14258c223a` |
-| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `9ff583dbcf6cc878` |
+| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `c6b6cf5bdbcf0b14` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +103,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` (96a05ca7→9ff583db) |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/planner/commands/CreateChore.v1.json` (fe64695f→efc1be83); Contrato `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` (9ff583db→c6b6cf5b); RN `RN-TAR-MODELO-001` (097be5b9→ec36848c) |
+| 2027-01-01 | status a atualizar → em implementação |  |

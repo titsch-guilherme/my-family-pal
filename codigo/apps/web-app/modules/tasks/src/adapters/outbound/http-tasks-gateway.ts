@@ -36,6 +36,9 @@ const REFUSALS: Readonly<Record<string, TaskRefusal>> = {
   'version-conflict': 'changed',
   'date-outside-cycle': 'dateOutsideCycle',
   'too-many-tasks': 'tooMany',
+  'too-many-exceptions': 'tooManyChanges',
+  // Somebody did or skipped it meanwhile.
+  'occurrence-handled': 'marked',
   'template-not-found': 'gone',
   'template-exists': 'templateExists',
   'too-many-templates': 'boxFull',

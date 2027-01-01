@@ -48,7 +48,14 @@ const UNDONE_BY = { CreateEvent: ['UpdateEvent', 'DeleteEvent'] } as const;
 const EVENT_KINDS = ['calevent/', 'connection/'];
 const CHORE_KINDS = ['task/', 'mark/'];
 
-const REFUSALS: Readonly<Record<string, EventRefusal>> = { 'event-not-found': 'gone', 'occurrence-not-found': 'gone', 'version-conflict': 'changed', 'recurrence-without-dates': 'noDates' };
+const REFUSALS: Readonly<Record<string, EventRefusal>> = {
+  'event-not-found': 'gone',
+  'occurrence-not-found': 'gone',
+  'version-conflict': 'changed',
+  'recurrence-without-dates': 'noDates',
+  'event-too-long': 'tooLong',
+  'too-many-exceptions': 'tooManyChanges',
+};
 const refusalOf = (error: unknown): unknown => {
   const reason = isHttpError(error) && REFUSALS[String(error.problem?.code)];
   return reason ? new EventRefusedError(reason, error) : error;

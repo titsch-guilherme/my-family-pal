@@ -38,7 +38,7 @@ interface Once {
 export type RewardRefusal = 'tooManyRewards' | 'costChanged' | 'membersChanged' | 'notEnoughStars' | 'alreadyAsked' | 'alreadyAnswered';
 
 /** Why the service refused a change to a task; the adapters translate their own errors to it. */
-export type TaskRefusal = 'gone' | 'changed' | 'dateOutsideCycle' | 'tooMany' | 'templateExists' | 'boxFull' | RewardRefusal;
+export type TaskRefusal = 'gone' | 'changed' | 'dateOutsideCycle' | 'tooMany' | 'tooManyChanges' | 'marked' | 'templateExists' | 'boxFull' | RewardRefusal;
 export class TaskRefusedError extends Error {
   readonly reason: TaskRefusal;
   /** With `notEnoughStars`: what the member can use now, which a read may still not have. */
