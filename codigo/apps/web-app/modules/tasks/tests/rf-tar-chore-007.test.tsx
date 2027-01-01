@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { TaskRefusedError } from '../src/domain/tasks-gateway.ts';
 import type { Occurrence } from '../src/domain/board.ts';
 import { chore, circle, group, headings, openTask, option, press, renderNew, renderTasks, stateWith, titles, type } from './harness.tsx';
 
@@ -55,5 +56,21 @@ describe('RF-TAR-CHORE-007 Revezar entre membros', () => {
     await waitFor(async () => expect(titles(await group('Marina'))).toContain('Lavar a louça'));
     expect(titles(await group('Guilherme'))).toContain(DISHES);
     expect(titles(await group('Marina'))).not.toContain(DISHES);
+  });
+
+  it.each([
+    ['marked', 'Esta tarefa já foi marcada. Nada foi salvo.', false],
+    ['tooManyChanges', 'Muitas mudanças de uma vez só nesta tarefa. Mude esta e as próximas.', true],
+  ] as const)('[RF-TAR-CHORE-007] passing one on, refused as %s, says why', async (reason, text, stays) => {
+    const state = stateWith({ '2026-12-08': [turn('marina', '2026-12-08')] });
+    const { calls } = await renderTasks('/tasks', { state, gateway: { updateTask: async () => Promise.reject(new TaskRefusedError(reason)) } });
+    fireEvent.click(option(await openTask(await group('Marina'), DISHES), 'Passar para outra pessoa'));
+    const sheet = await screen.findByRole('dialog', { name: 'Passar para outra pessoa' });
+    await waitFor(() => expect(option(sheet, 'Guilherme (você)').hasAttribute('disabled')).toBe(false));
+    const reads = calls.getBoard.mock.calls.length;
+    fireEvent.click(option(sheet, 'Guilherme (você)'));
+    await screen.findByText(text);
+    expect(screen.queryByRole('dialog', { name: 'Passar para outra pessoa' }) !== null).toBe(stays);
+    if (!stays) await waitFor(() => expect(calls.getBoard.mock.calls.length).toBeGreaterThan(reads));
   });
 });

@@ -37,7 +37,11 @@ export function DeleteTask({ context, occurrence: o, today, onClose }: DeletePro
       },
       onError: (error) => {
         const reason = error instanceof TaskRefusedError ? error.reason : null;
-        if (reason === 'gone') onClose();
+        // Marked or deleted meanwhile: what was on the screen no longer holds.
+        if (reason === 'gone' || reason === 'marked') {
+          command.readAgain();
+          onClose();
+        }
         snackbar({ text: reason === 'gone' ? t.tasks.gone : (refusalText(reason) ?? t.common.network) });
       },
     });

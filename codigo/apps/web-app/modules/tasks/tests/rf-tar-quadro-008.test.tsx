@@ -54,6 +54,22 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
     await waitFor(() => expect(calls.deleteTask).toHaveBeenCalledWith(expect.objectContaining({ seriesId: 's-carro', scope: 'all' })));
   });
 
+  it('one marked meanwhile says so, closes the question and reads the board again', async () => {
+    const { calls } = await ask('Treinar', { gateway: { deleteTask: async () => Promise.reject(new TaskRefusedError('marked')) } });
+    const reads = calls.getBoard.mock.calls.length;
+    press('Só esta, de hoje');
+    await screen.findByText('Esta tarefa já foi marcada. Nada foi salvo.');
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    await waitFor(() => expect(calls.getBoard.mock.calls.length).toBeGreaterThan(reads));
+  });
+
+  it('too many changes of only one time: says what to do, and the question stays for the other answers', async () => {
+    await ask('Treinar', { gateway: { deleteTask: async () => Promise.reject(new TaskRefusedError('tooManyChanges')) } });
+    press('Só esta, de hoje');
+    await screen.findByText('Muitas mudanças de uma vez só nesta tarefa. Mude esta e as próximas.');
+    expect(screen.getByRole('alertdialog')).toBeTruthy();
+  });
+
   it('somebody deleted it first, or there is no connection', async () => {
     const { calls } = await ask('Treinar', { gateway: { deleteTask: async () => Promise.reject(new TaskRefusedError('gone')) } });
     act(() => setOnline(false));
