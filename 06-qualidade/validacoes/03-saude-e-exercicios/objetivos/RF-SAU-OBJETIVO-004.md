@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-004
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01
 ---
 
