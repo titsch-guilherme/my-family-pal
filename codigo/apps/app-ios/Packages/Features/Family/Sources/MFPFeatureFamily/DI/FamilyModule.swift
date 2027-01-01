@@ -38,8 +38,7 @@ public final class FamilyModule {
     /// The person left the account: the message still to show and the name of the family they left are not the next
     /// account's (RN-IDF-AUTH-007). What waits for the read model stays: it ends by itself in seconds.
     public func signedOut() {
-        flash.toast = nil
-        flash.leftFamily = nil
+        flash.sessionEnded()
     }
 
     /// The person was in a family at the last reading: the app opens without a connection (FL-IDF-AUTH-02 E2, DIV-2210).

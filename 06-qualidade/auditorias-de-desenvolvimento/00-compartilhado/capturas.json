@@ -1357,9 +1357,9 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
-      "origem": "xctest-render"
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:12",
+      "origem": "swift-snapshot-testing"
     },
     {
       "arquivo": "ios-dados-voltou-da-criacao-compact-nativo.png",
@@ -1378,9 +1378,9 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
-      "origem": "xctest-render"
+      "sha": "e576e3117c",
+      "capturado_em": "2027-01-01T13:33:12",
+      "origem": "swift-snapshot-testing"
     },
     {
       "arquivo": "ios-nav-barra-compact-escuro-nativo.png",
@@ -2651,9 +2651,9 @@
       "tema": "claro",
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:14:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23504)",
+      "sha": "b2a67ff762",
+      "capturado_em": "2027-01-01T18:09:27",
       "origem": "playwright"
     },
     {
@@ -2953,9 +2953,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:13:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23504)",
+      "sha": "b2a67ff762",
+      "capturado_em": "2027-01-01T18:09:20",
       "origem": "playwright"
     },
     {

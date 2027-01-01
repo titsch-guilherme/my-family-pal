@@ -67,7 +67,7 @@ export const prod: EnvConfig = {
   // another AI is inside it (DEC-2457).
   // Tasks and Calendar (module 08) need the replay of the members before the deploy (07-devops/operacao §3.5).
   webApp: { hiddenModules: [] },
-  nativeApps: { android: { missingDestinations: ['assistant', 'tasks', 'calendar'] }, ios: { missingDestinations: ['assistant', 'tasks', 'calendar'] } },
+  nativeApps: { android: { missingDestinations: ['tasks', 'calendar'] }, ios: { missingDestinations: ['assistant', 'tasks', 'calendar'] } },
   // No `dependentPhotos`: `validate` refuses it in prod (RN-IA-CONVERSA-024).
   assistant: {
     throttle: { rate: 5, burst: 10 },

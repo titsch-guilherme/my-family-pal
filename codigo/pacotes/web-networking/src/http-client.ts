@@ -45,6 +45,7 @@ export interface StreamingHttpClient extends HttpClient {
 
 /** Minimal session port the client needs. `SessionProvider` from `@mfp/web-auth` satisfies it. */
 export interface AccessTokenSource {
+  /** `null` without a session. Rejects when there is one but its token could not be renewed now: a network failure. */
   getAccessToken(): Promise<string | null>;
 }
 

@@ -43,25 +43,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Conta participa de outra família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Conta participa de outra família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C01 Conta participa de outra família | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/03-convites-entre-duas-contas.spec.mjs` | dev | E19 | passou |
-| C01 Conta participa de outra família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C01 Conta participa de outra família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C01 Conta participa de outra família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C01 Conta participa de outra família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle, nuvem) | E20 | passou |
+| C01 Conta participa de outra família | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E21 | passou |
+| C01 Conta participa de outra família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C01 Conta participa de outra família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E22 | passou |
 | C02 Trocar de família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Trocar de família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C02 Trocar de família | web | integração (app inteiro com todos os módulos, servidor falso) | `codigo/apps/web-app/shell/tests/rf-idf-convite-013-nada-da-familia-anterior.test.tsx` | Local (Vitest) | E18 | passou |
 | C02 Trocar de família | web | unidade (o que conta como troca, e de quem é cada armazenamento) | `codigo/apps/web-app/shell/tests/family-watch.test.ts` | Local (Vitest) | E18 | passou |
 | C02 Trocar de família | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/03-convites-entre-duas-contas.spec.mjs` | dev | E19 | passou |
-| C02 Trocar de família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Trocar de família | and | mockado (Compose, navegação do app) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/EnterFamilyNavigationTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Trocar de família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C02 Trocar de família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C02 Trocar de família | ios | integração (app montado, adaptadores em memória, no simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/PersonChangeTests.swift` | Local (simulador iPhone, macOS) | E14 | passou |
+| C02 Trocar de família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle, nuvem) | E20 | passou |
+| C02 Trocar de família | and | mockado (Compose, navegação do app) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/EnterFamilyNavigationTest.kt` | Local (JVM, Gradle, nuvem) | E20 | passou |
+| C02 Trocar de família | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E21 | passou |
+| C02 Trocar de família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Trocar de família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Trocar de família | ios | integração (app montado, adaptadores em memória, no simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/PersonChangeTests.swift` | Local (simulador iPhone, macOS) | E22 | passou |
 | C03 Saída bloqueada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Saída bloqueada | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E11 | passou |
 | C03 Saída bloqueada | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/03-convites-entre-duas-contas.spec.mjs` | dev | E19 | passou |
-| C03 Saída bloqueada | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C03 Saída bloqueada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C03 Saída bloqueada | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C03 Saída bloqueada | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle, nuvem) | E20 | passou |
+| C03 Saída bloqueada | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E21 | passou |
+| C03 Saída bloqueada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E22 | passou |
+| C03 Saída bloqueada | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E22 | passou |
 
 ## 2. Execuções
 
@@ -88,6 +91,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 01/03 contra dev, na primeira tentativa |
 | E18 | 2027-01-01 | `a00392ccee` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; nada da família anterior fica na página, em todos os módulos; web: shell 251, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
 | E19 | 2027-01-01 | `62bfe86296` | dev (Playwright, Chromium na nuvem) | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), antes do merge: web-app inteiro desta branch servido na nuvem, com os serviços de dev publicados; jornada 01/03 na primeira tentativa, 12:31 UTC |
+| E20 | 2027-01-01 | `69e4ebe984` | Local (JVM, Gradle, nuvem) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187), `DIV-2773` e `DIV-2781` no Android: o aviso de outra família some quando a sessão termina; família, conta, login e app sem falha |
+| E21 | 2027-01-01 | `1e2884b705` | dev (Maestro, emulador Android) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187); jornada 01/03 do Android, com o app de dev desse commit |
+| E22 | 2027-01-01 | `b224a16880` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2772` e `DIV-2773` no iPhone: com a sessão encerrada, a família da conta anterior sai do convite, e a resposta atrasada não a traz de volta; família 271, sem falha; capturas `aceitar-convite` refeitas em `e576e3117c`, 96,4% a 99,0% do protótipo |
 
 ## 3. RNF verificados junto
 

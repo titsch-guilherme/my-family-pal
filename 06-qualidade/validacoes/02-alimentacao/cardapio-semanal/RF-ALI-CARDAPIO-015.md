@@ -81,11 +81,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Voltar ao calculado | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
 | C07 Barra com leitor de tela e teclado | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-015.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Ver o impacto enquanto arrasta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C01 Ver o impacto enquanto arrasta | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev | E17 | passou |
 | C02 Trocar de pessoa sem perder o ajuste | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C02 Trocar de pessoa sem perder o ajuste | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev | E17 | passou |
 | C03 Ajustar a porção pela barra | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C03 Ajustar a porção pela barra | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev | E17 | passou |
 | C04 Digitar o valor | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C04 Digitar o valor | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev | E17 | passou |
 | C05 Pessoa sem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C05 Pessoa sem meta | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev | E17 | passou |
 | C06 Voltar ao calculado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
+| C06 Voltar ao calculado | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/19-ingrediente-flexivel.yaml` | dev | E17 | passou |
 | C07 Barra com leitor de tela e teclado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio015Test.kt` | Local (JVM, Gradle, nuvem) | E16 | passou |
 | C01 Ver o impacto enquanto arrasta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E15 | passou |
 | C02 Trocar de pessoa sem perder o ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio015Tests.swift` | Local (swift test, macOS) | E15 | passou |
@@ -123,6 +129,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | [PR 1169](https://github.com/titsch-guilherme/my-family-pal/pull/1169): suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 | E15 | 2027-01-01 | `ef9789fa24` | Local (swift test, macOS) e dev (Maestro, simulador do iPhone) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): suítes `Foods` 373, `Menu` 228, `Recipes` 76 e `Core` 208, sem falha; jornada 02/19 em `7d844683b2`, com o mesmo código do cardápio |
 | E16 | 2027-01-01 | `70ee075b4f` | Local (JVM, Gradle, nuvem) | passou | [PR 1177](https://github.com/titsch-guilherme/my-family-pal/pull/1177): DIV-2677, DIV-2678 e DIV-2679 no Android; suíte completa do app Android: 5.369 testes, nenhuma falha |
+| E17 | 2027-01-01 | `78a48a70e9` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/19 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

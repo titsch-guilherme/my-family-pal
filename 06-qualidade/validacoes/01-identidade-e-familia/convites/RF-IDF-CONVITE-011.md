@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [web-app, app-android, app-ios, landing-page]
 rf: RF-IDF-CONVITE-011
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-CONVITE-011 Convite indisponível (expirado, usado, cancelado ou inexistente)
@@ -17,23 +17,23 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-IDF-CONVITE-011` | `711787f986d3d27a` | E5 |
-| Cenário | `Convite expirado, usado, cancelado ou inexistente` | `8b1bfa560833b536` | E5 |
-| Cenário | `Token inexistente não revela nada` | `19913c567bf48421` | E1 |
-| RN | `RN-IDF-CONVITE-015` | `ac03aa3851e1c80a` | E1 |
-| RN | `RN-IDF-CONVITE-017` | `71efc1b5ad067024` | E1 |
-| Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E1 |
-| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E7 |
-| Tela | `identidade-e-familia/ConviteWeb` | `7fa3b59ca508a76b` | E5 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E8 |
-| Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-IDF-CONVITE-011` | `711787f986d3d27a` | E5 | — |
+| Cenário | `Convite expirado, usado, cancelado ou inexistente` | `8b1bfa560833b536` | E5 | — |
+| Cenário | `Token inexistente não revela nada` | `19913c567bf48421` | E1 | — |
+| RN | `RN-IDF-CONVITE-015` | `ac03aa3851e1c80a` | E1 | — |
+| RN | `RN-IDF-CONVITE-017` | `71efc1b5ad067024` | E1 | — |
+| Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E1 | — |
+| Tela | `identidade-e-familia/AceitarConvite` | `37c68950fc9cd51e` | E12 | and, land, web |
+| Tela | `identidade-e-familia/ConviteWeb` | `7fa3b59ca508a76b` | E5 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E8 | — |
+| Fluxo | `identidade-e-familia/03-aceitar-convite` | `458ca73cf75cdfd9` | E12 | and, land, web |
 
 ## 1. Critérios de aceite → testes
 
@@ -43,11 +43,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Convite expirado, usado, cancelado ou inexistente | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E8 | passou |
 | C01 Convite expirado, usado, cancelado ou inexistente | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Convite expirado, usado, cancelado ou inexistente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C01 Convite expirado, usado, cancelado ou inexistente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Convite expirado, usado, cancelado ou inexistente | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C01 Convite expirado, usado, cancelado ou inexistente | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Token inexistente não revela nada | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Token inexistente não revela nada | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C02 Token inexistente não revela nada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 Token inexistente não revela nada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Token inexistente não revela nada | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E8 | passou |
 
 ## 2. Execuções
@@ -67,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-23 | `228b1136b` | Nuvem (Linux), Vitest | passou (web, land) | branch `claude/project-thread-u1c1oo`; DIV-183 e PQ-191: web-app family 184, landing-page 177; capturas do convite refeitas. Android e iOS não reexecutados (DIV-540) |
 | E10 | 2026-12-23 | `2ade6a272` | dev, Playwright (Chromium), jornada `06-landing-page/01-visitar-a-landing` | passou (land, web) | branch `claude/project-thread-u1c1oo`; C01: link curto e inexistente mostra o convite indisponível em `/invite/` e em `/app/invite/`, sem consultar o convite (DIV-183) |
 | E11 | 2026-12-23 | `5fe1f2a23` | Local macOS: Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#485 (branch `claude/project-thread-qw2pdi`); DIV-540: token fora do formato mostra o convite indisponível sem chamar a API; Android família 357 e navegação 67; iOS família 234 |
+| E12 | 2027-01-01 | `b224a16880` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2772` no iPhone: sem sessão, "Ir para o app" só fecha o convite; família 271, sem falha; capturas `convite-indisponivel` refeitas em `e576e3117c`, 97,7% a 99,3% do protótipo |
 
 ## 3. RNF verificados junto
 
@@ -86,6 +88,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2026-12-13 | Componente `Sheet` 893ee580→d93df143 | C01, C02 | — | E6 |
 | V6 | 2026-12-16 | Tela `identidade-e-familia/AceitarConvite` d67a1e89→8e8304c3 | C01, C02 | — | E7 |
 | V7 | 2026-12-16 | Componente `Sheet` d93df143→3bc0c698 | C01, C02 | — | E8 |
+| V8 | 2027-01-01 | só ios: Tela `identidade-e-familia/AceitarConvite` 8e8304c3→37c68950; Fluxo `identidade-e-familia/03-aceitar-convite` d0a13056→458ca73c | C01, C02 | — | E12 |
 
 ## 5. Critérios retirados
 

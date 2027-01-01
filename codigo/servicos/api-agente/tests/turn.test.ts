@@ -3,12 +3,13 @@ import { runTurn } from '../src/application/turn.ts';
 import { DEFAULT_OUTPUT_TOKENS, turnLimitsOf } from '../src/domain/limits.ts';
 import { DEFAULT_SETTINGS } from '../src/domain/usage-settings.ts';
 import { ModelError, type LanguageModel } from '../src/ports/language-model.ts';
+import type { TurnLog } from '../src/ports/turn-log.ts';
 import { GUILHERME } from './helpers.ts';
 
-const run = (model: LanguageModel, stopped = new AbortController().signal, instructions = 'rules') => {
+const run = (model: LanguageModel, stopped = new AbortController().signal, instructions = 'rules', record: TurnLog['record'] = () => undefined) => {
   const caller = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'c', traceparent: 't' };
   return runTurn(
-    { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit: () => undefined, log: { record: () => undefined, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
+    { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit: () => undefined, log: { record, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
     {
       messageId: 'm',
       instructions,
@@ -64,5 +65,21 @@ describe('runTurn', () => {
     const { usage } = await run(model, undefined, instructions);
     expect(usage.input).toBeLessThan(1_000);
     expect(usage.cacheWrite).toBeGreaterThanOrEqual(50_000);
+  });
+
+  it.each([
+    ['says what it found', ['violence:medium', 'hate:low'], 'violence:medium,hate:low'],
+    ['does not say what it found', [], ''],
+  ])('records which side the content filter stopped when it %s, and no text (RNF-AGENTE-PRIV-002)', async (_name, found, filterFound) => {
+    const records: unknown[] = [];
+    const model: LanguageModel = {
+      modelId: 'us.scripted',
+      async *stream() {
+        yield { type: 'end', stop: 'filtered', blocks: [], usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0 }, filter: { source: 'output', found } };
+      },
+    };
+    const { outcome } = await run(model, undefined, undefined, (event, fields) => records.push([event, fields]));
+    expect(outcome).toMatchObject({ state: 'failed', filtered: true });
+    expect(records).toContainEqual(['turn.failed', { reason: 'filtered', filter_source: 'output', filter_found: filterFound }]);
   });
 });
