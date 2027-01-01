@@ -42,8 +42,9 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
       const { kind, title, target } = part;
       return JSON.stringify({ shown: kind, title, ...(target ? { of: (target as { displayName: string }).displayName } : {}) });
     }
+    // The app applies it, or tells the person why not, and only the phone knows which: as "proposed", it reads as one still to do.
     case 'session_action':
-      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), state: part.state });
+      return JSON.stringify({ workout: part.action, ...(part.meta ? { what: part.meta } : {}), closed: true });
     case 'device_action':
       return JSON.stringify({ button: part.action });
     case 'attachment':
