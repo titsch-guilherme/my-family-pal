@@ -162,6 +162,8 @@ struct HealthPage<Content: View, Dock: View>: View {
     let data: MemberHealth?
     let select: (String) -> Void
     var form = false
+    /// The step of the form, when it lines up with the title and not with the column of the fields (AvaliacaoCorporal).
+    var step: String?
     /// Entre os blocos do corpo: 16 pt; 10 nos formulários de objetivo (`sx-opt`).
     var spacing: CGFloat = MfpSpace.s4
     /// TopBar grande (h1); a do progresso de um dependente é a normal (h2, uma linha).
@@ -199,6 +201,7 @@ struct HealthPage<Content: View, Dock: View>: View {
                         sectionNav
                         // With one person there is nothing to choose, as in Treinos (RN-SAU-OBJETIVO-008).
                         if let data, data.members.count > 1 { MemberChips(data: data, select: select) }
+                        if let step { StepLabel(step) }
                         VStack(alignment: .leading, spacing: spacing) { content() }
                             .frame(maxWidth: form && regular ? 560 : .infinity, alignment: .leading)
                             .frame(maxWidth: .infinity)

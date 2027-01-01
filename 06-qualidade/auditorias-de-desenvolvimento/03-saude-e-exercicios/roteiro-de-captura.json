@@ -1555,6 +1555,30 @@
       "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBusca\" do protótipo: Trocar só hoje: buscar outro exercício na própria folha"
     },
     {
+      "id": "execucao-treino-trocar-busca-vazia",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBuscaVazia",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C14"
+      ],
+      "descricao": "Trocar só hoje: a busca não achou nada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=trocarBuscaVazia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBuscaVazia\" do protótipo: \"Trocar\", \"Buscar outro exercício\", \"trampolim\" (SAU-P-59)"
+    },
+    {
       "id": "execucao-treino-trocar-busca-deitada",
       "tela": "ExecucaoTreino",
       "estado": "trocarBuscaDeitada",
@@ -2251,11 +2275,13 @@
       "tela": "ResumoTreino",
       "estado": "jaSalvo",
       "rfs": [
-        "RF-SAU-EXECUCAO-017"
+        "RF-SAU-EXECUCAO-017",
+        "RF-SAU-EXECUCAO-006"
       ],
       "criterios": [
         "RF-SAU-EXECUCAO-017:C01",
-        "RF-SAU-EXECUCAO-017:C04"
+        "RF-SAU-EXECUCAO-017:C04",
+        "RF-SAU-EXECUCAO-006:C02"
       ],
       "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
       "plataformas": [

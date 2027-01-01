@@ -201,6 +201,9 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   let refreshThroughApi = false;
   let refreshing: Promise<string | null> | null = null;
   let withheld = false;
+  // How many times who is signed in here was decided: a sign-in, a sign-out or a block. A renewal that began before the
+  // last one says nothing about the session of now (DIV-2808).
+  let turn = 0;
   const handlerUrl = options.tokenHandlerUrl?.replace(/\/+$/, '');
   // Set when the sign-in had to bypass the handler: the session then renews with the refresh token in memory.
   let renewInMemory = false;
@@ -301,6 +304,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
 
   /** Ends the session as blocked: nothing of it stays here, and the token handler drops its cookie. */
   const endBlocked = () => {
+    turn += 1;
     refreshToken = null;
     store.setBlocked();
     if (handlerUrl) void callHandler('logout').catch(() => null);
@@ -338,15 +342,13 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   };
 
   const refresh = async (retryAfterMs: readonly number[] = []): Promise<string | null> => {
-    const signedIn = store.getSnapshot().status === 'authenticated';
-    // Signed out or blocked here while the answer was on its way: it must not bring the session back.
-    const endedMeanwhile = () => {
-      const { status } = store.getSnapshot();
-      return status === 'blocked' || (signedIn && status !== 'authenticated');
-    };
+    const asked = turn;
+    // Signed out, blocked or signed in again here while the answer was on its way: it must not bring the session back, nor
+    // change or end the one of who came in.
+    const late = () => asked !== turn;
     const refused = () => {
       refreshToken = null;
-      if (!endedMeanwhile()) store.set(null);
+      store.set(null);
       return null;
     };
     try {
@@ -357,9 +359,10 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
           ? await initiateAuth('REFRESH_TOKEN_AUTH', { REFRESH_TOKEN: refreshToken })
           : await tokenRequest({ grant_type: 'refresh_token', refresh_token: refreshToken });
       }
-      if (!tokens) return refused();
-      return endedMeanwhile() ? null : applyTokens(tokens, store.getSnapshot().session).accessToken;
+      if (late()) return notRenewed();
+      return tokens ? applyTokens(tokens, store.getSnapshot().session).accessToken : refused();
     } catch (error) {
+      if (late()) return notRenewed();
       if (isBlockedError(error)) {
         endBlocked();
         return null;
@@ -472,6 +475,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       return keepSession(otherAccountError(), pending.returnTo);
     }
     refreshThroughApi = false;
+    turn += 1;
     applyTokens(tokens, null);
     return { returnTo: pending.returnTo };
   };
@@ -539,12 +543,15 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       ? {
           async signInWithPassword(email: string, password: string, signInOptions?: { readonly reauthenticate?: boolean }) {
             const username = usernameOf(email);
+            // A renewal on its way may still change the cookie: its answer must come before the one of this sign-in.
+            if (handlerUrl && !renewInMemory) await refreshing;
             const ask = () => (handlerUrl ? passwordThroughHandler(username, password) : initiateAuth('USER_PASSWORD_AUTH', { USERNAME: username, PASSWORD: password }));
             // Refused as blocked while reauthenticating, the session goes on until a service refuses it (RN-IDF-AUTH-013).
             const tokens = await (signInOptions?.reauthenticate ? ask() : orBlocked(ask));
             // Without the handler (local environment), this session renews with its refresh token in memory.
             refreshThroughApi = !handlerUrl;
             renewInMemory = false;
+            turn += 1;
             applyTokens(tokens, null);
           },
         }
@@ -570,6 +577,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       // The cookie is cleared before the session leaves the screen: the intro must only show once the page is about
       // to leave for the managed login logout, or someone could sign in again on a page that is about to reload.
       if (handlerUrl) await callHandler('logout').catch(() => null);
+      turn += 1;
       refreshToken = null;
       store.set(null);
       if (signOutOptions?.stayOnPage) return;

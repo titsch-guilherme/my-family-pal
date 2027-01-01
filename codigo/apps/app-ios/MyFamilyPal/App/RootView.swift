@@ -42,6 +42,15 @@ struct RootView: View {
         .onChange(of: router.preferences.preferences.restSound?.value ?? nil, initial: true) { _, sound in
             RestSoundInUse.shared.set(sound ?? .classic)
         }
+        // "Registrar" that ended after its screen was left: said on the screen the person is on (RN-ALI-DIARIO-024).
+        .onChange(of: dependencies.foods.changes.said) { _, said in
+            guard let said else { return }
+            let action = router.allows(.diary) ? said.actionLabel : nil
+            notices.show(MfpSnackbarMessage(said.text, actionLabel: action), action: action == nil ? nil : {
+                dependencies.foods.changes.view(said)
+                router.go(to: .diary)
+            })
+        }
         // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
         .onChange(of: router.entry == nil) { _, inMainArea in
             Task { if inMainArea { await dependencies.connectPreferences() } else { await dependencies.leftMainArea() } }

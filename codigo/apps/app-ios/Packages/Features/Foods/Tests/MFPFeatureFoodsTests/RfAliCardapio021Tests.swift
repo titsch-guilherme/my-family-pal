@@ -176,6 +176,21 @@ import ViewInspector
         #expect(picked.items == nil && m.warning == nil)
     }
 
+    @Test("[RF-ALI-CARDAPIO-021] C01 \"Voltar\" com \"Adicionar 1 item\" a caminho - nada vai para a refeição enquanto a tela pergunta")
+    func backWhileAdding() async throws {
+        let w = FoodsWorld()
+        let m = await search(w)
+        try await choose(m, "Banana")
+        await w.gateway.holdReads(of: "marina")
+        let adding = Task { await add(m) }
+        while await w.gateway.waitingReads(of: "marina") == 0 { await Task.yield() }
+        try view(m).find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == "Voltar" }).tap()
+        #expect(!m.checkingChosen)
+        await w.gateway.answerReads(of: "marina")
+        await adding.value
+        #expect(picked.items == nil && m.warning == nil && m.current?.chosen.count == 1)
+    }
+
     @Test("[RF-ALI-CARDAPIO-004] C03 Receita de categoria incompatível - avisa e pede confirmação (permitido)")
     func otherMeal() async throws {
         let w = FoodsWorld { s in

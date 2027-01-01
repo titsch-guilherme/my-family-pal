@@ -21,6 +21,16 @@ import ViewInspector
         try trashAtTheEnd(DailyFoodsView(model: m, onBack: {}), of: "Whey protein")
     }
 
+    @Test("[RF-ALI-ALIMENTO-001] C01 a lista de alimentos mostra o selo Favorito só no que é favorito (DIV-304)")
+    func favoriteBadge() async throws {
+        let m = await FoodsWorld().list()
+        let favorites = try #require(m.state.value?.favorites)
+        let rows = try FoodsListView(model: m, sectionNav: nil, snackbar: MfpSnackbarCenter(), onOpen: { _ in }, onCreate: {}).inspect().findAll(FoodRow.self)
+        let marked = try rows.filter { (try? $0.find(text: "Favorito")) != nil }.map { try $0.actualView().item.foodId }
+        #expect(!marked.isEmpty && marked.count < rows.count)
+        #expect(try Set(marked) == favorites.intersection(rows.map { try $0.actualView().item.foodId }))
+    }
+
     /// In the innermost row with the name and its trash, the name comes first.
     private func trashAtTheEnd(_ screen: some View, of name: String) throws {
         let rows = try screen.inspect().findAll(ViewType.HStack.self).filter {

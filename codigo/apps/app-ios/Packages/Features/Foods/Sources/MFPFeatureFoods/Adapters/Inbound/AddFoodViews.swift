@@ -48,30 +48,35 @@ struct AddFoodView: View {
                             close: { detail = nil; model.closeDetail() })
             } else if quickOpen, let s, s.scan == nil {
                 // "Calorias rápidas" is a page too (prototype AdicionarAlimento `caloriasRapidas`).
-                QuickCaloriesPage(model: model, meal: s.meal, form: quickForm, snackbar: snackbar, close: { quickOpen = false; model.clearError() })
+                QuickCaloriesPage(model: model, meal: s.meal, form: quickForm, snackbar: snackbar, close: { quickOpen = false; model.leave(); model.clearError() })
             } else {
                 listPage(s, chosenCount)
             }
         }
-        .mfpDialog(isPresented: $discardOpen) {
-            // A plain question with "Descartar" filled (prototype AdicionarAlimento `descartar`).
-            MfpDialog(DiaryFmt.discardTitle(chosenCount), actions: [
-                MfpDialogAction(T.addFoodKeepChoosing) { discardOpen = false },
-                MfpDialogAction(T.addFoodDiscard, variant: .primary) { discardOpen = false; onBack() },
-            ], onDismiss: { discardOpen = false }) {
-                // For the menu the title says it all: the body is about what would be logged.
-                if s?.menu == nil { MfpDialogBody(DiaryFmt.discardBody(s?.chosen.map(\.name) ?? [])) }
-            }
-        }
-        .mfpDialog(isPresented: Binding(get: { model.warning != nil }, set: { if !$0 { model.cancelLog() } })) {
-            if let warning = model.warning {
+        // One dialog for both questions: the answer of "Registrar" may come over "Descartar?", and takes its place.
+        .mfpDialog(item: Binding(get: { model.warning.map(Question.restriction) ?? (discardOpen ? .discard : nil) },
+                                 set: { if $0 == nil { dismissQuestion() } })) { question in
+            switch question {
+            case .restriction(let warning):
                 RestrictionDialog(warning: warning, menuMeal: s?.menu?.meal, onCancel: { model.cancelLog() }, onLog: { Task { await model.logWarned() } })
+            case .discard:
+                // A plain question with "Descartar" filled (prototype AdicionarAlimento `descartar`).
+                MfpDialog(DiaryFmt.discardTitle(chosenCount), actions: [
+                    MfpDialogAction(T.addFoodKeepChoosing) { discardOpen = false },
+                    MfpDialogAction(T.addFoodDiscard, variant: .primary) { discardOpen = false; model.cancelLog(); onBack() },
+                ], onDismiss: { discardOpen = false }) {
+                    // For the menu the title says it all: the body is about what would be logged.
+                    if s?.menu == nil { MfpDialogBody(DiaryFmt.discardBody(s?.chosen.map(\.name) ?? [])) }
+                }
             }
         }
         .task { await model.load() }
-        // Left by the system's back gesture while the reads were on their way; the warning itself covers the screen.
-        .onDisappear { if model.warning == nil { model.cancelLog() } }
+        // Another screen, or the system's back gesture, after "Registrar": the log goes on without this one (RN-ALI-DIARIO-024).
+        // A question covers the screen without leaving it.
+        .onDisappear { if !discardOpen { model.leave() } }
+        .onChange(of: model.warning) { _, warning in if warning != nil { discardOpen = false } }
         .onChange(of: model.logs) { _, _ in
+            discardOpen = false
             // Logged: back to the list to add more; the snackbar says what was logged, with "Ver diário".
             detail = nil; quickOpen = false
             if let notice = model.changes.take() {
@@ -96,7 +101,7 @@ struct AddFoodView: View {
                 if let scan = s.scan {
                     ScanContent(model: model, scan: scan, showError: detail == nil) { onNavigate(.create(barcode: $0)) }
                 } else {
-                    AddFoodContent(model: model, s: s, showError: detail == nil && !quickOpen, onDetail: open, onQuick: { model.cancelLog(); quickOpen = true },
+                    AddFoodContent(model: model, s: s, showError: detail == nil && !quickOpen, onDetail: open, onQuick: { model.leave(); quickOpen = true },
                                    onCreate: { createOpen = true }, onNewFood: { onNavigate(.create(barcode: nil)) },
                                    onNewRecipe: navigator?.allows(.recipes) != false ? { navigator?.go(to: .recipes) } : nil)
                 }
@@ -113,6 +118,15 @@ struct AddFoodView: View {
         .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : nil) { sheet($0) }
     }
 
+    private enum Question: Identifiable {
+        case restriction(RestrictionWarning), discard
+        var id: Int { if case .discard = self { 0 } else { 1 } }
+    }
+
+    private func dismissQuestion() {
+        if model.warning != nil { model.cancelLog() } else { discardOpen = false }
+    }
+
     private func title(_ scan: Scan?) -> String {
         switch scan {
         case .typing: T.addFoodTypeCode
@@ -122,7 +136,8 @@ struct AddFoodView: View {
 
     /// The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
     private func back(_ scan: Scan?, _ chosenCount: Int) {
-        model.cancelLog()
+        // For the menu nothing goes on without the screen: the items would be handed over under "Descartar?".
+        if model.current?.menu != nil { model.cancelLog() }
         if let scan {
             if scan == .camera { model.closeScanner() } else { model.openScanner() }
         } else if chosenCount > 0 {
@@ -359,7 +374,8 @@ private struct HowMuchPage: View {
             if h.quantity != nil { await model.addToMenu(s.choosing(h.chosen)) }
             return
         }
-        guard await model.readyToLog(item) else { return }
+        let tapped = howMuch
+        guard tapped.quantity != nil, await model.readyToLog(item, logging: tapped.chosen) else { return }
         let h = howMuch
         guard h.quantity != nil else { return }
         if h.conflicts.isEmpty && !h.dietConflict { await model.log([h.chosen]) } else { confirm = true }
