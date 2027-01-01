@@ -5,7 +5,7 @@ import { openOption } from '../domain/choice.ts';
 import type { Signal, SignalCounts } from '../domain/alerts.ts';
 import { attemptToReplace, previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
-import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
+import { CONFIRMATION_MS, PROPOSAL_MS, cardsForModel, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
@@ -219,7 +219,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       try {
         // The person's message and the answer being written are already there.
         const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + EARLIER_FOR_MODEL + 1);
-        const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
+        const history = (found ? cardsForModel(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
           { model: assistant.model, limits, emit, log: watched.log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
           {
