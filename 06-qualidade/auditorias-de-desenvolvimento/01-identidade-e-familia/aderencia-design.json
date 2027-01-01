@@ -2369,8 +2369,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1157cc9fe9",
-      "comparado_em": "2027-01-01T00:15:42"
+      "sha": "56badeb8eb",
+      "comparado_em": "2027-01-01T04:28:09"
     },
     {
       "arquivo": "and-dependente-padroes-treino-compact-nativo.png",
@@ -2392,8 +2392,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1157cc9fe9",
-      "comparado_em": "2027-01-01T00:15:44"
+      "sha": "56badeb8eb",
+      "comparado_em": "2027-01-01T04:28:10"
     },
     {
       "arquivo": "and-esqueci-senha-compact-escuro-nativo.png",
@@ -5543,8 +5543,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1157cc9fe9",
-      "comparado_em": "2027-01-01T00:15:45"
+      "sha": "56badeb8eb",
+      "comparado_em": "2027-01-01T04:28:11"
     },
     {
       "arquivo": "and-preferencias-treinos-compact-nativo.png",
@@ -5566,8 +5566,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1157cc9fe9",
-      "comparado_em": "2027-01-01T00:15:46"
+      "sha": "56badeb8eb",
+      "comparado_em": "2027-01-01T04:28:12"
     },
     {
       "arquivo": "and-preferencias-treinos-erro-compact-escuro-nativo.png",
@@ -5589,8 +5589,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1157cc9fe9",
-      "comparado_em": "2027-01-01T00:15:47"
+      "sha": "56badeb8eb",
+      "comparado_em": "2027-01-01T04:28:14"
     },
     {
       "arquivo": "and-preferencias-treinos-erro-compact-nativo.png",
@@ -5612,8 +5612,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1157cc9fe9",
-      "comparado_em": "2027-01-01T00:15:49"
+      "sha": "56badeb8eb",
+      "comparado_em": "2027-01-01T04:28:15"
     },
     {
       "arquivo": "and-preferencias-unidades-compact-escuro-nativo.png",
