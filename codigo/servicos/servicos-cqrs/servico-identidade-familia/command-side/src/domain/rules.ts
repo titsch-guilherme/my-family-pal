@@ -18,7 +18,7 @@ import {
   type UserAccount,
 } from './model.ts';
 import { endMcpAccess } from './mcp-access.ts';
-import { fromPhone, mergePreferences, preferencesView, type PreferencesUpdate, type Timed } from './preferences.ts';
+import { fromAppWithout, mergePreferences, preferencesView, type PreferencesUpdate, type Timed } from './preferences.ts';
 
 // Business rules of 01-identidade-e-familia. Each function applies one command to a Draft and returns the
 // command result; the permission matrix (RN-IDF-MEMBRO-012) is checked here, against the current state,
@@ -705,12 +705,12 @@ const clamped = (update: PreferencesUpdate, now: Date): PreferencesUpdate => {
  * CMD-UpdateMyPreferences (RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-APP-NAV-010, RF-IDF-MEMBRO-011,
  * RF-IDF-MEMBRO-012, RF-INI-PAINEL-008): only the account owner, on their own account. The latest change wins per field (of
  * two best streaks, the largest); one that loses changes nothing and emits nothing, and the answer carries what is stored
- * so the device can apply it. A phone never removes the destinations it does not have (DEC-1268).
+ * so the device can apply it. An app never removes the destinations it does not
+ * have, the `missing` ones (DEC-1268).
  */
-export const updateMyPreferences = (d: Draft, userId: string, update: PreferencesUpdate, isPhone: boolean) => {
+export const updateMyPreferences = (d: Draft, userId: string, update: PreferencesUpdate, missing: ReadonlyArray<string>) => {
   const user = d.requireUser(userId);
-  const sent = clamped(update, d.ctx.now);
-  const { preferences, changed } = mergePreferences(user.preferences, isPhone ? fromPhone(user.preferences, sent) : sent);
+  const { preferences, changed } = mergePreferences(user.preferences, fromAppWithout(missing, user.preferences, clamped(update, d.ctx.now)));
   if (changed.length > 0) {
     d.putUser({ ...user, preferences });
     d.emitUser('UserPreferencesUpdated', { userId, changedFields: changed }, userId);

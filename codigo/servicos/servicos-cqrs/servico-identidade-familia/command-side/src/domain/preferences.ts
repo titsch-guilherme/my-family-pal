@@ -74,35 +74,47 @@ const time = (iso: string): number => {
 const newer = <T>(current: Timed<T> | undefined, incoming: Timed<T> | undefined): incoming is Timed<T> =>
   !!incoming && (!current || time(incoming.updatedAt) > time(current.updatedAt));
 
-/** Destinations only the web-app has (module 08): the apps of the phones drop them from the lists they show and save. */
-const NOT_ON_PHONES: ReadonlyArray<string> = ['tasks', 'calendar'];
+/** Destinations of the web-app after Home, which is always the first, in the default order (RN-APP-NAV-001, `@mfp/web-navigation`). */
+const DEFAULT_ORDER: ReadonlyArray<string> = ['nutrition', 'health', 'assistant', 'family', 'tasks', 'calendar'];
+/** With more than five destinations the bar shows Home, three others and "Mais" (RN-APP-NAV-002). */
+const OTHERS_IN_BAR = 3;
 
 const LIMITS = { navigationOrder: 20, homeShortcuts: 4 } as const;
 
 const HOME = 'home';
 
+/** The order the web-app shows: the chosen one, then what it does not name. */
+const shownOrder = (preferences: MemberPreferences): ReadonlyArray<string> => [...new Set([...(preferences.navigationOrder?.value ?? []), ...DEFAULT_ORDER])];
+
+/** The shortcuts the web-app shows: the chosen ones or, without a choice, the destinations in "Mais" (RN-INI-ATALHO-003). */
+const shownShortcuts = (preferences: MemberPreferences): ReadonlyArray<string> =>
+  preferences.homeShortcuts?.value ?? shownOrder(preferences).filter((id) => id !== HOME).slice(OTHERS_IN_BAR);
+
 /**
- * A list saved on a phone with the destinations that phone does not know put back, each in the place it had (DEC-1268).
- * What the person has just chosen always fits: of the others, only those the limit still takes. Back to the default
- * (`null`) is the default of every device.
+ * A list an app saved, with the destinations it does not have put back, each in the place it had (DEC-1268). What the
+ * person has just chosen always fits: of the others, only those the limit still takes.
  */
-const keepingUnknown = (stored: ReadonlyArray<string>, saved: ReadonlyArray<string>, limit: number): ReadonlyArray<string> => {
+const keepingMissing = (shown: ReadonlyArray<string>, saved: ReadonlyArray<string>, missing: ReadonlyArray<string>, limit: number): ReadonlyArray<string> => {
   const list = [...saved];
   // The web-app and the iPhone leave Home out of the order; the Android app may send it.
-  const shift = Number(saved.includes(HOME)) - Number(stored.includes(HOME));
-  stored.forEach((id, place) => {
-    if (NOT_ON_PHONES.includes(id) && !list.includes(id) && list.length < limit) list.splice(Math.max(0, place + shift), 0, id);
+  const shift = Number(saved.includes(HOME)) - Number(shown.includes(HOME));
+  shown.forEach((id, place) => {
+    if (missing.includes(id) && !list.includes(id) && list.length < limit) list.splice(Math.max(0, place + shift), 0, id);
   });
   return list;
 };
 
-/** What a phone meant with its update: it removes only the destinations it shows. */
-export const fromPhone = (current: MemberPreferences | undefined, update: PreferencesUpdate): PreferencesUpdate => {
-  const kept = (field: keyof typeof LIMITS) => {
-    const [stored, saved] = [current?.[field]?.value, update[field]];
-    return saved?.value && stored ? { [field]: { ...saved, value: keepingUnknown(stored, saved.value, LIMITS[field]) } } : {};
+/**
+ * What an app without the `missing` destinations meant with its update: it removes only what it shows. Back to the
+ * default (`null`) is the default of every device.
+ */
+export const fromAppWithout = (missing: ReadonlyArray<string>, current: MemberPreferences | undefined, update: PreferencesUpdate): PreferencesUpdate => {
+  if (missing.length === 0) return update;
+  const kept = (field: keyof typeof LIMITS, shown: (preferences: MemberPreferences) => ReadonlyArray<string>) => {
+    const saved = update[field];
+    return saved?.value ? { [field]: { ...saved, value: keepingMissing(shown(current ?? {}), saved.value, missing, LIMITS[field]) } } : {};
   };
-  return { ...update, ...kept('navigationOrder'), ...kept('homeShortcuts') };
+  return { ...update, ...kept('navigationOrder', shownOrder), ...kept('homeShortcuts', shownShortcuts) };
 };
 
 /**

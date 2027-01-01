@@ -19,16 +19,17 @@ const seconds = (value: unknown): number | undefined => {
 const jwtClaims = (request: FastifyRequest) =>
   (request as unknown as { awsLambda?: LambdaBinding }).awsLambda?.event?.requestContext?.authorizer?.jwt?.claims;
 
-/** The api-agente sends it with the token of whoever talks to the assistant, and knows every destination. */
+/** The api-agente sends it with the token of whoever talks to the assistant: what it does not know is not of that app. */
 const CONVERSATION_HEADER = 'x-conversation-id';
 
-/**
- * Whether the Android or the iPhone app sent the request: the user pool has one app client per app, and a token that is
- * not of the web-app's is of a phone.
- */
-export const isPhoneApp = (request: FastifyRequest, webClientId: string | undefined, localIdentity: LocalIdentity | undefined): boolean => {
+/** Destinations of the web-app that the app of each app client of the user pool does not show. */
+export type MissingDestinations = Readonly<Record<string, ReadonlyArray<string>>>;
+
+/** What the app that sent the request does not show, by the app client of its token: none for the web-app. */
+export const missingIn = (request: FastifyRequest, missing: MissingDestinations, localIdentity: LocalIdentity | undefined): ReadonlyArray<string> => {
   const clientId = (jwtClaims(request) ?? localIdentity?.profileClaims(request))?.client_id;
-  return webClientId !== undefined && typeof clientId === 'string' && clientId !== webClientId && !request.headers[CONVERSATION_HEADER];
+  const isKnown = typeof clientId === 'string' && Object.hasOwn(missing, clientId);
+  return isKnown && !request.headers[CONVERSATION_HEADER] ? (missing[clientId] ?? []) : [];
 };
 
 /**

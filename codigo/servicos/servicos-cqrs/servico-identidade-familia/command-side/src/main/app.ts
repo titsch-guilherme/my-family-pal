@@ -24,7 +24,7 @@ export const buildApp = (container: Container, extras: AppExtras = {}): ServiceA
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
-  registerCommandRoutes(app, container.handlers, config.passwordSignIn.clientId);
+  registerCommandRoutes(app, container.handlers, config.missingDestinations);
   registerPasswordRoutes(app, container.passwordSignIn, container.localIdentity);
   // E2E test accounts (ADR-0066): the routes only exist where the capability was configured, never in prod.
   if (container.testAccounts && config.testAccounts) {

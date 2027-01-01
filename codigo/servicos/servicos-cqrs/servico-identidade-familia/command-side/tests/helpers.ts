@@ -24,7 +24,8 @@ export const testConfig: Config = {
   inviteTokenKmsKeyId: undefined,
   inviteTokenLocalKey: undefined,
   testAccounts: undefined,
-  passwordSignIn: { accounts: 'memory', userPoolId: undefined, clientId: 'web-app-client', signingKey: 'test-sign-up-signing-key-0000000000000000' },
+  passwordSignIn: { accounts: 'memory', userPoolId: undefined, clientId: undefined, signingKey: 'test-sign-up-signing-key-0000000000000000' },
+  missingDestinations: { 'android-client': ['tasks', 'calendar'], 'ios-client': ['assistant', 'tasks', 'calendar'] },
 };
 
 export interface Persona {
