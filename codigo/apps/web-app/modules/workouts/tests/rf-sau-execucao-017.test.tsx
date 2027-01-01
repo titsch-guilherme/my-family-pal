@@ -37,7 +37,19 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(screen.getByText('Troca só de hoje: no treino é “Remada curvada com barra”')).toBeTruthy();
     // Only for reading: neither saved, discarded nor corrected here.
     for (const name of ['Salvar treino', 'Descartar treino', /Corrigir série/]) expect(screen.queryByRole('button', { name })).toBeNull();
-    expect(screen.queryByLabelText(/Nota do treino/)).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-017][RF-SAU-EXECUCAO-006] EXECUCAO-017 C01 e EXECUCAO-006 C02 a nota geral aparece só para leitura, e sem nota não há cartão', async () => {
+    await openSaved('jaSalvo', { note: 'Dormi mal.\nO ombro incomodou.' });
+    expect(await screen.findByRole('heading', { level: 2, name: 'Nota do treino' })).toBeTruthy();
+    expect(screen.getByText(/Dormi mal\.\s+O ombro incomodou\./)).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    cleanup();
+    const { note: _n, ...without } = savedSession('jaSalvo');
+    await openSaved('jaSalvoAtualizado', { ...without, sessionId: 'S-9', note: ' ' });
+    await heading('Treino concluído');
+    expect(screen.queryByText('Nota do treino')).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino', async () => {
@@ -164,6 +176,9 @@ describe('RF-SAU-EXECUCAO-017 no serviço de saúde', () => {
     expect(saved.summary).toMatchObject({ durationMinutes: 48, volumeKg: 760, recordCount: 1, exercises: [{ records: [1], swappedFrom: { exerciseName: 'Remada curvada com barra' } }] });
     expect(saved.changes).toMatchObject({ rests: [{ name: 'Remada unilateral com halter', seconds: 60 }], loadsDiffer: true });
     expect(saved.canSaveAsWorkout).toBe(false);
+    expect(saved).not.toHaveProperty('note');
+    const noted = gatewayOver({ GetWorkoutSessionSummary: { ...summary, note: 'dormi mal' } });
+    expect((await noted.gateway.getSavedSession('S-9')).note).toBe('dormi mal');
   });
 
   it('[RF-SAU-EXECUCAO-017] C09 Linhas do que muda no treino salvo: cada mudança que o serviço nomeia', async () => {

@@ -1,0 +1,107 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-006] 72 nota do treino no resumo já salvo"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 72 — A nota do treino no resumo já salvo (módulo 03, Android). Caixa preta contra dev (ADR-0066): a Ana faz uma
+# série, escreve a nota no resumo, volta ao treino, conclui pelo assistente e, no resumo que "Abrir resumo" traz, lê a nota.
+# Nada é simulado, e o modelo do assistente não é chamado: tudo é toque no painel.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-006 · C02 Nota geral
+# Só no Android: no iPhone ligado a dev a conversa do assistente ainda não está disponível (DEC-2434).
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- runFlow:
+    file: ../../subflows/sessao-criar-treino.yaml
+    env:
+      BUSCA: "supino reto com bar"
+      EXERCICIO: "Supino reto com barra"
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 1( · .*)?"
+    timeout: 30000
+# Sem uma série feita, o resumo não oferece a nota.
+- runFlow:
+    file: ../../subflows/sessao-digitar-serie.yaml
+    env: { SERIE: "1", CARGA: "20", REPS: "10" }
+- runFlow: ../../subflows/sessao-dispensar-aviso.yaml
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+
+# A nota escrita no resumo fica na sessão ao voltar ao treino.
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Ex\\.: dormi mal, ombro incomodou"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn: "Ex\\.: dormi mal, ombro incomodou"
+- waitForAnimationToEnd
+- inputText: "Ombro incomodou na remada"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Voltar ao treino"
+    direction: UP
+- tapOn: "Voltar ao treino"
+- extendedWaitUntil:
+    visible: "Registrar série 2"
+    timeout: 10000
+- waitForAnimationToEnd
+
+# As duas séries que faltam e a conclusão são pelo assistente, que é quem leva ao resumo do treino salvo.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Assistente"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Assistente"
+    index: -1
+- extendedWaitUntil:
+    visible: "Continuar com o assistente"
+    timeout: 20000
+- tapOn: "Continuar com o assistente"
+- extendedWaitUntil:
+    visible: "Série 2 de 3"
+    timeout: 20000
+- tapOn: "Registrar série"
+- runFlow: ../../subflows/sessao-pular-descanso.yaml
+- extendedWaitUntil:
+    visible: "Série 3 de 3"
+    timeout: 10000
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Concluir treino"
+    timeout: 10000
+- tapOn: "Concluir treino"
+- extendedWaitUntil:
+    visible: "Abrir resumo"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn: "Abrir resumo"
+- extendedWaitUntil:
+    visible: "Músculos trabalhados"
+    timeout: 20000
+- waitForAnimationToEnd
+
+# No resumo já salvo a nota aparece, e só para leitura: o campo de escrever não existe aqui (EXECUCAO-006 C02).
+- assertVisible: "Treino concluído"
+- scrollUntilVisible:
+    element: "Ombro incomodou na remada"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Nota do treino"
+- assertNotVisible: "Nota do treino \\(opcional\\)"
+- assertNotVisible: "Ex\\.: dormi mal, ombro incomodou"
+- assertNotVisible: "Salvar treino"
+- takeScreenshot: ${PLAT}-e2e-03-72-nota-no-resumo-salvo

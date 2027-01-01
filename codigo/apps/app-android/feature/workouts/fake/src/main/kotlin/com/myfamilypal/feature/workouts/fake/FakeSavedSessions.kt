@@ -47,7 +47,7 @@ class FakeSavedSessions(private val store: FakeHealthStore) : SavedSessions {
             return SavedSession(
                 id = s.id, memberId = s.memberId, workoutName = s.workoutName.ifEmpty { null }, performedAt = finishedAt,
                 summary = SessionRules.summary(s, finishedAt), exercises = s.exercises.filter { it.doneSets > 0 },
-                changes = changes, loadsDiffer = !s.free, canSaveAsWorkout = s.free,
+                changes = changes, loadsDiffer = !s.free, canSaveAsWorkout = s.free, note = s.note,
             )
         }
     }

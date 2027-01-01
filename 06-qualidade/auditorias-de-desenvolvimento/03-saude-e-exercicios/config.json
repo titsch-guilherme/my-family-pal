@@ -266,24 +266,6 @@
     {
       "rf": "RF-SAU-EXECUCAO-006",
       "componentes": [
-        "app-android"
-      ],
-      "casos": [
-        "C02"
-      ],
-      "verificacoes": [
-        "casos"
-      ],
-      "camadas": [
-        "e2e"
-      ],
-      "decisao": "DEC-2841",
-      "gatilho": "resposta da PQ-2840",
-      "motivo": "Nenhuma tela do app mostra a nota geral depois de salva, nem o resumo do treino salvo. Só a jornada E2E espera; os testes de tela e as capturas continuam cobrados."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-006",
-      "componentes": [
         "app-ios"
       ],
       "casos": [
