@@ -1,5 +1,5 @@
 // HTTP adapter of SessionGateway (health service, @mfp/contracts health): QRY-GetActiveWorkoutSession,
-// CMD-StartWorkoutSession, CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession,
+// CMD-StartWorkoutSession, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession,
 // CMD-DiscardWorkoutSession, QRY-GetWorkoutSessionSummary, CMD-UpdateWorkoutFromSession, QRY-GetExerciseHistory, QRY-SearchExercises, QRY-GetExercise and QRY-ListPersonalRecords
 // (what the screen needs from the library). The exercise on screen, the rest and the clock of a set are device state (localStorage):
 // the contract does not carry them (RF-SAU-EXECUCAO-009). Nothing of the workout itself (sets, loads, notes) is kept in
@@ -12,8 +12,8 @@ import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { pausedMs } from '../../domain/session-pause.ts';
 import { previousBest, type PreviousBest } from '../../domain/exercises.ts';
-import { doneSets, isDone, recordCount, setsOfRecords, withPreviousBest, type ActiveSession, type FinishResult, type SavedSession, type SessionExercise, type SessionProgress, type SessionSet } from '../../domain/session.ts';
-import { NotSent, type ExerciseChoice, type SessionGateway } from '../../domain/session-gateway.ts';
+import { doneSetCount, doneSets, isDone, recordCount, setsOfRecords, withPreviousBest, type ActiveSession, type FinishResult, type SavedSession, type SessionExercise, type SessionProgress, type SessionSet } from '../../domain/session.ts';
+import { MovedOn, NotSent, type ExerciseChoice, type SessionGateway } from '../../domain/session-gateway.ts';
 import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, TimerMode, Workout } from '../../domain/workouts.ts';
 import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
@@ -326,6 +326,13 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     }
   }
 
+  /** The session the service has now, read for a command: without an answer, the command was not sent either. */
+  const inService = async (memberId: string): Promise<WireSession | null> =>
+    (await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }).catch((e: unknown) => Promise.reject(notSent(e) ?? e))).session;
+
+  /** A workout already saved, read for a command as `inService`. */
+  const saved = (sessionId: string): Promise<WireSavedSession> => get<WireSavedSession>('GetWorkoutSessionSummary', { sessionId }).catch((e: unknown) => Promise.reject(notSent(e) ?? e));
+
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
     writeDevice(s.sessionId, {
       revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, ...(s.timer ? { timer: s.timer } : {}), swapped: s.exercises.map((e) => e.swappedFrom ?? null),
@@ -334,6 +341,26 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       ...(s.workoutSupersets ? { workoutSupersets: s.workoutSupersets } : {}),
       ...extra,
     });
+
+  const saveDraft: SessionGateway['saveDraft'] = async (session, onto) => {
+    const draft = async (s: ActiveSession): Promise<ActiveSession> => {
+      await send('UpdateWorkoutSessionDraft', { sessionId: s.sessionId, revision: s.revision, exercises: wireExercises(s), ...(s.note ? { note: s.note } : {}), pausedSeconds: s.pausedSeconds ?? 0, pausedAt: s.pausedAt ?? null });
+      // Only what the service took moves the revision on (cr01 SAU-008).
+      remember(s);
+      return s;
+    };
+    try {
+      return await draft({ ...session, revision: session.revision + 1 });
+    } catch (e) {
+      if (!isStale(e)) throw e;
+      // Another tab or browser moved the draft on: read what the service has and send this change once more.
+      const current = await inService(session.memberId);
+      if (!current || current.sessionId !== session.sessionId || current.revision === undefined) throw e;
+      const next = { ...(onto ? onto(await toSession(current)) : session), revision: current.revision + 1 };
+      // It moved on again meanwhile: what this page has is tried later, over the newer one.
+      return draft(next).catch((again: unknown) => Promise.reject(onto && isStale(again) ? new MovedOn(again) : again));
+    }
+  };
 
   return {
     versionedCommands: calls.versionedCommands,
@@ -363,61 +390,42 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       remember(s);
       return s;
     },
-    async logSet(session, exercise, set) {
-      const v = session.exercises[exercise]?.sets[set];
-      if (!v) return session;
-      // The result is `{ revision, restSeconds }` (x-result of CMD-LogWorkoutSet): the next draft follows that revision.
-      const r = await send<{ revision?: number }>('LogWorkoutSet', { sessionId: session.sessionId, exerciseIndex: exercise, setIndex: set, ...v, ...(v.completedAt ? { completedAt: v.completedAt } : {}) });
-      const logged = r.result?.revision !== undefined ? { ...session, revision: r.result.revision } : session;
-      remember(logged);
-      return logged;
-    },
-    async saveDraft(session) {
-      const draft = (revision: number) =>
-        send('UpdateWorkoutSessionDraft', { sessionId: session.sessionId, revision, exercises: wireExercises(session), ...(session.note ? { note: session.note } : {}), pausedSeconds: session.pausedSeconds ?? 0, pausedAt: session.pausedAt ?? null });
-      let next = { ...session, revision: session.revision + 1 };
-      try {
-        await draft(next.revision);
-      } catch (e) {
-        if (!isStale(e)) throw e;
-        // Another tab or browser moved the draft on: read the service's revision and send this change once more.
-        const { session: current } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId: session.memberId }).catch((e: unknown) => Promise.reject(notSent(e) ?? e));
-        if (!current || current.sessionId !== session.sessionId || current.revision === undefined) throw e;
-        next = { ...session, revision: current.revision + 1 };
-        await draft(next.revision);
-      }
-      // Only what the service took moves the revision on (cr01 SAU-008).
-      remember(next);
-      return next;
-    },
+    logSet: (session, _exercise, _set, onto) => saveDraft(session, onto),
+    saveDraft,
     async keepOnDevice(session) {
       remember(session);
       return session;
     },
-    async finishSession(session, options): Promise<FinishResult> {
-      const body = {
-        memberId: session.memberId,
-        sessionId: session.sessionId,
-        workoutId: session.workoutId,
-        startedAt: session.startedAt,
+    async finishSession(session, options, onto): Promise<FinishResult> {
+      const body = (s: ActiveSession) => ({
+        memberId: s.memberId,
+        sessionId: s.sessionId,
+        workoutId: s.workoutId,
+        startedAt: s.startedAt,
         finishedAt: options.finishedAt,
-        pausedSeconds: Math.round(pausedMs(session, Date.parse(options.finishedAt)) / 1000),
-        exercises: wireExercises(session),
+        pausedSeconds: Math.round(pausedMs(s, Date.parse(options.finishedAt)) / 1000),
+        exercises: wireExercises(s),
         ...(options.note ? { note: options.note } : {}),
         updateWorkout: options.updateWorkout,
         useTodayLoadsAsTargets: options.useTodayLoadsAsTargets,
         ...(options.saveAsNewWorkoutName ? { saveAsNewWorkoutName: options.saveAsNewWorkoutName } : {}),
         recordedBy: options.recordedBy,
-      };
+      });
       try {
+        const current = onto ? await inService(session.memberId) : null;
+        const open = current?.sessionId === session.sessionId;
+        const all = onto && open && (current.revision ?? 0) > session.revision ? onto(await toSession(current)) : session;
         // The result names the next workout by id (`nextWorkoutId`, x-result of CMD-FinishWorkoutSession).
-        const r = await send<{ nextWorkoutId?: string | null; workoutUpdated?: boolean }>('FinishWorkoutSession', body);
+        const r = await send<{ nextWorkoutId?: string | null; workoutUpdated?: boolean; setCount?: number }>('FinishWorkoutSession', body(all));
+        // The command answers the same when the workout was already saved, with these sets or without them: it is read then.
+        const asSent = open && (r.result?.setCount === undefined || r.result.setCount === doneSetCount(all));
+        const found = onto && !asSent ? (await saved(session.sessionId)).exercises.map((e) => ({ exerciseId: e.exerciseId, sets: setsOf(e) })) : undefined;
         writeDevice(session.sessionId, null);
         // The exercises of this workout are now "used": the library list read before is out of date.
         library?.forget?.();
         // Asked for and refused: somebody edited the workout meanwhile (RF-SAU-EXECUCAO-008 C07).
         const workoutEdited = (options.updateWorkout || options.useTodayLoadsAsTargets) && r.result?.workoutUpdated === false;
-        return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false, ...(workoutEdited ? { workoutEdited } : {}) };
+        return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false, ...(workoutEdited ? { workoutEdited } : {}), ...(found ? { found } : {}) };
       } catch (e) {
         // Nothing of the session goes to the browser's storage (cr01 SAU-007): while the page is open, the use case sends
         // the same Finish again (idempotent by session); if the page closes first, the draft is in the service.

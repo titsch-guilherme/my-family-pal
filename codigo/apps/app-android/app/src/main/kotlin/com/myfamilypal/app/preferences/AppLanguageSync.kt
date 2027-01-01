@@ -1,8 +1,11 @@
 package com.myfamilypal.app.preferences
 
+import android.app.Application
 import android.app.LocaleManager
+import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import com.myfamilypal.core.navigation.AppLanguage
@@ -18,7 +21,8 @@ import kotlinx.coroutines.launch
 /**
  * The app language on Android (RN-IDF-MEMBRO-016, ADR-0082): the account's language is applied with the system's per-app
  * language (`LocaleManager`, `locales_config`), the same the system shows in Settings > Apps. A change made there goes
- * to the account too. Below Android 13 there is no per-app language: the app keeps the choice and wraps its own context.
+ * to the account too. Below Android 13 there is no per-app language: the app keeps the choice, wraps the context of its
+ * activity and says it to the whole process ([follow]).
  *
  * Who wins on start: a per-app language that differs from the last one the app applied was changed in the system
  * Settings, so it goes to the account; otherwise the account's language is applied to the device.
@@ -68,6 +72,7 @@ class AppLanguageSync(private val context: Context, private val store: MemberPre
                 if (tag == SYSTEM) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
         } else {
             prefs.edit().putString(LEGACY, tag).apply()
+            speak(context)
             _recreate.tryEmit(Unit)
         }
     }
@@ -78,10 +83,39 @@ class AppLanguageSync(private val context: Context, private val store: MemberPre
         private const val LEGACY = "legacy"
         private const val SYSTEM = "system"
 
+        private fun kept(context: Context): String? =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(LEGACY, null)?.takeIf { it != SYSTEM }
+
+        /**
+         * Below Android 13: what has no activity (the process's default locale, which formats numbers and picks the names
+         * of the catalogs, and the notifications) in the language the app keeps too, from the start of the process. The
+         * system puts the device's back at each configuration change, so it is said again after each one (DIV-2763).
+         */
+        fun follow(app: Application) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+            speak(app)
+            app.registerComponentCallbacks(
+                object : ComponentCallbacks {
+                    override fun onConfigurationChanged(newConfig: Configuration) = speak(app)
+
+                    @Deprecated("Deprecated in Java")
+                    override fun onLowMemory() = Unit
+                },
+            )
+        }
+
+        private fun speak(app: Context) {
+            val locales = kept(app)?.let(LocaleList::forLanguageTags) ?: Resources.getSystem().configuration.locales
+            LocaleList.setDefault(locales)
+            // The only way to change the language of the application's own context, which the notifications are written with.
+            @Suppress("DEPRECATION")
+            app.resources.updateConfiguration(Configuration(app.resources.configuration).apply { setLocales(locales) }, app.resources.displayMetrics)
+        }
+
         /** Below Android 13: the activity's context in the language the app keeps. */
         fun wrap(base: Context): Context {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-            val tag = base.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(LEGACY, null)?.takeIf { it != SYSTEM } ?: return base
+            val tag = kept(base) ?: return base
             val config = Configuration(base.resources.configuration).apply { setLocales(LocaleList.forLanguageTags(tag)) }
             return base.createConfigurationContext(config)
         }

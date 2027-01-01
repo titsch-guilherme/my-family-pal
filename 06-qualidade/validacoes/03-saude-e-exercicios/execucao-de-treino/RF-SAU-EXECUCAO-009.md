@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `5b6e9f6198de7523` | E36 | — |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `e44dd000b30822d7` | E27 | — |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` | E31 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `991501abeb238b2a` | E39 | and, ios |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `6c55526e00036aff` | E40 | and, ios |
 | Tela | `saude-e-exercicios/ResumoTreino` | `6fdf2717650bce56` | E39 | and, ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E21 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
@@ -44,7 +44,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
 | Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E21 | — |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E21 | — |
+| Componente | `RestTimer` | `06d85409af4bef0c` | E40 | and, ios |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` | E21 | — |
 | Componente | `SetTimer` | `d827be00628b4d1f` | E22 | — |
 | Componente | `Sheet` | `3bc0c698c67722db` | E21 | — |
@@ -62,13 +62,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 App fechado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E37 | passou |
 | C01 App fechado | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | CI ci-app-android (JVM) | E35 | passou |
-| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E39 | passou |
+| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E42 | passou |
 | C02 Sem rede | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E37 | passou |
 | C02 Sem rede | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | CI ci-app-android (JVM) | E35 | passou |
-| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E39 | passou |
+| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E42 | passou |
 | C03 Sessão esquecida | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E37 | passou |
 | C03 Sessão esquecida | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | CI ci-app-android (JVM) | E35 | passou |
-| C03 Sessão esquecida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E39 | passou |
+| C03 Sessão esquecida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E42 | passou |
 | C01 App fechado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E36 | passou |
 | C02 Sem rede | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E36 | passou |
 | C03 Sessão esquecida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E36 | passou |
@@ -76,8 +76,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sem rede | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E37 | passou |
 | C02 Sem rede | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | CI ci-app-android (JVM) | E35 | passou |
 | C02 Sem rede | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/FinishBodyContractTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E36 | passou |
-| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E39 | passou |
-| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E39 | passou |
+| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E42 | passou |
+| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E42 | passou |
+| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009-duas-abas.test.ts` | Local (Vitest) | E42 | passou |
+| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009-duas-abas-tela.test.ts` | Local (Vitest) | E42 | passou |
+| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-treino-sem-conexao.test.tsx` | Local (Vitest) | E42 | passou |
 | C01 App fechado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E37 | passou |
 | C01 App fechado | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | CI ci-app-android (JVM) | E35 | passou |
 | C01 App fechado | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E36 | passou |
@@ -134,6 +137,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E37 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: servico-saude command-side 332 e query-side 186; web workouts 507 |
 | E38 | 2026-12-30 | `d3ecf846f2` | Local (Vitest, nuvem) | passou | [PR 1046](https://github.com/titsch-guilherme/my-family-pal/pull/1046), DIV-2349: api-agente 741, com o campo opcional novo do contrato |
 | E39 | 2027-01-01 | `02deacadda` | Local (Vitest e Chromium, nuvem) | passou | [PR 1200](https://github.com/titsch-guilherme/my-family-pal/pull/1200), DIV-2787: web: workouts 524, goals 190 e ui-web 144, sem falha, com o erro real do cliente do app; capturas do resumo e de retomar refeitas, 98,5% ou mais; séries e treino salvos sem conexão vistos no Chromium com o build de produção e a API simulada |
+| E40 | 2027-01-01 | `74b37a4f4e` | Local (Vitest e Chromium, nuvem) | passou | [PR 1218](https://github.com/titsch-guilherme/my-family-pal/pull/1218), DIV-2788 e DIV-2789: web: workouts 553, goals 195 e ui-web 144, sem falha; duas abas no mesmo treino, com 60 ordens sorteadas; capturas do resumo e de retomar refeitas, 99,8% ou mais |
+| E41 | 2027-01-01 | `01af67a34c` | Local (Vitest e Chromium, nuvem) | passou | [PR 1232](https://github.com/titsch-guilherme/my-family-pal/pull/1232), DIV-2806: web: treinos 566 e objetivos 199, sem falha; a execução e os resumos abertos sem conexão leem de novo na volta, e a série não enviada vai uma vez só; capturas de retomar e do resumo sem rede refeitas, 99,8% ou mais |
+| E42 | 2027-01-01 | `9338d3d6e9` | Local (Vitest e Chromium, nuvem) | passou | [PR 1234](https://github.com/titsch-guilherme/my-family-pal/pull/1234), DIV-2807: web: treinos 568 e objetivos 199, sem falha; capturas de retomar e do resumo sem rede refeitas, 99,8% ou mais |
 
 ## 3. RNF verificados junto
 
@@ -182,6 +188,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V34 | 2026-12-31 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios | — | C01: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349), na leitura, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C02: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349), na leitura, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C03: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349), na leitura, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E35 |
 | V35 | 2026-12-31 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em ios | — | C01: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349), na leitura, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C02: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349), na leitura, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349); C03: o cenário não mudou, o contrato só ganhou o campo opcional workoutVersion, que o app ainda não envia, e o serviço sem ele compara as horas como antes (DIV-2349), na leitura, a resposta só ganhou um campo opcional, que o app ainda não lê (DIV-2349) | E36 |
 | V36 | 2027-01-01 | só web: Tela `saude-e-exercicios/ExecucaoTreino` 25a27224→991501ab; Tela `saude-e-exercicios/ResumoTreino` 3cdc9d50→6fdf2717 | C01, C02, C03 | — | E39 |
+| V37 | 2027-01-01 | só web: Tela `saude-e-exercicios/ExecucaoTreino` 991501ab→6c55526e; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `RestTimer` 863e1849→06d85409 | C01, C02, C03 | — | E40 |
 
 ## 5. Critérios retirados
 

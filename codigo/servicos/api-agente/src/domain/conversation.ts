@@ -1,4 +1,5 @@
 import type { Chosen } from './choice.ts';
+import type { Made } from './made-before.ts';
 import type { Rating } from './rating.ts';
 
 /** Days without new messages after which a conversation leaves the history (RN-IA-CONVERSA-010, RNF-PRIV-007). */
@@ -51,6 +52,8 @@ export interface Message {
   readonly filtered?: true;
   /** This answer failed after changing something: asking again does not take its place. Never sent to the apps. */
   readonly changed?: true;
+  /** What the assistant changed, or proposed, in this answer: the model reads it, and the same is not made again on its own (DIV-2814). Never sent to the apps. */
+  readonly made?: readonly Made[];
 }
 
 export interface ConversationSummary {

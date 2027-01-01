@@ -50,7 +50,8 @@ struct CustomizeNavigationView: View {
         } dock: {
             MfpActionDock {
                 MfpButton(AppText.commonSave, large: true) {
-                    if order != router.navigationOrder { router.saveNavigationOrder(order == router.defaultOrder ? nil : order) }
+                    // An order chosen here goes as a list even when it is the default one: `nil` is only "Restaurar padrão".
+                    if order != router.navigationOrder { router.saveNavigationOrder(order) }
                     if picked != shownShortcuts { router.saveHomeShortcuts(picked) }
                     dismiss()
                     onSaved()

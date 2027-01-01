@@ -1357,8 +1357,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1378,8 +1378,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:56",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1732,8 +1732,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1753,8 +1753,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1774,8 +1774,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1795,8 +1795,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1837,8 +1837,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1860,8 +1860,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1882,8 +1882,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1904,8 +1904,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -2567,9 +2567,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:14:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26905)",
+      "sha": "a9e6e93eee",
+      "capturado_em": "2027-01-01T20:43:54",
       "origem": "playwright"
     },
     {
@@ -2651,9 +2651,9 @@
       "tema": "claro",
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23504)",
-      "sha": "b2a67ff762",
-      "capturado_em": "2027-01-01T18:09:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26905)",
+      "sha": "a9e6e93eee",
+      "capturado_em": "2027-01-01T20:43:49",
       "origem": "playwright"
     },
     {
@@ -2953,9 +2953,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 23504)",
-      "sha": "b2a67ff762",
-      "capturado_em": "2027-01-01T18:09:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26905)",
+      "sha": "a9e6e93eee",
+      "capturado_em": "2027-01-01T20:43:42",
       "origem": "playwright"
     },
     {

@@ -281,6 +281,9 @@ export const PT_BR = {
     pickedPortion: (amount: string) => `Escolhido: ${amount}`,
     toPrepareTotal: (amount: string) => `Preparar ${amount} no total`,
   },
+  data: {
+    offlineAction: 'Sem conexão. Tente quando estiver online',
+  },
   nutrition: {
     breakfast: 'Café da manhã',
     lunch: 'Almoço',
@@ -657,6 +660,9 @@ export const EN_US: Texts = {
     barValueInPortion: (amount: string, reference: string) => `${amount}, in one serving: ${reference}`,
     pickedPortion: (amount: string) => `Picked: ${amount}`,
     toPrepareTotal: (amount: string) => `Prepare ${amount} in total`,
+  },
+  data: {
+    offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {
     breakfast: 'Breakfast',

@@ -13,7 +13,7 @@ import { t } from './texts.ts';
 import { errorCode } from './use-foods.ts';
 
 export function BarcodeLookup(props: {
-  readonly context: FoodsContext | null | undefined;
+  readonly context: FoodsContext;
   /** The bar of each step; `retry` goes from "Não encontramos o código" back to typing it. */
   readonly topBar: (title: string, retry?: () => void) => ReactNode;
   readonly onFound: (foodId: string) => void;
@@ -41,7 +41,7 @@ export function BarcodeLookup(props: {
 
   const search = async () => {
     setTried(true);
-    if (invalid || !context) return;
+    if (invalid) return;
     setBusy(true);
     setError(undefined);
     try {
