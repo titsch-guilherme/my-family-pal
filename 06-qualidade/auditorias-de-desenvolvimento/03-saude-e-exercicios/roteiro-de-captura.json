@@ -2603,9 +2603,27 @@
       ],
       "descricao": "Sair de \"Editar objetivo\" com o alvo mudado pergunta antes de descartar",
       "plataformas": [
+        "web",
         "and"
       ],
-      "como_chegar": "Saúde → Objetivos, estado \"editarDescartar\" do protótipo: mudar o alvo e tocar em \"Voltar\" (SAU-P-58)"
+      "como_chegar": "Saúde → Objetivos, estado \"editarDescartar\" do protótipo: mudar o alvo e tocar em \"Voltar\" (SAU-P-58)",
+      "web": {
+        "rota": "goals/g-weight/edit?state=editarDescartar",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Alvo",
+              "valor": "77"
+            }
+          },
+          {
+            "clicar": "Voltar"
+          }
+        ]
+      }
     },
     {
       "id": "objetivos-concluidos",
@@ -2837,11 +2855,12 @@
       ],
       "descricao": "Com o treino em andamento, o aviso fica acima do cartão \"Continuar\"",
       "plataformas": [
+        "web",
         "and"
       ],
       "como_chegar": "Saúde → Objetivos, estado \"avisoComTreino\" do protótipo: arquivar um objetivo com um treino em andamento (SAU-P-54)",
       "web": {
-        "rota": "goals?state=treinoEmAndamento",
+        "rota": "goals?state=avisoComTreino",
         "tamanhos": [
           "compact",
           "expanded"
