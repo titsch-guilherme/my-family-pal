@@ -3451,6 +3451,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1350f0911473ffe1"
+        },
+        {
+          "rodada": "2026-12-31-r09",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o DatePicker aprovado mostra a data curta, com Hoje ou Ontem na frente só quando for o caso",
+          "divergencias": [
+            "DIV-1263"
+          ],
+          "hash": "52ef7ed3872e1f6d",
+          "hash_anterior": "1350f0911473ffe1",
+          "feedback": "correção mecânica (DEC-054: o DatePicker aprovado mostra a data curta, com Hoje ou Ontem na frente só quando for o caso); DIV-1263"
         }
       ],
       "decisao": "aprovado",
@@ -3458,7 +3472,7 @@
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1350f0911473ffe1",
+      "hash": "52ef7ed3872e1f6d",
       "rfs_hash": {
         "RF-TAR-CALENDARIO-002": "bf126c684fa2d3af",
         "RF-TAR-CALENDARIO-003": "751c41a4ce3d2774",

@@ -500,6 +500,27 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-caixa-tarefas-editar-mes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CaixaTarefas",
+      "estado": "editarMes",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mudar um modelo que se repete todo mês",
+      "roteiro": "caixa-tarefas-editar-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
+      "sha": "4970107b23",
+      "capturado_em": "2027-01-01T01:14:59",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-caixa-tarefas-excluido-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -578,9 +599,9 @@
       "tema": "claro",
       "descricao": "Modelos da família",
       "roteiro": "caixa-tarefas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
-      "sha": "a7b033e9d4",
-      "capturado_em": "2026-12-31T19:33:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
+      "sha": "4970107b23",
+      "capturado_em": "2027-01-01T01:14:51",
       "origem": "playwright"
     },
     {
@@ -599,9 +620,9 @@
       "tema": "claro",
       "descricao": "Modelos da família",
       "roteiro": "caixa-tarefas-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
-      "sha": "a7b033e9d4",
-      "capturado_em": "2026-12-31T19:33:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
+      "sha": "4970107b23",
+      "capturado_em": "2027-01-01T01:14:55",
       "origem": "playwright"
     },
     {
@@ -2047,6 +2068,27 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-formulario-evento-repetir-mes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "repetirMes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repete todo mês, pela semana",
+      "roteiro": "formulario-evento-repetir-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
+      "sha": "4970107b23",
+      "capturado_em": "2027-01-01T01:16:20",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-formulario-evento-salvar-erro-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -2438,6 +2480,48 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
       "sha": "a7b033e9d4",
       "capturado_em": "2026-12-31T19:34:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-repetir-mes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "repetirMes",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repetir todo mês, pela semana",
+      "roteiro": "formulario-tarefa-repetir-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
+      "sha": "4970107b23",
+      "capturado_em": "2027-01-01T01:15:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-tarefa-repetir-mes-dia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioTarefa",
+      "estado": "repetirMesDia",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repetir todo mês, pelo número do dia",
+      "roteiro": "formulario-tarefa-repetir-mes-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17084)",
+      "sha": "4970107b23",
+      "capturado_em": "2027-01-01T01:15:47",
       "origem": "playwright"
     },
     {

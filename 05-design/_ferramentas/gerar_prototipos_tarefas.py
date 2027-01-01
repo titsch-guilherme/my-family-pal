@@ -1187,11 +1187,11 @@ def formulario_evento():
     T.bloco("corpo", "novo", corpo())
     T.bloco("corpo", "preenchido lembretes descartar salvarErro", corpo(**consulta))
     T.bloco("corpo", "editar", corpo(**consulta) + '<p class="tk-note">Criado por Marina.</p>')
-    T.bloco("corpo", "diaInteiro", corpo("Aniversário da vovó", ("5 de dez. de 2027", "domingo"), todo=True, lem="Às 9h do dia anterior"))
+    T.bloco("corpo", "diaInteiro", corpo("Aniversário da vovó", ("5 de dez. de 2027",), todo=True, lem="Às 9h do dia anterior"))
     semanal = passo("A cada", "1", "Diminuir o intervalo", "Aumentar o intervalo") + seg("Unidade", [("dias", "@.", False), ("semanas", "@.", True), ("meses", "@.", False), ("anos", "@.", False)]) + '<div class="tk-weekdays" role="group" aria-label="Dias da semana">' + "".join(f'<a href="@." aria-pressed="{"true" if i == 2 else "false"}" aria-label="{SEMANA_LONGA[i]}">{SEMANA[i]}</a>' for i in range(7)) + "</div>" + data("Termina em", "29 de jun. de 2027", opcional=True)
     T.bloco("corpo", "repetir alcance", corpo("Natação", ini="18h", fim="19h", ms=("theo",), rep=semanal))
     mensal = passo("A cada", "1", "Diminuir o intervalo", "Aumentar o intervalo") + seg("Unidade", [(x, "@.", x == "meses") for x in ("dias", "semanas", "meses", "anos")]) + por_mes("semana", "Primeira", 1) + data("Termina em", "Sem fim", opcional=True, vazio=True) + '<p class="tk-note">Toda primeira segunda-feira do mês.</p>'
-    T.bloco("corpo", "repetirMes", corpo("Reunião da escola", ("4 de jan. de 2027", "segunda-feira"), ini="19h", fim="20h", ms=("guilherme", "marina"), local="Escola", rep=mensal))
+    T.bloco("corpo", "repetirMes", corpo("Reunião da escola", ("4 de jan. de 2027",), ini="19h", fim="20h", ms=("guilherme", "marina"), local="Escola", rep=mensal))
     T.bloco("corpo", "fimAntes", corpo("Consulta da Lia", ini="14h", fim="13h", ms=("lia", "marina"), erro="O fim precisa ser depois do início."))
     T.bloco("topo", "conflito", faixa("warning", "Marina já tem “Consulta da Lia”, das 14h às 15h. Você pode salvar mesmo assim.", "Horário ocupado", icone="warn"))
     T.bloco("corpo", "conflito", corpo("Reunião de condomínio", ini="14h30", fim="15h30", ms=("marina",), local="Salão de festas"))
