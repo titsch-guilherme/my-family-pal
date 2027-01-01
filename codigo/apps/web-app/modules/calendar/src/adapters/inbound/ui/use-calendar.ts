@@ -21,6 +21,8 @@ export const keys = {
   meals: (familyId: string, weekStart: string) => ['calendar', familyId, 'meals', weekStart] as const,
   plan: (familyId: string, memberId: string) => ['calendar', familyId, 'plan', memberId] as const,
   event: (familyId: string, eventId: string, day: string | null) => ['calendar', familyId, 'event', eventId, day] as const,
+  /** Until when a reading that was just asked for is waited for. */
+  reading: (familyId: string) => ['calendar', familyId, 'reading'] as const,
   agendas: (familyId: string) => ['calendar', familyId, 'agendas'] as const,
   reminders: (familyId: string) => ['calendar', familyId, 'reminders'] as const,
   search: (familyId: string, text: string, today: string) => ['calendar', familyId, 'search', text, today] as const,
@@ -194,17 +196,24 @@ export function useEventSearch(context: FamilyContext | null | undefined, text: 
   return { found, asked } as const;
 }
 
-/** Runs a command over the events and reads the calendar again, without waiting: a slow read must not hold the screen. */
-export function useEventCommand({ familyId }: FamilyContext) {
+interface CommandOptions {
+  /** Reads again also when it failed: a part of it may have been saved. */
+  readonly evenIfFailed?: boolean;
+  readonly onSaved?: () => void;
+}
+
+/** Runs a command over the calendar and reads it again, without waiting: a slow read must not hold the screen. */
+export function useEventCommand({ familyId }: FamilyContext, { evenIfFailed = false, onSaved }: CommandOptions = {}) {
   const { gateway } = useCalendarDependencies();
   const client = useQueryClient();
   // A second click comes before `isPending` reaches the screen, and the service would do it all again.
   const running = useRef(false);
   const command = useMutation({
     mutationFn: (run: (gateway: CalendarGateway, familyId: string) => Promise<void>) => run(gateway, familyId),
-    onSuccess: () => void client.invalidateQueries({ queryKey: keys.family(familyId), predicate: ({ queryKey }) => queryKey[2] !== 'edit' }),
-    onSettled: () => {
+    onSuccess: () => onSaved?.(),
+    onSettled: (_data, error) => {
       running.current = false;
+      if (!error || evenIfFailed) void client.invalidateQueries({ queryKey: keys.family(familyId), predicate: ({ queryKey }) => queryKey[2] !== 'edit' });
     },
   });
   const mutate: typeof command.mutate = (...call) => {

@@ -8,4 +8,7 @@ export interface DeviceStore {
   setView(view: View): void;
   filter(): CalendarFilter;
   setFilter(filter: CalendarFilter): void;
+  /** The account being connected again while the person is at Google; `null` for a new one. Only for this tab. */
+  reconnecting(): string | null;
+  setReconnecting(connectionId: string | null): void;
 }

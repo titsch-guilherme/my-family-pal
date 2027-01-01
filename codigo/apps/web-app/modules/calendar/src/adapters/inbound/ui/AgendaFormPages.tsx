@@ -112,7 +112,7 @@ function EditAgenda({ context, connections: { enabledCount, enabledLimit }, agen
       <div className="cal-form" ref={root}>
         <Failure text={failure} />
         {full ? <Banner tone="info">{t.agendas.limit}</Banner> : null}
-        <Checkbox card label={t.agendas.showInFamily} checked={enabled} disabled={full} onChange={(e) => setEnabled(e.target.checked)} />
+        <Checkbox card label={t.agendas.showInFamily} checked={enabled} disabled={full && !enabled} onChange={(e) => setEnabled(e.target.checked)} />
         <Choices context={context} value={choices} nameError={tried > 0 && !choices.name.trim()} onChange={(changes) => setChoices({ ...choices, ...changes })} />
         {account ? null : (
           <>
@@ -154,7 +154,7 @@ const linkTitle = (source: Source) => (source ? TITLE[source]() : t.agendas.byLi
 const ABOUT_LINK = ['notACalendar', 'linkNotAllowed', 'linkTooLarge', 'linkUnreachable'];
 
 function LinkForm({ context, agenda, source, onBack, onSaved }: { readonly context: FamilyContext; readonly agenda: Agenda | null; readonly source: Source; readonly onBack: () => void; readonly onSaved: () => void }) {
-  const command = useAgendaCommand(context);
+  const command = useAgendaCommand(context, { reads: true });
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
   const [url, setUrl] = useState('');

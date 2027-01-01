@@ -1,14 +1,16 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { AgendaRefusedError, type AgendaRefusal } from '../src/domain/agendas-gateway.ts';
 import { block, renderAgendas, row } from './harness-agendas.ts';
-import { day, press, setOnline, sheet, tick, titles } from './harness.tsx';
+import { createMemoryDevice, day, press, setOnline, sheet, tick, titles } from './harness.tsx';
 
 const BACK = '/calendar/callback?state=state-of-the-service&code=code-of-google';
 const refuse = (reason: AgendaRefusal) => async () => {
   throw new AgendaRefusedError(reason);
 };
+/** Less than the 45 s between two readings of a calendar left open. */
+const SOON = { timeout: 6_000 };
 const boxes = () => (screen.getAllByRole('checkbox') as HTMLInputElement[]).map((b) => b.checked);
 
 describe('RF-TAR-AGENDA-001 Conectar uma conta do Google', () => {
@@ -60,6 +62,16 @@ describe('RF-TAR-AGENDA-001 Conectar uma conta do Google', () => {
     await waitFor(() => expect(calls.startConnection).toHaveBeenCalled());
   });
 
+  it('[RF-TAR-AGENDA-001] back from Google with the button of the browser, it can be opened again', async () => {
+    await renderAgendas('none', '/calendar/connected/google');
+    await screen.findByText('Ver suas agendas e eventos');
+    press('Continuar no Google');
+    const button = screen.getByRole('button', { name: 'Continuar no Google' });
+    await waitFor(() => expect(button.getAttribute('aria-busy')).toBe('true'));
+    fireEvent(window, Object.assign(new Event('pageshow'), { persisted: true }));
+    await waitFor(() => expect(button.getAttribute('aria-busy')).not.toBe('true'));
+  });
+
   it('[RF-TAR-AGENDA-001] an authorization that expired says so', async () => {
     const { location } = await renderAgendas('none', BACK, { gateway: { finishConnection: refuse('expired') } });
     await screen.findByText('A autorização venceu. Comece a conexão de novo.');
@@ -97,6 +109,17 @@ describe('RF-TAR-AGENDA-004 Manter as agendas atualizadas', () => {
     await waitFor(() => expect(calls.refreshAgendas).toHaveBeenCalledTimes(1));
   });
 
+  it('[RF-TAR-AGENDA-004] C03 one that stopped does not hold the others back: the time is the one of the new reading', async () => {
+    const harness = await renderAgendas('stale', '/calendar', {
+      // The reading ends a little after it is asked for.
+      gateway: { refreshAgendas: async () => void setTimeout(() => harness.state.agendas.accounts.forEach((a, i, all) => (all[i] = { ...a, calendars: a.calendars.map((c) => (c.enabled ? { ...c, lastSyncedAt: new Date('2026-12-08T09:40:00').toISOString() } : c)) })), 500) },
+    });
+    await day(/^Terça-feira, 8 de dezembro/);
+    press('Mais opções');
+    fireEvent.click(within(await sheet('Mais opções')).getByRole('button', { name: 'Atualizar agora' }));
+    await screen.findByText('Agendas atualizadas às 9h40.', undefined, SOON);
+  });
+
   it('[RF-TAR-AGENDA-004] a dependent does not ask what is connected', async () => {
     const { calls } = await renderAgendas('connected', '/calendar', { which: 'dependent', state: undefined as never });
     await day(/^Terça-feira, 8 de dezembro/);
@@ -125,6 +148,31 @@ describe('RF-TAR-AGENDA-005 Avisar e reconectar quando a conexão cai', () => {
     await waitFor(() => expect(first.calls.startConnection.mock.calls[0]?.[0]).toEqual({ familyId: 'familia-guilherme', connectionId: 'google-1' }));
   });
 
+  it('[RF-TAR-AGENDA-005] C02 connected again, the warning goes away soon, without waiting for the next reading of the screen', async () => {
+    const harness = await renderAgendas('reauth', '/calendar/connected/google?connection=google-1');
+    await screen.findByText('Ver suas agendas e eventos');
+    press('Continuar no Google');
+    await waitFor(() => expect(harness.calls.startConnection).toHaveBeenCalled());
+    cleanup();
+    const { finishConnection, listConnections } = harness.calls;
+    await renderAgendas('reauth', BACK, { gateway: { finishConnection, listConnections } as never });
+    expect((await block('Google')).textContent).toContain('Precisa reconectar');
+    await waitFor(async () => expect((await block('Google')).textContent).not.toContain('Precisa reconectar'), SOON);
+  }, 10_000);
+
+  it('[RF-TAR-AGENDA-005] C02 without the permission, trying again is still for the same account', async () => {
+    const device = createMemoryDevice();
+    await renderAgendas('reauth', '/calendar/connected/google?connection=google-1', { device });
+    await screen.findByText('Ver suas agendas e eventos');
+    press('Continuar no Google');
+    await waitFor(() => expect(device.reconnecting()).toBe('google-1'));
+    cleanup();
+    const { calls } = await renderAgendas('reauth', BACK, { device, gateway: { finishConnection: refuse('permissionMissing') } });
+    await screen.findByText('Faltou uma permissão');
+    press('Tentar de novo');
+    await waitFor(() => expect(calls.startConnection.mock.calls[0]?.[0]).toEqual({ familyId: 'familia-guilherme', connectionId: 'google-1' }));
+  });
+
   it('[RF-TAR-AGENDA-005] C02 back with the same account, straight to the list', async () => {
     const { location, state } = await renderAgendas('reauth', BACK, {
       gateway: { finishConnection: async () => ({ connectionId: 'google-1', calendars: [{ calendarId: 'cal-trabalho', name: 'Trabalho', enabled: true, detail: 'busyOnly', ownerMemberId: 'guilherme', lastSyncedAt: null, problem: null }] }) },
@@ -145,7 +193,9 @@ describe('RF-TAR-AGENDA-005 Avisar e reconectar quando a conexão cai', () => {
     expect((screen.getByLabelText('Nome') as HTMLInputElement).value).toBe('Escola da Lia');
     fireEvent.change(address, { target: { value: 'https://agenda.escola.example/nova.ics' } });
     press('Salvar agenda');
-    await waitFor(async () => expect((await block('Links')).textContent).not.toContain('não está atualizando'));
+    // The service takes the problem away when it ends reading the new link; the screen looks for it.
+    expect((await block('Links')).textContent).toContain('não está atualizando');
+    await waitFor(async () => expect((await block('Links')).textContent).not.toContain('não está atualizando'), SOON);
     expect(calls.subscribeLink.mock.calls[0]?.[0]).toEqual({ familyId: 'familia-guilherme', calendarId: 'cal-escola', url: 'https://agenda.escola.example/nova.ics', name: 'Escola da Lia', ownerMemberId: 'lia', detail: 'full' });
   });
 });
@@ -179,5 +229,16 @@ describe('RF-TAR-AGENDA-003 Escolher agendas', () => {
     expect([box('Trabalho').disabled, box('Pessoal').disabled]).toEqual([false, true]);
     tick('Trabalho');
     expect(box('Pessoal').disabled).toBe(false);
+  });
+
+  it('[RF-TAR-AGENDA-003] the family reached the limit with the box already ticked: it can be unticked', async () => {
+    const { state } = await renderAgendas('connected', '/calendar/connected/cal-pessoal');
+    const box = (await screen.findByRole('checkbox', { name: 'Mostrar no calendário da família' })) as HTMLInputElement;
+    fireEvent.click(box);
+    state.agendas.enabledLimit = 3;
+    setOnline(false);
+    setOnline(true);
+    await screen.findByText('A família já tem 20 agendas ligadas. Desligue uma para ligar outra.');
+    expect([box.checked, box.disabled]).toEqual([true, false]);
   });
 });

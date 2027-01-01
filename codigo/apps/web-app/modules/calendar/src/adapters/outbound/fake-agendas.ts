@@ -1,5 +1,5 @@
 // Fake connected calendars for the local build and the tests: the ones of the example data, with a Google that always
-// says yes. The events of a calendar turned off, or disconnected, leave the fake calendar too.
+// says yes. As in the service, a calendar with a problem only loses it when a reading ends, a little later. The events of a calendar turned off, or disconnected, leave the fake calendar too.
 import { agendasOn, isLink, type Account, type Agenda, type AgendaLink, type Connections } from '../../domain/agendas.ts';
 import { AgendaRefusedError, type AgendasGateway } from '../../domain/agendas-gateway.ts';
 import type { Call } from '../../domain/calendar-gateway.ts';
@@ -15,6 +15,7 @@ export interface FakeAgendas {
 
 const MORNING = instantOf('2026-12-08', '10:48');
 const agenda = (calendarId: string, name: string, more: Partial<Agenda> = {}): Agenda => ({ calendarId, name, enabled: true, detail: 'full', ownerMemberId: null, lastSyncedAt: MORNING, problem: null, ...more });
+const READING_MS = 1_000;
 const off = { enabled: false, lastSyncedAt: null } as const;
 
 export function createFakeAgendas(which: FakeAgendasCase = 'connected'): FakeAgendas {
@@ -44,7 +45,13 @@ export function createFakeAgendas(which: FakeAgendasCase = 'connected'): FakeAge
 export function createFakeAgendasGateway(state: FakeAgendas, me: () => string, now: () => Date, answer: <T>(value: () => T, call?: Call) => Promise<T>): AgendasGateway {
   let created = 0;
   let reconnecting: string | undefined;
+  /** Readings asked for after a problem. */
+  let readings: Array<{ readonly endsAt: number; readonly end: () => void }> = [];
+  const readLater = (end: () => void) => void readings.push({ endsAt: Date.now() + READING_MS, end });
   const view = (): Connections => {
+    const ended = readings.filter((r) => r.endsAt <= Date.now());
+    readings = readings.filter((r) => !ended.includes(r));
+    for (const { end } of ended) end();
     const mine = (connectedBy: string) => connectedBy === me();
     const connections = {
       accounts: state.accounts.map((a) => ({ ...a, canChange: mine(a.connectedBy), accountLabel: mine(a.connectedBy) ? a.accountLabel : null, calendars: a.calendars.filter((c) => c.enabled || mine(a.connectedBy)) })),
@@ -76,7 +83,9 @@ export function createFakeAgendasGateway(state: FakeAgendas, me: () => string, n
       answer(() => {
         const before = state.accounts.find((a) => a.connectionId === reconnecting);
         if (before) {
-          state.accounts = state.accounts.map((a) => (a === before ? { ...a, problem: null, lastSyncedAt: now().toISOString(), calendars: a.calendars.map(read) } : a));
+          readLater(() => {
+            state.accounts = state.accounts.map((a) => (a.connectionId === before.connectionId ? { ...a, problem: null, lastSyncedAt: now().toISOString(), calendars: a.calendars.map(read) } : a));
+          });
           return { connectionId: before.connectionId, calendars: before.calendars };
         }
         const first = state.accounts.length === 0;
@@ -90,7 +99,10 @@ export function createFakeAgendasGateway(state: FakeAgendas, me: () => string, n
         if (!isLink(url)) throw new AgendaRefusedError('linkNotAllowed');
         if (!/\.ics$/i.test(url)) throw new AgendaRefusedError('notACalendar');
         if (calendarId) {
-          state.links = state.links.map((l) => (l.calendarId === calendarId ? read({ ...l, name, ownerMemberId, detail }) : l));
+          state.links = state.links.map((l) => (l.calendarId === calendarId ? { ...l, name, ownerMemberId, detail } : l));
+          readLater(() => {
+            state.links = state.links.map((l) => (l.calendarId === calendarId ? read(l) : l));
+          });
           return;
         }
         checkRoom();
@@ -104,6 +116,7 @@ export function createFakeAgendasGateway(state: FakeAgendas, me: () => string, n
       }),
     removeLink: ({ calendarId }) => answer(() => void (state.links = state.links.filter((l) => l.calendarId !== calendarId))),
     disconnectAccount: ({ connectionId }) => answer(() => void (state.accounts = state.accounts.filter((a) => a.connectionId !== connectionId))),
-    refreshAgendas: () => answer(() => changeAll(read)),
+    // One that has a problem goes on with it.
+    refreshAgendas: () => answer(() => changeAll((a) => (a.problem ? a : read(a)))),
   };
 }

@@ -52,11 +52,14 @@ export const setOnline = (online: boolean) => {
 export const createMemoryDevice = (): DeviceStore => {
   let filter = EVERYTHING;
   let view: View | null = null;
+  let connection: string | null = null;
   return {
     view: () => view,
     setView: (next) => void (view = next),
     filter: () => filter,
     setFilter: (next) => void (filter = next),
+    reconnecting: () => connection,
+    setReconnecting: (next) => void (connection = next),
   };
 };
 

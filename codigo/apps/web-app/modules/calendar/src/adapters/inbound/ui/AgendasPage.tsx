@@ -199,7 +199,9 @@ function Agendas({ context, connections, onBack }: { readonly context: FamilyCon
   const { now: read } = useCalendarDependencies();
   const [params, setParams] = useSearchParams();
   const [leaving, setLeaving] = useState<Account | null>(null);
-  const { accounts, links } = connections;
+  const { links } = connections;
+  // Of somebody else's account only what is on comes: with nothing on, there is nothing to show.
+  const accounts = connections.accounts.filter((a) => a.canChange || a.calendars.length > 0);
   const mine = { accounts: accounts.filter((a) => a.canChange), links: links.filter((l) => l.canChange) };
   const list = { context, now: read() };
   const hasMine = mine.accounts.length + mine.links.length > 0;
