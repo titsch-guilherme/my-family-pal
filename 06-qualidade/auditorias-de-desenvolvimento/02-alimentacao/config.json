@@ -1529,18 +1529,6 @@
       "decisao": "DEC-2605",
       "gatilho": "PR da rodada r43 no iPhone",
       "motivo": "O iPhone mostra o aviso geral de falha ao salvar, sem dizer o limite, até o PR da r43."
-    },
-    {
-      "rf": "RF-ALI-CARDAPIO-021",
-      "componentes": [
-        "app-ios"
-      ],
-      "verificacoes": [
-        "base"
-      ],
-      "decisao": "DEC-2605",
-      "gatilho": "PR da rodada r43 no iPhone",
-      "motivo": "A r43 mudou o RF e somou cenários que o iPhone ainda não tem; a base do iPhone é revalidada no PR da r43."
     }
   ],
   "consistencia": {

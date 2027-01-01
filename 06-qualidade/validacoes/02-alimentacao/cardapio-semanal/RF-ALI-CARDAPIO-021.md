@@ -19,7 +19,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-ALI-CARDAPIO-021` | `f9e123177322380a` | E18 | ali, ios |
+| RF | `RF-ALI-CARDAPIO-021` | `f9e123177322380a` | E21 | ali |
 | Cenário | `Compor o almoço com alimentos da busca` | `dec1e4d8123643d3` | E1 | — |
 | Cenário | `Porção de partida` | `914c8b4e3ae34fbc` | E1 | — |
 | Cenário | `Quantidades de cada pessoa` | `3afdb016671235bd` | E1 | — |
@@ -33,17 +33,17 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Limite de itens` | `8fd03a821a5a8adb` | E1 | — |
 | Cenário | `Alimento sem refeição marcada` | `21d72cdb90ee70fa` | E1 | — |
 | Cenário | `Cardápio criado antes` | `cc036d374ab9e70f` | E1 | — |
-| Cenário | `Semana com 150 itens` | `0910f118c8b7146e` | E18 | ali, ios |
-| Cenário | `Cardápio grande demais` | `72c46c17de130b39` | E18 | ali, ios |
-| RN | `RN-ALI-CARDAPIO-026` | `32114a4051ae4fb9` | E18 | ali, ios |
+| Cenário | `Semana com 150 itens` | `0910f118c8b7146e` | E21 | ali |
+| Cenário | `Cardápio grande demais` | `72c46c17de130b39` | E21 | ali |
+| RN | `RN-ALI-CARDAPIO-026` | `32114a4051ae4fb9` | E21 | ali |
 | RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` | E4 | — |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` | E1 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E18 | ios |
-| Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E18 | ios |
+| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E21 | — |
+| Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E21 | — |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -220,6 +220,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2027-01-01 | só web: Tela `alimentacao/AdicionarAlimento` 19c101e0→cd615884; Tela `alimentacao/Cardapio` 6a365010→33c0b402 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E8 |
 | V5 | 2027-01-01 | só web: RF `RF-ALI-CARDAPIO-021` 93be24d0→f9e12317; Cenário `Semana com 150 itens` novo; Cenário `Cardápio grande demais` novo; RN `RN-ALI-CARDAPIO-026` 37bb0734→32114a40; Tela `alimentacao/AdicionarAlimento` cd615884→d2b144de; Tela `alimentacao/Cardapio` 33c0b402→7519d96c | C08, C11, C13, C14, C15 | C01: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C02: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C03: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C04: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C05: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C06: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C07: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C09: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca); C10: no web a tela mostra o que o serviço devolve, e este PR não muda o serviço nem esse passo; C12: teste unitário refeito nesta execução e jornada E2E de dev ainda válida, porque a r43 não muda este passo (só os textos do limite da semana e o desenho da pergunta de restrição na busca) | E17 |
 | V6 | 2027-01-01 | só and: RF `RF-ALI-CARDAPIO-021` falta em ali, and, ios; Cenário `Semana com 150 itens` falta em ali, and, ios; Cenário `Cardápio grande demais` falta em ali, and, ios; RN `RN-ALI-CARDAPIO-026` falta em ali, and, ios; Tela `alimentacao/AdicionarAlimento` falta em and, ios; Tela `alimentacao/Cardapio` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C11, C12, C13, C14, C15 | C10: a soma é do serviço e este PR não muda a lista de compras no Android | E18 |
+| V7 | 2027-01-01 | só ios: RF `RF-ALI-CARDAPIO-021` falta em ali, ios; Cenário `Semana com 150 itens` falta em ali, ios; Cenário `Cardápio grande demais` falta em ali, ios; RN `RN-ALI-CARDAPIO-026` falta em ali, ios; Tela `alimentacao/AdicionarAlimento` falta em ios; Tela `alimentacao/Cardapio` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C11, C12, C13 | C10: a soma é do serviço e a lista de compras do iPhone não muda neste PR; C14: NÃO validado no iPhone, adiado pela DEC-2605 até o PR da r43, que traz o teste e revalida; C15: NÃO validado no iPhone, adiado pela DEC-2605 até o PR da r43, que traz o teste e revalida | E21 |
 
 ## 5. Critérios retirados
 
