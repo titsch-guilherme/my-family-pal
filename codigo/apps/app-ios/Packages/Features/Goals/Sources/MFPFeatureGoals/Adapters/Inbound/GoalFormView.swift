@@ -8,6 +8,7 @@ public struct GoalFormView: View {
     let onBack: () -> Void
     let onDone: () -> Void
     @State private var snackbar = MfpSnackbarCenter()
+    @Environment(\.mfpSheetTexts) private var texts
 
     /// Medidas mais comuns em objetivos, mostradas antes de "Ver as 25 medidas" (as do protótipo aprovado).
     static let featured = ["circumference-waist", "circumference-abdomen", "circumference-arm-flexed-right",
@@ -29,6 +30,12 @@ public struct GoalFormView: View {
         }
         .goalsNotice(model.session, on: snackbar)
         .task { if model.state == .loading { await model.refresh() } }
+        .mfpDialog(isPresented: $model.askingToDiscard) {
+            MfpDialog(texts.discardTitle, actions: [
+                MfpDialogAction(texts.keepEditing) { model.askingToDiscard = false },
+                MfpDialogAction(texts.discard, variant: .danger) { model.askingToDiscard = false; onBack() },
+            ]) {}
+        }
     }
 
     private var dockTitle: String {
@@ -36,7 +43,11 @@ public struct GoalFormView: View {
         return model.step == .values ? T.goalsCreate : T.commonContinue
     }
 
-    private func back() { if !model.back() { onBack() } }
+    /// "Voltar" of the edition asks first when something changed (RN-SAU-OBJETIVO-012); while it is being saved it waits.
+    func back() {
+        if editing, model.busy { return }
+        if model.changed { model.askingToDiscard = true } else if !model.back() { onBack() }
+    }
 
     private func primary() {
         if editing || model.step == .values {

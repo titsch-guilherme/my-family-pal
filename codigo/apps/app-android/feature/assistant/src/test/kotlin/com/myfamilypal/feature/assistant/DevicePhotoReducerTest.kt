@@ -8,6 +8,7 @@ import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.feature.assistant.adapters.outbound.DevicePhotoReducer
+import com.myfamilypal.feature.assistant.adapters.deletePhotosLeftBehind
 import com.myfamilypal.feature.assistant.adapters.photoAuthority
 import com.myfamilypal.feature.assistant.domain.MAX_FILE_BYTES
 import com.myfamilypal.feature.assistant.domain.ReducedPhoto
@@ -54,6 +55,15 @@ class DevicePhotoReducerTest {
         assertEquals(2048 to 1024, seen.width to seen.height)
         assertFalse("rua das flores" in sent.decodeToString())
         assertFalse(file.exists())
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-014) a photo of the camera left behind is deleted, and one just taken stays`() {
+        val now = System.currentTimeMillis()
+        val old = File(folder, "old.jpg").apply { writeText("x"); setLastModified(now - 2 * 60 * 60 * 1000) }
+        val fresh = File(folder, "fresh.jpg").apply { writeText("x") }
+        deletePhotosLeftBehind(context, now)
+        assertEquals(false to true, old.exists() to fresh.exists())
     }
 
     @Test

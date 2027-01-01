@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.assistant.adapters.inbound
 
+import android.icu.text.DisplayContext
+import android.icu.text.RelativeDateTimeFormatter
+import android.icu.util.ULocale
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -9,9 +12,12 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.assistant.R
 import com.myfamilypal.feature.assistant.domain.CardLink
 import com.myfamilypal.feature.assistant.domain.MessagePart
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 // What the ids that come from the service mean on this screen. An id this version does not know is never shown raw.
@@ -203,6 +209,21 @@ internal fun shortDay(date: LocalDate): String {
     return DateTimeFormatter.ofPattern(if (locale.language == "pt") "dd/MM" else "MM/dd", locale).format(date)
 }
 
+/** "Hoje, 13:01", "Ontem, 09:01", "5 dez": in the time of the device. */
+@Composable
+@ReadOnlyComposable
+internal fun momentText(moment: Instant): String = momentText(moment, Instant.now(), ZoneId.systemDefault(), appLocale())
+
+internal fun momentText(moment: Instant, now: Instant, zone: ZoneId, locale: Locale): String {
+    val isPortuguese = locale.language == "pt"
+    val at = moment.atZone(zone)
+    val daysAgo = ChronoUnit.DAYS.between(at.toLocalDate(), now.atZone(zone).toLocalDate())
+    if (daysAgo > 1) return DateTimeFormatter.ofPattern(if (isPortuguese) "d MMM" else "MMM d", locale).format(at).removeSuffix(".")
+    val day = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale), null, RelativeDateTimeFormatter.Style.LONG, DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE)
+        .format(if (daysAgo == 1L) RelativeDateTimeFormatter.Direction.LAST else RelativeDateTimeFormatter.Direction.THIS, RelativeDateTimeFormatter.AbsoluteUnit.DAY)
+    return "$day, ${DateTimeFormatter.ofPattern(if (isPortuguese) "HH:mm" else "h:mm a", locale).format(at)}"
+}
+
 @Composable
 @ReadOnlyComposable
 internal fun appLocale(): Locale = LocalConfiguration.current.locales[0]
@@ -231,6 +252,7 @@ internal fun routeOf(link: CardLink, isOwn: Boolean = false): MfpRoute? {
         "nutrition.targets" -> id?.let { MfpRoute.MacroTargets(it) }
         "nutrition.food" -> if (id != null) MfpRoute.FoodDetail(id) else MfpRoute.Foods
         "nutrition.recipe" -> if (id != null) MfpRoute.RecipeDetail(id) else MfpRoute.Recipes()
+        "assistant.actions" -> MfpRoute.AssistantActions
         "health.workout" -> if (id != null) MfpRoute.WorkoutEdit(id) else MfpRoute.Workouts
         "health.workoutSummary" -> id?.let { MfpRoute.SavedWorkoutSummary(it) }
         "health.exercise" -> if (id != null) MfpRoute.ExerciseDetail(id) else MfpRoute.ExerciseLibrary()

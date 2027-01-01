@@ -1,6 +1,6 @@
 /**
- * What "Personalizar navegação" offers (RN-APP-NAV-001, RN-INI-ATALHO-001), without what prod hides: the
- * destinations `tasks` and `calendar` come in when prod shows them (DIV-1266). A test compares it with the web-app.
+ * What "Personalizar navegação" offers (RN-APP-NAV-001, RN-INI-ATALHO-001), without what prod hides. A test
+ * compares it with the web-app and with `hiddenModules` of prod (DIV-1266).
  */
 export const DESTINATIONS = {
   home: [],
@@ -8,6 +8,8 @@ export const DESTINATIONS = {
   health: ['health/workouts', 'health/goals', 'health/measurements'],
   assistant: [],
   family: [],
+  tasks: [],
+  calendar: [],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 
 export type DestinationId = keyof typeof DESTINATIONS;

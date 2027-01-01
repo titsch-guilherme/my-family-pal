@@ -297,6 +297,9 @@ object MenuRules {
 
     /** An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018). */
     const val AMOUNT_MAX = 10_000.0
+
+    /** The quantity of an item of the meal has another limit in the contract (RN-ALI-CARDAPIO-026). */
+    const val ITEM_QUANTITY_MAX = 9_999.0
     private val AMOUNT = Regex("""\d+([.,]\d*)?|[.,]\d+""")
 
     fun parseAmount(text: String): Double? {

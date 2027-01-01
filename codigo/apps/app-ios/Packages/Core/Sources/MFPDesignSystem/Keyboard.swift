@@ -33,6 +33,13 @@ import UIKit
     }
 }
 
+/// A phone on its side with the keyboard open: of a search, only the way out, the field and the results fit (SAU-P-48, SAU-P-56).
+@MainActor @propertyWrapper public struct MfpTypingOnSide: DynamicProperty {
+    @Environment(\.verticalSizeClass) private var height
+    public init() {}
+    public var wrappedValue: Bool { height == .compact && MfpKeyboard.shared.isOpen }
+}
+
 /// RN-APP-TELA-003: how a panel over the main action (the rest of the workout) shows with the keyboard open.
 public enum MfpFooterPanel: Sendable { case full, oneLine, hidden }
 

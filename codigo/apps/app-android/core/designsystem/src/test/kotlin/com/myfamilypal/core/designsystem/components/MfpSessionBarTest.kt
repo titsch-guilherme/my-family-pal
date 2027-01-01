@@ -1,5 +1,10 @@
 package com.myfamilypal.core.designsystem.components
 
+import kotlin.test.assertFalse
+import org.robolectric.annotation.GraphicsMode
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
@@ -76,6 +81,39 @@ class MfpSessionBarTest {
         withDock = false
         compose.waitForIdle()
         assertEquals(false, docks.carriesAboveNavigation)
+    }
+
+    private fun card(time: String, meta: String) = compose.setContent { MfpTheme { MfpSessionBar("Puxar 1", time, meta, "Continuar", "Treino em andamento. Continuar", { taps++ }) } }
+    private var taps = 0
+    private fun lineOf(text: String): TextLayoutResult = mutableListOf<TextLayoutResult>().also {
+        compose.onNodeWithText(text, substring = true, useUnmergedTree = true).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(it)
+    }.first()
+
+    /** SAU-P-55: nothing of the line is cut, and the card is still what one taps and what the reader says. */
+    @Test
+    @Config(fontScale = 2f)
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `(RF-SAU-EXECUCAO-015) C09 com a fonte em 200 por cento a linha aparece inteira e o botao da lugar a ela`() {
+        card("Descanso 0:45", "Exercício 3 de 7")
+        assertFalse(lineOf("Exercício 3 de 7").hasVisualOverflow)
+        compose.onNodeWithText("Continuar", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Treino em andamento. Continuar").performClick()
+        assertEquals(1, taps)
+    }
+
+    @Test
+    @Config(qualifiers = "w1000dp-h800dp", fontScale = 2f)
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `(RF-SAU-EXECUCAO-015) C09 com a fonte em 200 por cento e lugar para os dois, o botao fica`() {
+        card("12:04", "Exercício 3 de 7")
+        assertEquals(1, lineOf("Exercício 3 de 7").lineCount)
+        compose.onNodeWithText("Continuar", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-015) C09 com a fonte padrao o botao fica`() {
+        card("Descanso 0:45", "Exercício 3 de 7")
+        compose.onNodeWithText("Continuar", useUnmergedTree = true).assertIsDisplayed()
     }
 
     /** A dock of the screen's own, as in Objetivos: the notices of the app stay above it too (DIV-2736). */

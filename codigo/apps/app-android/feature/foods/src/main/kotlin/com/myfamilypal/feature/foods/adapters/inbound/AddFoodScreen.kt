@@ -34,6 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -111,9 +114,26 @@ private fun AddFoodContentOf(viewModel: AddFoodViewModel) {
     val detailFood by viewModel.detailFood.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
-    LaunchedEffect(Unit) { viewModel.shown() }
+    LeavingScreen(viewModel)
     ShowNotice(viewModel::takeNotice, snackbar)
     AddFoodScreen(state, busy, error, detailFood, snackbar, viewModel)
+}
+
+/**
+ * Tells [viewModel] when the person goes to another screen of the app: as the change starts, and not when this one is gone, at
+ * the end of its animation, or an answer in between would speak on a screen that is going away. Turning the device, or leaving
+ * the app, pauses the activity as well, and is not leaving.
+ */
+@Composable
+private fun LeavingScreen(viewModel: AddFoodViewModel) {
+    val activity = LocalContext.current.activity()
+    LaunchedEffect(Unit) { viewModel.shown() }
+    LifecycleResumeEffect(viewModel) {
+        viewModel.inFront()
+        onPauseOrDispose {
+            if ((activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != false) viewModel.leftScreen()
+        }
+    }
 }
 
 @Composable
@@ -144,6 +164,7 @@ internal fun AddFoodScreen(
             seenLogs = logs
             detail = null
             quickOpen = false
+            discardOpen = false
             // Back to the top, where the day's summary already counts what was just logged (as the web).
             scroll.scrollTo(0)
         }
@@ -153,7 +174,8 @@ internal fun AddFoodScreen(
     // The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
     val scanBack = { if (scan is Scan.Camera) vm.closeScanner() else vm.openScanner() }
     val back = { if (scan != null) scanBack() else if (chosenCount > 0) {
-            vm.giveUp()
+            // For the menu, the question is about the items: it is taken back.
+            if (s?.menu != null) vm.giveUp()
             discardOpen = true
         } else navigator.back() }
     BackHandler(enabled = chosenCount > 0 || scan != null) { back() }
@@ -250,10 +272,10 @@ internal fun AddFoodScreen(
                 vm.openDetail(it)
                 detail = it
             }, onQuick = {
-                vm.giveUp()
+                vm.leave()
                 quickOpen = true
             }, onCreate = {
-                vm.giveUp()
+                if (menu != null) vm.giveUp()
                 createOpen = true
             })
         }
@@ -274,7 +296,8 @@ internal fun AddFoodScreen(
             }
         }
     }
-    askingList?.let { (items, warning) -> RestrictionDialog(warning, s.memberName, onConfirm = { vm.log(items) }, onDismiss = vm::cancelChosen) }
+    // The question waits for a sheet or a dialog already open.
+    askingList?.takeUnless { createOpen || discardOpen }?.let { (items, warning) -> RestrictionDialog(warning, s.memberName, onConfirm = { vm.log(items) }, onDismiss = vm::cancelChosen) }
     menuDialog()
     if (discardOpen) {
         MfpDialog(
@@ -287,6 +310,9 @@ internal fun AddFoodScreen(
             danger = false,
             onConfirm = {
                 discardOpen = false
+                // Discarding takes back a "Registrar" still reading, and its question if it came meanwhile.
+                vm.giveUp()
+                vm.cancelChosen()
                 navigator.back()
             },
             onDismiss = { discardOpen = false },
@@ -814,4 +840,11 @@ private fun CameraReader(vm: BarcodeScanner) {
             },
         )
     }
+}
+
+/** The activity the screen is in, also inside a context with another language or theme. */
+private tailrec fun android.content.Context.activity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.activity()
+    else -> null
 }

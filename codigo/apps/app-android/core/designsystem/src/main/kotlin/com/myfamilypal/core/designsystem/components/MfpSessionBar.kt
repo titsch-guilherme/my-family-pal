@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,6 +42,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
@@ -58,7 +60,8 @@ private val PausedGlyph: ImageVector by lazy { mfpStrokeIcon("SessionBarPaused",
 
 /**
  * SessionBar (mfp-session-bar): the workout in progress above the main navigation (RF-SAU-EXECUCAO-015). The whole card is
- * one button, read as [label]; [action] only looks like a button. With a larger system font the title may take two lines.
+ * one button, read as [label]; [action] only looks like a button. With a larger system font the title may take two lines,
+ * the line under it takes what it needs, and [action] gives it its place when the two do not fit side by side (SAU-P-55).
  */
 @Composable
 fun MfpSessionBar(
@@ -76,8 +79,23 @@ fun MfpSessionBar(
     val accent = if (paused) c.warningFg else c.moduleSaudeFg
     val shape = RoundedCornerShape(16.dp)
     val compact = mfpCompactWindow()
+    val larger = LocalDensity.current.fontScale > 1f
+    // Tabular figures: the text does not move as the seconds go by.
+    val metaStyle = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Normal, fontFeatureSettings = "tnum")
+    val actionStyle = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold)
+    val line = buildAnnotatedString {
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = if (style == MfpSessionBarStyle.Rest) c.moduleSaudeFg else c.textPrimary)) { append(time) }
+        append(" · ")
+        append(meta)
+    }
     // From 600 dp the card is centred, at most 640 wide, 16 from the sides.
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        val showsAction = !larger || rememberTextMeasurer().let { m ->
+            val card = if (compact) maxWidth - 24.dp else minOf(maxWidth - 32.dp, 640.dp)
+            // What is not text: the paddings of the card (16 and 9), the glyph, the gaps and the padding of the button.
+            val room = with(LocalDensity.current) { (card - 25.dp - 40.dp - 24.dp - 35.dp).toPx() }
+            m.measure(line, metaStyle, maxLines = 1).size.width + m.measure(action, actionStyle, maxLines = 1).size.width <= room
+        }
         Row(
             Modifier
                 .padding(start = if (compact) 12.dp else 16.dp, end = if (compact) 12.dp else 16.dp, bottom = 8.dp)
@@ -104,24 +122,19 @@ fun MfpSessionBar(
                     title,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold),
                     color = c.textPrimary,
-                    maxLines = if (LocalDensity.current.fontScale > 1f) 2 else 1,
+                    maxLines = if (larger) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = if (style == MfpSessionBarStyle.Rest) c.moduleSaudeFg else c.textPrimary)) { append(time) }
-                        append(" · ")
-                        append(meta)
-                    },
-                    // Tabular figures: the text does not move as the seconds go by.
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Normal, fontFeatureSettings = "tnum"),
+                    line,
+                    style = metaStyle,
                     color = c.textSecondary,
-                    maxLines = 1,
+                    maxLines = if (larger) Int.MAX_VALUE else 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Box(Modifier.heightIn(min = 40.dp).background(c.actionPrimaryBg, CircleShape).padding(horizontal = 17.5.dp), contentAlignment = Alignment.Center) {
-                Text(action, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold), color = c.actionPrimaryFg, maxLines = 1)
+            if (showsAction) Box(Modifier.heightIn(min = 40.dp).background(c.actionPrimaryBg, CircleShape).padding(horizontal = 17.5.dp), contentAlignment = Alignment.Center) {
+                Text(action, style = actionStyle, color = c.actionPrimaryFg, maxLines = 1)
             }
         }
     }

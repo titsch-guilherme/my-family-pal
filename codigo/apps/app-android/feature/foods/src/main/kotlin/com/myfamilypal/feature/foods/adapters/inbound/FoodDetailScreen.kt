@@ -333,8 +333,9 @@ private val CORE_ORDER = listOf("carbohydrate", "protein", "fat")
 internal fun factsRows(food: FoodDetail): List<MfpNutritionRow> {
     val informed = food.nutrientsPer100
     fun value(id: String, n: Double) = "${FoodsFormat.num(n)} ${FoodsFormat.nutrientUnit(id)}"
+    val childName = childNames()
     fun children(parent: String) = informed.keys.filter { FoodsFormat.nutrientParent(it) == parent }
-        .map { MfpNutritionRow(it, FoodsFormat.nutrientName(it), value(it, informed.getValue(it)), MfpNutritionLevel.Child) }
+        .map { MfpNutritionRow(it, childName(it), value(it, informed.getValue(it)), MfpNutritionLevel.Child) }
     val core = mapOf("carbohydrate" to food.per100.carbsG, "protein" to food.per100.proteinG, "fat" to food.per100.fatG)
     val rows = mutableListOf(MfpNutritionRow("energy", stringResource(R.string.nutrition_calories), "${FoodsFormat.num(food.per100.kcal, 0)} kcal", MfpNutritionLevel.Core))
     for (id in CORE_ORDER) {

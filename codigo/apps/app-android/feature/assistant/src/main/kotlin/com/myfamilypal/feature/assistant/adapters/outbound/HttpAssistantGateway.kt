@@ -4,6 +4,7 @@ import com.myfamilypal.core.common.IdGenerator
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.common.code
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
@@ -13,22 +14,34 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.SignedUploads
 import com.myfamilypal.core.networking.stream
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantAction
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.ConversationSummary
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Feedback
 import com.myfamilypal.feature.assistant.domain.Photo
+import com.myfamilypal.feature.assistant.domain.Rating
+import com.myfamilypal.feature.assistant.domain.RatingReason
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.SENT_PHOTO_TYPE
 import com.myfamilypal.feature.assistant.domain.SessionContext
 import com.myfamilypal.feature.assistant.domain.SharedInvite
+import com.myfamilypal.feature.assistant.domain.UndoResult
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import javax.inject.Inject
+
+/** The most the service gives of a list at a time. */
+private const val PAGE = 50
 
 /** HTTP adapter of [AssistantGateway]: the api-agente service (`codigo/contratos/agent`, `/agent/v1`). */
 class HttpAssistantGateway(
@@ -93,6 +106,64 @@ class HttpAssistantGateway(
         return command("ResolvePendingAction", body) { it.toResolution() }
     }
 
+    override suspend fun undo(actionId: String): MfpResult<UndoResult> =
+        when (val answer = tell("UndoAssistantAction", buildJsonObject { put("actionId", actionId) })) {
+            is MfpResult.Success -> MfpResult.Success(UndoResult.Done)
+            is MfpResult.Failure -> when (answer.error.code) {
+                // The service did not say: it may have been undone.
+                null -> answer
+                "undo-expired", "action-not-found" -> MfpResult.Success(UndoResult.Expired)
+                else -> MfpResult.Success(UndoResult.Refused)
+            }
+        }
+
+    override suspend fun rate(conversationId: String, messageId: String, feedback: Feedback): MfpResult<Unit> {
+        val body = buildJsonObject {
+            put("conversationId", conversationId)
+            put("messageId", messageId)
+            feedback.rating?.let { put("rating", if (it == Rating.Helped) "helped" else "not_helped") }
+            feedback.reason?.let { reason ->
+                put(
+                    "reason",
+                    when (reason) {
+                        RatingReason.NotUnderstood -> "not_understood"
+                        RatingReason.WrongInformation -> "wrong_information"
+                        RatingReason.UnrequestedAction -> "unrequested_action"
+                        RatingReason.Other -> "other"
+                    },
+                )
+            }
+            feedback.sharesConversation?.let { put("shareConversation", it) }
+        }
+        return tell("RateAssistantMessage", body)
+    }
+
+    override suspend fun conversations(): MfpResult<List<ConversationSummary>> = everyPage("ListConversations") { it.toConversationSummary() }
+
+    override suspend fun actions(): MfpResult<List<AssistantAction>> = everyPage("ListMyAssistantActions") { it.toAssistantAction() }
+
+    override suspend fun deleteConversation(conversationId: String): MfpResult<Unit> = tell("DeleteConversation", buildJsonObject { put("conversationId", conversationId) })
+
+    override suspend fun deleteAllConversations(): MfpResult<Unit> = tell("DeleteAllConversations", buildJsonObject { })
+
+    private suspend fun <T> everyPage(name: String, parse: (JsonObject) -> T): MfpResult<List<T>> {
+        val all = mutableListOf<T>()
+        var cursor: String? = null
+        do {
+            val page = read(name, mapOf("limit" to "$PAGE") + listOfNotNull(cursor?.let { "cursor" to it })) { answer ->
+                answer.getValue("items").jsonArray.map { parse(it.jsonObject) } to answer["nextCursor"]?.jsonPrimitive?.contentOrNull
+            }
+            when (page) {
+                is MfpResult.Failure -> return page
+                is MfpResult.Success -> {
+                    all += page.value.first
+                    cursor = page.value.second
+                }
+            }
+        } while (cursor != null)
+        return MfpResult.Success(all)
+    }
+
     override suspend fun invite(inviteId: String): MfpResult<SharedInvite> {
         val context = when (val answer = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
             is MfpResult.Failure -> return answer
@@ -108,8 +179,12 @@ class HttpAssistantGateway(
             put("conversationId", conversationId)
             put("messageId", messageId)
         }
-        return api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, "StopResponse"), body, ids.newId()).map { }
+        return tell("StopResponse", body)
     }
+
+    /** A command whose answer says nothing more than that it was accepted. */
+    private suspend fun tell(name: String, body: JsonObject): MfpResult<Unit> =
+        api.command<JsonObject, JsonObject>(ApiPaths.agentCommand(1, name), body, ids.newId()).map { }
 
     /** What a command answers comes in the `result` of its acceptance, as in every service. */
     private suspend fun <T> command(name: String, body: JsonObject, parse: (JsonObject) -> T): MfpResult<T> =
