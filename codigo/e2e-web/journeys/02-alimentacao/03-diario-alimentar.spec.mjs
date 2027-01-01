@@ -275,6 +275,8 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
     await chooseFood(page, 'iogurte natural desnatado', 'Iogurte, natural, desnatado');
     await register(page, { amount: 100, unit: 'gramas' });
+    // "Registrar" waits for the food and the restrictions (RN-ALI-RESTRICAO-006): leaving before the notice records nothing.
+    await expect(page.getByRole('status').filter({ hasText: 'Iogurte, natural, desnatado registrado no café da manhã.' })).toBeVisible();
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' })).toBeVisible();
     await meal(page, 'Café da manhã').getByRole('button', { name: 'Copiar de outro dia' }).click();
