@@ -52,6 +52,7 @@ import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSetupGuide
 import com.myfamilypal.core.designsystem.components.MfpSetupGuideStep
+import com.myfamilypal.core.designsystem.components.MfpRereadOnReconnect
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
@@ -411,7 +412,7 @@ private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: 
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.menu_repeat_which_week), closeLabel = stringResource(R.string.common_close)) {
         when (val w = weeks) {
             Load.Loading -> MenuLoading(MenuShape.List, modifier = Modifier.padding(horizontal = 16.dp))
-            is Load.Failed -> Note(stringResource(R.string.common_load_error), Modifier.padding(horizontal = 16.dp))
+            is Load.Failed -> MenuLoadError(vm::loadPastWeeks)
             is Load.Ready -> {
                 // The weeks before the one on screen, the current week included: next week repeats this one (DIV-206).
                 val past = w.value
@@ -463,7 +464,8 @@ fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
                     days.forEach { (day, whenText) ->
                         GroupHeading("$whenText, ${MenuFormat.weekdayInText(day.date)} ${day.date.dayOfMonth}")
                         if (t.tomorrowUnread && day === t.tomorrow) {
-                            MfpBanner(stringResource(R.string.common_load_error), tone = MfpTone.Danger, actions = {
+                            MfpRereadOnReconnect(viewModel::retryTomorrow)
+                            MfpBanner(loadErrorText(), tone = MfpTone.Danger, actions = {
                                 MfpButton(stringResource(R.string.common_retry), viewModel::retryTomorrow, style = MfpButtonStyle.Text, busy = t.retrying)
                             })
                         } else if (day.meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))

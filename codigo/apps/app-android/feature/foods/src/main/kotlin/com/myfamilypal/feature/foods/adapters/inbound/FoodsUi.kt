@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
+import com.myfamilypal.core.designsystem.components.MfpLoadError
 import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import androidx.compose.foundation.layout.Arrangement
@@ -210,13 +211,8 @@ internal fun FoodsWorking() {
 }
 
 @Composable
-internal fun FoodsLoadError(onRetry: (() -> Unit)?) {
-    MfpEmptyState(
-        title = stringResource(R.string.common_load_error),
-        tone = MfpTone.Danger,
-        actions = onRetry?.let { retry -> { MfpButton(stringResource(R.string.common_retry), retry, style = MfpButtonStyle.Outline) } },
-    )
-}
+internal fun FoodsLoadError(onRetry: (() -> Unit)?) =
+    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry)
 
 /** Group heading of a list ("Da família (3)", "Catálogo base"): 14 sp 600, secondary. */
 @Composable
