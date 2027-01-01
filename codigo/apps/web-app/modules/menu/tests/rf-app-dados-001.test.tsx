@@ -61,6 +61,22 @@ describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', 
     expect(screen.queryByText(/Não foi possível/)).toBeNull();
   });
 
+  it.each(['getContext', 'getWeeklyMenu'] as const)('[RF-APP-DADOS-001] C01 Abrir com o que está guardado: today is on screen and %s fails when read again, and the meals stay (DIV-2802)', async (read) => {
+    const fake = createFakeMenuGateway(createFakeMenuState('adult'));
+    let down = false;
+    const { client } = await renderMenu('/menu/today', { gateway: { [read]: async (...args: never[]) => {
+      if (down) throw new Error('unavailable');
+      return (fake[read] as (...a: never[]) => unknown)(...args);
+    } } });
+    await screen.findByText('Hoje, sábado 12');
+    const failed = () => client.getQueryCache().findAll({ queryKey: ['menu'] }).some((q) => q.state.status === 'error' && !!q.state.data);
+    down = true;
+    void client.invalidateQueries({ queryKey: ['menu'] });
+    await waitFor(() => expect(failed()).toBe(true), { timeout: 4_000 });
+    expect(screen.getByText('Hoje, sábado 12')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('[RF-APP-DADOS-001] C04 Carga rápida não pisca: before 300 ms there is no skeleton', async () => {
     await renderMenu('/menu', { gateway: { getWeeklyMenu: never } });
     await screen.findByText('Esta semana');

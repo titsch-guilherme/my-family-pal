@@ -31,7 +31,8 @@ export function TodayPage() {
       </Screen>
     );
   }
-  if (context.isError || thisWeek.isError || !context.data) {
+  // What was already read stays on screen when reading it again fails.
+  if (!context.data || (thisWeek.isError && !thisWeek.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.data ? thisWeek.refetch() : context.refetch())}>{t.common.retry}</Button>} />
