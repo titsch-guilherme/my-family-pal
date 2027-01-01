@@ -15,6 +15,17 @@ atualizado: 2027-01-01
 - `getAccessToken` recusa com `not-renewed` quando a pessoa continua na conta mas a renovação falhou. `null` segue querendo dizer "sem sessão".
 - O cliente HTTP trata essa recusa como `network` e não envia o pedido. As leituras se repetem pela regra do app.
 
+## No Chromium, com o treino sem conexão (achado 1 da revisão do PR 1200)
+
+A conexão volta com o token vencido e a renovação em 503, com o build de produção e a API simulada.
+
+| | Antes | Agora |
+|---|---|---|
+| Rascunho com a série pendente | sai sem token, recebe 401 e conta como recusa | não sai enquanto a renovação falha |
+| Depois que a renovação volta | nada mais o envia | 1 rascunho, com a série no serviço, na próxima tentativa (até 60 s) |
+
+Os casos de séries, salvar, tudo sem conexão e resposta perdida deram o mesmo resultado do PR 1200.
+
 ## Cuidado
 
 - Página tomada por outra conta (`withholdTokens`, `DIV-2500`) e sessão que se renova como outra pessoa continuam em `null`. Se contassem como falha de rede, um pedido da pessoa anterior poderia ser repetido e sair como a nova.
