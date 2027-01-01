@@ -23,9 +23,26 @@ const forgetIn = (storage: Storage): void => {
   }
 };
 
-/** Erases from this browser's storages what the modules kept of the family. */
+/** Said on the window, which every module of the page shares, even one that brings its own copy of this file. */
+const FAMILY_FORGOTTEN = 'mfp:family-forgotten';
+
+/** Erases from this browser's storages what the modules kept of the family, and tells who has a copy in memory. */
 export function forgetFamilyStorage(): void {
   storages().forEach(forgetIn);
+  tellFamilyForgotten();
+}
+
+/** Only tells, for who already erased what had to go. */
+export const tellFamilyForgotten = (): void => void globalThis.dispatchEvent(new Event(FAMILY_FORGOTTEN));
+
+/**
+ * For what a module keeps in memory beside the storages and has to drop with them: leaving the family, without leaving the
+ * account, does not load the page again. Returns how to stop listening.
+ */
+export function onFamilyForgotten(listener: () => void): () => void {
+  // Modules register when they load, which may also happen without a browser (their contract tests run in Node).
+  globalThis.addEventListener?.(FAMILY_FORGOTTEN, listener);
+  return () => globalThis.removeEventListener?.(FAMILY_FORGOTTEN, listener);
 }
 
 /** Whose entries a storage has. Erased with them. */
@@ -40,13 +57,15 @@ export const readOwner = (value: string | null): Account | null => {
   }
 };
 
-const own = (storage: Storage, account: Account): void => {
+const write = (storage: Storage, key: string, value: string | null): void => {
   try {
-    storage.setItem(STORAGE_OWNER, JSON.stringify(account));
+    if (value === null) storage.removeItem(key);
+    else storage.setItem(key, value);
   } catch {
-    // storage full or blocked: only the change of account within this page is noticed
+    // storage full or blocked: only the change of account or of family within this page is noticed
   }
 };
+const own = (storage: Storage, account: Account): void => write(storage, STORAGE_OWNER, JSON.stringify(account));
 
 /**
  * The account that signed in takes the storages: what another one left there is erased (ADR-0038 item 3), also after a page
@@ -68,6 +87,30 @@ export function claimFamilyStorage(account: Account): () => void {
   erase();
   for (const storage of storages()) own(storage, account);
   return erase;
+}
+
+/** Whose family the entries of a storage are of. */
+const STORAGE_FAMILY = 'mfp.family';
+
+/**
+ * The family the person is in takes the storages (ADR-0038 item 3). Each has its own owner, as with the account: when the
+ * family was changed on another tab, the shared storage may already have what the person did in the new one, and it stays.
+ * Entries without an owner are of `before`, the family this page knew. Says whether anything was erased, and how to erase
+ * it again, for what the screens of before write as they close.
+ */
+export function claimStorageOfFamily(familyId: string | null, before: string | null): { readonly erased: boolean; readonly eraseAgain: () => void } {
+  const taken = storages().filter((storage) => (storage.getItem(STORAGE_FAMILY) ?? before ?? familyId) !== familyId);
+  const erase = () => {
+    for (const storage of taken) {
+      const account = storage.getItem(STORAGE_OWNER);
+      forgetIn(storage);
+      write(storage, STORAGE_OWNER, account);
+      write(storage, STORAGE_FAMILY, familyId);
+    }
+  };
+  erase();
+  for (const storage of storages()) write(storage, STORAGE_FAMILY, familyId);
+  return { erased: taken.length > 0, eraseAgain: erase };
 }
 
 /**

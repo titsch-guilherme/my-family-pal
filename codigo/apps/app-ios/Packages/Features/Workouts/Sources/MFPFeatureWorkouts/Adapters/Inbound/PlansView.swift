@@ -152,7 +152,7 @@ struct PlansView: View {
     /// "Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas" or "Por dia da semana · 3 treinos".
     private func summary(_ p: PlanSummary) -> String {
         p.weekly ? T.healthJoinDot(T.workoutsPlanByWeekday, Fmt.workouts(p.workouts))
-            : T.healthJoinDot(T.workoutsWorkoutPlanByStructure, T.workoutsCycleSummary(p.days, Fmt.workouts(p.workouts), Fmt.rests(p.rests)))
+            : T.healthJoinDot(T.workoutsWorkoutPlanByStructure, Fmt.cycle(p.days, Fmt.workouts(p.workouts), Fmt.rests(p.rests)))
     }
 
     /// Whose plan it is, what it has and when it was saved.

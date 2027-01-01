@@ -54,13 +54,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Conteúdo por porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-009.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Conteúdo por porção | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita009Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Conteúdo por porção | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita009Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Conteúdo por porção | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita009Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Conteúdo por porção | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Conteúdo por porção | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-009.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Conteúdo por porção | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/02-receitas-da-familia.spec.mjs` | dev | E4 | passou |
 | C02 Nutrientes por porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-009.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Nutrientes por porção | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita009Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Nutrientes por porção | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita009Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Nutrientes por porção | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita009Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Nutrientes por porção | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Nutrientes por porção | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-009.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Nutrientes por porção | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/02-receitas-da-familia.spec.mjs` | dev | E4 | passou |
 
 ## 2. Execuções
 
@@ -70,7 +72,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2027-01-01 | `493cfd7d8d` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-DIARIO-021` no Android (branch `claude/registro-termina-sozinho-android-1798787663`); a linha sob Gordura usa o nome curto (DIV-2771); suíte completa do app Android: 5.425 testes, nenhuma falha |
+| E3 | 2027-01-01 | `0805caaece` | Local (Vitest, nuvem) | passou | [PR 1179](https://github.com/titsch-guilherme/my-family-pal/pull/1179): DIV-2771 no web ("Saturada" sob Gordura): suítes `web-app/recipes` 84 e `web-app/teclado` 70, sem falha; `receitas-detalhe` e `receitas-detalhe-flexivel` de 97,8% a 98,5% do protótipo |
+| E4 | 2027-01-01 | `25a9976743` | dev (Playwright, web-app publicado de `25a9976743`) | passou | [PR 1183](https://github.com/titsch-guilherme/my-family-pal/pull/1183): jornada web `02-receitas-da-familia`, às 12:31 UTC, com os PRs 1171 e 1179 publicados |
+| E5 | 2027-01-01 | `493cfd7d8d` | Local (JVM, Gradle, nuvem) | passou | [PR 1177](https://github.com/titsch-guilherme/my-family-pal/pull/1177); a linha sob Gordura usa o nome curto (DIV-2771); suíte completa do app Android: 5.425 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 

@@ -220,6 +220,16 @@ export function placeMenu(list: ShoppingList, menu: Pick<WeeklyMenu, 'weekStart'
   return reconcile({ ...list, weeks: { ...list.weeks, [menu.weekStart]: week } });
 }
 
+/**
+ * RN-ALI-COMPRAS-007 after somebody left the family: the weeks already on the list ask for what their approved menus ask
+ * for now. A week back to draft stays as it was, and so does one whose menu is from before the list and has no ingredients.
+ */
+export function followMenus(list: ShoppingList, menus: ReadonlyArray<Pick<WeeklyMenu, 'weekStart' | 'meals' | 'status'>>): ShoppingList {
+  const complete = ({ meals }: Pick<WeeklyMenu, 'meals'>) => meals.every((m) => m.items || m.recipe.food || m.recipe.ingredientsPerServing);
+  const current = menus.filter((menu) => menu.status === 'approved' && list.weeks[menu.weekStart] && complete(menu));
+  return current.reduce((followed, menu) => placeMenu(followed, menu, menu.weekStart), list);
+}
+
 const toBuyIndex = (list: ShoppingList, itemId: string): number => {
   const index = list.toBuy.findIndex((i) => i.itemId === itemId);
   return index < 0 ? notFound() : index;

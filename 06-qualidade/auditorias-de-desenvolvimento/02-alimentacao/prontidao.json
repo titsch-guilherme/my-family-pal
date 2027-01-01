@@ -1,45 +1,86 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "320e9a1b7",
-  "data": "2026-12-25T04:29:58",
+  "sha": "1b7907eb1f",
+  "data": "2027-01-01T05:34:30",
   "pronto": false,
-  "bloqueios": 49,
+  "bloqueios": 65,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "8 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: alimentacao/AdicionarAlimento × RF-ALI-ALIMENTO-001; alimentacao/AdicionarAlimento × RF-ALI-DIARIO-009; alimentacao/01-registrar-no-diario × RF-ALI-ALIMENTO-001",
-        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS"
+        "2 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: alimentacao/Receitas × RF-ALI-RECEITA-009; alimentacao/02-planejar-a-semana × RF-ALI-RECEITA-009"
       ],
       "avisos": [],
-      "resumo": "87 de 87 RFs prontos"
+      "resumo": "102 de 102 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: AdicionarAlimento, Alimentos, Cardapio, MetaNutricional, Receitas (rode de novo)"
+        "a auditoria do protótipo é anterior ao protótipo atual de: AdicionarAlimento, Alimentos (rode de novo)"
       ],
       "avisos": [],
-      "resumo": "448 renderizações em 8 telas"
+      "resumo": "692 renderizações em 8 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [
-        "a consistência dos protótipos é anterior ao protótipo atual de: AdicionarAlimento, Alimentos, Receitas (rode de novo)",
+        "a consistência dos protótipos é anterior ao protótipo atual de: AdicionarAlimento, Alimentos (rode de novo)",
+        "AdicionarAlimento [texto] \"Calendário\" entrou em large (20 estado(s): aviso, avisoVarios, busca, cadastrar, cardapioAviso, cardapioBusca…); não em compact, expanded, medium",
+        "AdicionarAlimento [texto] \"Mais\" entrou em expanded, medium (25 estado(s): aviso, avisoVarios, busca, cadastrar, caloriasRapidas, cardapioAviso…); não em compact, large",
+        "AdicionarAlimento [texto] \"Tarefas\" entrou em large (20 estado(s): aviso, avisoVarios, busca, cadastrar, cardapioAviso, cardapioBusca…); não em compact, expanded, medium",
+        "AdicionarAlimento [texto] \"Família\" saiu de expanded, medium (25 estado(s): aviso, avisoVarios, busca, cadastrar, caloriasRapidas, cardapioAviso…); continua em large",
+        "Alimentos [texto] \"Calendário\" entrou em large (16 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em compact, expanded, medium",
+        "Alimentos [texto] \"Mais\" entrou em compact, expanded, medium (24 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em large",
+        "Alimentos [texto] \"Tarefas\" entrou em large (16 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em compact, expanded, medium",
+        "Alimentos [texto] \"Família\" saiu de compact, expanded, medium (24 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); continua em large",
+        "Cardapio [texto] \"Calendário\" entrou em large (46 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em compact, expanded, medium",
+        "Cardapio [texto] \"Mais\" entrou em compact, expanded, medium (48 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em large",
+        "Cardapio [texto] \"Tarefas\" entrou em large (46 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em compact, expanded, medium",
+        "Cardapio [texto] \"Família\" saiu de compact, expanded, medium (48 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); continua em large",
+        "Diario [texto] \"Calendário\" entrou em large (27 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editarFlexivel…); não em compact, expanded, medium",
+        "Diario [texto] \"Mais\" entrou em compact, expanded, medium (31 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editar…); não em large",
+        "Diario [texto] \"Tarefas\" entrou em large (27 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editarFlexivel…); não em compact, expanded, medium",
+        "Diario [texto] \"Família\" saiu de compact, expanded, medium (31 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editar…); continua em large",
+        "ListaDeCompras [texto] \"Calendário\" entrou em large (9 estado(s): adicionar, arrastar, comprados, editar, limpo, lista…); não em expanded, medium",
+        "ListaDeCompras [texto] \"Mais\" entrou em expanded, medium (11 estado(s): adicionar, arrastar, carregando, comprados, editar, limpo…); não em compact, large",
+        "ListaDeCompras [texto] \"Tarefas\" entrou em large (9 estado(s): adicionar, arrastar, comprados, editar, limpo, lista…); não em expanded, medium",
+        "ListaDeCompras [texto] \"Família\" saiu de expanded, medium (11 estado(s): adicionar, arrastar, carregando, comprados, editar, limpo…); continua em large",
+        "MetaNutricional [texto] \"Calendário\" entrou em large (4 estado(s): antiga, remover, sugerida, ver); não em compact, expanded, medium",
+        "MetaNutricional [texto] \"Mais\" entrou em compact, expanded, medium (11 estado(s): antiga, dependente, diaADia, gramas, historico, outroAdulto…); não em large",
+        "MetaNutricional [texto] \"Tarefas\" entrou em large (4 estado(s): antiga, remover, sugerida, ver); não em compact, expanded, medium",
+        "MetaNutricional [texto] \"Família\" saiu de compact, expanded, medium (11 estado(s): antiga, dependente, diaADia, gramas, historico, outroAdulto…); continua em large",
+        "Receitas [texto] \"Calendário\" entrou em large (11 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em compact, expanded, medium",
+        "Receitas [texto] \"Mais\" entrou em compact, expanded, medium (17 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em large",
+        "Receitas [texto] \"Tarefas\" entrou em large (11 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em compact, expanded, medium",
+        "Receitas [texto] \"Família\" saiu de compact, expanded, medium (17 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); continua em large",
+        "Restricoes [texto] \"Calendário\" entrou em large (1 estado(s): alergias); não em expanded, medium",
+        "Restricoes [texto] \"Mais\" entrou em expanded, medium (5 estado(s): alergias, dependente, dieta, salvo, ver); não em compact, large",
+        "Restricoes [texto] \"Tarefas\" entrou em large (1 estado(s): alergias); não em expanded, medium",
+        "Restricoes [texto] \"Família\" saiu de expanded, medium (5 estado(s): alergias, dependente, dieta, salvo, ver); continua em large",
+        "Cardapio [cenario] \"Ver agora\" é citado em RF-ALI-CARDAPIO-018:C03, estava em Cardapio e saiu de todos os protótipos do módulo",
+        "Cardapio [cenario] \"Ver agora\" é citado em RF-ALI-CARDAPIO-018:C03, estava em Cardapio e saiu de todos os protótipos do módulo",
         "AdicionarAlimento [regra] em compact o ActionDock tem o botão alinhado ao fim; adaptatividade.md 3.6 pede botão de largura total"
       ],
-      "avisos": [],
-      "resumo": "452 células em 8 telas"
+      "avisos": [
+        "Cardapio [parcial] `mfp-avatar` \"L\": saiu em Cardapio: trocarSemLista@compact, trocarSemLista@expanded, trocarSemLista@large, trocarSemLista@medium; continua como era em Cardapio: duplicarRefeicao@compact, duplicarRefeicao@expanded, duplicarRefeicao@large, duplicarRefeicao@medium, refeicao@compact, refeicao@expanded (+34); Diario: acima@compact, acima@expanded, acima@large, acima@medium, avisoPlanejado@compact, avisoPlanejado@expanded (+90); MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14); Restricoes: dependente@compact, dependente@expanded, dependente@large, dependente@medium, salvo@compact, salvo@expanded (+6)",
+        "Cardapio [parcial] `mfp-avatar` \"M\": saiu em Cardapio: trocarSemLista@compact, trocarSemLista@expanded, trocarSemLista@large, trocarSemLista@medium; continua como era em Cardapio: duplicarRefeicao@compact, duplicarRefeicao@expanded, duplicarRefeicao@large, duplicarRefeicao@medium, refeicao@compact, refeicao@expanded (+34); Diario: acima@compact, acima@expanded, acima@large, acima@medium, avisoPlanejado@compact, avisoPlanejado@expanded (+90); MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14); Restricoes: dependente@compact, dependente@expanded, dependente@large, dependente@medium, salvo@compact, salvo@expanded (+6)",
+        "Cardapio [parcial] `mfp-banner` \"Contém leite (creme de leite): atenção à intolerância à lactose de Gui…\": saiu em Cardapio: trocarSemLista@compact, trocarSemLista@expanded, trocarSemLista@large, trocarSemLista@medium; continua como era em Cardapio: duplicarRefeicao@compact, duplicarRefeicao@expanded, duplicarRefeicao@large, duplicarRefeicao@medium, refeicao@compact, refeicao@expanded (+26); Receitas: acoes@compact, acoes@expanded, acoes@large, acoes@medium, detalhe@compact, detalhe@expanded (+10)",
+        "Cardapio [parcial] `mfp-chip` \"Lia\": saiu em Cardapio: trocarSemLista@compact, trocarSemLista@expanded, trocarSemLista@large, trocarSemLista@medium; continua como era em Cardapio: duplicarRefeicao@compact, duplicarRefeicao@expanded, duplicarRefeicao@large, duplicarRefeicao@medium, refeicao@compact, refeicao@expanded (+34); Diario: acima@compact, acima@expanded, acima@large, acima@medium, avisoPlanejado@compact, avisoPlanejado@expanded (+90); MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14); Restricoes: dependente@compact, dependente@expanded, dependente@large, dependente@medium, salvo@compact, salvo@expanded (+6)",
+        "Cardapio [parcial] `mfp-chip` \"Marina\": saiu em Cardapio: trocarSemLista@compact, trocarSemLista@expanded, trocarSemLista@large, trocarSemLista@medium; continua como era em Cardapio: duplicarRefeicao@compact, duplicarRefeicao@expanded, duplicarRefeicao@large, duplicarRefeicao@medium, refeicao@compact, refeicao@expanded (+34); Diario: acima@compact, acima@expanded, acima@large, acima@medium, avisoPlanejado@compact, avisoPlanejado@expanded (+90); MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14); Restricoes: dependente@compact, dependente@expanded, dependente@large, dependente@medium, salvo@compact, salvo@expanded (+6)",
+        "AdicionarAlimento [tamanho] mudou só em expanded, large, medium (25 estado(s): resultados, busca, favoritos, escolhidos, avisoVarios, descartar…); compact iguais à base",
+        "Alimentos [tamanho] mudou só em expanded, large, medium (21 estado(s): detalheBase, detalheMarca, detalheFamilia, detalheSemAlergenos, detalheDependente, acoes…); compact iguais à base",
+        "Cardapio [tamanho] mudou só em expanded, large, medium (23 estado(s): montarInicio, montarDia, montarVarios, montarVariosPronto, montarDiaPronto, montarCopiar…); compact iguais à base"
+      ],
+      "resumo": "692 células em 8 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [
-        "2 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
-        "2 texto(s) de cenário fora do catálogo, ex.: RF-ALI-ALIMENTO-018: \"Açúcar\" não está no catálogo de textos (pt-BR)"
+        "4 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)"
       ],
       "avisos": [
         "RF-ALI-ALIMENTO-001: \"Nada encontrado para “xyzw”\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
@@ -55,16 +96,26 @@
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [
-        "37 de 276 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-ALI-ALIMENTO-018 C02 \"Aparece na busca do diário\"; RF-ALI-ALIMENTO-018 C04 \"Entra no cardápio como alimento do dia a dia\"; RF-ALI-ALIMENTO-018 C05 \"Ingrediente editado\"",
-        "1 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Cardapio `trocarReceita`"
+        "1 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: AdicionarAlimento `caloriasRapidasAviso`",
+        "roteiro aponta para estado que não existe: Cardapio `montarTodas` (o README da tela não declara esse estado)",
+        "RF-ALI-RESTRICAO-004: sem item no roteiro para a tela AdicionarAlimento em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-RESTRICAO-004: sem item no roteiro para a tela AdicionarAlimento em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-DIARIO-020: sem item no roteiro para a tela AdicionarAlimento em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-DIARIO-020: sem item no roteiro para a tela AdicionarAlimento em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-DIARIO-020: sem item no roteiro para a tela AdicionarAlimento em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-DIARIO-021: sem item no roteiro para a tela AdicionarAlimento em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-DIARIO-021: sem item no roteiro para a tela AdicionarAlimento em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-ALI-DIARIO-021: sem item no roteiro para a tela AdicionarAlimento em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "… e mais 7 tela(s) × plataforma sem item no roteiro"
       ],
       "avisos": [
         "RF-ALI-MACRO-002: cita regras ou requisitos de IDF (telas: MetaNutricional); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-ALI-MACRO-010: cita regras ou requisitos de SAU (telas: MetaNutricional); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-RESTRICAO-003: cita regras ou requisitos de IDF (telas: Restricoes); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-DIARIO-011: cita regras ou requisitos de IDF (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-ALI-DIARIO-015: cita regras ou requisitos de INI, SAU (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento"
+        "RF-ALI-DIARIO-015: cita regras ou requisitos de INI (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "239 de 276 cenários ligados a um estado"
+      "resumo": "401 de 401 cenários ligados a um estado"
     },
     {
       "chave": "dados",
@@ -72,10 +123,11 @@
       "bloqueios": [
         "consulta GetBaseRecipe (citada por RF com tela) sem resposta de exemplo",
         "consulta GetMenuSetupGuide (citada por RF com tela) sem resposta de exemplo",
+        "consulta PreviewMenuDay (citada por RF com tela) sem resposta de exemplo",
         "consulta SearchBaseRecipes (citada por RF com tela) sem resposta de exemplo"
       ],
       "avisos": [],
-      "resumo": "12 de 15 consultas com resposta de exemplo"
+      "resumo": "12 de 16 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",
@@ -95,43 +147,17 @@
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
       "bloqueios": [
-        "divergência DIV-084 (aberta): `RF-SAU-TREINO-008` C02 (\"membro adulto sem papel de administrador\") e `RF-SAU-PROGRESSO-0",
-        "divergência DIV-187 (aberta): `RF-ALI-ALIMENTO-004` C02: já adicionado, a ação não é oferecida e o app mostra \"Já está n",
-        "divergência DIV-188 (aberta): `RF-ALI-ALIMENTO-004` C01 e C03: o usuário altera a porção padrão antes de adicionar, e po",
-        "divergência DIV-189 (aberta): `RF-ALI-ALIMENTO-016` C02: cadastro em etapas (nome e categoria, depois a porção, por fim ",
-        "divergência DIV-190 (aberta): `RF-ALI-ALIMENTO-016` C03: na porção personalizada, nome em branco deixa \"Próximo\" desativ",
-        "divergência DIV-191 (aberta): `RF-ALI-ALIMENTO-007` C02: alimento em uso numa receita, o app recusa e lista as receitas",
-        "divergência DIV-193 (aberta): `RF-ALI-RECEITA-001` C03: catálogo vazio mostra \"Nenhuma receita ainda\" e o botão \"Nova re",
-        "divergência DIV-194 (aberta): `RF-ALI-RECEITA-003` C02: salvar sem ingrediente é recusado com pedido de ao menos um",
-        "divergência DIV-195 (aberta): `RF-ALI-RECEITA-003` C03: sem refeição marcada, o app pede \"Marque ao menos uma refeição\"",
-        "divergência DIV-196 (aberta): `RF-ALI-RECEITA-008` C01: \"0,5 colher de sopa (7,5 mL)\", com os macros em mL",
-        "divergência DIV-198 (aberta): `RF-ALI-RECEITA-009` C01: por ingrediente, quantidade por porção, kcal e gramas de carboid",
-        "divergência DIV-200 (aberta): `RF-ALI-MACRO-009` C02: com 50/25/30 o anel mostra 105% e o app diz \"Ajuste para somar 100",
-        "divergência DIV-201 (aberta): `RF-ALI-MACRO-003` C02: sem meta, \"Você ainda não tem meta\" e a explicação de que o cardáp",
-        "divergência DIV-202 (aberta): `RF-ALI-MACRO-009` C01: a tela mostra, em cada macro, os gramas, o % e as kcal",
-        "divergência DIV-203 (aberta): `RF-ALI-RESTRICAO-006` C01: ao cadastrar \"Pão da padaria\" a pessoa marca \"Trigo\" e \"Ovo\"",
-        "divergência DIV-218 (aberta): `RF-SAU-EXERCICIO-001` C05 (o descanso padrão de cada exercício adicionado) e, em geral, a",
-        "divergência DIV-220 (aberta): `RF-SAU-EXERCICIO-006` C02 (\"Quando o usuário abre os recordes do exercício, vê maior carg",
-        "divergência DIV-221 (aberta): `RF-SAU-EXERCICIO-005` C01 (histórico com cada sessão) e `RN-SAU-TREINO-006` (a sessão gua",
         "divergência DIV-224 (aberta): Catálogo de textos de Treinos (resumo do plano, \"Ciclo de N dias\")",
         "divergência DIV-230 (aberta): `RF-SAU-EXECUCAO-004` C10 (\"ao salvar, 'Atualizar o treino com essas mudanças' inclui o no",
         "divergência DIV-237 (aberta): `RF-SAU-PROGRESSO-007` C01 (\"três registros são criados na data de hoje, ligados à avaliaç",
         "divergência DIV-240 (aberta): `RF-SAU-PROGRESSO-007` (fluxo de \"Nova avaliação\" a partir de Medidas)",
-        "divergência DIV-241 (aberta): `RF-SAU-PROGRESSO-005` C01 (\"o registro é salvo no histórico de peso do membro\" e o app su",
-        "divergência DIV-242 (aberta): `RF-SAU-OBJETIVO-002` C04 (\"o app recusa e explica que o alvo precisa ser diferente\")",
-        "divergência DIV-243 (aberta): `RF-SAU-OBJETIVO-003` C01 (o app mostra o \"% concluído\" do objetivo)",
-        "divergência DIV-245 (aberta): `RF-SAU-OBJETIVO-006` C01 (\"o objetivo e o registro de partida somem\") e os casos que leem",
-        "divergência DIV-252 (aberta): `RF-SAU-PROGRESSO-007` C04 (\"o app indica a coxa como obrigatória no protocolo e oferece s",
-        "divergência DIV-253 (aberta): `RF-SAU-PROGRESSO-008` C02 e C03 (o app pergunta e mostra a data de nascimento)",
-        "divergência DIV-254 (aberta): `RF-SAU-PROGRESSO-008` C04 (\"dado uma avaliação de dobras do dependente Theo, as dobras sã",
         "divergência DIV-302 (decidida): `RN-ALI-RESTRICAO-006`: o detalhe do alimento avisa o conflito com as restrições do membro",
-        "divergência DIV-303 (aberta): Protótipos `Alimentos` (`lista`) e `AdicionarAlimento` no web mostram \"Ler código de barra",
         "divergência DIV-304 (decidida): Protótipo `Alimentos` (`lista`): alimentos da família numa ordem própria (Pão de queijo, I",
         "divergência DIV-305 (decidida): Protótipo `AdicionarAlimento` `detalhe`: \"Informação nutricional\" com os valores da porção",
-        "divergência DIV-306 (aberta): Tabela de casos de `RF-ALI-ALIMENTO-003` C02, `-005` C02, `-011` C02 e `-014` C02: camada ",
         "divergência DIV-307 (decidida): Protótipo Diario, estado `nutrientes` (`RF-ALI-DIARIO-012`): um só item sem dado (Salada d",
-        "divergência DIV-310 (aberta): `RF-ALI-DIARIO-003` C06 e a tabela de textos das regras do diário: \"Contém amendoim, que e",
-        "divergência DIV-311 (aberta): `GetFood` do arroz informa fibras (1,6 g por 100 g); o favorito do Guilherme é `alimento-g"
+        "divergência DIV-2362 (aberta): A DEC-2363 mostra \"Comi o planejado\" só na refeição sem nenhum registro",
+        "divergência DIV-2473 (aberta): O catálogo tem o singular (`nutrition.serving`, \"porção\") e as medidas do diário já o usam",
+        "divergência DIV-2723 (aberta): `RN-ALI-RESTRICAO-006`: \"Registrar\" espera ler o alimento e as restrições antes de gravar"
       ],
       "avisos": [],
       "resumo": ""

@@ -3,9 +3,9 @@
   "carimbado_em": "2026-12-13T09:47:38",
   "sha": "778fb019",
   "itens": {
-    "TELA:AcoesDoAssistente": "7a5e94a36e5bbb96",
-    "TELA:Assistente": "1db11cffc036c314",
-    "TELA:HistoricoConversas": "ed5f22dd877be14e",
+    "TELA:AcoesDoAssistente": "eddc69ec9675fd48",
+    "TELA:Assistente": "6f8f5dd1fc8e93e0",
+    "TELA:HistoricoConversas": "c4e9dad5bb709efd",
     "TEXTO:assistant.actingAs": "b661757fc8ced9ca",
     "TEXTO:assistant.actions.cancelled": "8b16017aa97cfeff",
     "TEXTO:assistant.actions.confirmedByYou": "13c49ac7b35db34f",
@@ -224,9 +224,9 @@
     "TEXTO:assistant.workout.voiceHint": "853b8d4b7a32f9f8",
     "TEXTO:assistant.workout.webOffline": "d0d6a2a3d0eb456f",
     "TEXTO:assistant.workout.weight": "a22978bd208e1d16",
-    "TEXTO:common.loadError": "f13bfc3045725d23",
+    "TEXTO:common.loadError": "1e973f8c53479ffb",
     "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
-    "TEXTO:common.loading": "87cdea50552fc986",
+    "TEXTO:common.loading": "662082ae04b71d5c",
     "TEXTO:nav.assistant": "47853929214006cd",
     "DADOS": "ecbd5037f98c64f5",
     "ROTEIRO": "2ac8cbcd96c6c00c",
@@ -265,7 +265,7 @@
     "TEXTO:assistant.mcp.withdrawTitle": "da48058b2a5329f7",
     "TEXTO:assistant.mcp.withdrawn": "e89d9447d9ab7c1c",
     "TEXTO:assistant.actions.viaClient": "0423761986f82da2",
-    "TELA:ConexaoMcp": "218695a0dd6ebe50",
+    "TELA:ConexaoMcp": "763dd6a45c44c755",
     "TEXTO:assistant.paused.body": "420d702e2cf717c2",
     "TEXTO:assistant.paused.bodyUntil": "562d6f8b668a98ef",
     "TEXTO:assistant.paused.title": "84fb66f78171c6df",
@@ -277,7 +277,7 @@
     "TEXTO:adult.promoteTitle": "435ee3a1615a028c",
     "TEXTO:assistant.said.assistant": "5ddfb3a1247a3fee",
     "TEXTO:assistant.said.you": "1a4524b25dabfac2",
-    "TEXTO:common.back": "a9a1333d41f442b2",
+    "TEXTO:common.back": "ff80d46452513dd3",
     "TEXTO:dependent.convertConfirm": "ec4f5701a3654437",
     "TEXTO:dependent.convertTitle": "2167389ceec2f3df",
     "TEXTO:dependent.removeConfirm": "740d43747bc427d9",
@@ -3409,6 +3409,69 @@
       "sha": "f64034326b",
       "de": "d624fc08759eda75",
       "para": "6205b65d20533a31"
+    },
+    {
+      "item": "TELA:AcoesDoAssistente",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:51",
+      "sha": "ece925264a",
+      "de": "7a5e94a36e5bbb96",
+      "para": "eddc69ec9675fd48"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:53",
+      "sha": "ece925264a",
+      "de": "1db11cffc036c314",
+      "para": "6f8f5dd1fc8e93e0"
+    },
+    {
+      "item": "TELA:ConexaoMcp",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:55",
+      "sha": "ece925264a",
+      "de": "218695a0dd6ebe50",
+      "para": "763dd6a45c44c755"
+    },
+    {
+      "item": "TELA:HistoricoConversas",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:56",
+      "sha": "ece925264a",
+      "de": "ed5f22dd877be14e",
+      "para": "c4e9dad5bb709efd"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:18:00",
+      "sha": "09071a00fb",
+      "de": "a9a1333d41f442b2",
+      "para": "ff80d46452513dd3"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:18:01",
+      "sha": "09071a00fb",
+      "de": "f13bfc3045725d23",
+      "para": "1e973f8c53479ffb"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:18:02",
+      "sha": "09071a00fb",
+      "de": "87cdea50552fc986",
+      "para": "662082ae04b71d5c"
     }
   ]
 }

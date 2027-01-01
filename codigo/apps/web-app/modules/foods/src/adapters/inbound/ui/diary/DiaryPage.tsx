@@ -138,20 +138,21 @@ const ButtonIcon = ({ d }: { readonly d: string }) => (
 );
 
 export function DiaryPage() {
-  const params = useDiaryParams();
-  const { context, memberId, date, today, contextQuery } = params;
-  const navigate = useNavigate();
-  const gateway = useFoodsGateway();
-  useFoodUnits();
-  const snackbar = useSnackbar();
-  const action = useFoodAction();
-  const diary = useFoodDiary(context?.familyId, memberId, date);
-  const quick = useQuickItems(context?.familyId, memberId);
   const [addOpen, setAddOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const [plannedOpen, setPlannedOpen] = useState<Meal | null>(null);
+  const action = useFoodAction();
+  // With a sheet open or a change on its way, the day stays the one in which the person started (RN-ALI-CARDAPIO-028).
+  const params = useDiaryParams(!addOpen && !moreOpen && !itemOpen && !copyTo && !plannedOpen && !action.busy);
+  const { context, memberId, date, today, contextQuery } = params;
+  const navigate = useNavigate();
+  const gateway = useFoodsGateway();
+  useFoodUnits();
+  const snackbar = useSnackbar();
+  const diary = useFoodDiary(context?.familyId, memberId, date);
+  const quick = useQuickItems(context?.familyId, memberId);
   // Who left the family with a sheet open gave place to the user: it would change the wrong person's data (DIV-2148).
   useEffect(() => {
     setAddOpen(false);
@@ -250,7 +251,7 @@ export function DiaryPage() {
   const memberName = params.self ? t.nutrition.you : (params.member?.displayName ?? '');
   const future = date > today;
   const canLog = !future && date <= addDays(today, 1);
-  const addLink = (meal: Meal) => `${routes.diary.root()}/add${params.query({ meal })}`;
+  const addLink = (meal: Meal) => `${routes.diary.root()}/add${params.onward({ meal })}`;
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
   const memberLabel = params.member?.displayName ?? context.memberNames[memberId] ?? '';
 
@@ -387,7 +388,7 @@ export function DiaryPage() {
           <ListItem
             as="button"
             title={itemOpen.kind === 'quick' || !itemOpen.sourceId ? t.diary.editEntry : t.diary.editEntryHint}
-            onClick={whenOnline(() => void navigate(`${routes.diary.root()}/entry/${encodeURIComponent(itemOpen.entryId)}${params.query()}`))}
+            onClick={whenOnline(() => void navigate(`${routes.diary.root()}/entry/${encodeURIComponent(itemOpen.entryId)}${params.onward()}`))}
           />
         </li>
         {itemOpen.kind === 'food' && itemOpen.sourceId ? (

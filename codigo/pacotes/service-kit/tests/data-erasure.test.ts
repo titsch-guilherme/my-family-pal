@@ -127,6 +127,14 @@ describe('[RNF-PRIV-006] erasure of a member who is no longer in the family', ()
     }
   });
 
+  it('an event of the outbox that names them goes, also with others, and who did something does not count', () => {
+    const named = (data: object) => isOfMember(item('EVENT#1', { detail: { data } }), 'M1');
+    expect([{ sourceMemberId: 'M1', targetMemberId: 'M2' }, { sourceMemberId: 'M2', targetMemberId: 'M1' }, { memberIds: ['M2', 'M1'] }, { target: { memberId: 'M1' } }].map(named)).toEqual([true, true, true, true]);
+    expect([{ memberId: 'M2', recordedBy: 'M1' }, { createdBy: 'M1' }, { memberIds: ['M10'] }, { memberId: null }].map(named)).toEqual([false, false, false, false]);
+    // In a document, a list is of others too: each service says what is left of it.
+    expect(isOfMember(item('TASK#1', { memberIds: ['M2', 'M1'] }), 'M1')).toBe(false);
+  });
+
   it.each([['in the item', (members: object) => ({ members })], ['in an attribute', (members: object) => ({ directory: { members } })]])('a member the service still has as active, with the directory %s, loses nothing until it is up to date', async (_where, directory) => {
     const seed = [item('DIRECTORY', directory([{ memberId: 'M1', status: 'active' }])), item('ENTRY#M1#1'), item('SHARED#1', { version: 3, with: 'M1' })];
     const client = table(...seed);
@@ -139,6 +147,26 @@ describe('[RNF-PRIV-006] erasure of a member who is no longer in the family', ()
       expect(await erase(event('MemberLeft'))).toBe('erased');
       expect([...client.items.keys()]).toEqual(['DIRECTORY', 'SHARED#1']);
     }
+  });
+
+  it('what follows from it runs after everything was erased, and not when nothing was', async () => {
+    const client = table(item('ENTRY#M1#1'));
+    const seen: [string, number][] = [];
+    const erase = createFamilyErasure(client, { ...options, afterMember: async (familyId) => void seen.push([familyId, client.items.size]) });
+    await erase(event('MemberLeft'));
+    client.items.set('DIRECTORY', item('DIRECTORY', { members: [{ memberId: 'M1', status: 'active' }] }));
+    await expect(erase(event('MemberLeft'))).rejects.toThrow('still active');
+    expect(seen).toEqual([['F1', 0]]);
+  });
+
+  it('what the service changes by its own commands comes before anything is erased, and never with the member still active', async () => {
+    const client = table(item('ENTRY#M1#1'));
+    const seen: [string, string, number][] = [];
+    const erase = createFamilyErasure(client, { ...options, beforeMember: async (familyId, memberId) => void seen.push([familyId, memberId, client.items.size]) });
+    await erase(event('MemberLeft'));
+    client.items.set('DIRECTORY', item('DIRECTORY', { members: [{ memberId: 'M1', status: 'active' }] }));
+    await expect(erase(event('MemberLeft'))).rejects.toThrow('still active');
+    expect(seen).toEqual([['F1', 'M1', 1]]);
   });
 
   it('a family without a directory erases, and a directory that cannot be read erases nothing', async () => {

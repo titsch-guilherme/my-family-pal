@@ -89,7 +89,7 @@ class MainActivity : ComponentActivity() {
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,
-                    signedIn = session != null,
+                    userId = session?.userId,
                     blocked = blocked,
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },

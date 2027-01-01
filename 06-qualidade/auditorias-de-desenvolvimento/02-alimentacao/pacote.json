@@ -3,13 +3,13 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "69e63b04b1722021",
-    "TELA:Alimentos": "b1a25b5eb2768f37",
-    "TELA:Cardapio": "d66813cb51b577d9",
-    "TELA:Diario": "d9c6e884c91ce3f3",
-    "TELA:MetaNutricional": "1ec1fd1f9300bb04",
-    "TELA:Receitas": "ddfe0cb13628b140",
-    "TELA:Restricoes": "291913cf9d8d80a7",
+    "TELA:AdicionarAlimento": "1da75f25b724d5f8",
+    "TELA:Alimentos": "fe675b98756e978b",
+    "TELA:Cardapio": "299557d741733949",
+    "TELA:Diario": "7f5e58eb6e5da628",
+    "TELA:MetaNutricional": "694cc59931da8f5b",
+    "TELA:Receitas": "92ae2a67acfd2bf9",
+    "TELA:Restricoes": "3dcda4f4119db9fb",
     "TEXTO:addFood.barcode": "f02cdab9757492b3",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
     "TEXTO:addFood.chooseOne": "8b210e59bd5af087",
@@ -57,9 +57,9 @@
     "TEXTO:addFood.typeCode": "c8c9ad261a2efaf6",
     "TEXTO:addFood.unchoose": "22c97411ffe97a91",
     "TEXTO:addFood.viewDiary": "1d58ba4496c8dbaa",
-    "TEXTO:common.loadError": "f13bfc3045725d23",
+    "TEXTO:common.loadError": "1e973f8c53479ffb",
     "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
-    "TEXTO:common.loading": "87cdea50552fc986",
+    "TEXTO:common.loading": "662082ae04b71d5c",
     "TEXTO:diary.above": "a1ab344af4952f5a",
     "TEXTO:diary.aboveRange": "d2d66a7d6e02c8b1",
     "TEXTO:diary.addTo": "7868d52e55976556",
@@ -350,9 +350,9 @@
     "TEXTO:targets.useThis": "a75c05071018cf85",
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
-    "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "ec605f48803cb702",
-    "TEXTO:common.back": "a9a1333d41f442b2",
+    "DADOS": "2e2cd4a622440bc7",
+    "ROTEIRO": "fbc886515239bc77",
+    "TEXTO:common.back": "ff80d46452513dd3",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "1e9addb7de1ce75e",
     "TEXTO:common.mainAction": "1a786801f1110792",
@@ -581,7 +581,7 @@
     "TEXTO:menu.fewerWarnings": "1a174f21bd070538",
     "TEXTO:menu.moreWarnings": "e2aa4461704cdcfe",
     "TEXTO:menu.oneMoreWarning": "cdfe684acf6e8cc6",
-    "TELA:ListaDeCompras": "390266441cad9a22",
+    "TELA:ListaDeCompras": "8d5fde88d6d04de2",
     "TEXTO:shopping.add": "701f5d9dafa06a75",
     "TEXTO:shopping.checked": "3ecde5c2e46441fc",
     "TEXTO:shopping.checkedMany": "c906f1d9632660ae",
@@ -17643,6 +17643,24 @@
       "para": "63e5f2f021e34fe2"
     },
     {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-2702",
+      "em": "2027-01-01T04:39:57",
+      "sha": "0b26bb8e9d",
+      "de": "1f6483f6e29e58e5",
+      "para": "29952b6d47e38e82"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2703",
+      "em": "2027-01-01T04:41:20",
+      "sha": "a93783a230",
+      "de": "cc916e53fcf66ed7",
+      "para": "b8e888b33e35fbcc"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-2700",
@@ -17985,6 +18003,96 @@
       "para": "6c1b65f1479b552a"
     },
     {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:42",
+      "sha": "e1b8f71e63",
+      "de": "69e63b04b1722021",
+      "para": "1da75f25b724d5f8"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:44",
+      "sha": "e1b8f71e63",
+      "de": "b1a25b5eb2768f37",
+      "para": "fe675b98756e978b"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:45",
+      "sha": "e1b8f71e63",
+      "de": "d66813cb51b577d9",
+      "para": "299557d741733949"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:47",
+      "sha": "e1b8f71e63",
+      "de": "d9c6e884c91ce3f3",
+      "para": "7f5e58eb6e5da628"
+    },
+    {
+      "item": "TELA:ListaDeCompras",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:49",
+      "sha": "e1b8f71e63",
+      "de": "390266441cad9a22",
+      "para": "8d5fde88d6d04de2"
+    },
+    {
+      "item": "TELA:MetaNutricional",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:51",
+      "sha": "e1b8f71e63",
+      "de": "1ec1fd1f9300bb04",
+      "para": "694cc59931da8f5b"
+    },
+    {
+      "item": "TELA:Receitas",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:52",
+      "sha": "e1b8f71e63",
+      "de": "ddfe0cb13628b140",
+      "para": "92ae2a67acfd2bf9"
+    },
+    {
+      "item": "TELA:Restricoes",
+      "classe": "decisao",
+      "ref": "DEC-2722",
+      "em": "2027-01-01T05:37:54",
+      "sha": "e1b8f71e63",
+      "de": "291913cf9d8d80a7",
+      "para": "3dcda4f4119db9fb"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-2723",
+      "em": "2027-01-01T05:37:56",
+      "sha": "e1b8f71e63",
+      "de": "1f6483f6e29e58e5",
+      "para": "5aad452957741bf0"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2723",
+      "em": "2027-01-01T05:37:58",
+      "sha": "e1b8f71e63",
+      "de": "cc916e53fcf66ed7",
+      "para": "7a1636c9e3406570"
+    },
+    {
       "item": "TEXTO:diary.atePlanned",
       "classe": "mecanica",
       "ref": "DIV-1910",
@@ -18253,6 +18361,60 @@
       "sha": "f64034326b",
       "de": "5a7cde309398269f",
       "para": "b654ea9dcaa0a13d"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-2702",
+      "em": "2027-01-01T07:10:46",
+      "sha": "5fe630e62",
+      "de": "5aad452957741bf0",
+      "para": "2e2cd4a622440bc7"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2703",
+      "em": "2027-01-01T07:41:59",
+      "sha": "adcf8e5c3",
+      "de": "7a1636c9e3406570",
+      "para": "25a6e3351ae6707d"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-2700",
+      "em": "2027-01-01T08:02:52",
+      "sha": "da76d5a31c",
+      "de": "25a6e3351ae6707d",
+      "para": "fbc886515239bc77"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:17:49",
+      "sha": "09071a00fb",
+      "de": "a9a1333d41f442b2",
+      "para": "ff80d46452513dd3"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:17:51",
+      "sha": "09071a00fb",
+      "de": "f13bfc3045725d23",
+      "para": "1e973f8c53479ffb"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:17:52",
+      "sha": "09071a00fb",
+      "de": "87cdea50552fc986",
+      "para": "662082ae04b71d5c"
     }
   ]
 }

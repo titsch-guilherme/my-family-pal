@@ -65,40 +65,40 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Lista de conversas | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Lista de conversas | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C01 Lista de conversas | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C01 Lista de conversas | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C01 Lista de conversas | ios |  |  |  |  |  |
 | C01 Lista de conversas | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Lista de conversas | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Histórico privado | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Histórico privado | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C02 Histórico privado | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C02 Histórico privado | ios |  |  |  |  |  |
 | C02 Histórico privado | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Histórico privado | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Retomar uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Retomar uma conversa | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C03 Retomar uma conversa | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C03 Retomar uma conversa | ios |  |  |  |  |  |
 | C03 Retomar uma conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Retomar uma conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Nova conversa | agente | — | N/A — começar uma conversa vazia é estado da tela; o serviço só cria a conversa no primeiro pedido | — | — | — |
-| C04 Nova conversa | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C04 Nova conversa | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C04 Nova conversa | ios |  |  |  |  |  |
 | C04 Nova conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Nova conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C05 Apagar uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Apagar uma conversa | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C05 Apagar uma conversa | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C05 Apagar uma conversa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C05 Apagar uma conversa | ios |  |  |  |  |  |
 | C05 Apagar uma conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Apagar uma conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Apagar todas as conversas | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Apagar todas as conversas | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C06 Apagar todas as conversas | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C06 Apagar todas as conversas | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C06 Apagar todas as conversas | ios |  |  |  |  |  |
 | C06 Apagar todas as conversas | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Apagar todas as conversas | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C07 Retenção | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Retenção | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C07 Retenção | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C07 Retenção | ios |  |  |  |  |  |
 | C07 Retenção | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Retenção | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |

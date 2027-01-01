@@ -57,28 +57,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Avaliar | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C01 Avaliar | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C01 Avaliar | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C01 Avaliar | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C01 Avaliar | ios |  |  |  |  |  |
 | C01 Avaliar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Avaliar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 Não ajudou | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C02 Não ajudou | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C02 Não ajudou | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C02 Não ajudou | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C02 Não ajudou | ios |  |  |  |  |  |
 | C02 Não ajudou | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Não ajudou | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Sem enviar a conversa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Sem enviar a conversa | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C03 Sem enviar a conversa | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C03 Sem enviar a conversa | ios |  |  |  |  |  |
 | C03 Sem enviar a conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Sem enviar a conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C04 Trocar ou retirar | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Trocar ou retirar | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C04 Trocar ou retirar | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C04 Trocar ou retirar | ios |  |  |  |  |  |
 | C04 Trocar ou retirar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Sem obrigação | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C05 Sem obrigação | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C05 Sem obrigação | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/UndoAndFeedbackTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C05 Sem obrigação | ios |  |  |  |  |  |
 | C05 Sem obrigação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 

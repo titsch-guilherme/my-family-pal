@@ -328,7 +328,7 @@ private fun AssistantMessage(
         // The code read is asked right away, so it is offered only while something can be asked.
         Block.Scanner -> MfpButton(stringResource(R.string.assistant_card_open_scanner), { onOpen(MfpRoute.AssistantBarcode) }, style = MfpButtonStyle.Secondary, enabled = canAsk)
         Block.PickPhoto -> if (onPickPhoto != null) MfpButton(stringResource(R.string.assistant_card_pick_photo), onPickPhoto, style = MfpButtonStyle.Secondary)
-        is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
+        is Block.Screen -> MfpButton(stringResource(if (block.route == MfpRoute.AssistantActions) R.string.assistant_card_view_all_actions else R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
         Block.FullWorkout -> if (onOpenWorkout != null) MfpButton(stringResource(R.string.assistant_workout_open_full), onOpenWorkout, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,

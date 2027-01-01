@@ -7,6 +7,7 @@
 import { AboveNavigationProvider, BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useKeyboardOpen, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
 import { arrangeDestinations, currentDestination, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
 import { DestinationSectionsProvider, MainNavigationProvider, type DestinationSectionsValue, type MainNavigationValue } from '@mfp/web-navigation/react';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { destinationLabel, sectionLabel, sectionsLabel } from '../navigation/labels.ts';
@@ -43,6 +44,8 @@ function scrollContentToTop() {
  */
 function useDestinationMemory(current: Destination | null, pathname: string, search: string): Readonly<Partial<Record<DestinationId, string>>> {
   const memory = useRef<Partial<Record<DestinationId, string>>>({});
+  // The places of the family that was left (a goal, a member) are not there any more (DIV-2772).
+  useEffect(() => onFamilyForgotten(() => void (memory.current = {})), []);
   if (current && !isBarePath(pathname)) memory.current = { ...memory.current, [current.id]: `${pathname}${search}` };
   return memory.current;
 }

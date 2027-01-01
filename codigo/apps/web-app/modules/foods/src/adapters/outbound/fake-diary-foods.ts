@@ -46,9 +46,9 @@ export const DIARY_FOODS: FakeFood[] = [
     allergens: ['peanut'],
   }),
   // Branded product of Open Food Facts (Alimentos and AdicionarAlimento, state `detalheMarca`): 40 g = 180 kcal.
-  food('off-00078000000017', 'Honey oat granola bar', 'snacks', { kcal: 450, proteinG: 8, carbsG: 65, fatG: 17.5 }, [{ measureId: 'off-porcao', kind: 'serving', baseAmount: 40 }], {
+  food('off-00078000000016', 'Honey oat granola bar', 'snacks', { kcal: 450, proteinG: 8, carbsG: 65, fatG: 17.5 }, [{ measureId: 'off-porcao', kind: 'serving', baseAmount: 40 }], {
     brand: 'Green Field',
-    barcode: '0078000000017',
+    barcode: '0078000000016',
     nutrientsPer100: { fiber: 6, sugars: 25, 'saturated-fat': 2.5, sodium: 350 },
     verified: false,
     dataSource: 'open-food-facts',

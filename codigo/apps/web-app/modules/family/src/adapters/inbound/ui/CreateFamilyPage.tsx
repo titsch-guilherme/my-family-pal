@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { NAME_MAX_LENGTH, firstName, isValidName, normalizeName } from '../../../domain/family.ts';
-import { SETTLE_DELAYS_MS, enterFamily, leftFamilyName, problemCode, useAction, useMyContext } from './state.ts';
+import { SETTLE_DELAYS_MS, enterFamily, forgetOtherFamilies, leftFamilyName, problemCode, useAction, useMyContext } from './state.ts';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from './texts.ts';
 
@@ -21,12 +21,15 @@ export function CreateFamilyPage() {
   const useCases = useFamilyUseCases();
   const session = useSessionProvider();
   const navigate = useNavigate();
-  const left = leftFamilyName(useQueryClient(), context.data);
+  const client = useQueryClient();
+  const left = leftFamilyName(client, context.data);
   // Whoever left the family, or was removed from it, lands here: nothing of it stays in this browser (ADR-0038).
   // Going straight to another family by an invite is in AcceptInvitePage.
   useEffect(() => {
-    if (left) forgetFamilyStorage();
-  }, [left]);
+    if (!left) return;
+    forgetFamilyStorage();
+    forgetOtherFamilies(client, null);
+  }, [client, left]);
   const [name, setName] = useState<string | null>(null);
   const create = useAction(useCases.createFamily, (created, client) => enterFamily(client, created, normalizeName(name ?? '')));
   const [signingOut, setSigningOut] = useState(false);

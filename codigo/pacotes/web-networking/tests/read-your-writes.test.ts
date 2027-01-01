@@ -1,6 +1,6 @@
 // ADR-0078 (DEC-801): the next read of an aggregate a command wrote waits for its version.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { HttpError, MAX_VERSIONS_PER_READ, createReadYourWrites, versionsParam, type AggregateVersion } from '../src/index.ts';
+import { HttpError, JOINING_MS, MAX_VERSIONS_PER_READ, createReadYourWrites, readYourWritesOf, versionsParam, type AggregateVersion, type HttpClient } from '../src/index.ts';
 
 const behind = () =>
   new HttpError({ kind: 'http', correlationId: 'c-1', status: 409, problem: { type: 'https://my-family-pal.com/errors/projection-behind', title: 'Conflict', status: 409, code: 'projection-behind' } });
@@ -174,6 +174,63 @@ describe('readYourWrites (ADR-0078)', () => {
       expect(sent).toHaveLength(MAX_VERSIONS_PER_READ);
       expect(sent.at(-1)).toEqual({ aggregateId: 'workout/W0', version: 2 });
       expect(sent[0]!.aggregateId).toBe('workout/W11');
+    });
+  });
+
+  describe('right after joining a family (DIV-2761)', () => {
+    const refusal = (code: string) => new HttpError({ kind: 'http', correlationId: 'c-1', status: 403, problem: { type: `https://my-family-pal.com/errors/${code}`, title: 'Forbidden', status: 403, code } });
+
+    it('[RF-APP-DADOS-006] a service that does not know the family yet is asked again, also by the nutrition reads of the client', async () => {
+      const http: HttpClient = { request: () => Promise.reject(new Error('not used')) };
+      readYourWritesOf(http).record([{ aggregateId: 'F1', version: 3 }, { aggregateId: 'U1', version: 2 }]);
+      for (const tracker of [readYourWritesOf(http), readYourWritesOf(http, 'nutrition')]) {
+        const read = vi.fn<() => Promise<string>>().mockRejectedValueOnce(refusal('not-a-family-member')).mockRejectedValueOnce(refusal('not-a-family-member')).mockResolvedValue('goals');
+        const answer = tracker.readMany((id) => id.startsWith('goal/'), read);
+        await vi.advanceTimersByTimeAsync(3000);
+        expect(await answer).toBe('goals');
+        expect(read).toHaveBeenCalledTimes(3);
+      }
+    });
+
+    it('[RF-APP-DADOS-006] the refusal stands after the waits', async () => {
+      const tracker = createReadYourWrites();
+      tracker.record([{ aggregateId: 'F1', version: 3 }]);
+      const answer = expect(tracker.readMany(() => false, () => Promise.reject(refusal('not-a-family-member')))).rejects.toMatchObject({ status: 403 });
+      await vi.advanceTimersByTimeAsync(15_000);
+      await answer;
+    });
+
+    it('[RF-APP-DADOS-006] a refusal that outlived the waits is not waited for again, until the next write of an account or a family', async () => {
+      const tracker = createReadYourWrites();
+      const refused = vi.fn(() => Promise.reject(refusal('not-a-family-member')));
+      const ask = () => expect(tracker.readMany(() => false, refused)).rejects.toMatchObject({ status: 403 });
+      tracker.record([{ aggregateId: 'F1', version: 3 }]);
+      const first = ask();
+      await vi.advanceTimersByTimeAsync(15_000);
+      await first;
+      refused.mockClear();
+      await ask();
+      expect(refused).toHaveBeenCalledTimes(1);
+      tracker.record([{ aggregateId: 'F1', version: 4 }]);
+      const again = ask();
+      await vi.advanceTimersByTimeAsync(15_000);
+      await again;
+      expect(refused.mock.calls.length).toBeGreaterThan(2);
+    });
+
+    it('[RF-APP-DADOS-006] the refusal stands at once without a family just joined, a minute later, and when it is another one', async () => {
+      const tracker = createReadYourWrites();
+      const ask = async (code: string) => {
+        const read = vi.fn(() => Promise.reject(refusal(code)));
+        await expect(tracker.readMany(() => false, read)).rejects.toMatchObject({ status: 403 });
+        expect(read).toHaveBeenCalledTimes(1);
+      };
+      tracker.record([{ aggregateId: 'goal/G1', version: 1 }]);
+      await ask('not-a-family-member');
+      tracker.record([{ aggregateId: 'F1', version: 3 }]);
+      await ask('dependent-own-data-only');
+      await vi.advanceTimersByTimeAsync(JOINING_MS);
+      await ask('not-a-family-member');
     });
   });
 });

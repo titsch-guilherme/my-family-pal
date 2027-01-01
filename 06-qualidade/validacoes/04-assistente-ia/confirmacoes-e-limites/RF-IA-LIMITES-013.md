@@ -61,44 +61,46 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Minhas ações | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C01 Minhas ações | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C01 Minhas ações | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C01 Minhas ações | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C01 Minhas ações | ios |  |  |  |  |  |
 | C01 Minhas ações | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Minhas ações | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Resultado de cada ação | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-acoes.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Resultado de cada ação | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C02 Resultado de cada ação | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C02 Resultado de cada ação | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C02 Resultado de cada ação | ios |  |  |  |  |  |
 | C02 Resultado de cada ação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Resultado de cada ação | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Ações sobre os dependentes | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C03 Ações sobre os dependentes | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C03 Ações sobre os dependentes | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C03 Ações sobre os dependentes | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C03 Ações sobre os dependentes | ios |  |  |  |  |  |
 | C03 Ações sobre os dependentes | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Ações sobre os dependentes | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Outro adulto não vê | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Outro adulto não vê | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Outro adulto não vê | and | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Outro adulto não vê | ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Outro adulto não vê | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Sem valores de saúde | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-acoes.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Sem valores de saúde | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C05 Sem valores de saúde | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C05 Sem valores de saúde | ios |  |  |  |  |  |
 | C05 Sem valores de saúde | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Sem valores de saúde | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Nenhuma ação | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C06 Nenhuma ação | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C06 Nenhuma ação | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C06 Nenhuma ação | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C06 Nenhuma ação | ios |  |  |  |  |  |
 | C06 Nenhuma ação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Nenhuma ação | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C07 Período | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
-| C07 Período | and | unidade | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C07 Período | and | mockado | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/ConversationsTest.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 | C07 Período | ios |  |  |  |  |  |
 | C07 Período | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Período | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C08 Pergunta por conversa | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C08 Pergunta por conversa | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Pergunta por conversa | and | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Pergunta por conversa | ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Pergunta por conversa | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
@@ -110,6 +112,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `71a74ad4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#456; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E3 | 2027-01-01 | `3a14bccf2a` | Local (JVM, Gradle, nuvem) | passou | PR do histórico e do "Desfazer" do assistente no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
+| E4 | 2027-01-01 | `58b00cd97c` | Local (JVM, Gradle, nuvem) | passou | [PR 1176](https://github.com/titsch-guilherme/my-family-pal/pull/1176): o botão do cartão que leva às ações diz "Ver todas as ações", com teste e a captura `assistente-acoes-do-dia` |
 
 ## 3. RNF verificados junto
 

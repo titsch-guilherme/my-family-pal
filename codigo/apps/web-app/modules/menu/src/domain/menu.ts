@@ -350,7 +350,9 @@ export function parseServing(text: string): number | null {
 }
 
 /** An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018). */
-export const AMOUNT_MAX = 10000;
+export const AMOUNT_MAX = 10_000;
+/** The same for the quantity of an item of the meal (RN-ALI-CARDAPIO-026). */
+export const QUANTITY_MAX = 9_999;
 export function parseAmount(text: string): number | null {
   const n = Number(text.trim().replace(',', '.'));
   return text.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= AMOUNT_MAX ? Math.round(n * 100) / 100 : null;

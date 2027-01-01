@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-28
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-AUTH-008 Sair da conta
@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sair da conta não é sair da família` | `00caf9c1dcba779a` | E2 |
 | RN | `RN-IDF-AUTH-007` | `a6a9c2d97d90e492` | E2 |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `4274ed086fc3dbd0` | E8 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `7451d71a75d1abf1` | E10 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -49,6 +49,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Sair da conta | web | componente (o que fica no aparelho, DIV-2120) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Sair da conta | web | componente (outra conta depois de a sessão expirar, DIV-2500) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008-outra-conta.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Sair da conta | web | integração (app inteiro com todos os módulos, servidor falso) | `codigo/apps/web-app/shell/tests/rf-idf-convite-013-nada-da-familia-anterior.test.tsx` | Local (Vitest) | E13 | passou |
+| C01 Sair da conta | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E14 | passou |
 | C01 Sair da conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Sair da conta | and | mockado (tela no Robolectric Compose) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth008Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Sair da conta | and | E2E (Maestro caixa preta contra dev: sem conexão, e outra conta entra depois) | `codigo/e2e-mobile/flows/01-identidade-e-familia/08-sair-sem-conexao.yaml` | dev | E9 | passou |
@@ -59,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Sair da conta | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/SignOutTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 Sair da conta não é sair da família | web | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E14 | passou |
 | C02 Sair da conta não é sair da família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Sair da conta não é sair da família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E4 | passou |
 
@@ -80,6 +83,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `9899f4db3` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; a conta seguinte não vê o que ficou na memória do app (DIV-1995): Início 59, Receitas 63, Alimentos 201, Cardápio 100 e Família 249. `SignOutCleanupTests` do app Mock ainda por rodar no simulador |
 | E11 | 2026-12-28 | `ed9bccdb0` | Local Linux (nuvem): Vitest (web-app) | passou | PR da branch `claude/project-thread-uzxwnb`, DIV-2500; web: shell 220, conta 49, família 230, web-auth 72, web-runtime 7, e os outros módulos sem falha |
 | E12 | 2026-12-28 | `84fa02eb3` | Local Linux (nuvem): Vitest (web-app) e Chromium com o build de produção e API simulada | passou | PR titsch-guilherme/my-family-pal#1009, DIV-2500 e DIV-2501, com o caso de duas abas; web: shell 223, conta 49, família 230, web-auth 75, web-runtime 7, e os outros módulos sem falha |
+| E13 | 2027-01-01 | `a00392ccee` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), DIV-2772; troca de conta pelo convite, também com o botão voltar do navegador; web: shell 251, família 240, conta 49 e os outros módulos sem falha; 25 capturas do módulo a partir de 99,8% do protótipo |
+| E14 | 2027-01-01 | `62bfe86296` | dev (Playwright, Chromium na nuvem) | passou | [PR 1180](https://github.com/titsch-guilherme/my-family-pal/pull/1180), antes do merge: web-app inteiro desta branch servido na nuvem, com os serviços de dev publicados; jornada 01/01 na primeira tentativa, 12:31 UTC |
 
 ## 3. RNF verificados junto
 
@@ -103,6 +108,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-26 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E7 |
 | V10 | 2026-12-26 | Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | — | C01: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C02: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram | E8 |
 | V11 | 2026-12-26 | Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | — | C01: a DIV-2194 (7bcce1058f) só acrescentou ao protótipo a reautenticação de Excluir conta, com senha ou Google, e o aviso de recusa, e os estados de Sair da conta não mudaram; C02: a DIV-2194 (7bcce1058f) só acrescentou ao protótipo a reautenticação de Excluir conta, com senha ou Google, e o aviso de recusa, e os estados de Sair da conta não mudaram | E10 |
+| V12 | 2027-01-01 | Tela `identidade-e-familia/PerfilAdulto` 4274ed08→7451d71a | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E10 |
 
 ## 5. Critérios retirados
 

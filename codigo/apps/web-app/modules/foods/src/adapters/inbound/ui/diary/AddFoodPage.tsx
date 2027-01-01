@@ -26,6 +26,7 @@ import {
   type FoodItemMacro,
 } from '@mfp/ui';
 import { routes, withPickedFoods, type PickedFood } from '@mfp/web-navigation';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
@@ -155,6 +156,7 @@ const toPicked = (c: Chosen): PickedFood => ({ itemKind: c.kind, itemId: c.id, n
 
 /** What was chosen for the menu, kept while "Código de barras" or "Cadastrar" is open over the search. */
 let kept: { readonly address: string; readonly chosen: readonly Chosen[] } | null = null;
+onFamilyForgotten(() => void (kept = null));
 const addressOf = (menu: MenuSearch) => routes.foods.forMenu(menu);
 
 const quickMeta = (item: QuickItem) => {
@@ -244,7 +246,7 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   // Opening an item leaves the list: a "Registrar N itens" still reading goes on by itself (RN-ALI-DIARIO-024).
   useEffect(() => (forMenu ? cancelCheck() : leaveCheck()), [forMenu, cancelCheck, leaveCheck, detail]);
   const diaryLink = menu ? menu.returnTo : `${routes.diary.root()}${params.query()}`;
-  const createLink = (root: string) => `${root}/new${menu ? `?${new URLSearchParams(fromMenuParams(searchParams))}` : params.query({ from: 'diary', meal })}`;
+  const createLink = (root: string) => `${root}/new${menu ? `?${new URLSearchParams(fromMenuParams(searchParams))}` : params.onward({ from: 'diary', meal })}`;
   /** Opens a screen that comes back here. */
   const goOver = (link: string) => {
     if (menu) kept = { address: addressOf(menu), chosen };
@@ -671,10 +673,10 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
       {menu ? null : <SelectField label={t.nutrition.meal} value={meal} onChange={(e) => setMeal(e.target.value as Meal)} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} />}
       <Field label={t.addFood.searchPlaceholder} hideLabel type="search" placeholder={t.addFood.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
       <div className="mfp-nutri-chips">
-        <Chip mode="action" icon={<BarcodeIcon />} onClick={() => goOver(barcodeLink(menu ? fromMenuParams(searchParams) : Object.fromEntries(new URLSearchParams(params.query({ meal })))))}>
+        <Chip mode="action" icon={<BarcodeIcon />} onClick={() => goOver(barcodeLink(menu ? fromMenuParams(searchParams) : Object.fromEntries(new URLSearchParams(params.onward({ meal })))))}>
           {t.addFood.barcode}
         </Chip>
-        {menu ? null : <Chip mode="action" icon={<BoltIcon />} onClick={() => void navigate(`${routes.diary.root()}/quick${params.query({ meal })}`)}>{t.addFood.quickCalories}</Chip>}
+        {menu ? null : <Chip mode="action" icon={<BoltIcon />} onClick={() => void navigate(`${routes.diary.root()}/quick${params.onward({ meal })}`)}>{t.addFood.quickCalories}</Chip>}
         {context.canEdit ? <Chip mode="action" icon={<ChipPlusIcon />} onClick={() => setCreateOpen(true)}>{t.addFood.create}</Chip> : null}
       </div>
       {full ? <Banner>{t.menu.mealFull}</Banner> : null}

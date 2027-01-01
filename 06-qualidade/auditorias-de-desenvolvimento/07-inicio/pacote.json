@@ -3,11 +3,11 @@
   "carimbado_em": "2026-12-27T08:27:02",
   "sha": "2ba3ac2a25",
   "itens": {
-    "TELA:Inicio": "430bafc8f286538f",
-    "TELA:InicioPainel": "0e7f551242d85281",
-    "TEXTO:common.loadError": "f13bfc3045725d23",
+    "TELA:Inicio": "1c64fd63e47e8282",
+    "TELA:InicioPainel": "8924971a9eefdd15",
+    "TEXTO:common.loadError": "1e973f8c53479ffb",
     "TEXTO:common.loadErrorRetry": "fcf68a70c2eceaf1",
-    "TEXTO:common.loading": "87cdea50552fc986",
+    "TEXTO:common.loading": "662082ae04b71d5c",
     "TEXTO:common.retry": "f8736b6b99eaf29c",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
     "TEXTO:data.offlinePull": "967f23782ffcd6e0",
@@ -302,6 +302,42 @@
       "sha": "c50bc031ec",
       "de": "d06d2663adeeaf4f",
       "para": "0e7f551242d85281"
+    },
+    {
+      "item": "TELA:Inicio",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:52",
+      "sha": "ece925264a",
+      "de": "430bafc8f286538f",
+      "para": "1c64fd63e47e8282"
+    },
+    {
+      "item": "TELA:InicioPainel",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:55",
+      "sha": "ece925264a",
+      "de": "0e7f551242d85281",
+      "para": "8924971a9eefdd15"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:18:08",
+      "sha": "09071a00fb",
+      "de": "f13bfc3045725d23",
+      "para": "1e973f8c53479ffb"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T13:18:10",
+      "sha": "09071a00fb",
+      "de": "87cdea50552fc986",
+      "para": "662082ae04b71d5c"
     }
   ]
 }

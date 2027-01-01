@@ -3,7 +3,7 @@ id: ARQ-COMP-WEB-APP
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/01-contexto-e-visao-geral, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0004, ADR-0012, ADR-0013, ADR-0015, ADR-0021, ADR-0023, ADR-0028, ADR-0032]
 afeta: [web-app]
-atualizado: 2026-12-07
+atualizado: 2027-01-01
 ---
 
 # Arquitetura — `web-app`
@@ -167,7 +167,7 @@ Cabeçalhos por comportamento `/app/*` no CloudFront (response headers policy):
 | Componente | páginas + hooks com `WebRuntimeProvider` e adaptador fake (Testing Library, jsdom) | `modules/<id>/tests` |
 | Contrato de remote | `assertFeatureModule(module, { id })` em cada remote | `modules/<id>/tests` |
 | Shell | registro de remotes (cache, timeout, contrato, falha isolada, nova tentativa), rotas públicas/protegidas, navegação | `shell/tests` |
-| Arquitetura | regras de dependência R1–R7 | `shell/tests/architecture.test.ts` |
+| Arquitetura | regras de dependência R1–R8 | `shell/tests/architecture.test.ts` |
 | Pacotes técnicos | cabeçalhos HTTP, PKCE (vetor RFC 7636), config, telemetria sem PII, tema | `codigo/pacotes/*/tests` |
 | E2E (a criar) | shell + remotes buildados servidos como no CloudFront, num navegador headless, incluindo remote fora do ar | `ci-web-app.yml` |
 
@@ -178,7 +178,7 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 | Item | Definição |
 |---|---|
 | Workflow | `.github/workflows/ci-web-app.yml`, filtro de caminho `codigo/apps/web-app/**` e `codigo/pacotes/web-*`/`ui`/`contratos` de que depende; um job só com o shell, todos os remotes (`modules/<id>`) e os pacotes web (`DEC-1691`); usa `_node.yml` |
-| Na CI | Tudo da tabela acima: `lint` (checagem de arquitetura R1–R7), `typecheck`, `test` (Vitest + jsdom) e `build` do shell e dos remotes; E2E headless quando existir |
+| Na CI | Tudo da tabela acima: `lint` (checagem de arquitetura R1–R8), `typecheck`, `test` (Vitest + jsdom) e `build` do shell e dos remotes; E2E headless quando existir |
 | Só local | Nada obrigatório; capturas de tela de mudança visual vão como evidência no PR |
 | Template de PR | `.github/PULL_REQUEST_TEMPLATE/web-app.md` (Definition of Done) |
 | Deploy | `deploy-dev.yml` após merge, só o shell/remotes que mudaram, na ordem da seção 7; `deploy-prod.yml` com aprovação manual; reutilizável `_frontend-deploy.yml` |
