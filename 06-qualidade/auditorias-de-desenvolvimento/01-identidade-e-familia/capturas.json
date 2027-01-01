@@ -16001,9 +16001,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:15:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29528)",
+      "sha": "5c4ed78f28",
+      "capturado_em": "2027-01-01T15:10:47",
       "origem": "playwright"
     },
     {
@@ -16175,9 +16175,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 28171)",
-      "sha": "64e7e97e46",
-      "capturado_em": "2026-12-30T17:15:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29528)",
+      "sha": "5c4ed78f28",
+      "capturado_em": "2027-01-01T15:10:55",
       "origem": "playwright"
     },
     {
@@ -16194,9 +16194,9 @@
       "tema": "claro",
       "descricao": "A sessão terminou: aviso informativo",
       "roteiro": "login-sessao-terminou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:25:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29528)",
+      "sha": "5c4ed78f28",
+      "capturado_em": "2027-01-01T15:11:02",
       "origem": "playwright"
     },
     {
@@ -16213,9 +16213,9 @@
       "tema": "claro",
       "descricao": "A sessão terminou: aviso informativo",
       "roteiro": "login-sessao-terminou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31791); localhost:3300: servidor desta worktree (pid 31789)",
-      "sha": "9043d97394",
-      "capturado_em": "2026-12-28T10:25:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29528)",
+      "sha": "5c4ed78f28",
+      "capturado_em": "2027-01-01T15:11:10",
       "origem": "playwright"
     },
     {
