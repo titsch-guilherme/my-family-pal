@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-OBJETIVO-005 Concluir e arquivar objetivo
@@ -17,36 +17,36 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-005` | `de07aa5a9593de0d` | E29 |
-| Cenário | `Alvo atingido` | `32da70929a52004b` | E29 |
-| Cenário | `Arquivar` | `b35f6cd1a37e0382` | E29 |
-| Cenário | `Reativar` | `b2646ea0f832cb93` | E29 |
-| RN | `RN-SAU-OBJETIVO-005` | `5252d5f82d0a21e6` | E2 |
-| RN | `RN-SAU-OBJETIVO-011` | `65ec888e87922741` | E29 |
-| Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` | E18 |
-| Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` | E2 |
-| Tela | `saude-e-exercicios/Objetivos` | `f4f3b1cc79d18936` | E29 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `SessionBar` | `ec1771b240ca363b` | E18 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E18 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-OBJETIVO-005` | `de07aa5a9593de0d` | E29 | — |
+| Cenário | `Alvo atingido` | `32da70929a52004b` | E29 | — |
+| Cenário | `Arquivar` | `b35f6cd1a37e0382` | E29 | — |
+| Cenário | `Reativar` | `b2646ea0f832cb93` | E29 | — |
+| RN | `RN-SAU-OBJETIVO-005` | `5252d5f82d0a21e6` | E2 | — |
+| RN | `RN-SAU-OBJETIVO-011` | `65ec888e87922741` | E29 | — |
+| Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` | E18 | — |
+| Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` | E2 | — |
+| Tela | `saude-e-exercicios/Objetivos` | `6e857dfc0ef856f0` | E31 | and, ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `SessionBar` | `ec1771b240ca363b` | E18 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E18 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -56,17 +56,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Alvo atingido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E27 | passou |
 | C01 Alvo atingido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E28 | passou |
-| C01 Alvo atingido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E26 | passou |
+| C01 Alvo atingido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E31 | passou |
 | C02 Arquivar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E27 | passou |
 | C02 Arquivar | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E28 | passou |
 | C02 Arquivar | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C02 Arquivar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E26 | passou |
+| C02 Arquivar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E31 | passou |
 | C03 Reativar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E27 | passou |
 | C03 Reativar | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E28 | passou |
 | C01 Alvo atingido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
 | C02 Arquivar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
 | C03 Reativar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E28 | passou |
-| C03 Reativar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E26 | passou |
+| C03 Reativar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E31 | passou |
 | C01 Alvo atingido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E29 | passou |
 | C01 Alvo atingido | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E29 | passou |
 | C01 Alvo atingido | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E29 | passou |
@@ -116,6 +116,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E28 | 2026-12-31 | `9e28e20984` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1507, sem falha; capturas da rodada r42 refeitas, 95,9% ou mais do protótipo |
 | E29 | 2026-12-31 | `b989212c0c` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); r42 do 03 no iPhone; testes de tela no app Mock em `fa2ed524f3` |
 | E30 | 2026-12-31 | `a74b959c1a` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); jornadas 03/03 e 05 contra dev |
+| E31 | 2027-01-01 | `a2bbc8a33a` | Local (Vitest e Chromium, nuvem) | passou | [PR 1153](https://github.com/titsch-guilherme/my-family-pal/pull/1153); web: treinos 516, objetivos 189, ui-web 144 e teclado 70, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -149,6 +150,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V19 | 2026-12-31 | só agente: RF `RF-SAU-OBJETIVO-005` falta em agente, and, ios; Cenário `Alvo atingido` falta em agente, and, ios; Cenário `Arquivar` falta em agente, and, ios; Cenário `Reativar` falta em agente, and, ios; RN `RN-SAU-OBJETIVO-011` falta em agente, and, ios; Tela `saude-e-exercicios/Objetivos` falta em and, ios | — | C01: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C02: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C03: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C04: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C05: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C06: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C07: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C08: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C09: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C10: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C11: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C12: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps | E27 |
 | V20 | 2026-12-31 | só and: RF `RF-SAU-OBJETIVO-005` falta em and, ios; Cenário `Alvo atingido` falta em and, ios; Cenário `Arquivar` falta em and, ios; Cenário `Reativar` falta em and, ios; RN `RN-SAU-OBJETIVO-011` falta em and, ios; Tela `saude-e-exercicios/Objetivos` falta em and, ios | C01, C02, C03 | — | E28 |
 | V21 | 2026-12-31 | só ios: RF `RF-SAU-OBJETIVO-005` falta em ios; Cenário `Alvo atingido` falta em ios; Cenário `Arquivar` falta em ios; Cenário `Reativar` falta em ios; RN `RN-SAU-OBJETIVO-011` falta em ios; Tela `saude-e-exercicios/Objetivos` falta em ios | C01, C02, C03 | — | E29 |
+| V22 | 2027-01-01 | só web: Tela `saude-e-exercicios/Objetivos` f4f3b1cc→6e857dfc | C01, C02, C03 | — | E31 |
 
 ## 5. Critérios retirados
 

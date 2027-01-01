@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { forgetFamilyStorage } from '@mfp/web-runtime/device-storage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { browserDeviceStore } from '../src/adapters/outbound/browser-device-store.ts';
 import { createFakeTasksGateway, createFakeTasksState } from '../src/adapters/outbound/fake-tasks-gateway.ts';
 import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import { habitMonth, habitNote, type HabitProgress } from '../src/domain/habit.ts';
@@ -292,6 +294,25 @@ describe('RF-TAR-HABITO-004 Usar o cronômetro', () => {
     await goBy(500);
     expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
     expect(device.timer()).not.toBeNull();
+  });
+
+  // What the shell does as the person signs out: the screens go, and what the browser kept of the family is erased.
+  const signOut = () => {
+    cleanup();
+    forgetFamilyStorage();
+  };
+
+  it('[RF-TAR-HABITO-004] C07 signing out stops the timer: whoever comes next is told nothing, even without a page load', async () => {
+    await ready({ device: browserDeviceStore });
+    press('Começar');
+    expect(browserDeviceStore.timer()?.title).toBe('Escovar os dentes');
+    signOut();
+    expect(browserDeviceStore.timer()).toBeNull();
+    const { calls } = await renderTasks('/tasks', { device: browserDeviceStore });
+    await group('Theo');
+    await goBy(121_000);
+    expect(screen.queryByText('Escovar os dentes: tempo encerrado')).toBeNull();
+    expect(calls.complete).not.toHaveBeenCalled();
   });
 
   it('[RF-TAR-HABITO-004] the end waits for the page to be in sight to be told', async () => {

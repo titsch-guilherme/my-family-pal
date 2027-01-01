@@ -11,12 +11,13 @@ import { CalendarIcon } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { FamilyMealCard } from './menu-view.tsx';
 import { t } from './texts.ts';
-import { useMenuContext, useWeekParams, useWeeklyMenu } from './use-menu.ts';
+import { useMenuContext, useWeeklyMenu } from './use-menu.ts';
+import { useToday } from './use-today.ts';
 
 export function TodayPage() {
   const navigate = useNavigate();
   const context = useMenuContext();
-  const { today } = useWeekParams();
+  const { today } = useToday(true);
   const tomorrow = addDays(today, 1);
   const thisWeek = useWeeklyMenu(context.data, mondayOf(today));
   const nextWeek = useWeeklyMenu(context.data, mondayOf(tomorrow));
