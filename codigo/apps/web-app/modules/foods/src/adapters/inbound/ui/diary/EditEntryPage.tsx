@@ -9,7 +9,7 @@ import { uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { MEALS, type DiaryEntry, type FoodDiary, type Meal } from '../../../../domain/diary.ts';
+import { MEALS, type DiaryEntry, type FoodDiary, type Meal, plannedLines } from '../../../../domain/diary.ts';
 import { changedAmounts, dishAt, dishValues, type Dish } from '../../../../domain/dish.ts';
 import { authorName, type FoodDetail, type Macros, type Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
@@ -121,7 +121,7 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
   if (dish && q !== null) values = dishValues(dish);
 
   // The note "No cardápio para você" stays while the entry is still the meal of the menu.
-  const inMenu = entry.fromMenu ? diary.plannedMeals?.find((p) => p.meal === entry.meal && p.recipeId === entry.sourceId) : undefined;
+  const inMenu = entry.fromMenu ? diary.plannedMeals?.flatMap(plannedLines).find((p) => p.meal === entry.meal && p.recipeId === entry.sourceId) : undefined;
   const planned = inMenu?.ingredients ? { dish: { portion: isFood ? (inMenu.serving?.baseAmount ?? 1) * inMenu.portion : inMenu.portion, ingredients: inMenu.ingredients }, memberName } : null;
 
   const save = async () => {

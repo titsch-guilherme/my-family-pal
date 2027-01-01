@@ -1,3 +1,4 @@
+import { copySks } from '@mfp/servico-tarefas-e-calendario-shared';
 import { describe, expect, it } from 'vitest';
 import { daily, FAMILY, members, setup, WED, weekly } from './helpers.ts';
 
@@ -496,20 +497,62 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
     expect(await shown(all)).toEqual([]);
   });
 
-  it('[RF-TAR-QUADRO-008] C02 a task divided more times than one transaction holds', async () => {
+  /** A routine divided on each of 65 days in a row, and how many items each commit writes from then on. */
+  const dividedOften = async () => {
     const t = await setup();
-    let id = await t.routine('guilherme', { title: 'Parte 0' });
-    const first = id;
+    const first = await t.routine('guilherme', { title: 'Parte 0' });
+    const parts = [first];
+    const keys = [`${first}~${WED}~guilherme~morning`];
     for (let n = 1; n <= 65; n += 1) {
       const date = new Date(Date.UTC(2026, 11, 23 + n)).toISOString().slice(0, 10);
-      id = (await t.update('jessica', id, { title: `Parte ${n}` }, { occurrenceKey: `${id}~${date}~guilherme~morning` })).body.result.newSeriesId as string;
+      const before = parts.at(-1) as string;
+      parts.push((await t.update('jessica', before, { title: `Parte ${n}` }, { occurrenceKey: `${before}~${date}~guilherme~morning` })).body.result.newSeriesId as string);
+      keys.push(`${parts.at(-1)}~${date}~guilherme~morning`);
     }
-    const commits: number[] = [];
+    const commits: { readonly parts: number; readonly items: number; readonly answers: boolean }[] = [];
     const commit = t.repo.commit.bind(t.repo);
-    t.repo.commit = (input) => (commits.push(input.change.puts.length), commit(input));
-    expect((await t.remove('guilherme', first, 'all')).status).toBe(200);
-    expect(commits).toEqual([30, 30, 6]);
+    t.repo.commit = (input) => {
+      const { puts, unchanged, events } = input.change;
+      const copies = puts.flatMap(({ doc, before }) => [...new Set([...copySks(doc), ...(before ? copySks(before) : [])])]);
+      commits.push({ parts: puts.length, items: puts.length + unchanged.length + events.length + copies.length + (input.idempotency ? 1 : 0), answers: input.idempotency !== undefined });
+      return commit(input);
+    };
+    return { ...t, parts, keys, commits, left: () => [...t.repo.docs.values()].flatMap((doc) => (doc.kind === 'TASK' && !doc.deleted ? [doc.title] : [])) };
+  };
+
+  it('[RF-TAR-QUADRO-008] C02 a task divided more times than one transaction holds', async () => {
+    const t = await dividedOften();
+    expect((await t.remove('guilherme', t.parts[0] as string, 'all')).status).toBe(200);
+    expect(t.commits.map((c) => [c.parts, c.answers])).toEqual([[30, false], [30, false], [6, true]]);
+    expect(Math.max(...t.commits.map((c) => c.items))).toBeLessThanOrEqual(100);
     expect(JSON.stringify([...t.repo.docs.values()])).not.toContain('Parte');
+    expect(t.events('TaskDeleted')).toHaveLength(66);
+  });
+
+  it('[RF-TAR-QUADRO-008] C01 this and the next ones of a task divided more times than one transaction holds', async () => {
+    const t = await dividedOften();
+    expect((await t.remove('guilherme', t.parts[3] as string, 'thisAndFollowing', t.keys[3] as string)).status).toBe(200);
+    expect(t.commits.map((c) => [c.parts, c.answers])).toEqual([[30, false], [30, false], [3, true]]);
+    expect(Math.max(...t.commits.map((c) => c.items))).toBeLessThanOrEqual(100);
+    expect(t.left()).toEqual(['Parte 0', 'Parte 1', 'Parte 2']);
+    expect(t.events('TaskDeleted')).toHaveLength(63);
+  });
+
+  it('[RF-TAR-QUADRO-008] C01 parts with something done stay, and do not count again', async () => {
+    const t = await dividedOften();
+    const marks = [...t.repo.docs.values()].length;
+    for (const [n, key] of t.keys.entries()) {
+      if (n === 0) continue;
+      const [seriesId] = key.split('~') as [string];
+      const at = new Date(Date.UTC(2026, 11, 23 + n)).toISOString().slice(0, 10);
+const completion = { countsFor: 'guilherme', markedBy: 'guilherme', completedAt: `${at}T12:00:00.000Z`, date: at };
+      const mark = { kind: 'MARK', id: key, familyId: FAMILY, version: 1, seriesId, completion, skip: null, claimedBy: null, previousLink: null, updatedBy: 'guilherme', updatedAt: completion.completedAt };
+      t.repo.docs.set(`${FAMILY}|MARK|${key}`, mark as never);
+    }
+    expect([...t.repo.docs.values()]).toHaveLength(marks + 65);
+    expect((await t.remove('guilherme', t.parts[0] as string, 'thisAndFollowing', t.keys[0] as string)).status).toBe(200);
+    expect(t.commits.map((c) => [c.parts, c.answers])).toEqual([[30, false], [30, false], [6, true]]);
+    expect(t.left()).toHaveLength(65);
     expect(t.events('TaskDeleted')).toHaveLength(66);
   });
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { click, renderMenu, WEEK } from './harness.tsx';
+import { click, pickInSearch, renderMenu, searchedFor, WEEK } from './harness.tsx';
 
 const SATURDAY = '2026-12-12';
 const openMore = async () => {
@@ -40,9 +40,9 @@ describe('RF-ALI-CARDAPIO-019 Limpar o planejamento de um dia', () => {
     fireEvent.click((await openMore()).getByRole('button', { name: /Limpar sábado, 12/ }));
     await click('Limpar o dia');
     fireEvent.click(await screen.findByRole('link', { name: 'Escolher jantar' }));
-    const sheet = await screen.findByRole('dialog', { name: 'Escolher a receita' });
     const [recipe] = h.state.recipes.filter((r) => r.meals.includes('dinner') && r.allergens.length === 0 && r.notForDiets.length === 0);
-    fireEvent.click(await within(sheet).findByRole('button', { name: new RegExp(recipe!.name) }));
+    expect(await searchedFor()).toMatchObject({ date: SATURDAY, meal: 'dinner', room: '10' });
+    await pickInSearch(recipe!.name);
     await waitFor(() => expect(h.location()).toBe(`/menu?week=${WEEK}&day=${SATURDAY}`));
     expect(h.state.menus[WEEK]!.meals.filter((m) => m.date === SATURDAY)).toMatchObject([{ meal: 'dinner', recipeName: recipe!.name }]);
     await waitFor(() => expect(screen.getAllByText('Sem refeição')).toHaveLength(3));

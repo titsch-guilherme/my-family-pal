@@ -2,7 +2,7 @@
 // (RF-TAR-CALENDARIO-002 and -003).
 import type { CalendarItem, FamilyContext } from './calendar.ts';
 import { addDays, dateOf, daysBetween, instantOf, localDate, timeOf, WEEKDAYS, weekdayOf, type Weekday } from './dates.ts';
-import { chosenDay, chosenWeek, followsDate, type MonthChoice } from './month-day.ts';
+import { chosenDay, chosenWeek, followsDate, isMonthDay, type MonthChoice } from './month-day.ts';
 import type { EventChanges, EventDetail, NewEvent, Recurrence, Reminder } from './event.ts';
 
 export type RepeatUnit = 'day' | 'week' | 'month' | 'year';
@@ -133,9 +133,22 @@ const firstOfWeeks = ({ startDate, weekdays, interval }: EventForm): string => {
   return days.find((day) => day >= startDate && weekdays.includes(weekdayOf(day))) ?? startDate;
 };
 
+/** The first day a repetition by months falls on: in the month of the date or, if it already went by there, in the next one. */
+const firstOfMonths = (form: EventForm): string => {
+  const { startDate, interval } = form;
+  const rule = form.monthBy === 'week' ? chosenWeek(form, startDate) : { monthDay: chosenDay(form, startDate) };
+  const start = dateOf(startDate);
+  for (const months of [0, interval]) {
+    const first = localDate(new Date(start.getFullYear(), start.getMonth() + months, 1));
+    const day = Array.from({ length: 31 }, (_, i) => addDays(first, i)).find((d) => d >= startDate && d.slice(0, 7) === first.slice(0, 7) && isMonthDay(rule, d));
+    if (day) return day;
+  }
+  return startDate;
+};
+
 /** The end of the repetition has to be after this day, for it to have at least one date. */
 export const endsAfter = (form: EventForm, editing: boolean): string => {
-  const beforeFirst = addDays(form.unit === 'week' ? firstOfWeeks(form) : form.startDate, -1);
+  const beforeFirst = addDays(form.unit === 'week' ? firstOfWeeks(form) : form.unit === 'month' ? firstOfMonths(form) : form.startDate, -1);
   // A new one that ends on the day it starts does not repeat; of one that exists, it can be the last time.
   return editing || beforeFirst > form.startDate ? beforeFirst : form.startDate;
 };
@@ -195,8 +208,8 @@ const sorted = (list: ReadonlyArray<string>) => [...list].sort();
 /** A new repetition is never for only one of them. Moving a monthly event to another day is not a new repetition. */
 export const changesRepetition = (before: EventForm, after: EventForm): boolean => {
   const moved = before.startDate !== after.startDate;
-  const rule = (form: EventForm) => [recurrenceOf(moved && followsDate(form, form.startDate) ? { ...form, monthDay: 1, monthWeek: { week: 'first', weekday: 'SU' } } : form), form.monthBy];
-  return !same(rule(before), rule(after));
+  const rule = (form: EventForm) => (moved && form.repeats && form.unit === 'month' && followsDate(form, form.startDate) ? [form.interval, form.until, form.monthBy] : recurrenceOf(form));
+  return !same(recurrenceOf(before), recurrenceOf(after)) && !same(rule(before), rule(after));
 };
 
 /** Only what the person changed: the rest stays as somebody else may have left it. */

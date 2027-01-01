@@ -5,9 +5,9 @@ import { calorieSplit, round2, scaleMacros, servingOf, servingToPer100, type Com
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
-import { ABOVE_TARGET_ENTRIES, PLANNED_LUNCH, PLANNED_SALAD, STALE_WEIGHTS } from './fake-diary-data.ts';
+import { ABOVE_TARGET_ENTRIES, PLANNED_LUNCH, PLANNED_PLATE, PLANNED_SALAD, PLANNING_RECENTS, STALE_WEIGHTS } from './fake-diary-data.ts';
 import { compositeCoffee } from './fake-dishes.ts';
-import { DIARY_FOODS } from './fake-diary-foods.ts';
+import { asPlanning, DIARY_FOODS } from './fake-diary-foods.ts';
 import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
 
 /** Page size of QRY-SearchFoods in the service (`queries.ts`). */
@@ -62,7 +62,7 @@ export const FAKE_MEMBERS = [
  * `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target
  * (MetaNutricional, `sem`); `alreadyInFamily`: the family already copied "Arroz branco cozido" (RF-ALI-ALIMENTO-004 C02).
  */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch' | 'noFlexible' | 'twoPlanned';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget' | 'beforeLunch' | 'noFlexible' | 'twoPlanned' | 'plannedPlate' | 'planning' | 'unreadMember' | 'unreadMembers';
 
 /** The family's copy of a base item, as CMD-AddFoodToFamilyCatalog writes it. */
 const copyOfBase = (baseFoodId: string): FakeFood[] => {
@@ -77,11 +77,12 @@ export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsS
       memberId: persona === 'dependent' ? 'lia' : 'guilherme',
       canEdit: persona !== 'dependent',
       memberNames: { ...FAKE_MEMBER_NAMES },
-      members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS],
+      // `unreadMembers`: the list of members could not be read (RF-ALI-RESTRICAO-004 C07).
+      ...(persona === 'unreadMembers' ? {} : { members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS] }),
     },
-    base: structuredClone(BASE_FOODS),
+    base: persona === 'planning' ? asPlanning(structuredClone(BASE_FOODS)) : structuredClone(BASE_FOODS),
     family: persona === 'emptyFamily' ? [] : [...structuredClone(FAMILY_FOODS), ...(persona === 'alreadyInFamily' ? copyOfBase('alimento-arroz-branco-cozido') : [])],
-    extra: structuredClone(DIARY_FOODS),
+    extra: persona === 'planning' ? asPlanning(structuredClone(DIARY_FOODS)) : structuredClone(DIARY_FOODS),
     diary: diaryFor(persona),
     menuMeals: persona === 'emptyFamily' ? {} : { 'alimento-pao-de-queijo-da-vo': ['breakfast', 'afternoon_snack', 'late_snack'] },
     recipesUsing: { 'alimento-pao-de-queijo-da-vo': ['Café colonial de domingo'] },
@@ -104,7 +105,16 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
     diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12' && e.meal !== 'breakfast')).map((e) => (e.entryId === 'registro-003' ? compositeCoffee(e) : e));
     diary.planned['guilherme']!['2026-12-12'] = [structuredClone(PLANNED_LUNCH), ...diary.planned['guilherme']!['2026-12-12']!];
   }
+  // The lunch of the menu has four foods (RF-ALI-CARDAPIO-021 C09).
+  if (persona === 'plannedPlate') {
+    diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12' && e.meal !== 'breakfast'));
+    diary.planned['guilherme']!['2026-12-12'] = [structuredClone(PLANNED_PLATE), ...diary.planned['guilherme']!['2026-12-12']!];
+  }
   // The dinner of the menu with two items (prototype Diario, state `avisoPlanejado`).
+  // The recents of the search of the menu (prototype AdicionarAlimento, state `cardapioBusca`).
+  // The restrictions of Lia cannot be read (RF-ALI-RESTRICAO-004 C06).
+  if (persona === 'unreadMember') diary.unreadRestrictions = 'lia';
+  if (persona === 'planning') diary.entries = structuredClone(PLANNING_RECENTS);
   if (persona === 'twoPlanned') diary.planned['guilherme']!['2026-12-12']!.push(structuredClone(PLANNED_SALAD));
   return diary;
 }

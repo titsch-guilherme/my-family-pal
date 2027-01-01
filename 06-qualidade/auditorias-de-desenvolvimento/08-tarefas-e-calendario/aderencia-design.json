@@ -529,8 +529,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:18"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:18"
     },
     {
       "arquivo": "web-caixa-tarefas-editar-compact.png",
@@ -552,8 +552,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:19"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:19"
     },
     {
       "arquivo": "web-caixa-tarefas-editar-mes-compact.png",
@@ -575,8 +575,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:20"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:21"
     },
     {
       "arquivo": "web-caixa-tarefas-excluido-compact.png",
@@ -598,8 +598,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:21"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:22"
     },
     {
       "arquivo": "web-caixa-tarefas-excluir-compact.png",
@@ -621,8 +621,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:23"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:23"
     },
     {
       "arquivo": "web-caixa-tarefas-guardada-compact.png",
@@ -644,8 +644,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:24"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:25"
     },
     {
       "arquivo": "web-caixa-tarefas-lista-compact.png",
@@ -2064,14 +2064,14 @@
       "ssim": 0.9762,
       "layout": 1,
       "cor": 1,
-      "conteudo": 0.6303,
+      "conteudo": 0.6301,
       "aderencia": 0.9881,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:09"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:26"
     },
     {
       "arquivo": "web-formulario-evento-descartar-compact.png",
@@ -2093,8 +2093,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:11"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:27"
     },
     {
       "arquivo": "web-formulario-evento-dia-inteiro-compact.png",
@@ -2116,8 +2116,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:12"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:29"
     },
     {
       "arquivo": "web-formulario-evento-editar-compact.png",
@@ -2162,8 +2162,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:13"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:30"
     },
     {
       "arquivo": "web-formulario-evento-lembretes-compact.png",
@@ -2208,8 +2208,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:14"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:32"
     },
     {
       "arquivo": "web-formulario-evento-novo-large.png",
@@ -2231,8 +2231,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:16"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:33"
     },
     {
       "arquivo": "web-formulario-evento-preenchido-compact.png",
@@ -2254,8 +2254,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:17"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:35"
     },
     {
       "arquivo": "web-formulario-evento-repetir-compact.png",
@@ -2277,8 +2277,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:18"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:36"
     },
     {
       "arquivo": "web-formulario-evento-repetir-mes-compact.png",
@@ -2300,8 +2300,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:20"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:37"
     },
     {
       "arquivo": "web-formulario-evento-salvar-erro-compact.png",
@@ -2323,8 +2323,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50e09309b9",
-      "comparado_em": "2027-01-01T01:26:21"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:39"
     },
     {
       "arquivo": "web-formulario-tarefa-alcance-compact.png",
@@ -2438,8 +2438,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:40"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:56"
     },
     {
       "arquivo": "web-formulario-tarefa-descartar-compact.png",
@@ -2461,8 +2461,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:25"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:40"
     },
     {
       "arquivo": "web-formulario-tarefa-do-modelo-compact.png",
@@ -2507,8 +2507,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:26"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:42"
     },
     {
       "arquivo": "web-formulario-tarefa-domestica-erros-compact.png",
@@ -2530,8 +2530,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:28"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:43"
     },
     {
       "arquivo": "web-formulario-tarefa-domestica-large.png",
@@ -2553,8 +2553,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:29"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:45"
     },
     {
       "arquivo": "web-formulario-tarefa-editar-compact.png",
@@ -2622,8 +2622,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:30"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:46"
     },
     {
       "arquivo": "web-formulario-tarefa-livre-compact.png",
@@ -2691,8 +2691,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:32"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:47"
     },
     {
       "arquivo": "web-formulario-tarefa-mudada-por-outro-compact.png",
@@ -2760,8 +2760,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:33"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:49"
     },
     {
       "arquivo": "web-formulario-tarefa-repetir-mes-compact.png",
@@ -2783,8 +2783,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:34"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:50"
     },
     {
       "arquivo": "web-formulario-tarefa-repetir-mes-dia-compact.png",
@@ -2806,8 +2806,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:36"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:52"
     },
     {
       "arquivo": "web-formulario-tarefa-revezar-compact.png",
@@ -2944,8 +2944,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:37"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:53"
     },
     {
       "arquivo": "web-formulario-tarefa-sem-data-compact.png",
@@ -2967,8 +2967,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:38"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:54"
     },
     {
       "arquivo": "web-habito-dependente-compact.png",
@@ -3266,8 +3266,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:41"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:57"
     },
     {
       "arquivo": "web-quadro-tarefas-acoes-dia-compact.png",
@@ -3312,8 +3312,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:42"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:45:59"
     },
     {
       "arquivo": "web-quadro-tarefas-acoes-livre-compact.png",
@@ -3703,8 +3703,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:44"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:46:00"
     },
     {
       "arquivo": "web-quadro-tarefas-excluir-compact.png",
@@ -3726,8 +3726,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:45"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:46:01"
     },
     {
       "arquivo": "web-quadro-tarefas-excluir-tudo-compact.png",
@@ -3749,8 +3749,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:46"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:46:03"
     },
     {
       "arquivo": "web-quadro-tarefas-filtrado-compact.png",
@@ -4071,8 +4071,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "99b3a4afa9",
-      "comparado_em": "2027-01-01T01:30:48"
+      "sha": "afe0fe477e",
+      "comparado_em": "2027-01-01T01:46:04"
     },
     {
       "arquivo": "web-quadro-tarefas-ontem-compact.png",

@@ -14,6 +14,14 @@ export interface Call {
 }
 
 /** Outbound port of the foods module: servico-alimentacao (codigo/contratos/nutrition) and the user's context. */
+/** One item of a planned meal with several: what the menu has for the member, unless said otherwise. */
+export interface PlannedItemLog {
+  readonly itemId: string;
+  readonly quantity?: number;
+  readonly replacement?: PlannedReplacement;
+  readonly ingredientAmounts?: readonly IngredientAmount[];
+}
+
 export interface FoodsGateway {
   getContext(call?: Call): Promise<FoodsContext | null>;
   /** QRY-SearchFoods; without text it lists the catalog (DEC-071). */
@@ -43,7 +51,7 @@ export interface FoodsGateway {
   /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */
   logPlannedMeal(
     familyId: string,
-    input: { readonly memberId: string; readonly date: string; readonly meal: Meal; readonly servings?: number; readonly replacement?: PlannedReplacement; readonly ingredientAmounts?: readonly IngredientAmount[] },
+    input: { readonly memberId: string; readonly date: string; readonly meal: Meal; readonly servings?: number; readonly replacement?: PlannedReplacement; readonly ingredientAmounts?: readonly IngredientAmount[]; readonly items?: readonly PlannedItemLog[] },
   ): Promise<{ entryIds: string[] }>;
   copyDiaryMeal(familyId: string, input: { readonly memberId: string; readonly fromDate: string; readonly fromMeal: Meal; readonly toDate: string; readonly toMeal: Meal }): Promise<{ entryIds: string[] }>;
   /** Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02). */
