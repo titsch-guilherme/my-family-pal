@@ -56,15 +56,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Criar convite de vínculo | id-fam | unidade (comando, varredura, projeção e consulta em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E11 | passou |
 | C01 Criar convite de vínculo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle, nuvem) | E12 | passou |
+| C01 Criar convite de vínculo | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E13 | passou |
 | C01 Criar convite de vínculo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C01 Criar convite de vínculo | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C02 Aceitar convite de vínculo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Aceitar convite de vínculo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle, nuvem) | E12 | passou |
+| C02 Aceitar convite de vínculo | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E13 | passou |
 | C02 Aceitar convite de vínculo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C02 Aceitar convite de vínculo | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C03 Conta já participa de família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Conta já participa de família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle, nuvem) | E12 | passou |
 | C03 Conta já participa de família | and | unidade (pedido de login) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle, nuvem) | E12 | passou |
+| C03 Conta já participa de família | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E13 | passou |
 | C03 Conta já participa de família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C03 Conta já participa de família | ios | mockado (ViewInspector, tela SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/InviteScreenTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C03 Conta já participa de família | web | unidade (pedido de login) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E11 | passou |
@@ -87,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-17 | `2d8cd1182` | Local macOS: Vitest (web) | passou | PR titsch-guilherme/my-family-pal#281; web: família 162, conta 19, shell 131, web-auth 20 e ui-web 84 |
 | E11 | 2027-01-01 | `42f4ddd222` | Local Linux (nuvem): Vitest (web-app) | passou | [PR 1184](https://github.com/titsch-guilherme/my-family-pal/pull/1184), `DIV-2780`: "Entrar com outra conta Google" sai da página uma vez e manda escolher a conta; web: família 240, shell 251, web-auth 76. Não visto com uma conta Google de verdade |
 | E12 | 2027-01-01 | `69e4ebe984` | Local (JVM, Gradle, nuvem) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187), `DIV-2773` e `DIV-2781` no Android: "Entrar com outra conta Google" manda escolher a conta, e o convite é lido de novo quando a sessão termina; família, conta, login e app sem falha. Não visto com uma conta Google de verdade |
+| E13 | 2027-01-01 | `1e2884b705` | dev (Maestro, emulador Android) | passou | [PR 1187](https://github.com/titsch-guilherme/my-family-pal/pull/1187); jornada 01/03 do Android, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
