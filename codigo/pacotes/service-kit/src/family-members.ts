@@ -55,7 +55,8 @@ const partsOf = (name: string, data: Data): Parts | undefined => {
     case 'AccountUnlinkedFromMember':
       return { account: { userId: null } };
     case 'DependentConvertedToAdult':
-      return { ...(userId ? { account: { userId } } : {}), role: { kind: 'adult', role: 'member' } };
+      // The account came before, in its own `AccountLinkedToMember`: taken from here it would look like a new one.
+      return { role: { kind: 'adult', role: 'member' } };
     case 'MemberRoleChanged':
       return { role: { kind: 'adult', role: str(data, 'role') === 'admin' ? 'admin' : 'member' } };
     case 'MemberRemoved':
@@ -67,6 +68,8 @@ const partsOf = (name: string, data: Data): Parts | undefined => {
 };
 
 const partAt = (member: FamilyMember, part: Part): string => member.partsAt?.[part] ?? member.updatedAt;
+/** Out of the family because they left, and not only because `MemberJoined` is still to come. */
+export const hasLeft = (member: Pick<FamilyMember, 'status' | 'partsAt'>): boolean => member.status === 'removed' && member.partsAt?.status !== '';
 const latest = (a: string, b: string): string => (a > b ? a : b);
 /** Only the parts older than the member, so a member with nothing out of step is written as before. */
 const timesOf = (times: Readonly<Record<Part, string>>, updatedAt: string): Pick<FamilyMember, 'partsAt'> => {
@@ -82,8 +85,9 @@ const unseen = (memberId: string, kind: FamilyMember['kind']): FamilyMember => (
 /** Blocks and unblocks (RN-BKO-ACAO-003): the older of two events never wins over the newer, whatever else changed meanwhile. */
 const withAccess = (member: FamilyMember, userId: string | undefined, access: MemberAccess): FamilyMember | undefined => {
   if ((member.access?.updatedAt ?? '') > access.updatedAt) return undefined;
-  // About another account: the member changed it since. When the account is not here yet, its event is still to come.
-  if (member.userId !== userId && partAt(member, 'account') > access.updatedAt) return undefined;
+  // About what was before this link of an account: a blocked account links to nobody. Without the times of the parts, only
+  // another account tells it. When the account is not here yet, its event is still to come.
+  if ((member.partsAt || member.userId !== userId) && partAt(member, 'account') > access.updatedAt) return undefined;
   return { ...member, access };
 };
 
@@ -93,8 +97,8 @@ const withParts = (member: FamilyMember, parts: Parts, at: string): FamilyMember
   const { partsAt: _partsAt, access, ...rest } = member;
   const updatedAt = latest(member.updatedAt, at);
   const account = isNew('account') ? parts.account : undefined;
-  // Another account starts clean; what was said of this one after it came stays.
-  const keepsAccess = access && (!account || account.userId === member.userId || access.updatedAt > at);
+  // A link starts clean; what was said of the account after it stays.
+  const keepsAccess = access && (!account || access.updatedAt > at);
   const times = { account: account ? at : partAt(member, 'account'), role: isNew('role') ? at : partAt(member, 'role'), status: isNew('status') ? at : partAt(member, 'status') };
   return {
     ...rest,

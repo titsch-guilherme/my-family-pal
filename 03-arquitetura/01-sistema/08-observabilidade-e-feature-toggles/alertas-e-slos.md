@@ -42,7 +42,7 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 | Crítico | Orçamento | AWS Budgets por conta (`dev` US$ 40/mês, `prod` US$ 50/mês; RNF-CUSTOS-009): alerta em 50% (informativo), 80% (alto) e 100% (crítico) do real e 100% do previsto (RNF-CUSTOS-003); Cost Anomaly Detection (RNF-CUSTOS-004) |
 | Alto | Lambda erros | `Errors` > 0 em 5 min na conta em `prod`, > 2 em `dev` (métrica sem dimensão; ADR-0073); a função aparece no dashboard "Visão geral" |
 | Alto | Lambda throttles | `Throttles` > 0 por 5 min na conta (ADR-0073) |
-| Alto | Mensagens devolvidas à fila, só em `dev` | `EventFailed` > 4 em 1 h, somando todos os consumidores do ambiente (`MyFamilyPal`, `service=all`). A função que devolve uma mensagem termina bem e não conta em `Errors` da Lambda; em `prod`, o alarme de cada DLQ cobre isso. Custa uma métrica de alarme e uma métrica própria (cerca de US$ 0,40 por mês) |
+| Alto | Mensagens devolvidas à fila, só em `dev` | `EventFailed` > 4 em 1 h, somando todos os consumidores do ambiente (`MyFamilyPal`, `service=all`), inclusive o lote do catálogo, as sugestões de alimento e os avisos do SES. A janela é fixa: as 5 tentativas de uma mensagem só, divididas entre duas horas, não disparam. A função que devolve uma mensagem termina bem e não conta em `Errors` da Lambda; em `prod`, o alarme de cada DLQ cobre isso. Custa uma métrica de alarme e uma métrica própria (cerca de US$ 0,40 por mês) |
 | Alto | Idade de mensagem SQS | Sem alarme próprio (ADR-0073): consumidor que falha ou é estrangulado aciona os alarmes de Lambda; dashboard "Mensageria e dados" |
 | Alto | EventBridge | `FailedInvocations` > 0 por 5 min na conta (ADR-0073) |
 | Alto | Assistente: falha de ferramenta | `ToolCall outcome=error` > 10% por 15 min |

@@ -49,6 +49,7 @@ describe('projector (SQS -> read table)', () => {
       { memberId: 'leo', kind: 'dependent', userId: 'U-LEO' },
     ]);
     await family('AccountUnlinkedFromMember', { memberId: 'leo' }, '2026-12-05T10:00:00.000Z');
+    await family('AccountLinkedToMember', { memberId: 'leo', userId: 'U-LEO' }, '2026-12-05T11:00:00.000Z');
     await family('DependentConvertedToAdult', { memberId: 'leo', userId: 'U-LEO' }, '2026-12-06T10:00:00.000Z');
     await family('MemberLeft', { memberId: 'ana' }, '2026-12-07T10:00:00.000Z');
     expect(await members()).toMatchObject([
