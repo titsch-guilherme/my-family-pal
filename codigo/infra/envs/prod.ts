@@ -62,11 +62,11 @@ export const prod: EnvConfig = {
   // Landing and web-app (my-family-pal.com/app), on the apex, from Amplify while CloudFront is blocked; deployed by
   // deploy-prod with the owner's approval (landing approved 2026-12-13, web-app DEC-166). Any Google account can sign in.
   preview: { inPipeline: true, webApp: true },
-  // No service in prod yet (ADR-0051 decision 6, DEC-167): out of the web-app until theirs is deployed here. The
-  // Assistant is shown before its model answers, as in dev: the screen that connects another AI is inside it. The
-  // servico-alimentacao is up in prod with the base catalog loaded: foods, recipes and menu are shown, together (DEC-344).
-  // Tasks and Calendar (module 08) stay hidden until all their screens are there and their services are deployed here.
-  webApp: { hiddenModules: ['tasks', 'calendar'] },
+  // Every module is shown, even the ones in progress (DEC-2790). A module whose service is not deployed here goes in this
+  // list (ADR-0051 decision 6, DEC-167). The Assistant is shown before its model answers: the screen that connects
+  // another AI is inside it (DEC-2457).
+  // Tasks and Calendar (module 08) need the replay of the members before the deploy (07-devops/operacao §3.5).
+  webApp: { hiddenModules: [] },
   // No `dependentPhotos`: `validate` refuses it in prod (RN-IA-CONVERSA-024).
   assistant: {
     throttle: { rate: 5, burst: 10 },
