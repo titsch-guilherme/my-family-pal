@@ -11,6 +11,11 @@ import Testing
         #expect(T.diaryValuesFrozen == "Valores de cada registro guardados na hora de registrar.")
     }
 
+    @Test("[RF-ALI-DIARIO-012] C01 Nutrientes somados - cada um sob o seu, com o nome curto (DIV-307)") func rfAliDiario012C01Rows() {
+        let sums = ["sodium", "fiber", "saturated-fat", "unsaturated-fat"].map { NutrientSum(id: $0, value: 1, missing: 0) }
+        #expect(nutrientRows(sums, Macros(100, 10, 5, 4)).map(\.label) == ["Calorias", "Carboidrato", "Fibras", "Proteína", "Gordura", "Saturada", "Insaturada", "Sódio"])
+    }
+
     @Test("[RF-ALI-DIARIO-012] C02 Nutriente com dado parcial") func rfAliDiario012C02() async throws {
         let m = await FoodsWorld().diary()
         #expect(partialNotes(sumNutrients(m.d.entries)).allSatisfy { $0.hasPrefix("* Parcial:") })

@@ -330,6 +330,12 @@ func commandErrorText(_ error: ActionError) -> String {
     }
 }
 
+extension FoodsChanges.Said {
+    public var text: String { noticeText(notice) }
+    /// "Ver diário", when there is something new to see there.
+    public var actionLabel: String? { logged ? T.addFoodViewDiary : nil }
+}
+
 func noticeText(_ notice: FoodsNotice) -> String {
     switch notice {
     case .addedToFamily(let name): T.foodsAddedToFamily(name)
@@ -346,6 +352,8 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .restrictionsSaved: T.restrictionsSaved
     case .logged(let count, let name, let meal):
         name.map { T.addFoodLoggedOne($0, Fmt.lower(DiaryFmt.mealName(meal))) } ?? T.addFoodLoggedCount(String(count), Fmt.lower(DiaryFmt.mealName(meal)))
+    case .notLoggedRestriction(let count, let name): name.map { T.addFoodNotLoggedRestriction($0) } ?? T.addFoodNotLoggedRestrictionCount(String(count))
+    case .notLogged(let count, let name): name.map { T.addFoodNotLogged($0) } ?? T.addFoodNotLoggedCount(String(count))
     case .copied(let count, let meal): DiaryFmt.copied(count, to: meal)
     case .offline: T.dataOfflineAction
     }

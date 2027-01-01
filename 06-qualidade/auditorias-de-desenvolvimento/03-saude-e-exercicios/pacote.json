@@ -5,10 +5,10 @@
   "itens": {
     "TELA:AvaliacaoCorporal": "e0d527a65b2d0430",
     "TELA:BibliotecaExercicios": "ab3d64afbd5be3de",
-    "TELA:ExecucaoTreino": "1706ae17846f0b3d",
+    "TELA:ExecucaoTreino": "1316ec7a22289d03",
     "TELA:Objetivos": "95ef1776883a17c9",
     "TELA:Progresso": "86ebbe95d175edc5",
-    "TELA:ResumoTreino": "ff50d615671255f3",
+    "TELA:ResumoTreino": "5a7a85ba75cdc02a",
     "TELA:TreinosPlano": "a70139324d7b0e23",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "7504fadfe9ef8126",
@@ -605,7 +605,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "f9ea91182df0d9d2",
+    "ROTEIRO": "a608be120f60b3c3",
     "TEXTO:session.skipRestShort": "8b48a1ccf75753cb",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "2d3181208cde3a98",
@@ -10938,6 +10938,33 @@
       "sha": "5760a3a0be",
       "de": "03c190f591cd59b8",
       "para": "16b1c7197fc76f60"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-2765",
+      "em": "2027-01-01T21:54:40",
+      "sha": "344acd8181",
+      "de": "1706ae17846f0b3d",
+      "para": "1316ec7a22289d03"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "decisao",
+      "ref": "DEC-2765",
+      "em": "2027-01-01T21:54:43",
+      "sha": "344acd8181",
+      "de": "ff50d615671255f3",
+      "para": "5a7a85ba75cdc02a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-2765",
+      "em": "2027-01-01T21:54:46",
+      "sha": "344acd8181",
+      "de": "f9ea91182df0d9d2",
+      "para": "a608be120f60b3c3"
     }
   ]
 }

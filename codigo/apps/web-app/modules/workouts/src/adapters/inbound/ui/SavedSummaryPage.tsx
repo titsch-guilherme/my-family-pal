@@ -162,6 +162,12 @@ function SavedSummary({ household, saved }: SavedData) {
           ) : null}
         </div>
       </div>
+      {saved.note?.trim() ? (
+        <Card>
+          <h2 className="mfp-card__title">{t.summary.noteLabel}</h2>
+          <p style={{ margin: '8px 0 0', whiteSpace: 'pre-line' }}>{saved.note}</p>
+        </Card>
+      ) : null}
       {offered ? (
         <Card>
           <h2 className="mfp-card__title">{t.summary.bringToWorkout}</h2>

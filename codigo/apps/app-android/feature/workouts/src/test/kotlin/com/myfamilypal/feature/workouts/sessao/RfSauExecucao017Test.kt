@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -86,6 +87,14 @@ class RfSauExecucao017Test {
         compose.onAllNodesWithContentDescription("Descartar treino").assertCountEquals(0)
         compose.onNodeWithContentDescription("Voltar").performClick()
         assertEquals(1, backs, "back to the conversation")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-017, RF-SAU-EXECUCAO-006) EXECUCAO-017 C01 e EXECUCAO-006 C02 a nota geral aparece so para leitura`() {
+        open(runBlocking { w.savedPull() }.copy(note = "Dormi mal, o ombro incomodou na remada."))
+        compose.onNodeWithText("Nota do treino").performScrollTo().assertIsDisplayed()
+        sees("Dormi mal, o ombro incomodou na remada.")
+        compose.onAllNodes(hasSetTextAction()).assertCountEquals(0)
     }
 
     @Test
