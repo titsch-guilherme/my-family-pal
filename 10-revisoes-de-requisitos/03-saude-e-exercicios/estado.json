@@ -1024,13 +1024,14 @@
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "277008fef859ad4d",
+      "hash": "78e98b9e2a9e9fad",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
         "RF-SAU-EXECUCAO-004": "8918a0d6e884b6b8",
-        "RF-SAU-EXECUCAO-005": "255ddf566f61a0c4",
+        "RF-SAU-EXECUCAO-005": "26b2baceee16c05b",
         "RF-SAU-EXECUCAO-006": "e4fc3f54cb017d18",
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
@@ -1314,6 +1315,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "277008fef859ad4d"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2767: a busca tolera erro de digitação (ADR-0076), e o exemplo passa a ser uma palavra que não acha nada",
+          "divergencias": [
+            "DIV-2766"
+          ],
+          "hash": "78e98b9e2a9e9fad",
+          "hash_anterior": "277008fef859ad4d",
+          "feedback": "correção mecânica (DEC-2767: a busca tolera erro de digitação (ADR-0076), e o exemplo passa a ser uma palavra que não acha nada); DIV-2766"
         }
       ]
     },
@@ -1991,14 +2006,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "255ddf566f61a0c4"
+        },
+        {
+          "rodada": "2027-01-01-r47",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "26b2baceee16c05b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r46",
+      "rodada": "2027-01-01-r47",
       "data": "2027-01-01",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "255ddf566f61a0c4"
+      "hash": "26b2baceee16c05b"
     },
     "RF:RF-SAU-EXECUCAO-006": {
       "tipo": "RF",
@@ -8621,6 +8644,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "731c6df82e38dc1d"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2765: a linha da pergunta passou a registrar a decisão aprovada na r46",
+          "divergencias": [
+            "DIV-2762"
+          ],
+          "hash": "9fb5b8d5be387b60",
+          "hash_anterior": "731c6df82e38dc1d",
+          "feedback": "correção mecânica (DEC-2765: a linha da pergunta passou a registrar a decisão aprovada na r46); DIV-2762"
         }
       ],
       "decisao": "aprovado",
@@ -8628,7 +8665,7 @@
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "731c6df82e38dc1d"
+      "hash": "9fb5b8d5be387b60"
     },
     "PQ:SAU-P-60": {
       "tipo": "PQ",
@@ -8642,6 +8679,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a4bb020f948312fa"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2765: a linha da pergunta passou a registrar a decisão aprovada na r46",
+          "divergencias": [
+            "DIV-2762"
+          ],
+          "hash": "380ebfb80cd92327",
+          "hash_anterior": "a4bb020f948312fa",
+          "feedback": "correção mecânica (DEC-2765: a linha da pergunta passou a registrar a decisão aprovada na r46); DIV-2762"
         }
       ],
       "decisao": "aprovado",
@@ -8649,7 +8700,7 @@
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a4bb020f948312fa"
+      "hash": "380ebfb80cd92327"
     }
   },
   "rodadas": [
@@ -9180,6 +9231,20 @@
         "em": "2027-01-01T20:56:21",
         "confirmado_por": "Guilherme, cartão da thread Fechar a Saúde no Android, 2027-01-01 20:48 UTC"
       }
+    },
+    {
+      "rodada": "2027-01-01-r47",
+      "gerada_em": "2027-01-01T21:06:23",
+      "itens": 236,
+      "registrada_em": "2027-01-01T21:12:28",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 1,
+      "propagado": {
+        "em": "2027-01-01T21:12:28",
+        "confirmado_por": "Coordenador do projeto, por delegação do Guilherme, thread Fechar a Saúde no Android, 2027-01-01 21:03"
+      }
     }
   ],
   "auditorias": [
@@ -9369,18 +9434,18 @@
     },
     {
       "data": "2027-01-01",
-      "gerado_em": "2027-01-01T06:50:25",
+      "gerado_em": "2027-01-01T21:04:56",
       "total_rf": 59,
-      "prontos": 59,
-      "percentual": 100.0,
-      "bloqueios": 0,
+      "prontos": 58,
+      "percentual": 98.3,
+      "bloqueios": 1,
       "arquivo": "2027-01-01-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 28,
-        "RF": 59,
+        "PQ": 34,
+        "RF": 58,
         "CAP": 5,
-        "ART": 4,
+        "ART": 3,
         "CT": 59,
         "TELA": 7,
         "FLUXO": 2,

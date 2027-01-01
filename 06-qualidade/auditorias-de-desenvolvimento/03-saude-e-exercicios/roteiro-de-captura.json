@@ -1576,7 +1576,7 @@
           "compact"
         ]
       },
-      "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBuscaVazia\" do protótipo: \"Trocar\", \"Buscar outro exercício\", \"supno\" (SAU-P-59)"
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBuscaVazia\" do protótipo: \"Trocar\", \"Buscar outro exercício\", \"trampolim\" (SAU-P-59)"
     },
     {
       "id": "execucao-treino-trocar-busca-deitada",

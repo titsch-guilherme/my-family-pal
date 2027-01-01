@@ -331,8 +331,8 @@ Cenário: Buscar com o celular deitado
   E a folha, com o título e a explicação, volta quando o teclado fecha (decidido em 2027-01-01, SAU-P-56)
 
 Cenário: Busca sem resultado durante o treino
-  Dado que nenhum exercício se chama "supno"
-  Quando o usuário digita "supno" na busca de "Trocar" ou de "Adicionar exercício"
+  Dado que nenhum exercício se chama "trampolim"
+  Quando o usuário digita "trampolim" na busca de "Trocar" ou de "Adicionar exercício"
   Então vê "Nenhum exercício com esse nome" logo abaixo do campo, sem opção de criar exercício
   E a sessão, as séries e os relógios continuam como estavam (decidido em 2027-01-01, SAU-P-59)
 ```
