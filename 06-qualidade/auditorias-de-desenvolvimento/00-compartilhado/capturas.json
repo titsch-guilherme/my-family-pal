@@ -2651,9 +2651,9 @@
       "tema": "claro",
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2964)",
-      "sha": "74b37a4f4e",
-      "capturado_em": "2027-01-01T18:47:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21572)",
+      "sha": "1dd8ca3df5",
+      "capturado_em": "2027-01-01T19:27:14",
       "origem": "playwright"
     },
     {
@@ -2953,9 +2953,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2964)",
-      "sha": "74b37a4f4e",
-      "capturado_em": "2027-01-01T18:47:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 21572)",
+      "sha": "1dd8ca3df5",
+      "capturado_em": "2027-01-01T19:27:07",
       "origem": "playwright"
     },
     {

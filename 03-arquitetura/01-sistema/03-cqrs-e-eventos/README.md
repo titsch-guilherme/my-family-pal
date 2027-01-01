@@ -69,7 +69,7 @@ sequenceDiagram
 
 ### 2.1 Erros (RFC 9457)
 
-Todo erro é `application/problem+json` com `type` estável (`https://my-family-pal.com/errors/<code>`, ex.: `.../errors/invite-expired`), `title`, `status`, `detail` (sem dado pessoal), `instance`, `code`, `correlationId`, `traceId` e `errors[]` (`pointer` em JSON Pointer; `?param` para query string; `header:<nome>` para cabeçalho). Mapeamento de status, igual para commands e queries (implementado no `@mfp/service-kit`):
+Todo erro é `application/problem+json` com `type` estável (`https://my-family-pal.com/errors/<code>`, ex.: `.../errors/invite-expired`), `title`, `status`, `detail` (sem dado pessoal), `instance`, `code`, `correlationId`, `traceId` e `errors[]` (`pointer` em JSON Pointer; `?param` para query string; `header:<nome>` para cabeçalho). Um campo extra só existe onde está documentado: `currentTermsVersion`, no `404 account-not-registered` de `QRY-GetMyContext`; o cliente ignora campo que não conhece. Mapeamento de status, igual para commands e queries (implementado no `@mfp/service-kit`):
 
 | Status | Quando |
 |---|---|

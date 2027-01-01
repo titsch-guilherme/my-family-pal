@@ -1,9 +1,10 @@
+import { NOTHING_NEW, UNBACKED } from '../../src/application/prompt.ts';
 import { describe, expect, it } from 'vitest';
 import type { MemberContext } from '../../src/ports/member-context.ts';
 import { cardOf, conversationOf, makeChat, type Service } from '../chat.ts';
 import { contractErrors, streamErrors } from '../contract.ts';
 import { GUILHERME } from '../helpers.ts';
-import { ScriptedModel, call, say } from '../scripted-model.ts';
+import { ScriptedModel, call, fail, say } from '../scripted-model.ts';
 
 const MEMBERS = [
   { memberId: 'guilherme', displayName: 'Guilherme', kind: 'adult', role: 'admin', status: 'active' },
@@ -59,11 +60,75 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
   });
 
   it('asking again after an attempt that saved something is another request, and its card stays', async () => {
-    const chat = await setup(new ScriptedModel(weigh(71.4), { stop: 'invalid' }, say('Já estava registrado.')));
+    const chat = await setup(new ScriptedModel(weigh(71.4), { stop: 'invalid' }, say('Já estava registrado.'), say(NOTHING_NEW)));
     const first = await chat.send('pesei 71,4 hoje');
     expect(first.events.at(-1)).toMatchObject({ type: 'message.failed' });
     await chat.send({ conversationId: conversationOf(first.events), text: 'pesei 71,4 hoje' });
     expect((await chat.read(conversationOf(first.events))).messages).toMatchObject([{ role: 'user' }, { state: 'failed', parts: [{ type: 'result_card' }, { type: 'notice' }] }, { role: 'user' }, { state: 'complete' }]);
+  });
+
+  describe('an answer that says that something was done without the tool (DIV-2813)', () => {
+    const statesOf = async ({ read }: { read: (id: string) => Promise<{ messages: ReadonlyArray<{ state: string; parts: unknown }> }> }, events: Parameters<typeof conversationOf>[0]) => (await read(conversationOf(events))).messages.at(-1);
+
+    it('is asked for the tool before it ends: the person sees the card, and the answer only once', async () => {
+      const model = new ScriptedModel(say('Registrei seu peso de 71,4 kg.'), { ...weigh(71.4), deltas: ['Vou registrar agora.'] });
+      const chat = await setup(model);
+      const { events } = await chat.send('pesei 71,4 hoje');
+      expect(events.flatMap(streamErrors)).toEqual([]);
+      expect(events.at(-1)).toMatchObject({ type: 'message.completed' });
+      expect(chat.commands('RecordProgress')).toHaveLength(1);
+      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ type: 'text', text: 'Registrei seu peso de 71,4 kg.' }, { type: 'result_card' }] });
+      expect(model.requests.at(-1)?.messages.at(-1)).toEqual({ role: 'user', text: UNBACKED });
+    });
+
+    it.each(['Registrei, sim.', 'Não registrei ainda.'])('and when it still does not use it, the last thing the person reads is that nothing was changed: "%s"', async (second) => {
+      const model = new ScriptedModel(say('Registrei seu peso de 71,4 kg.'), say(second));
+      const chat = await setup(model);
+      const { events } = await chat.send('pesei 71,4 hoje');
+      expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.error.failed' } });
+      expect(chat.commands('RecordProgress')).toHaveLength(0);
+      expect(JSON.stringify(events)).not.toContain(second);
+      // The next request does not take it as done.
+      model.add(say('Oi!'));
+      await chat.send({ conversationId: conversationOf(events), text: 'oi' });
+      expect(JSON.stringify(model.requests.at(-1)?.messages)).toContain('nothing was changed');
+    });
+
+    it('refused when it is asked again: the person reads why', async () => {
+      const chat = await setup(new ScriptedModel(say('Registrei.'), weigh(71.4), say('Você não tem permissão para isso.')), { refuse: { RecordProgress: denied } });
+      const { events } = await chat.send('pesei 71,4 hoje');
+      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'Registrei.' }, { text: 'Você não tem permissão para isso.' }] });
+    });
+
+    it('only part of it is made when it is asked again: the person reads what was not', async () => {
+      const both = { calls: [...(weigh(71.4).calls ?? []), ['log_water', {}] as const] };
+      const model = new ScriptedModel(say('Registrei o peso e a água.'), both, say('A água não foi registrada.'));
+      const chat = await setup(model);
+      const { events } = await chat.send('pesei 71,4 e bebi água');
+      expect(chat.commands('RecordProgress')).toHaveLength(1);
+      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ text: 'Registrei o peso e a água.' }, { text: 'A água não foi registrada.' }, { type: 'result_card' }] });
+    });
+
+    it('the model fails when it is asked again: the person still reads that nothing was changed', async () => {
+      const chat = await setup(new ScriptedModel(say('Registrei.'), fail(false)));
+      const { events } = await chat.send('pesei 71,4 hoje');
+      expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.error.failed' } });
+    });
+
+    it('about something done before, it ends as it is', async () => {
+      const chat = await setup(new ScriptedModel(weigh(71.4), say('Registrei.'), say('Sim, registrei o seu peso.'), say(NOTHING_NEW)));
+      const first = await chat.send('pesei 71,4 hoje');
+      const { events } = await chat.send({ conversationId: conversationOf(first.events), text: 'você registrou?' });
+      expect(await statesOf(chat, events)).toMatchObject({ state: 'complete', parts: [{ type: 'text', text: 'Sim, registrei o seu peso.' }] });
+      expect(chat.commands('RecordProgress')).toHaveLength(1);
+    });
+
+    it('what was looked up and told is not asked again', async () => {
+      const model = new ScriptedModel(call('list_family_members'), say('A Lia foi adicionada em 2025.'));
+      const chat = await setup(model);
+      expect((await chat.send('quem é a Lia?')).events.at(-1)).toMatchObject({ type: 'message.completed' });
+      expect(model.requests).toHaveLength(2);
+    });
   });
 
   it.each([

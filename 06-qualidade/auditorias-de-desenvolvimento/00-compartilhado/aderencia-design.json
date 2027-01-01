@@ -1831,17 +1831,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-atualizando-compact-light-web.png",
       "diff_img": "diff-web-dados-atualizando-compact.png",
-      "ssim": 0.9974,
+      "ssim": 0.9978,
       "layout": 1,
       "cor": 0.9994,
       "conteudo": 0.7316,
-      "aderencia": 0.9986,
+      "aderencia": 0.9988,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "74b37a4f4e",
-      "comparado_em": "2027-01-01T18:47:54"
+      "sha": "1dd8ca3df5",
+      "comparado_em": "2027-01-01T19:27:16"
     },
     {
       "arquivo": "web-dados-botao-atualizar-expanded-escuro.png",
@@ -2153,17 +2153,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-semConexao-compact-light-web.png",
       "diff_img": "diff-web-dados-sem-conexao-compact.png",
-      "ssim": 0.9598,
+      "ssim": 0.9597,
       "layout": 1,
       "cor": 0.9998,
       "conteudo": 0.7641,
-      "aderencia": 0.9799,
+      "aderencia": 0.9798,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "74b37a4f4e",
-      "comparado_em": "2027-01-01T18:47:56"
+      "sha": "1dd8ca3df5",
+      "comparado_em": "2027-01-01T19:27:17"
     },
     {
       "arquivo": "web-dados-voltou-da-criacao-compact-escuro.png",

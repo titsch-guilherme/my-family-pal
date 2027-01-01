@@ -1,5 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
+import { claimsAChange } from '../domain/claimed-change.ts';
 import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
@@ -10,7 +11,7 @@ import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, typ
 import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
-import { WRITE_IN } from './prompt.ts';
+import { NOTHING_NEW, UNBACKED, WRITE_IN } from './prompt.ts';
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
@@ -327,8 +328,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     if (deadline.aborted) throw cut('durationMs');
   };
 
-  /** One answer of the model. The second attempt only happens while the person has not seen any text of the first. */
-  const ask = async (): Promise<Extract<ModelEvent, { type: 'end' }>> => {
+  /** One answer of the model. The second attempt only happens while the person has not seen any text of the first. [silent]: its text is not for the person. */
+  const ask = async (silent = false): Promise<Extract<ModelEvent, { type: 'end' }>> => {
     const request: ModelRequest = {
       instructions: input.instructions,
       context: input.context,
@@ -354,7 +355,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
           // Counted below, like any call cut halfway.
           if (stopped.aborted) throw new ModelError(false);
           received += event.delta.length;
-          for (const delta of text.add(event.delta)) emit({ type: 'text.delta', messageId, ...delta });
+          if (!silent) for (const delta of text.add(event.delta)) emit({ type: 'text.delta', messageId, ...delta });
         }
         throw new ModelError(true);
       } catch (error) {
@@ -408,18 +409,40 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     return waiting;
   };
 
+  /** A tool that changes something was used, whatever came of it: the model knows, and the app shows it. */
+  let triedToChange = false;
+  /** The answer already says that it was done: what is missing is to do it. */
+  let owed = false;
+
   const converse = async (): Promise<TurnResult['outcome']> => {
     for (;;) {
-      const answer = await ask();
+      const wasOwed = owed;
+      const answer = await ask(wasOwed);
       for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });
+        if (calls.some(({ name }) => changing.has(name))) triedToChange = true;
         const waiting = await useTools(calls);
         // The card says it all: asking the model for more would only cost.
         if (waiting) return { state: 'complete', ...waiting };
+        // Done now, and already said. What was refused in the same round was said too, and the person has to know.
+        const last = messages.at(-1);
+        const isWhole = last?.role === 'tools' && last.answers.every((each) => !each.failed);
+        if (wasOwed && gate.changed && isWhole) return { state: 'complete' };
+        // Something was looked up first, or it was refused, and the person has to know why.
+        if (triedToChange) owed = false;
+      } else if (wasOwed && answer.stop === 'end') {
+        const isOld = answer.blocks.some((block) => block.type === 'text' && block.text.includes(NOTHING_NEW));
+        log.record('turn.unbacked', { outcome: isOld ? 'told_before' : 'not_done' });
+        if (isOld) return { state: 'complete' };
+        // What the person reads last is that nothing was changed.
+        throw failed(NOTICES.failed);
       } else if (answer.stop === 'end' && !text.isEmpty) {
-        return { state: 'complete' };
+        if (triedToChange || !claimsAChange(text.parts().map((part) => String(part.text)).join('\n'), toolCalls > 0)) return { state: 'complete' };
+        log.record('turn.unbacked', { outcome: 'asked_again' });
+        owed = true;
+        messages.push({ role: 'assistant', blocks: answer.blocks }, { role: 'user', text: UNBACKED });
       } else if (answer.stop === 'max_tokens') {
         throw cut('outputTokensPerCall');
       } else {
@@ -430,9 +453,12 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
   };
 
-  /** The notice of failure says that nothing was changed: not true after a change. */
-  const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
-    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.changed ? { ...outcome, notice: NOTICES.attempts } : outcome;
+  /** The notice of failure says that nothing was changed: not true after a change, and what has to be said, whatever failed, when the answer says that it was done. */
+  const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] => {
+    if (outcome.state !== 'failed') return outcome;
+    if (gate.changed) return outcome.notice === NOTICES.failed ? { ...outcome, notice: NOTICES.attempts } : outcome;
+    return owed ? { ...outcome, notice: NOTICES.failed } : outcome;
+  };
   const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal && !outcome.choice ? gate.views : [])], changed: gate.changed, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());
