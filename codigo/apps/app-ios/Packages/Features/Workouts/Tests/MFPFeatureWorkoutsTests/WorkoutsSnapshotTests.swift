@@ -823,6 +823,19 @@ import UIKit
         }
     }
 
+    @Test("[RF-SAU-EXECUCAO-005] C14 execucao-treino-trocar-busca-vazia")
+    func execucaoTrocarBuscaVazia() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w)
+        try await gravarSessao("execucao-treino-trocar-busca-vazia", w, f) { m in
+            await m.openSwap()
+            m.swapSearching = true
+            // "supno" finds "supino": the search forgives a letter (ADR-0076).
+            m.query = "trampolim"
+            await m.search()
+        }
+    }
+
     @Test("[RF-SAU-EXECUCAO-005] C13 execucao-treino-trocar-busca-deitada")
     func execucaoTrocarBuscaDeitada() async throws {
         let w = await World()
@@ -1058,7 +1071,8 @@ import UIKit
     private func jaSalvo(_ w: World, _ s: WorkoutSession, livre: Bool = false) async throws -> SavedSummaryModel {
         let swaps = s.exercises.compactMap { e in e.swappedFrom.map { SavedChanges.Swap(from: $0.name(.ptBR), to: e.exercise.name(.ptBR)) } }
         let changes = livre ? nil : SavedChanges(swaps: swaps, loadsDiffer: true)
-        await w.gateway.addSaved(savedSession(of: s, workoutName: livre ? nil : "Puxar 1", changes: changes, canSaveAsWorkout: livre))
+        await w.gateway.addSaved(savedSession(of: s, workoutName: livre ? nil : "Puxar 1", changes: changes, canSaveAsWorkout: livre,
+                                               note: livre ? nil : "Dormi mal, o ombro incomodou na remada."))
         let m = SavedSummaryModel(sessionId: "s-saved", useCases: w.uc, flow: flow(w))
         await m.load()
         return m
