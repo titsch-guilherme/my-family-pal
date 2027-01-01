@@ -43,6 +43,7 @@ import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.family.R
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyRules
@@ -113,7 +114,12 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
-                is FamilyEffect.Navigate -> if (effect.replace) navigator.replace(effect.route) else navigator.navigate(effect.route)
+                is FamilyEffect.Navigate -> when {
+                    // Entering a family: the screens left open in the other destinations are of the one before (DIV-2761).
+                    effect.replace && effect.route == MfpRoute.Home -> navigator.reset(effect.route)
+                    effect.replace -> navigator.replace(effect.route)
+                    else -> navigator.navigate(effect.route)
+                }
                 FamilyEffect.Back -> navigator.back()
                 is FamilyEffect.Snackbar -> {
                     val text = resources.getString(messageText(effect.message), arg())
