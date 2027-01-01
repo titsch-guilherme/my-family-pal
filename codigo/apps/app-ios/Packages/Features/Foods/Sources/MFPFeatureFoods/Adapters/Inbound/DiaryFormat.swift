@@ -198,9 +198,15 @@ enum DiaryFmt {
         return "\(measureLabel(m.name ?? m.kind, 1)) (\(Fmt.amount(m.baseAmount, Fmt.unit(liquid))))"
     }
 
-    /// A quantity typed with comma or point ("1.500" is 1500 in Portuguese), above 0 and up to 9999, with two decimals at most; else nil.
+    /// "Receita da família · rende 4 porções · contém leite: …" of a recipe with a restriction of the member (ALI-P-74).
+    static func recipeSubtitle(servings: Int, _ allergen: String, _ restriction: String, _ member: String) -> String {
+        servings == 1 ? T.addFoodRecipeSubtitleOne(allergen, restriction, member) : T.addFoodRecipeSubtitle(String(servings), allergen, restriction, member)
+    }
+
+    /// A quantity typed with comma or point ("1.500" is 1500 in Portuguese), above 0 and up to the most of an ingredient, with two decimals at most; else nil.
+    /// `FoodUnits.storedQuantity` has the last word: the diary takes less.
     static func parseQuantity(_ text: String) -> Double? {
-        guard let n = Double(TypedNumber.normalized(text, portuguese: Fmt.pt)), n > 0, n <= 9999 else { return nil }
+        guard let n = Double(TypedNumber.normalized(text, portuguese: Fmt.pt)), n > 0, n <= FoodUnits.maxQuantity else { return nil }
         return (n * 100).rounded() / 100
     }
 }

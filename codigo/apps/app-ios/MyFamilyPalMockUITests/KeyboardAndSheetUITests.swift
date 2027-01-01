@@ -222,14 +222,7 @@ import XCTest
 
     /// "Próximo" over the load, and nothing over the repetitions, the last field (SAU-P-50).
     func test_RF_SAU_EXECUCAO_002_C04_nextFromTheLoad() {
-        launch()
-        tab("Saúde")
-        let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
-        XCTAssertTrue(start.waitForExistence(timeout: 10))
-        start.tap()
-        let load = field("Carga da série 1"), reps = field("Repetições da série 1")
-        for _ in 0..<6 where !load.exists { tap("Pular exercício"); settle() }
-        XCTAssertTrue(load.exists, "nenhum exercício com carga")
+        let (load, reps) = loadAndRepsOfTheWorkout()
         load.tap()
         XCTAssertTrue(nextKey.waitForExistence(timeout: 4))
         nextKey.tap()
@@ -394,6 +387,19 @@ import XCTest
         return name
     }
 
+    /// Starts the workout and skips to the first exercise with a load: the two fields of its current set.
+    private func loadAndRepsOfTheWorkout() -> (load: XCUIElement, reps: XCUIElement) {
+        launch()
+        tab("Saúde")
+        let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Iniciar treino'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        let load = field("Carga da série 1"), reps = field("Repetições da série 1")
+        for _ in 0..<6 where !load.exists { tap("Pular exercício"); settle() }
+        XCTAssertTrue(load.exists, "nenhum exercício com carga")
+        return (load, reps)
+    }
+
     /// The main action after scrolling to it: whole on the screen, over the keyboard if it is still open.
     private func scrollToShare() -> XCUIElement {
         let action = app.buttons["Compartilhar convite"].firstMatch
@@ -412,13 +418,26 @@ import XCTest
         XCTAssertEqual(XCTWaiter().wait(for: [covered], timeout: 5), .completed, "o toque na ação não abriu o compartilhamento")
     }
 
-    /// In the sheet of the sets. The set of the running workout gets its fields with stage B of module 03.
+    /// The current set of the running workout, as the case describes it: "Próximo" goes from the load to the repetitions,
+    /// the last field, which has no bar (DIV-2448).
     func test_RF_APP_TELA_001_C06_nextOverTheNumberPad() {
+        let (load, reps) = loadAndRepsOfTheWorkout()
+        load.tap()
+        XCTAssertTrue(nextKey.waitForExistence(timeout: 4))
+        XCTAssertTrue(app.keyboards.firstMatch.exists)
+        keep("tela-treino-teclado-iphone")
+        nextKey.tap()
+        waitForFocus(reps)
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "o teclado fechou")
+        XCTAssertTrue(nextKey.waitForNonExistence(timeout: 4), "a barra ficou nas repetições, o último campo")
+    }
+
+    /// The same bar in the sheet of the sets.
+    func test_RF_APP_TELA_001_C06_nextInTheSheetOfTheSets() {
         openSets()
         let load = field("Carga da série 1"), reps = field("Repetições da série 1")
         load.tap()
         XCTAssertTrue(nextKey.waitForExistence(timeout: 3))
-        keep("tela-treino-teclado-iphone")
         nextKey.tap()
         waitForFocus(reps)
         XCTAssertTrue(app.keyboards.firstMatch.exists)

@@ -124,17 +124,101 @@ import Testing
         #expect(warnings()?.isEmpty == false)
     }
 
-    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - as restrições de uma pessoa não carregam, e a pergunta diz o que o prato tem, sem nomear só quem foi lido (DIV-2582)")
-    func rfAliRestricao004C04WithoutOneMember() async throws {
+    @Test("[RF-ALI-RESTRICAO-004] C06 Trocar a receita sem ler as restrições de alguém - avisa quem foi lido e diz de quem não leu")
+    func rfAliRestricao004C06() async throws {
         let w = await MenuWorld().withDraft()
         await w.edit { $0.failRestrictionsOf = ["marina"] }
         let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
         await m.choose("Frango ao curry com arroz")
         let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
-        #expect(body.contains("\(MFmt.restrictionCodeName("allergen:milk"))."))
+        #expect(body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme."))
+        // Nobody read has the diet that the list warns of.
         #expect(body.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))."))
-        #expect(!body.contains("Guilherme"))
+        #expect(body.hasSuffix("Não foi possível ler as restrições de Marina."))
         #expect(m.content?.shown?.recipeName == "Omelete de legumes")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C06 Trocar a receita sem ler as restrições de alguém - pede a confirmação também sem conflito com quem foi lido")
+    func rfAliRestricao004C06WithoutConflict() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.openSwap()
+        let before = m.content?.shown?.recipeName
+        let plain = try #require(m.dishes.value?.first { $0.warnings.isEmpty && $0.serves(.dinner) && $0.name != before })
+        await w.edit { $0.failRestrictionsOf = ["lia", "marina"] }
+        let again = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        #expect(await !again.pick(plain))
+        let c = try #require(again.confirm)
+        #expect(c.conflicts.isEmpty && c.notice == nil && c.otherMeals == nil)
+        #expect(confirmTexts(c, again.mealSlot, try #require(again.content).context).body == unreadText(c.unread))
+        #expect(Set(c.unread.map(\.memberId)) == ["lia", "marina"])
+        #expect(again.content?.shown?.recipeName == before)
+        #expect(await !again.confirmPick())
+        #expect(again.content?.shown?.recipeName == plain.name)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C07 Trocar sem ler a lista de membros - pergunta sem nome, e Usar mesmo assim troca (ALI-P-78)")
+    func rfAliRestricao004C07() async throws {
+        T.portuguese = true
+        let w = MenuWorld(.unreadMember)
+        await w.edit { $0.failMembers = true }
+        let m = await w.adjust(MenuDay(2026, 12, 8), .lunch)
+        let before = m.content?.shown?.recipeName
+        #expect(before != "Sopa de lentilha")
+        #expect(await !m.choose("Sopa de lentilha"))
+        let c = try #require(m.confirm)
+        // The dish conflicts with nothing: it asks only because nobody was read.
+        #expect(c.conflicts.isEmpty && c.notice == nil && c.otherMeals == nil && c.unread.isEmpty)
+        #expect(confirmTexts(c, m.mealSlot, try #require(m.content).context).body == "Não foi possível ler as restrições de todos.")
+        #expect(m.content?.shown?.recipeName == before)
+        #expect(await !m.confirmPick())
+        #expect(m.content?.shown?.recipeName == "Sopa de lentilha")
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C07 Trocar sem ler a lista de membros - a lista de pratos é lida de novo, e diz o que o prato tem")
+    func rfAliRestricao004C07ReadsAgain() async throws {
+        T.portuguese = true
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failMembers = true; $0.staleDishes = true }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.openSwap()
+        let stale = try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })
+        #expect(stale.warnings.isEmpty)
+        await w.edit { $0.staleDishes = false }
+        #expect(await !m.pick(stale))
+        let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
+        #expect(body.contains(MFmt.restrictionCodeName("diet:vegetarian")))
+        #expect(body.hasSuffix("Não foi possível ler as restrições de todos."))
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C05 Restrições de alguém não lidas na página da refeição - diz de quem, mantém os outros e tenta de novo")
+    func rfAliRestricao004C05() async throws {
+        T.portuguese = true
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.failRestrictionsOf = ["lia"] }
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        #expect(unreadText(try #require(m.content).unread) == "Não foi possível ler as restrições de Lia.")
+        #expect(m.content?.restrictions.contains { $0.memberId == "guilherme" && $0.excludedAllergens.contains("milk") } == true)
+        await m.retryRestrictions()
+        #expect(m.content?.unread.map(\.memberId) == ["lia"])
+        await w.edit { $0.failRestrictionsOf = [] }
+        await m.retryRestrictions()
+        #expect(m.content?.unread.isEmpty == true && !m.readingAgain)
+        #expect(unreadText([]) == nil)
+        #expect(unreadText(fakeMenuMembers.filter { $0.memberId != "guilherme" })?.hasPrefix("Não foi possível ler as restrições de ") == true)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C05 Restrições de alguém não lidas na página da refeição - enquanto as restrições carregam, ninguém falta")
+    func rfAliRestricao004C05WhileLoading() async throws {
+        let w = await MenuWorld().withDraft()
+        await w.edit { $0.holdRestrictions = true }
+        let m = MenuMealModel(date: MenuDay(2026, 12, 16), meal: .dinner, useCases: w.useCases, changes: w.changes)
+        let loading = Task { await m.load() }
+        while m.content == nil { await Task.yield() }
+        #expect(m.content?.unread.isEmpty == true)
+        await w.edit { $0.holdRestrictions = false }
+        await loading.value
+        #expect(m.content?.unread.isEmpty == true)
     }
 
     @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - a restrição que não carregou ao abrir é lida de novo antes de perguntar (DIV-2582)")
@@ -165,18 +249,20 @@ import Testing
         #expect(m.content?.shown?.recipeName == "Omelete de legumes")
     }
 
-    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - quem foi lido antes e falhou agora também conta como não lido (DIV-2582)")
+    @Test("[RF-ALI-RESTRICAO-004] C06 Trocar a receita sem ler as restrições de alguém - quem foi lido antes e falhou agora também conta como não lido (DIV-2582)")
     func rfAliRestricao004C04FailedAfterRead() async throws {
         let w = await MenuWorld().withDraft()
         let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
         await m.openSwap()
-        #expect(m.content?.everyoneRead == true)
+        #expect(m.content?.unread.isEmpty == true)
         await w.edit { $0.failRestrictionsOf = ["marina"] }
         await m.openSwap()
         #expect(await !m.pick(try #require(m.dishes.value?.first { $0.name == "Frango ao curry com arroz" })))
         let body = confirmTexts(try #require(m.confirm), m.mealSlot, try #require(m.content).context).body
-        #expect(body.contains("\(MFmt.restrictionCodeName("diet:vegetarian"))."))
-        #expect(!body.contains("Guilherme"))
+        // What an older reading brought still warns, by name.
+        #expect(body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme."))
+        #expect(body.contains("Não combina com a dieta vegetariana de Marina."))
+        #expect(body.hasSuffix("Não foi possível ler as restrições de Marina."))
     }
 
     @Test("[RF-ALI-RESTRICAO-004] Sem ler as restrições de todos, o passo a passo não diz o que considera nem deixa alguém de fora do aviso (DIV-2582)")

@@ -2,9 +2,7 @@ import { GetObjectCommand, HeadObjectCommand, ListObjectsV2Command, NotFound, Pu
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import type { CloudEvent } from '@mfp/contracts';
-import { resolveSecretVariables } from '../secrets.ts';
-import { createEventConsumer, createWorker, type LambdaContextLike, type SqsBatchResponseLike, type SqsEventLike } from '../worker.ts';
+import { eventLambda, type Variables } from '../event-lambda.ts';
 import { EXPORT_SERVICES, aboutMember, createDataExport, type CollectPersonData, type ExportFile, type ExportFiles, type ExportParts, type ExportRequest, type ExportService, type StoredExport } from './index.ts';
 
 /** Enough to start the download; the screen asks for another link each time. */
@@ -135,32 +133,9 @@ export const familyRecords =
     return found;
   };
 
-/** EventBridge puts the CloudEvent in `detail`; a message sent again from the DLQ may be the event itself. */
-const parse = (body: string): CloudEvent => {
-  const message = JSON.parse(body) as { detail?: unknown };
-  const event = (message.detail ?? message) as Partial<CloudEvent>;
-  if (event.specversion !== '1.0' || typeof event.id !== 'string' || typeof event.type !== 'string') throw new Error('Message is not a valid CloudEvent 1.0.');
-  return event as CloudEvent;
-};
-
 /** Lambda of a service that writes its part: SQS (rule `mfp.family.UserDataExportRequested.*`) -> bucket of the exports. */
-export const dataExportLambda = async (
-  service: ExportService,
-  serviceName: string,
-  collector: (variables: Readonly<Record<string, string | undefined>>) => CollectPersonData,
-): Promise<(event: SqsEventLike, context?: LambdaContextLike) => Promise<SqsBatchResponseLike>> => {
-  const variables = await resolveSecretVariables(process.env);
-  const { EXPORT_BUCKET, SERVICE_ENV = 'local', SERVICE_VERSION = 'dev', LOG_LEVEL, PSEUDONYM_SECRET } = variables;
-  if (!EXPORT_BUCKET) throw new Error('EXPORT_BUCKET is required by the data export.');
-  const worker = createWorker({
-    service: `${serviceName}-data-export`,
-    metricsService: serviceName,
-    side: 'command',
-    env: SERVICE_ENV,
-    version: SERVICE_VERSION,
-    ...(LOG_LEVEL ? { logLevel: LOG_LEVEL } : {}),
-    ...(PSEUDONYM_SECRET ? { pseudonymSecret: PSEUDONYM_SECRET } : {}),
+export const dataExportLambda = (service: ExportService, serviceName: string, collector: (variables: Variables) => CollectPersonData) =>
+  eventLambda('data-export', serviceName, (variables) => {
+    if (!variables.EXPORT_BUCKET) throw new Error('EXPORT_BUCKET is required by the data export.');
+    return createDataExport(service, collector(variables), new S3Exports(variables.EXPORT_BUCKET));
   });
-  const write = createDataExport(service, collector(variables), new S3Exports(EXPORT_BUCKET));
-  return createEventConsumer({ worker, projection: 'data-export', parse, noFamily: 'none' }, (event) => write(event));
-};

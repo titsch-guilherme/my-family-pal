@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./authz": "./src/authz.ts",
     "./crypto": "./src/field-cipher.ts",
+    "./data-erasure": "./src/data-erasure.ts",
     "./data-export": "./src/data-export/index.ts",
     "./data-export/aws": "./src/data-export/aws.ts",
     "./errors": "./src/errors.ts",

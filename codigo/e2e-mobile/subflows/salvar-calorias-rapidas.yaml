@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "salvar calorias rápidas alteradas"
+---
+# De "Alterar registro" aberto, com o teclado fechado: salva e volta ao almoço no Diário.
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Calorias, kcal"
+    timeout: 20000
+- runFlow:
+    file: ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"

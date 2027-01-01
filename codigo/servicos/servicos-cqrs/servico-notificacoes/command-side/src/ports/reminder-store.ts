@@ -2,8 +2,10 @@ import type { Member, Reminder } from '../domain/reminder.ts';
 
 export interface ReminderStore {
   members(familyId: string): Promise<ReadonlyArray<Member>>;
-  /** `order` grows with the events of the family: an older one changes nothing. */
+  /** `order` grows with the events of the family: an older one changes nothing, and neither does one of a deleted family. */
   saveMember(familyId: string, member: Member, order: string): Promise<void>;
+  /** The family was deleted: nobody of it gets a reminder again, whatever arrives late. */
+  deleteMembers(familyId: string): Promise<void>;
   /** Whether an operator blocked the family; `order` as in `saveMember`. */
   isBlocked(familyId: string): Promise<boolean>;
   setBlocked(familyId: string, blocked: boolean, order: string): Promise<void>;

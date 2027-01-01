@@ -1,4 +1,5 @@
 // RNF-DISP-010 and RNF-PRIV-019: at most once on each device, retries, tokens that are no longer good, accounts that leave.
+import { createFamilyErasure } from '@mfp/service-kit/data-erasure';
 import { describe, expect, it } from 'vitest';
 import { FAMILY, setup } from './helpers.ts';
 
@@ -154,10 +155,29 @@ describe('[RNF-PRIV-019] devices and accounts', () => {
     await t.tell('family.MemberRemoved', { memberId: 'guilherme', kind: 'adult' });
     await t.tell('family.MemberJoined', { memberId: 'guilherme', kind: 'adult', userId: 'U-guilherme' }, { time: '2026-12-24T11:00:00.000Z' });
     expect((await t.reminders.members(FAMILY)).find((m) => m.memberId === 'guilherme')).toEqual({ memberId: 'guilherme', userId: null, active: false });
-    await t.tell('family.FamilyDeleted', { familyId: FAMILY });
-    t.set('2026-12-24T12:00:01.000Z');
-    await t.tell('family.FamilyDeleted', { familyId: FAMILY });
-    expect((await t.reminders.members(FAMILY)).some((m) => m.active)).toBe(false);
+  });
+
+  it('[RN-IDF-FAMILIA-009] DIV-2740: of a deleted family nobody is left, and a member who arrives late does not come back', async () => {
+    const t = await ready();
+    for (let again = 0; again < 2; again += 1) {
+      expect(await t.tell('family.FamilyDeleted', { familyId: FAMILY })).toBe('member');
+      expect(await t.tell('family.MemberJoined', { memberId: 'guilherme', kind: 'adult', userId: 'U-guilherme' })).toBe('member');
+      expect(await t.reminders.members(FAMILY)).toEqual([]);
+    }
+    expect(await t.at(AT)).toEqual(['nobody']);
+  });
+
+  it('[RNF-PRIV-006] the erasure of a deleted family takes its reminders and what was sent, and nothing of another one', async () => {
+    const t = await ready();
+    await t.tell('family.MemberJoined', { memberId: 'rafa', kind: 'adult', userId: 'U-rafa' }, { familyid: 'FAMILY-2' });
+    await t.at(AT);
+    const of = (prefix: string) => [...t.table.items.keys()].filter((key) => key.startsWith(prefix));
+    expect(of(`FAMILY#${FAMILY}|SENT#`)).not.toEqual([]);
+    const people = of('USER#');
+    const erase = createFamilyErasure(t.table, { tables: ['memory'], directoryTable: 'memory' });
+    expect(await erase({ type: 'mfp.family.FamilyDeleted.v1', familyid: FAMILY, data: { familyId: FAMILY } })).toBe('erased');
+    expect(of('FAMILY#')).toEqual(['FAMILY#FAMILY-2|MEMBER#rafa', `FAMILY#${FAMILY}|DIRECTORY#DELETED`]);
+    expect(of('USER#')).toEqual(people);
   });
 });
 

@@ -234,6 +234,10 @@ export const PT_BR = {
     quickLimit: 'Informe de 1 a 5.000 kcal.',
     macroLimit: 'Até 500 g.',
     macrosAbove: (n: string) => `Pelos macros, seriam cerca de ${n} kcal. Vale o que você informou.`,
+    notLoggedRestriction: (name: string) => `${name} não foi registrado: confira a restrição antes.`,
+    notLoggedRestrictionCount: (count: string) => `Os ${count} itens não foram registrados: confira as restrições antes.`,
+    notLogged: (name: string) => `Não foi possível registrar ${name}. Tente de novo.`,
+    notLoggedCount: (count: string) => `Não foi possível registrar os ${count} itens. Tente de novo.`,
     quantityInvalid: 'Informe uma quantidade maior que 0.',
     quantityTooLarge: 'Informe uma quantidade menor.',
     menuOverline: (day: string) => `Cardápio · ${day}`,
@@ -463,6 +467,7 @@ export const PT_BR = {
   },
   menu: {
     restrictionsUnread: (member: string) => `Não foi possível ler as restrições de ${member}.`,
+    restrictionsUnreadAll: 'Não foi possível ler as restrições de todos.',
     restrictionsUnreadMany: (members: string) => `Não foi possível ler as restrições de ${members}.`,
     dayGroup: (when: string, day: string) => `${when}, ${day}`,
     incompatibleMeal: (meals: string, meal: string) => `A receita é de ${meals}: a categoria não combina com o ${meal}.`,
@@ -475,7 +480,6 @@ export const PT_BR = {
     notIncluded: 'Não entra',
     kcalAmount: (kcal: string) => `${kcal} kcal`,
     mealFull: 'Uma refeição tem no máximo 10 itens.',
-    restrictionsUnreadAll: 'Não foi possível ler as restrições de todos.',
     plateMore: (first: string, second: string, count: string) => `${first}, ${second} e mais ${count}`,
   },
   shopping: {
@@ -731,6 +735,10 @@ export const EN_US: Texts = {
     quickLimit: 'Enter 1 to 5,000 kcal.',
     macroLimit: 'Up to 500 g.',
     macrosAbove: (n: string) => `From the macros, it would be about ${n} kcal. Your number counts.`,
+    notLoggedRestriction: (name: string) => `${name} was not logged: check the restriction first.`,
+    notLoggedRestrictionCount: (count: string) => `The ${count} items were not logged: check the restrictions first.`,
+    notLogged: (name: string) => `We couldn't log ${name}. Try again.`,
+    notLoggedCount: (count: string) => `We couldn't log the ${count} items. Try again.`,
     quantityInvalid: 'Enter a quantity greater than 0.',
     quantityTooLarge: 'Enter a smaller quantity.',
     menuOverline: (day: string) => `Menu · ${day}`,
@@ -960,6 +968,7 @@ export const EN_US: Texts = {
   },
   menu: {
     restrictionsUnread: (member: string) => `We couldn't read ${member}'s restrictions.`,
+    restrictionsUnreadAll: "We couldn't read everyone's restrictions.",
     restrictionsUnreadMany: (members: string) => `We couldn't read the restrictions of ${members}.`,
     dayGroup: (when: string, day: string) => `${when}, ${day}`,
     incompatibleMeal: (meals: string, meal: string) => `The recipe is for ${meals}: the category does not match ${meal}.`,
@@ -972,7 +981,6 @@ export const EN_US: Texts = {
     notIncluded: 'Left out',
     kcalAmount: (kcal: string) => `${kcal} kcal`,
     mealFull: 'A meal can have up to 10 items.',
-    restrictionsUnreadAll: "We couldn't read everyone's restrictions.",
     plateMore: (first: string, second: string, count: string) => `${first}, ${second} and ${count} more`,
   },
   shopping: {

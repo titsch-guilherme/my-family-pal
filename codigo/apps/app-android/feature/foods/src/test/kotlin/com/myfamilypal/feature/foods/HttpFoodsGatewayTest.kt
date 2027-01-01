@@ -17,6 +17,7 @@ import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -107,6 +108,18 @@ class HttpFoodsGatewayTest {
         gateway(ids).logFood("FAM-1", "M-1", LocalDate.parse("2026-12-12"), Meal.Lunch, listOf(LogItem.Recipe("R-1", 1.0, changed), LogItem.Recipe("R-2", 1.0)))
         val items = Json.parseToJsonElement(sent).jsonObject.getValue("items").jsonArray.map { it.jsonObject }
         assertEquals(listOf(expected, null), items.map { it["ingredientAmounts"]?.toString() })
+    }
+
+    /** CMD-UpdateDiaryEntry of quick calories: only what changed goes, and a null description goes back to the default. */
+    @Test
+    fun `(RF-ALI-DIARIO-020) C02 Mudar só um macro - só o que mudou vai no pedido`() = runTest {
+        val gateway = gateway("""{"version":1}""")
+        gateway.updateDiaryEntry("FAM-1", "E-1", quick = QuickChanges(proteinG = 12.0))
+        assertEquals("""{"familyId":"FAM-1","entryId":"E-1","quick":{"proteinG":12.0}}""", sent)
+        gateway.updateDiaryEntry("FAM-1", "E-1", quick = QuickChanges(name = ""))
+        assertEquals("""{"familyId":"FAM-1","entryId":"E-1","quickName":null}""", sent)
+        gateway.updateDiaryEntry("FAM-1", "E-1", quick = QuickChanges(fatG = 0.0, name = "Lanche"))
+        assertEquals("""{"familyId":"FAM-1","entryId":"E-1","quickName":"Lanche","quick":{"fatG":0.0}}""", sent)
     }
 
     /** CMD-SetMemberMacroTargets requires the mode: a target in grams says so, it is not left out (DIV-1170). */
