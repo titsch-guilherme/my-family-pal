@@ -1020,19 +1020,18 @@
       "id": "saude-e-exercicios/ExecucaoTreino",
       "titulo": "Execução guiada do treino",
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r44",
+      "rodada": "2027-01-01-r46",
       "data": "2027-01-01",
-      "revisor": "Coordenador, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6c55526e00036aff",
+      "hash": "277008fef859ad4d",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
         "RF-SAU-EXECUCAO-004": "8918a0d6e884b6b8",
-        "RF-SAU-EXECUCAO-005": "dc5813e6514a66db",
-        "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
+        "RF-SAU-EXECUCAO-005": "255ddf566f61a0c4",
+        "RF-SAU-EXECUCAO-006": "e4fc3f54cb017d18",
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
         "RF-SAU-EXECUCAO-010": "1f26e19419cb0b80",
@@ -1307,6 +1306,14 @@
           "hash": "6c55526e00036aff",
           "hash_anterior": "991501abeb238b2a",
           "feedback": "correção mecânica (DEC-054: as rodadas r44 e r45 já estão aprovadas (DEC-2750 e DEC-2762)); DIV-2739, DIV-2654"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "277008fef859ad4d"
         }
       ]
     },
@@ -1441,20 +1448,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6fdf2717650bce56"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b17ec92d828d3fb7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r44",
+      "rodada": "2027-01-01-r46",
       "data": "2027-01-01",
-      "revisor": "Coordenador, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6fdf2717650bce56",
+      "hash": "b17ec92d828d3fb7",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-008": "02159363c73bd1b2",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
-        "RF-SAU-EXECUCAO-017": "2d7a81b2149d707b",
+        "RF-SAU-EXECUCAO-017": "3301ce5054b378e9",
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
         "RF-SAU-TREINO-007": "a79e504a042f9212"
       }
@@ -1968,14 +1983,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dc5813e6514a66db"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "255ddf566f61a0c4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r45",
+      "rodada": "2027-01-01-r46",
       "data": "2027-01-01",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dc5813e6514a66db"
+      "hash": "255ddf566f61a0c4"
     },
     "RF:RF-SAU-EXECUCAO-006": {
       "tipo": "RF",
@@ -1989,14 +2012,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "73a487a6d468b5a4"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e4fc3f54cb017d18"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2027-01-01-r46",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "73a487a6d468b5a4"
+      "hash": "e4fc3f54cb017d18"
     },
     "RF:RF-SAU-EXECUCAO-007": {
       "tipo": "RF",
@@ -2230,14 +2261,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "898b9c184e9e0f14"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b0bf054e7bf0e29c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r45",
+      "rodada": "2027-01-01-r46",
       "data": "2027-01-01",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "898b9c184e9e0f14"
+      "hash": "b0bf054e7bf0e29c"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -5449,14 +5488,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "325d073a9788bf65"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "20f41dc38843fcb6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r45",
+      "rodada": "2027-01-01-r46",
       "data": "2027-01-01",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "325d073a9788bf65"
+      "hash": "20f41dc38843fcb6"
     },
     "CT:RF-SAU-EXECUCAO-006": {
       "tipo": "CT",
@@ -7567,14 +7614,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2d7a81b2149d707b"
+        },
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3301ce5054b378e9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r46",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2d7a81b2149d707b"
+      "hash": "3301ce5054b378e9"
     },
     "CT:RF-SAU-EXECUCAO-017": {
       "tipo": "CT",
@@ -8553,6 +8608,48 @@
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
       "hash": "8d5777d1006d65f8"
+    },
+    "PQ:SAU-P-59": {
+      "tipo": "PQ",
+      "id": "SAU-P-59",
+      "titulo": "Durante o treino, a busca de \"Trocar\" e de \"Adicionar exercício depois deste\" não diz nada quando não acha o exercício: fica só o campo. O que mostrar? (DIV-2762)",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "731c6df82e38dc1d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r46",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "731c6df82e38dc1d"
+    },
+    "PQ:SAU-P-60": {
+      "tipo": "PQ",
+      "id": "SAU-P-60",
+      "titulo": "A nota geral do treino fica guardada, mas nenhuma tela a mostra depois de salva. Mostrar no resumo do treino já salvo? (PQ-2840)",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r46",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a4bb020f948312fa"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r46",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a4bb020f948312fa"
     }
   },
   "rodadas": [
@@ -9074,7 +9171,11 @@
       "rodada": "2027-01-01-r46",
       "gerada_em": "2027-01-01T19:56:02",
       "itens": 236,
-      "registrada_em": null
+      "registrada_em": "2027-01-01T20:49:18",
+      "revisor": "Guilherme",
+      "aprovados": 9,
+      "rejeitados": 0,
+      "pendentes": 1
     }
   ],
   "auditorias": [
