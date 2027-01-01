@@ -63,8 +63,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/menu/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
 | C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
 | C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-sem-conexao.test.tsx` | Local (Vitest) | E12 | passou |
-| C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-treino-sem-conexao.test.tsx` | Local (Vitest) | E13 | passou |
-| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-treino-sem-conexao.test.tsx` | Local (Vitest) | E13 | passou |
+| C01 Abrir sem conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-treino-sem-conexao.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 A conexão volta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/workouts/tests/rf-app-dados-003-treino-sem-conexao.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
@@ -88,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2027-01-01 | `6ac3561eb0` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1222; DIV-2803; alimentos 450 e receitas 95 testes, com os 10 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
 | E12 | 2027-01-01 | `79fed11a55` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1227; DIV-2804; cardápio 263, objetivos e medidas 199 e treinos 558 testes, com os 14 novos; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,9% do protótipo |
 | E13 | 2027-01-01 | `01af67a34c` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1232; DIV-2806; treinos 566 e objetivos 199 testes, com os 8 novos da execução e dos resumos do treino; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,8% do protótipo |
+| E14 | 2027-01-01 | `9338d3d6e9` | Local (nuvem do Claude): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#1234; DIV-2807; treinos 568 e objetivos 199 testes, com os 2 novos da releitura quando o serviço demora a responder; `dados-sem-conexao` e `dados-atualizando` refeitas no web, 98,0% e 99,8% do protótipo |
 
 ## 3. RNF verificados junto
 

@@ -95,27 +95,38 @@ export function SessionPage() {
   return <SessionStart household={state.data.household} member={state.data.member} session={state.data.session} setSession={setSession} reload={retry} />;
 }
 
+/** The waits before each read after the connection returned: at once, then the ones of TanStack Query. */
+const REREAD_WAITS_MS: readonly number[] = [0, 1000, 2000];
+
 /**
  * What a screen of the workout shows until it opens: loading, or that it could not load. Without connection it says so, and
  * reads again by itself when it returns (RF-APP-DADOS-003 C02, DIV-2806), also when the read that began without it fails
- * only after. `asks`: trying again would start a workout, which only the person does (RN-APP-DADOS-005): the button waits
+ * only after. The browser may say that it returned before the service answers, so it reads up to three times, as the other
+ * screens do (`retryRead`, DIV-2807). `asks`: trying again would start a workout, which only the person does (RN-APP-DADOS-005): the button waits
  * for them.
  */
 export function Opening({ failed, onRetry, asks = false }: { readonly failed: boolean; readonly onRetry: () => void; readonly asks?: boolean }) {
   const online = useOnlineStatus();
-  const wasOffline = useRef(false);
+  /** How many of the reads after the connection returned are still to be done. */
+  const [left, setLeft] = useState(0);
+  const again = failed && left > 0 && !asks;
   useEffect(() => {
-    if (!online) wasOffline.current = true;
-    else if (failed && wasOffline.current) {
-      wasOffline.current = false;
-      if (!asks) onRetry();
+    if (!online) {
+      setLeft(REREAD_WAITS_MS.length);
+      return undefined;
     }
-  }, [online, failed, asks, onRetry]);
+    if (!again) return undefined;
+    const timer = setTimeout(() => {
+      setLeft(left - 1);
+      onRetry();
+    }, REREAD_WAITS_MS[REREAD_WAITS_MS.length - left]);
+    return () => clearTimeout(timer);
+  }, [online, again, left, onRetry]);
   return (
     <Screen centered>
       {!online ? (
         <EmptyState role="status" title={t.data.offlineAction} />
-      ) : failed ? (
+      ) : failed && !again ? (
         <Banner tone="danger" role="alert" actions={<Button variant="text" onClick={onRetry}>{t.common.retry}</Button>}>
           {t.common.loadError}
         </Banner>

@@ -324,7 +324,7 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
     }
 }
 
-/** The prototype's `refeicaoNaoLida` and `trocarNaoLida`: Lia's restrictions cannot be read. */
+/** The prototype's `refeicaoNaoLida`: Lia's restrictions cannot be read. */
 private class LiaUnread(private val real: MenuGateway) : MenuGateway by real {
     override suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?> =
         if (memberId == "lia") MfpResult.Failure(MfpError.Network()) else real.getRestrictions(familyId, memberId)
