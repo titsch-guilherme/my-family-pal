@@ -33,9 +33,9 @@ const FOODS = {
 const number = (text) => Number(text.replaceAll('.', '').replace(',', '.'));
 const card = (page, name) => main(page).getByRole('article').filter({ has: page.getByText(name, { exact: true }) });
 const title = (page, name) => card(page, name).getByRole('heading', { level: 3 });
-/** The items of a meal being composed, in the order they were picked. */
+/** The items of a meal being composed, in the order they were picked. Each one is listed with what each person eats, once calculated. */
 const expectItems = async (page, name, foods) => {
-  const items = card(page, name).getByRole('listitem');
+  const items = card(page, name).getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Tirar / }) });
   await expect(items).toHaveCount(foods.length);
   for (const [i, food] of foods.entries()) await expect(items.nth(i).getByText(food, { exact: true })).toBeVisible();
 };
