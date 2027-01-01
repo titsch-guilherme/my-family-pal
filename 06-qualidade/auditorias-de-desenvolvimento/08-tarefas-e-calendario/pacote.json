@@ -625,7 +625,7 @@
     "ROTEIRO": "e13fbb3a8e06d4ba",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
-    "TEXTO:menu.dayGroup": "d128e81d43b67a86",
+    "TEXTO:menu.dayGroup": "adfbd16e090ed4e0",
     "TEXTO:menu.rangeSameMonth": "b6fa507155372096",
     "TEXTO:menu.rangeTwoMonths": "85addec90cc43251",
     "TEXTO:ops.when": "6f734771a836e2ed",
@@ -2315,6 +2315,15 @@
       "sha": "fb989c0515",
       "de": "b28fbd6e888def6d",
       "para": "e13fbb3a8e06d4ba"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DEC-2604",
+      "em": "2027-01-01T01:12:19",
+      "sha": "6251838000",
+      "de": "d128e81d43b67a86",
+      "para": "adfbd16e090ed4e0"
     }
   ]
 }
