@@ -294,6 +294,18 @@ export function rated({ notRated: _, ...conversation }: Conversation, messageId:
   return change(conversation, messageId, ({ rating: _before, ...message }) => ({ ...message, ...(rating ? { rating } : {}) }));
 }
 
+/**
+ * Where is the text that says what was done to the workout, when the phone told that it did not do it; -1 when it stays.
+ * The assistant writes it before the phone answers: it is the last text. What was said before a confirmation stays, since
+ * what is asked of the phone after the touch comes after the card (RN-IA-TREINO-007; the same rule as on Android).
+ */
+export function claimNotDone({ parts }: Message): number {
+  const card = parts.findIndex(({ type }) => type === 'confirmation');
+  const asked = card === -1 ? parts : parts.slice(0, card);
+  const refused = asked.some((part) => part.type === 'session_action' && (part.state === 'stale' || part.state === 'failed'));
+  return refused ? parts.findLastIndex(({ type }) => type === 'text') : -1;
+}
+
 /** A finished answer that leaves nothing for the person to decide and gives no bad news (RN-IA-CONVERSA-022). */
 export const canBeRated = ({ role, state, parts, local }: Message): boolean =>
   !local && role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));

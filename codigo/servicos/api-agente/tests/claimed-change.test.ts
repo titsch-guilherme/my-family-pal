@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { claimsAChange } from '../src/domain/claimed-change.ts';
+import { claimsAChange, deniesAChange } from '../src/domain/claimed-change.ts';
 
 describe('claimsAChange (DIV-2813)', () => {
   it.each([
@@ -56,5 +56,15 @@ describe('claimsAChange (DIV-2813)', () => {
   it('what was looked up is told in the same words: only what the assistant says that it did counts', () => {
     expect(claimsAChange('Seu último peso foi registrado em 4 de janeiro.', true)).toBe(false);
     expect(claimsAChange('Registrei a série 3.', true)).toBe(true);
+  });
+});
+
+describe('deniesAChange (DIV-2830)', () => {
+  it.each(['Não registrei.', 'Você tem razão, não salvei o plano.', 'O plano não está salvo.', 'Nada foi salvo.', 'I have not saved it.', 'It was not saved.', "I didn't save it."])('"%s" says that it was not done', (text) => {
+    expect(deniesAChange(text)).toBe(true);
+  });
+
+  it.each(['O plano está salvo.', 'O plano já está salvo, não há nada a fazer.', 'Nada a fazer: o plano já está salvo.', 'Sim.', 'The plan is saved, nothing else to do.'])('"%s" does not', (text) => {
+    expect(deniesAChange(text)).toBe(false);
   });
 });

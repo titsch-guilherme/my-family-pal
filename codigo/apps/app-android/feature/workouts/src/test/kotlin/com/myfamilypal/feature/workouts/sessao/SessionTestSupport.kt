@@ -2,6 +2,7 @@ package com.myfamilypal.feature.workouts.sessao
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
@@ -124,6 +125,8 @@ class SessionWorld(
 /** The exercise history over a network the test can hold. */
 class History(private val real: ExerciseRepository) : ExerciseRepository by real {
     var gate: CompletableDeferred<Unit>? = null
+    var catalogFails = false
+    override suspend fun catalog(): MfpResult<ExerciseCatalog> = if (catalogFails) MfpResult.Failure(MfpError.Network()) else real.catalog()
     override suspend fun history(memberId: String, exerciseId: String): MfpResult<List<ExerciseSession>> {
         gate?.await()
         return real.history(memberId, exerciseId)

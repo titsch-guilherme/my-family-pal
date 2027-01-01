@@ -288,15 +288,16 @@ const initialOverlay = (proto: string | null): Overlay =>
       ? { kind: 'history' }
       : proto === 'permissao'
         ? { kind: 'permission' }
-        : proto === 'trocarNaHora' || proto === 'trocarBusca'
+        : proto === 'trocarNaHora' || proto === 'trocarBusca' || proto === 'trocarBuscaVazia'
           ? { kind: 'swap' }
           : proto === 'adicionarNaHora'
             ? { kind: 'add' }
             : null;
 
-/** The searches the prototype's adicionarNaHora and trocarBusca states show typed (fake adapters only). */
+/** The searches the prototype's adicionarNaHora, trocarBusca and trocarBuscaVazia states show typed (fake adapters only). */
 const PROTO_ADD_SEARCH = 'encolhimento';
 const PROTO_SWAP_SEARCH = 'supino';
+const PROTO_NO_MATCH = 'trampolim';
 
 /**
  * Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). Null with a number
@@ -927,7 +928,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           mode={sheet.kind}
           session={session}
           exercise={sheetEx ?? null}
-          {...(proto === 'adicionarNaHora' && sheet.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : proto === 'trocarBusca' && sheet.kind === 'swap' ? { initialText: PROTO_SWAP_SEARCH } : {})}
+          {...(proto === 'adicionarNaHora' && sheet.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : (proto === 'trocarBusca' || proto === 'trocarBuscaVazia') && sheet.kind === 'swap' ? { initialText: proto === 'trocarBusca' ? PROTO_SWAP_SEARCH : PROTO_NO_MATCH } : {})}
           onClose={() => setOverlay(null)}
           onPick={(choice) => {
             setOverlay(null);
@@ -1167,9 +1168,22 @@ function ChoiceSheet({ mode, session, exercise, initialText = '', onClose, onPic
   const [text, setText] = useState(initialText);
   const [searching, setSearching] = useState(mode === 'add' || initialText !== '');
   const [choices, setChoices] = useState<ReadonlyArray<ExerciseChoice> | null>(null);
+  /** The text whose search answered without any exercise; a failed read says nothing of the names. */
+  const [noneFor, setNoneFor] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;
-    void uc.exerciseChoices(session, mode === 'swap' ? (exercise?.exerciseId ?? null) : null, text).then((x) => alive && setChoices(x), () => alive && setChoices([]));
+    void uc.exerciseChoices(session, mode === 'swap' ? (exercise?.exerciseId ?? null) : null, text).then(
+      (x) => {
+        if (!alive) return;
+        setChoices(x);
+        setNoneFor(x.length === 0 ? text : null);
+      },
+      () => {
+        if (!alive) return;
+        setChoices([]);
+        setNoneFor(null);
+      },
+    );
     return () => {
       alive = false;
     };
@@ -1198,23 +1212,31 @@ function ChoiceSheet({ mode, session, exercise, initialText = '', onClose, onPic
         </div>
       )}
       {choices === null ? <Spinner label={t.common.loading} /> : null}
-      <ul className="mfp-list mfp-list--divided mfp-rs-sheet-list">
-        {shown.map((c) => (
-          <li key={c.exercise.exerciseId}>
-            <ListItem
-              as="button"
-              leading={
-                <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
-                  <Icon d={listArtOf(c.exercise.equipment)} />
-                </span>
-              }
-              title={c.exercise.exerciseName}
-              meta={choiceMeta(c.exercise)}
-              onClick={() => onPick(c)}
-            />
-          </li>
-        ))}
-      </ul>
+      {/* Only the words, without "Criar exercício da família": creating here would take the person out of the workout (RN-SAU-EXECUCAO-006). */}
+      {searching && noneFor?.trim() && text.trim() ? (
+        <p className="mfp-sheet__body" role="status" style={{ color: 'var(--mfp-text-primary)' }}>
+          {t.exercises.emptyTitle}
+        </p>
+      ) : null}
+      {shown.length > 0 ? (
+        <ul className="mfp-list mfp-list--divided mfp-rs-sheet-list">
+          {shown.map((c) => (
+            <li key={c.exercise.exerciseId}>
+              <ListItem
+                as="button"
+                leading={
+                  <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
+                    <Icon d={listArtOf(c.exercise.equipment)} />
+                  </span>
+                }
+                title={c.exercise.exerciseName}
+                meta={choiceMeta(c.exercise)}
+                onClick={() => onPick(c)}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {swap && !searching ? (
         <button type="button" className="mfp-button mfp-button--outline mfp-button--block" onClick={() => setSearching(true)}>
           <Icon d={ICON.search} className="mfp-button__icon" />

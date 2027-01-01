@@ -1,0 +1,83 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2027-01-01-r46",
+  "gerado_em": "2027-01-01T19:56:02",
+  "exportado_em": "2027-01-01T20:48:27Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado pelo Guilherme num cartão da thread \"Fechar a Saúde no Android\" em 2027-01-01 20:48 UTC (\"Aprovar as duas\"): \"Aprovar as duas mudanças da rodada r46 da Saúde?\". Os requisitos, os casos de teste e as telas desta lista são o texto dessas duas mudanças. O catálogo de textos ficou sem decisão: a rodada não muda nenhum texto dele. O preenchimento deste arquivo é da thread.",
+  "itens": {
+    "PQ:SAU-P-59": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "731c6df82e38dc1d",
+      "tipo": "PQ",
+      "id": "SAU-P-59",
+      "titulo": "Durante o treino, a busca de \"Trocar\" e de \"Adicionar exercício depois deste\" não diz nada quando não acha o exercício: fica só o campo. O que mostrar? (DIV-2762)"
+    },
+    "PQ:SAU-P-60": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a4bb020f948312fa",
+      "tipo": "PQ",
+      "id": "SAU-P-60",
+      "titulo": "A nota geral do treino fica guardada, mas nenhuma tela a mostra depois de salva. Mostrar no resumo do treino já salvo? (PQ-2840)"
+    },
+    "RF:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "255ddf566f61a0c4",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "RF:RF-SAU-EXECUCAO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e4fc3f54cb017d18",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-006",
+      "titulo": "Anotações da sessão"
+    },
+    "RF:RF-SAU-EXECUCAO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3301ce5054b378e9",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-017",
+      "titulo": "Atualizar o treino pelo resumo de um treino já salvo"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0bf054e7bf0e29c",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "CT:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "20f41dc38843fcb6",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-005 · casos de teste",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "277008fef859ad4d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b17ec92d828d3fb7",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    }
+  }
+}
