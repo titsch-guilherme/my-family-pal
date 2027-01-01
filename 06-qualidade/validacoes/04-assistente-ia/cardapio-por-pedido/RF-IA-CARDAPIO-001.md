@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Cartão do cardápio | agente | mockado | `codigo/servicos/api-agente/tests/conversations/menu.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Cartão do cardápio | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Cartão do cardápio | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C04 Cartão do cardápio | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/04-assistente-ia/08-cardapio-espera-e-conexao.yaml` | dev | E3 | passou |
 | C05 Pedido que não pode ser atendido | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Pedido que não pode ser atendido | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Receita pedida não existe | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -93,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `72031b5d` | Local Linux (nuvem): Vitest (web-app: assistant 134) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#587; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `e5a3872d1` | Local Linux (nuvem): Vitest (api-agente 560; web-app: assistant 150) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#617; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2027-01-01 | `2c752a91c6` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/08 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
