@@ -306,6 +306,41 @@ class ConversationsTest {
     }
 
     @Test
+    fun `(RF-IA-LIMITES-013) the answer about what was done leads to the whole list`() {
+        open(route = null, initial = RecordedHistory.actionsOfTheDay)
+        assertEquals(0, times("Abrir na tela"))
+        tap("Ver todas as ações")
+        sees("Últimos 90 dias. Valores de saúde não aparecem nesta lista.", "Criou o convite da Ana")
+        assertEquals(listOf<MfpRoute>(MfpRoute.Assistant, MfpRoute.AssistantActions), stack)
+    }
+
+    private fun openActionsOverMcp() {
+        gateway.acted = MfpResult.Success(RecordedHistory.actionsOverMcp)
+        open(MfpRoute.AssistantActions)
+    }
+
+    @Test
+    fun `(RF-IA-MCP-006) C01 Ação com o nome do cliente and C02 Ação sobre um dependente - who asked, next to what was asked in the app`() {
+        openActionsOverMcp()
+        sees("Hoje, 12:40 · Confirmada por você · pelo Claude", "Para Lia · Hoje, 12:20 · pelo Claude")
+        compose.onNode(hasText("Ontem, 09:10 · Confirmada por você")).assertIsDisplayed()
+        assertEquals(4, times("pelo Claude"))
+    }
+
+    @Test
+    fun `(RF-IA-MCP-006) C03 Sem valores de saúde - the weight sent by another app is not in the line`() {
+        openActionsOverMcp()
+        sees("Registrou o peso", "Hoje, 12:10 · pelo Claude")
+        assertEquals(0, times("kg"))
+    }
+
+    @Test
+    fun `(RF-IA-MCP-006) C04 Tentativa recusada - is in the list, as refused`() {
+        openActionsOverMcp()
+        sees("Criar um convite", "Ontem, 18:30 · pelo Claude", "Recusada")
+    }
+
+    @Test
     fun `(RF-IA-CONVERSA-009) a conversation still being answered goes on being read after it is resumed`() {
         gateway.stored = MfpResult.Success(PrototypeConversations.byState.getValue("respondendo"))
         open()

@@ -21,6 +21,7 @@ import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.NoOpNavigator
 import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.assistant.RecordedHistory
 import com.myfamilypal.feature.assistant.adapters.inbound.ActionsRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.ActionsViewModel
 import com.myfamilypal.feature.assistant.adapters.inbound.ConversationsRoute
@@ -59,6 +60,7 @@ class ConversationsScreenshotTest(private val v: Variante) {
             actions = when {
                 isEmpty -> emptyList()
                 estado == "acoes-do-assistente-membro" -> PrototypeHistory.memberActions
+                estado == "acoes-do-assistente-mcp" -> RecordedHistory.actionsOverMcp
                 else -> PrototypeHistory.actions
             },
             conversations = if (isEmpty) emptyList() else PrototypeHistory.conversations,
@@ -109,6 +111,7 @@ class ConversationsScreenshotTest(private val v: Variante) {
             Caso("acoes-do-assistente-lista", "LIMITES-013"),
             Caso("acoes-do-assistente-membro", "LIMITES-013"),
             Caso("acoes-do-assistente-vazia", "LIMITES-013"),
+            Caso("acoes-do-assistente-mcp", "MCP-006"),
         )
 
         @JvmStatic

@@ -35,6 +35,7 @@ import com.myfamilypal.core.testing.SequentialIdGenerator
 import com.myfamilypal.core.testing.SimulatedKeyboard
 import com.myfamilypal.feature.assistant.ScriptedDictation
 import com.myfamilypal.feature.assistant.ScriptedWorkout
+import com.myfamilypal.feature.assistant.RecordedHistory
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantRoute
 import com.myfamilypal.feature.assistant.adapters.inbound.AssistantViewModel
 import com.myfamilypal.feature.assistant.domain.Conversation
@@ -86,6 +87,8 @@ class QualifiersRule(private val v: Variante) : TestRule {
 
 /** The states that only answer in text, or show what was done: the same words as the web captures. */
 private val answers: Map<String, Conversation> = mapOf(
+    "acoes-do-dia" to RecordedHistory.actionsOfTheDay,
+    "retomada" to RecordedHistory.resumed,
     "ditado-respondido" to answer("ditado-respondido", "quanta proteína comi hoje", MessagePart.Text("Até agora, 43 g de proteína, no almoço.")),
     "plano-recusado" to answer(
         "plano-recusado", "estou com dor no joelho, monta um treino de perna",
@@ -234,6 +237,8 @@ class AssistantScreenshotTest(private val v: Variante) {
             Caso("erro", "008"),
             Caso("desfeito", "005"),
             Caso("avaliada", "017"),
+            Caso("acoes-do-dia", "LIMITES-013"),
+            Caso("retomada", "009"),
             Caso("nao-ajudou", "017"),
             Caso("falha-parcial", "008"),
             Caso("nao-enviada", "013"),
