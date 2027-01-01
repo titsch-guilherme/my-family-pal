@@ -42,6 +42,20 @@ import Testing
         #expect(now.meal == .dinner && now.quantity == 3 && now.measureId == opened.measureId)
     }
 
+    @Test("[RF-ALI-DIARIO-008] C02 a medida muda aqui e a quantidade, em outro aparelho - a medida leva junto a quantidade que a pessoa viu") func measureTakesTheQuantity() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let opened = try #require(m.d.entries.first { $0.name == "Banana" })
+        let elsewhere = await w.diary()
+        #expect(await elsewhere.saveEdit(opened, meal: opened.meal, measureId: nil, quantity: 3))
+        await m.load()
+        let now = try #require(m.d.entries.first { $0.entryId == opened.entryId })
+        #expect(now.quantity == 3)
+        #expect(await m.saveEdit(opened, meal: opened.meal, measureId: "gram", quantity: opened.quantity, now: now))
+        let saved = try #require(await entry(w, "Banana"))
+        #expect(saved.measureId == "gram" && saved.quantity == opened.quantity)
+    }
+
     @Test("[RF-ALI-DIARIO-008] C03 Remover") func rfAliDiario008C03() async throws {
         let w = FoodsWorld()
         let m = await w.diary()

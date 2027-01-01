@@ -549,7 +549,7 @@ struct EditEntryPage: View {
                 guard hasQuantity ? q != nil : changes != nil else { return }
                 Task {
                     if await model.saveEdit(opened, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil,
-                                            ingredientAmounts: edit.ingredientAmounts, quick: changes) { close() }
+                                            ingredientAmounts: edit.ingredientAmounts, quick: changes, now: entry) { close() }
                 }
             }
         }

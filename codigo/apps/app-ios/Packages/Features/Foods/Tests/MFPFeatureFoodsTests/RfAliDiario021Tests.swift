@@ -255,6 +255,19 @@ import Testing
         #expect(m.current?.chosen.map(\.name) == [Self.yogurt])
     }
 
+    @Test("[RF-ALI-DIARIO-021] C01 sair da busca com \"Quanto?\" aberto - registra uma vez só") func leftWithDetailOpen() async throws {
+        let w = free()
+        let m = await unread(w)
+        let before = await logged(w).count
+        let tapped = try await tapLog(w, m, "Banana", held: "guilherme")
+        m.leave()
+        await w.gateway.answerReads(of: "guilherme")
+        await tapped.value
+        await m.goingOn?.value
+        #expect(await logged(w).count == before + 1)
+        #expect(w.changes.said?.text == "Banana registrado no café da manhã.")
+    }
+
     @Test("[RF-ALI-DIARIO-021] sair da conta durante a espera - nada é registrado nem dito à próxima") func signedOut() async throws {
         let w = free()
         let m = await unread(w)

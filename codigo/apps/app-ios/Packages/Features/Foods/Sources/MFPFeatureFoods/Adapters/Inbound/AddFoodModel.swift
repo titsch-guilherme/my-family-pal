@@ -499,7 +499,8 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             guard asked == opened else { return false }
             if c.itemId != (c.kind == .food ? detailFood?.foodId : detailRecipe?.recipeId) { failure = await readDetail(s.context, c).value }
         }
-        guard asked == opened else { return false }
+        // Left with "Quanto?" open: the log already goes on by itself, and a second one would be another entry.
+        guard asked == opened, mineRequest?.left != true else { return false }
         if let failure { error = ActionError(failure) }
         return failure == nil
     }
