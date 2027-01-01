@@ -1,7 +1,7 @@
 ---
 status: ativo
 data: 2027-01-01
-resumo: "Rodada r10 de Tarefas aprovada e implementada no serviço e no web: agenda do Google em Só ocupado, fim do cronômetro em qualquer tela e textos das recusas"
+resumo: "Rodada r10 de Tarefas aprovada e implementada no serviço e no web: agenda do Google em Só ocupado, fim do cronômetro em qualquer tela e textos das recusas (PR 1144)"
 pedido: 98-prompt/2027-01-01-rodada-r10-tarefas.md
 ---
 
