@@ -14,13 +14,15 @@ import Testing
         private var goals: [String], entries: [String]
         private var pending: (goals: [String], entries: [String])?
         private var lag = 0
+        /// How many reads of the goals come before this service knows who joined the family.
+        private var refusals: Int
 
         static let goal = #"{"goalId":"g-1","memberId":"m-1","type":"body_weight","measureId":"body-weight","unit":"kg","title":"Chegar a 78 kg","initialValue":86,"targetValue":78,"currentValue":86,"status":"active","entryCount":1,"createdAt":"2026-12-19T10:00:00Z"}"#
         static func entry(_ id: String, _ value: Double, initial: Bool = false) -> String {
             #"{"entryId":"\#(id)","date":"2026-12-19","value":\#(value),"unit":"kg","measureId":"body-weight","source":"manual","isGoalInitial":\#(initial),"createdBy":"m-1","createdAt":"2026-12-19T1\#(id.suffix(1)):00:00Z"}"#
         }
 
-        init(goals: [String], entries: [String]) { self.goals = goals; self.entries = entries }
+        init(goals: [String], entries: [String], refusals: Int = 0) { self.goals = goals; self.entries = entries; self.refusals = refusals }
 
         nonisolated func useCases() -> GoalsUseCases {
             let client = APIClient(baseURL: URL(string: "https://api.example.test")!, transport: self, written: ReadYourWrites(wait: { _ in }))
@@ -51,6 +53,10 @@ import Testing
             }
             let versions = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "versions" }?.value
             asked.append(versions ?? "")
+            if name == "ListGoals", refusals > 0 {
+                refusals -= 1
+                return answer(#"{"type":"https://my-family-pal.com/errors/not-a-family-member","title":"Forbidden","status":403,"code":"not-a-family-member"}"#, 403)
+            }
             if versions != nil, let next = pending {
                 if lag > 0 {
                     lag -= 1
@@ -76,6 +82,14 @@ import Testing
         #expect(await model.delete(goal))
         #expect(model.goals.isEmpty)
         #expect(await service.asked.contains("goal/g-1:2,entry/e-1:2"))
+    }
+
+    @Test("[RF-APP-DADOS-006] C04 DIV-2761: depois de um convite aceito no Safari, Objetivos espera a Saúde saber da família")
+    func justJoinedTheFamily() async throws {
+        let service = Service(goals: [Service.goal], entries: [], refusals: 2)
+        let model = GoalsListModel(useCases: service.useCases(), session: GoalsSession())
+        await model.refresh()
+        #expect(model.goals.count == 1)
     }
 
     @Test("[RF-SAU-PROGRESSO-005] C01 DIV-241: o registro aparece na página da medida assim que é salvo")

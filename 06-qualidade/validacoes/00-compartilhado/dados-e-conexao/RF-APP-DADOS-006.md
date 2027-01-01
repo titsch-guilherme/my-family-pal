@@ -49,8 +49,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Criar e voltar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C01 Criar e voltar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C01 Criar e voltar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C01 Criar e voltar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C01 Criar e voltar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Criar e voltar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Criar e voltar | and | E2E | `codigo/e2e-mobile/flows/00-compartilhado/01-navegacao-e-dados.yaml` | dev (Maestro, emulador) | E15 | passou |
@@ -59,20 +59,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 A lista já tinha itens | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 A lista já tinha itens | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 A lista já tinha itens | and | screenshot (Roborazzi) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/capturas/NavigationScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
-| C02 A lista já tinha itens | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C02 A lista já tinha itens | ios | unitário | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C02 A lista já tinha itens | ios | screenshot (simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador) | E9 | passou |
+| C02 A lista já tinha itens | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 A lista já tinha itens | ios | unitário | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 A lista já tinha itens | ios | screenshot (simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador) | E16 | passou |
 | C02 A lista já tinha itens | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C02 A lista já tinha itens | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E14 | passou |
 | C03 Voltar sem criar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C03 Voltar sem criar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C03 Voltar sem criar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C03 Voltar sem criar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Voltar sem criar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C03 Voltar sem criar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 O serviço ainda não mostra o item novo | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C04 O serviço ainda não mostra o item novo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
-| C04 O serviço ainda não mostra o item novo | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C04 O serviço ainda não mostra o item novo | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
+| C04 O serviço ainda não mostra o item novo | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C04 O serviço ainda não mostra o item novo | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C04 O serviço ainda não mostra o item novo | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/Adr0078HealthTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C04 O serviço ainda não mostra o item novo | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C05 Criação feita por outro caminho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
@@ -103,6 +104,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2027-01-01 | `7bb3109ff5` | Local (JVM, Gradle, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); app-android: 2162 testes do módulo 00, sem falha; quem acabou de entrar na família espera a Saúde e a Alimentação saberem (DIV-2761); captura `dados-voltou-da-criacao` refeita, 97,8% do protótipo |
 | E14 | 2027-01-01 | `7bb3109ff5` | Local (Vitest e Chromium, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); web: família 240, objetivos 190, receitas 84, web-networking 62 e teclado 70, sem falha (DIV-2761); captura `dados-voltou-da-criacao` refeita, 99,4% do protótipo |
 | E15 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 00/01 contra dev, na primeira tentativa |
+| E16 | 2027-01-01 | `a4d4db8486` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221), `DIV-2761` no iPhone: depois de entrar numa família, a recusa do serviço que ainda não a conhece é repetida por até 15 s; objetivos 216, família 271 e Core 214, sem falha; captura `dados-voltou-da-criacao` refeita, 97,0% e 98,1% do protótipo |
+| E17 | 2027-01-01 | `a4d4db8486` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221); jornada 00/01 do iPhone, com o app de dev desse commit, o do lote `lote/ios-2027-01-01-11` |
+| E18 | 2027-01-01 | `427a0c97ae` | Local (swift test e simulador de iPhone, MacBook Air) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; Core 213 e 89 no simulador, sem falha, e as capturas dos módulos 00 (88) e 01 (190) rodadas de novo; o código do app deste PR é o mesmo de `a4d4db8486` |
+| E19 | 2027-01-01 | `427a0c97ae` | dev (Maestro, simulador de iPhone) | passou | [PR 1221](https://github.com/titsch-guilherme/my-family-pal/pull/1221) com a main trazida; jornada 00/01 do iPhone, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

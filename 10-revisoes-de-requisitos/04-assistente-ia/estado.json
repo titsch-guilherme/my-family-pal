@@ -843,6 +843,21 @@
           "hash": "02aabc88c9c6c2f0",
           "hash_anterior": "45f4be1e7bbe982d",
           "feedback": "correção mecânica (DEC-054: nenhum texto aprovado muda; menu.weekFull e menu.menuTooLarge passam a ter o destino android:menu); DIV-2802"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado, só com destinos do web",
+          "divergencias": [
+            "DIV-2803",
+            "DIV-2804"
+          ],
+          "hash": "4e15c025eb1ac923",
+          "hash_anterior": "02aabc88c9c6c2f0",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado, só com destinos do web); DIV-2803, DIV-2804"
         }
       ],
       "decisao": "aprovado",
@@ -850,7 +865,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "02aabc88c9c6c2f0"
+      "hash": "4e15c025eb1ac923"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
