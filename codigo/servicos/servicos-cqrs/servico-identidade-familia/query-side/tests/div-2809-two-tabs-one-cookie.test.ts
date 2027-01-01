@@ -54,7 +54,7 @@ it.each([
   expect((await call('refresh')).statusCode).toBe(401);
 });
 
-it('[RF-IDF-SENHA-007] DIV-2809 in one tab, Ana signs in again, as to change the password, and a renewal with her old session refused after it drops the new cookie', async () => {
+it('[RF-IDF-AUTH-008] DIV-2809 in one tab, Ana signs in again, as to change the password, and a renewal with her old session refused after it drops the new cookie', async () => {
   const { call, signIn, cookie, refuse } = browser();
   await signIn('ana');
   const renewal = call('refresh');
