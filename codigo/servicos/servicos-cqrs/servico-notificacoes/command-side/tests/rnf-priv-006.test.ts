@@ -10,7 +10,7 @@ const turnOf = (memberId: string, date = '2026-12-24') => `S1~${date}~${memberId
 
 const family = async () => {
   const t = await setup();
-  const erase = createFamilyErasure(t.table, { tables: ['memory'], directoryTable: 'memory', ...memberErasure(t.reminders, () => new Date(LATER)) });
+  const erase = createFamilyErasure(t.table, { tables: ['memory'], directoryTable: 'memory', ...memberErasure(t.reminders, t.now) });
   return {
     ...t,
     leave: (memberId: string) => t.tell('family.MemberRemoved', { memberId }),
@@ -43,6 +43,18 @@ describe('[RNF-PRIV-006] the reminders of who is no longer in the family (RN-IDF
     await t.leave('jessica');
     await t.erase('jessica', 'MemberLeft');
     expect(t.keys()).toEqual(['REMINDER#E2~60', expect.stringMatching(/^SENT#E1~60#/)]);
+  });
+
+  it('a turn of theirs given to who stays still calls them, and goes once it is over', async () => {
+    const t = await family();
+    await t.device('guilherme', 'phone-0001');
+    await t.remind(turnOf('jessica'), TOMORROW, ['guilherme']);
+    await t.leave('jessica');
+    await t.erase('jessica');
+    await t.at(TOMORROW);
+    expect(t.got()).toEqual(['phone-0001']);
+    await t.erase('jessica');
+    expect(t.keys()).toEqual([]);
   });
 
   it('who left stays marked as out, without an account', async () => {

@@ -66,7 +66,7 @@ export const setup = async () => {
     });
 
   return {
-    app, table, accounts, reminders, schedules, waiting, queued, sent, measured, answers, tell, run, deliver, intake,
+    now: clock.now, app, table, accounts, reminders, schedules, waiting, queued, sent, measured, answers, tell, run, deliver, intake,
     /** `RegisterDevice` of a phone; its token is the name of the device. */
     device: (who: Person, deviceId: string, more: object = {}) => run('RegisterDevice', who, { deviceId, platform: 'android', pushToken: `token-${deviceId}`, locale: 'pt-BR', ...more }),
     /** `ReminderScheduled`, as the planner publishes it. */
