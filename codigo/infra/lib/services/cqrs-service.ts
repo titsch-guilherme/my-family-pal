@@ -22,7 +22,7 @@ import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
-import { infraFunction } from '../paths.ts';
+import { infraFunction, serviceDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 
@@ -91,6 +91,20 @@ export const pseudonymSecretAccess = (scope: Stack, config: EnvConfig, key: kms.
       );
     },
   };
+};
+
+/** Queue of a worker with its DLQ (5 receives, 14 days): `<id>Queue` and `<id>Dlq`. `deliveryDelay`: how long a message waits before the first receive. */
+export const workerQueue = (scope: Stack, id: string, name: string, timeout: number, deliveryDelay?: Duration): { queue: sqs.Queue; dlq: sqs.Queue } => {
+  const common = { encryption: sqs.QueueEncryption.SQS_MANAGED, enforceSSL: true };
+  const dlq = new sqs.Queue(scope, `${id}Dlq`, { ...common, queueName: `${name}-dlq`, retentionPeriod: Duration.days(14) });
+  const queue = new sqs.Queue(scope, `${id}Queue`, {
+    ...common,
+    queueName: name,
+    visibilityTimeout: Duration.seconds(6 * timeout),
+    ...(deliveryDelay ? { deliveryDelay } : {}),
+    deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
+  });
+  return { queue, dlq };
 };
 
 /** Queue of a projector with its DLQ (5 receives, 14 days), feeding the function with partial batch failures. */
@@ -167,6 +181,38 @@ export const dataExport = (
   eventReaction(scope, prefix, fn, { ...props, id: 'DataExport', name: 'data-export', rule: 'DataExportRequested', events: ['mfp.family.UserDataExportRequested.'] });
 };
 
+/** Seconds to erase a family; what is left goes on in the next try. */
+const ERASURE_TIMEOUT = 120;
+/** The most SQS allows: what was under way when the family was deleted (commands, projections, calendars to disconnect, reminders to cancel) has landed by then. */
+const ERASURE_DELAY = Duration.minutes(15);
+
+/**
+ * Erasure of what a service keeps about a deleted family (RN-IDF-FAMILIA-009, RNF-PRIV-006), in every environment. The rule
+ * and the queue are its own, so sending old events again to another subscriber never erases anything.
+ * `partitions`: the partitions it reaches (`dynamodb:LeadingKeys`), never the ones that belong to no family.
+ */
+export const dataErasure = (
+  scope: Stack,
+  prefix: string,
+  fn: ServiceFunctionFactory,
+  { bus, alarms, service, key, variables, tables, partitions = ['FAMILY#*'], pseudonym }: AccountReaction & { readonly key: kms.IKey; readonly variables: Record<string, string>; /** ARNs. */ readonly tables: readonly string[]; readonly partitions?: readonly string[]; readonly pseudonym: PseudonymSecretAccess },
+): void => {
+  const erasure = fn('DataErasure', serviceDist(service, 'command-side', 'data-erasure'), 'index.handler', { ...variables, ...pseudonym.variables }, ERASURE_TIMEOUT);
+  erasure.addToRolePolicy(
+    new iam.PolicyStatement({
+      actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem'],
+      resources: [...tables],
+      conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': [...partitions] } },
+    }),
+  );
+  key.grantEncryptDecrypt(erasure);
+  pseudonym.grantRead(erasure);
+  const { queue, dlq } = workerQueue(scope, 'DataErasure', `${prefix}-data-erasure`, ERASURE_TIMEOUT, ERASURE_DELAY);
+  erasure.addEventSource(new SqsEventSource(queue, { batchSize: 1, maxConcurrency: 2, reportBatchItemFailures: true }));
+  subscribeTo(scope, 'DataErasureRule', { ruleName: `${prefix}-data-erasure`, bus, source: eventSource(FAMILY_SERVICE), slug: 'family', types: ['FamilyDeleted'], queue });
+  dlqAlarm(scope, alarms, 'DataErasureDlqAlarm', dlq, `${service}-data-erasure`);
+};
+
 /** Functions behind the routes of a service, for another API that serves the same routes. */
 export interface ServiceSides {
   readonly slug: string;
@@ -196,6 +242,19 @@ export const subscribe = (
     ruleName: props.ruleName,
     eventBus: props.bus,
     eventPattern: { source: [props.source], detailType: [`mfp.${props.slug}.`, ...(props.early ?? [])].map((prefix) => ({ prefix })) as unknown as string[] },
+    targets: [new targets.SqsQueue(props.queue)],
+  });
+
+/** The same, for a consumer of only some of the events of `source`. */
+export const subscribeTo = (
+  scope: Stack,
+  id: string,
+  props: { ruleName: string; bus: events.IEventBus; source: string; slug: string; types: readonly string[]; queue: sqs.IQueue },
+): events.Rule =>
+  new events.Rule(scope, id, {
+    ruleName: props.ruleName,
+    eventBus: props.bus,
+    eventPattern: { source: [props.source], detailType: props.types.map((type) => ({ prefix: `mfp.${props.slug}.${type}.` })) as unknown as string[] },
     targets: [new targets.SqsQueue(props.queue)],
   });
 

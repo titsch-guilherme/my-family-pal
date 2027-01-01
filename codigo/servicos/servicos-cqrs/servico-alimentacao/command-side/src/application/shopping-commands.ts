@@ -70,7 +70,7 @@ export function shoppingList(deps: RecipeDeps) {
 
   /** A menu from before the list has no ingredients in its meals: the family's current recipes give them. */
   const withIngredients = async (menu: WeeklyMenu): Promise<WeeklyMenu> => {
-    const missing = (m: MenuMeal) => !m.recipe.food && !m.recipe.ingredientsPerServing;
+    const missing = (m: MenuMeal) => !m.items && !m.recipe.food && !m.recipe.ingredientsPerServing;
     const ids = [...new Set(menu.meals.filter(missing).map((m) => m.recipe.recipeId))];
     if (ids.length === 0) return menu;
     const [foods, found] = await Promise.all([familyFoods(deps, menu.familyId), Promise.all(ids.map((id) => deps.store.get<Recipe>(menu.familyId, 'recipe', id)))]);

@@ -80,7 +80,8 @@ export interface RewardForm {
 
 export type RewardField = 'title' | 'cost' | 'members';
 
-const costOf = (text: string): number => (/^\d+$/.test(text.trim()) ? Number(text) : 0);
+/** Also with the separator of thousands, as the message of the field writes it. */
+const costOf = (text: string): number => (/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(text.trim()) ? Number(text.replace(/[.,]/g, '')) : 0);
 
 export const rewardForm = (family: ReadonlyArray<string>, reward?: Reward): RewardForm => ({
   title: reward?.title ?? '',

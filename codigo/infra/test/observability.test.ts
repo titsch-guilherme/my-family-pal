@@ -126,6 +126,18 @@ describe('observability stack', () => {
     observability('prod').template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-prod-high-lambda-errors', Threshold: 0 });
   });
 
+  it('where a DLQ has no alarm, one alarm counts the messages every consumer gives back to its queue (ADR-0073, item 6)', () => {
+    observability('dev').template.hasResourceProperties('AWS::CloudWatch::Alarm', {
+      AlarmName: 'mfp-dev-high-consumer-failures',
+      Namespace: 'MyFamilyPal',
+      MetricName: 'EventFailed',
+      Dimensions: [{ Name: 'env', Value: 'dev' }, { Name: 'service', Value: 'all' }],
+      Period: 3600,
+      Threshold: 4,
+    });
+    observability('prod').template.resourcePropertiesCountIs('AWS::CloudWatch::Alarm', { MetricName: 'EventFailed' }, 0);
+  });
+
   it('stays within a small alarm budget: no alarm with metric math or anomaly bands in the environment stacks (ADR-0073)', () => {
     const alarms = Object.values(observability('prod').template.findResources('AWS::CloudWatch::Alarm'));
     expect(alarms).toHaveLength(4);
@@ -145,7 +157,7 @@ describe('monitoring stack', () => {
     template.resourceCountIs('AWS::CloudWatch::Alarm', 2);
     // Every CQRS service on the dashboards, not only identity (TRV-018).
     const dashboards = JSON.stringify(template.findResources('AWS::CloudWatch::Dashboard'));
-    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-tarefas-e-calendario', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
+    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-tarefas-e-calendario', 'servico-notificacoes', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
     // CloudWatch refuses a dashboard whose widgets have a fractional place or width, and only at deploy time.
     const places = [...dashboards.matchAll(/\\"(?:x|y|width|height)\\":([\d.]+)/g)].map((m) => Number(m[1]));
     expect(places.length).toBeGreaterThan(0);

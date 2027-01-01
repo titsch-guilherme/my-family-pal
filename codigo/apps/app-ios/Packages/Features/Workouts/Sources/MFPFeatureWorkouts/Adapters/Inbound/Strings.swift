@@ -422,6 +422,9 @@ enum T {
     static var summaryNotePlaceholder: String { pick("Ex.: dormi mal, ombro incomodou", "E.g., slept badly, shoulder felt off") }
     static var summaryUpdateWorkout: String { pick("Atualizar o treino com essas mudanças", "Update the workout with these changes") }
     static func summaryUpdateWorkoutHelp(_ original: String, _ replacement: String, _ workout: String) -> String { pick("\(original) vira \(replacement) em “\(workout)”", "\(original) becomes \(replacement) in “\(workout)”") }
+    static func summaryChangeAdded(_ exercise: String, _ workout: String) -> String { pick("\(exercise) entra em “\(workout)”", "\(exercise) is added to “\(workout)”") }
+    static func summaryChangeSupersetUndone(_ exercises: String) -> String { pick("Superset desfeito · \(exercises)", "Superset undone · \(exercises)") }
+    static var summaryChangeOrder: String { pick("Nova ordem dos exercícios", "New exercise order") }
     static var summaryUseTodayWeights: String { pick("Usar as cargas de hoje como alvo", "Use today's weights as targets") }
     static var summarySaveOrDiscard: String { pick("Salvar ou descartar", "Save or discard") }
     static var summaryDiscardWorkout: String { pick("Descartar treino", "Discard workout") }

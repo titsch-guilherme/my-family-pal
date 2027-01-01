@@ -35,6 +35,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar folga"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar folga"
 - tapOn: "Adicionar folga"
 - runFlow:
     file: ../../subflows/plano-reler-ate-ver.yaml
@@ -43,6 +49,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
 - extendedWaitUntil:
     visible: "Entra no fim do plano de treino, como Dia 3\\."

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-SAU-TREINO-003 Criar treino
@@ -17,47 +17,47 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-TREINO-003` | `83b870e3d85c32d0` | E12 |
-| Cenário | `Treino válido` | `06bf199185f64b8a` | E2 |
-| Cenário | `Exercício por duração` | `046b04b6f076ffb7` | E2 |
-| Cenário | `Treino sem exercícios` | `ddccb995137a7e29` | E2 |
-| Cenário | `Dependente com conta vinculada` | `38643ce06bf2b962` | E2 |
-| Cenário | `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` | `c5ae89b6da3a0535` | E12 |
-| Cenário | `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` | `7ecf58e137e84c2a` | E12 |
-| Cenário | `Dia da semana no plano semanal` | `66a361e2b19b3332` | E12 |
-| Cenário | `Treino livre` | `5a5fbeb43b3427f8` | E12 |
-| Cenário | `Sem plano de treino ativo` | `e9ab544e139eddca` | E12 |
-| RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` | E2 |
-| RN | `RN-SAU-TREINO-003` | `46570656b9876072` | E17 |
-| RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` | E2 |
-| RN | `RN-SAU-TREINO-017` | `dd109eaf1382e1d0` | E12 |
-| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `719619f9667366e0` | E17 |
-| Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E2 |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `055145cdb1055049` | E23 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E23 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E11 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `45548f5420e11dbb` | E12 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E11 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E11 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E11 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E17 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-TREINO-003` | `83b870e3d85c32d0` | E12 | — |
+| Cenário | `Treino válido` | `06bf199185f64b8a` | E2 | — |
+| Cenário | `Exercício por duração` | `046b04b6f076ffb7` | E2 | — |
+| Cenário | `Treino sem exercícios` | `ddccb995137a7e29` | E2 | — |
+| Cenário | `Dependente com conta vinculada` | `38643ce06bf2b962` | E2 | — |
+| Cenário | `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` | `c5ae89b6da3a0535` | E12 | — |
+| Cenário | `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` | `7ecf58e137e84c2a` | E12 | — |
+| Cenário | `Dia da semana no plano semanal` | `66a361e2b19b3332` | E12 | — |
+| Cenário | `Treino livre` | `5a5fbeb43b3427f8` | E12 | — |
+| Cenário | `Sem plano de treino ativo` | `e9ab544e139eddca` | E12 | — |
+| RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` | E2 | — |
+| RN | `RN-SAU-TREINO-003` | `46570656b9876072` | E17 | — |
+| RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` | E2 | — |
+| RN | `RN-SAU-TREINO-017` | `dd109eaf1382e1d0` | E12 | — |
+| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `719619f9667366e0` | E17 | — |
+| Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E2 | — |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `bea0fa993b7317ba` | E26 | and, web |
+| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E23 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E11 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E12 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E11 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E11 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E11 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E17 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -77,14 +77,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E23 | passou |
 | C04 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` | CI ci-app-android (JVM) | E22 | passou |
 | C04 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-003.test.tsx` | Local (Vitest) | E23 | passou |
-| C01 Treino válido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E21 | passou |
-| C01 Treino válido | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E21 | passou |
-| C02 Exercício por duração | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E21 | passou |
-| C02 Exercício por duração | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E21 | passou |
-| C03 Treino sem exercícios | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E21 | passou |
-| C03 Treino sem exercícios | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E21 | passou |
-| C04 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E21 | passou |
-| C04 Dependente com conta vinculada | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C01 Treino válido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C01 Treino válido | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
+| C02 Exercício por duração | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C02 Exercício por duração | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
+| C03 Treino sem exercícios | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C03 Treino sem exercícios | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
+| C04 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003Tests.swift` | Local (swift test, macOS) | E26 | passou |
+| C04 Dependente com conta vinculada | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino003ScreenTests.swift` | Local (swift test, macOS) | E26 | passou |
 | C01 Treino válido | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | CI ci-app-android (JVM) | E22 | passou |
 | C02 Exercício por duração | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | CI ci-app-android (JVM) | E22 | passou |
 | C03 Treino sem exercícios | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | CI ci-app-android (JVM) | E22 | passou |
@@ -94,26 +94,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/NewWorkoutScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
 | C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-003.test.tsx` | Local (Vitest) | E23 | passou |
 | C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E23 | passou |
-| C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E26 | passou |
 | C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E23 | passou |
 | C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/NewWorkoutScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
 | C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-003.test.tsx` | Local (Vitest) | E23 | passou |
-| C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E26 | passou |
 | C07 Dia da semana no plano semanal | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E23 | passou |
 | C07 Dia da semana no plano semanal | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/NewWorkoutScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
 | C07 Dia da semana no plano semanal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-003.test.tsx` | Local (Vitest) | E23 | passou |
 | C07 Dia da semana no plano semanal | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E23 | passou |
-| C07 Dia da semana no plano semanal | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C07 Dia da semana no plano semanal | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E26 | passou |
 | C08 Treino livre | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E23 | passou |
 | C08 Treino livre | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/NewWorkoutScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
 | C08 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-003.test.tsx` | Local (Vitest) | E23 | passou |
-| C08 Treino livre | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C08 Treino livre | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E26 | passou |
 | C09 Sem plano de treino ativo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E23 | passou |
 | C09 Sem plano de treino ativo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/NewWorkoutScreenTest.kt` | Local (JVM, Gradle) | E22 | passou |
 | C09 Sem plano de treino ativo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-003.test.tsx` | Local (Vitest) | E23 | passou |
 | C09 Sem plano de treino ativo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E23 | passou |
-| C09 Sem plano de treino ativo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E21 | passou |
-| C08 Treino livre | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/67-registro-rapido-e-treino-livre-ios.yaml` | dev (simulador de iPhone) | E24 | passou |
+| C09 Sem plano de treino ativo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/NewWorkoutTests.swift` | Local (swift test, macOS) | E26 | passou |
+| C08 Treino livre | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/03-saude-e-exercicios/67-registro-rapido-e-treino-livre-ios.yaml` | dev (simulador de iPhone) | E27 | passou |
 
 ## 2. Execuções
 
@@ -146,6 +146,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-28 | `56fcabdd43` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#957; web e serviço depois da r41 (DIV-2117, DIV-2187): workouts 505, goals 176, ui-web 135, command-side 329, query-side 184 |
 | E24 | 2026-12-28 | `4d1bc8f8dd` | dev (Maestro, simulador de iPhone) | passou | [PR 987](https://github.com/titsch-guilherme/my-family-pal/pull/987): jornada 03/67; app Dev do lote `83621a4a` (DEC-2435), com o código de Saúde da `main` mais a ligação com o Início |
 | E25 | 2026-12-30 | `9242a4904c` | Local (Vitest) | passou | [PR 1037](https://github.com/titsch-guilherme/my-family-pal/pull/1037); api-agente: 741 testes, sem falha |
+| E26 | 2026-12-31 | `c338705602` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); r42 do 03 no iPhone |
+| E27 | 2026-12-31 | `a74b959c1a` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); jornada 03/67 contra dev |
 
 ## 3. RNF verificados junto
 
@@ -180,6 +182,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V20 | 2026-12-27 | só ios: Tela `saude-e-exercicios/BibliotecaExercicios` 74642d7f→055145cd; Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E21 |
 | V21 | 2026-12-27 | só and: Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E22 |
 | V22 | 2026-12-27 | só sau, web: Tela `saude-e-exercicios/BibliotecaExercicios` falta em web; Tela `saude-e-exercicios/TreinosPlano` falta em web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E23 |
+| V23 | 2026-12-31 | só ios: Tela `saude-e-exercicios/BibliotecaExercicios` 055145cd→bea0fa99 | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E26 |
 
 ## 5. Critérios retirados
 

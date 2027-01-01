@@ -76,7 +76,7 @@ class SessionRulesUnitTest {
         assertNull(afterCurl.rest, "no rest between the two")
         assertEquals(triceps, afterCurl.current)
         assertNotNull(SessionRules.log(afterCurl, triceps, 0, now).rest, "the rest comes after the triceps")
-        assertEquals(1, SessionChanges.of(linked).supersets.size, "the workout can take it")
+        assertEquals(1, SessionChanges.of(SessionRules.linkSuperset(session, 1, now)).supersets.size, "the workout can take it")
     }
 
     @Test

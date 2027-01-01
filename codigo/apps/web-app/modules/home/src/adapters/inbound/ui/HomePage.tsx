@@ -62,6 +62,7 @@ function shortcutLabel(s: ShortcutOption): string {
     assistant: t.nav.assistant,
     family: t.nav.family,
     tasks: t.tasks.title,
+    calendar: t.calendar.title,
   };
   return destinations[s.destination] ?? s.destination;
 }

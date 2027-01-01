@@ -1,6 +1,7 @@
 // Occurrences of a task (ADR-0087): pure functions of the series, the marks, the day shown and the client's today. No
 // process writes "pending", "not done" or "blank"; they come out of here on every read, so two devices in different
 // zones may see different days at the same moment, each one right (RN-TAR-CHORE-009).
+import { hasLeft } from '@mfp/service-kit/family-members';
 import { addDays, daysBetween, shiftTime } from './dates.ts';
 import { occurrenceKey, OPEN, parseKey, slotOf } from './keys.ts';
 import { DAY_PARTS, type ChainLink, type DayPart, type FamilyDirectory, type OneTimeChange, type TaskMark, type TaskSeries } from './model.ts';
@@ -47,7 +48,7 @@ const turnAt = (series: TaskSeries, directory: FamilyDirectory, index: number, c
   let start = 0;
   let offset = 0;
   const left = directory.members
-    .filter((m) => m.status === 'removed' && order.includes(m.memberId))
+    .filter((m) => hasLeft(m) && order.includes(m.memberId))
     .map((m) => ({ memberId: m.memberId, on: m.removedOn ?? m.updatedAt.slice(0, 10) }))
     .sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : 0));
   for (const { memberId, on } of left) {

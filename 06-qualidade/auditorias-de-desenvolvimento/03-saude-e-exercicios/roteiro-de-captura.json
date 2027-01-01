@@ -34,6 +34,23 @@
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"lista\" do protótipo: Escolher exercícios para o treino"
     },
     {
+      "id": "biblioteca-exercicios-busca-deitada",
+      "tela": "BibliotecaExercicios",
+      "estado": "buscaDeitada",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C08"
+      ],
+      "descricao": "Celular deitado: buscar com o teclado aberto",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"buscaDeitada\" do protótipo: celular deitado (800 x 360), \"remada\" na busca e o teclado aberto (SAU-P-48)"
+    },
+    {
       "id": "biblioteca-exercicios-ingles",
       "tela": "BibliotecaExercicios",
       "estado": "ingles",
@@ -1634,6 +1651,23 @@
       "como_chegar": "Saúde → ExecucaoTreino, estado \"descansoAjustado\" do protótipo: Guardar o novo descanso"
     },
     {
+      "id": "execucao-treino-deitado",
+      "tela": "ExecucaoTreino",
+      "estado": "deitado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C13"
+      ],
+      "descricao": "Celular deitado, com o descanso correndo: a série atual à vista",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"deitado\" do protótipo: celular deitado (800 x 360), 3 s depois de registrar a série 1 (SAU-P-47)"
+    },
+    {
       "id": "execucao-treino-sugestao-carga",
       "tela": "ExecucaoTreino",
       "estado": "sugestaoCarga",
@@ -1966,7 +2000,9 @@
       ],
       "descricao": "Várias mudanças: uma linha para cada",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "workouts/session/summary?state=variasMudancas",
@@ -2454,7 +2490,9 @@
       ],
       "descricao": "Objetivo arquivado: aviso",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "goals?state=arquivado",

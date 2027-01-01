@@ -13,6 +13,7 @@ import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import { TasksDependenciesProvider } from '../src/di/tasks-dependencies.tsx';
 import type { BoardDay, DayPart, Occurrence } from '../src/domain/board.ts';
 import { NO_FILTER } from '../src/domain/filter.ts';
+import type { TaskTimer } from '../src/domain/timer.ts';
 import type { DeviceStore } from '../src/domain/device-store.ts';
 import type { TasksGateway } from '../src/domain/tasks-gateway.ts';
 import tasksModule from '../src/module.tsx';
@@ -58,6 +59,7 @@ export const createMemoryDevice = (): DeviceStore => {
   const hidden = new Map<string, ReadonlyArray<DayPart>>();
   const celebrated = new Map<string, string>();
   let filter = NO_FILTER;
+  let timer: TaskTimer | null = null;
   return {
     hiddenParts: (id) => hidden.get(id) ?? [],
     hideParts: (id, parts) => void hidden.set(id, parts),
@@ -65,6 +67,8 @@ export const createMemoryDevice = (): DeviceStore => {
     setFilter: (next) => void (filter = next),
     celebrated: (id) => celebrated.get(id) ?? null,
     celebrate: (id, date) => void celebrated.set(id, date),
+    timer: () => timer,
+    setTimer: (next) => void (timer = next),
   };
 };
 

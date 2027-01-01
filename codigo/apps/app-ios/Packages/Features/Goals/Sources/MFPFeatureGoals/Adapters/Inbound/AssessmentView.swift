@@ -309,8 +309,9 @@ public struct AssessmentView: View {
 struct FieldsGrid<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @MfpLargeTextOnPhone private var largeText
     var body: some View {
-        if sizeClass == .regular {
+        if sizeClass == .regular, !largeText {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: MfpSpace.s4, alignment: .top), GridItem(.flexible(), alignment: .top)],
                       alignment: .leading, spacing: MfpSpace.s4) { content() }
         } else {

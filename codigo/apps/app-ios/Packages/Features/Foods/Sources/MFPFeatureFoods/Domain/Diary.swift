@@ -331,6 +331,18 @@ public struct DietaryRestrictions: Equatable, Sendable {
     public static let none = DietaryRestrictions(diet: nil, restrictions: [], excludedAllergens: [])
 }
 
+/// What changes in an entry of quick calories, each value on its own (RN-ALI-DIARIO-023): nil stays as it is.
+public struct QuickChanges: Equatable, Sendable {
+    public var kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?
+    /// The new description; empty goes back to "Calorias rápidas".
+    public var name: String?
+    public init(kcal: Double? = nil, proteinG: Double? = nil, carbsG: Double? = nil, fatG: Double? = nil, name: String? = nil) {
+        self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG; self.name = name
+    }
+    public var hasValues: Bool { kcal != nil || proteinG != nil || carbsG != nil || fatG != nil }
+    public var isEmpty: Bool { !hasValues && name == nil }
+}
+
 /// One item of CMD-LogFood.
 public enum LogItem: Equatable, Sendable {
     /// `ingredientAmounts`: only what the member changed in a dish (RN-ALI-DIARIO-022).

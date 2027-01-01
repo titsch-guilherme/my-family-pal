@@ -112,6 +112,10 @@ enum T {
     static var goalsCreate: String { pick("Criar objetivo", "Create goal") }
     static func goalsCreated(_ name: String) -> String { pick("Objetivo criado: \(name).", "Goal created: \(name).") }
     static var goalsUpdated: String { pick("Objetivo atualizado.", "Goal updated.") }
+    static var goalsCompletedNotice: String { pick("Objetivo concluído.", "Goal completed.") }
+    static var goalsArchivedNotice: String { pick("Objetivo arquivado.", "Goal archived.") }
+    static var goalsReactivatedNotice: String { pick("Objetivo reativado.", "Goal reactivated.") }
+    static var goalsDeletedNotice: String { pick("Objetivo excluído.", "Goal deleted.") }
     static var goalsEditTitle: String { pick("Editar objetivo", "Edit goal") }
     static var goalsActionEdit: String { pick("Editar nome, alvo ou prazo", "Edit name, target or deadline") }
     static var goalsComplete: String { pick("Concluir", "Complete") }

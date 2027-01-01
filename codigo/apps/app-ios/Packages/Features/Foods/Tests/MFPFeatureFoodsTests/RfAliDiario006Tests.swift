@@ -118,9 +118,35 @@ import Testing
         func ask(_ foods: [String]) async throws -> RestrictionWarning? {
             try await m.useCases.restrictionWarning(ctx, member: "guilherme", memberName: "Guilherme", items: [ItemToLog(kind: .recipe, id: "gone", name: "Vitamina", menuCopy: foods)])
         }
-        #expect(try await ask([yogurt.foodId])?.conflicts.map(\.name) == ["Vitamina"])
-        // Without the ingredients nobody knows what it has: it is not logged.
-        await #expect(throws: FoodsError.self) { try await ask([]) }
+        #expect(try await ask([yogurt.foodId])?.conflicts.map(\.gone) == [false])
+        // An ingredient that is gone too: what is left still warns, and the rest is said to be unchecked.
+        let partly = try #require(try await ask([yogurt.foodId, "gone-too"])?.conflicts.first)
+        #expect(partly.gone && partly.allergens == ["milk"] && partly.reasons.count == 2)
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C08 Prato que saiu do catálogo - avisa que não conferiu e deixa registrar, com os valores do cardápio")
+    func rfAliDiario006C08() async throws {
+        T.portuguese = true
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let plan = try #require(m.d.plannedMeals.first { $0.meal == .dinner })
+        let copy = (plan.ingredients ?? []).map(\.foodId)
+        await w.gateway.update { s in
+            s.recipes.removeAll { $0.recipeId == plan.recipeId }
+            s.family.removeAll { copy.contains($0.foodId) }
+            s.base.removeAll { copy.contains($0.foodId) }
+            s.extra.removeAll { copy.contains($0.foodId) }
+        }
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [plan])
+        let before = await w.state().entries.count
+        #expect(await log.askToLogAll() == false)
+        let c = try #require(log.warning?.conflicts.first)
+        #expect(c.gone && c.title == "Não foi possível conferir as restrições de Guilherme")
+        #expect(c.question == "\(plan.recipeName) não está mais no catálogo. O aviso não impede: registrar mesmo assim?")
+        #expect(await w.state().entries.count == before)
+        log.cancelLog()
+        #expect(await log.logAll())
+        #expect(m.d.entries.contains { $0.meal == .dinner && $0.name == plan.recipeName })
     }
 
     @Test("[RF-ALI-DIARIO-006] C07 a leitura que falha não registra e a folha diz") func unreadPlanned() async throws {
@@ -255,6 +281,8 @@ import Testing
         // 12,000 mL is above what the service takes, also when it is written in fl oz.
         let water = pick(plan.kcal / 12_000)
         #expect(water.invalid(water.lines[0]))
+        #expect(await water.askToLogAll() == false)
+        #expect(water.error(water.lines[0]) == T.addFoodQuantityTooLarge)
         UnitsInUse.$override.withValue(.imperial) {
             let ounces = pick(plan.kcal / 12_000)
             #expect(DiaryFmt.parseQuantity(ounces.lines[0].quantity).map { $0 < 500 } == true)

@@ -60,7 +60,7 @@ if (import.meta.main) {
     if (!worker) throw new Error(`${service} has no worker ${consumer}`);
     const handler = await load(path.join(servicePath(service, 'command'), worker.entry));
     const onSchedule = handler as unknown as (event: object) => Promise<unknown>;
-    setInterval(() => void onSchedule({}).catch((error: unknown) => console.error(error)), worker.everySeconds * 1000);
+    if (worker.everySeconds) setInterval(() => void onSchedule({}).catch((error: unknown) => console.error(error)), worker.everySeconds * 1000);
     await runProjector(worker.consumer, handler);
   } else {
     await runProjector(service, await load(path.join(servicePath(service, 'query'), 'src/main/projector-lambda.ts')));

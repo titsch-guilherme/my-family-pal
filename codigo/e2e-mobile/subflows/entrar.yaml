@@ -13,6 +13,13 @@ name: entrar (adaptadores simulados)
 - extendedWaitUntil:
     visible: "Continuar com Google"
     timeout: 20000
+# iPhone: at launch the button is already in the tree while the screen still settles, and the tap lands where it was
+# (2026-12-31, right after a build: aimed at y 523, the button stopped near 776).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
 - tapOn: "Continuar com Google"
 - extendedWaitUntil:
     notVisible: "Continuar com Google"

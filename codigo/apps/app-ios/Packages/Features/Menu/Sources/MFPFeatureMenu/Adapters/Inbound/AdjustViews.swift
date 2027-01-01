@@ -52,9 +52,9 @@ struct DayImpactTexts: Equatable {
             self.kcal = nil
         }
         let rows: [(MfpMacroBar.Kind, String, String, Double, Double?, (String) -> String)] = [
-            (.protein, "P", T.nutritionProtein, now.proteinG, targets?.proteinG, T.menuProteinCoverage),
-            (.carbs, "C", T.nutritionCarbs, now.carbsG, targets?.carbsG, T.menuCarbsCoverage),
-            (.fat, "G", T.nutritionFat, now.fatG, targets?.fatG, T.menuFatCoverage),
+            (.protein, String(T.nutritionProtein.prefix(1)), T.nutritionProtein, now.proteinG, targets?.proteinG, T.menuProteinCoverage),
+            (.carbs, String(T.nutritionCarbs.prefix(1)), T.nutritionCarbs, now.carbsG, targets?.carbsG, T.menuCarbsCoverage),
+            (.fat, String(T.nutritionFat.prefix(1)), T.nutritionFat, now.fatG, targets?.fatG, T.menuFatCoverage),
         ]
         macros = rows.compactMap { kind, short, name, value, target, coverage in
             guard let target, target > 0 else { return nil }

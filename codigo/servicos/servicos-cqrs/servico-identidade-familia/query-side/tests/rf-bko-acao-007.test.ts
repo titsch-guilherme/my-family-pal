@@ -23,7 +23,7 @@ const setup = async () => {
   const get = createAdminDataExport(exports, clock);
   const { exportId } = done.body.result as { exportId: string };
   const others = async () => {
-    for (const service of ['nutrition', 'health', 'planner', 'agent'] as const) await exports.put(exportId, service, null);
+    for (const service of ['nutrition', 'health', 'planner', 'notifications', 'agent'] as const) await exports.put(exportId, service, null);
   };
   const after = (ms: number) => void (clock.current = new Date(clock.now().getTime() + ms));
   return { exportId, others, after, startedAt: clock.now(), read: (operatorId = 'rafa') => get({ exportId }, as(operatorId)), record: () => createAdminRecords(h.views, clock, {}).getUser({ userId }) };
@@ -38,7 +38,7 @@ describe('[RF-BKO-ACAO-007] the file with the data of an account', () => {
   it('[RF-BKO-ACAO-007] C01 is ready when every service has written its part, for 7 days', async () => {
     const { read, others, after, startedAt } = await setup();
     const waiting = await read();
-    expect(waiting).toMatchObject({ status: 'preparing', download: null, parts: [{ service: 'family', status: 'ready' }, { status: 'pending' }, { status: 'pending' }, { status: 'pending' }, { status: 'pending' }] });
+    expect(waiting).toMatchObject({ status: 'preparing', download: null, parts: [{ service: 'family', status: 'ready' }, { status: 'pending' }, { status: 'pending' }, { status: 'pending' }, { status: 'pending' }, { status: 'pending' }] });
     expectContract(AdminGetUserDataExport, waiting);
     await others();
     const ready = await read();
@@ -59,7 +59,7 @@ describe('[RF-BKO-ACAO-007] the file with the data of an account', () => {
   it('[RF-BKO-ACAO-007] C01 says so when a part does not come, and still takes it later', async () => {
     const { read, others, after } = await setup();
     after(31 * MINUTE);
-    expect(await read()).toMatchObject({ status: 'failed', parts: [{ status: 'ready' }, { status: 'failed' }, { status: 'failed' }, { status: 'failed' }, { status: 'failed' }] });
+    expect(await read()).toMatchObject({ status: 'failed', parts: [{ status: 'ready' }, { status: 'failed' }, { status: 'failed' }, { status: 'failed' }, { status: 'failed' }, { status: 'failed' }] });
     await others();
     expect(await read()).toMatchObject({ status: 'ready' });
   });

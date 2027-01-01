@@ -6267,7 +6267,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:menu"
       ]
     },
     "addFood.barcode": {
@@ -6639,6 +6640,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-74)."
@@ -6661,6 +6663,7 @@
       "pt-BR": "O aviso não impede: registrar mesmo assim?",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-71)."
@@ -7600,7 +7603,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:menu"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
@@ -9403,9 +9407,20 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "ios:menu",
+        "web:menu",
+        "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
+    },
+    "menu.restrictionsUnreadAll": {
+      "en-US": "We couldn't read everyone's restrictions.",
+      "pt-BR": "Não foi possível ler as restrições de todos.",
+      "destinos": [
+        "ios:menu",
+        "web:foods"
+      ],
+      "nota": "Rodada r38 do módulo 02, aprovada em 2026-12-31 (ALI-P-78)."
     },
     "menu.restrictionsUnreadMany": {
       "en-US": "We couldn't read the restrictions of {members}.",
@@ -9415,7 +9430,9 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "ios:menu",
+        "web:menu",
+        "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
     },
@@ -9713,8 +9730,7 @@
       "pt-BR": "Trocar a receita",
       "destinos": [
         "android:menu",
-        "ios:menu",
-        "web:menu"
+        "ios:menu"
       ]
     },
     "menu.repeatOtherDays": {
@@ -10679,6 +10695,19 @@
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
+    "addFood.macrosAbove": {
+      "en-US": "From the macros, it would be about {n} kcal. Your number counts.",
+      "pt-BR": "Pelos macros, seriam cerca de {n} kcal. Vale o que você informou.",
+      "parametros": [
+        "n"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
+    },
     "addFood.quantityInvalid": {
       "en-US": "Enter a quantity greater than 0.",
       "pt-BR": "Informe uma quantidade maior que 0.",
@@ -10698,6 +10727,8 @@
       "destinos": [
         "android:foods",
         "android:recipes",
+        "ios:foods",
+        "ios:recipes",
         "web:foods",
         "web:recipes"
       ],
@@ -10711,6 +10742,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
@@ -10723,6 +10755,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
@@ -15478,7 +15511,8 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "web:tasks"
+        "web:tasks",
+        "web:foods"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -16057,8 +16091,7 @@
       "pt-BR": "Escolher a receita",
       "destinos": [
         "android:menu",
-        "ios:menu",
-        "web:menu"
+        "ios:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -16067,8 +16100,7 @@
       "pt-BR": "Buscar receita",
       "destinos": [
         "android:menu",
-        "ios:menu",
-        "web:menu"
+        "ios:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -16081,8 +16113,7 @@
       ],
       "destinos": [
         "android:menu",
-        "ios:menu",
-        "web:menu"
+        "ios:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -16096,7 +16127,7 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:foods"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -16106,7 +16137,7 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:foods"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -16986,7 +17017,6 @@
       "pt-BR": "Ver todas",
       "destinos": [
         "android:menu",
-        "web:menu",
         "ios:menu"
       ]
     },
@@ -17070,7 +17100,6 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu",
         "ios:menu"
       ]
     },
@@ -22239,7 +22268,9 @@
         "workout"
       ],
       "destinos": [
-        "web:workouts"
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.changeSupersetUndone": {
@@ -22249,14 +22280,18 @@
         "exercises"
       ],
       "destinos": [
-        "web:workouts"
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.changeOrder": {
       "en-US": "New exercise order",
       "pt-BR": "Nova ordem dos exercícios",
       "destinos": [
-        "web:workouts"
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.useTodayWeights": {
@@ -23162,28 +23197,36 @@
       "en-US": "Goal completed.",
       "pt-BR": "Objetivo concluído.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.archivedNotice": {
       "en-US": "Goal archived.",
       "pt-BR": "Objetivo arquivado.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.reactivatedNotice": {
       "en-US": "Goal reactivated.",
       "pt-BR": "Objetivo reativado.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.deletedNotice": {
       "en-US": "Goal deleted.",
       "pt-BR": "Objetivo excluído.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.editTitle": {
@@ -38090,6 +38133,13 @@
         "web:tasks"
       ]
     },
+    "rewards.membersChanged": {
+      "en-US": "The members of this reward changed. Check it before you go on.",
+      "pt-BR": "Os membros desta recompensa mudaram. Confira antes de continuar.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.answered": {
       "en-US": "This request has already been answered.",
       "pt-BR": "Este pedido já teve resposta.",
@@ -39831,6 +39881,14 @@
         "web:tasks"
       ]
     },
+    "reminders.privacy": {
+      "en-US": "Privacy",
+      "pt-BR": "Privacidade",
+      "destinos": [
+        "web:calendar",
+        "web:tasks"
+      ]
+    },
     "reminders.hideDetails": {
       "en-US": "Hide details in reminders",
       "pt-BR": "Esconder detalhes nos lembretes",
@@ -39923,6 +39981,212 @@
       "destinos": [
         "web:calendar",
         "web:tasks"
+      ]
+    },
+    "addFood.menuOverline": {
+      "en-US": "Menu · {day}",
+      "pt-BR": "Cardápio · {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.addTo": {
+      "en-US": "Add to {meal}",
+      "pt-BR": "Adicionar ao {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.addCount": {
+      "en-US": "Add {count} items",
+      "pt-BR": "Adicionar {count} itens",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.addCountOne": {
+      "en-US": "Add 1 item",
+      "pt-BR": "Adicionar 1 item",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.startingSummary": {
+      "en-US": "Selected: {count} items · {kcal} kcal. The app works out each person's amount from these.",
+      "pt-BR": "Escolhidos: {count} itens · {kcal} kcal. O app calcula a quantidade de cada pessoa a partir destas.",
+      "parametros": [
+        "count",
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.startingSummaryOne": {
+      "en-US": "Selected: 1 item · {kcal} kcal. The app works out each person's amount from this one.",
+      "pt-BR": "Escolhido: 1 item · {kcal} kcal. O app calcula a quantidade de cada pessoa a partir desta.",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.startingPortion": {
+      "en-US": "This is the starting portion. The app works out how much fits each person's target.",
+      "pt-BR": "Esta é a porção de partida. O app calcula quanto cabe na meta de cada pessoa.",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.useListConfirm": {
+      "en-US": "The warning doesn't stop you: use the {total} items for {meal} anyway?",
+      "pt-BR": "O aviso não impede: usar os {total} itens no {meal} mesmo assim?",
+      "parametros": [
+        "total",
+        "meal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "addFood.useConfirm": {
+      "en-US": "The warning doesn't stop you: use it for {meal} anyway?",
+      "pt-BR": "O aviso não impede: usar no {meal} mesmo assim?",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "menu.mealFull": {
+      "en-US": "A meal can have up to 10 items.",
+      "pt-BR": "Uma refeição tem no máximo 10 itens.",
+      "destinos": [
+        "web:foods",
+        "web:menu"
+      ]
+    },
+    "menu.addItem": {
+      "en-US": "Add item",
+      "pt-BR": "Adicionar item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.addItemTo": {
+      "en-US": "Add item to {meal}",
+      "pt-BR": "Adicionar item ao {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.removeItem": {
+      "en-US": "Remove",
+      "pt-BR": "Tirar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.removeItemNamed": {
+      "en-US": "Remove {name}",
+      "pt-BR": "Tirar {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.itemCount": {
+      "en-US": "{count} items",
+      "pt-BR": "{count} itens",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.plateMore": {
+      "en-US": "{first}, {second} and {count} more",
+      "pt-BR": "{first}, {second} e mais {count}",
+      "parametros": [
+        "first",
+        "second",
+        "count"
+      ],
+      "destinos": [
+        "web:foods",
+        "web:menu"
+      ]
+    },
+    "menu.platePortion": {
+      "en-US": "Plate portion",
+      "pt-BR": "Porção do prato",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.platePortionHint": {
+      "en-US": "Changes all items together. 1 serving is what was picked in the search.",
+      "pt-BR": "Muda todos os itens juntos. 1 porção é o que foi escolhido na busca.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.inPortion": {
+      "en-US": "In one serving: {amount}",
+      "pt-BR": "Na porção: {amount}",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.barValueInPortion": {
+      "en-US": "{amount}, in one serving: {reference}",
+      "pt-BR": "{amount}, na porção: {reference}",
+      "parametros": [
+        "amount",
+        "reference"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.pickedPortion": {
+      "en-US": "Picked: {amount}",
+      "pt-BR": "Escolhido: {amount}",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.toPrepareTotal": {
+      "en-US": "Prepare {amount} in total",
+      "pt-BR": "Preparar {amount} no total",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
       ]
     }
   }

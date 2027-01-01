@@ -123,13 +123,13 @@ private data class WidgetLook(
 private val LocalWidgetLook = compositionLocalOf { WidgetLook() }
 
 /** The first accessibility size of Android's font setting (1.5, 1.8 and 2); the ordinary ones end at 1.3. */
-private const val ACCESSIBILITY_FONT = 1.5f
+internal const val ACCESSIBILITY_FONT = 1.5f
 
 /**
  * With an accessibility font every widget takes the whole row: the circle becomes a card with its ring beside the text,
  * the meals go one below the other and the empty widget has no art (Widget README, DEC-2388). The ordinary font changes nothing.
  */
-private val Density.accessibilityFont: Boolean get() = fontScale >= ACCESSIBILITY_FONT
+internal val Density.accessibilityFont: Boolean get() = fontScale >= ACCESSIBILITY_FONT
 
 @Composable
 private fun widgetSans(size: Float, line: Float, weight: FontWeight = FontWeight.Normal): TextStyle =

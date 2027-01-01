@@ -318,12 +318,35 @@ public struct LogFoodBody: Codable, Equatable, Sendable {
 
 public struct EntryIdsResult: Codable, Equatable, Sendable { public let entryIds: [String]?; public let warnings: [String]? }
 
-public struct UpdateDiaryEntryBody: Codable, Equatable, Sendable {
+/// The values that change in an entry of quick calories; what is absent stays as it is (RN-ALI-DIARIO-023).
+public struct QuickChangesDTO: Encodable, Equatable, Sendable {
+    public let kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?
+    public init(kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?) { self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG }
+}
+
+public struct UpdateDiaryEntryBody: Encodable, Equatable, Sendable {
     public let familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?
     public let ingredientAmounts: [EatenAmountDTO]?
-    public init(familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?, ingredientAmounts: [EatenAmountDTO]? = nil) {
-        self.ingredientAmounts = ingredientAmounts
+    public let quick: QuickChangesDTO?
+    /// Empty erases the description and is sent as null; nil is not sent.
+    public let quickName: String?
+    public init(familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?, ingredientAmounts: [EatenAmountDTO]? = nil,
+                quick: QuickChangesDTO? = nil, quickName: String? = nil) {
+        self.ingredientAmounts = ingredientAmounts; self.quick = quick; self.quickName = quickName
         self.familyId = familyId; self.entryId = entryId; self.meal = meal; self.measureId = measureId; self.quantity = quantity
+    }
+
+    private enum CodingKeys: String, CodingKey { case familyId, entryId, meal, measureId, quantity, ingredientAmounts, quick, quickName }
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(familyId, forKey: .familyId)
+        try c.encode(entryId, forKey: .entryId)
+        try c.encodeIfPresent(meal, forKey: .meal)
+        try c.encodeIfPresent(measureId, forKey: .measureId)
+        try c.encodeIfPresent(quantity, forKey: .quantity)
+        try c.encodeIfPresent(ingredientAmounts, forKey: .ingredientAmounts)
+        try c.encodeIfPresent(quick, forKey: .quick)
+        if let quickName { if quickName.isEmpty { try c.encodeNil(forKey: .quickName) } else { try c.encode(quickName, forKey: .quickName) } }
     }
 }
 

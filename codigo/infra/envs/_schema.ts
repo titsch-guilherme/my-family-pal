@@ -75,6 +75,19 @@ export interface EnvConfig {
     readonly clientId: string;
     readonly clientSecretName: string;
   };
+  /**
+   * Firebase project of the apps, and the federation that lets the delivery of the reminders call FCM with its own AWS
+   * role (ADR-0089). Nothing here is a secret. Left out, the reminders are prepared and nothing is sent.
+   */
+  readonly push?: {
+    readonly projectId: string;
+    readonly projectNumber: string;
+    /** Workload identity pool and its AWS provider, which accepts only the role of the delivery function. */
+    readonly pool: string;
+    readonly provider: string;
+    /** E-mail of the service account, whose only permission is to send messages. */
+    readonly serviceAccount: string;
+  };
   readonly api: {
     readonly corsOrigins: readonly string[];
     /**
@@ -182,7 +195,7 @@ export interface EnvConfig {
 }
 
 /** Remotes of the web-app, the same ids as MODULE_IDS of @mfp/web-navigation. */
-export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks'] as const;
+export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks', 'calendar'] as const;
 export type WebAppModule = (typeof WEB_APP_MODULES)[number];
 
 /** Modules of the web-app this environment publishes and lists in `config.json`. */

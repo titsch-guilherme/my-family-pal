@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-ALIMENTO-004][RF-ALI-ALIMENTO-019][RF-ALI-DIARIO-006] 28 alimento no cardápio"
+name: "[RF-ALI-ALIMENTO-004][RF-ALI-ALIMENTO-019][RF-ALI-DIARIO-003][RF-ALI-DIARIO-006] 28 alimento no cardápio"
 tags:
   - 02-alimentacao
   - and
@@ -16,7 +16,8 @@ onFlowComplete:
 #   RF-ALI-ALIMENTO-004 · C02 Já adicionado
 #   RF-ALI-ALIMENTO-019 · C01 Marcar as refeições de um alimento da família; C02 Marcar um alimento do catálogo base;
 #                         C03 O cardápio usa o alimento nas refeições marcadas
-#   RF-ALI-DIARIO-006 · C05 Trocar um item; C07 Item com restrição
+#   RF-ALI-DIARIO-006 · C05 Trocar um item; C07 Item com restrição; C08 Prato que saiu do catálogo (iPhone)
+#   RF-ALI-DIARIO-003 · C07 Alimento que não combina com a dieta (iPhone)
 
 - runScript:
     file: ../../scripts/pre-voo.js
@@ -556,3 +557,123 @@ onFlowComplete:
     timeout: 20000
 - assertNotVisible: "Adicionar ao catálogo da família"
 - takeScreenshot: ${PLAT}-e2e-02-28-ja-esta-na-familia
+
+# O item planejado que saiu do catálogo: sem o registro do lanche, "Comi o planejado" volta; o app avisa que não conferiu as
+# restrições e deixa registrar com os valores do cardápio (DIARIO-006 C08). No Android o passo entra com o código dele.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - runFlow:
+          file: ../../subflows/ir-para-refeicao-do-diario.yaml
+          env:
+            REFEICAO: "Lanche da tarde"
+      - tapOn:
+          text: "Iogurte, natural, desnatado"
+          below: "Lanche da tarde"
+      - extendedWaitUntil:
+          visible: "Remover"
+          timeout: 15000
+      - tapOn: "Remover"
+      - extendedWaitUntil:
+          visible: "Item removido."
+          timeout: 15000
+      - runFlow:
+          file: ../../subflows/ir-para-secao.yaml
+          env:
+            SECAO: "Alimentos"
+      - runFlow:
+          file: ../../subflows/abrir-alimento.yaml
+          env:
+            ALIMENTO: "Café com leite"
+      - tapOn: "Mais ações"
+      - tapOn: "Excluir"
+      - extendedWaitUntil:
+          visible: "Excluir “Café com leite”\\?"
+          timeout: 10000
+      - tapOn:
+          text: "Excluir"
+          below: "Ele sai da busca da família.*"
+      - extendedWaitUntil:
+          notVisible: "Excluir “Café com leite”\\?"
+          timeout: 20000
+      - runFlow:
+          file: ../../subflows/ir-para-secao.yaml
+          env:
+            SECAO: "Diário"
+      - runFlow:
+          file: ../../subflows/ir-para-refeicao-do-diario.yaml
+          env:
+            REFEICAO: "Lanche da tarde"
+      - tapOn:
+          text: "Comi o planejado"
+          below: "Lanche da tarde"
+      - extendedWaitUntil:
+          visible: "Registrar lanche da tarde"
+          timeout: 15000
+      - tapOn: "Registrar tudo"
+      - extendedWaitUntil:
+          visible: "Não foi possível conferir as restrições de Marina Teste"
+          timeout: 20000
+      - assertVisible: "Café com leite não está mais no catálogo\\. O aviso não impede: registrar mesmo assim\\?"
+      - takeScreenshot: ${PLAT}-e2e-02-28-prato-fora-do-catalogo
+      - tapOn: "Registrar"
+      - extendedWaitUntil:
+          visible: "Lanche da tarde registrado: Café com leite, .*"
+          timeout: 20000
+
+# Vegetariana, sem alergia no alimento: o aviso da dieta termina com a pergunta (DIARIO-003 C07).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Resumo do dia"
+          direction: UP
+      - tapOn: "Mais ações"
+      - tapOn: "Dieta e alergias"
+      - extendedWaitUntil:
+          visible: "Alterar: Dieta"
+          timeout: 20000
+      - tapOn: "Alterar: Dieta"
+      - extendedWaitUntil:
+          visible: "(.*, )?Sem carnes e peixes\\."
+          timeout: 15000
+      - tapOn: "Vegetariana(, .*)?"
+      - tapOn: "Salvar"
+      - extendedWaitUntil:
+          visible: "Alterar: Dieta"
+          timeout: 20000
+      - extendedWaitUntil:
+          visible: "Vegetariana"
+          timeout: 15000
+      - runFlow: ../../subflows/voltar.yaml
+      - runFlow:
+          file: ../../subflows/adicionar-na-refeicao.yaml
+          env:
+            REFEICAO: "Jantar"
+      - tapOn: "Buscar alimento ou receita"
+      - inputText: "peito de frango enrolado"
+      - runFlow: ../../subflows/fechar-teclado.yaml
+      - extendedWaitUntil:
+          visible: "Peito de frango, enrolado, assado no forno"
+          timeout: 20000
+      - tapOn: "Peito de frango, enrolado, assado no forno"
+      - extendedWaitUntil:
+          visible: "Quanto\\?(, .+)?"
+          timeout: 15000
+      - extendedWaitUntil:
+          visible: "Não combina com a dieta vegetariana de Marina Teste"
+          timeout: 15000
+      - tapOn: "Registrar"
+      - extendedWaitUntil:
+          visible: "O aviso não impede: registrar mesmo assim\\?"
+          timeout: 15000
+      - takeScreenshot: ${PLAT}-e2e-02-28-aviso-da-dieta
+      - tapOn:
+          text: "Registrar"
+          below: "O aviso não impede: registrar mesmo assim\\?"
+      - extendedWaitUntil:
+          visible: ".* registrado no jantar\\."
+          timeout: 20000

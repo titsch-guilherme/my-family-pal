@@ -27,10 +27,8 @@ public struct MfpAccordion: View {
             MfpListDivider()
             ForEach(items) { item in
                 DisclosureGroup(isExpanded: binding(item.id)) {
-                    Text(item.answer)
-                        .font(MfpFont.body)
-                        .foregroundStyle(MfpColor.textSecondary)
-                        .mfpLineHeight(1.6, size: 16)
+                    // The lines sit where CSS puts them; the approximate line height moved them by half a point (DIV-2601).
+                    MfpParagraph(item.answer, size: 16, lineHeight: 1.6, color: MfpColor.textSecondary)
                         .frame(maxWidth: 600, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 4)

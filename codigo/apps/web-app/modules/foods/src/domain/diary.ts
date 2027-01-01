@@ -64,7 +64,40 @@ export interface PlannedMeal {
   readonly serving?: FoodServing;
   /** What the member has of each ingredient in the menu; absent in a simple food and in the older menus. */
   readonly ingredients?: readonly DishIngredient[];
+  /** The foods and recipes of a meal with several (RN-ALI-CARDAPIO-026): each one in its measure. */
+  readonly items?: readonly PlannedItem[];
 }
+
+export interface PlannedItem {
+  readonly itemId: string;
+  readonly name: string;
+  readonly itemKind: 'recipe' | 'food';
+  readonly serving?: FoodServing;
+  /** What the member has of it, in its measure; servings, of a recipe. */
+  readonly quantity: number;
+  readonly kcal: number;
+  readonly ingredients?: readonly DishIngredient[];
+}
+
+/** A dish or an item to eat, as one line: `portion` of an item is in its own measure. */
+export interface PlannedLine extends PlannedMeal {
+  readonly itemId?: string;
+}
+/** Each thing the member has in the planned meal; an item with nothing for them is left out. */
+export const plannedLines = (plan: PlannedMeal): readonly PlannedLine[] =>
+  plan.items
+    ?.filter((i) => i.quantity > 0)
+    .map(({ itemId, name, itemKind, quantity, kcal, serving, ingredients }) => ({
+      meal: plan.meal,
+      itemKind,
+      itemId,
+      recipeId: itemId,
+      recipeName: name,
+      portion: quantity,
+      kcal,
+      ...(serving ? { serving: { ...serving, quantity: 1, baseAmount: serving.baseAmount / serving.quantity } } : {}),
+      ...(ingredients ? { ingredients } : {}),
+    })) ?? [plan];
 
 /** What one serving of a food of the menu is: its default measure ("1 xícara", "100 g"). */
 export interface FoodServing {
@@ -111,6 +144,8 @@ export interface RecipeHit {
   readonly allergens?: readonly string[];
   /** Diets an ingredient does not fit; only when it is opened (QRY-GetRecipe). */
   readonly notForDiets?: readonly string[];
+  /** The meals it is for; only when it is opened (QRY-GetRecipe). */
+  readonly meals?: readonly Meal[];
   /** Of the whole recipe; only when it is opened (QRY-GetRecipe). */
   readonly ingredients?: readonly (FoodIngredient & { readonly flexible?: boolean })[];
 }
@@ -232,6 +267,17 @@ export interface LogItem {
   readonly quick?: Macros;
   /** The ingredients changed or taken out, in g or mL of the whole portion; the others follow the recipe (RN-ALI-DIARIO-022). */
   readonly ingredientAmounts?: readonly IngredientAmount[];
+}
+
+/** UpdateDiaryEntry: only what changes. `quick` and `quickName` are of quick calories alone (RN-ALI-DIARIO-023). */
+export interface DiaryChanges {
+  readonly meal?: Meal;
+  readonly measureId?: string;
+  readonly quantity?: number;
+  readonly ingredientAmounts?: readonly IngredientAmount[];
+  readonly quick?: Partial<Macros>;
+  /** Null goes back to the default description. */
+  readonly quickName?: string | null;
 }
 
 /** SetMemberMacroTargets `targets`: grams are stored; percent is only the editing mode (RN-ALI-MACRO-011). */

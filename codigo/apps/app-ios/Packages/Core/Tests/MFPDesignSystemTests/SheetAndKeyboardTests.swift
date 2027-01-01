@@ -148,6 +148,15 @@ import Testing
         #expect(room.panel == .hidden && room.actionScrolls && room.topScrolls)
     }
 
+    @Test("[RF-SAU-EXECUCAO-004] C13 Celular deitado: a faixa do descanso só rola com a letra em que a série não cabe junto")
+    func lowFooter() {
+        // An iPhone 18 Pro on its side: 381 pt, less the top of the workout, that grows with the text.
+        #expect(MfpLowFooter.fits(space: 305, textScale: 1))
+        // With "Guilherme registra" over the top, and with the largest of the usual text sizes.
+        #expect(MfpLowFooter.fits(space: 270, textScale: 1) && MfpLowFooter.fits(space: 295, textScale: 1.35))
+        #expect(!MfpLowFooter.fits(space: 270, textScale: 2.35))
+    }
+
     @Test("[RF-APP-TELA-001] C05 Fonte grande e tela baixa: a ação rola com o conteúdo quando o campo não cabe")
     func actionScrollsWhenTheFieldDoesNotFit() {
         // Without the keyboard, and on an upright iPhone, the action stays fixed (RN-APP-TELA-002).

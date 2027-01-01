@@ -1,10 +1,12 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -53,6 +55,7 @@ import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.goals.R
@@ -74,6 +77,7 @@ import com.myfamilypal.feature.goals.domain.Metric
 import com.myfamilypal.feature.goals.domain.PerformanceMetric
 import kotlin.math.abs
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import java.text.Normalizer
 import java.util.Locale
 
@@ -86,23 +90,36 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
     val recorded = stringResource(R.string.progress_recorded, "%s")
     val recordedNoGoal = stringResource(R.string.progress_recorded_no_goal)
     val goalUpdated = stringResource(R.string.goals_updated)
+    val goalCompleted = stringResource(R.string.goals_completed_notice)
+    val goalArchived = stringResource(R.string.goals_archived_notice)
+    val goalReactivated = stringResource(R.string.goals_reactivated_notice)
+    val goalDeleted = stringResource(R.string.goals_deleted_notice)
     val entryDeleted = stringResource(R.string.progress_entry_deleted)
     val notSaved = stringResource(R.string.common_network)
+    fun text(m: HealthMessage): String = when (m) {
+        is HealthMessage.GoalCreated -> created.replace("%s", m.title)
+        is HealthMessage.Recorded -> if (m.remaining != null && m.remaining > 0) recorded.replace("%s", formatValue(m.metric, m.remaining, loc, measured = false)) else recordedNoGoal
+        HealthMessage.GoalUpdated -> goalUpdated
+        HealthMessage.GoalCompleted -> goalCompleted
+        HealthMessage.GoalArchived -> goalArchived
+        HealthMessage.GoalReactivated -> goalReactivated
+        HealthMessage.GoalDeleted -> goalDeleted
+        HealthMessage.EntryDeleted -> entryDeleted
+        HealthMessage.NotSaved -> notSaved
+    }
+    LaunchedEffect(Unit) { NoticeForNextScreen.take()?.let { snackbar.showSnackbar(text(it)) } }
     LaunchedEffect(effects) {
+        // Not waited for: a tap on another goal opens it with the notice still on the screen.
+        fun say(message: HealthMessage) {
+            snackbar.currentSnackbarData?.dismiss()
+            launch { snackbar.showSnackbar(text(message)) }
+        }
         effects.collect { effect ->
             when (effect) {
                 is HealthEffect.Navigate -> navigator.navigate(effect.route)
                 is HealthEffect.Replace -> navigator.replace(effect.route)
                 HealthEffect.Back -> navigator.back()
-                is HealthEffect.Snackbar -> snackbar.showSnackbar(
-                    when (val m = effect.message) {
-                        is HealthMessage.GoalCreated -> created.replace("%s", m.title)
-                        is HealthMessage.Recorded -> if (m.remaining != null && m.remaining > 0) recorded.replace("%s", formatValue(m.metric, m.remaining, loc, measured = false)) else recordedNoGoal
-                        HealthMessage.GoalUpdated -> goalUpdated
-                        HealthMessage.EntryDeleted -> entryDeleted
-                        HealthMessage.NotSaved -> notSaved
-                    },
-                )
+                is HealthEffect.Snackbar -> say(effect.message)
             }
         }
     }
@@ -158,6 +175,8 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
     when {
         form != null -> {
             val metric = vm.metricOf(form)
+            // The system back does what the arrow does: one step, and what was typed stays (RN-SAU-OBJETIVO-010, DIV-2656).
+            BackHandler(onBack = vm::back)
             val title = if (form.titleEdited) form.title else defaultTitle(form.type, metric, form.initial, form.target, loc)
             HealthFrame(
                 title = stringResource(R.string.goals_new),
@@ -184,6 +203,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
         }
         editing != null -> {
             val goal = s.goal(editing.first)
+            BackHandler(onBack = vm::cancelEdit)
             HealthFrame(
                 title = stringResource(R.string.goals_edit_title),
                 snackbar = snackbar,
@@ -263,7 +283,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
 /** Cards in one column on the phone and two from 600 dp (sx-grid). */
 @Composable
 private fun GoalGrid(goals: List<GoalProgress>, card: @Composable (GoalProgress) -> Unit) {
-    val columns = if (windowWidth() >= 600) 2 else 1
+    val columns = if (windowWidth() >= 600 && !mfpOneColumn()) 2 else 1
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         goals.chunked(columns).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -329,14 +349,19 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
             NowValue(formatMeasured(goal.metric, p.current, loc), goal.metric.shownSymbol)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, module = MfpModule.Saude, showLabel = false)
-                Row {
-                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary, modifier = Modifier.weight(1f))
+                ProgressTexts {
+                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel, color = c.textSecondary)
                     Text(trailing, style = ProgressLabel, color = c.textSecondary)
                 }
             }
         }
     }
 }
+
+/** The two texts under a progress bar, at the ends of the line; the second goes below when both do not fit (DIV-2657). */
+@Composable
+internal fun ProgressTexts(modifier: Modifier = Modifier, texts: @Composable () -> Unit) =
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { texts() }
 
 internal val ProgressLabel @Composable get() = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Medium)
 

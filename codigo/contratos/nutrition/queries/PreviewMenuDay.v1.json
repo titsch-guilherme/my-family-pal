@@ -10,7 +10,8 @@
     "authorization": "adulto da família",
     "requirements": [
       "RF-ALI-CARDAPIO-015",
-      "RF-ALI-CARDAPIO-016"
+      "RF-ALI-CARDAPIO-016",
+      "RF-ALI-CARDAPIO-021"
     ]
   },
   "x-assistant": {
@@ -67,13 +68,55 @@
                 ],
                 "minLength": 1,
                 "maxLength": 64,
-                "description": "Receita da família ou alimento marcado para o cardápio (o id que o cardápio usa). `null` é \"Não planejar\"."
+                "description": "Receita da família ou alimento marcado para o cardápio (o id que o cardápio usa). `null` é \"Não planejar\". Ausente só com `items`."
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "description": "A refeição com vários alimentos e receitas (RN-ALI-CARDAPIO-026), no lugar de `recipeId`. As quantidades são a porção de partida do prato; o app calcula a de cada membro. Qualquer alimento ou receita da família serve, marcado ou não para o cardápio (RN-ALI-CARDAPIO-027). O mesmo item duas vezes soma.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "itemKind": {
+                      "type": "string",
+                      "enum": [
+                        "food",
+                        "recipe"
+                      ]
+                    },
+                    "itemId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Alimento (id do catálogo base ou ULID da família) ou receita da família."
+                    },
+                    "measureId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Só em alimento: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou de uma medida própria. Ausente: a medida padrão."
+                    },
+                    "quantity": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9999,
+                      "multipleOf": 0.01,
+                      "description": "Quantidade na medida; porções numa receita."
+                    }
+                  },
+                  "required": [
+                    "itemKind",
+                    "itemId",
+                    "quantity"
+                  ]
+                }
               }
             },
             "required": [
               "date",
-              "meal",
-              "recipeId"
+              "meal"
             ]
           }
         },
@@ -103,7 +146,7 @@
         "adjust": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Ajuste de uma refeição do cardápio que já existe, ainda sem salvar (RF-ALI-CARDAPIO-015): a troca do prato ou a volta ao calculado, como o `UpdateMenuMeal` faria.",
+          "description": "Ajuste de uma refeição do cardápio que já existe, ainda sem salvar (RF-ALI-CARDAPIO-015): a troca do prato, os itens, o que foi mudado à mão ou a volta ao calculado, como o `UpdateMenuMeal` faria com os mesmos campos.",
           "properties": {
             "meal": {
               "type": "string",
@@ -121,6 +164,155 @@
               "minLength": 1,
               "maxLength": 64,
               "description": "O prato que entra: receita da família ou alimento marcado."
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "description": "A refeição como ela deve ficar, com todos os itens, como em `UpdateMenuMeal`.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "itemKind": {
+                    "type": "string",
+                    "enum": [
+                      "food",
+                      "recipe"
+                    ]
+                  },
+                  "itemId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Alimento (id do catálogo base ou ULID da família) ou receita da família."
+                  },
+                  "measureId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Só em alimento: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou de uma medida própria. Ausente: a medida padrão."
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9999,
+                    "multipleOf": 0.01,
+                    "description": "Quantidade na medida; porções numa receita."
+                  }
+                },
+                "required": [
+                  "itemKind",
+                  "itemId",
+                  "quantity"
+                ]
+              }
+            },
+            "servings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "memberId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Membro-alvo (ULID)."
+                  },
+                  "servings": {
+                    "type": "number",
+                    "maximum": 3,
+                    "multipleOf": 0.25,
+                    "minimum": 0.5
+                  }
+                },
+                "required": [
+                  "memberId",
+                  "servings"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 20,
+              "description": "Porções de cada membro, mudadas à mão. Na refeição com vários itens, é a porção do prato: muda todos os itens dele juntos."
+            },
+            "itemAmounts": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 200,
+              "description": "Quanto um membro come de um item, mudado à mão (RN-ALI-CARDAPIO-026 e): só esse item dele muda, e fica como manual. Item que não está na refeição: 422 `item-not-in-meal`.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "memberId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Membro-alvo (ULID)."
+                  },
+                  "itemId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "O item da refeição."
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 9999,
+                    "multipleOf": 0.01,
+                    "description": "Na medida do item; porções numa receita. 0: ele não come este item."
+                  }
+                },
+                "required": [
+                  "memberId",
+                  "itemId",
+                  "quantity"
+                ]
+              }
+            },
+            "ingredientAmounts": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 200,
+              "description": "Quantidades de ingredientes flexíveis mudadas à mão (RN-ALI-CARDAPIO-018): ficam como manuais, sem o limite do ajuste automático, até gerar de novo ou trocar a receita. Só para ingrediente flexível da receita que está na refeição; senão, 422 `ingredient-not-flexible`.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "memberId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Membro-alvo (ULID)."
+                  },
+                  "foodId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Alimento do ingrediente flexível."
+                  },
+                  "amount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "multipleOf": 0.01,
+                    "description": "Quanto o membro come, em g ou mL."
+                  },
+                  "itemId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "A receita em que o ingrediente está, na refeição com vários itens. Ausente: toda receita da refeição que tem o ingrediente."
+                  }
+                },
+                "required": [
+                  "memberId",
+                  "foodId",
+                  "amount"
+                ]
+              }
             },
             "recalculate": {
               "type": "array",
@@ -206,6 +398,60 @@
                 "maxLength": 120,
                 "pattern": "^\\S(.*\\S)?$",
                 "description": "1 a 120 caracteres, sem espaços nas pontas."
+              },
+              "itemKind": {
+                "type": "string",
+                "enum": [
+                  "recipe",
+                  "food"
+                ],
+                "description": "O que a refeição tem: uma receita ou um alimento marcado para ela (RF-ALI-ALIMENTO-019). Sem o campo, é uma receita."
+              },
+              "serving": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Só quando `itemKind` é `food`: o que é uma porção do alimento, a medida padrão dele guardada quando ele entrou no cardápio (\"1 xícara\", \"100 g\").",
+                "properties": {
+                  "quantity": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9999,
+                    "multipleOf": 0.01
+                  },
+                  "measureId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Id universal do ART-MEDIDAS-PORCAO ou de uma medida própria do alimento."
+                  },
+                  "measureName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Nome da medida própria, ou o tipo ou id universal, que o cliente traduz."
+                  },
+                  "baseAmount": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 500000,
+                    "multipleOf": 0.01,
+                    "description": "Equivalência da porção em g ou mL."
+                  },
+                  "baseUnit": {
+                    "type": "string",
+                    "enum": [
+                      "g",
+                      "mL"
+                    ]
+                  }
+                },
+                "required": [
+                  "quantity",
+                  "measureId",
+                  "measureName",
+                  "baseAmount",
+                  "baseUnit"
+                ]
               },
               "perServing": {
                 "type": "object",
@@ -385,6 +631,294 @@
                     "unit",
                     "amountPerServing",
                     "members"
+                  ]
+                }
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "description": "Os alimentos e receitas da refeição, quando ela tem vários (RN-ALI-CARDAPIO-026). Com ele, `recipeName` junta os nomes, `perServing` soma uma porção do prato e `servings` é a porção do prato de cada membro; `recipeId` é o de um dos itens. Ausente: a refeição é o prato de `recipeId`.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "itemKind": {
+                      "type": "string",
+                      "enum": [
+                        "food",
+                        "recipe"
+                      ]
+                    },
+                    "itemId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Alimento ou receita."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "Nome guardado quando o item entrou no cardápio."
+                    },
+                    "quantity": {
+                      "type": "number",
+                      "maximum": 9999,
+                      "multipleOf": 0.01,
+                      "exclusiveMinimum": 0,
+                      "description": "Quanto há dele numa porção do prato, na medida de `serving`; porções numa receita."
+                    },
+                    "serving": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "description": "Só em alimento: a porção de partida, na medida em que ele foi escolhido (\"150 g\", \"1 concha\").",
+                      "properties": {
+                        "quantity": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9999,
+                          "multipleOf": 0.01
+                        },
+                        "measureId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Id universal do ART-MEDIDAS-PORCAO ou de uma medida própria do alimento."
+                        },
+                        "measureName": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Nome da medida própria, ou o tipo ou id universal, que o cliente traduz."
+                        },
+                        "baseAmount": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 500000,
+                          "multipleOf": 0.01,
+                          "description": "Equivalência da porção em g ou mL."
+                        },
+                        "baseUnit": {
+                          "type": "string",
+                          "enum": [
+                            "g",
+                            "mL"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "quantity",
+                        "measureId",
+                        "measureName",
+                        "baseAmount",
+                        "baseUnit"
+                      ]
+                    },
+                    "perServing": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kcal": {
+                          "type": "number",
+                          "maximum": 10000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Calorias (kcal)."
+                        },
+                        "proteinG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "carbsG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        },
+                        "fatG": {
+                          "type": "number",
+                          "maximum": 1000,
+                          "multipleOf": 0.1,
+                          "minimum": 0,
+                          "description": "Gramas."
+                        }
+                      },
+                      "required": [
+                        "kcal",
+                        "proteinG",
+                        "carbsG",
+                        "fatG"
+                      ],
+                      "description": "Calorias e macros de `serving`; de uma porção, numa receita."
+                    },
+                    "members": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 20,
+                      "description": "Quanto cada membro come.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "memberId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "description": "Membro (ULID)."
+                          },
+                          "quantity": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 99990,
+                            "multipleOf": 0.01,
+                            "description": "Na medida de `serving`; porções numa receita."
+                          },
+                          "manual": {
+                            "type": "boolean",
+                            "description": "Mudada à mão."
+                          }
+                        },
+                        "required": [
+                          "memberId",
+                          "quantity",
+                          "manual"
+                        ]
+                      }
+                    },
+                    "totalQuantity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 500000,
+                      "multipleOf": 0.01,
+                      "description": "Total a preparar: a soma dos membros."
+                    },
+                    "flexibleIngredients": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 60,
+                      "description": "Ingredientes flexíveis, com o que cada membro come (RN-ALI-CARDAPIO-017). Ausente em prato sem flexível.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "foodId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "description": "Alimento do ingrediente."
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "Nome guardado quando a receita entrou no cardápio."
+                          },
+                          "unit": {
+                            "type": "string",
+                            "enum": [
+                              "g",
+                              "mL"
+                            ],
+                            "description": "Unidade das quantidades."
+                          },
+                          "measure": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "description": "Medida própria do alimento usada na receita (\"grande\", \"fatia\"), quando o ajuste anda em 0,25 dela. Ausente: 5 g ou 5 mL.",
+                            "properties": {
+                              "measureId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "measureName": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "baseAmount": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 500000,
+                                "description": "Equivalência em g ou mL."
+                              }
+                            },
+                            "required": [
+                              "measureId",
+                              "measureName",
+                              "baseAmount"
+                            ]
+                          },
+                          "amountPerServing": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 500000,
+                            "multipleOf": 0.01,
+                            "description": "Quantidade da receita por porção."
+                          },
+                          "members": {
+                            "type": "array",
+                            "minItems": 0,
+                            "maxItems": 20,
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "memberId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                },
+                                "amount": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000,
+                                  "multipleOf": 0.01,
+                                  "description": "Em g ou mL."
+                                }
+                              },
+                              "required": [
+                                "memberId",
+                                "amount"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "foodId",
+                          "name",
+                          "unit",
+                          "amountPerServing",
+                          "members"
+                        ]
+                      }
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 20,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "description": "Restrições de quem come: `allergen:<x>` ou `diet:<y>` (RN-ALI-RESTRICAO-004)."
+                    }
+                  },
+                  "required": [
+                    "itemKind",
+                    "itemId",
+                    "name",
+                    "quantity",
+                    "perServing",
+                    "members",
+                    "totalQuantity",
+                    "warnings"
                   ]
                 }
               }
@@ -680,13 +1214,55 @@
                 ],
                 "minLength": 1,
                 "maxLength": 64,
-                "description": "Receita da família ou alimento marcado para o cardápio (o id que o cardápio usa). `null` é \"Não planejar\"."
+                "description": "Receita da família ou alimento marcado para o cardápio (o id que o cardápio usa). `null` é \"Não planejar\". Ausente só com `items`."
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "description": "Os itens que a pessoa escolheu para a refeição, sem os que saíram do catálogo.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "itemKind": {
+                      "type": "string",
+                      "enum": [
+                        "food",
+                        "recipe"
+                      ]
+                    },
+                    "itemId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Alimento (id do catálogo base ou ULID da família) ou receita da família."
+                    },
+                    "measureId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Só em alimento: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou de uma medida própria. Ausente: a medida padrão."
+                    },
+                    "quantity": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9999,
+                      "multipleOf": 0.01,
+                      "description": "Quantidade na medida; porções numa receita."
+                    }
+                  },
+                  "required": [
+                    "itemKind",
+                    "itemId",
+                    "quantity"
+                  ]
+                }
               }
             },
             "required": [
               "date",
-              "meal",
-              "recipeId"
+              "meal"
             ]
           }
         },
@@ -1104,6 +1680,433 @@
                     "maxLength": 200
                   },
                   "description": "Restrições de quem come: `allergen:<x>` ou `diet:<y>` (RN-ALI-RESTRICAO-004)."
+                },
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 10,
+                  "description": "Os alimentos e receitas da refeição, quando ela tem vários (RN-ALI-CARDAPIO-026). Com ele, `recipeName` junta os nomes, `perServing` soma uma porção do prato e `servings` é a porção do prato de cada membro; `recipeId` é o de um dos itens. Ausente: a refeição é o prato de `recipeId`.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "itemKind": {
+                        "type": "string",
+                        "enum": [
+                          "food",
+                          "recipe"
+                        ]
+                      },
+                      "itemId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "Alimento ou receita."
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "Nome guardado quando o item entrou no cardápio."
+                      },
+                      "quantity": {
+                        "type": "number",
+                        "maximum": 9999,
+                        "multipleOf": 0.01,
+                        "exclusiveMinimum": 0,
+                        "description": "Quanto há dele numa porção do prato, na medida de `serving`; porções numa receita."
+                      },
+                      "serving": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "description": "Só em alimento: a porção de partida, na medida em que ele foi escolhido (\"150 g\", \"1 concha\").",
+                        "properties": {
+                          "quantity": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9999,
+                            "multipleOf": 0.01
+                          },
+                          "measureId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "description": "Id universal do ART-MEDIDAS-PORCAO ou de uma medida própria do alimento."
+                          },
+                          "measureName": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "description": "Nome da medida própria, ou o tipo ou id universal, que o cliente traduz."
+                          },
+                          "baseAmount": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 500000,
+                            "multipleOf": 0.01,
+                            "description": "Equivalência da porção em g ou mL."
+                          },
+                          "baseUnit": {
+                            "type": "string",
+                            "enum": [
+                              "g",
+                              "mL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "quantity",
+                          "measureId",
+                          "measureName",
+                          "baseAmount",
+                          "baseUnit"
+                        ]
+                      },
+                      "perServing": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kcal": {
+                            "type": "number",
+                            "maximum": 10000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Calorias (kcal)."
+                          },
+                          "proteinG": {
+                            "type": "number",
+                            "maximum": 1000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Gramas."
+                          },
+                          "carbsG": {
+                            "type": "number",
+                            "maximum": 1000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Gramas."
+                          },
+                          "fatG": {
+                            "type": "number",
+                            "maximum": 1000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Gramas."
+                          }
+                        },
+                        "required": [
+                          "kcal",
+                          "proteinG",
+                          "carbsG",
+                          "fatG"
+                        ],
+                        "description": "Calorias e macros de `serving`; de uma porção, numa receita."
+                      },
+                      "members": {
+                        "type": "array",
+                        "minItems": 0,
+                        "maxItems": 20,
+                        "description": "Quanto cada membro come.",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "memberId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Membro (ULID)."
+                            },
+                            "quantity": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 99990,
+                              "multipleOf": 0.01,
+                              "description": "Na medida de `serving`; porções numa receita."
+                            },
+                            "manual": {
+                              "type": "boolean",
+                              "description": "Mudada à mão."
+                            }
+                          },
+                          "required": [
+                            "memberId",
+                            "quantity",
+                            "manual"
+                          ]
+                        }
+                      },
+                      "totalQuantity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 500000,
+                        "multipleOf": 0.01,
+                        "description": "Total a preparar: a soma dos membros."
+                      },
+                      "flexibleIngredients": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 60,
+                        "description": "Ingredientes flexíveis da receita, com o que cada membro come e o total a preparar (RN-ALI-CARDAPIO-017, -018). Ausente quando a receita não tem nenhum.",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "foodId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Alimento do ingrediente."
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "Nome guardado quando a receita entrou no cardápio."
+                            },
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "g",
+                                "mL"
+                              ],
+                              "description": "Unidade das quantidades."
+                            },
+                            "measure": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "description": "Medida própria do alimento usada na receita (\"grande\", \"fatia\"), quando o ajuste anda em 0,25 dela. Ausente: 5 g ou 5 mL.",
+                              "properties": {
+                                "measureId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                },
+                                "measureName": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                },
+                                "baseAmount": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 500000,
+                                  "description": "Equivalência em g ou mL."
+                                }
+                              },
+                              "required": [
+                                "measureId",
+                                "measureName",
+                                "baseAmount"
+                              ]
+                            },
+                            "amountPerServing": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 500000,
+                              "multipleOf": 0.01,
+                              "description": "Quantidade da receita por porção."
+                            },
+                            "members": {
+                              "type": "array",
+                              "minItems": 0,
+                              "maxItems": 20,
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "memberId": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64,
+                                    "description": "Membro (ULID)."
+                                  },
+                                  "amount": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 500000,
+                                    "multipleOf": 0.01,
+                                    "description": "Quanto o membro come."
+                                  },
+                                  "adjusted": {
+                                    "type": "boolean",
+                                    "description": "A quantidade é diferente da que a receita daria para a porção dele."
+                                  },
+                                  "manual": {
+                                    "type": "boolean",
+                                    "description": "Mudada à mão."
+                                  }
+                                },
+                                "required": [
+                                  "memberId",
+                                  "amount",
+                                  "adjusted",
+                                  "manual"
+                                ]
+                              }
+                            },
+                            "totalAmount": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 500000,
+                              "multipleOf": 0.01,
+                              "description": "Total a preparar: a soma dos membros."
+                            }
+                          },
+                          "required": [
+                            "foodId",
+                            "name",
+                            "unit",
+                            "amountPerServing",
+                            "members",
+                            "totalAmount"
+                          ]
+                        }
+                      },
+                      "ingredients": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 60,
+                        "description": "Todos os ingredientes de uma porção do prato, com o que valem (RN-ALI-CARDAPIO-020, RN-ALI-DIARIO-022). Ausente em alimento simples e nos cardápios de antes da lista.",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "foodId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Alimento do ingrediente."
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "Nome guardado junto com o prato."
+                            },
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "g",
+                                "mL"
+                              ],
+                              "description": "Unidade das quantidades."
+                            },
+                            "measure": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "description": "Medida própria do alimento usada na receita (\"grande\", \"fatia\"), quando o ajuste anda em 0,25 dela. Ausente: 5 g ou 5 mL.",
+                              "properties": {
+                                "measureId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                },
+                                "measureName": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                },
+                                "baseAmount": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 500000,
+                                  "description": "Equivalência em g ou mL."
+                                }
+                              },
+                              "required": [
+                                "measureId",
+                                "measureName",
+                                "baseAmount"
+                              ]
+                            },
+                            "flexible": {
+                              "type": "boolean",
+                              "description": "Marcado como flexível na receita (RN-ALI-RECEITA-014): ganha a barra."
+                            },
+                            "amountPerServing": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000,
+                              "multipleOf": 0.01,
+                              "description": "Quantidade da receita por porção."
+                            },
+                            "values": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "kcal": {
+                                  "type": "number",
+                                  "maximum": 10000,
+                                  "multipleOf": 0.1,
+                                  "minimum": 0,
+                                  "description": "Calorias (kcal)."
+                                },
+                                "proteinG": {
+                                  "type": "number",
+                                  "maximum": 1000,
+                                  "multipleOf": 0.1,
+                                  "minimum": 0,
+                                  "description": "Gramas."
+                                },
+                                "carbsG": {
+                                  "type": "number",
+                                  "maximum": 1000,
+                                  "multipleOf": 0.1,
+                                  "minimum": 0,
+                                  "description": "Gramas."
+                                },
+                                "fatG": {
+                                  "type": "number",
+                                  "maximum": 1000,
+                                  "multipleOf": 0.1,
+                                  "minimum": 0,
+                                  "description": "Gramas."
+                                }
+                              },
+                              "required": [
+                                "kcal",
+                                "proteinG",
+                                "carbsG",
+                                "fatG"
+                              ],
+                              "description": "Calorias e macros de `amountPerServing`."
+                            }
+                          },
+                          "required": [
+                            "foodId",
+                            "name",
+                            "unit",
+                            "flexible",
+                            "amountPerServing",
+                            "values"
+                          ]
+                        }
+                      },
+                      "warnings": {
+                        "type": "array",
+                        "minItems": 0,
+                        "maxItems": 20,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "description": "Restrições de quem come: `allergen:<x>` ou `diet:<y>` (RN-ALI-RESTRICAO-004)."
+                      }
+                    },
+                    "required": [
+                      "itemKind",
+                      "itemId",
+                      "name",
+                      "quantity",
+                      "perServing",
+                      "members",
+                      "totalQuantity",
+                      "warnings"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -1192,7 +2195,7 @@
           "type": "array",
           "minItems": 0,
           "maxItems": 35,
-          "description": "Escolhas da semana cujo prato saiu do catálogo da família: a refeição volta a ficar sem escolha.",
+          "description": "Escolhas da semana cujo prato saiu do catálogo da família: a refeição volta a ficar sem escolha, ou perde só os itens de `itemIds`.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -1212,6 +2215,18 @@
                   "late_snack"
                 ],
                 "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+              },
+              "itemIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Alimento ou receita."
+                },
+                "description": "Na refeição com vários itens: os que saíram do catálogo. Os outros continuam escolhidos."
               }
             },
             "required": [

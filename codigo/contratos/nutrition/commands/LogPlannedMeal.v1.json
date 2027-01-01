@@ -14,7 +14,8 @@
     "requirements": [
       "RF-ALI-DIARIO-006",
       "RF-ALI-DIARIO-018",
-      "RF-ALI-DIARIO-019"
+      "RF-ALI-DIARIO-019",
+      "RF-ALI-CARDAPIO-021"
     ]
   },
   "x-assistant": {
@@ -36,7 +37,7 @@
           "description": "Identificador opaco (ULID)."
         },
         "minItems": 1,
-        "maxItems": 1
+        "maxItems": 10
       }
     },
     "required": [
@@ -149,6 +150,106 @@
         "required": [
           "foodId",
           "amount"
+        ]
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "Na refeição com vários itens: os que a pessoa comeu, um registro para cada (RF-ALI-CARDAPIO-021). Ausente: todos, na quantidade do cardápio.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "O item da refeição."
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 9999,
+            "multipleOf": 0.01,
+            "description": "Na medida do item; porções numa receita. Ausente: a do cardápio para o membro."
+          },
+          "ingredientAmounts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 60,
+            "description": "Ingredientes mudados ou tirados neste registro, do prato do cardápio ou do que entrou no lugar dele (`replacement`) (RN-ALI-DIARIO-022). Só os que mudaram; os outros ficam na quantidade do cardápio para o membro. Não muda a receita nem o cardápio. Ausente: a quantidade do cardápio.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "foodId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Alimento do ingrediente."
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50000,
+                  "multipleOf": 0.01,
+                  "description": "Quanto a pessoa comeu, em g ou mL, na porção inteira do registro; 0 tira o ingrediente."
+                }
+              },
+              "required": [
+                "foodId",
+                "amount"
+              ]
+            }
+          },
+          "replacement": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Trocar o item (RN-ALI-DIARIO-020): registra este alimento ou receita no lugar do planejado, com a ligação com a refeição do cardápio. `servings` não vale com ele.",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "food",
+                  "recipe"
+                ]
+              },
+              "foodId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+              },
+              "recipeId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "measureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+              },
+              "quantity": {
+                "type": "number",
+                "maximum": 10000,
+                "multipleOf": 0.01,
+                "exclusiveMinimum": 0,
+                "description": "Quantidade na medida escolhida (positiva, até duas casas); porções numa receita."
+              }
+            },
+            "required": [
+              "kind",
+              "quantity"
+            ]
+          }
+        },
+        "required": [
+          "itemId"
         ]
       }
     },

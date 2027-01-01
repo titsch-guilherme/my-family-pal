@@ -142,7 +142,15 @@ const listStyle: CSSProperties = { ...column(12), maxHeight: '40vh', overflowY: 
 const nameStyle: CSSProperties = { font: '700 15px/1.35 var(--mfp-font-sans)', color: 'var(--mfp-text-primary)' };
 
 /** One item to log keeps the warning of "Quanto?": the reasons as the title. Several get a list of the ones in conflict. */
-export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { readonly conflicts: readonly Conflict[]; readonly total: number; readonly onCancel: () => void; readonly onLog: () => void }) {
+export function RestrictionDialog(props: {
+  readonly conflicts: readonly Conflict[];
+  readonly total: number;
+  /** For a meal of the menu, what is asked and what the button says. */
+  readonly use?: { readonly confirm: string; readonly action: string };
+  readonly onCancel: () => void;
+  readonly onLog: () => void;
+}) {
+  const { conflicts, total, use, onCancel, onLog } = props;
   const only = total === 1 ? conflicts[0] : undefined;
   return (
     <Dialog
@@ -151,7 +159,9 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
       title={only ? only.reasons.join('. ') : conflicts.length === 1 ? t.addFood.restrictionListTitleOne : t.addFood.restrictionListTitle(String(conflicts.length))}
       body={
         only ? (
-          only.allergens.length > 0 ? (
+          use ? (
+            use.confirm
+          ) : only.allergens.length > 0 ? (
             t.addFood.restrictionConfirm(only.name, lower(joinNames(only.allergens.map(allergenName))))
           ) : only.gone ? (
             t.diary.dishGoneConfirm(only.name)
@@ -172,7 +182,7 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
                 </span>
               ))}
             </span>
-            <span>{t.addFood.restrictionListConfirm(String(total))}</span>
+            <span>{use?.confirm ?? t.addFood.restrictionListConfirm(String(total))}</span>
           </span>
         )
       }
@@ -182,7 +192,7 @@ export function RestrictionDialog({ conflicts, total, onCancel, onLog }: { reado
           <Button variant="text" data-autofocus onClick={onCancel}>
             {t.common.cancel}
           </Button>
-          <Button onClick={onLog}>{t.nutrition.log}</Button>
+          <Button onClick={onLog}>{use?.action ?? t.nutrition.log}</Button>
         </>
       }
     />

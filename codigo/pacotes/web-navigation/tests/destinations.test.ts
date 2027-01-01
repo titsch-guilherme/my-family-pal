@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   arrangeDestinations,
   DEFAULT_ORDER,
+  DESTINATIONS,
+  currentDestination,
   destinationOf,
   isDefaultOrder,
   isDestinationRoot,
@@ -12,12 +14,12 @@ import {
   type DestinationId,
 } from '../src/index.ts';
 
-/** Where tasks (module 08) is not launched yet. */
+/** Where tasks and calendar (module 08) are not launched yet. */
 const FIVE = DEFAULT_ORDER.slice(0, 5);
 
 describe('RF-APP-NAV-001 destinations and default order', () => {
-  it('Home, Food, Health, Assistant, Family and Tasks, in that order', () => {
-    expect(DEFAULT_ORDER).toEqual(['home', 'nutrition', 'health', 'assistant', 'family', 'tasks']);
+  it('Home, Food, Health, Assistant, Family, Tasks and Calendar, in that order', () => {
+    expect(DEFAULT_ORDER).toEqual(['home', 'nutrition', 'health', 'assistant', 'family', 'tasks', 'calendar']);
   });
 
   it('a new module goes at the end and, in the bar, into "More"', () => {
@@ -88,6 +90,15 @@ describe('RF-APP-NAV-007/-009 owning destination, sections and addresses', () =>
     expect(destinationOf('/settings/navigation')?.id).toBe('family');
     expect(destinationOf('/invite/abc')).toBeNull();
     expect(destinationOf('/')).toBeNull();
+  });
+
+  it('a screen opened from another destination belongs to it, and only a destination counts', () => {
+    expect(currentDestination('/calendar/reminders', '')?.id).toBe('calendar');
+    expect(currentDestination('/calendar/reminders', '?from=tasks')?.id).toBe('tasks');
+    expect(currentDestination('/foods/barcode', '?from=diary')?.id).toBe('nutrition');
+    // A destination the person does not have is not marked.
+    const withoutTasks = DESTINATIONS.filter((d) => d.id !== 'tasks');
+    expect(currentDestination('/calendar/reminders', '?from=tasks', withoutTasks)?.id).toBe('calendar');
   });
 
   it('root screen of a destination or section', () => {
