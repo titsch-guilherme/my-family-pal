@@ -80,10 +80,10 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
             val BENCH = PerformanceMetric("Supino", "kg")
 
             fun members() = mutableListOf(
-                HealthMember("guilherme", "Guilherme", "G", 1, MemberKind.Adult),
-                HealthMember("marina", "Marina", "M", 2, MemberKind.Adult),
+                HealthMember("guilherme", "Guilherme", 1, MemberKind.Adult),
+                HealthMember("marina", "Marina", 2, MemberKind.Adult),
                 // Every active adult is Theo's guardian (DIV-015).
-                HealthMember("theo", "Theo", "T", 3, MemberKind.Dependent, hasAccount = true, guardianIds = setOf("guilherme", "marina")),
+                HealthMember("theo", "Theo", 3, MemberKind.Dependent, hasAccount = true, guardianIds = setOf("guilherme", "marina")),
             )
 
             /** Guilherme's health profile as in AvaliacaoCorporal · perfil: male, born 14 Mar 1996 (RF-SAU-PROGRESSO-008 C03). Marina has none (C02). */
