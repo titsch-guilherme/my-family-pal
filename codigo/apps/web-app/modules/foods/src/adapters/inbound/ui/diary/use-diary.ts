@@ -13,6 +13,8 @@ import { useToday } from '../use-today.ts';
 
 export const diaryKeys = {
   day: (familyId: string, memberId: string, date: string) => ['foods', familyId, 'diary', memberId, date] as const,
+  /** A planned meal on its way to the diary. */
+  planned: (familyId: string, memberId: string, date: string, ...meal: readonly Meal[]) => ['foods', familyId, 'planned', memberId, date, ...meal] as const,
   quick: (familyId: string, memberId: string) => ['foods', familyId, 'quick-items', memberId] as const,
   targets: (familyId: string, memberId: string, history: boolean) => ['foods', familyId, 'targets', memberId, history] as const,
   restrictions: (familyId: string, memberId: string) => ['foods', familyId, 'restrictions', memberId] as const,
