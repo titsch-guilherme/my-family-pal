@@ -8,7 +8,7 @@ import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { changesOf, changesOn, dayWith, isManual, movedAgain, NO_CHANGES, portionOf, reworks, samePortion, valuesOf, withChanges, withoutMember, type HandChanges, type Portion } from '../../../domain/adjust.ts';
+import { changesOf, changesOn, dayWith, isManual, NO_CHANGES, portionOf, rebased, reworks, samePortion, valuesOf, withChanges, withoutMember, type HandChanges, type Portion } from '../../../domain/adjust.ts';
 import { contentOf, isDate, isPastWeek, itemsOf, MEAL_ITEMS_MAX, MEALS, mondayOf, toSend, weekDays, withItems, type DayTotal, type Macros, type Meal, type Member, type MemberRestrictions, type MenuContext, type MenuMeal, type PickedItem, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
@@ -186,7 +186,7 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
     people.map((m) => m.memberId).filter(isEdited).reduce((all, id) => withChanges(all, id, changesOf(shown, id, calculated(id), portionFor(id), whole(id))), recalculated?.changes ?? NO_CHANGES);
   /**
    * Asks the service how the meal would be; `left` is what it was not told of. The bars keep moving while it calculates:
-   * what changed since is done again on the answer, unless it is another dish (DIV-2677).
+   * what changed since is done again on the answer, unless it is another dish (DEC-2770).
    */
   const ask = async (change: Omit<Recalculated, 'meal' | 'dayTotals'>, left: Readonly<Record<string, Portion>>, startOver = false) => {
     const adjust = { meal: meal.meal, ...inputOf(change) };
@@ -196,7 +196,7 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
     setRecalculated({ ...change, ...answer });
     setEdits((latest) => {
       const since = startOver ? [] : Object.entries(latest).filter(([id, now]) => !samePortion(now, portionFor(id)));
-      return { ...left, ...Object.fromEntries(since.map(([id, now]) => [id, movedAgain(shown, portionFor(id), now, answer.meal, left[id] ?? portionOf(answer.meal, id))])) };
+      return { ...left, ...Object.fromEntries(since.map(([id, now]) => [id, rebased(shown, answer.meal, portionFor(id), now, left[id] ?? portionOf(answer.meal, id))])) };
     });
   };
   /** Another dish starts over; items that come and go leave what was changed in the others, and the service counts with it. */

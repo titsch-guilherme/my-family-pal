@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { itemsOfPlan, keepPlan } from './plan-steps.ts';
 import { AmountBars } from '../src/adapters/inbound/ui/adjust-view.tsx';
 import { createFakeMenuGateway, createFakeMenuState, FAKE_PLATE_FOODS } from '../src/adapters/outbound/fake-menu-gateway.ts';
-import { changesOf, changesOn, itemBar, NO_CHANGES, portionOf, reworks, withChanges, valuesOf, withQuantity, withServings, type Portion } from '../src/domain/adjust.ts';
+import { changesOf, changesOn, itemBar, NO_CHANGES, portionOf, rebased, reworks, withChanges, valuesOf, withQuantity, withServings, type Portion } from '../src/domain/adjust.ts';
 import { contentOf, withItems, type MealChoice, type MenuContext, type MenuItem, type MenuMeal, type PickedItem } from '../src/domain/menu.ts';
 import { choicesToSend, copySource, copyWholeDay, FIRST_MEALS, parsePlan, repeatConflicts, withCatalog, withoutLost, type PlanDraft } from '../src/domain/plan.ts';
 import { amountField, dishName, ofEach, pickPerson, typeIn } from './adjust-steps.ts';
@@ -319,6 +319,21 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
     expect(blackBeans!.members[0]!.quantity).toBe(1);
   });
 
+  it('[RF-ALI-CARDAPIO-021] C04 a porção do prato mudada enquanto o serviço calcula leva os itens da resposta (DIV-2677)', async () => {
+    const { options, answer } = slowPreview('several');
+    await renderMenu(MEAL, options);
+    await rice();
+    await click('Tirar salada');
+    await waitFor(() => expect(document.querySelector('.mfp-button[disabled]')).toBeTruthy());
+    typeIn(await portion(), '1');
+    await answer();
+    await waitFor(() => expect(screen.queryByRole('button', { name: /^Tirar salada/ })).toBeNull());
+    expect([(await portion()).value, (await rice()).value, (await beans()).value]).toEqual(['1', '150', '1']);
+    await pickPerson('Lia');
+    expect((await rice()).value).toBe('150');
+    expect(screen.queryByRole('button', { name: 'Voltar ao calculado' })).toBeNull();
+  });
+
   it('[RF-ALI-CARDAPIO-015] C06 mexer na barra depois de "Voltar ao calculado", antes da resposta, vale (DIV-2677)', async () => {
     const { options, answer } = slowPreview('several');
     const first = await renderMenu(MEAL, options);
@@ -442,6 +457,23 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos: na se
     expect(screen.getByRole('slider', { name: 'Curry' })).toBeTruthy();
     // Back in the plate, the ingredient is what the recipe gives.
     expect(withQuantity(none, curry, 1).amounts['curry|rice']).toBe(curry.flexibleIngredients![0]!.amountPerServing);
+  });
+
+  it('[RN-ALI-CARDAPIO-020] só o que mudou durante o cálculo fica por cima da resposta (DIV-2677)', () => {
+    const start = portionOf(meal, 'a');
+    const without: MenuMeal = { ...meal, items: [curry] };
+    const given = portionOf(without, 'a');
+    expect(rebased(meal, without, start, start, given)).toEqual(given);
+    expect(rebased(meal, without, start, withQuantity(start, salad, 30), given)).toEqual(given);
+    expect(rebased(meal, without, start, { ...start, amounts: { ...start.amounts, 'curry|rice': 60 } }, given)).toEqual({ ...given, amounts: { curry: 1, 'curry|rice': 60 } });
+    // A dish alone that becomes a plate, and a plate that is a dish alone again.
+    const { items: _items, ...rest } = meal;
+    const single: MenuMeal = { ...rest, servings: [{ memberId: 'a', servings: 1 }], perServing: curry.perServing, flexibleIngredients: curry.flexibleIngredients, ingredients: curry.ingredients };
+    const alone = portionOf(single, 'a');
+    expect(rebased(single, meal, alone, { servings: 1, amounts: { rice: 60 } }, start).amounts).toEqual({ curry: 1, 'curry|rice': 60, salad: 105 });
+    expect(rebased(single, meal, alone, withServings(alone, 2), start).amounts).toEqual({ curry: 2, 'curry|rice': 160, salad: 105 });
+    expect(rebased(meal, single, start, withQuantity(start, curry, 2), alone)).toEqual({ servings: 2, amounts: { rice: 160 } });
+    expect(rebased(meal, single, start, withQuantity(start, curry, 0), alone)).toEqual(alone);
   });
 
   it('[RN-ALI-CARDAPIO-026] quem entrou na família depois do cardápio só conta no total quando a quantidade dele é escolhida (DIV-2679)', () => {

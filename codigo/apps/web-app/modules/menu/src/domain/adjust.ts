@@ -105,29 +105,37 @@ export function withQuantity(portion: Portion, item: MenuItem, quantity: number)
   return { ...portion, amounts: { ...portion.amounts, ...Object.fromEntries(amounts), [item.itemId]: cents(quantity) } };
 }
 
-/** A portion of a dish alone, as the portion of a plate that has it as one of the items. */
-const onPlate = ({ recipeId, serving }: MenuMeal, { servings, amounts }: Portion): Portion => ({
-  servings: 1,
-  amounts: { [recipeId]: cents(servings * (serving?.quantity ?? 1)), ...Object.fromEntries(Object.entries(amounts).map(([foodId, amount]) => [flexibleKey(recipeId, foodId), amount])) },
-});
+/** The same portion as the other meal says it: a dish alone in servings, or in the quantity of its item in the plate. */
+function inFormOf(from: MenuMeal, to: MenuMeal, portion: Portion): Portion | null {
+  if (!from.items === !to.items) return portion;
+  const entries = Object.entries(portion.amounts);
+  if (!from.items) {
+    const quantity = cents(portion.servings * (from.serving?.quantity ?? 1));
+    return { servings: 1, amounts: { ...Object.fromEntries(entries.map(([foodId, amount]) => [flexibleKey(from.recipeId, foodId), amount])), [from.recipeId]: quantity } };
+  }
+  // None of the only dish of a meal is not a serving of it.
+  const quantity = portion.amounts[to.recipeId] ?? 0;
+  if (quantity === 0) return null;
+  const own = flexibleKey(to.recipeId, '');
+  return {
+    servings: Math.min(SERVING_MAX, Math.max(SERVING_MIN, quantity / (to.serving?.quantity ?? 1))),
+    amounts: Object.fromEntries(entries.flatMap(([key, amount]) => (key.startsWith(own) ? [[key.slice(own.length), amount] as const] : []))),
+  };
+}
 
 /**
- * What the member moved, `from` and `to` in the meal `before`, done again on `onto`, their portion in the meal as the
- * service has just answered it (DIV-2677). What was moved of an item that left goes with it.
+ * The portion of a member in the meal the service answered with, when it was asked with `before` on screen and it is `now`
+ * what is there: only what changed while it worked goes on top of `given`, their portion in the answer (DEC-2770).
  */
-export function movedAgain(before: MenuMeal, from: Portion, to: Portion, after: MenuMeal, onto: Portion): Portion {
-  if (!before.items && after.items) return movedAgain({ ...before, items: after.items }, onPlate(before, from), onPlate(before, to), after, onto);
-  const scaled = to.servings === from.servings ? from : withServings(from, to.servings, before.items);
-  let out = to.servings === from.servings ? onto : withServings(onto, to.servings, after.items);
-  const moved = (key: string, than: Portion) => to.amounts[key] !== undefined && to.amounts[key] !== than.amounts[key];
-  let expected = scaled;
-  for (const item of after.items ?? []) {
-    if (!moved(item.itemId, expected)) continue;
-    expected = withQuantity(expected, item, to.amounts[item.itemId]!);
-    out = withQuantity(out, item, to.amounts[item.itemId]!);
-  }
-  for (const key of Object.keys(out.amounts)) if (moved(key, expected)) out = withAmount(out, key, to.amounts[key]!);
-  return out;
+export function rebased(from: MenuMeal, to: MenuMeal, before: Portion, now: Portion, given: Portion): Portion {
+  const then = inFormOf(from, to, before);
+  const wanted = inFormOf(from, to, now);
+  if (!then || !wanted) return given;
+  const moved = wanted.servings !== then.servings;
+  const followed = moved ? withServings(then, wanted.servings, from.items) : then;
+  const start = moved ? withServings(given, wanted.servings, to.items) : given;
+  const changed = Object.entries(wanted.amounts).filter(([key, amount]) => key in start.amounts && amount !== followed.amounts[key]);
+  return { ...start, amounts: { ...start.amounts, ...Object.fromEntries(changed) } };
 }
 
 export const samePortion = (a: Portion, b: Portion): boolean => a.servings === b.servings && Object.keys(a.amounts).every((key) => a.amounts[key] === b.amounts[key]);
