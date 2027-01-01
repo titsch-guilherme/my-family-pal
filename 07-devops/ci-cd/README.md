@@ -3,7 +3,7 @@ id: DEVOPS-CICD
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [.github, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # CI/CD
@@ -23,7 +23,7 @@ flowchart LR
   CHK --> MERGE["Merge em main"]
   MERGE --> BUILD["deploy-dev.yml:<br/>build único por SHA"]
   BUILD --> DEVENV["Deploy dev<br/>(só o que mudou)"]
-  DEVENV --> G2["G2: fumaça, integração, E2E,<br/>avaliação do assistente"]
+  DEVENV --> G2["G2: fumaça, integração, E2E"]
   G2 --> APPROVAL{"deploy-prod.yml:<br/>aprovação manual<br/>(Environment prod)"}
   APPROVAL --> PROD["Deploy prod<br/>(mesmos artefatos, canário + rollback)"]
   DEV -.->|"apps móveis: build de loja local"| STORES["Play Console (faixa interna)<br/>TestFlight"]
@@ -34,7 +34,7 @@ flowchart LR
 | Pull request para `main` | `ci-<componente>.yml` | Um job só, `resultado` (check obrigatório), olha os caminhos que mudaram e roda as verificações do componente (`DEC-1691` e `DEC-1692`). `ci-infra` e `ci-app-android` mantêm os jobs `changes` e de verificação separados |
 | Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-mcp-membros`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas e os arquivos de fora que o código, o build e os testes delas leem (catálogos de `_artefatos`, carga de alimentos, logotipo, CSS dos componentes). Regra geral (`DEC-2680`): o deploy só roda quando o merge muda o que vai a `dev`. Ficam de fora o catálogo de textos (o que vai a `dev` lê os arquivos gerados dele), os dados de exemplo, os testes, os `.md` e os arquivos dos apps nativos que só testes leem; as suítes que os leem rodam no PR e de novo no deploy seguinte |
 | Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
-| Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
+| Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal) |
 | Release mobile | — (local) | Build de loja assinado e envio à faixa interna/TestFlight a partir da máquina do desenvolvedor (seção 3.4) |
 
 ## 2. Estrutura de `.github/workflows`
@@ -91,7 +91,7 @@ Regras de cache e SPA fallback: [`frontends-s3-cloudfront.md`](../../03-arquitet
 Igual aos serviços, com três diferenças:
 - **CI com LLM `mock`:** testes determinísticos da política do agente (filtro de ferramentas por papel, confirmação imposta pelo agente, propagação do token, limites) e contrato de cada ferramenta; build da imagem arm64 sem publicar.
 - **E2E do MCP para membros** ([`codigo/e2e-channels`](../../codigo/e2e-channels/README.md)): job `e2e-mcp` do `deploy-dev.yml`, depois da fumaça, quando o que ele percorre mudou desde o último `deploy-dev` que passou. Lê a chave de teste com a role `mfp-dev-ci-e2e` (`DEC-2454`).
-- **Portão do assistente com o modelo real** ([`06-qualidade/avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md)): roda no `deploy-dev.yml` contra `dev` (G2), **antes** de o SHA poder ir a `prod`, e semanalmente (agendado). Regressão bloqueia a promoção. Opcionalmente, o desenvolvedor roda a suíte no ambiente local com `--llm dev` e anexa o relatório ao PR.
+- **Roteiro do assistente com o modelo real** ([`06-qualidade/estrategia-de-testes`](../../06-qualidade/estrategia-de-testes/README.md) §2.7.1, suíte C): é feito **à mão**, contra `dev` já publicado, quando o SHA muda prompt, modelo ou catálogo de ferramentas, e **antes** de ele ir a `prod`. Nenhum workflow o roda: o `deploy-dev` verde não prova o comportamento do modelo. Opcionalmente, o desenvolvedor o roda no ambiente local com `--llm dev` e anexa o resultado ao PR.
 - Artefato é uma imagem de container (AgentCore) ou pacote Lambda (plano B), conforme [ADR-0007](../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md); deploy gradual por versão/endpoint.
 
 ### 3.4 Apps móveis (Android e iOS)
@@ -127,7 +127,7 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 
 ## 4. Promoção dev → prod
 
-- **`deploy-dev.yml`** (push em `main`, Environment `dev`): `changes` desde o último deploy bem-sucedido → **build único** dos artefatos do SHA (bundles de frontend, bundles das funções, imagem do agente, `cdk.out`), guardados por SHA → infra e pilhas de serviço (`_cdk-deploy.yml`) → frontends (`_frontend-deploy.yml`) → `api-agente` → **G2**: fumaça, integração e autorização, E2E web, segurança de borda, avaliação do assistente, sintéticos. Só implanta o que mudou.
+- **`deploy-dev.yml`** (push em `main`, Environment `dev`): `changes` desde o último deploy bem-sucedido → **build único** dos artefatos do SHA (bundles de frontend, bundles das funções, imagem do agente, `cdk.out`), guardados por SHA → infra e pilhas de serviço (`_cdk-deploy.yml`) → frontends (`_frontend-deploy.yml`) → `api-agente` → **G2**: fumaça, integração e autorização, E2E web, segurança de borda, sintéticos. Só implanta o que mudou.
 - **`deploy-prod.yml`** (manual, Environment `prod` com revisor obrigatório = responsável): recebe o SHA, confere que ele passou no G2, mostra os change sets do CloudFormation no resumo, implanta **os mesmos artefatos** (sem rebuild), deploy gradual com rollback por alarme e fumaça pós-deploy.
 - **Nenhum mock sai da máquina ([ADR-0067](../../03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md)):** `codigo/infra/scripts/verificar-sem-mock.ts` inspeciona o artefato gerado (Lambdas, `dist/` web, `cdk.out`, APK, AAB, `.ipa`) e reprova fakes, adaptadores em memória, sementes, identidade local, Lambda em modo local e, em prod, os interruptores do login de teste do ADR-0066 ligados. Roda no synth (cada `dist/` antes de virar asset, aspecto `NoLocalModeGuard`), no `deploy-dev` (cada `cdk.out` antes de cifrar), no `_cdk-deploy` (antes do `cdk deploy`, também em prod) e no `android-release` (APK de dev e AAB de prod). Para checar à mão: `node codigo/infra/scripts/verificar-sem-mock.ts --env prod <caminho>`.
 - Proteções da branch `main` (ruleset `main-branch-ruleset`, `DEC-2000`): só muda por PR; o PR pede 1 approve do code owner (`.github/CODEOWNERS`, o responsável), e commit novo derruba o approve; sem force-push nem exclusão. O responsável é a única exceção, e só para mergear PR. Ainda não exigidos pelo ruleset: checks `resultado` verdes e histórico linear.
