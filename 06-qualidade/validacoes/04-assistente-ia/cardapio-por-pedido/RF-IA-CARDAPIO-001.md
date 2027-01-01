@@ -94,7 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `72031b5d` | Local Linux (nuvem): Vitest (web-app: assistant 134) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#587; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `e5a3872d1` | Local Linux (nuvem): Vitest (api-agente 560; web-app: assistant 150) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#617; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
-| E3 | 2027-01-01 | `2c752a91c6` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/08 do Android no emulador, com o app de dev desse commit |
+| E3 | 2027-01-01 | `c4aa845d06` | dev | passou | PR titsch-guilherme/my-family-pal#1211; jornada 04/08 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
