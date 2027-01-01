@@ -20,7 +20,7 @@ import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './form
 import { foodUnitLabel, storedAmount, useUnitsChange } from './food-units.ts';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
-import { useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+import { errorCode, firstRead, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 
 /** The form with its numbers as read: "1.500" typed in Portuguese is 1500 (DEC-2011). */
 const numbersOf = (form: FoodForm): FoodForm => ({
@@ -82,11 +82,18 @@ export function FoodFormPage() {
   const fromDiary = editing ? null : diaryAddFrom(searchParams);
   const back = editing ? routes.foods.food(foodId!) : ((returnTo && codeParam ? `${returnTo}?picking=1` : returnTo) ?? fromDiary ?? routes.foods.root());
   const title = editing ? t.foods.editFood : t.foods.createFood;
-  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading shape="item" /></Screen>;
+  const first = firstRead(context, food);
+  if (editing ? first.loading : context.isPending) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading shape="item" /></Screen>;
+  const failed = !context.data || (editing && !food.data && errorCode(food.error) !== 'food-not-found');
   if (!context.data || (editing && (!food.data || food.data.source !== 'family')) || !context.data.canEdit) {
     return (
       <Screen centered topBar={<FoodBar title={title} back={back} />}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+        <EmptyState
+          role="alert"
+          tone="danger"
+          title={t.common.loadError}
+          actions={failed ? <Button variant="outline" onClick={first.retry}>{t.common.retry}</Button> : undefined}
+        />
       </Screen>
     );
   }
