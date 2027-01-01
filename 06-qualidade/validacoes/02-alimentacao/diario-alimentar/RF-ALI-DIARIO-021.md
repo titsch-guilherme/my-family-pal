@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-DIARIO-021
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario]
-afeta: [web-app]
+afeta: [web-app, app-android]
 rf: RF-ALI-DIARIO-021
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01
@@ -55,6 +55,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sair, e o item tem restrição | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Sair, e não dá para gravar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Sair com vários itens escolhidos | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Sair enquanto o app ainda lê | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario021Test.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C02 Sair, e o item tem restrição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario021Test.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C03 Sair, e não dá para gravar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario021Test.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
+| C04 Sair com vários itens escolhidos | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario021Test.kt` | Local (JVM, Gradle, nuvem) | E3 | passou |
 
 ## 2. Execuções
 
@@ -64,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2027-01-01 | `0994f4d90` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1141: suíte `web-app/foods`, 407 de 407, com `rf-ali-diario-021` |
 | E2 | 2027-01-01 | `bfeea7cc5` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1141: suíte `web-app/foods`, 413 de 413, depois da primeira revisão |
+| E3 | 2027-01-01 | `40898e5aa4` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-DIARIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha |
 
 ## 3. RNF verificados junto
 
