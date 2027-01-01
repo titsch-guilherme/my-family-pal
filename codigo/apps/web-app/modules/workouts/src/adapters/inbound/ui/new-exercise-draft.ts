@@ -2,6 +2,7 @@
 // RN-APP-NAV-004). The library forgets it when it shows, as a native back would, and so does the save. In memory only,
 // and only for the member who typed it and for the exercise it was started from ("Duplicar"), if any.
 
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import type { Equipment, Muscle } from '../../../domain/workouts.ts';
 
 export interface NewExerciseDraft {
@@ -23,3 +24,4 @@ export function keepNewExerciseDraft(by: string, from: string | null, draft: New
 export function forgetNewExerciseDraft(): void {
   kept = null;
 }
+onFamilyForgotten(forgetNewExerciseDraft);

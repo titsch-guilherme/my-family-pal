@@ -2,7 +2,7 @@
 // module's cache now and once more shortly after, because projections are eventually consistent).
 
 import { useSnackbar } from '@mfp/ui';
-import { isHttpError, retryThrottled } from '@mfp/web-networking';
+import { isHttpError, retryThrottled, tellMyFamily } from '@mfp/web-networking';
 import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
@@ -52,17 +52,35 @@ const expectFamily = (client: QueryClient, familyId: string | null): void => {
   expectedFamily.set(client, { familyId, until: Date.now() + EXPECTED_FAMILY_MS });
 };
 
+/** The family the context last gave on this page. */
+const lastFamily = new WeakMap<QueryClient, string | null>();
+
+/**
+ * Drops the reads this module has of another family and, when a read of the context says it (`askedAt`: when it was asked),
+ * tells the page, where the shell drops the rest. What is only in the cache is not told: it may be from before a change that
+ * another module read first, or an answer that is behind. A command of this page tells it by itself.
+ */
+const noteFamily = (client: QueryClient, familyId: string | null, askedAt?: number): void => {
+  if (askedAt !== undefined) tellMyFamily({ familyId, askedAt });
+  const before = lastFamily.get(client);
+  lastFamily.set(client, familyId);
+  if (before && before !== familyId) forgetOtherFamilies(client, familyId);
+};
+
 export function useMyContext(enabled = true) {
   const { queries } = useFamilyUseCases();
   const client = useQueryClient();
-  return useQuery({
+  const result = useQuery({
     queryKey: familyKeys.context,
     queryFn: async ({ signal }) => {
+      const askedAt = performance.now();
       const fresh = await queries.myContext({ signal });
+      const familyId = fresh.family?.familyId ?? null;
       const expected = expectedFamily.get(client);
-      if (!expected) return fresh;
-      if (Date.now() > expected.until || (fresh.family?.familyId ?? null) === expected.familyId) {
+      if (!expected || Date.now() > expected.until || familyId === expected.familyId) {
         expectedFamily.delete(client);
+        // Before the answer reaches any screen: no other module draws the family of before for one more moment.
+        if (!signal.aborted) noteFamily(client, familyId, askedAt);
         return fresh;
       }
       // The projection is behind the command: what the command guaranteed stays, and the read is tried again soon.
@@ -73,6 +91,12 @@ export function useMyContext(enabled = true) {
     enabled,
     staleTime: FRESH,
   });
+  // The family a command of this page wrote in the cache (`forgetFamily`, `enterFamily`).
+  const familyId = result.data ? (result.data.family?.familyId ?? null) : undefined;
+  useEffect(() => {
+    if (familyId !== undefined) noteFamily(client, familyId);
+  }, [client, familyId]);
+  return result;
 }
 
 /**
@@ -413,6 +437,17 @@ export function useAction<A extends unknown[], R>(
 const LEFT_FAMILY = ['family-left'] as const;
 
 /**
+ * The reads of this module that name a family other than `current`: the other modules lose theirs with
+ * `forgetFamilyStorage`, which does not reach here because the screen that leaves the family is still reading it.
+ */
+const ofAFamily: ReadonlySet<unknown> = new Set(['summary', 'members', 'invites', 'profile', 'training']);
+export const forgetOtherFamilies = (client: QueryClient, current: string | null): void =>
+  client.removeQueries({ queryKey: familyKeys.all, predicate: ({ queryKey }) => ofAFamily.has(queryKey[2]) && queryKey[1] !== current });
+
+/** Another family took the place of the one that was left: "Criar sua família" has nothing to say of it any more. */
+export const forgetLeftFamilyName = (client: QueryClient): void => client.removeQueries({ queryKey: LEFT_FAMILY });
+
+/**
  * After leaving the family: the context has no family until the projection catches up, and "Criar sua família"
  * shows which family was left (RF-IDF-FAMILIA-008), whichever redirect gets there first.
  */
@@ -420,6 +455,8 @@ export const forgetFamily = (client: QueryClient, leftFamilyName: string): void 
   client.setQueryData(LEFT_FAMILY, leftFamilyName);
   client.setQueryData<MyContext>(familyKeys.context, (old) => (old ? { ...old, family: null, guardianOf: [] } : old));
   expectFamily(client, null);
+  // Before the next read of the context says it: this page did it, and "Criar sua família" still names the family.
+  tellMyFamily({ familyId: null });
 };
 
 /**
@@ -432,6 +469,7 @@ export const enterFamily = (client: QueryClient, created: { readonly familyId: s
     old ? { ...old, removedFromFamilyName: undefined, family: { familyId: created.familyId, name, memberId: created.memberId, kind: 'adult', role: 'admin' }, guardianOf: [] } : old,
   );
   expectFamily(client, created.familyId);
+  tellMyFamily({ familyId: created.familyId });
 };
 
 /** The family the person is no longer in: the one just left here, or the one someone else removed them from. */

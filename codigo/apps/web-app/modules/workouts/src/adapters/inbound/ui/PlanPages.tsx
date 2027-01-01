@@ -10,6 +10,7 @@ import { ActionDock, Avatar, Badge, Dialog, EmptyState, Field, ListItemContent, 
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { retryLateMember } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
+import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
 import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { PlanOverview } from '../../../application/library-use-cases.ts';
@@ -1299,6 +1300,7 @@ let newWorkoutDraft: NewWorkoutDraft | null = null;
 export const forgetNewWorkoutDraft = (): void => {
   newWorkoutDraft = null;
 };
+onFamilyForgotten(forgetNewWorkoutDraft);
 
 /** Who leaves with a command still on its way stays where they went: ask before navigating after it. */
 function useOnScreen() {

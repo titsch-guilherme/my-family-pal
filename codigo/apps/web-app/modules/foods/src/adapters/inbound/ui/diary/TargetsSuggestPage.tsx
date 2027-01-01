@@ -19,6 +19,7 @@ import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { shownWeight, storedWeight, useUnitsChange, weightUnit, weightUnitLabel } from '../food-units.ts';
 import { kcal } from './diary-format.ts';
+import type { SuggestedTargets } from './TargetsPages.tsx';
 import { goalOf, useDiaryParams, useRememberSavedTargets, useSuggestionPrefill } from './use-diary.ts';
 
 const GOALS: readonly WeightGoal[] = ['lose', 'maintain', 'gain'];
@@ -268,7 +269,7 @@ export function TargetsSuggestPage() {
             </p>
             <SuggestionSplit targets={suggested} />
             {explanation?.floorApplied ? <p className="mfp-nutri-note">{t.targets.floorApplied(kcal(suggested.kcal ?? 0))}</p> : null}
-            <Button variant="text" onClick={() => void navigate(`${routes.diary.targets()}/edit${q}`, { state: { suggested } })}>
+            <Button variant="text" onClick={() => void navigate(`${routes.diary.targets()}/edit${q}`, { state: { suggested, memberId: params.member?.memberId } satisfies SuggestedTargets })}>
               {t.targets.adjust}
             </Button>
           </section>
