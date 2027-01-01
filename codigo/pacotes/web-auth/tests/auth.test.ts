@@ -422,6 +422,78 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
     expect(offline.getSnapshot().status).toBe('anonymous');
   });
 
+  describe('a failure that passes does not end the session (DIV-2784)', () => {
+    const unavailable = () => Response.json({ error: 'temporarily-unavailable' }, { status: 503 });
+    const noSession = () => Response.json({ error: 'no-session' }, { status: 401 });
+    const opened = async (answers: ReadonlyArray<() => Response>, options: object = {}) => {
+      const clock = { now: 1_000_000 };
+      const fetchMock = vi.fn<typeof fetch>();
+      for (const answer of answers) fetchMock.mockImplementationOnce(async () => answer());
+      const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock, now: () => clock.now, restoreRetryMs: [0, 0], ...options });
+      await provider.initialize();
+      return { provider, fetchMock, clock };
+    };
+
+    it.each([
+      ['too many requests at Cognito', unavailable],
+      ['an error of the API', () => new Response('', { status: 500 })],
+      ['no network', () => { throw new TypeError('offline'); }],
+    ])('[RF-IDF-AUTH-006] C01 %s while renewing: the person stays signed in and the next call renews', async (_what, failure) => {
+      const { provider, clock } = await opened([() => tokens('Ana'), failure, failure, () => tokens('Ana')]);
+      const signedIn = provider.getSnapshot();
+      // Close to the end, the token in hand still works; after it there is none, and the session is still there.
+      clock.now += 870_000;
+      expect(await provider.getAccessToken()).toBe(signedIn.session!.accessToken);
+      clock.now += 60_000;
+      expect(await provider.getAccessToken()).toBeNull();
+      expect(provider.getSnapshot()).toBe(signedIn);
+      expect(await provider.getAccessToken()).not.toBeNull();
+      expect(provider.getSnapshot().session!.expiresAt).toBe(clock.now + 900_000);
+    });
+
+    it('[RF-IDF-AUTH-006] C02 refused while renewing: the session ends', async () => {
+      const { provider, clock } = await opened([() => tokens('Ana'), noSession]);
+      clock.now += 930_000;
+      expect(await provider.getAccessToken()).toBeNull();
+      expect(provider.getSnapshot().status).toBe('anonymous');
+    });
+
+    it('[RF-IDF-AUTH-006] C01 C03 on a page load the service gets two more chances before the sign-in shows', async () => {
+      expect((await opened([unavailable, unavailable, () => tokens('Ana')])).provider.getSnapshot().session?.user.name).toBe('Ana');
+      const failing = await opened([unavailable, unavailable, unavailable]);
+      expect([failing.provider.getSnapshot().status, failing.fetchMock.mock.calls.length]).toEqual(['anonymous', 3]);
+      // A refusal is an answer: nothing to ask again.
+      expect((await opened([noSession])).fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('[RF-IDF-AUTH-008] signed out while the renewal was on its way: its answer does not bring the session back', async () => {
+      let renewed = (_answer: Response) => {};
+      const { provider, fetchMock, clock } = await opened([() => tokens('Ana')]);
+      fetchMock.mockImplementationOnce(() => new Promise((resolve) => (renewed = resolve)));
+      fetchMock.mockImplementationOnce(async () => Response.json({}));
+      clock.now += 930_000;
+      const asked = provider.getAccessToken();
+      await provider.signOut();
+      renewed(tokens('Ana'));
+      expect(await asked).toBeNull();
+      expect(provider.getSnapshot().status).toBe('anonymous');
+    });
+
+    it.each([
+      [429, 'authenticated'],
+      [503, 'authenticated'],
+      [400, 'anonymous'],
+    ])('[RF-IDF-AUTH-006] the session that renews in memory, answered %i: %s', async (status, expected) => {
+      const { provider, fetchMock, clock } = await opened([], { tokenHandlerUrl: undefined, domain: 'https://mfp.auth.us-east-1.amazoncognito.com' });
+      fetchMock.mockImplementationOnce(async () => Response.json({ AuthenticationResult: { AccessToken: jwt({ sub: 'u-1' }), RefreshToken: 'r-1', ExpiresIn: 900 } }));
+      await provider.signInWithPassword!('ana@example.com', 'x');
+      fetchMock.mockImplementationOnce(async () => Response.json({ __type: status === 400 ? 'NotAuthorizedException' : 'TooManyRequestsException' }, { status }));
+      clock.now += 930_000;
+      expect(await provider.getAccessToken()).toBeNull();
+      expect(provider.getSnapshot().status).toBe(expected);
+    });
+  });
+
   it('[RF-BKO-ACESSO-002] C01 a passkey registered with the session alive comes back without a code, and the session goes on', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => tokens('Bia'));
     const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock });
