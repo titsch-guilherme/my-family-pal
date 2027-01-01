@@ -728,7 +728,8 @@
     "TEXTO:reminders.askBodyOpen": "cb4f487e519b92c9",
     "TEXTO:taskForm.alreadyMarked": "bd9b97c95af7a0a1",
     "TEXTO:taskForm.remindHintOpen": "a60d0841fcb3099d",
-    "TEXTO:taskForm.tooManyChanges": "9ace46a226e99e0c"
+    "TEXTO:taskForm.tooManyChanges": "9ace46a226e99e0c",
+    "TEXTO:shell.moduleUnavailable": "008cad7d78598015"
   },
   "mudancas": [
     {
@@ -2638,6 +2639,15 @@
       "sha": "f64034326b",
       "de": "f242364e2c1098e8",
       "para": "b413ad9986ce6d38"
+    },
+    {
+      "item": "TEXTO:shell.moduleUnavailable",
+      "classe": "decisao",
+      "ref": "DEC-1269",
+      "em": "2027-01-01T15:38:18",
+      "sha": "61c19cc4b7",
+      "de": "",
+      "para": "008cad7d78598015"
     }
   ]
 }

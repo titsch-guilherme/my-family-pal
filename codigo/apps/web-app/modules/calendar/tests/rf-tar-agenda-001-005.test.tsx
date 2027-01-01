@@ -95,7 +95,7 @@ describe('RF-TAR-AGENDA-001 Conectar uma conta do Google', () => {
   it('[RF-TAR-AGENDA-001] an authorization that expired says so', async () => {
     const { location } = await renderAgendas('none', BACK, { gateway: { finishConnection: refuse('expired') } });
     await screen.findByText('A autorização venceu. Comece a conexão de novo.');
-    expect(location()).toBe('/calendar/connected');
+    await waitFor(() => expect(location()).toBe('/calendar/connected'));
   });
 
   it('[RF-TAR-AGENDA-001] offline it does not leave the app', async () => {
