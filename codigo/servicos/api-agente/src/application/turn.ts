@@ -83,7 +83,7 @@ const canonical = (value: unknown): string =>
 
 const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'done' | 'failed' | 'to_confirm' | 'proposed' | 'to_choose'>, string>> = {
   denied: 'The person has no permission for this. Tell them; do not try another way.',
-  rejected: 'The service refused these values. Explain, or ask for what is missing.',
+  rejected: 'The service refused this. Explain why, or ask for what is missing.',
   not_found: 'Not found. Tell the person, or ask which one they mean.',
 };
 
