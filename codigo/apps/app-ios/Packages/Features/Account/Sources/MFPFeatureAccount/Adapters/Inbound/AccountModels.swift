@@ -147,6 +147,8 @@ public final class TermsModel {
     public var versions: LegalVersions? { shown.flatMap(LegalVersions.init) }
     /// The version on the screen, and so the only one `accept` sends (DIV-2842).
     private var shown: String?
+    /// The account that version was read with; `nil` when there is none yet.
+    private var account: AccountContext?
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
@@ -172,6 +174,7 @@ public final class TermsModel {
     }
 
     private func show(_ context: AccountContext?) {
+        account = context
         shown = AccountRules.termsInForce(context)
         // Once seen, "Os termos mudaram" stays: this is read again only after the service refused the version.
         if newVersion != true { newVersion = context.map(AccountRules.needsNewAcceptance) ?? false }
@@ -185,7 +188,7 @@ public final class TermsModel {
         defer { busy = false }
         do {
             newAccountOwner(await session.currentSession()?.userId)
-            next = try await useCases.acceptTerms(version) == .home ? .home : .familyCreate
+            next = try await useCases.acceptTerms(version, of: account) == .home ? .home : .familyCreate
         } catch {
             if (error as? AccountError)?.code == AccountError.termsOutdated, let context = try? await useCases.gateway.getMyContext() {
                 show(context)
