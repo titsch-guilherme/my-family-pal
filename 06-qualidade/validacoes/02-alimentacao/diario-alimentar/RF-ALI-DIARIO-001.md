@@ -77,7 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Dia vazio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Virada do dia | and | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
 | C05 Virada do dia | ios | unidade | N/A — ainda não implementado neste componente | — | — | pendente |
-| C05 Virada do dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rn-ali-cardapio-028.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Virada do dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rn-ali-cardapio-028.test.tsx` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -88,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2027-01-01 | `34b6f8ea5e` | Local (Vitest, nuvem) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): virada do dia no web (`RN-ALI-CARDAPIO-028`); suíte `web-app/foods`, 420 sem falha |
+| E4 | 2027-01-01 | `2ba0c05ded` | Local (Vitest, nuvem) | passou | [PR 1148](https://github.com/titsch-guilherme/my-family-pal/pull/1148): depois da revisão, o dia segue até a tela do registro aberta depois da virada (painel, Calorias rápidas, código de barras); suíte `web-app/foods`, 424 sem falha |
 
 ## 3. RNF verificados junto
 
