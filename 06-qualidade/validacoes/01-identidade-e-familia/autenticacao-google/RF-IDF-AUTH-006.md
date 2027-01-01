@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 rf: RF-IDF-AUTH-006
 status_teste: verificado em dev   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-27
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-AUTH-006 Sessão mantida entre aberturas
@@ -48,16 +48,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sessão expirada ou revogada | ios | mockado (integração: CognitoSessionProvider e HTTPTokenEndpoint reais, /oauth2/token simulado em URLProtocol) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/SessionAcrossLaunchesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | ios | unidade (AppSession sobre o CognitoSessionProvider, com o /oauth2/token simulado) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | ios | integração (app montado, adaptadores em memória, no simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/PersonChangeTests.swift` | Local (simulador iPhone, macOS) | E16 | passou |
-| C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E10 | passou |
-| C01 Reabrir o app com sessão válida | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E10 | passou |
-| C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E10 | passou |
-| C02 Sessão expirada ou revogada | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E10 | passou |
-| C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E10 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C01 Reabrir o app com sessão válida | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
+| C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C02 Sessão expirada ou revogada | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
+| C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
 | C01 Reabrir o app com sessão válida | web | E2E (Playwright caixa preta contra dev: recarga e aba nova) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | web | E2E (Playwright caixa preta contra dev: aba nova, recarga e login com `returnTo`) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | and | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | ios | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
-| C03 Abrir um endereço do web-app com sessão válida | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E10 | passou |
+| C03 Abrir um endereço do web-app com sessão válida | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
 
 ## 2. Execuções
 
@@ -85,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-27 | `74e5f51939` | dev (Maestro, emulador Android; app `dev` desse commit) | passou | PR titsch-guilherme/my-family-pal#897; jornadas `01/08-sair-sem-conexao` (nova: sai em modo avião e entra com outra conta), `01/01-primeiro-acesso`, `01/07-o-que-o-dependente-com-conta-faz` e `00/01-navegacao-e-dados`, 4 de 4. No mesmo commit, a suíte JVM do app inteira: 3.582 testes, nenhum falhou |
 | E19 | 2026-12-27 | `34e708b06d` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#925 (branch `claude/excluir-conta-senha-android`), DIV-2213: quem acaba de criar ou de entrar numa família abre o app sem conexão, sem os dados da família anterior; suíte JVM do módulo 01 no app, 3.614 testes, nenhum falhou |
 | E20 | 2026-12-27 | `3672382991` | dev (Maestro, emulador Android; app `dev` do commit `3672382991`) | passou | PR titsch-guilherme/my-family-pal#925; jornada `01/01-primeiro-acesso`, que fecha e reabre o app com a sessão |
+| E21 | 2027-01-01 | `b24cf60a9d` | Local Linux (nuvem): Vitest (serviço, web) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#1196 (branch `claude/project-thread-27960d`), DIV-2784: só a recusa do Cognito encerra a sessão; serviço 311 command-side e 220 query-side, web-auth 89, família 240, shell 257; os testes novos foram vistos falhar sem a correção |
 
 ## 3. RNF verificados junto
 
