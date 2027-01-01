@@ -201,6 +201,8 @@ fun MfpNavRail(destinations: List<MfpNavDestination>, selected: Any?, onSelect: 
                 .fillMaxHeight()
                 .navigationGroup(label)
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
+                // A phone on its side can be lower than the five items: the last ones are reached by scrolling (DIV-2730).
+                .verticalScroll(rememberScrollState())
                 .padding(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
