@@ -16,7 +16,7 @@ import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.ts
 import { t } from './texts.ts';
 import { useFoodFormsOver } from './food-draft.ts';
 import { commandErrorText } from './error-text.ts';
-import { errorCode, foodsKeys, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+import { errorCode, firstRead, foodsKeys, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 import { useFoodUnits } from './food-units.ts';
 
 export const foodPaths = {
@@ -45,7 +45,8 @@ export function FoodDetailPage() {
   const [chosen, setChosen] = useState<string | undefined>();
   const canEdit = context.data?.canEdit ?? false;
 
-  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading shape="item" /></Screen>;
+  const first = firstRead(context, food);
+  if (first.loading) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading shape="item" /></Screen>;
   if (food.isError || !food.data || !context.data) {
     const gone = errorCode(food.error) === 'food-not-found';
     return (
@@ -54,7 +55,7 @@ export function FoodDetailPage() {
           role="alert"
           tone={gone ? 'alimentacao' : 'danger'}
           title={gone ? t.foods.notFound : t.common.loadError}
-          actions={gone ? undefined : <Button variant="outline" onClick={() => void food.refetch()}>{t.common.retry}</Button>}
+          actions={gone ? undefined : <Button variant="outline" onClick={first.retry}>{t.common.retry}</Button>}
         />
       </Screen>
     );

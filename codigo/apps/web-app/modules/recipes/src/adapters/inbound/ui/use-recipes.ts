@@ -61,6 +61,16 @@ export function useRecipesContext() {
   return !context.data && context.isFetching ? ({ ...context, isPending: true } as typeof context) : context;
 }
 
+/**
+ * A screen of one recipe. Nothing else is read without the context, so a context that failed is a failure of the screen and
+ * not a recipe still loading; "Tentar de novo" reads the context then, and the recipe otherwise (DIV-2802).
+ */
+export const firstRead = (context: Read, recipe: Read) => ({
+  loading: context.isPending || (!!context.data && recipe.isPending),
+  retry: () => void (context.data ? recipe : context).refetch(),
+});
+type Read = { readonly isPending: boolean; readonly data?: unknown; readonly refetch: () => unknown };
+
 /** RN-ALI-RECEITA-008: search ignores case and accents; one character does not search yet. */
 export const searchText = (text: string) => (text.trim().length >= 2 ? text.trim() : '');
 
