@@ -86,7 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2026-12-27 | `34e708b06d` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#925 (branch `claude/excluir-conta-senha-android`), DIV-2213: quem acaba de criar ou de entrar numa família abre o app sem conexão, sem os dados da família anterior; suíte JVM do módulo 01 no app, 3.614 testes, nenhum falhou |
 | E20 | 2026-12-27 | `3672382991` | dev (Maestro, emulador Android; app `dev` do commit `3672382991`) | passou | PR titsch-guilherme/my-family-pal#925; jornada `01/01-primeiro-acesso`, que fecha e reabre o app com a sessão |
 | E21 | 2027-01-01 | `b24cf60a9d` | Local Linux (nuvem): Vitest (serviço, web) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#1196 (branch `claude/project-thread-27960d`), DIV-2784: só a recusa do Cognito encerra a sessão; serviço 311 command-side e 220 query-side, web-auth 89, família 240, shell 257; os testes novos foram vistos falhar sem a correção |
-| E22 | 2027-01-01 | `9065f64a6c` | Local Linux (nuvem): Gradle JVM (Android) | passou | DIV-2785, Android: a falha do gatilho de token mantém a sessão, e a recusa de propósito a encerra; `core/auth` inteiro; 38 testes; o da falha do gatilho foi visto falhar sem a correção |
+| E22 | 2027-01-01 | `9065f64a6c` | Local Linux (nuvem): Gradle JVM (Android) | passou | PR titsch-guilherme/my-family-pal#1202 (branch `claude/falha-do-gatilho-de-token-android-1798819644`), DIV-2785, Android: a falha do gatilho de token mantém a sessão, e a recusa de propósito a encerra; `core/auth` inteiro; 38 testes; o da falha do gatilho foi visto falhar sem a correção |
 
 ## 3. RNF verificados junto
 
