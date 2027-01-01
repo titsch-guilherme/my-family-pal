@@ -168,7 +168,7 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
 
     it('"sim" makes it when the assistant asked', async () => {
       const chat = await weighed();
-      await chat.next('você registrou?', say('Sim. Quer registrar outra vez?'));
+      await chat.next('você registrou?', say('Sim. **Quer registrar outra vez?** 🙂'));
       await chat.next('sim', weigh(71.4), say('Registrei.'));
       expect(chat.commands('RecordProgress')).toHaveLength(2);
     });

@@ -117,7 +117,7 @@ const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: 
 /** What is not made again, because the request does not ask for anything: a button and a photo always do. */
 const closedFor = (history: readonly Message[], text: string, asks: boolean): readonly Made[] => {
   const last = history.findLast(({ role }) => role === 'assistant')?.parts.findLast(({ type }) => type === 'text')?.text;
-  return asks || asksForMore(text, String(last ?? '').trim().endsWith('?')) ? [] : history.flatMap(madeIn);
+  return asks || asksForMore(text, /\?[^\p{L}\p{N}]*$/u.test(String(last ?? ''))) ? [] : history.flatMap(madeIn);
 };
 
 const messageFrom = (base: Message, { outcome, parts, changed, made }: TurnResult, cards: readonly MessagePart[]): Message => ({
