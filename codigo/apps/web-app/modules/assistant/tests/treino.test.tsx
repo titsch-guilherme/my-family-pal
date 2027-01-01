@@ -4,6 +4,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { guide, workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
+import type { MessagePart } from '../src/domain/conversation.ts';
 import type { Workout } from '../src/domain/workout.ts';
 import { button, DONE, FakeDevice, field, open, PULL, says, ScriptedGateway, ScriptedWorkouts, send, setOnline, STARTED } from './harness.tsx';
 
@@ -230,6 +231,47 @@ describe('logging a set', () => {
     await gateway.say(STARTED, { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'session_action', sessionId: 's1', sessionRevision: 7, action: 'log_set', titleKey: 'assistant.workout.setLogged', titleParams: { n: '2' }, meta: 'Puxada na polia', state } as never }, DONE, 'end');
     expect(screen.getByText(notice)).toBeTruthy();
     expect(screen.queryByText(/Série 2 registrada/)).toBeNull();
+  });
+
+  describe('a conversation that was had on the phone (DIV-2820)', () => {
+    const SET = { type: 'session_action', titleKey: 'assistant.workout.setLogged', titleParams: { n: '2' }, meta: 'Puxada na polia' } as const;
+    const REFUSED = [['stale', 'Nada foi registrado: o treino mudou enquanto eu respondia.'], ['failed', 'Não consegui concluir. Nada foi alterado.']] as const;
+    const read = (...parts: readonly MessagePart[]) => open(new ScriptedGateway(), { conversationId: 'c1', messages: [{ messageId: 'a1', role: 'assistant', state: 'complete', parts }] });
+    const text = (said: string): MessagePart => ({ type: 'text', text: said });
+
+    it.each(REFUSED)('[RF-IA-TREINO-003] C09 the answer does not say that it logged what the phone told as %s', async (state, notice) => {
+      await read(text('Vou registrar a série atual.'), text('Registrei a série 2 com 30 kg.'), { ...SET, state });
+      expect(screen.getByText(notice)).toBeTruthy();
+      expect(screen.getByText('Vou registrar a série atual.')).toBeTruthy();
+      expect(screen.queryByText('Registrei a série 2 com 30 kg.')).toBeNull();
+    });
+
+    it('also when the text comes after what was asked of the phone', async () => {
+      await read({ ...SET, state: 'stale' }, text('Registrei a série 2 com 30 kg.'));
+      expect(screen.getByText('Nada foi registrado: o treino mudou enquanto eu respondia.')).toBeTruthy();
+      expect(screen.queryByText('Registrei a série 2 com 30 kg.')).toBeNull();
+    });
+
+    it('keeps the card of what was saved in the same answer', async () => {
+      await read({ type: 'result_card', actionId: 'x', domain: 'health', title: 'Peso registrado', meta: '82 kg' }, text('Registrei o peso e a série 2.'), { ...SET, state: 'stale' });
+      expect(screen.getByText('Peso registrado')).toBeTruthy();
+      expect(screen.getByText('Nada foi registrado: o treino mudou enquanto eu respondia.')).toBeTruthy();
+      expect(screen.queryByText('Registrei o peso e a série 2.')).toBeNull();
+    });
+
+    it.each(['proposed', 'applied', 'undone'] as const)('keeps the text of a set that is %s', async (state) => {
+      await read(text('Registrei a série 2 com 30 kg.'), { ...SET, state });
+      expect(screen.getByText('Registrei a série 2 com 30 kg.')).toBeTruthy();
+      expect(screen.getByText(/Série 2 registrada/)).toBeTruthy();
+      expect(screen.queryAllByText('Desfeito')).toHaveLength(state === 'undone' ? 1 : 0);
+    });
+
+    it('keeps what was said before a confirmation, when the phone refuses after the touch', async () => {
+      const card = { type: 'confirmation', pendingActionId: 'p1', level: 'simple', titleKey: 'assistant.workout.discard', details: [], confirmLabelKey: 'assistant.workout.discard', actor: 'Guilherme', state: 'confirmed', expiresAt: '2026-12-31T00:00:00Z' } as MessagePart;
+      await read(text('Isso apaga as séries de hoje.'), card, { ...SET, state: 'stale' });
+      expect(screen.getByText('Isso apaga as séries de hoje.')).toBeTruthy();
+      expect(screen.getByText('Nada foi registrado: o treino mudou enquanto eu respondia.')).toBeTruthy();
+    });
   });
 
   it('tells nothing of the workout outside the workout mode', async () => {
