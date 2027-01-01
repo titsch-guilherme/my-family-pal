@@ -193,7 +193,7 @@ private fun PlanSummary(s: MenuPlanViewModel.State, plan: MenuPlan, vm: MenuPlan
     val error by vm.error.collectAsStateWithLifecycle()
     val missing = plan.missingCount(s.days)
     // A dish of a meal that is no longer planned does not count: it would create an empty week.
-    val nothing = plan.choicesToSend(s.days).none { it.recipeId != null }
+    val nothing = plan.choicesToSend(s.days).none { it.isPlanned }
     PlanFrame(
         s, vm, snackbar,
         dock = { MfpButton(stringResource(R.string.menu_plan_create), vm::create, it, enabled = !nothing && s.menu !is Load.Loading, busy = busy && !s.replacing, large = true) },

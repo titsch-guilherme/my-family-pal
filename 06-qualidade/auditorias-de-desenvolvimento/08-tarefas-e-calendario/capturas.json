@@ -103,9 +103,9 @@
       "tema": "claro",
       "descricao": "Escolher as agendas: todas começam desligadas",
       "roteiro": "agendas-conectadas-escolher",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19534)",
-      "sha": "b0be3a4a78",
-      "capturado_em": "2027-01-01T04:40:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26450)",
+      "sha": "88fc82209b",
+      "capturado_em": "2027-01-01T15:39:03",
       "origem": "playwright"
     },
     {
@@ -123,9 +123,9 @@
       "tema": "claro",
       "descricao": "De onde vem a agenda",
       "roteiro": "agendas-conectadas-escolher-origem",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19534)",
-      "sha": "b0be3a4a78",
-      "capturado_em": "2027-01-01T04:40:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26450)",
+      "sha": "88fc82209b",
+      "capturado_em": "2027-01-01T15:38:40",
       "origem": "playwright"
     },
     {
@@ -144,9 +144,9 @@
       "tema": "claro",
       "descricao": "A pessoa cancelou no Google",
       "roteiro": "agendas-conectadas-google-cancelado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19534)",
-      "sha": "b0be3a4a78",
-      "capturado_em": "2027-01-01T04:40:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26450)",
+      "sha": "88fc82209b",
+      "capturado_em": "2027-01-01T15:38:50",
       "origem": "playwright"
     },
     {
@@ -165,9 +165,9 @@
       "tema": "claro",
       "descricao": "Antes de abrir o Google: o que será lido",
       "roteiro": "agendas-conectadas-google",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19534)",
-      "sha": "b0be3a4a78",
-      "capturado_em": "2027-01-01T04:40:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26450)",
+      "sha": "88fc82209b",
+      "capturado_em": "2027-01-01T15:38:45",
       "origem": "playwright"
     },
     {
@@ -184,9 +184,9 @@
       "tema": "claro",
       "descricao": "Faltou dar a permissão de leitura",
       "roteiro": "agendas-conectadas-google-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19534)",
-      "sha": "b0be3a4a78",
-      "capturado_em": "2027-01-01T04:40:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26450)",
+      "sha": "88fc82209b",
+      "capturado_em": "2027-01-01T15:38:55",
       "origem": "playwright"
     },
     {

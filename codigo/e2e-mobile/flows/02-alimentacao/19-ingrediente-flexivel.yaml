@@ -564,23 +564,10 @@ onFlowComplete:
     env:
       RECEITA: "Frango grelhado"
 - runFlow: ../../subflows/ajustar-ultima-refeicao.yaml
-- scrollUntilVisible:
-    element: "Trocar a receita"
-    direction: DOWN
 - runFlow:
-    file: ../../subflows/centralizar-no-iphone.yaml
+    file: ../../subflows/trocar-a-receita.yaml
     env:
-      ALVO: "Trocar a receita"
-- tapOn: "Trocar a receita"
-- extendedWaitUntil:
-    visible: "Escolher a receita"
-    timeout: 15000
-- tapOn:
-    text: "Frango com arroz"
-    below: "Escolher a receita"
-- extendedWaitUntil:
-    visible: "Trocar a receita"
-    timeout: 15000
+      RECEITA: "Frango com arroz"
 - runFlow:
     file: ../../subflows/esperar-calculo-da-refeicao.yaml
     env:

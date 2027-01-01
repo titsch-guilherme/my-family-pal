@@ -3,11 +3,11 @@ import Observation
 
 /// "Montar passo a passo" (prototype Cardapio, states montarInicio to montarSubstituir): the week and the meals to plan, a
 /// step for each day and the summary that creates the draft. The choices stay on the device at each change.
-/// RF-ALI-CARDAPIO-016, -017 and RN-ALI-CARDAPIO-021, -022.
+/// RF-ALI-CARDAPIO-016, -017, -021 and RN-ALI-CARDAPIO-021, -022.
 @Observable @MainActor
 public final class MenuPlanModel: MenuCommandModel {
     public enum Step: Hashable, Sendable { case start, day(MenuDay), summary }
-    public enum Sheet: Hashable, Sendable { case all, copy, repeatMeal(Meal) }
+    public enum Sheet: Hashable, Sendable { case copy, repeatMeal(Meal) }
     /// "Completar com o app", on screen until its phrases are over.
     public enum Waiting: Sendable { case running, ready }
 
@@ -39,6 +39,11 @@ public final class MenuPlanModel: MenuCommandModel {
     /// The week got a menu, or already had one: "Criar cardápio" asks before replacing it.
     public var replacing = false
     public var sheet: Sheet?
+    /// The restrictions of each meal in "Copiar de", by meal; nil before it opens (RF-ALI-CARDAPIO-021 C07).
+    public private(set) var copyWarnings: Load<[Meal: [String]]>?
+    /// The search of foods and recipes, open over the day, and what the meal already had (RN-ALI-CARDAPIO-027).
+    public private(set) var search: MenuSearchRequest?
+    @ObservationIgnored private var searchedFrom: [PickedItem] = []
     /// The open meal the person tapped; else, the first one.
     private var picked: Meal?
     public var repeatDays: [MenuDay] = []
@@ -151,6 +156,7 @@ public final class MenuPlanModel: MenuCommandModel {
 
     public func go(_ step: Step) {
         picked = nil
+        search = nil
         lastOfDay = nil
         previewError = nil
         completeError = nil
@@ -208,7 +214,7 @@ public final class MenuPlanModel: MenuCommandModel {
     /// Asks what is not answered yet; a new choice cancels it and asks again.
     public func loadPreviews() async {
         guard let ctx = content?.context else { return }
-        let missing = questions.filter { answers[$0] == nil }
+        let asked = plan, missing = questions.filter { answers[$0] == nil }
         previewError = nil
         let useCases = self.useCases
         await withTaskGroup(of: (PreviewInput, Result<DayPreview, any Error>).self) { group in
@@ -226,9 +232,9 @@ public final class MenuPlanModel: MenuCommandModel {
         if Task.isCancelled { return }
         if let day, let q = questions.first, let answer = answers[q], answer.date == day { lastOfDay = answer }
         // C12: a dish that left the catalog in the middle of the plan opens its meal again.
-        if let plan {
-            let lost = questions.flatMap { answers[$0]?.unavailable ?? [] }.filter { plan.dish($0.date, $0.meal) != nil }
-            if !lost.isEmpty { await keep(plan.reopening(lost)) }
+        if let plan, let asked {
+            let left = plan.removing(questions.flatMap { answers[$0]?.unavailable ?? [] }, asked: asked)
+            if left != plan { await keep(left) }
         }
     }
 
@@ -241,11 +247,14 @@ public final class MenuPlanModel: MenuCommandModel {
     }
     /// Nil while they are being calculated.
     public var suggestions: [Suggestion]? { openMeal == nil ? nil : questions.first.flatMap { answers[$0]?.suggestions } }
-    /// The amounts of a chosen meal.
+    private func choice(_ meal: Meal) -> MealChoice? { day.flatMap { plan?.choice($0, meal) } }
+    /// The amounts of a meal of a single dish.
     public func planned(_ meal: Meal) -> MenuMeal? {
-        guard let day, let id = plan?.dish(day, meal) else { return nil }
-        return preview?.meals.first { $0.meal == meal && $0.recipeId == id }
+        guard let id = choice(meal)?.recipeId else { return nil }
+        return preview?.meals.first { $0.meal == meal && $0.items.isEmpty && $0.recipeId == id }
     }
+    /// The same of an item of the meal.
+    public func plannedItem(_ meal: Meal, _ itemId: String) -> MenuItem? { preview?.meals.first { $0.meal == meal }?.items.first { $0.itemId == itemId } }
 
     public func coverage(_ date: MenuDay) -> [Coverage] { input(date).flatMap { answers[$0]?.coverage } ?? [] }
     public func dish(_ id: String?) -> Dish? { dishes.value?.first { $0.recipeId == id } }
@@ -253,11 +262,48 @@ public final class MenuPlanModel: MenuCommandModel {
     public func open(_ meal: Meal) { picked = meal }
 
     /// `recipeId` nil: "Não planejar".
-    public func choose(_ meal: Meal, _ recipeId: String?) async {
+    public func choose(_ meal: Meal, _ recipeId: String?) async { await choose(meal, content: recipeId.map(MealContent.dish)) }
+
+    public func choose(_ meal: Meal, content: MealContent?) async {
         guard let day, let plan else { return }
         sheet = nil
         picked = nil
-        await keep(plan.accepting(dish(recipeId)).choosing([MealChoice(day, meal, recipeId)]))
+        let choice = MealChoice(day, meal, content: content)
+        await keep(plan.accepting(choice.ids, dishes.value ?? []).choosing([choice]))
+    }
+
+    /// The items of the meal, whatever was chosen: a food of the app's choice comes with its serving in the preview.
+    private func items(_ meal: Meal) -> [PickedItem] {
+        guard let choice = choice(meal) else { return [] }
+        guard let id = choice.recipeId else { return choice.items }
+        return planned(meal)?.picked ?? [PickedItem(food: false, id, name: dish(id)?.name)]
+    }
+
+    /// Room for one more, and what is there is already known: without the amounts, a food has no serving to start from.
+    public func canAdd(_ meal: Meal) -> Bool {
+        guard let choice = choice(meal) else { return true }
+        return choice.recipeId == nil ? choice.items.count < MenuRules.mealItemsMax : planned(meal) != nil
+    }
+
+    /// The search of the Diary, for this meal; what is picked joins what the meal has.
+    public func openSearch(_ meal: Meal) {
+        guard let day, canAdd(meal) else { return }
+        searchedFrom = items(meal)
+        search = MenuSearchRequest(date: day, meal: meal, room: MenuRules.mealItemsMax - searchedFrom.count, swap: false)
+    }
+
+    public func closeSearch() { search = nil }
+
+    public func use(_ foods: [PickedItem]) async {
+        guard let request = search else { return }
+        search = nil
+        if !foods.isEmpty { await choose(request.meal, content: MealContent(searchedFrom.adding(foods))) }
+    }
+
+    /// "Tirar" of an item.
+    public func remove(_ itemId: String, _ meal: Meal) async {
+        guard let day, let plan else { return }
+        await keep(plan.removing(itemId, day, meal))
     }
 
     public func swap(_ meal: Meal) async {
@@ -271,11 +317,35 @@ public final class MenuPlanModel: MenuCommandModel {
         return CopySource(plan, day, days: s.days, before: s.lastWeek + ((s.menu.value ?? nil)?.meals ?? [])) { dish($0) != nil }
     }
 
+    public func openCopy() async {
+        sheet = .copy
+        await loadCopyWarnings()
+    }
+
+    /// What the meals to copy have against someone's restrictions: a food nobody marked for the menu is not on the list of dishes.
+    public func loadCopyWarnings() async {
+        guard let s = content, let day, let source = copySource else { return }
+        copyWarnings = .loading
+        do {
+            let read = try await useCases.preview(s.context, PreviewInput(date: day, choices: source.meals.map { $0.at(day, $0.meal).toSend }))
+            copyWarnings = .ready(Dictionary(read.meals.map { ($0.meal, $0.warnings) }) { $1 })
+        } catch {
+            copyWarnings = .failed(asMenuError(error))
+        }
+    }
+
+    public func warnings(copying choice: MealChoice) -> [String] {
+        copyWarnings?.value?[choice.meal] ?? choice.ids.flatMap { dish($0)?.warnings ?? [] }.reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
+    }
+
+    /// A food that is not on the list says nothing of its restrictions until they are read.
+    public func canCopy(_ choice: MealChoice) -> Bool { copyWarnings?.value != nil || choice.ids.allSatisfy { dish($0) != nil } }
+
     public func copyDay() async {
         guard let day, let plan, let source = copySource else { return }
         sheet = nil
         picked = nil
-        await keep(source.meals.reduce(plan.copyingDay(day, from: source)) { $0.accepting(dish($1.recipeId)) })
+        await keep(plan.copyingDay(day, from: source).accepting(source.meals.flatMap(\.ids), dishes.value ?? []))
     }
 
     public func openRepeat(_ meal: Meal) {
@@ -290,17 +360,17 @@ public final class MenuPlanModel: MenuCommandModel {
 
     /// C06: a day with another choice asks before losing it.
     public func repeatMeal() async {
-        guard case .repeatMeal(let meal) = sheet, let day, let plan, let id = plan.dish(day, meal), !repeatDays.isEmpty else { return }
-        repeatConflicts = plan.conflicts(meal, id, repeatDays)
+        guard case .repeatMeal(let meal) = sheet, let plan, let choice = choice(meal), !repeatDays.isEmpty else { return }
+        repeatConflicts = plan.conflicts(choice, repeatDays)
         if repeatConflicts.isEmpty { await repeatMeal(replacing: true) }
     }
 
     /// `replacing` false ("Manter"): the days with another choice keep it.
     public func repeatMeal(replacing: Bool) async {
-        guard case .repeatMeal(let meal) = sheet, let day, let plan, let id = plan.dish(day, meal) else { return }
+        guard case .repeatMeal(let meal) = sheet, let plan, let choice = choice(meal) else { return }
         let dates = repeatDays.filter { replacing || !repeatConflicts.contains($0) }
         cancelRepeat()
-        await keep(plan.choosing(dates.map { MealChoice($0, meal, id) }))
+        await keep(plan.choosing(dates.map { choice.at($0, meal) }))
     }
 
     public func cancelRepeat() { sheet = nil; repeatConflicts = [] }
@@ -315,9 +385,9 @@ public final class MenuPlanModel: MenuCommandModel {
         let input = PreviewInput(date: first, choices: plan.toSend(s.days), includeLateSnack: plan.meals.contains(.lateSnack), complete: true)
         do {
             let done = try await useCases.preview(s.context, input)
-            let now = plan.reopening(done.unavailable.filter { plan.dish($0.date, $0.meal) != nil })
+            let now = plan.removing(done.unavailable, asked: plan)
             await keep(now.choosing(done.completed.filter { c in
-                c.recipeId != nil && plan.meals.contains(c.meal) && s.days.contains(c.date) && now.choice(c.date, c.meal) == nil
+                c.content != nil && plan.meals.contains(c.meal) && s.days.contains(c.date) && now.choice(c.date, c.meal) == nil
             }))
             waiting = .ready
         } catch {
@@ -334,7 +404,7 @@ public final class MenuPlanModel: MenuCommandModel {
     /// Nothing chosen, or only in meals that left the plan: there is no menu to create.
     public var canCreate: Bool {
         guard let s = content, let plan = s.plan, s.menu != .loading else { return false }
-        return plan.toSend(s.days).contains { $0.recipeId != nil }
+        return plan.toSend(s.days).contains { $0.content != nil }
     }
 
     /// A week with a menu asks first. True: the draft is made, and the screen is over.

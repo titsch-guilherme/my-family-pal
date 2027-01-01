@@ -37,4 +37,10 @@ public final class FoodsModule: Sendable {
         DiaryRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, shoppingList: shoppingList, navigator: navigator,
                       connectivity: connectivity, onDepthChange: onDepthChange)
     }
+
+    /// The search of the diary over the menu: what is picked for the meal goes to `onPicked` (RF-ALI-CARDAPIO-021).
+    @MainActor public func makeMenuSearch(_ search: MenuMealSearch, navigator: (any Navigator)? = nil, onPicked: @escaping ([Chosen]) -> Void,
+                                          onBack: @escaping () -> Void) -> some View {
+        MenuSearchView(useCases: useCases, changes: changes, search: search, navigator: navigator, onPicked: onPicked, onBack: onBack)
+    }
 }

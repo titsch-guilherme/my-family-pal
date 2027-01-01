@@ -42,8 +42,8 @@ const requestLabel = async (read: Read, constraint: Constraint, locale: Locale):
 /** What is asked of the week, in words, and the menu it would replace. */
 const askedOf = async (read: Read, args: Args, context: ToolContext) => {
   const { locale, today } = context;
-  const weekStart = String(args.weekStart);
-  if (mondayOf(weekStart) !== weekStart) return invalid(`weekStart has to be a Monday: ${mondayOf(weekStart)} is the one of that week.`);
+  // Any day says which week it is, and the card tells the person the week (DIV-2779).
+  const weekStart = mondayOf(String(args.weekStart));
   if (weekStart < mondayOf(today)) return invalid('That week is over: a menu is only made for this week or a later one.');
   const { includeLateSnack, constraints = [] } = (args.options ?? {}) as { readonly includeLateSnack?: boolean; readonly constraints?: readonly Constraint[] };
   const [replaced, requests] = await Promise.all([menuOf(read, weekStart), Promise.all(constraints.map((constraint) => requestLabel(read, constraint, locale)))]);
@@ -61,6 +61,7 @@ export const generateWeeklyMenu: DescribeDirect = async (args, context, read) =>
     title: 'menu.generate',
     value: joined(range, ...extras, ...requests),
     result: { title: textOf('menu.title', locale), meta: joined(range, textOf('menu.statusDraft', locale), ...extras), link: { destination: 'nutrition.menu', entityId: weekStart } },
+    added: { weekStart },
     requests,
   };
 };
@@ -69,10 +70,10 @@ export const generateWeeklyMenu: DescribeDirect = async (args, context, read) =>
 export const confirmGenerateWeeklyMenu = card(async (read, args, context) => {
   const asked: Awaited<ReturnType<typeof askedOf>> | Refusal = await askedOf(read, args, context);
   if (isRefusal(asked)) return asked;
-  const { range, replaced, requests, extras } = asked;
+  const { weekStart, range, replaced, requests, extras } = asked;
   const asks = [...extras, ...requests];
   const changes = asks.map((extra) => ['change', extra] as const);
-  if (!replaced) return { level: 'simple', title: 'menu.generate', details: [['data', range], ...changes], note: joined(range, ...asks), requests };
+  if (!replaced) return { level: 'simple', title: 'menu.generate', details: [['data', range], ...changes], note: joined(range, ...asks), accepted: { weekStart }, requests };
   return {
     level: 'simple',
     title: 'menu.replaceWeekTitle',
@@ -80,7 +81,7 @@ export const confirmGenerateWeeklyMenu = card(async (read, args, context) => {
     details: [...changes, ['effect', { text: replaced.status === 'approved' ? 'menu.replaceApprovedHint' : 'menu.replaceDraftHint' }]],
     confirm: 'menu.replace',
     ...(asks.length > 0 ? { note: joined(...asks) } : {}),
-    accepted: { replaceExisting: true },
+    accepted: { weekStart, replaceExisting: true },
     requests,
   };
 });

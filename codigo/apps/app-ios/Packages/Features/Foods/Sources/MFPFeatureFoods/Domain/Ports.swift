@@ -51,6 +51,8 @@ public protocol FoodsGateway: Sendable {
     /// `ingredientAmounts` are of either, only what the member changed (RF-ALI-DIARIO-019).
     func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?,
                         ingredientAmounts: [IngredientAmount]) async throws -> LogResult
+    /// The items eaten of a planned meal with several, all of them or none (RF-ALI-CARDAPIO-021 C09).
+    func logPlannedItems(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [PlannedItemLog]) async throws -> LogResult
     func copyMeal(familyId: String, memberId: String, fromDate: DiaryDay, fromMeal: Meal, toDate: DiaryDay, toMeal: Meal) async throws -> LogResult
     /// Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02).
     func searchRecipes(familyId: String, text: String) async throws -> [RecipeHit]

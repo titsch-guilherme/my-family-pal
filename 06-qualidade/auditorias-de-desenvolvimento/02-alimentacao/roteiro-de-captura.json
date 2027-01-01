@@ -3578,39 +3578,6 @@
    "como_chegar": "Cardapio, estado `refeicaoNaoLida` do protótipo: a leitura das restrições de Lia falha (persona `sem-leitura` no web local)"
   },
   {
-   "id": "cardapio-trocar-nao-lida",
-   "tela": "Cardapio",
-   "estado": "trocarNaoLida",
-   "rfs": [
-    "RF-ALI-RESTRICAO-004"
-   ],
-   "criterios": [
-    "RF-ALI-RESTRICAO-004:C06"
-   ],
-   "descricao": "Trocar a receita sem ler as restrições de alguém: pergunta antes",
-   "plataformas": [
-    "and",
-    "ios"
-   ],
-   "como_chegar": "Cardapio, estado `trocarNaoLida` do protótipo: escolher o strogonoff com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local)"
-  },
-  {
-   "id": "cardapio-trocar-sem-lista",
-   "tela": "Cardapio",
-   "estado": "trocarSemLista",
-   "rfs": [
-    "RF-ALI-RESTRICAO-004"
-   ],
-   "criterios": [
-    "RF-ALI-RESTRICAO-004:C07"
-   ],
-   "descricao": "Trocar a receita sem ler a lista de membros: pergunta sem nome",
-   "plataformas": [
-    "ios"
-   ],
-   "como_chegar": "Cardapio, estado `trocarSemLista` do protótipo: escolher a sopa de lentilha com a leitura da lista de membros falhando"
-  },
-  {
    "id": "cardapio-montar-continuar",
    "tela": "Cardapio",
    "estado": "montarContinuar",
@@ -3745,23 +3712,6 @@
     ]
    },
    "como_chegar": "Cardapio, estado `montarDia` do protótipo: Escolher as refeições do dia, com sugestões e a cobertura"
-  },
-  {
-   "id": "cardapio-montar-todas",
-   "tela": "Cardapio",
-   "estado": "montarTodas",
-   "rfs": [
-    "RF-ALI-CARDAPIO-016"
-   ],
-   "criterios": [
-    "C05"
-   ],
-   "descricao": "Todas as receitas, com aviso de restrição",
-   "plataformas": [
-    "and",
-    "ios"
-   ],
-   "como_chegar": "Cardapio, estado `montarTodas` do protótipo: Todas as receitas, com aviso de restrição (Android e iPhone, até trocarem a lista pela busca do Diário: RN-ALI-CARDAPIO-027)"
   },
   {
    "id": "cardapio-montar-dia-pronto",
@@ -7899,7 +7849,9 @@
    ],
    "descricao": "Semana com uma refeição de vários itens: o nome junta os itens",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu?persona=varios",
@@ -7925,7 +7877,9 @@
    ],
    "descricao": "Ajustar uma refeição com vários itens: uma barra por item e a do prato",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=varios",
@@ -7951,7 +7905,9 @@
    ],
    "descricao": "Passo a passo: almoço com quatro itens da busca, cada um com a quantidade de cada pessoa",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/plan?week=2026-12-14&persona=montar",
@@ -8094,7 +8050,9 @@
    ],
    "descricao": "Passo a passo: dia pronto com uma refeição de vários itens",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/plan?week=2026-12-14&persona=montar",
@@ -8250,7 +8208,9 @@
    ],
    "descricao": "No cardápio: a mesma busca do Diário, com alimentos e receitas",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/plan?week=2026-12-14&persona=montar",
@@ -8304,7 +8264,9 @@
    ],
    "descricao": "No cardápio: resultados com receitas da família e alimentos do catálogo",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/plan?week=2026-12-14&persona=montar",
@@ -8369,7 +8331,9 @@
    ],
    "descricao": "No cardápio: quanto de um alimento na porção de partida",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/plan?week=2026-12-14&persona=montar",
@@ -8434,7 +8398,9 @@
    ],
    "descricao": "No cardápio: vários itens escolhidos para a mesma refeição",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/plan?week=2026-12-14&persona=montar",
@@ -8518,7 +8484,9 @@
    ],
    "descricao": "No cardápio: um aviso só, com a restrição de quem come",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "menu/plan?week=2026-12-14&persona=montar",
@@ -8612,7 +8580,9 @@
    ],
    "descricao": "Trocar a receita sem ler as restrições de alguém: a busca pergunta antes",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "foods/for-menu?date=2026-12-14&meal=lunch&room=10&swap=1&returnTo=%2Fmenu%2Fplan%3Fweek%3D2026-12-14&persona=sem-leitura",
@@ -8648,7 +8618,9 @@
    },
    "como_chegar": "Busca do cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ]
   },
   {
@@ -8664,7 +8636,9 @@
    ],
    "descricao": "Trocar sem ler a lista de membros: a busca pergunta antes",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "foods/for-menu?date=2026-12-14&meal=lunch&room=10&swap=1&returnTo=%2Fmenu%2Fplan%3Fweek%3D2026-12-14&persona=sem-lista",
@@ -8700,7 +8674,9 @@
    },
    "como_chegar": "Busca do cardápio sem a lista de membros (persona `sem-lista` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ]
   }
  ]
