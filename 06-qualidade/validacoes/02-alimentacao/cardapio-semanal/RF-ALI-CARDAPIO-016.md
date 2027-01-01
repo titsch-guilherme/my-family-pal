@@ -39,12 +39,12 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sem dia anterior` | `a6738140ff69728c` | E1 | — |
 | RN | `RN-ALI-CARDAPIO-021` | `e9e74ea1f95bcea2` | E11 | — |
 | RN | `RN-ALI-CARDAPIO-022` | `a0fa2e6190218a10` | E1 | — |
-| RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` | E11 | — |
+| RN | `RN-ALI-CARDAPIO-026` | `32114a4051ae4fb9` | E12 | ali, and, ios |
 | RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` | E11 | — |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` | E11 | — |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E11 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `cd61588430d08b39` | E11 | web |
-| Tela | `alimentacao/Cardapio` | `33c0b402a880c905` | E11 | web |
+| Tela | `alimentacao/AdicionarAlimento` | `d2b144de48dae01b` | E12 | and, ios |
+| Tela | `alimentacao/Cardapio` | `7519d96c2a45cc80` | E12 | and, ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
@@ -85,7 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Começar pelo passo a passo | ali | N/A | N/A — a entrada da montagem é só da tela | — | — | — |
 | C02 Gerar direto, sem o passo a passo | ali | N/A | N/A — o atalho é da tela; a geração direta está no RF-ALI-CARDAPIO-002 | — | — | — |
-| C02 Gerar direto, sem o passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Gerar direto, sem o passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
 | C03 Escolher as refeições de um dia | ali | N/A | N/A — escolher e avançar é da tela; o cálculo do dia está nos C04 a C09 | — | — | — |
 | C04 Proporções calculadas a cada escolha | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E8 | passou |
 | C05 Sugestões respeitam as restrições | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-016.test.ts` | Local (Vitest) | E8 | passou |
@@ -101,22 +101,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C15 Copiar no primeiro dia | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C16 Copiar o dia inteiro | ali | N/A | N/A — copiar é escolher de novo no aparelho | — | — | — |
 | C17 Sem dia anterior | ali | N/A | N/A — a oferta de copiar é da tela | — | — | — |
-| C01 Começar pelo passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C03 Escolher as refeições de um dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C04 Proporções calculadas a cada escolha | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C05 Sugestões respeitam as restrições | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C06 Repetir em outros dias | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C07 Completar com o app | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C08 Criar o rascunho | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C09 Semana que já tem cardápio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C10 Deixar uma refeição sem planejar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C11 Parar e continuar depois | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C12 Receita excluída enquanto a montagem estava parada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C13 Sem permissão | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C14 Copiar o jantar de ontem no almoço | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C15 Copiar no primeiro dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C16 Copiar o dia inteiro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
-| C17 Sem dia anterior | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E9 | passou |
+| C01 Começar pelo passo a passo | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C03 Escolher as refeições de um dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C04 Proporções calculadas a cada escolha | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C05 Sugestões respeitam as restrições | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C06 Repetir em outros dias | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C07 Completar com o app | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C08 Criar o rascunho | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C09 Semana que já tem cardápio | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C10 Deixar uma refeição sem planejar | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C11 Parar e continuar depois | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C12 Receita excluída enquanto a montagem estava parada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C13 Sem permissão | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C14 Copiar o jantar de ontem no almoço | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C15 Copiar no primeiro dia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C16 Copiar o dia inteiro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
+| C17 Sem dia anterior | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-016.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Começar pelo passo a passo | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
 | C02 Gerar direto, sem o passo a passo | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
 | C03 Escolher as refeições de um dia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio016Test.kt` | Local (JVM, Gradle, nuvem) | E10 | passou |
@@ -185,6 +185,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
 | E10 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 | E11 | 2027-01-01 | `ef9789fa24` | Local (swift test, macOS) e dev (Maestro, simulador do iPhone) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): suítes `Foods` 373, `Menu` 228, `Recipes` 76 e `Core` 208, sem falha; jornadas 02/33 e 02/10 em `7d844683b2`, com o mesmo código do cardápio |
+| E12 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 
 ## 3. RNF verificados junto
 
@@ -204,6 +205,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2027-01-01 | só and: RF `RF-ALI-CARDAPIO-016` falta em and, ios; Cenário `Sugestões respeitam as restrições` falta em and, ios; RN `RN-ALI-CARDAPIO-021` falta em and, ios; RN `RN-ALI-CARDAPIO-026` falta em and, ios; RN `RN-ALI-CARDAPIO-027` falta em and, ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios; Tela `alimentacao/AdicionarAlimento` 5b8e8dd6→19c101e0; Tela `alimentacao/Cardapio` falta em and, ios; Componente `FoodItem` falta em and, ios; Componente `MacroSplit` falta em and, ios; Componente `NutritionFacts` falta em and, ios; Componente `ScannerFrame` falta em and, ios; Fluxo `alimentacao/02-planejar-a-semana` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E10 |
 | V6 | 2027-01-01 | só and: RF `RF-ALI-CARDAPIO-016` falta em ios; Cenário `Sugestões respeitam as restrições` falta em ios; RN `RN-ALI-CARDAPIO-021` falta em ios; RN `RN-ALI-CARDAPIO-026` falta em ios; RN `RN-ALI-CARDAPIO-027` falta em ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Tela `alimentacao/AdicionarAlimento` 19c101e0→cd615884; Tela `alimentacao/Cardapio` 6a365010→33c0b402; Componente `FoodItem` falta em ios; Componente `MacroSplit` falta em ios; Componente `NutritionFacts` falta em ios; Componente `ScannerFrame` falta em ios; Fluxo `alimentacao/02-planejar-a-semana` falta em ios | — | C01: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C02: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C03: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C04: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C05: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C06: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C07: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C08: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C09: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C10: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C11: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C12: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C13: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C14: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C15: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C16: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C17: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue | E10 |
 | V7 | 2027-01-01 | só ios: RF `RF-ALI-CARDAPIO-016` falta em ios; Cenário `Sugestões respeitam as restrições` falta em ios; RN `RN-ALI-CARDAPIO-021` falta em ios; RN `RN-ALI-CARDAPIO-026` falta em ios; RN `RN-ALI-CARDAPIO-027` falta em ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Tela `alimentacao/AdicionarAlimento` falta em ios, web; Tela `alimentacao/Cardapio` falta em ios, web; Componente `FoodItem` falta em ios; Componente `MacroSplit` falta em ios; Componente `NutritionFacts` falta em ios; Componente `ScannerFrame` falta em ios; Fluxo `alimentacao/02-planejar-a-semana` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E11 |
+| V8 | 2027-01-01 | só web: RN `RN-ALI-CARDAPIO-026` 37bb0734→32114a40; Tela `alimentacao/AdicionarAlimento` cd615884→d2b144de; Tela `alimentacao/Cardapio` 33c0b402→7519d96c | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17 | — | E12 |
 
 ## 5. Critérios retirados
 
