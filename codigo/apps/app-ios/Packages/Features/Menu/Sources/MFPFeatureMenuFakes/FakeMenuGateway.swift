@@ -175,6 +175,8 @@ public struct FakeMenuState: Sendable {
     public var shoppingBefore: ShoppingList?
     /// When set, every call fails with it (load error states).
     public var failWith: MenuError?
+    /// The weeks whose menu fails to load.
+    public var failWeeks: Set<MenuDay> = []
     /// When set, only the calculation of a day fails (the step by step without a connection).
     public var failPreviewWith: MenuError?
     /// When set, only the details of a dish fail (its allergens by ingredient).
@@ -269,6 +271,7 @@ public actor FakeMenuGateway: MenuGateway {
 
     public func weeklyMenu(familyId: String, weekStart: MenuDay) async throws -> WeeklyMenu? {
         try check()
+        if state.failWeeks.contains(MenuRules.mondayOf(weekStart)) { throw MenuError(.network) }
         guard var menu = state.menus[MenuRules.mondayOf(weekStart)] else { return nil }
         menu.dayTotals = totals(menu.meals)
         if state.persona == .dependent {

@@ -113,10 +113,22 @@ public final class FoodsChanges {
         public let memberId: String
         public let date: DiaryDay
         /// Something entered the diary.
-        public var logged: Bool { if case .logged = notice { true } else { false } }
+        public var logged: Bool {
+            switch notice {
+            case .logged, .plannedLogged: true
+            default: false
+            }
+        }
     }
     public private(set) var said: Said?
     private var saidCount = 0
+    /// "Registrar tudo" left before it ended: its meal is not offered again meanwhile, or it could enter twice.
+    private(set) var plannedGoingOn: [PlannedTrip] = []
+    func goesOn(_ t: PlannedTrip) { plannedGoingOn.append(t) }
+    func ended(_ t: PlannedTrip) { plannedGoingOn.removeAll { $0 === t } }
+    func isGoingOn(_ meal: Meal, memberId: String, date: DiaryDay) -> Bool {
+        plannedGoingOn.contains { $0.meal == meal && $0.day.memberId == memberId && $0.day.date == date }
+    }
     /// How many times a notice asked for the day it speaks of: the diary goes to it, whatever is open over it.
     public private(set) var dayAsks = 0
     /// Counts the accounts that left: what one asked for is not done nor told once it is gone.
@@ -165,6 +177,7 @@ public final class FoodsChanges {
         draftTargets = nil
         notice = nil
         said = nil
+        plannedGoingOn = []
         signOuts += 1
         version += 1
     }

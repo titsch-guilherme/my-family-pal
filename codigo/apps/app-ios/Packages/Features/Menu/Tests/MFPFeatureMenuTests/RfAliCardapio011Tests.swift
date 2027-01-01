@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import ViewInspector
 @testable import MFPFeatureMenu
 @testable import MFPFeatureMenuFakes
 
@@ -32,6 +33,26 @@ import Testing
         await m.checkToday()
         let t = try #require(m.state.value)
         #expect(t.today.date == fakeMenuToday.adding(days: 1) && t.tomorrow.date == nextWeek)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-011] C01 No domingo, só o cardápio de amanhã falha - hoje fica, amanhã avisa, e tentar de novo lê só ele (DIV-2802)")
+    func rfAliCardapio011Sunday() async throws {
+        let w = await MenuWorld().withDraft()
+        w.clock.go(to: fakeMenuToday.adding(days: 1))
+        await w.edit { $0.failWeeks = [nextWeek] }
+        let m = await w.today()
+        var t = try #require(m.state.value)
+        #expect(!t.today.meals.isEmpty && t.tomorrow.date == nextWeek && t.tomorrow.meals.isEmpty && t.tomorrowUnread)
+        let screen = MenuTodayView(model: m, onBack: {}, onOpenWeek: {})
+        #expect(throws: Never.self) { try screen.inspect().find(text: T.commonLoadError) }
+        #expect(throws: (any Error).self) { try screen.inspect().find(text: T.menuNoMealsDay) }
+        await m.retryTomorrow()
+        #expect(m.state.value?.tomorrowUnread == true)
+        await w.edit { $0.failWeeks = [] }
+        await m.retryTomorrow()
+        t = try #require(m.state.value)
+        #expect(!t.tomorrowUnread && !t.tomorrow.meals.isEmpty)
+        #expect(throws: (any Error).self) { try screen.inspect().find(text: T.commonLoadError) }
     }
 
     @Test("[RF-ALI-CARDAPIO-011] RN-ALI-CARDAPIO-028 sem rede na virada, o que estava na tela fica, e a próxima conferência tenta de novo") func rfAliCardapio011TurnOffline() async throws {

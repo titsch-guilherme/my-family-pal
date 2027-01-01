@@ -228,29 +228,80 @@ public final class DiaryModel: FoodsCommandModel {
     /// RF-ALI-DIARIO-006, RN-ALI-DIARIO-020: "Registrar tudo" logs one entry per checked item; "Desfazer" removes them all.
     @discardableResult
     public func logPlanned(_ meal: Meal, _ picks: [PlannedPick]) async -> Bool {
-        guard let d = day, !picks.isEmpty, canChange() else { return false }
-        var ids: [String] = []
-        guard await run({
-            for p in picks where p.itemId == nil {
-                ids += try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: meal, servings: p.servings, replacement: p.replacement,
-                                                     ingredientAmounts: p.ingredientAmounts).entryIds
-            }
-            // The items of one meal go together: all of them are logged, or none.
-            let items = picks.compactMap { p in
-                p.itemId.map { PlannedItemLog(itemId: $0, quantity: p.servings, replacement: p.replacement, ingredientAmounts: p.ingredientAmounts) }
-            }
-            if !items.isEmpty { ids += try await useCases.logPlannedItems(d.context, member: d.memberId, date: d.date, meal: meal, items: items).entryIds }
-        }) else {
-            if !ids.isEmpty { await changed() }
-            return false
+        guard let d = day else { return false }
+        return await logPlanned(PlannedTrip(d, meal, picks, items: [], signOuts: changes.signOuts))
+    }
+
+    /// True: it entered, and the person is still on the sheet.
+    func logPlanned(_ t: PlannedTrip) async -> Bool {
+        guard !t.picks.isEmpty, canChange(), !busy else { return false }
+        t.sent = true
+        let ok = await run({ try await send(t) }, handled: { _ in t.left })
+        if ok { await entered(t) } else if t.left { await notLogged(t, .notLogged(count: t.picks.count, name: t.name)) } else if !t.entryIds.isEmpty { await changed() }
+        return ok && !t.left
+    }
+
+    private func send(_ t: PlannedTrip) async throws {
+        let d = t.day
+        for p in t.picks where p.itemId == nil {
+            t.entryIds += try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: t.meal, servings: p.servings, replacement: p.replacement,
+                                                        ingredientAmounts: p.ingredientAmounts).entryIds
         }
+        // The items of one meal go together: all of them are logged, or none.
+        let items = t.picks.compactMap { p in
+            p.itemId.map { PlannedItemLog(itemId: $0, quantity: p.servings, replacement: p.replacement, ingredientAmounts: p.ingredientAmounts) }
+        }
+        if !items.isEmpty { t.entryIds += try await useCases.logPlannedItems(d.context, member: d.memberId, date: d.date, meal: t.meal, items: items).entryIds }
+    }
+
+    /// The last "Registrar tudo" that goes on without its sheet (the tests wait for it).
+    @ObservationIgnored private(set) var goingOn: Task<Void, Never>?
+    /// The diary is the screen the person is on; anywhere else, the app says how it ended.
+    @ObservationIgnored var onScreen = true
+
+    /// The sheet was closed, or its screen left, after "Registrar tudo": it goes on by itself, once (RN-ALI-DIARIO-024).
+    func leave(_ t: PlannedTrip) {
+        t.left = true
+        changes.goesOn(t)
+        // Already sent: `logPlanned` sees it was left when the answer comes.
+        if t.sent { letGo() } else { goingOn = Task { await goOn(t) } }
+    }
+
+    /// The reads before the log, without the sheet. A restriction is not asked about any more: nothing is logged.
+    private func goOn(_ t: PlannedTrip) async {
+        let d = t.day
+        do {
+            let warning = try await useCases.restrictionWarning(d.context, member: d.memberId, memberName: d.memberName, items: t.items)
+            guard t.signOuts == changes.signOuts else { return }
+            if warning != nil { return await notLogged(t, .notLoggedRestriction(count: t.picks.count, name: t.name)) }
+            try await send(t)
+        } catch {
+            return await notLogged(t, .notLogged(count: t.picks.count, name: t.name))
+        }
+        await entered(t)
+    }
+
+    private func entered(_ t: PlannedTrip) async {
+        guard t.signOuts == changes.signOuts else { return }
         await changed()
-        let notice: FoodsNotice = picks.count == 1 ? .plannedLogged(meal: meal, recipe: picks[0].name, amount: picks[0].amount) : .logged(count: picks.count, name: nil, meal: meal)
-        onNotice(notice, ids.isEmpty ? nil : { [weak self, ids] in Task { @MainActor in
+        changes.ended(t)
+        let ids = t.entryIds, d = t.day
+        let notice: FoodsNotice = t.picks.count == 1 ? .plannedLogged(meal: t.meal, recipe: t.picks[0].name, amount: t.picks[0].amount) : .logged(count: t.picks.count, name: nil, meal: t.meal)
+        tell(notice, t, undo: ids.isEmpty ? nil : { [weak self] in Task { @MainActor in
             guard let self else { return }
             if await self.run({ for id in ids { try await self.useCases.remove(d.context, entryId: id) } }) { await self.changed() }
         } })
-        return true
+    }
+
+    private func notLogged(_ t: PlannedTrip, _ notice: FoodsNotice) async {
+        guard t.signOuts == changes.signOuts else { return }
+        if !t.entryIds.isEmpty { await changed() }
+        changes.ended(t)
+        tell(notice, t)
+    }
+
+    private func tell(_ notice: FoodsNotice, _ t: PlannedTrip, undo: (() -> Void)? = nil) {
+        if onScreen { onNotice(notice, undo) } else { changes.say(notice, memberId: t.day.memberId, date: t.day.date) }
     }
 
     /// RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source.

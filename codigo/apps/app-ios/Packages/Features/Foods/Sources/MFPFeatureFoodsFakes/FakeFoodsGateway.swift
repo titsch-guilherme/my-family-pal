@@ -519,6 +519,7 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?,
                                ingredientAmounts: [IngredientAmount]) async throws -> LogResult {
+        try await read(Self.logs)
         let me = try access(memberId)
         try assertNotFuture(date)
         guard let plan = state.planned[memberId]?[date]?.first(where: { $0.meal == meal }) else { throw refused("planned-meal-not-found") }
@@ -558,6 +559,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     public private(set) var plannedItemLogs: [[PlannedItemLog]] = []
 
     public func logPlannedItems(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [PlannedItemLog]) async throws -> LogResult {
+        try await read(Self.logs)
         let me = try access(memberId)
         try assertNotFuture(date)
         guard let planned = state.planned[memberId]?[date]?.first(where: { $0.meal == meal })?.items else { throw refused("planned-meal-not-found") }

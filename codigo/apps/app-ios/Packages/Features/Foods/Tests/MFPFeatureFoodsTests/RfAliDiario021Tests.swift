@@ -378,4 +378,133 @@ import ViewInspector
         await m.goingOn?.value
         #expect(await logged(w).count == before && w.changes.said == nil)
     }
+
+    // MARK: C05, "Registrar tudo" of "Comi o planejado"
+
+    /// "Registrar tudo" of the dinner of the menu tapped, with what `held` answers still on its way.
+    private func tapPlanned(_ w: FoodsWorld, held: String) async throws -> (DiaryModel, PlannedLog, Task<Bool, Never>) {
+        let m = await w.diary()
+        let log = PlannedLog(diary: m, meal: .dinner, plans: m.d.plannedMeals.filter { $0.meal == .dinner })
+        await w.gateway.holdReads(of: held)
+        let tapped = Task { await log.askToLogAll() }
+        try await waiting(w, held)
+        return (m, log, tapped)
+    }
+    private func dinners(_ w: FoodsWorld) async -> Int { await logged(w).filter { $0.meal == .dinner && $0.fromMenu }.count }
+    private func goingOn(_ m: DiaryModel) throws -> Bool {
+        let d = try #require(m.day)
+        return m.changes.isGoingOn(.dinner, memberId: d.memberId, date: d.date)
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 Sair de \"Comi o planejado\" - registra uma vez, e a refeição não é oferecida de novo enquanto isso", arguments: [false, true])
+    func plannedLeft(toAnotherScreen: Bool) async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        var notices: [String] = [], undo: (() -> Void)?
+        m.onNotice = { n, u in notices.append(noticeText(n)); undo = u }
+        if toAnotherScreen { m.onScreen = false }
+        log.leave()
+        log.leave()
+        #expect(try goingOn(m))
+        #expect(!m.busy && !log.checking)
+        let screen = DiaryDayView(model: m, sectionNav: nil, snackbar: MfpSnackbarCenter(), navigator: nil, onNavigate: { _ in })
+        func offered() throws -> Bool { try screen.inspect().find(text: T.diaryAtePlanned).isResponsive() }
+        #expect(try !offered())
+        // The day on screen changes meanwhile: it enters the one of the tap.
+        let day = try #require(m.day?.date)
+        await m.go(date: day.adding(days: -1))
+        await w.gateway.answerReads(of: "guilherme")
+        // Not the sheet's to close: another meal may be open by now.
+        #expect(await tapped.value == false)
+        await m.goingOn?.value
+        await m.go(date: day)
+        #expect(await dinners(w) == 1 && m.d.entries.contains { $0.meal == .dinner && $0.fromMenu })
+        #expect(try !goingOn(m))
+        let text = "Jantar registrado: Omelete de legumes, 1,25 porção."
+        if toAnotherScreen {
+            #expect(notices.isEmpty && w.changes.said?.text == text && w.changes.said?.actionLabel != nil && w.changes.said?.date == day)
+        } else {
+            #expect(notices == [text] && undo != nil && w.changes.said == nil)
+        }
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 com restrição - não registra, não pergunta e avisa") func plannedRestricted() async throws {
+        let w = world()
+        let m = await w.diary()
+        let ctx = try #require(m.day).context
+        let log = PlannedLog(diary: m, meal: .dinner, plans: m.d.plannedMeals.filter { $0.meal == .dinner })
+        await log.pickRecipe(0, try #require(try await m.useCases.searchRecipes(ctx, text: "curry").first))
+        m.onScreen = false
+        await w.gateway.holdReads(of: "guilherme")
+        let tapped = Task { await log.askToLogAll() }
+        try await waiting(w, "guilherme")
+        log.leave()
+        await w.gateway.answerReads(of: "guilherme")
+        #expect(await tapped.value == false)
+        await m.goingOn?.value
+        #expect(w.changes.said?.text == "Frango ao curry com arroz não foi registrado: confira a restrição antes.")
+        #expect(log.warning == nil && m.error == nil && w.changes.said?.actionLabel == nil)
+        #expect(await dinners(w) == 0)
+        #expect(try !goingOn(m))
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 não dá para gravar - a leitura falha") func plannedReadFails() async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        m.onScreen = false
+        log.leave()
+        await w.gateway.failReads(of: "guilherme")
+        await w.gateway.answerReads(of: "guilherme")
+        _ = await tapped.value
+        await m.goingOn?.value
+        #expect(w.changes.said?.text == "Não foi possível registrar Omelete de legumes. Tente de novo." && m.error == nil)
+        #expect(await dinners(w) == 0)
+        #expect(try !goingOn(m))
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 a gravação a caminho falha - avisa onde a pessoa estiver", arguments: [false, true])
+    func plannedLogFails(toAnotherScreen: Bool) async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: FakeFoodsGateway.logs)
+        var notices: [String] = []
+        m.onNotice = { n, _ in notices.append(noticeText(n)) }
+        #expect(m.busy)
+        if toAnotherScreen { m.onScreen = false }
+        log.leave()
+        #expect(try goingOn(m))
+        #expect(!m.busy)
+        await w.gateway.failReads(of: FakeFoodsGateway.logs)
+        await w.gateway.answerReads(of: FakeFoodsGateway.logs)
+        #expect(await tapped.value == false)
+        let text = "Não foi possível registrar Omelete de legumes. Tente de novo."
+        #expect(toAnotherScreen ? w.changes.said?.text == text && notices.isEmpty : notices == [text])
+        #expect(m.error == nil)
+        #expect(await dinners(w) == 0)
+        #expect(try !goingOn(m))
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 mudar um item com a folha aberta cancela a leitura, e fechar depois não registra") func plannedChanged() async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        log.lines[0].quantity = "2"
+        log.leave()
+        await w.gateway.answerReads(of: "guilherme")
+        #expect(await tapped.value == false)
+        #expect(m.goingOn == nil && w.changes.said == nil)
+        #expect(await dinners(w) == 0)
+        let screen = DiaryDayView(model: m, sectionNav: nil, snackbar: MfpSnackbarCenter(), navigator: nil, onNavigate: { _ in })
+        #expect(try screen.inspect().find(text: T.diaryAtePlanned).isResponsive())
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 quem sai da conta não deixa registro nem aviso para a próxima") func plannedSignedOut() async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        log.leave()
+        w.changes.signedOut()
+        await w.gateway.answerReads(of: "guilherme")
+        _ = await tapped.value
+        await m.goingOn?.value
+        #expect(await dinners(w) == 0)
+        #expect(w.changes.said == nil && w.changes.plannedGoingOn.isEmpty)
+    }
 }
