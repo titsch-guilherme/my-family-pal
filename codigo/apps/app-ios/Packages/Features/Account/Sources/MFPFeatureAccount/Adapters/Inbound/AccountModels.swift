@@ -1,6 +1,7 @@
 import MFPCommon
 import Foundation
 import MFPAuth
+import MFPContracts
 import MFPNavigation
 import Observation
 #if canImport(UIKit)
@@ -133,6 +134,8 @@ public final class AccountStartModel {
 public final class TermsModel {
     public private(set) var busy = false
     public private(set) var error = false
+    /// Another version came into force with the screen open: nothing was accepted, and the screen shows the new number.
+    public private(set) var newerVersion = false
     public var refused = false
     public private(set) var next: Route?
     /// First name of the Google account, for the greeting ("Olá, Guilherme"); without a name, the greeting does not show.
@@ -140,6 +143,10 @@ public final class TermsModel {
     /// Whether this is a new version for who already has an account; `nil` until the account is read. Asking for the first
     /// acceptance of who already has an account, even for a moment, would say that it does not exist.
     public private(set) var newVersion: Bool?
+    /// The version of each document in force, the same that accepting records (RN-LND-LEGAL-004).
+    public var versions: LegalVersions? { shown.flatMap(LegalVersions.init) }
+    /// The version on the screen, and so the only one `accept` sends (DIV-2842).
+    private var shown: String?
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
@@ -152,21 +159,39 @@ public final class TermsModel {
         if let name = await session.currentSession()?.name { firstName = AccountRules.firstName(name) }
         // Once seen, it stays: the screen comes back from the browser with the documents.
         guard newVersion == nil else { return }
-        let context = (try? await useCases.gateway.getMyContext()) ?? nil
-        if Task.isCancelled { return }
-        newVersion = context.map(AccountRules.needsNewAcceptance) ?? false
+        do {
+            let context = try await useCases.gateway.getMyContext()
+            if Task.isCancelled { return }
+            show(context)
+        } catch {
+            if Task.isCancelled { return }
+            // Without the account there is no telling which of the two texts is true: the start says that it could not be
+            // read and offers to try again.
+            next = .accountStart
+        }
+    }
+
+    private func show(_ context: AccountContext?) {
+        shown = AccountRules.termsInForce(context)
+        // Once seen, "Os termos mudaram" stays: this is read again only after the service refused the version.
+        if newVersion != true { newVersion = context.map(AccountRules.needsNewAcceptance) ?? false }
     }
 
     public func accept() async {
-        guard !busy else { return }
+        guard !busy, let version = shown else { return }
         busy = true
         error = false
+        newerVersion = false
         defer { busy = false }
         do {
             newAccountOwner(await session.currentSession()?.userId)
-            next = try await useCases.acceptTerms() == .home ? .home : .familyCreate
+            next = try await useCases.acceptTerms(version) == .home ? .home : .familyCreate
         } catch {
-            self.error = true
+            if (error as? AccountError)?.code == AccountError.termsOutdated, let context = try? await useCases.gateway.getMyContext() {
+                show(context)
+                newerVersion = shown != version
+            }
+            self.error = !newerVersion
         }
     }
 

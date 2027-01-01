@@ -59,6 +59,8 @@ export interface FakeState {
   /** Health service: by member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
   readonly trainingDefaults: Map<string, TrainingDefaults>;
   /** The signed-in account. */
+  /** What the service says is in force to who has no account yet, and the only version it registers; absent as an older service. */
+  termsWithoutAccount?: string;
   currentUserId: string;
   now: () => Date;
 }
@@ -75,8 +77,8 @@ export const PROTOTYPE_NOW = Date.parse('2026-12-08T15:00:00Z');
 export function prototypeClock(start: number = Date.now()): () => Date {
   return () => new Date(PROTOTYPE_NOW + (Date.now() - start));
 }
-const fail = (status: number, code: string, title = code): never => {
-  throw new HttpError({ kind: 'http', status, correlationId: 'fake', problem: { type: 'about:blank', title, status, code } });
+const fail = (status: number, code: string, title = code, currentTermsVersion?: string): never => {
+  throw new HttpError({ kind: 'http', status, correlationId: 'fake', problem: { type: 'about:blank', title, status, code, ...(currentTermsVersion ? { currentTermsVersion } : {}) } });
 };
 
 let sequence = 0;
@@ -163,7 +165,7 @@ export function createFakeStateFor(persona: FakePersona, now: () => Date = () =>
 
 export function createFakeFamilyGateway(state: FakeState = createFakeState(), delayMs = 0): FamilyGateway {
   const wait = () => (delayMs > 0 ? new Promise((resolve) => setTimeout(resolve, delayMs)) : Promise.resolve());
-  const me = () => state.users.get(state.currentUserId) ?? fail(404, 'account-not-registered');
+  const me = () => state.users.get(state.currentUserId) ?? fail(404, 'account-not-registered', undefined, state.termsWithoutAccount);
   const familyOf = (familyId: string) => state.families.get(familyId) ?? fail(403, 'not-a-family-member');
   const viewerIn = (family: FakeFamily) =>
     family.members.find((m) => m.userId === state.currentUserId && m.status === 'active') ?? fail(403, 'not-a-family-member');
@@ -501,7 +503,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     },
     async registerUserAccount(termsVersion) {
       await wait();
-      if (termsVersion !== 'terms-0.1+privacy-0.1') fail(422, 'terms-version-outdated');
+      if (termsVersion !== (state.termsWithoutAccount ?? 'terms-0.1+privacy-0.1')) fail(422, 'terms-version-outdated');
       if (!state.users.has(state.currentUserId)) {
         state.users.set(state.currentUserId, { userId: state.currentUserId, name: 'Pessoa de Teste', email: 'pessoa@example.test' });
       }
