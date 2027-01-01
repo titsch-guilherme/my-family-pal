@@ -52,7 +52,8 @@ const without = (series: TaskSeries, gone: string): TaskSeries => ({
 /** Whether the series says anything about the member that still has to go. */
 export const isAbout = (work: Work, series: TaskSeries, gone: string): boolean => {
   if (series.deleted) return false;
-  if (series.assignment.kind === ROTATION && series.assignment.memberIds.includes(gone) && !goesOn(work, series)) return true;
+  // Only the marks know what was done of their turns in a rotation.
+  if (series.assignment.kind === ROTATION && series.assignment.memberIds.includes(gone)) return true;
   return (
     (series.assignment.kind === 'members' && series.assignment.memberIds.includes(gone)) ||
     gone in series.memberEnds ||
@@ -106,6 +107,26 @@ const othersShare = (work: Work, series: TaskSeries, marks: SlotMarks, left: Rea
 
 /** Skipped, or done by somebody who left: the mark goes, and without it the time would be asked again. */
 const isOver = (work: Work, mark: TaskMark | undefined): boolean => Boolean(mark?.skip) || (mark?.completion ? !isActive(work, mark.completion.countsFor) : false);
+
+/**
+ * In a rotation that goes on, the turns of who left from that day on that nobody has to do again: the ones somebody else
+ * did are of who did them, and the ones handled or deleted are not of the next in the order.
+ */
+const settledTurns = (work: Work, series: TaskSeries, marks: SlotMarks, gone: string): Changes => {
+  const member = work.directory.members.find((m) => m.memberId === gone);
+  if (series.recurrence?.mode !== 'scheduled' || !member) return {};
+  const since = member.removedOn ?? member.updatedAt.slice(0, 10);
+  const settled: Changes = {};
+  for (const slot of new Set([...Object.keys(series.exceptions), ...marks.keys()])) {
+    const parts = parseKey(`${series.id}~${slot}`);
+    if (parts?.memberId !== gone || !parts.date || parts.date < since) continue;
+    const change = series.exceptions[slot];
+    const mark = marks.get(slot);
+    if (change?.deleted || isOver(work, mark)) settled[slot] = { deleted: true };
+    else if (mark?.completion) settled[slot] = { ...change, memberId: mark.completion.countsFor };
+  }
+  return settled;
+};
 
 /** The chore as anyone's, from the first time nobody handled or was given; `undefined` when nothing is left to do. */
 const freed = (work: Work, series: TaskSeries, marks: SlotMarks, gone: string, today: string): TaskSeries | undefined => {
@@ -221,7 +242,7 @@ const leaveTask = (work: Work, stored: TaskSeries, gone: string, read: ReadonlyA
     // The turns before still come from the order; only what would be asked again goes.
     const left = without(series, gone);
     const isAsked = ([slot]: readonly [string, OneTimeChange]) => slotMember(series, slot) !== gone || !isOver(work, marks.get(slot));
-    return save({ ...left, exceptions: Object.fromEntries(Object.entries(left.exceptions).filter(isAsked)) });
+    return save({ ...left, exceptions: { ...Object.fromEntries(Object.entries(left.exceptions).filter(isAsked)), ...settledTurns(work, series, marks, gone) } });
   }
   /** Without them, and with what others have among their times. */
   const remaining = (): TaskSeries => {

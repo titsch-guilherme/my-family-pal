@@ -39,6 +39,16 @@ const isActive = (directory: FamilyDirectory, memberId: string): boolean =>
   directory.members.some((m) => m.memberId === memberId && m.status === 'active');
 
 /**
+ * Whether a time of this owner no longer depends on them: it was given to somebody in the family, or to anyone, or it was
+ * deleted. It stays so when the owner leaves.
+ */
+const isSettled = (series: TaskSeries, directory: FamilyDirectory, owner: string, when: { readonly date: string | null; readonly link?: number }): boolean => {
+  const change = series.exceptions[slotOf(occurrenceKey({ seriesId: series.id, ...when, memberId: owner, dayPart: null }))];
+  if (change?.deleted) return true;
+  return change?.memberId !== undefined && (change.memberId === null || isActive(directory, change.memberId));
+};
+
+/**
  * Whose turn it is at a position of the rotation (RN-TAR-CHORE-015): it moves at every cycle, whoever did the last one.
  * A member who leaves is out from that date on; the turns before it do not change, and the next person in the order
  * goes on from there.
@@ -64,23 +74,24 @@ const turnAt = (series: TaskSeries, directory: FamilyDirectory, index: number, c
   return order[(offset + index - start) % order.length] ?? null;
 };
 
+/**
+ * Whose the turn is. One of who left that is settled is still that one, in the place of whoever the order says: it does not move the turns after it, so they are the same when that person leaves too.
+ */
+const turnOf = (series: TaskSeries, directory: FamilyDirectory, { index, date }: Cycle, cycles: Cycles): string | null => {
+  const settled = series.assignment.kind === ROTATION ? series.assignment.memberIds.find((id) => !isActive(directory, id) && isSettled(series, directory, id, { date })) : undefined;
+  return settled ?? turnAt(series, directory, index, cycles);
+};
+
 const cyclesOf = (series: TaskSeries, cut = true): Cycles | undefined =>
   series.recurrence?.mode === 'scheduled' && series.date !== null
     ? new Cycles(series.recurrence, series.date, cut ? series.endsBefore : null)
     : undefined;
 
-/** Whether a time of this owner still counts: they are in the family, or gave it to somebody who is, or to anyone. */
-const isHeld = (series: TaskSeries, directory: FamilyDirectory, owner: string, key: string): boolean => {
-  if (isActive(directory, owner)) return true;
-  const given = series.exceptions[slotOf(key)]?.memberId;
-  return given !== undefined && (given === null || isActive(directory, given));
-};
-
 /** Members (or `null`, open) that have an occurrence on a date. */
 const ownersAt = (series: TaskSeries, directory: FamilyDirectory, date: string | null, turn: () => string | null): Array<string | null> => {
   switch (series.assignment.kind) {
     case 'members':
-      return series.assignment.memberIds.filter((id) => isHeld(series, directory, id, occurrenceKey({ seriesId: series.id, date: date ?? series.date, memberId: id, dayPart: null })) && !(date !== null && date >= (series.memberEnds[id] ?? '9999')));
+      return series.assignment.memberIds.filter((id) => (isActive(directory, id) || isSettled(series, directory, id, { date: date ?? series.date })) && !(date !== null && date >= (series.memberEnds[id] ?? '9999')));
     case 'open':
       return [null];
     case 'rotation': {
@@ -127,11 +138,11 @@ const occurrencesIn = (series: TaskSeries, directory: FamilyDirectory, cycles: C
       const last = series.continues?.[slotOfOwner(series, memberId)];
       return last ? { previousKey: last.key, previousClosesOn: last.closesOn } : { previousKey: null };
     }
-    const owner = series.assignment.kind === ROTATION ? turnAt(series, directory, previous.index, cycles) : memberId;
+    const owner = series.assignment.kind === ROTATION ? turnOf(series, directory, previous, cycles) : memberId;
     const key = occurrenceKey({ seriesId: series.id, date: previous.date, memberId: owner, dayPart });
     return { previousKey: series.exceptions[slotOf(key)]?.deleted ? null : key };
   };
-  return ownersAt(series, directory, cycle.date, () => turnAt(series, directory, cycle.index, cycles)).flatMap((memberId) =>
+  return ownersAt(series, directory, cycle.date, () => turnOf(series, directory, cycle, cycles)).flatMap((memberId) =>
     partsOf(series).flatMap((dayPart) => changed({
       key: occurrenceKey({ seriesId: series.id, date: cycle.date, memberId, dayPart }),
       series,
@@ -160,9 +171,9 @@ const linked = (series: TaskSeries, slot: string, link: ChainLink, memberId: str
 const openLinks = (series: TaskSeries, directory: FamilyDirectory): Occurrence[] =>
   Object.entries(series.chain ?? {}).flatMap(([slot, link]) => {
     if (slot === OPEN) return linked(series, slot, link, null);
-    if (slot !== ROTATION) return isHeld(series, directory, slot, occurrenceKey({ seriesId: series.id, date: link.date, link: link.n, memberId: slot, dayPart: null })) ? linked(series, slot, link, slot) : [];
+    if (slot !== ROTATION) return isActive(directory, slot) || isSettled(series, directory, slot, { date: link.date, link: link.n }) ? linked(series, slot, link, slot) : [];
     const order = series.assignment.kind === ROTATION ? series.assignment.memberIds : [];
-    const turn = order.map((_, i) => order[(link.n + i) % order.length] as string).find((id) => isActive(directory, id));
+    const turn = order.map((_, i) => order[(link.n + i) % order.length] as string).find((id) => isActive(directory, id) || isSettled(series, directory, id, { date: link.date, link: link.n }));
     return turn ? linked(series, slot, link, turn) : [];
   });
 
