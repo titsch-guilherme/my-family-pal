@@ -70,7 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2027-01-01 | `16440f6b71` | Local (Vitest, nuvem) | passou | DIV-2771 no web ("Saturada" sob Gordura): suítes `web-app/recipes` 84 e `web-app/teclado` 70, sem falha; `receitas-detalhe` e `receitas-detalhe-flexivel` de 97,8% a 98,5% do protótipo |
+| E3 | 2027-01-01 | `0805caaece` | Local (Vitest, nuvem) | passou | [PR 1179](https://github.com/titsch-guilherme/my-family-pal/pull/1179): DIV-2771 no web ("Saturada" sob Gordura): suítes `web-app/recipes` 84 e `web-app/teclado` 70, sem falha; `receitas-detalhe` e `receitas-detalhe-flexivel` de 97,8% a 98,5% do protótipo |
 
 ## 3. RNF verificados junto
 
