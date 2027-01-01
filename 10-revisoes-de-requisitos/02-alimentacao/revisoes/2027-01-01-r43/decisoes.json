@@ -1,0 +1,91 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2027-01-01-r43",
+  "gerado_em": "2027-01-01T12:40:51",
+  "exportado_em": "2027-01-01T14:52:57Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado pelo Guilherme em 2027-01-01: 14:52 UTC, no cartão da thread \"Montar refeição com vários alimentos no cardápio\" (\"Aprovar tudo\"), e 14:55 UTC, em mensagem na mesma thread (\"R43 aprovado\"). A aprovação vale para a rodada inteira, não item a item.",
+  "itens": {
+    "PQ:ALI-P-84": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3298d9f7dff5a656",
+      "tipo": "PQ",
+      "id": "ALI-P-84",
+      "titulo": "O que o app diz quando o **cardápio da semana passa do limite**? Hoje aparece \"Não foi possível salvar. Tente de novo.\", e tentar de novo não resolve."
+    },
+    "PQ:ALI-P-87": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a8fc37cc9696ccdc",
+      "tipo": "PQ",
+      "id": "ALI-P-87",
+      "titulo": "Quem toca em **\"Registrar tudo\" em \"Comi o planejado\"** e sai antes de terminar também tem o registro concluído? Hoje ele se perde sem aviso, como acontecia em \"Registrar\" (`ALI-P-86`)."
+    },
+    "RF:RF-ALI-CARDAPIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7954bf361d987391",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-021",
+      "titulo": "Montar uma refeição com vários alimentos"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8a063c0a2c6eafc1",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-DIARIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8179a5190987b1a5",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-021",
+      "titulo": "Registrar mesmo saindo da tela"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f9ff1b607d81a048",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "CT:RF-ALI-CARDAPIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0cc166f24b12c694",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-021 · casos de teste",
+      "titulo": "Montar uma refeição com vários alimentos"
+    },
+    "CT:RF-ALI-DIARIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "27ab13376d339af6",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-021 · casos de teste",
+      "titulo": "Registrar mesmo saindo da tela"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d2b144de48dae01b",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7519d96c2a45cc80",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    }
+  }
+}

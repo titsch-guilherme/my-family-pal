@@ -195,6 +195,10 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object NavigationSettings : MfpRoute
     @Serializable data object Assistant : MfpRoute
 
+    /** Conversas (RF-IA-CONVERSA-009) and, from there, Ações do assistente (RF-IA-LIMITES-013). */
+    @Serializable data object AssistantConversations : MfpRoute
+    @Serializable data object AssistantActions : MfpRoute
+
     /** Aceitar convite (deep link `https://my-family-pal.com/invite/{token}`, ADR-0023). */
     /** `accepts`: the person has just signed in from it, so it is accepted without a second tap (RF-IDF-CONVITE-010). */
     @Serializable data class Invite(val token: String, val accepts: Boolean = false) : MfpRoute

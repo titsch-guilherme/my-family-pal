@@ -15,13 +15,14 @@ describe('order of the navigation and shortcuts of the Home (UA-APP-NAV, UA-INI-
   });
 
   it('keeps an id this version does not know, and does not show it', () => {
-    const order = orderAfter(['tasks', 'family'], ['health']);
-    expect(order).toEqual(['health', 'tasks', 'family', 'nutrition', 'assistant']);
-    expect(shownOrder(order)).toEqual(['home', 'health', 'family', 'nutrition', 'assistant']);
+    const order = orderAfter(['budget', 'family'], ['health']);
+    expect(order).toEqual(['health', 'budget', 'family', 'nutrition', 'assistant', 'tasks', 'calendar']);
+    expect(shownOrder(order)).toEqual(['home', 'health', 'family', 'nutrition', 'assistant', 'tasks', 'calendar']);
   });
 
-  it('has no default shortcuts with five destinations (RN-INI-ATALHO-003)', () => {
-    expect(shownShortcuts(undefined, orderAfter(null))).toEqual([]);
+  it('starts with the destinations of "Mais" as shortcuts (RN-INI-ATALHO-003)', () => {
+    expect(shownShortcuts(undefined, orderAfter(null))).toEqual(['family', 'tasks', 'calendar']);
+    expect(shownShortcuts(undefined, orderAfter(null, ['tasks', 'calendar', 'family']))).toEqual(['nutrition/diary', 'health/workouts', 'assistant']);
     expect(shownShortcuts(['health/goals', 'gone', 'nutrition/menu'], [])).toEqual(['health/goals', 'nutrition/menu']);
   });
 

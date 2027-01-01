@@ -3,12 +3,15 @@ package com.myfamilypal.feature.foods.adapters.inbound
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.navigation.AppNotice
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.PickedFood
 import com.myfamilypal.core.navigation.PickedFoods
 import com.myfamilypal.feature.foods.domain.MenuWarning
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.BarcodeFormat
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.Barcodes
@@ -31,7 +34,9 @@ import com.myfamilypal.feature.foods.domain.RecipeHit
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -118,8 +123,35 @@ interface BarcodeScanner {
     fun closeScanner()
 }
 
-/** How "Registrar" of "Quanto?" ends: logged, asking about a restriction, or given up: the person left or cleared the quantity. */
-private enum class Registering { Logged, Asking, Left }
+/** How a "Registrar" ends. */
+private sealed interface Outcome {
+    data class Logged(val items: List<Chosen>) : Outcome
+
+    /** Something the member avoids: nothing was logged, and the person answers first. */
+    data class Asking(val items: List<Chosen>, val warning: RestrictionWarning) : Outcome
+    data class Failed(val error: ActionError) : Outcome
+
+    /** There was nothing left to log: the quantity was cleared, or the items taken out. */
+    data object Nothing : Outcome
+}
+
+/**
+ * A "Registrar", with the meal, the day and the person of the tap. It goes on by itself when the person leaves the screen
+ * (RN-ALI-DIARIO-024): [left] says so, and then [items] no longer changes.
+ */
+private class Registration(val at: AddFoodViewModel.State, val single: Boolean, var items: () -> List<Chosen>) {
+    var left = false
+
+    /** The reads are over and the command was sent: it can no longer be taken back. */
+    var sending = false
+    var work: Job? = null
+
+    /** Who waits for it on the screen. */
+    var waiting: Job? = null
+
+    /** What left "Escolhidos" because it was on its way, to come back when it is not logged. */
+    var takenOut: List<Chosen> = emptyList()
+}
 
 sealed interface Scan {
     /** The camera (or, without access, the explanation and the alternatives). */
@@ -139,7 +171,7 @@ private const val MENU_ITEMS_MAX = 10
 
 /** RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017; RF-ALI-CARDAPIO-021 for a meal of the menu. */
 @HiltViewModel
-class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges, private val pickedFoods: PickedFoods) : FoodsBaseViewModel(useCases, changes), BarcodeScanner {
+class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges, private val pickedFoods: PickedFoods, private val notices: AppNotices) : FoodsBaseViewModel(useCases, changes), BarcodeScanner {
     enum class Tab { Recent, Favorites, Chosen }
 
     data class Search(val foods: List<FoodSummary>, val recipes: List<RecipeHit>)
@@ -262,6 +294,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
      * consistency), so the new item is on the list (RF-ALI-DIARIO-003 C04).
      */
     fun shown() {
+        onScreen = true
         if (!seen) {
             seen = true
             return
@@ -286,7 +319,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     fun takeNotice(): FoodsNotice? = if (changes.notice.value == FoodsNotice.Saved) changes.take() else null
 
     fun openScanner() {
-        giveUp()
+        leave()
         step++
         clearError()
         update { it.copy(scan = Scan.Camera) }
@@ -482,9 +515,9 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         }
     }
 
-    /** "Escolher" of "Quanto?": adds or replaces with the quantity and measure chosen. */
+    /** "Escolher" of "Quanto?": adds or replaces with the quantity and measure chosen; a "Registrar" still reading is taken back. */
     fun choose(c: Chosen) {
-        changing()
+        giveUp()
         update { it.copy(chosen = it.with(c)) }
     }
 
@@ -494,7 +527,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     }
 
     fun openDetail(c: Chosen) {
-        giveUp()
+        leave()
         opened++
         _detailFood.value = null
         _detailRecipe.value = null
@@ -505,7 +538,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     }
 
     fun closeDetail() {
-        changing()
+        leave()
         opened++
         _asking.value = null
         clearError()
@@ -519,8 +552,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         }
 
     /** What the item has, allergens and the diets it does not fit, from its detail, kept for "Quanto?" unless it already shows another one. */
-    private suspend fun readAllergens(s: State, c: Chosen): MfpResult<Pair<List<String>, List<String>>> {
-        val asked = opened
+    private suspend fun readAllergens(s: State, c: Chosen, asked: Int = opened): MfpResult<Pair<List<String>, List<String>>> {
         return if (c.kind == ItemKind.Food) {
             useCases.food(s.context, c.id).map { food ->
                 if (asked == opened) _detailFood.value = food
@@ -541,45 +573,141 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
             _detailRecipe.value?.takeIf { it.recipeId == c.id }?.let { it.allergens to it.notForDiets }
         }
 
+    private var registration: Registration? = null
+
+    /** The ones that go on after their screen was left. */
+    private val behind = mutableListOf<Registration>()
+
+    /** False once the person went to another screen of the app, until this one comes back. */
+    private var onScreen = true
+
+    /** Starts [block] where it survives the screen; the screen waits for it while it is open. */
+    private fun start(r: Registration, block: suspend (Registration) -> Outcome) {
+        r.waiting = run({
+            val work = changes.beyondScreens.async(start = CoroutineStart.LAZY) { block(r).also { settle(r, it) } }
+            r.work = work
+            registration = r
+            work.await()
+            MfpResult.Success(Unit)
+        }) {}
+    }
+
+    private fun settle(r: Registration, end: Outcome) {
+        if (registration === r) registration = null
+        if (r.left) return settleBehind(r, end)
+        when (end) {
+            is Outcome.Logged -> done(r.at, end.items.size, end.items.singleOrNull()?.name, end.items)
+            is Outcome.Asking -> if (r.single) _asking.value = end.items.single() else _askingList.value = end.items to end.warning
+            is Outcome.Failed -> fail(end.error)
+            Outcome.Nothing -> Unit
+        }
+    }
+
+    /** The person left: the message goes to the screen they are on, and no question opens over it (RF-ALI-DIARIO-021). */
+    private fun settleBehind(r: Registration, end: Outcome) {
+        behind -= r
+        if (end is Outcome.Logged) {
+            counted(r.at)
+            return say(FoodsNotice.Logged(end.items.size, end.items.singleOrNull()?.name, r.at.meal), r.at)
+        }
+        update { s -> s.copy(chosen = s.chosen + r.takenOut.filterNot { s.isChosen(it.key) }) }
+        val items = r.items()
+        say(FoodsNotice.NotLogged(items.size, items.singleOrNull()?.name, restriction = end is Outcome.Asking))
+    }
+
+    /** [of] the day of what was logged, for "Ver diário". */
+    private fun say(notice: FoodsNotice, of: State? = null) {
+        val logged = of?.let { FoodsEffect.Logged(notice, diaryOf(it)) { changes.viewDay(it.memberId, it.date) } }
+        if (onScreen) return emit(logged ?: FoodsEffect.Snackbar(notice))
+        notices.show(AppNotice({ noticeText(it, notice) }, logged?.let { l ->
+            AppNotice.Action({ it.getString(R.string.add_food_view_diary) }) { navigator ->
+                l.onView()
+                navigator.navigate(l.diary)
+            }
+        }))
+    }
+
+    /**
+     * The person went to another screen after "Registrar": it goes on by itself, with what was asked (RN-ALI-DIARIO-024).
+     * Until the answer, the items are out of "Escolhidos", not to be logged again nor discarded. The search for a meal of the
+     * menu logs nothing: its question is taken back.
+     */
+    fun leave() {
+        super.giveUp()
+        val r = registration ?: return
+        registration = null
+        val items = r.items()
+        // The quantity was cleared, or the items taken out, while it waited.
+        if (items.isEmpty() && !r.sending) {
+            r.work?.cancel()
+            return
+        }
+        r.left = true
+        r.items = { items }
+        val out = current()?.chosen.orEmpty().filter { c -> items.any { it.key == c.key } }
+        update { it.copy(chosen = it.chosen - out.toSet()) }
+        r.takenOut = out
+        behind += r
+        r.waiting?.cancel()
+    }
+
+    /** The screen is the open one, also after a gesture to leave it that was given up. */
+    fun inFront() {
+        onScreen = true
+    }
+
+    /** Another screen of the app is open now, over this one or in its place. */
+    fun leftScreen() {
+        onScreen = false
+        leave()
+    }
+
+    override fun onCleared() = leftScreen()
+
+    /** What changes the answer takes the question back; what was already sent goes on. */
+    override fun giveUp() {
+        super.giveUp()
+        val r = registration?.takeUnless { it.sending } ?: return
+        registration = null
+        r.work?.cancel()
+    }
+
+    /** The restrictions of the member: the ones of the screen, or read now. */
+    private suspend fun avoidsFor(s: State): MfpResult<DietaryRestrictions> = s.avoids?.let { MfpResult.Success(it) } ?: readAvoids(s.context.familyId, s.memberId)
+
+    private suspend fun send(r: Registration, items: List<Chosen>): Outcome {
+        r.items = { items }
+        r.sending = true
+        return when (val sent = diary.log(r.at.context, r.at.memberId, r.at.date, r.at.meal, items.map { it.toLogItem() })) {
+            is MfpResult.Success -> Outcome.Logged(items)
+            is MfpResult.Failure -> Outcome.Failed(sent.error.toAction())
+        }
+    }
+
     /**
      * "Registrar" of "Quanto?": asks first when the item has something the member avoids. What was not read yet is read
-     * now, and without an answer nothing is logged: the person sees the error and tries again (DIV-2471). Leaving "Quanto?"
-     * before the answer gives up. The quantity may change while it waits: what counts is what [latest] says at the end, and
-     * null, a quantity that cannot be read, logs nothing.
+     * now, and without an answer nothing is logged: the person sees the error and tries again (DIV-2471). The quantity may
+     * change while it waits: what counts is what [latest] says at the end, and null, a quantity that cannot be read, logs
+     * nothing. Who leaves "Quanto?" meanwhile asked for what was there on the tap.
      */
     fun register(c: Chosen, latest: () -> Chosen? = { c }) {
         val s = current() ?: return
         val asked = opened
-        var logging = false
-        var item = c
-        run({
-            val avoids = s.avoids ?: when (val r = readAvoids(s.context.familyId, s.memberId)) {
-                is MfpResult.Failure -> return@run r
-                is MfpResult.Success -> r.value
+        start(Registration(s, single = true) { listOfNotNull(c.takeIf { latest() != null }) }) { r ->
+            val avoids = when (val read = avoidsFor(s)) {
+                is MfpResult.Failure -> return@start Outcome.Failed(read.error.toAction())
+                is MfpResult.Success -> read.value
             }
             val (allergens, notForDiets) = when {
                 avoids.none -> emptyList<String>() to emptyList()
-                else -> allergensRead(c) ?: when (val r = readAllergens(s, c)) {
-                    is MfpResult.Failure -> return@run r
-                    is MfpResult.Success -> r.value
+                else -> allergensRead(c) ?: when (val read = readAllergens(s, c, asked)) {
+                    is MfpResult.Failure -> return@start Outcome.Failed(read.error.toAction())
+                    is MfpResult.Success -> read.value
                 }
             }
-            val now = latest()
-            when {
-                asked != opened || now == null -> MfpResult.Success(Registering.Left)
-                avoids.conflictOf(now.name, allergens, notForDiets) != null -> MfpResult.Success(Registering.Asking).also { item = now }
-                else -> {
-                    logging = true
-                    item = now
-                    diary.log(s.context, s.memberId, s.date, s.meal, listOf(now.toLogItem())).map { Registering.Logged }
-                }
-            }
-        }, handled = { asked != opened && !logging }) { r ->
-            when (r) {
-                Registering.Logged -> done(s, 1, item.name, listOf(item))
-                Registering.Asking -> _asking.value = item
-                Registering.Left -> Unit
-            }
+            val now = (if (r.left) r.items().single() else latest()) ?: return@start Outcome.Nothing
+            val conflict = avoids.conflictOf(now.name, allergens, notForDiets) ?: return@start send(r, listOf(now))
+            Outcome.Asking(listOf(now), RestrictionWarning(avoids, listOf(conflict), 1))
         }
     }
 
@@ -599,34 +727,26 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /**
      * "Registrar N itens": one warning with every item that has something the member avoids, before anything is logged
      * (RN-ALI-DIARIO-012). When the restrictions or an item cannot be read, nothing is logged and the error shows. An item
-     * chosen or taken out with its button while it waits counts as it is at the end; going to another screen or changing the
-     * meal gives up ([giveUp]).
+     * chosen or taken out with its button while it waits counts as it is at the end; changing the meal gives up, and going to
+     * another screen leaves it to end by itself.
      */
     fun registerChosen() {
         val s = current() ?: return
-        runReading({ logging ->
-            val avoids = s.avoids ?: when (val r = readAvoids(s.context.familyId, s.memberId)) {
-                is MfpResult.Failure -> return@runReading r
-                is MfpResult.Success -> r.value
+        start(Registration(s, single = false) { current()?.chosen.orEmpty() }) { r ->
+            val avoids = when (val read = avoidsFor(s)) {
+                is MfpResult.Failure -> return@start Outcome.Failed(read.error.toAction())
+                is MfpResult.Success -> read.value
             }
-            when (val r = diary.conflicts(s.context, avoids, { current()?.chosen.orEmpty() }) { ItemSource(it.kind, it.id, it.name) }) {
-                is MfpResult.Failure -> r
+            when (val read = diary.conflicts(s.context, avoids, { r.items() }) { ItemSource(it.kind, it.id, it.name) }) {
+                is MfpResult.Failure -> Outcome.Failed(read.error.toAction())
                 is MfpResult.Success -> {
-                    val (items, conflicts) = r.value
+                    val (items, conflicts) = read.value
                     when {
-                        items.isEmpty() -> MfpResult.Success(items to null)
-                        conflicts.isNotEmpty() -> MfpResult.Success(items to RestrictionWarning(avoids, conflicts, items.size))
-                        else -> {
-                            logging()
-                            diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }).map { items to null }
-                        }
+                        items.isEmpty() -> Outcome.Nothing
+                        conflicts.isNotEmpty() -> Outcome.Asking(items, RestrictionWarning(avoids, conflicts, items.size))
+                        else -> send(r, items)
                     }
                 }
-            }
-        }) { (items, warning) ->
-            when {
-                warning != null -> _askingList.value = items to warning
-                items.isNotEmpty() -> done(s, items.size, items.singleOrNull()?.name, items)
             }
         }
     }
@@ -672,12 +792,12 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         emit(FoodsEffect.Back)
     }
 
-    /** CMD-LogFood with the items; the snackbar says what was logged. */
-    fun log(items: List<Chosen>, quickName: String? = null) {
+    /** CMD-LogFood with the items, after the warning; the snackbar says what was logged. */
+    fun log(items: List<Chosen>) {
         val s = current() ?: return
         _asking.value = null
         _askingList.value = null
-        run({ diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }) }) { done(s, items.size, items.singleOrNull()?.name ?: quickName, items) }
+        start(Registration(s, single = items.size == 1) { items }) { send(it, items) }
     }
 
     /** RF-ALI-DIARIO-007: quick calories (description optional). */
@@ -692,13 +812,21 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
      * person came from a recipe.
      */
     private fun done(s: State, count: Int, name: String?, logged: List<Chosen> = emptyList()) {
-        changes.changed()
         _logs.value++
+        // Logged on its own meanwhile: it does not come back with the others.
+        behind.forEach { r -> r.takenOut = r.takenOut.filterNot { c -> logged.any { it.key == c.key } } }
         update { it.copy(chosen = it.chosen.filterNot { c -> logged.any { l -> l.key == c.key } }, tab = Tab.Recent, text = "", search = null) }
+        counted(s)
+        say(FoodsNotice.Logged(count, name, s.meal), s)
+    }
+
+    /** What was logged in the day of [s] shows here and in the other screens. */
+    private fun counted(s: State) {
+        changes.changed()
         viewModelScope.launch { (diary.day(s.context, s.memberId, s.date) as? MfpResult.Success)?.value?.let { d -> update { it.copy(diary = d) } } }
         refreshQuick()
-        // The user's own day is the section's root route, so the diary already open keeps its place.
-        val diaryRoute = MfpRoute.Diary(s.memberId.takeIf { it != s.context.memberId }, s.date.takeIf { it != diary.today() }?.toString())
-        emit(FoodsEffect.Logged(FoodsNotice.Logged(count, name, s.meal), diaryRoute) { changes.viewDay(s.memberId, s.date) })
     }
+
+    /** The user's own day is the section's root route, so the diary already open keeps its place. */
+    private fun diaryOf(s: State) = MfpRoute.Diary(s.memberId.takeIf { it != s.context.memberId }, s.date.takeIf { it != diary.today() }?.toString())
 }

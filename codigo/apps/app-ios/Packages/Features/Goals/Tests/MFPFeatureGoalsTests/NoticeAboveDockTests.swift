@@ -40,13 +40,15 @@ import UIKit
         return action.minY - 12 - cardBottom
     }
 
-    private func list(_ size: CGSize, text: UIContentSizeCategory = .large) async throws -> CGFloat {
+    private func list(_ size: CGSize, text: UIContentSizeCategory = .large, working: Bool = false) async throws -> CGFloat {
         let session = GoalsSession()
         let model = GoalsListModel(useCases: World().useCases, session: session)
         await model.refresh()
         model.reachedPrompt = nil
         session.flash = .goalArchived
-        return try await gap(GoalsListView(model: model, sectionNav: AnyView(EmptyView())), notice: flashText(.goalArchived), button: T.goalsNew, size: size, text: text)
+        let card = MfpSessionBar(title: "Puxar 1", time: "12:04", meta: "Exercício 3 de 7", actionTitle: "Continuar", label: "Treino em andamento", style: .running) {}
+        let screen = GoalsListView(model: model, sectionNav: AnyView(EmptyView())).environment(\.mfpAboveNavigation, working ? AnyView(card) : nil)
+        return try await gap(screen, notice: flashText(.goalArchived), button: working ? "Treino em andamento" : T.goalsNew, size: size, text: text)
     }
 
     @Test("[RF-SAU-OBJETIVO-005] DIV-2736: no celular o aviso fica 18 pt acima da faixa de Novo objetivo")
@@ -66,6 +68,16 @@ import UIKit
         let distance = try await gap(MeasuresView(model: model, sectionNav: AnyView(EmptyView())), notice: flashText(.failed),
                                      button: T.progressRecordAnyMeasure, size: CGSize(width: 390, height: 844))
         #expect(abs(distance - 18) <= 1)
+    }
+
+    /// The card has its own space over it; the distance asked is from the card itself, so the 12 pt of the button are put back.
+    @Test("[RF-SAU-EXECUCAO-015] C08 O aviso fica acima do cartão Continuar: 18 pt no celular e 6 pt ao lado da navegação",
+          arguments: [(CGSize(width: 390, height: 844), UIContentSizeCategory.large, CGFloat(18)), (CGSize(width: 390, height: 844), .accessibilityExtraLarge, 18),
+                      (CGSize(width: 673, height: 841), .large, 6), (CGSize(width: 1024, height: 768), .large, 6)])
+    func aboveTheWorkoutCard(_ size: CGSize, _ text: UIContentSizeCategory, _ wanted: CGFloat) async throws {
+        let distance = try await list(size, text: text, working: true) + 12
+        print("aviso-cartao", size, text.rawValue, distance)
+        #expect(abs(distance - wanted) <= 1)
     }
 
     @Test("[RF-SAU-OBJETIVO-005] DIV-2736: ao lado da navegação nada muda, o aviso fica 12 pt acima da faixa")

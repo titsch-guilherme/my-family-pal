@@ -528,6 +528,7 @@ onFlowComplete:
 - runFlow: ../../subflows/voltar.yaml
 
 # O detalhe mostra os nutrientes informados, cada um embaixo do seu grupo (ALIMENTO-013 C01).
+# O iPhone ainda diz "Gordura saturada", até fechar a DIV-2752 lá.
 - runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
 - tapOn: "Buscar alimento"
 - inputText: "banana"
@@ -547,7 +548,7 @@ onFlowComplete:
     direction: DOWN
     timeout: 40000
 - scrollUntilVisible:
-    element: "Gordura saturada.*"
+    element: "(Gordura saturada|Saturada).*"
     direction: DOWN
 - assertVisible:
     text: "Fibras.*"
@@ -559,10 +560,10 @@ onFlowComplete:
     text: "Proteína.*"
     below: "Açúcares.*"
 - assertVisible:
-    text: "Gordura saturada.*"
+    text: "(Gordura saturada|Saturada).*"
     below: "Proteína.*"
 - scrollUntilVisible:
-    element: "Gordura insaturada.*"
+    element: "(Gordura insaturada|Insaturada).*"
     direction: DOWN
 - scrollUntilVisible:
     element: "Potássio.*"

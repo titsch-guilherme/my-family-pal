@@ -1,6 +1,7 @@
 package com.myfamilypal.app.ui
 
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import com.myfamilypal.core.designsystem.components.MfpDocks
 import com.myfamilypal.core.designsystem.components.LocalMfpAboveNavigation
 import com.myfamilypal.core.designsystem.components.LocalMfpDocks
@@ -33,7 +34,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -55,6 +58,7 @@ import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.navigation.AboveNavigation
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.DestinationSections
 import com.myfamilypal.core.navigation.LocalAvailableDestinations
@@ -100,6 +104,8 @@ fun MfpApp(
     available: AvailableDestinations = AvailableDestinations.All,
     /** What the modules keep above the navigation on the main screens (RF-SAU-EXECUCAO-015). */
     aboveNavigation: Set<AboveNavigation> = emptySet(),
+    /** What ended after its screen was left, told on the screen now open (RF-ALI-DIARIO-021). */
+    notices: AppNotices? = null,
     onExit: () -> Unit = {},
 ) {
     val signedIn = userId != null
@@ -195,6 +201,14 @@ fun MfpApp(
     val say: (String) -> Unit = { text -> scope.launch { snackbars.showSnackbar(MfpSnackbarVisuals(text)) } }
     val notice: (String) -> Unit = remember(scope) { { text -> readerReturn.expect(); say(text) } }
     val savedText = stringResource(R.string.navigation_saved)
+    val resources = LocalResources.current
+    val inLanguage by rememberUpdatedState(resources)
+    LaunchedEffect(notices) {
+        notices?.notices?.collect { notice ->
+            val result = snackbars.showSnackbar(MfpSnackbarVisuals(notice.text(inLanguage), actionLabel = notice.action?.label?.invoke(inLanguage)))
+            if (result == SnackbarResult.ActionPerformed) notice.action?.onTap?.invoke(navigator)
+        }
+    }
     val provider = entryProvider<NavKey> {
         entryInstallers.forEach { it.install(this) }
         entry<MfpRoute.NavigationSettings> { 
@@ -260,7 +274,8 @@ fun MfpApp(
                         entryProvider = provider,
                     )
                     val dock = with(LocalDensity.current) { docks.height.toDp() }
-                    MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = if (dock > 0.dp) dock + 12.dp else 16.dp))
+                    // 12 above what stays at the foot: the dock, or the workout in progress on a screen without one (SAU-P-54).
+                    MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = if (dock > 0.dp || drawsAbove) dock + 12.dp else 16.dp))
                 }
                 if (drawsAbove) Box(if (ownsBottom) Modifier.navigationBarsPadding() else Modifier) { aboveContent?.invoke() }
             }

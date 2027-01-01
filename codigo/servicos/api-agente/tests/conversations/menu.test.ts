@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { streamErrors } from '../contract.ts';
 import { cardOf, conversationOf } from '../chat.ts';
+import { NOW } from '../helpers.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
 import { PEOPLE, makeWorld } from './world.ts';
 
@@ -52,6 +53,37 @@ const refused = async (world: World, tool: string, args: object) => {
   await world.send('pedido', guilherme);
   return world.lastAnswers()[0]?.content;
 };
+
+describe('the menu of a week, asked for in the conversation', () => {
+  const asked = async (world: World, args: object) => {
+    world.wait(1000);
+    world.model.add(call('get_weekly_menu', args), say('Aqui está.'));
+    await world.send('O que tem no cardápio essa semana?', guilherme);
+    const answer = world.lastAnswers()[0];
+    return { failed: answer?.failed, week: (JSON.parse(answer?.content ?? '{}') as { data?: { menu?: { weekStart?: string } } }).data?.menu?.weekStart };
+  };
+
+  it('takes any day of the week, and no day as this week, without a refusal (DIV-2777)', async () => {
+    const { world } = await setup();
+    for (const args of [{ weekStart: WEEK }, { weekStart: TODAY }, { weekStart: '2026-12-13' }, {}, { date: TODAY }, { weekStart: TODAY, date: '2026-12-10' }]) {
+      expect(await asked(world, args), JSON.stringify(args)).toEqual({ failed: false, week: WEEK });
+    }
+    // Another week is still another week: none there.
+    expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: undefined });
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: NEXT_WEEK });
+    expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: NEXT_WEEK });
+  });
+
+  it('takes this week from the day of the person: late on Sunday it is still the week that ends', async () => {
+    const { world } = await setup();
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: NEXT_WEEK });
+    // 23:30 of Sunday, December 13, in São Paulo; in UTC it is already Monday.
+    world.wait(Date.parse('2026-12-14T02:30:00Z') - NOW.getTime());
+    expect(await asked(world, {})).toEqual({ failed: false, week: WEEK });
+    world.wait(60 * 60_000);
+    expect(await asked(world, {})).toEqual({ failed: false, week: NEXT_WEEK });
+  });
+});
 
 describe('a meal of the menu, with the real services', () => {
   it('in a draft it changes right away, with what was there and what is there now', async () => {
@@ -291,6 +323,25 @@ describe('the menu of a week, with the real services', () => {
     expect(await refused(world, 'duplicate_weekly_menu', { sourceWeekStart: '2026-11-30', targetWeekStart: NEXT_WEEK })).toContain('no menu in the week');
   });
 
+  it('any day says which weeks they are (DIV-2779)', async () => {
+    const { world } = await setup();
+    const card = await ask(world, 'duplicate_weekly_menu', { sourceWeekStart: TODAY, targetWeekStart: '2026-12-16' }, true);
+    expect(card).toMatchObject({ link: { entityId: NEXT_WEEK } });
+    expect((await menuOf(world, NEXT_WEEK))?.status).toBe('draft');
+
+    world.wait(1000);
+    world.model.add(call('duplicate_weekly_menu', { sourceWeekStart: '2026-12-13', targetWeekStart: '2026-12-20' }));
+    const again = cardOf((await world.send('pedido', guilherme)).events);
+    expect(again).toMatchObject({ titleKey: 'menu.replaceWeekTitle', titleParams: { range: '14 a 20 de dezembro' } });
+    expect(await world.touch(again.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+  });
+
+  it('two days of one week, or a week that is over, are refused before the card', async () => {
+    const { world } = await setup();
+    expect(await refused(world, 'duplicate_weekly_menu', { sourceWeekStart: WEEK, targetWeekStart: '2026-12-09' })).toContain('in the same week');
+    expect(await refused(world, 'duplicate_weekly_menu', { sourceWeekStart: WEEK, targetWeekStart: '2026-12-06' })).toContain('is over');
+  });
+
   it('the model cannot skip the touch', async () => {
     const { world } = await setup();
     expect(await refused(world, 'duplicate_weekly_menu', { sourceWeekStart: WEEK, targetWeekStart: WEEK, replaceExisting: true })).toContain('additional properties');
@@ -364,9 +415,33 @@ describe('a menu made from what was asked, with the real services', () => {
     expect(dishes).not.toContain('Frango com amendoim');
   });
 
-  it('only for a week that starts on a Monday and is not over', async () => {
+  it('any day says which week it is, in the card, in the command and in the list to confirm (DIV-2779)', async () => {
     const { world } = await setup();
-    expect(await refused(world, 'generate_weekly_menu', { weekStart: TODAY })).toContain('has to be a Monday: 2026-12-07');
+    const card = await ask(world, 'generate_weekly_menu', { weekStart: '2026-12-16' }, true);
+    expect(card).toMatchObject({ meta: '14 a 20 de dezembro · Rascunho', link: { entityId: NEXT_WEEK } });
+    expect((await menuOf(world, NEXT_WEEK))?.meals[0]?.date).toBe(NEXT_WEEK);
+
+    world.wait(1000);
+    world.model.add(call('generate_weekly_menu', { weekStart: '2026-12-20' }));
+    const again = cardOf((await world.send('pedido', guilherme)).events);
+    expect(again).toMatchObject({ titleKey: 'menu.replaceWeekTitle', titleParams: { range: '14 a 20 de dezembro' } });
+    expect(await world.touch(again.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+  });
+
+  it('late on Sunday, the day of the person says which week is over', async () => {
+    const { world } = await setup();
+    // 23:30 of Sunday, December 13, in São Paulo; in UTC it is already Monday.
+    world.wait(Date.parse('2026-12-14T02:30:00Z') - NOW.getTime());
+    world.model.add(call('generate_weekly_menu', { weekStart: '2026-12-13' }));
+    expect(cardOf((await world.send('pedido', guilherme)).events)).toMatchObject({ titleKey: 'menu.replaceWeekTitle', titleParams: { range: '7 a 13 de dezembro' } });
+    world.wait(60 * 60_000);
+    expect(await refused(world, 'generate_weekly_menu', { weekStart: '2026-12-13' })).toContain('is over');
+    expect(await ask(world, 'generate_weekly_menu', { weekStart: '2026-12-14' }, true)).toMatchObject({ link: { entityId: NEXT_WEEK } });
+  });
+
+  it('only for a week that is not over', async () => {
+    const { world } = await setup();
+    expect(await refused(world, 'generate_weekly_menu', { weekStart: '2026-12-06' })).toContain('is over');
     expect(await refused(world, 'generate_weekly_menu', { weekStart: '2026-11-30' })).toContain('is over');
     expect(await refused(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, replaceExisting: true })).toContain('additional properties');
   });

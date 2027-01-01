@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // RF-APP-NAV-001 a -010 (01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal) no shell do web-app.
+import { SnackbarProvider } from '@mfp/ui';
 import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import {
@@ -16,6 +17,7 @@ import { useDestinationSections, type FeatureModule } from '@mfp/web-navigation/
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
 import { useEffect } from 'react';
 import { Link, MemoryRouter, Navigate, useLocation, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -335,6 +337,24 @@ describe('RF-SAU-EXECUCAO-015 Treino em andamento nas telas principais', () => {
     const link = await screen.findByRole('link', { name: 'Treino em andamento' });
     expect(document.getElementById('conteudo')!.contains(link)).toBe(true);
     expect(mainNav().contains(link)).toBe(false);
+  });
+
+  it('[RF-SAU-EXECUCAO-015] C08 Aviso com o cartão na tela: o aviso sobe para cima do cartão, e volta ao lugar sem ele', async () => {
+    // jsdom lays the page out 1024 px wide; the phone is measured in the capture objetivos-aviso-com-treino.
+    const style = document.createElement('style');
+    style.textContent = readFileSync('../../../pacotes/ui-web/src/styles.css', 'utf8');
+    document.head.append(style);
+    const bottom = async (aboveNavigation: React.ReactNode) => {
+      const goals = { ...modules.goals!, aboveNavigation: <SnackbarProvider>{null}</SnackbarProvider> };
+      await renderShell('/goals', 390, undefined, { ...modules, goals, workouts: { ...modules.workouts!, aboveNavigation } });
+      await screen.findByRole('heading', { level: 1 });
+      const value = getComputedStyle(document.querySelector('.mfp-snackbar-host')!).bottom;
+      cleanup();
+      return value;
+    };
+    expect(await bottom(<a href="#treino" className="mfp-session-bar">Treino em andamento</a>)).toBe('84px');
+    expect(await bottom(null)).not.toBe('84px');
+    style.remove();
   });
 });
 

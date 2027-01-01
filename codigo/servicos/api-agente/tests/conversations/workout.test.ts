@@ -281,6 +281,39 @@ describe('logging a set', () => {
     await expectContract(events);
   });
 
+  const discardElsewhere = () => world.onScreen(PEOPLE.guilherme, 'health', 'DiscardWorkoutSession', { sessionId: `session-of-${world.family.guilhermeId}` });
+  const STALE_NOTICE = { type: 'notice', kind: 'stale', messageKey: 'assistant.workout.stale' };
+
+  it.each([
+    ['log_workout_set', { reps: 10, loadKg: 30 }],
+    ['finish_workout_session', {}],
+    ['discard_workout_session', {}],
+  ])('[RF-IA-TREINO-003] C09 O treino mudou enquanto o assistente respondia: on the web, the one of the panel is over, and %s says so (DIV-2812)', async (tool, args) => {
+    await discardElsewhere();
+    model.add(call(tool, args), say('O treino mudou.'));
+    const { events } = await say1('fiz 10 com 30', panel());
+    expect(partsOf(events)).toEqual([STALE_NOTICE]);
+    expect(answered().message).toContain('nothing was done');
+    await expectContract(events);
+  });
+
+  it('[RF-IA-TREINO-003] C09 O treino mudou enquanto o assistente respondia: on the web, another workout is open, and nothing is logged on it (DIV-2812)', async () => {
+    await discardElsewhere();
+    await world.onScreen(PEOPLE.guilherme, 'health', 'StartWorkoutSession', { memberId: world.family.guilhermeId, sessionId: 'another-session', workoutId });
+    const before = (await sessions()).find(({ id }) => id === 'another-session');
+    model.add(call('log_workout_set', { reps: 10, loadKg: 30 }), say('O treino mudou.'));
+    const { events } = await say1('fiz 10 com 30', panel());
+    expect(partsOf(events)).toEqual([STALE_NOTICE]);
+    expect((await sessions()).find(({ id }) => id === 'another-session')).toEqual(before);
+  });
+
+  it('[RF-IA-TREINO-001] on the web, a workout can start after the one of the panel is over (DIV-2812)', async () => {
+    await discardElsewhere();
+    model.add(call('start_workout_session', { workoutId }), say('Começou.'));
+    await say1('começa o puxar 1', panel());
+    expect((await sessions()).filter(({ status }) => status === 'in_progress')).toHaveLength(1);
+  });
+
   it('logs one set for each request, whatever the model does', async () => {
     model.add({ calls: [['log_workout_set', { reps: 10 }], ['log_workout_set', { reps: 10, setIndex: 1 }]] }, say('Registrei uma.'));
     await say1('fiz duas de 10', panel());
@@ -530,12 +563,14 @@ describe('finishing and discarding', () => {
 });
 
 describe('a session that lives on the phone', () => {
+  const ANDROID = { 'x-client-platform': 'android' };
+  const sayOnPhone = (text: string, sessionContext: WorkoutContext) => world.send({ text, sessionContext }, guilherme, ANDROID);
   const phone = (over: Partial<WorkoutContext> = {}) => panel({ sessionId: 'only-on-the-phone', revision: 7, setIndex: 1, setCount: 4, exerciseName: 'Puxada na polia', ...over });
 
   it('[RF-IA-TREINO-008] C01 Sem conexão', async () => {
     // Without a connection only the phone has the sets; back online, the conversation goes on from what it says.
     model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
-    const { events } = await say1('fiz 10', phone());
+    const { events } = await sayOnPhone('fiz 10', phone());
     expect(partsOf(events)).toEqual([
       { type: 'session_action', sessionId: 'only-on-the-phone', sessionRevision: 7, action: 'log_set', titleKey: 'assistant.workout.setLogged', titleParams: { n: '2' }, meta: 'Puxada na polia · 30 kg × 10', state: 'proposed', set: { exerciseIndex: 0, setIndex: 1, weightKg: 30, reps: 10 } },
     ]);
@@ -543,15 +578,40 @@ describe('a session that lives on the phone', () => {
     await expectContract(events);
   });
 
+  it('[RF-IA-TREINO-003] C09 O treino mudou enquanto o assistente respondia: the set of the request before is closed, never one still to log (DIV-2811)', async () => {
+    // Only the phone knows that the workout changed first, and it told the person.
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
+    const first = await sayOnPhone('fiz 10', phone());
+    model.add(say('Sua família se chama Silva.'));
+    await world.send({ conversationId: conversationOf(first.events), text: 'qual é o nome da minha família?', sessionContext: phone({ revision: 8, setIndex: 2 }) }, guilherme, ANDROID);
+    const { messages, context } = model.requests.at(-1) as { messages: unknown; context: string };
+    const history = JSON.stringify(messages);
+    expect(history).toContain('log_set');
+    expect(history).toContain('closed');
+    expect(history).not.toContain('proposed');
+    expect(context).toContain('Never send it again on your own');
+  });
+
+  it('the end of the workout asked before is closed too: the app may have said that the workout changed first (DIV-2811)', async () => {
+    model.add(call('finish_workout_session'), say('Pronto.'));
+    const first = await sayOnPhone('terminei', phone({ remainingSets: 0 }));
+    model.add(say('Sua família se chama Silva.'));
+    await world.send({ conversationId: conversationOf(first.events), text: 'qual é o nome da minha família?', sessionContext: phone({ revision: 8, remainingSets: 0 }) }, guilherme, ANDROID);
+    const history = JSON.stringify((model.requests.at(-1) as { messages: unknown }).messages);
+    expect(history).toContain('finish');
+    expect(history).toContain('closed');
+    expect(history).not.toContain('proposed');
+  });
+
   it('is finished and discarded by the app, after the touch', async () => {
     model.add(call('finish_workout_session'));
-    const finish = await say1('terminei, salva', phone());
+    const finish = await sayOnPhone('terminei, salva', phone());
     expect(cardOf(finish.events)).toMatchObject({ details: [{ labelKey: 'assistant.workout.confirm.left', value: '3 séries · 2 exercícios' }] });
     expect(await world.touch(cardOf(finish.events).pendingActionId, 'confirm', guilherme)).toBe('confirmed');
     expect((await world.read(conversationOf(finish.events), guilherme)).messages[1].parts[1]).toMatchObject({ type: 'session_action', action: 'finish', state: 'proposed', sessionRevision: 7 });
     await expectContract(finish.events);
     model.add(call('discard_workout_session'));
-    const discard = await say1('descarta', phone());
+    const discard = await sayOnPhone('descarta', phone());
     await world.touch(cardOf(discard.events).pendingActionId, 'confirm', guilherme);
     expect((await world.read(conversationOf(discard.events), guilherme)).messages[1].parts[1]).toMatchObject({ type: 'session_action', action: 'discard' });
     expect(sentTo('FinishWorkoutSession') + sentTo('DiscardWorkoutSession')).toBe(0);
@@ -559,7 +619,7 @@ describe('a session that lives on the phone', () => {
 
   it('is finished without asking when nothing is left', async () => {
     model.add(call('finish_workout_session'), say('Pronto.'));
-    expect(partsOf((await say1('terminei', phone({ remainingSets: 0 }))).events)).toMatchObject([{ type: 'session_action', action: 'finish' }]);
+    expect(partsOf((await sayOnPhone('terminei', phone({ remainingSets: 0 }))).events)).toMatchObject([{ type: 'session_action', action: 'finish' }]);
   });
 });
 

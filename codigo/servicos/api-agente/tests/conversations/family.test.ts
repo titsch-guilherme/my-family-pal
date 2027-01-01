@@ -256,16 +256,24 @@ describe('preferences by the conversation, with the real services', () => {
     return { order: navigationOrder?.value, shortcuts: homeShortcuts?.value };
   };
 
+  /** Who never chose has the destinations of "Mais" as shortcuts (RN-INI-ATALHO-003): this person took them all out. */
+  const withoutShortcuts = async (model: ScriptedModel) => {
+    const world = await makeWorld(model);
+    await change(world, { removeShortcuts: ['family', 'tasks', 'calendar'] });
+    aMinuteLater(world);
+    return world;
+  };
+
   it('[UA-APP-NAV] Mudar a ordem da navegação pela conversa', async () => {
     const world = await makeWorld(new ScriptedModel());
     const [card] = await change(world, { navigationOrder: ['health'] });
-    expect(card).toMatchObject({ type: 'result_card', title: 'Personalizar navegação', meta: 'Início, Saúde, Alimentação, Assistente, Família', link: { destination: 'family.navigation' } });
-    expect(await guilhermeHas(world)).toEqual({ order: ['health', 'nutrition', 'assistant', 'family'], shortcuts: undefined });
+    expect(card).toMatchObject({ type: 'result_card', title: 'Personalizar navegação', meta: 'Início, Saúde, Alimentação, Assistente, Família, Tarefas, Calendário', link: { destination: 'family.navigation' } });
+    expect(await guilhermeHas(world)).toEqual({ order: ['health', 'nutrition', 'assistant', 'family', 'tasks', 'calendar'], shortcuts: undefined });
     aMinuteLater(world);
     // The others stay as they were, and not as the default has them.
-    expect(await change(world, { navigationOrder: ['home', 'family'] })).toMatchObject([{ meta: 'Início, Família, Saúde, Alimentação, Assistente' }]);
+    expect(await change(world, { navigationOrder: ['home', 'family'] })).toMatchObject([{ meta: 'Início, Família, Saúde, Alimentação, Assistente, Tarefas, Calendário' }]);
     aMinuteLater(world);
-    expect(await change(world, { restoreDefault: ['navigationOrder'] })).toMatchObject([{ meta: 'Início, Alimentação, Saúde, Assistente, Família' }]);
+    expect(await change(world, { restoreDefault: ['navigationOrder'] })).toMatchObject([{ meta: 'Início, Alimentação, Saúde, Assistente, Família, Tarefas, Calendário' }]);
     expect((await guilhermeHas(world)).order).toBeNull();
   });
 
@@ -276,8 +284,16 @@ describe('preferences by the conversation, with the real services', () => {
     expect(await preferencesOf(world)).toEqual({ dismissedNotices: [] });
   });
 
-  it('[UA-INI-ATALHO] Pôr um atalho pela conversa', async () => {
+  it('[UA-INI-ATALHO] Pôr um atalho sem nunca ter escolhido: os de "Mais" continuam', async () => {
     const world = await makeWorld(new ScriptedModel());
+    expect(await change(world, { addShortcuts: ['health/measurements'] })).toMatchObject([{ title: 'Atalhos no Início', meta: 'Família, Tarefas, Calendário, Medidas' }]);
+    aMinuteLater(world);
+    expect(await change(world, { addShortcuts: ['nutrition/recipes'] })).toEqual([]);
+    expect(world.lastAnswers()[0]?.content).toContain('Família, Tarefas, Calendário, Medidas');
+  });
+
+  it('[UA-INI-ATALHO] Pôr um atalho pela conversa', async () => {
+    const world = await withoutShortcuts(new ScriptedModel());
     expect(await change(world, { addShortcuts: ['health/measurements'] })).toMatchObject([{ title: 'Atalhos no Início', meta: 'Medidas' }]);
     aMinuteLater(world);
     expect(await change(world, { addShortcuts: ['nutrition/recipes'] })).toMatchObject([{ title: 'Atalhos no Início', meta: 'Medidas, Receitas', link: { destination: 'family.navigation' } }]);
@@ -292,7 +308,7 @@ describe('preferences by the conversation, with the real services', () => {
   });
 
   it('[UA-INI-ATALHO] Já há quatro atalhos', async () => {
-    const world = await makeWorld(new ScriptedModel());
+    const world = await withoutShortcuts(new ScriptedModel());
     const four = ['nutrition/recipes', 'nutrition/diary', 'health/workouts', 'health/measurements'];
     await change(world, { addShortcuts: four });
     aMinuteLater(world);
@@ -304,13 +320,13 @@ describe('preferences by the conversation, with the real services', () => {
   });
 
   it('[UA-INI-ATALHO] Voltar só os atalhos ao padrão', async () => {
-    const world = await makeWorld(new ScriptedModel());
+    const world = await withoutShortcuts(new ScriptedModel());
     expect(await change(world, { navigationOrder: ['health'], addShortcuts: ['nutrition/recipes'] })).toMatchObject([
-      { title: 'Preferências', meta: 'Personalizar navegação: Início, Saúde, Alimentação, Assistente, Família · Atalhos no Início: Receitas' },
+      { title: 'Preferências', meta: 'Personalizar navegação: Início, Saúde, Alimentação, Assistente, Família, Tarefas, Calendário · Atalhos no Início: Receitas' },
     ]);
     aMinuteLater(world);
     expect(await change(world, { restoreDefault: ['homeShortcuts'] })).toHaveLength(1);
-    expect(await guilhermeHas(world)).toEqual({ order: ['health', 'nutrition', 'assistant', 'family'], shortcuts: null });
+    expect(await guilhermeHas(world)).toEqual({ order: ['health', 'nutrition', 'assistant', 'family', 'tasks', 'calendar'], shortcuts: null });
   });
 
   it('[UA-INI-ATALHO] Dependente com conta pede um atalho', async () => {
@@ -320,12 +336,14 @@ describe('preferences by the conversation, with the real services', () => {
       expect(world.lastAnswers()[0]?.content).toContain('no shortcuts');
     }
     expect(await change(world, { navigationOrder: ['health'] }, lia)).toHaveLength(1);
-    expect(await preferencesOf(world, PEOPLE.lia)).toMatchObject({ navigationOrder: { value: ['health', 'nutrition', 'assistant', 'family'] } });
+    expect(await preferencesOf(world, PEOPLE.lia)).toMatchObject({ navigationOrder: { value: ['health', 'nutrition', 'assistant', 'family', 'tasks', 'calendar'] } });
   });
 
   it('two shortcuts asked for in two calls of the same round both stay', async () => {
     const calls = [['update_my_preferences', { addShortcuts: ['nutrition/recipes'] }], ['update_my_preferences', { addShortcuts: ['health/goals'] }]] as const;
-    const world = await makeWorld(new ScriptedModel({ calls }, say('Certo.')));
+    const world = await makeWorld(new ScriptedModel({ calls: [['update_my_preferences', { removeShortcuts: ['family', 'tasks', 'calendar'] }]] }, say('Certo.'), { calls }, say('Certo.')));
+    await world.send('tira os atalhos do Início', guilherme);
+    aMinuteLater(world);
     await world.send('põe receitas e objetivos nos atalhos', guilherme);
     expect((await guilhermeHas(world)).shortcuts).toEqual(['nutrition/recipes', 'health/goals']);
   });
@@ -334,12 +352,12 @@ describe('preferences by the conversation, with the real services', () => {
     const update = (args: Record<string, unknown>) => ({ calls: [['update_my_preferences', args]] as const });
     const world = await makeWorld(
       new ScriptedModel(
-        update({ addShortcuts: ['nutrition/recipes', 'health/goals'] }),
+        update({ addShortcuts: ['nutrition/recipes', 'health/goals'], removeShortcuts: ['family', 'tasks', 'calendar'] }),
         update({ removeShortcuts: ['nutrition/recipes'] }),
         say('Certo.'),
         update({ addShortcuts: ['nutrition/recipes'] }),
         update({ restoreDefault: ['homeShortcuts'] }),
-        update({ addShortcuts: ['family'] }),
+        update({ addShortcuts: ['health/goals'], removeShortcuts: ['tasks', 'calendar'] }),
         say('Certo.'),
       ),
     );
@@ -348,8 +366,8 @@ describe('preferences by the conversation, with the real services', () => {
     clock.now = () => (clock.current = new Date(clock.current.getTime() + 1_000));
     await world.send('põe receitas e objetivos nos atalhos; receitas não', guilherme);
     expect((await guilhermeHas(world)).shortcuts).toEqual(['health/goals']);
-    await world.send('põe receitas, volta ao padrão e põe só família', guilherme);
-    expect((await guilhermeHas(world)).shortcuts).toEqual(['family']);
+    await world.send('põe receitas, volta ao padrão, põe objetivos e tira tarefas e calendário', guilherme);
+    expect((await guilhermeHas(world)).shortcuts).toEqual(['family', 'health/goals']);
   });
 
   it('nothing to change, the record of the streak and the whole list of the contract are not accepted', async () => {

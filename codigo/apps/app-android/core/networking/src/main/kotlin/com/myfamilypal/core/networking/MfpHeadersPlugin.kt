@@ -12,6 +12,7 @@ import io.ktor.client.request.header
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.util.AttributeKey
+import java.io.IOException
 import java.security.SecureRandom
 import java.time.ZoneId
 
@@ -46,6 +47,13 @@ fun HttpRequestBuilder.withoutIdempotencyKey() {
 }
 
 /**
+ * The session is on, but its token could not be renewed now: without a connection, or with Cognito unable to answer
+ * (DIV-2778). The request does not go: the service would answer 401, and the screen would take it for a session that is
+ * over. As an [IOException], it reaches the screen as any other failure of the network.
+ */
+internal class TokenUnavailableException : IOException("The token of the session could not be renewed")
+
+/**
  * Leva as chamadas do assistente à origem dele e injeta nas requisições: `Authorization` (via porta de sessão, só para as
  * origens dos nossos serviços, [ServiceOrigins]), `X-Correlation-Id`, `traceparent`
  * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`). Health and nutrition service calls also
@@ -62,7 +70,9 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     onRequest { request, _ ->
         origins.route(request.url)
         if (!request.headers.contains(HttpHeaders.Authorization) && origins.isOurs(request.url)) {
-            session.accessToken()?.let { request.header(HttpHeaders.Authorization, "Bearer $it") }
+            val token = session.accessToken()
+            if (token == null && session.session.value != null) throw TokenUnavailableException()
+            token?.let { request.header(HttpHeaders.Authorization, "Bearer $it") }
         }
         if (!request.headers.contains(MfpHeaders.CORRELATION_ID)) {
             request.header(MfpHeaders.CORRELATION_ID, ids.newId())
