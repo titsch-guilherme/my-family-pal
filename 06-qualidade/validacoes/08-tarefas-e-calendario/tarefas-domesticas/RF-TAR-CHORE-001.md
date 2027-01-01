@@ -68,6 +68,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Campos obrigatórios | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Repetição exige data | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Repetição exige data | web | unitário | `codigo/apps/web-app/modules/tasks/tests/task-form.test.ts` | Local (Vitest) | E2 | passou |
+| C07 Todo mês, pela semana | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E3 | passou |
+| C07 Todo mês, pela semana | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C08 Todo mês, pelo número do dia | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E3 | passou |
+| C08 Todo mês, pelo número do dia | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 | E2 | 2026-12-24 | `54445ad57e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E3 | 2027-01-01 | `50e09309b9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1138; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
