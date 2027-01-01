@@ -919,6 +919,23 @@ struct World {
         guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
         #expect(!model.signedIn)
     }
+
+    @Test("[RF-IDF-CONVITE-013] C01 (DIV-2773) a sessão termina com a família ainda sendo lida: a resposta atrasada não traz a pessoa anterior de volta")
+    func lateAnswerOfWhoLeft() async throws {
+        let w = World("u-casey")
+        _ = try await w.useCases.createFamily(name: "Família de Casey")
+        let gateway = FlakyGateway(base: w.gateway)
+        let model = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        gateway.connection.duringFamily = {
+            gateway.connection.duringFamily = nil
+            await w.session.signOut()
+            await model.sessionEnded()
+        }
+        await model.refresh()
+        #expect(gateway.connection.duringFamily == nil)
+        guard case .signedOut = model.state else { Issue.record("esperava o login, veio \(model.state)"); return }
+        #expect(!model.signedIn)
+    }
 }
 
 /// Session that records which sign-in was asked for.
