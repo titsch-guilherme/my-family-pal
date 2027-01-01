@@ -18,3 +18,4 @@ pedido: 98-prompt/2027-01-01-jornadas-web-de-tarefas.md
 - **Dois defeitos antigos da jornada 07/02:** ela falhava na semana que passa de um mês para o outro ("28 de dezembro a 3 de janeiro") e quando a soma das refeições chegava a 1.802 kcal em vez de 1.801. Corrigidos no teste; o app estava certo.
 - **Para a próxima rodada do 07:** a tabela do RF-INI-ATALHO-003 C01 diz que não há E2E porque dev tem cinco destinos; isso deixa de valer no web.
 - **Ordem:** este PR entra depois do que mostra o módulo em dev, com as nove jornadas rodadas contra o site publicado. Antes disso o portão fica bloqueado só por essa suíte.
+- **Reenvio dos membros em `dev`:** terminou às 09:59 UTC, e as 790 mensagens dos lembretes saíram da DLQ até 10:08 UTC. Quem rodou foi a thread da MMB, pelo coordenador; os números são os que ele passou, sem conferência direta da AWS por esta thread. Números e plano de `prod` no runbook 3.5 de `07-devops/operacao`.

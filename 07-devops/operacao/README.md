@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -122,6 +122,30 @@ O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alim
 3. Confira que `GetTaskBoard` responde 200 para um membro de uma família antiga. Repetir o reenvio é seguro, e a ordem de chegada não importa: cada parte do membro (conta, papel e situação) fica com o evento mais novo sobre ela, e a família apagada deixa uma marca (`DIV-2347`, `DIV-1261`). Não faça este reenvio com uma versão do serviço anterior à correção da `DIV-1261`: uma conta desligada podia ficar ligada. **O que o reenvio não conserta:** um membro gravado pela versão antiga, cuja última hora é mais nova que a de um evento perdido (por exemplo, uma mudança de papel entregue antes do desligamento da conta). Essa versão não guardava a hora de cada parte, e o evento perdido é recusado como velho. Se a conferência com a Identidade mostrar um caso assim, corrija o registro antes de reenviar.
 
 **Prazo:** o arquivo do barramento guarda 30 dias em `dev` e 365 dias em `prod` (`codigo/infra/lib/messaging-stack.ts`, desde a criação em 2026-12-09). Em `prod`, os eventos de 2026-12-13 ficam disponíveis até dezembro de 2027: faça o reenvio antes de mostrar o módulo, com o ok do responsável. Passado o prazo, seria preciso uma carga própria a partir do serviço de identidade. Quando o `servico-notificacoes` entrar, faça também os dois reenvios da [ficha dele](../../04-componentes/servicos-cqrs/servico-notificacoes/README.md).
+
+**Feito em `dev`** (2027-01-01, das regras de membros de Tarefas, Saúde e Alimentação, com a correção da `DIV-1261`):
+
+| O que se contou, em Tarefas, Saúde e Alimentação | Antes | Depois |
+|---|---|---|
+| Cópias de família apagada, com alguém ativo e com conta | 158, 1 e 1 | 0, 0 e 0 |
+| Cópias de família apagada, ao todo | 4.189, 3.758 e 3.184 | 0, 0 e 0 |
+| Famílias existentes sem cópia | 0, 0 e 1 | 0, 0 e 0 |
+| Membros ativos com conta diferente da Identidade | 0, 0 e 0 | 0, 0 e 0 |
+| Marcas de família apagada | 969 em cada | 8.063 em cada |
+
+Depois disso, as 790 mensagens paradas em `mfp-dev-tarefas-e-calendario-reminders-dlq` foram devolvidas à fila e processadas sem erro: a fila e a DLQ ficaram em 0.
+
+**A fazer em `prod`, só com o sim do responsável** (nada foi rodado). Uma família criada antes de cada serviço subir pode não estar na cópia dele. Nesta ordem:
+
+1. O SHA publicado tem a correção da `DIV-1261` (PR 1137), e a fumaça do `deploy-prod` passou.
+2. Só leitura: `aws events list-replays` e, em cada um, `describe-replay`. **Pare se** já houve reenvio para Saúde ou Alimentação: um membro gravado fora de ordem pela versão antiga não é consertado por outro reenvio. A AWS lista só os recentes, então uma lista vazia não prova que nunca houve.
+3. Um serviço por vez, primeiro com `--dry-run`, as regras `mfp-prod-alimentacao-projector`, `mfp-prod-saude-projector-family` e `mfp-prod-tarefas-e-calendario-projector-family`. Antes de ir à próxima: `describe-replay` em `COMPLETED`, a fila do projetor em 0 e a DLQ dele em 0.
+4. Conferir que uma conta real abre Alimentação e Saúde, e que não há `not-a-family-member` novo nos logs.
+5. Os dois reenvios da ficha do `servico-notificacoes`, só quando o módulo for mostrado. Os das regras `…-data-erasure` ficam por último, com um sim próprio.
+
+Para parar: `aws events cancel-replay --replay-name <nome>`; fechar o script não para o reenvio. Pare se a DLQ receber uma mensagem, e não a esvazie. Parar no meio não estraga a cópia, e dá para repetir do começo.
+
+**Antes de mostrar Tarefas e Calendário em `prod`**, além do reenvio: o SHA publicado tem a correção da `DIV-1267`, e o assistente oferece os dois destinos na mesma publicação (`DIV-1266`).
 
 ### 3.6 Ligar a cópia imutável da trilha do backoffice num ambiente
 
