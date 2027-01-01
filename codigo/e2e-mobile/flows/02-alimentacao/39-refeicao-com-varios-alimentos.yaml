@@ -397,6 +397,18 @@ onFlowComplete:
     file: ../../subflows/escolher-varios-para-o-cardapio.yaml
     env:
       ITENS: "Arroz da mesa;Feijão da mesa;Ovo da mesa;Salada da mesa"
+# No Android a lista volta onde estava, no almoço: o cabeçalho do dia fica acima da tela.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "4 itens"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Dia 1 de 7"
+          direction: UP
+          timeout: 30000
 - extendedWaitUntil:
     visible: "Dia 1 de 7"
     timeout: 20000
