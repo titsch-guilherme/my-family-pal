@@ -1060,8 +1060,8 @@
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1081,8 +1081,8 @@
       "descricao": "Assistente indisponível",
       "roteiro": "assistente-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1327,8 +1327,8 @@
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1349,8 +1349,8 @@
       "descricao": "Limite do mês atingido",
       "roteiro": "assistente-limite",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1370,8 +1370,8 @@
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1391,8 +1391,8 @@
       "descricao": "Mensagem longa demais",
       "roteiro": "assistente-longa",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1496,8 +1496,8 @@
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1517,8 +1517,8 @@
       "descricao": "Muitos pedidos em pouco tempo",
       "roteiro": "assistente-muitos-pedidos",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1538,8 +1538,8 @@
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1559,8 +1559,8 @@
       "descricao": "Mensagem não enviada",
       "roteiro": "assistente-nao-enviada",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1580,8 +1580,8 @@
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1601,8 +1601,8 @@
       "descricao": "Assistente pausado, com data para voltar",
       "roteiro": "assistente-pausado",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1622,8 +1622,8 @@
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -1643,8 +1643,8 @@
       "descricao": "Assistente pausado, sem data",
       "roteiro": "assistente-pausado-sem-data",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:15",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:28",
       "origem": "roborazzi"
     },
     {
@@ -2618,8 +2618,8 @@
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:16",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:29",
       "origem": "roborazzi"
     },
     {
@@ -2639,8 +2639,8 @@
       "descricao": "Sem conexão",
       "roteiro": "assistente-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "1b6e1cf9b5",
-      "capturado_em": "2027-01-01T06:26:16",
+      "sha": "764d73cc8d",
+      "capturado_em": "2027-01-01T04:22:29",
       "origem": "roborazzi"
     },
     {

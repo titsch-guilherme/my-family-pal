@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.menu.fake.FAKE_FIRST_MENU_RECIPES
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_RECIPES
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
+import com.myfamilypal.feature.menu.fake.FAKE_PLATE
 import com.myfamilypal.feature.menu.MenuScreens
 import com.myfamilypal.feature.menu.MenuWorld
 import com.myfamilypal.feature.menu.NEXT_WEEK
@@ -23,6 +24,7 @@ import com.myfamilypal.feature.menu.SHAKE
 import com.myfamilypal.feature.menu.SOUP
 import com.myfamilypal.feature.menu.TOFU
 import com.myfamilypal.feature.menu.dayOf
+import com.myfamilypal.feature.menu.pickedRecipe
 import com.myfamilypal.feature.menu.planOf
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
@@ -94,6 +96,9 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
         private val segunda = semanaMontada[0]
         private val terca = NEXT_WEEK.plusDays(1)
 
+        /** The lunch the prototype makes in the search (`PLATE`). */
+        private val almoco = MenuChoice(NEXT_WEEK, Meal.Lunch, null, FAKE_PLATE)
+
         /** The plan as it was left, at the first day still to choose or at [dia]. */
         private fun MenuScreens.montagem(escolhas: List<MenuChoice>, dia: Int? = null) = plan(resume = true, plan = planOf(escolhas)).also { vm ->
             dia?.let(vm::goTo)
@@ -159,14 +164,6 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             },
             interna("RF-ALI-CARDAPIO-004", "cardapio-refeicao") { meal(dia8, Meal.Lunch) },
             interna("RF-ALI-RESTRICAO-004", "cardapio-refeicao-nao-lida") { meal(dia8, Meal.Lunch) },
-            interna("RF-ALI-RESTRICAO-004", "cardapio-trocar-nao-lida") {
-                // The dish of the prototype, whose question brings the milk alone.
-                val curry = FAKE_MENU_RECIPES.first { "milk" in it.allergens && Meal.Lunch in it.meals }
-                world.state.recipes = world.state.recipes + curry.copy(recipeId = "receita-strogonoff", name = "Strogonoff leve de frango", notForDiets = emptyList())
-                meal(dia8, Meal.Lunch)
-                clickInPlace("Trocar a receita")
-                clickInPlace("Strogonoff leve de frango")
-            },
             interna("RF-ALI-CARDAPIO-010", "cardapio-duplicar-refeicao") {
                 meal(dia8, Meal.Lunch)
                 clickInPlace("Repetir em outros dias")
@@ -236,19 +233,24 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             },
             interna("RF-ALI-CARDAPIO-015", "cardapio-trocar-receita") {
                 meal(dia8, Meal.Lunch)
-                click("Trocar a receita")
-                clickInPlace("Salada de grão-de-bico")
+                swap(pickedRecipe(SALAD, "Salada de grão-de-bico"))
             },
+            semana("RF-ALI-CARDAPIO-021", "cardapio-semana-varios") {
+                world.withSeveral()
+                week()
+            },
+            interna("RF-ALI-CARDAPIO-021", "cardapio-refeicao-varios") {
+                world.withSeveral()
+                meal(FAKE_MENU_TODAY, Meal.Lunch)
+            },
+            montar("varios", rf = "RF-ALI-CARDAPIO-021") { montagem(segunda.take(1) + almoco) },
+            montar("varios-pronto", rf = "RF-ALI-CARDAPIO-021") { montagem(listOf(segunda[0], almoco) + segunda.drop(2), dia = 0) },
             semana("RF-ALI-CARDAPIO-016", "cardapio-montar-continuar") {
                 world.withPlan(planOf(semanaMontada.take(2).flatten()))
                 week(NEXT_WEEK)
             },
             montar("inicio") { plan() },
             montar("dia") { montagem(segunda.take(1)) },
-            montar("todas") {
-                montagem(segunda.take(1))
-                clickInPlace("Ver todas")
-            },
             montar("dia-pronto") { montagem(segunda, dia = 0) },
             montar("repetir") {
                 montagem(segunda, dia = 0)

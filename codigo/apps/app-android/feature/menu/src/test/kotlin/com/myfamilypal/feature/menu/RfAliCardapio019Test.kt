@@ -54,12 +54,12 @@ class RfAliCardapio019Test : MenuScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-CARDAPIO-019) C03 Escolher de novo depois de limpar - Escolher abre a refeição daquele dia`() {
+    fun `(RF-ALI-CARDAPIO-019) C03 Escolher de novo depois de limpar - Escolher abre a busca para a refeição daquele dia`() {
         val s = screens()
         s.week()
         s.clear()
         s.tap("Escolher jantar")
-        assertEquals(listOf<MfpRoute>(MfpRoute.MenuMeal("2026-12-12", "dinner")), s.world.navigator.routes)
+        assertEquals(listOf(MfpRoute.MenuMeal("2026-12-12", "dinner"), MfpRoute.MenuFoodSearch("2026-12-12", "dinner", 10)), s.world.navigator.routes)
     }
 
     @Test
@@ -67,9 +67,9 @@ class RfAliCardapio019Test : MenuScreenTest() {
         val s = screens()
         s.world.clearSaturday()
         s.meal(FAKE_MENU_TODAY, Meal.Dinner)
-        s.exists("Escolher a receita")
         s.exists("Sábado, 12 · Jantar")
-        s.click("Omelete de legumes")
+        s.click("Escolher")
+        s.pick(pickedRecipe(OMELETTE, "Omelete de legumes"))
         assertEquals(listOf(Meal.Dinner to "Omelete de legumes"), s.world.menu(WEEK)!!.meals.filter { it.date == FAKE_MENU_TODAY }.map { it.meal to it.recipeName })
         assertEquals(1, s.world.navigator.backs)
         s.week()
@@ -79,19 +79,20 @@ class RfAliCardapio019Test : MenuScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-CARDAPIO-019) C03 fechar a lista deixa a refeição vazia, com Escolher a receita para abrir de novo`() {
+    fun `(RF-ALI-CARDAPIO-019) C03 sair da busca sem escolher deixa a refeição vazia, com Escolher para abrir de novo`() {
         val s = screens()
         s.world.clearSaturday()
         s.meal(FAKE_MENU_TODAY, Meal.Dinner)
-        s.tap("Fechar")
+        s.click("Escolher")
+        s.meal(FAKE_MENU_TODAY, Meal.Dinner)
         s.exists("Sem refeição")
-        s.absent("Omelete de legumes")
-        s.click("Escolher a receita")
-        s.exists("Omelete de legumes")
+        assertEquals(emptyList(), s.world.menu(WEEK)!!.meals.filter { it.date == FAKE_MENU_TODAY })
+        s.click("Escolher")
+        assertEquals(MfpRoute.MenuFoodSearch("2026-12-12", "dinner", 10), s.world.navigator.routes.last())
     }
 
     @Test
-    fun `(RF-ALI-CARDAPIO-019, RF-ALI-RESTRICAO-004) C03 sem a lista de membros, a refeição vazia recebe a receita, e a restrição é perguntada (DIV-2583)`() {
+    fun `(RF-ALI-CARDAPIO-019) C03 sem a lista de membros, a refeição vazia recebe a receita (DIV-2583)`() {
         val s = screens(MenuWorld { real ->
             object : MenuGateway by real {
                 // As the gateway answers when only the read of the list fails.
@@ -100,12 +101,8 @@ class RfAliCardapio019Test : MenuScreenTest() {
         })
         s.world.clearSaturday()
         s.meal(FAKE_MENU_TODAY, Meal.Dinner)
-        s.click("Frango ao curry com arroz")
-        // Nobody's restrictions were read: what the list of dishes says is asked first, without a name.
-        s.exists("Usar “Frango ao curry com arroz” no jantar?")
-        s.exists("Leite.", substring = true)
-        assertEquals(0, s.world.navigator.backs)
-        s.click("Usar mesmo assim")
+        s.click("Escolher")
+        s.pick(pickedRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz"))
         assertEquals(1, s.world.navigator.backs)
     }
 

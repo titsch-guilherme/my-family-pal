@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-CARDAPIO-004
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario]
-afeta: []
+afeta: [, app-android]
 rf: RF-ALI-CARDAPIO-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-25
@@ -58,15 +58,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Trocar a receita | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-004.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Trocar a receita | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Trocar a receita | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio004Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C01 Trocar a receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Trocar a receita | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Ajustar porção manualmente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-004.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Ajustar porção manualmente | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Ajustar porção manualmente | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio004Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C02 Ajustar porção manualmente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Ajustar porção manualmente | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Receita de categoria incompatível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-004.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Receita de categoria incompatível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Receita de categoria incompatível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E5 | passou |
 | C03 Receita de categoria incompatível | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Receita de categoria incompatível | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
 
@@ -80,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `b6611159` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#634; módulo `menu` do web-app 101 de 101 |
 | E4 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397 e menu 227, sem falha |
+| E5 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
 
 ## 3. RNF verificados junto
 

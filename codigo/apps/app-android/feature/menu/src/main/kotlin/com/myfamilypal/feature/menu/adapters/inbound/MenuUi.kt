@@ -119,6 +119,7 @@ internal object MenuIcons {
     val Grip: ImageVector by lazy { mfpStrokeIcon("MenuGrip", "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01") }
     val Remove: ImageVector by lazy { mfpStrokeIcon("MenuRemove", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5") }
     val Check: ImageVector by lazy { mfpStrokeIcon("MenuCheck", "M5 12.5l4.5 4.5L19 7.5", 3f) }
+    val Close: ImageVector by lazy { mfpStrokeIcon("MenuClose", "M6 6l12 12M18 6 6 18") }
     val Plus: ImageVector by lazy { mfpStrokeIcon("MenuPlus", "M12 5v14M5 12h14") }
     val MoveUp: ImageVector by lazy { mfpStrokeIcon("MenuMoveUp", "M12 19V5M6 11l6-6 6 6") }
     val MoveDown: ImageVector by lazy { mfpStrokeIcon("MenuMoveDown", "M12 5v14M6 13l6 6 6-6") }
@@ -291,11 +292,11 @@ internal fun PanelHeading(text: String) {
 private val TONES = listOf(1, 2, 4, 3)
 internal fun toneOf(context: MenuContext, memberId: String) = TONES[maxOf(0, context.members.indexOfFirst { it.memberId == memberId }) % TONES.size]
 
-/** "620 kcal por porção", or "1 xícara por porção · 90 kcal" of a food (RF-ALI-ALIMENTO-019). */
+/** "620 kcal por porção", or "1 xícara por porção · 90 kcal" of a food alone (RF-ALI-ALIMENTO-019). */
 @Composable
 internal fun perServingText(meal: MenuMeal): String {
     val kcal = MenuFormat.kcal(meal.perServing.kcal)
-    return meal.serving?.let { stringResource(R.string.menu_food_per_serving, MenuFormat.foodPortion(LocalContext.current.resources, it), kcal) }
+    return meal.serving?.takeIf { meal.items.size <= 1 }?.let { stringResource(R.string.menu_food_per_serving, MenuFormat.foodPortion(LocalContext.current.resources, it), kcal) }
         ?: stringResource(R.string.nutrition_kcal_per_serving, kcal)
 }
 
@@ -304,10 +305,11 @@ internal fun perServingText(meal: MenuMeal): String {
 internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() -> Unit)? = null) {
     val res = LocalContext.current.resources
     val s = MenuFormat.macroShares(meal.perServing)
+    val name = MenuFormat.mealTitle(res, meal)
     val units by UnitsInUse.state.collectAsStateWithLifecycle()
     MfpMealCard(
         time = MenuFormat.mealName(res, meal.meal),
-        name = meal.recipeName,
+        name = name,
         kcal = perServingText(meal),
         macros = listOf(
             MfpMacro(MfpMacro.Kind.Proteina, s.protein.toFloat(), "${stringResource(R.string.nutrition_protein)} ${s.protein}%"),
@@ -320,8 +322,8 @@ internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() 
             val text = MenuFormat.servingText(servings)
             MfpMealServing(m.displayName, text, toneOf(context, m.memberId), stringResource(R.string.menu_serving_chip, m.displayName, text, MenuFormat.servingUnit(res, servings)))
         },
-        action = onAdjust?.let { adjust -> { MfpIconButton(MenuIcons.More, stringResource(R.string.menu_adjust_named, meal.recipeName), adjust) } },
-        note = MenuFormat.ownAmounts(res, meal.flexibleIngredients, context.memberId, us = units.food == UnitChoice.Food.Us),
+        action = onAdjust?.let { adjust -> { MfpIconButton(MenuIcons.More, stringResource(R.string.menu_adjust_named, name), adjust) } },
+        note = MenuFormat.ownAmounts(res, meal, context.memberId, us = units.food == UnitChoice.Food.Us),
     )
 }
 
@@ -438,7 +440,10 @@ internal fun CollectEffects(effects: Flow<MenuEffect>, snackbar: SnackbarHostSta
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
-                is MenuEffect.Navigate -> navigator.navigate(effect.route)
+                is MenuEffect.Navigate -> {
+                    navigator.navigate(effect.route)
+                    effect.then?.let(navigator::navigate)
+                }
                 MenuEffect.Back -> navigator.back()
                 // On its own, so that a message on screen does not hold the next navigation.
                 is MenuEffect.Snackbar -> launch {
@@ -493,6 +498,7 @@ internal fun commandErrorText(res: android.content.res.Resources, code: String):
         "menu-exists" -> R.string.menu_error_menu_exists
         "no-recipes" -> R.string.menu_no_recipes_body
         "meal-not-found", "menu-not-found" -> R.string.menu_meal_not_found
+        "meal-full" -> R.string.menu_meal_full
         "shopping-item-not-found" -> R.string.shopping_gone
         ShoppingViewModel.LIST_FULL -> R.string.shopping_full
         else -> R.string.menu_error_generic

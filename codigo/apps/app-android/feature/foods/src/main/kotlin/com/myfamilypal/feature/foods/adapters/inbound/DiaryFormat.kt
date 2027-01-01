@@ -20,6 +20,7 @@ import java.time.LocalTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.roundToLong
@@ -31,6 +32,15 @@ import kotlin.math.roundToLong
 internal object DiaryFormat {
     private fun locale() = Locale.getDefault()
     private fun pt() = locale().language == "pt"
+
+    /** "almoço", inside a sentence. */
+    fun mealInText(res: Resources, meal: Meal) = FoodsFormat.lower(mealName(res, meal))
+
+    /** "Segunda, 14", as the menu names its days. */
+    fun menuDay(res: Resources, date: LocalDate): String {
+        val weekday = date.dayOfWeek.getDisplayName(TextStyle.FULL, locale()).replace("-feira", "")
+        return res.getString(R.string.menu_day_group, weekday.replaceFirstChar { it.uppercase(locale()) }, date.dayOfMonth.toString())
+    }
 
     fun mealName(res: Resources, meal: Meal): String = res.getString(
         when (meal) {
@@ -144,6 +154,13 @@ internal object DiaryFormat {
     fun plannedUnit(res: Resources, serving: FoodServing?): String {
         val one = res.getString(R.string.nutrition_serving)
         return if (serving == null) one else if (serving.quantity == 1.0) measureLabel(res, serving.measureName, 1.0) else "$one (${plannedPortion(res, 1.0, serving)})"
+    }
+
+    /** The measure of an item of a planned meal, in which its quantity is typed: "g", "concha" or "porção" of a recipe. */
+    fun itemUnit(res: Resources, serving: FoodServing?): String = when {
+        serving == null -> plannedUnit(res, null)
+        FoodUnits.plain(serving.measureId) -> measureOption(res, Measure(serving.measureId, serving.measureName, null, serving.baseAmount), serving.liquid)
+        else -> measureLabel(res, serving.measureName, 1.0)
     }
 
     /** "1,5 porções · Planejado" (or "2 xícaras · Planejado") of a planned meal on a future day. */

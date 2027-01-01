@@ -30,12 +30,8 @@ import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
-import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
-import com.myfamilypal.core.designsystem.components.MfpField
-import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpList
-import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpPickerField
 import com.myfamilypal.core.designsystem.components.MfpSheet
@@ -45,18 +41,14 @@ import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.menu.R
-import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuRules
-import java.text.Normalizer
 import java.time.LocalDate
 
-// Adjust a meal of the menu (prototype Cardapio, states refeicao, refeicaoFlexivel, trocarReceita and duplicarRefeicao), as the web's MealPage:
-// change the serving and the flexible ingredients of one person at a time, seeing the effect on their day, swap the dish,
-// repeat it on other days or leave it empty.
-
-private enum class MealSheet { Swap, Repeat }
+// Adjust a meal of the menu (prototype Cardapio, states refeicao, refeicaoFlexivel, refeicaoVarios and duplicarRefeicao), as the web's MealPage:
+// change what one person at a time eats, seeing the effect on their day, swap, add or remove items, repeat the meal on
+// other days or leave it empty.
 
 @Composable
 fun MenuMealRoute(date: String, meal: String, viewModel: MenuMealViewModel = hiltViewModel()) {
@@ -89,8 +81,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
     val busy by vm.busy.collectAsStateWithLifecycle()
     val previewing by vm.previewing.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
-    val confirm by vm.confirm.collectAsStateWithLifecycle()
-    var sheet by rememberSaveable { mutableStateOf<MealSheet?>(null) }
+    var repeating by rememberSaveable { mutableStateOf(false) }
     val scroll = rememberDestinationScrollState()
 
     MenuFrame(
@@ -113,14 +104,13 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         scroll = scroll,
     ) {
         Column {
-            Text(s.shown.recipeName, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, style = MaterialTheme.typography.headlineSmall)
+            Text(MenuFormat.mealTitle(res, s.shown), Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, style = MaterialTheme.typography.headlineSmall)
             Note("${MenuFormat.dayLong(res, s.meal.date)} · ${MenuFormat.mealName(res, s.meal.meal)} · ${perServingText(s.shown)}")
         }
         error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
         // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
-        // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
-        val allergens = MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor).filterIsInstance<MenuRules.Conflict.Allergen>()
-        conflictTexts(allergens, s.context).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
+        // asked when the item is picked (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
+        allergenTexts(s.shownInfos.flatMap { MenuRules.allergenConflicts(it, s.restrictions, MenuFormat::restrictionFor) }, s.context).distinct().forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
         if (s.unread.isNotEmpty()) {
             MfpBanner(
                 MenuFormat.unreadText(res, s.unread), tone = MfpTone.Warning, icon = MenuIcons.Warning,
@@ -131,88 +121,45 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         // Another person starts over: what was being typed, or announced, was about the one before.
         key(s.member.memberId) {
             DayImpact(s, Modifier.stayInSight(scroll))
-            AmountBars(s, previewing, onChange = { vm.setPortion(s.member.memberId, it) }, onBack = vm::backToCalculated)
+            AmountBars(
+                s, previewing,
+                onChange = { vm.setPortion(s.member.memberId, it) },
+                onBack = vm::backToCalculated,
+                onSwap = vm::search,
+                onRemove = vm::remove,
+            )
         }
         MfpList {
-            SheetAction(null, stringResource(R.string.menu_swap_recipe)) { vm.loadDishes(); sheet = MealSheet.Swap }
-            SheetAction(null, stringResource(R.string.menu_repeat_other_days)) { sheet = MealSheet.Repeat }
+            val full = s.items.size >= MenuRules.MEAL_ITEMS_MAX
+            s.items.singleOrNull()?.let { only -> SheetAction(null, stringResource(R.string.diary_swap), enabled = !previewing) { vm.search(only.itemId) } }
+            SheetAction(null, stringResource(R.string.menu_add_item), enabled = !previewing && !full, meta = if (full) stringResource(R.string.menu_meal_full) else null) { vm.search() }
+            SheetAction(null, stringResource(R.string.menu_repeat_other_days)) { repeating = true }
             SheetAction(null, stringResource(R.string.menu_leave_empty), onClick = vm::clear)
         }
     }
-
-    when (sheet) {
-        MealSheet.Swap -> {
-            val dishes by vm.dishes.collectAsStateWithLifecycle()
-            DishSheet(stringResource(R.string.menu_choose_recipe), s.meal.meal, dishes, onClose = { sheet = null }) { dish ->
-                sheet = null
-                vm.pick(dish)
-            }
-        }
-        MealSheet.Repeat -> RepeatMealSheet(s, busy, onClose = { sheet = null }) { dates, meal -> vm.repeat(dates, meal) { sheet = null } }
-        null -> Unit
-    }
-    confirm?.let { ConfirmDish(it, s.meal.meal, s.context, vm) }
+    if (repeating) RepeatMealSheet(s, busy, onClose = { repeating = false }) { dates, meal -> vm.repeat(dates, meal) { repeating = false } }
 }
 
-/** A meal without a dish: opens on the choice of one, which goes into the menu at once (RF-ALI-CARDAPIO-019 C03). */
+/** A meal without anything: what is picked in the search goes into the menu at once (RF-ALI-CARDAPIO-019 C03). */
 @Composable
 private fun EmptyMeal(s: MenuMealViewModel.Empty, vm: MenuMealViewModel, snackbar: SnackbarHostState) {
     val res = LocalContext.current.resources
     val busy by vm.busy.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
-    val confirm by vm.confirm.collectAsStateWithLifecycle()
-    val dishes by vm.dishes.collectAsStateWithLifecycle()
-    var open by rememberSaveable { mutableStateOf(true) }
-    val choose = stringResource(R.string.menu_choose_recipe)
     MenuFrame(stringResource(R.string.menu_adjust_meal), snackbar, gap = 12.dp) {
         Note("${MenuFormat.dayLong(res, s.slot.date)} · ${MenuFormat.mealName(res, s.slot.meal)}")
         error?.let { MfpBanner(commandErrorText(it), Modifier.mfpShowAtEach(), tone = MfpTone.Danger) }
-        MfpEmptyState(title = stringResource(R.string.menu_no_meal), module = MfpModule.Alimentacao, actions = { MfpButton(choose, { vm.loadDishes(); open = true }, busy = busy) })
+        MfpEmptyState(title = stringResource(R.string.menu_no_meal), module = MfpModule.Alimentacao, actions = { MfpButton(stringResource(R.string.menu_choose_meal), vm::searchForEmpty, busy = busy) })
     }
-    if (open) {
-        DishSheet(choose, s.slot.meal, dishes, onClose = { open = false }) { dish ->
-            open = false
-            vm.pick(dish)
-        }
-    }
-    confirm?.let { ConfirmDish(it, s.slot.meal, s.context, vm) }
-}
-
-/** A dish of other meals or with a restriction of someone at the table asks first (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04). */
-@Composable
-private fun ConfirmDish(c: MenuMealViewModel.Confirm, meal: Meal, context: MenuContext, vm: MenuMealViewModel) {
-    val res = LocalContext.current.resources
-    val reasons = listOfNotNull(
-        c.otherMeals?.let { stringResource(R.string.menu_incompatible_meal, it.joinToString(", ") { m -> MenuFormat.mealInText(res, m) }, MenuFormat.mealInText(res, meal)) },
-    ) + conflictTexts(c.conflicts, context) + listOfNotNull(c.unread.takeIf { it.isNotEmpty() }?.let { MenuFormat.unreadText(res, it) })
-    MfpDialog(
-        title = stringResource(R.string.menu_incompatible_title, c.dish.name, MenuFormat.mealInText(res, meal)),
-        // Each reason is a sentence: the catalog ends some with a period and some without it.
-        // Without the family's list there is nobody to name, and the question goes alone.
-        body = reasons.takeIf { it.isNotEmpty() }?.joinToString(" ") { if (it.endsWith(".")) it else "$it." },
-        confirm = stringResource(R.string.menu_use_anyway),
-        dismiss = stringResource(R.string.common_cancel),
-        onConfirm = vm::confirmPick,
-        onDismiss = vm::cancelPick,
-    )
 }
 
 /** RN-ALI-RESTRICAO-006: "Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme". */
 @Composable
-private fun conflictTexts(conflicts: List<MenuRules.Conflict>, context: MenuContext): List<String> = conflicts.map { c ->
-    when (c) {
-        is MenuRules.Conflict.Allergen -> {
-            val name = context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
-            val allergen = MenuFormat.allergenName(c.allergen)
-            val what = if (c.sources.isNotEmpty()) "$allergen (${c.sources.joinToString(", ")})" else allergen
-            stringResource(R.string.nutrition_restriction_warning, what, c.restriction?.let(MenuFormat::restrictionName) ?: allergen, name)
-        }
-        is MenuRules.Conflict.Diet -> {
-            val name = context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
-            stringResource(R.string.diary_diet_warning, MenuFormat.dietName(c.diet), name)
-        }
-        is MenuRules.Conflict.Unnamed -> "${MenuFormat.restrictionCodeName(c.code)}.".replaceFirstChar { it.uppercase() }
-    }
+private fun allergenTexts(conflicts: List<MenuRules.AllergenConflict>, context: MenuContext): List<String> = conflicts.map { c ->
+    val name = context.members.firstOrNull { it.memberId == c.memberId }?.displayName ?: c.memberId
+    val allergen = MenuFormat.allergenName(c.allergen)
+    val what = if (c.sources.isNotEmpty()) "$allergen (${c.sources.joinToString(", ")})" else allergen
+    stringResource(R.string.nutrition_restriction_warning, what, c.restriction?.let(MenuFormat::restrictionName) ?: allergen, name)
 }
 
 /**

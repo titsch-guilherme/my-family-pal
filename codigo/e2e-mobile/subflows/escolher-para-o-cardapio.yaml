@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "escolher um item da busca para uma refeição do cardápio"
+---
+# Na busca do Diário aberta pelo Cardápio (CARDAPIO-021): acha o item, escolhe só ele e confirma.
+# env: ITEM (o nome, como na lista) e BUSCA (o texto digitado; sem ela, o próprio nome).
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 20000
+- runFlow:
+    file: escolher-na-busca.yaml
+    env:
+      BUSCA: "${typeof BUSCA === 'undefined' ? ITEM : BUSCA}"
+      ALIMENTO: ${ITEM}
+- tapOn: "Adicionar 1 item"
+- waitForAnimationToEnd
