@@ -15,6 +15,7 @@ import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { fitted, textOf } from './labels.ts';
 import { listMyAssistantActions } from './list-my-actions.ts';
+import { mondayOf } from './menu.ts';
 import { pickPhoto } from './pick-photo.ts';
 import { PROPOSALS } from './proposals.ts';
 import { isRefusal, outcomeOf, reading } from './reads.ts';
@@ -77,12 +78,22 @@ const bodyOf = (definition: ToolDefinition, context: ToolContext, args: Readonly
   ...paramsFor(definition, context),
 });
 
+/**
+ * What the service would refuse in a question with only one possible meaning. The menu is asked for by the Monday of its
+ * week, and the model often gives another day of it, or none for "this week". A refused query is not tried again in the
+ * same request (RN-IA-LIMITES-018), so the person read that the service refused the date (DIV-2777).
+ */
+const ASKED: Readonly<Record<string, (args: Readonly<Record<string, unknown>>, context: ToolContext) => Readonly<Record<string, unknown>>>> = {
+  GetWeeklyMenu: ({ weekStart, date, ...rest }, { today }) => (weekStart === undefined && date !== undefined ? { ...rest, date } : { ...rest, weekStart: mondayOf(String(weekStart ?? today)) }),
+};
+
 const query =
   (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] =>
-  async (context, args) => {
-    const params = { ...targeted(definition, context, args), ...paramsFor(definition, context) };
+  async (context, given) => {
     const { caller, conversationId, locale } = context;
     const { service, operation } = definition;
+    const args = ASKED[operation]?.(given, context) ?? given;
+    const params = { ...targeted(definition, context, args), ...paramsFor(definition, context) };
     const ask = async () => outcomeOf(await services.ask(caller, service, operation, { params, conversationId, locale }));
     if (context.withoutCards) return await ask();
     const onDevice = DEVICE_QUERIES[operation];

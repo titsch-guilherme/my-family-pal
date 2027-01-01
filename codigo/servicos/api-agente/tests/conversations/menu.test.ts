@@ -53,6 +53,27 @@ const refused = async (world: World, tool: string, args: object) => {
   return world.lastAnswers()[0]?.content;
 };
 
+describe('the menu of a week, asked for in the conversation', () => {
+  const asked = async (world: World, args: object) => {
+    world.wait(1000);
+    world.model.add(call('get_weekly_menu', args), say('Aqui está.'));
+    await world.send('O que tem no cardápio essa semana?', guilherme);
+    const answer = world.lastAnswers()[0];
+    return { failed: answer?.failed, week: (JSON.parse(answer?.content ?? '{}') as { data?: { menu?: { weekStart?: string } } }).data?.menu?.weekStart };
+  };
+
+  it('takes any day of the week, and no day as this week, without a refusal (DIV-2777)', async () => {
+    const { world } = await setup();
+    for (const args of [{ weekStart: WEEK }, { weekStart: TODAY }, { weekStart: '2026-12-13' }, {}, { date: TODAY }, { weekStart: TODAY, date: '2026-12-10' }]) {
+      expect(await asked(world, args), JSON.stringify(args)).toEqual({ failed: false, week: WEEK });
+    }
+    // Another week is still another week: none there.
+    expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: undefined });
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: NEXT_WEEK });
+    expect(await asked(world, { weekStart: '2026-12-16' })).toEqual({ failed: false, week: NEXT_WEEK });
+  });
+});
+
 describe('a meal of the menu, with the real services', () => {
   it('in a draft it changes right away, with what was there and what is there now', async () => {
     const { world, menuId, soup } = await setup();
