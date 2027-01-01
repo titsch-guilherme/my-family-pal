@@ -77,21 +77,27 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
   const failed = useRef(0);
   /** A change the service refused is still on the screen, for the next one to bring. */
   const unsent = useRef(false);
+  /** Grows when what another tab or device did comes into the session on screen. */
+  const joins = useRef(0);
   const [sending, setSending] = useState(false);
   const show = (s: ActiveSession) => {
     latest.current = s;
     setSession(s);
   };
-  const run = (edit: (s: ActiveSession) => ActiveSession, save: (s: ActiveSession) => Promise<ActiveSession>): Promise<void> => {
+  const run = (edit: (s: ActiveSession) => ActiveSession, save: (s: ActiveSession, base: ActiveSession) => Promise<ActiveSession>): Promise<void> => {
     const n = ++count.current;
-    const shown = edit(latest.current);
-    show(shown);
+    const at = joins.current;
+    const edited = edit(latest.current);
+    show(edited);
     setSending(true);
     return uc.inOrder(memberId, async () => {
+      // What another tab did came in meanwhile: this change is already over it on the screen, and goes from there.
+      const shown = joins.current === at ? edited : latest.current;
       try {
         const sent = { ...shown, revision: confirmed.current.revision };
-        const saved = await save(sent);
+        const saved = await save(sent, confirmed.current);
         confirmed.current = saved;
+        if (uc.joined(sent, saved)) joins.current += 1;
         unsent.current = false;
         if (!uc.hasEnded(shown)) show(uc.adopt(latest.current, sent, saved));
       } catch (e) {
@@ -113,12 +119,13 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
    * A change of the device state alone (the clock of a set) does not go to the service, unless a change before it did not
    * get there: then it goes as a draft and brings that one, or the screen would show as done a set the service never got.
    */
-  const keep = (edit: (s: ActiveSession) => ActiveSession): Promise<void> => run(edit, (s) => (unsent.current || uc.held(memberId) ? uc.change(s) : uc.keep(s)));
+  const keep = (edit: (s: ActiveSession) => ActiveSession): Promise<void> => run(edit, (s, base) => (unsent.current || uc.held(memberId) ? uc.change(s, base) : uc.keep(s)));
   const resent = useRef((_saved: ActiveSession | null, _sent: ActiveSession) => {});
   resent.current = (saved, sent) => {
     if (uc.hasEnded(latest.current)) return;
     if (saved) {
       confirmed.current = saved;
+      if (uc.joined(sent, saved)) joins.current += 1;
       show(uc.adopt(latest.current, sent, saved));
       return;
     }

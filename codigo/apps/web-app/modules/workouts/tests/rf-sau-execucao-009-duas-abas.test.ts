@@ -1,99 +1,12 @@
 // @vitest-environment jsdom
-// The same workout open in two tabs or devices (DIV-2789): what waited for the connection adds the sets done without it to
-// what the service has, and takes nothing away. The service here keeps a session and a revision, as the real one does.
-import { HttpError, type HttpClient, type HttpRequest } from '@mfp/web-networking';
+// The same workout open in two tabs or devices (DIV-2789, DEC-2800): what each one did stays, whichever gets to the
+// service last.
 import { afterEach, describe, expect, it } from 'vitest';
-import { createFakeSessionDevice } from '../src/adapters/outbound/fake-session-device.ts';
-import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
-import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
-import { changesOnTheirWay, createSessionUseCases, forgetEndedSessions } from '../src/application/session-use-cases.ts';
-import type { LibraryGateway } from '../src/domain/library-gateway.ts';
-import { addSet, doneSetCount, type ActiveSession, type SessionSet } from '../src/domain/session.ts';
+import { changesOnTheirWay } from '../src/application/session-use-cases.ts';
+import { addExerciseAfter, addSet, doneSetCount, isDone, removeSet, setNote, type ActiveSession } from '../src/domain/session.ts';
+import { done, leave, start, type Wire } from './two-tabs.ts';
 
-interface Wire {
-  exercises: Array<{ exerciseId: string; exerciseName: string; restSeconds: number; supersetGroup: number | null; note?: string; sets: Array<SessionSet & { setIndex: number }> }>;
-  revision: number;
-  [other: string]: unknown;
-}
-const ready: SessionSet = { reps: 12, loadKg: 14 };
-const exercise = (exerciseId: string, sets: number) => ({ exerciseId, exerciseName: exerciseId, restSeconds: 90, supersetGroup: null, sets: Array.from({ length: sets }, (_, setIndex) => ({ setIndex, ...ready })) });
-const refusal = (status: number, code: string) => new HttpError({ kind: 'http', status, problem: { type: 'about:blank', title: code, status, code } as never, correlationId: 'c' });
-const noConnection = () => new HttpError({ kind: 'network', correlationId: 'c' });
-
-/** A service with the workout in progress, and the page that opens it. */
-async function start(count = 3) {
-  const service: { session: Wire | null; finished: Wire[]; drafts: number } = {
-    session: { sessionId: 's-1', memberId: 'm-1', workoutId: null, startedAt: '2026-12-08T12:42:00Z', lastActivityAt: '2026-12-08T12:42:00Z', recordedBy: 'm-1', stale: false, revision: 1, exercises: [exercise('pullover', count), exercise('row', 2)] },
-    finished: [],
-    drafts: 0,
-  };
-  const connection: { mode: 'on' | 'off' | 'answers-lost' } = { mode: 'on' };
-  const answer = (name: string, body: Wire): unknown => {
-    if (name === 'GetMyContext') return { family: { familyId: 'f-1', memberId: 'm-1', kind: 'adult' } };
-    if (name === 'ListFamilyMembers') return { items: [{ memberId: 'm-1', displayName: 'Ana', kind: 'adult', status: 'active' }], nextToken: null };
-    if (name === 'GetActiveWorkoutSession') return { session: service.session && structuredClone(service.session) };
-    if (name === 'GetExercise') return { exerciseId: 'x', name: 'x', primaryMuscles: [], secondaryMuscles: [], equipment: 'barbell', logType: 'weight_reps' };
-    if (name === 'ListPersonalRecords' || name === 'GetExerciseHistory') return { items: [] };
-    const accepted = (result: object) => ({ status: 'completed', aggregateId: 's-1', result });
-    if (name === 'FinishWorkoutSession') {
-      if (service.finished.length === 0) service.finished.push(structuredClone(body));
-      service.session = null;
-      return accepted({ nextWorkoutId: null });
-    }
-    if (!service.session) throw refusal(409, 'session-not-in-progress');
-    if (name === 'LogWorkoutSet') {
-      const { sessionId: _s, exerciseIndex, ...set } = body as unknown as { sessionId: string; exerciseIndex: number; setIndex: number };
-      service.session.exercises[exerciseIndex]!.sets[set.setIndex] = set;
-      return accepted({ revision: ++service.session.revision });
-    }
-    if (body.revision <= service.session.revision) throw refusal(409, 'stale-draft');
-    service.drafts += 1;
-    service.session = { ...service.session, ...structuredClone({ exercises: body.exercises, revision: body.revision, note: body.note }) };
-    return accepted({});
-  };
-  const http: HttpClient = {
-    async request<T>(request: HttpRequest) {
-      if (connection.mode === 'off') throw noConnection();
-      const data = answer(request.path.split('/').pop()!, request.body as Wire) as T;
-      if (connection.mode === 'answers-lost' && request.body) throw noConnection();
-      return { status: 200, headers: new Headers(), data, correlationId: 'c' };
-    },
-  };
-  const household = createHttpHousehold(http);
-  let clock = Date.parse('2026-12-08T13:00:00Z');
-  const uc = createSessionUseCases(createHttpSessionGateway(http, household), {} as LibraryGateway, { ...household, now: () => (clock += 60_000) }, createFakeSessionDevice());
-  let confirmed = (await uc.getActiveSession('m-1'))!;
-  let shown = confirmed;
-  /** This page, without connection: each change as the screen makes it. */
-  const here = async (edit: (s: ActiveSession) => ActiveSession, save = (s: ActiveSession) => uc.change(s)) => {
-    shown = { ...edit(shown), revision: confirmed.revision };
-    try {
-      confirmed = await save(shown);
-    } catch (e) {
-      if (!uc.foundNoConnection(e)) throw e;
-      uc.hold(shown, confirmed);
-    }
-  };
-  const logHere = (ex: number, set: number, x: SessionSet = ready) => here((s) => uc.logged(s, ex, set, x), (s) => uc.saveSet(s, ex, set));
-  /** The other tab, which has the service's session and changes it. */
-  const there = (edit: (s: Wire) => void) => {
-    edit(service.session!);
-    service.session!.revision += 1;
-  };
-  const connect = async () => {
-    connection.mode = 'on';
-    window.dispatchEvent(new Event('online'));
-    await new Promise((r) => setTimeout(r, 15));
-  };
-  const sets = (ex = 0, s: Pick<Wire, 'exercises'> = service.session!) => s.exercises[ex]!.sets.map((x) => (x.completedAt ? `${x.reps}x${x.loadKg}` : '-'));
-  return { service, connection, uc, here, logHere, there, connect, sets, shown: () => shown };
-}
-const done = (reps: number, minute: number): SessionSet => ({ reps, loadKg: 20, completedAt: `2026-12-08T12:${minute}:00.000Z` });
-
-afterEach(() => {
-  forgetEndedSessions();
-  localStorage.clear();
-});
+afterEach(leave);
 
 describe('RF-SAU-EXECUCAO-009 Sem rede, com o treino aberto em outra aba', () => {
   it('[RF-SAU-EXECUCAO-009] C02 the set done here joins the ones the other tab saved', async () => {
@@ -141,7 +54,7 @@ describe('RF-SAU-EXECUCAO-009 Sem rede, com o treino aberto em outra aba', () =>
       });
       await p.connect();
       expect(p.sets()[0]).toBe(result);
-      forgetEndedSessions();
+      await leave();
     }
   });
 
@@ -212,4 +125,165 @@ describe('RF-SAU-EXECUCAO-009 Sem rede, com o treino aberto em outra aba', () =>
     await sent;
     expect(p.service.finished.map((s) => [p.sets(0, s), p.sets(1, s)])).toEqual([[['12x14', '-', '-'], ['8x20', '-']]]);
   });
+
+  it('[RF-SAU-EXECUCAO-009] C02 saved here with the connection back, before the sets done without it went: the workout has the sets of both tabs', async () => {
+    const p = await start(4);
+    p.connection.mode = 'off';
+    await p.logHere(0, 0);
+    p.there((s) => [1, 2].forEach((i) => (s.exercises[0]!.sets[i] = { setIndex: i, ...done(8, 50 + i) })));
+    p.connection.mode = 'on';
+    await p.save();
+    expect(p.sets(0, p.service.finished[0]!)).toEqual(['12x14', '8x20', '8x20', '-']);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 the answer of the set was lost and it was corrected here: the correction goes', async () => {
+    const p = await start(4);
+    p.connection.mode = 'answers-lost';
+    await p.logHere(0, 0);
+    p.connection.mode = 'off';
+    await p.here((s) => p.uc.corrected(s, 0, 0, { reps: 10, loadKg: 14 }));
+    p.there((s) => (s.exercises[0]!.sets[1] = { setIndex: 1, ...done(8, 51) }));
+    await p.connect();
+    expect(p.sets()).toEqual(['10x14', '8x20', '-', '-']);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 a set to do taken out here stays out', async () => {
+    const p = await start();
+    await p.logHere(0, 0);
+    p.connection.mode = 'off';
+    await p.here((s) => removeSet(s, 0, 2));
+    p.there((s) => (s.exercises[1]!.sets[0] = { setIndex: 0, ...done(8, 50) }));
+    await p.connect();
+    expect([p.sets(0), p.sets(1)]).toEqual([['12x14', '-'], ['8x20', '-']]);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 the other changes of this tab stay where the other one changed something else', async () => {
+    const p = await start();
+    p.connection.mode = 'off';
+    await p.here((s) => ({ ...addSet(s, 1), note: 'cansado', pausedSeconds: 30 }));
+    await p.here((s) => setNote(s, 0, 'pegada aberta'));
+    p.there((s) => {
+      s.exercises[0]!.sets[0] = { setIndex: 0, ...done(8, 50) };
+      s.exercises[1]!.note = 'banco baixo';
+    });
+    await p.connect();
+    expect([p.sets(0), p.sets(1)]).toEqual([['8x20', '-', '-'], ['-', '-', '-']]);
+    expect(p.service.session).toMatchObject({ note: 'cansado', pausedSeconds: 30, exercises: [{ note: 'pegada aberta' }, { note: 'banco baixo' }] });
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 an exercise added here without connection goes with the workout of the other tab, in whatever order it is', async () => {
+    for (const reordered of [false, true]) {
+      const p = await start(2);
+      p.connection.mode = 'off';
+      await p.here((s) => addExerciseAfter(s, 0, { ...s.exercises[0]!, exerciseId: 'curl', exerciseName: 'curl' }));
+      p.there((s) => {
+        s.exercises[1]!.sets[0] = { setIndex: 0, ...done(8, 50) };
+        if (reordered) s.exercises.reverse();
+      });
+      await p.connect();
+      expect(p.service.session!.exercises.map((e) => e.exerciseId)).toEqual(reordered ? ['row', 'pullover', 'curl'] : ['pullover', 'curl', 'row']);
+      expect(p.sets(p.service.session!.exercises.findIndex((e) => e.exerciseId === 'row'))).toEqual(['8x20', '-']);
+      await leave();
+    }
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 the other tab, still with what it had, logs its next set: the one that came from here stays', async () => {
+    const p = await start(4);
+    const b = await p.otherTab();
+    p.connection.mode = 'off';
+    await p.logHere(0, 0);
+    p.connection.mode = 'on';
+    await b.log(0, 0);
+    await b.log(0, 1);
+    await p.connect();
+    expect(p.sets()).toEqual(['8x20', '8x20', '12x14', '-']);
+    await b.log(0, 2);
+    expect(p.sets()).toEqual(['8x20', '8x20', '12x14', '8x20']);
+    expect(doneSetCount(b.shown())).toBe(4);
+    await b.finish();
+    expect(p.sets(0, p.service.finished[0]!)).toEqual(['8x20', '8x20', '12x14', '8x20']);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 already saved in the other tab without the sets done here: it never says that it saved them', async () => {
+    const p = await start(4);
+    p.connection.mode = 'off';
+    await p.logHere(0, 0);
+    const { sent } = await p.save();
+    const told = expect(sent).rejects.toThrow('finished_without_these_sets');
+    p.there((s) => (s.exercises[0]!.sets[1] = { setIndex: 1, ...done(8, 51) }));
+    p.service.finished.push(structuredClone(p.service.session!));
+    p.service.session = null;
+    await p.connect();
+    await told;
+    // The person asks again, now with the connection on.
+    await expect(p.save()).rejects.toThrow('finished_without_these_sets');
+    expect(p.sets(0, p.service.finished[0]!)).toEqual(['-', '8x20', '-', '-']);
+    expect(changesOnTheirWay()).toBe(0);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 the sets done here were refused, as it was saved in the other tab, and then the person saves: nor then', async () => {
+    const p = await start(4);
+    p.connection.mode = 'off';
+    await p.logHere(0, 0);
+    p.service.finished.push(structuredClone(p.service.session!));
+    p.service.session = null;
+    await p.connect();
+    await expect(p.save()).rejects.toThrow('finished_without_these_sets');
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 already saved in the other tab with everything done here, or with a set it took out: it is saved', async () => {
+    for (const edit of [(s: Wire) => s, (s: Wire) => ((s.exercises[0]!.sets = s.exercises[0]!.sets.slice(1)), s)]) {
+      const p = await start();
+      await p.logHere(0, 0);
+      await p.logHere(0, 1);
+      p.connection.mode = 'off';
+      const { sent } = await p.save();
+      p.service.finished.push(edit(structuredClone(p.service.session!)));
+      p.service.session = null;
+      await p.connect();
+      expect(await sent).toMatchObject({ offline: false });
+      await leave();
+    }
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 a correction made here that the workout saved in the other tab does not have is not told as saved', async () => {
+    const p = await start();
+    await p.logHere(0, 0);
+    p.connection.mode = 'off';
+    await p.here((s) => p.uc.corrected(s, 0, 0, { reps: 10, loadKg: 14 }));
+    p.service.finished.push(structuredClone(p.service.session!));
+    p.service.session = null;
+    p.connection.mode = 'on';
+    await expect(p.save()).rejects.toThrow('finished_without_these_sets');
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 in whatever order the two tabs log, lose the connection and lose answers, each set is there once', async () => {
+    let seed = 7;
+    const upTo = (n: number) => Math.floor(((seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648) * n);
+    const next = (s: ActiveSession, ex: number) => s.exercises[ex]!.sets.findIndex((x) => !isDone(x));
+    for (let run = 0; run < 60; run += 1) {
+      const p = await start(5);
+      const b = await p.otherTab();
+      const logged: number[] = [];
+      const steps: string[] = [];
+      for (let step = 0; step < 9; step += 1) {
+        const [what, ex, reps] = [upTo(6), upTo(2), step + 1];
+        const before = p.connection.mode;
+        const set = next(what <= 3 ? p.shown() : b.shown(), ex);
+        steps.push(`${['off', 'on', 'here', 'here', 'there', 'there'][what]} ${ex}`);
+        if (what === 0) p.connection.mode = 'off';
+        else if (what === 1) await p.connect();
+        else if (set >= 0) {
+          logged.push(reps);
+          p.connection.mode = what > 3 ? 'on' : before === 'off' && upTo(3) === 0 ? 'answers-lost' : before;
+          await (what > 3 ? b.log(ex, set, { reps, loadKg: 20 }) : p.logHere(ex, set, { reps, loadKg: 14 }));
+          p.connection.mode = before;
+        }
+      }
+      await p.connect();
+      const there = p.service.session!.exercises.flatMap((e) => e.sets.filter((x) => x.completedAt).map((x) => x.reps!));
+      expect(there.sort((x, y) => x - y), steps.join(', ')).toEqual(logged);
+      await leave();
+    }
+  }, 30_000);
 });

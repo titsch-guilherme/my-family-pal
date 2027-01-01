@@ -1,5 +1,5 @@
 // Outbound port of the guided session (health service: QRY-GetActiveWorkoutSession, CMD-StartWorkoutSession,
-// CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession, CMD-DiscardWorkoutSession,
+// CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession, CMD-DiscardWorkoutSession,
 // QRY-GetWorkoutSessionSummary, CMD-UpdateWorkoutFromSession, QRY-GetExerciseHistory, QRY-SearchExercises for swaps and additions). Pure (R2).
 
 import type { Call } from './household-gateway.ts';
@@ -24,6 +24,14 @@ export class NotSent extends Error {
   }
 }
 
+/** Other devices kept changing the workout while it was sent: nothing was refused, and it goes over what they left. */
+export class MovedOn extends NotSent {
+  constructor(cause: unknown) {
+    super(false, cause);
+    this.name = 'MovedOn';
+  }
+}
+
 /** What to send when the service has another version of the session: given that one, answers the one to send (DIV-2789). */
 export type Onto = (theirs: ActiveSession) => ActiveSession;
 
@@ -39,13 +47,19 @@ export interface SessionGateway {
   previewSession(memberId: string, workoutId: string, call?: Call): Promise<ActiveSession>;
   /** Starts from a workout (a copy of it) or empty (`workoutId` null: treino livre). */
   startSession(memberId: string, workoutId: string | null, sessionId: string): Promise<ActiveSession>;
-  /** Sends a logged set (CMD-LogWorkoutSet) and keeps the session as it is now. */
-  logSet(session: ActiveSession, exercise: number, set: number): Promise<ActiveSession>;
+  /**
+   * Saves a set logged or corrected, with the session it is in (CMD-UpdateWorkoutSessionDraft). Not CMD-LogWorkoutSet: it
+   * writes by position, without the revision, over the set another tab did there (DEC-2800).
+   */
+  logSet(session: ActiveSession, exercise: number, set: number, onto?: Onto): Promise<ActiveSession>;
   /** Saves the draft after a change (CMD-UpdateWorkoutSessionDraft) and the device state (exercise, rest, clock of the set). */
   saveDraft(session: ActiveSession, onto?: Onto): Promise<ActiveSession>;
   /** Keeps the device state alone (the clock of a set, the rest): nothing goes to the service. */
   keepOnDevice(session: ActiveSession): Promise<ActiveSession>;
-  /** Without connection it answers `offline`: the same call, later, saves the workout once (idempotent by session). */
+  /**
+   * With `onto`, `found` is what the service had already saved of the workout, finished before this command got there.
+   * Without connection it answers `offline`: the same call, later, saves the workout once (idempotent by session).
+   */
   finishSession(session: ActiveSession, options: FinishOptions, onto?: Onto): Promise<FinishResult>;
   discardSession(session: Pick<ActiveSession, 'sessionId' | 'memberId'>): Promise<void>;
   /** A session already saved, with what it can still take to its workout (RF-SAU-EXECUCAO-017). */

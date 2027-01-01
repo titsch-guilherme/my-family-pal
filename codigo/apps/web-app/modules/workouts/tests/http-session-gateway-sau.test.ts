@@ -129,7 +129,7 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
     const { http } = fakeHttp({
       ...context,
       GetActiveWorkoutSession: { session: null },
-      LogWorkoutSet: command('LogWorkoutSet', { revision: 4 }),
+      GetWorkoutSessionSummary: { exercises: session.exercises.map((e) => ({ ...e, sets: e.sets.map((x, setIndex) => ({ ...x, setIndex })) })), records: [] },
       UpdateWorkoutSessionDraft: command('UpdateWorkoutSessionDraft', {}),
       FinishWorkoutSession: command('FinishWorkoutSession', { nextWorkoutId: null }),
     });
@@ -220,7 +220,7 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
 
   it('[RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: the sets logged without connection wait in the tab and go when it returns', async () => {
     const { sent, uc, connect } = visit();
-    const failure = await uc.saveSet(session, 0, 0).catch((e: unknown) => e);
+    const failure = await uc.saveSet(session, 0, 0, session).catch((e: unknown) => e);
     expect(uc.foundNoConnection(failure)).toBe(true);
     uc.hold(session, session);
     // The screen that opens meanwhile has them, without asking the service.
