@@ -32,10 +32,7 @@ export function useConnections(context: FamilyContext | null | undefined) {
 /** Runs a command and reads the calendar and the connections again; `reads`, when the service then reads a calendar that had a problem. */
 export function useAgendaCommand(context: FamilyContext, { reads = false }: { readonly reads?: boolean } = {}) {
   const client = useQueryClient();
-  return useEventCommand(context, {
-    evenIfFailed: true,
-    ...(reads ? { onSaved: () => void client.setQueryData(keys.reading(context.familyId), Date.now() + READING_WAIT_MS) } : {}),
-  });
+  return useEventCommand(context, reads ? () => void client.setQueryData(keys.reading(context.familyId), Date.now() + READING_WAIT_MS) : undefined);
 }
 
 const REFUSED: Readonly<Record<AgendaRefusal, () => string>> = {

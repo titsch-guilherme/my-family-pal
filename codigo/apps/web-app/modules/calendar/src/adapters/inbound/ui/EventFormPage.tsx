@@ -10,7 +10,7 @@ import { changesOf, changesRepetition, conflictOf, emptyForm, formOf, newEventOf
 import type { EventDetail, Scope } from '../../../domain/event.ts';
 import './calendar.css';
 import { Details, Reminders, Title, When, Who } from './EventFormFields.tsx';
-import { clockTime, dayMonth, recurrenceText } from './format.ts';
+import { clockTime, dayMonth, fullDate, recurrenceText } from './format.ts';
 import { FORM_ID, FormShell } from './FormShell.tsx';
 import { OFFLINE, WARNING } from './icons.tsx';
 import { t } from './texts.ts';
@@ -54,7 +54,9 @@ interface FormProps {
   readonly backTo: (date?: string) => string;
 }
 
-function FormScreen({ context, today, initial, event, read, backTo }: FormProps) {
+function FormScreen({ context, today, initial: opened, event, read, backTo }: FormProps) {
+  // As it opened: the clock moves on, and the blank form of an hour later is not something the person changed.
+  const [initial] = useState(opened);
   const navigate = useNavigate();
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
@@ -70,7 +72,8 @@ function FormScreen({ context, today, initial, event, read, backTo }: FormProps)
     if (tried > 0) root.current?.querySelector('.mfp-field__error')?.parentElement?.querySelector<HTMLElement>('input, button')?.focus();
   }, [tried]);
 
-  const errors = tried > 0 ? validate(form) : [];
+  const problems = validate(form, event ? initial : undefined);
+  const errors = tried > 0 ? problems : [];
   const dirty = JSON.stringify(form) !== JSON.stringify(initial);
   const zone = timeZoneOfDevice();
   const close = () => setAsking(null);
@@ -97,7 +100,8 @@ function FormScreen({ context, today, initial, event, read, backTo }: FormProps)
           if (error instanceof EventRefusedError && error.reason === 'gone') {
             snackbar({ text: t.calendar.gone });
             leave();
-          } else setFailure(t.common.network);
+          } else if (error instanceof EventRefusedError && error.reason === 'noDates') setFailure(t.planner.endAfterDate(fullDate(form.startDate)));
+          else setFailure(t.common.network);
         },
       },
     );
@@ -106,7 +110,7 @@ function FormScreen({ context, today, initial, event, read, backTo }: FormProps)
     setFailure(null);
     setOffline(!online);
     setTried((n) => n + 1);
-    if (validate(form).length > 0 || !online || command.isPending) return;
+    if (problems.length > 0 || !online || command.isPending) return;
     if (!event) return send('all');
     if (Object.keys(changesOf(initial, form, zone)).length === 0) return leave();
     if (event.recurrence) return setAsking('scope');

@@ -4,7 +4,7 @@ import { Avatar, Button, Checkbox, Chip, DateField, Field, IconButton, ListItem,
 import { useId, useState, type ReactNode } from 'react';
 import type { FamilyContext } from '../../../domain/calendar.ts';
 import { WEEKDAYS } from '../../../domain/dates.ts';
-import { INTERVAL_MAX, LOCATION_MAX, NOTES_MAX, TITLE_MAX, withAllDay, withDate, withStart, type EventForm, type FormField, type RepeatUnit } from '../../../domain/event-form.ts';
+import { endsAfter, INTERVAL_MAX, LOCATION_MAX, NOTES_MAX, TITLE_MAX, withAllDay, withDate, withStart, type EventForm, type FormField, type RepeatUnit } from '../../../domain/event-form.ts';
 import { REMINDERS, REMINDERS_MAX, type Reminder } from '../../../domain/event.ts';
 import { toggled } from '../../../domain/filter.ts';
 import { fullDate, reminderText, weekdayName } from './format.ts';
@@ -53,7 +53,7 @@ const UNITS: ReadonlyArray<readonly [RepeatUnit, () => string]> = [
   ['year', () => t.planner.unitYears],
 ];
 
-function Repetition({ today, form, errors, onChange }: FieldsProps) {
+function Repetition({ today, form, editing, errors, onChange }: FieldsProps) {
   const { interval, unit, weekdays, until } = form;
   return (
     <>
@@ -104,7 +104,7 @@ function Repetition({ today, form, errors, onChange }: FieldsProps) {
         clearLabel={t.planner.noEnd}
         value={until}
         today={today}
-        error={errors.includes('until') ? t.planner.endAfterDate(fullDate(form.startDate)) : undefined}
+        error={errors.includes('until') ? t.planner.endAfterDate(fullDate(endsAfter(form, editing))) : undefined}
         onChange={(day) => onChange({ until: day })}
       />
     </>

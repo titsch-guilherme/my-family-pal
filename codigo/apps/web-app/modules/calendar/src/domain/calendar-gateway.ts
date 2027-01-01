@@ -35,8 +35,8 @@ export type WorkoutPlan =
   | { readonly model: 'weekly'; readonly days: ReadonlyArray<PlannedWorkout & { /** 0 is Sunday. */ readonly weekday: number; readonly time: string | null }> }
   | { readonly model: 'cycle'; readonly next: PlannedWorkout | null };
 
-/** Why the service refused; the adapters translate their own errors to it. */
-export type EventRefusal = 'gone' | 'changed';
+/** Why the service refused; the adapters translate their own errors to it. `noDates`: the repetition ends before the first time. */
+export type EventRefusal = 'gone' | 'changed' | 'noDates';
 export class EventRefusedError extends Error {
   readonly reason: EventRefusal;
   constructor(reason: EventRefusal, cause?: unknown) {
