@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-006-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 29bbcf9be65f06d8
-atualizado: 2026-12-31
+base: 1634bfa5e28efcdb
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-EXECUCAO-006 · servico-saude — Anotações da sessão
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r46 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-60 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -49,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-009` | **Notas:** uma por exercício e uma geral por sessão, até 500 caracteres cada. A nota do exercício aparece na próxima sessão do mesmo exercício como "Nota da última vez". |
+| `RN-SAU-EXECUCAO-009` | **Notas:** uma por exercício e uma geral por sessão, até 500 caracteres cada. A nota do exercício aparece na próxima sessão do mesmo exercício como "Nota da última vez". A nota geral aparece no resumo do treino já salvo (`RN-SAU-EXECUCAO-018`), só para leitura (decidido em 2027-01-01, SAU-P-60). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -81,8 +82,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-006` | `22aff9f6f1cff8d0` |
 | Cenário | `Nota do exercício` | `26a02dc452945b4f` |
-| Cenário | `Nota geral` | `5ad4fadc740b0946` |
-| RN | `RN-SAU-EXECUCAO-009` | `8e81664a5076b792` |
+| Cenário | `Nota geral` | `e484428b8bc536d5` |
+| RN | `RN-SAU-EXECUCAO-009` | `049d16b01cb67e94` |
 | Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `4c074622ef306f61` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
 <!-- gerado:fim -->
@@ -108,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-28 | status a atualizar → implementada |  |
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (82987065→4c074622) |
 | 2026-12-31 | status a atualizar → implementada |  |
+| 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Nota geral` (5ad4fadc→e484428b); RN `RN-SAU-EXECUCAO-009` (8e81664a→049d16b0) |

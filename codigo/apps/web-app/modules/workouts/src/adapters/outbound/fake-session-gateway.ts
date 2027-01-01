@@ -371,6 +371,7 @@ export function savedSession(variant: string): SavedSession {
     summary: summarize({ ...session, exercises }, NOW),
     changes: free || taken ? null : { ...sessionChanges(session), other: false, loadsDiffer: true },
     canSaveAsWorkout: free,
+    ...(free ? {} : { note: 'Dormi mal, o ombro incomodou na remada.' }),
   };
 }
 

@@ -133,6 +133,8 @@ export interface SavedSession {
   }) | null;
   /** Free workout that did not become a workout of the library yet. */
   readonly canSaveAsWorkout: boolean;
+  /** "Nota do treino", only to be read (RN-SAU-EXECUCAO-009). */
+  readonly note?: string;
 }
 
 export interface FinishResult {

@@ -61,7 +61,7 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | RF-SAU-EXECUCAO-001 Iniciar | TreinosPlano (ActionDock); ExecucaoTreino `serie` |
 | RF-SAU-EXECUCAO-002, -003 Registrar e ajustar séries | ExecucaoTreino `serie`, `descanso`, `pesoCorporal` |
 | RF-SAU-EXECUCAO-004 Descanso | ExecucaoTreino `permissao`, `descanso`, `descansoFim`, `deitado` (decidido em 2026-12-31, SAU-P-47) |
-| RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar, pular | ExecucaoTreino `menu`, `trocarBuscaDeitada` (decidido em 2027-01-01, SAU-P-56) |
+| RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar, pular | ExecucaoTreino `menu`, `trocarBuscaDeitada` (decidido em 2027-01-01, SAU-P-56), `trocarBuscaVazia` (decidido em 2027-01-01, SAU-P-59) |
 | RF-SAU-EXECUCAO-006 Notas | ExecucaoTreino `serie` (nota da última vez); ResumoTreino `resumo` |
 | RF-SAU-EXECUCAO-007, -008 Resumo, salvar, descartar | ResumoTreino `resumo`, `variasMudancas` (decidido em 2026-12-31, SAU-P-43), `incompleto`, `descartar`, `salvo`, `semRecorde` |
 | RF-SAU-EXECUCAO-009 Retomar | ExecucaoTreino `retomar`; TreinosPlano `emAndamento`; ResumoTreino `semRede` |

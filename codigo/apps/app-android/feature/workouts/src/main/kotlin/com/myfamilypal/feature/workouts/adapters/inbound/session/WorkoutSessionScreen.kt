@@ -1058,6 +1058,15 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                     Column(box) { list.forEachIndexed { i, x -> PickerRow(i, x, v) { vm.pick(x) } } }
                 }
             }
+            // Only the words, without "Criar exercício da família": creating here would take the person out of the workout (RN-SAU-EXECUCAO-006).
+            if (o.searching && list.isEmpty() && catalog != null && o.query.isNotBlank()) {
+                Text(
+                    stringResource(R.string.exercises_empty_title),
+                    Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    color = c.textPrimary,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp),
+                )
+            }
             if (o.swap && !o.searching) MfpButton(stringResource(R.string.workouts_search_other), vm::searchOther, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, icon = MfpHealthGlyphs.Search)
         }
         is SessionOverlay.Note -> ContainedSheet(e?.item?.name?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_note), it) }, vm::close, actions = {
