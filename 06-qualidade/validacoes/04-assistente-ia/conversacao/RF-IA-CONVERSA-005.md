@@ -2,7 +2,7 @@
 id: VAL-RF-IA-CONVERSA-005
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario]
-afeta: [, app-android]
+afeta: [app-android]
 rf: RF-IA-CONVERSA-005
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01

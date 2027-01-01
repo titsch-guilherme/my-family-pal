@@ -1,9 +1,6 @@
 package com.myfamilypal.feature.assistant
 
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -18,6 +15,8 @@ import com.myfamilypal.core.navigation.AssistantField
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MemberPreferencesStore
+import com.myfamilypal.core.navigation.MfpDestination
+import com.myfamilypal.core.navigation.MfpNavState
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.networking.FixedConnectivity
@@ -64,7 +63,9 @@ class ConversationsTest {
     private val session = FakeSessionProvider(Session("guilherme", "family-1", "admin", displayName = "Guilherme"))
     private val open = OpenTalk()
     private val workout = ScriptedWorkout()
-    private var stack by mutableStateOf(listOf<MfpRoute>(MfpRoute.Assistant))
+    /** The stacks of the app: what is below a screen is not always what opened it. */
+    private val nav = MfpNavState(MfpRoute.Home)
+    private val stack: List<Any> get() = nav.stackOf(MfpDestination.Assistant)
 
     private fun open(route: MfpRoute? = MfpRoute.AssistantConversations, initial: Conversation = Conversation()) {
         val assistant = AssistantViewModel(
@@ -73,18 +74,20 @@ class ConversationsTest {
         )
         val conversations = ConversationsViewModel(gateway, connectivity, session, open)
         val actions = ActionsViewModel(gateway, connectivity)
-        stack = listOfNotNull(MfpRoute.Assistant, route)
+        if (nav.current != MfpDestination.Assistant) listOfNotNull(MfpRoute.Assistant, route).forEach(nav::navigate)
         val navigator = object : MfpNavigator {
-            override fun navigate(route: MfpRoute) { stack = stack + route }
-            override fun back() { stack = stack.dropLast(1) }
+            override fun navigate(route: MfpRoute) = nav.navigate(route)
+            override fun back() { nav.back() }
+            override fun replace(route: MfpRoute) = nav.replace(route)
         }
         compose.setContent {
             CompositionLocalProvider(LocalMfpNavigator provides navigator) {
                 MfpTheme {
-                    when (stack.last()) {
+                    when (nav.top) {
                         MfpRoute.AssistantConversations -> ConversationsRoute(conversations)
                         MfpRoute.AssistantActions -> ActionsRoute(actions)
-                        else -> AssistantRoute(assistant)
+                        MfpRoute.Assistant -> AssistantRoute(assistant)
+                        else -> Unit
                     }
                 }
             }
@@ -133,6 +136,46 @@ class ConversationsTest {
         tap("Almoço de hoje")
         sees("Peso da Marina")
         assertEquals(1, gateway.reads)
+    }
+
+    /** Conversas is left at the bottom by opening the assistant again from the Início, and going back from it. */
+    private fun openFromTheBottom() {
+        nav.navigate(MfpRoute.Assistant)
+        nav.navigate(MfpRoute.AssistantConversations)
+        nav.select(MfpDestination.Home)
+        nav.navigate(MfpRoute.Assistant)
+        nav.back()
+        open()
+        assertEquals(listOf<Any>(MfpRoute.AssistantConversations), stack)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-009) C03 from the list with nothing below - the conversation opens, and not the Início`() {
+        gateway.stored = MfpResult.Success(PrototypeConversations.byState.getValue("resultado"))
+        openFromTheBottom()
+        tap("Convite do Pedro")
+        sees("Peso da Marina")
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-009) C04 from the list with nothing below - Nova conversa opens the assistant`() {
+        openFromTheBottom()
+        tap("Nova conversa")
+        sees("Como posso ajudar hoje?")
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-009) C03 a second tap while it opens does not leave the assistant`() {
+        gateway.stored = MfpResult.Success(PrototypeConversations.byState.getValue("resultado"))
+        open()
+        val row = compose.onNode(hasText("Convite do Pedro") and hasClickAction())
+        compose.mainClock.autoAdvance = false
+        row.performClick()
+        row.performClick()
+        compose.mainClock.autoAdvance = true
+        settle()
+        assertEquals(listOf<Any>(MfpRoute.Assistant), stack)
+        sees("Peso da Marina")
     }
 
     @Test
