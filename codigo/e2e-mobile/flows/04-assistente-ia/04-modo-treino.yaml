@@ -86,8 +86,9 @@ onFlowComplete:
 - assertVisible: "Exercício 1 de 1 · .* de treino"
 - assertVisible: "Rosca direta"
 - assertVisible: "Série 1 de 3"
-- assertVisible: "Carga"
-- assertVisible: "Repetições"
+# O leitor de tela ouve o valor com o nome e a unidade, numa frase só: "Carga: 0 kg".
+- assertVisible: "Carga: .*"
+- assertVisible: "Repetições: .*"
 - takeScreenshot: ${PLAT}-e2e-04-04-painel
 
 # Ajusta as repetições e registra com um toque; o descanso começa sozinho (TREINO-003 C01 e C02, TREINO-004 C01 e C02).

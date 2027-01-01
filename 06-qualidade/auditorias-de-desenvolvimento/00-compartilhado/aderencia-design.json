@@ -414,8 +414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f64034326b",
-      "comparado_em": "2027-01-01T06:05:20"
+      "sha": "1b6e1cf9b5",
+      "comparado_em": "2027-01-01T06:51:32"
     },
     {
       "arquivo": "and-nav-secoes-compact-nativo.png",
@@ -437,8 +437,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f64034326b",
-      "comparado_em": "2027-01-01T06:05:21"
+      "sha": "1b6e1cf9b5",
+      "comparado_em": "2027-01-01T07:00:17"
     },
     {
       "arquivo": "and-nav-secoes-gaveta-large-nativo.png",
@@ -460,8 +460,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f64034326b",
-      "comparado_em": "2027-01-01T06:05:23"
+      "sha": "1b6e1cf9b5",
+      "comparado_em": "2027-01-01T06:51:35"
     },
     {
       "arquivo": "and-nav-selo-compact-nativo.png",
