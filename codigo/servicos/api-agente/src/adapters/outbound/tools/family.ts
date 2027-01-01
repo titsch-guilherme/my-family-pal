@@ -96,6 +96,8 @@ const PLACES: Readonly<Record<DestinationId | ShortcutId, TextKey>> = {
   'health/measurements': 'nav.measurements',
   assistant: 'nav.assistant',
   family: 'nav.family',
+  tasks: 'tasks.title',
+  calendar: 'calendar.title',
 };
 const placesLabel = (places: ReadonlyArray<DestinationId | ShortcutId>, locale: Locale): string => places.map((id) => textOf(PLACES[id], locale)).join(', ') || '0';
 

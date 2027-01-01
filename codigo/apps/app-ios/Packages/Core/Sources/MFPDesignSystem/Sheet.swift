@@ -209,6 +209,8 @@ private struct MfpSheetInside<Sheet: View>: View {
 /// the scrim over the window, the 36 × 4 handle, 28 pt corners on top and up to 640 pt wide (`--mfp-size-sheet-max`).
 /// - `maxHeightFraction`: for a content with its own list that scrolls (a search), so the title and the field stay in view.
 ///   Below 1 the sheet does not scroll the content; drawn by the app, it is at most this part of the window (0.9 in the CSS).
+/// - `searches`: a search. On a phone on its side with the keyboard open it takes the whole screen, without the title, and the
+///   content brings its own way out beside the field (SAU-P-56); closing the keyboard brings the sheet back.
 /// - `busy`: an action is being sent; the sheet stays open until the answer.
 /// - `unsaved`: for fields that are not `MfpField`, which the sheet follows by itself.
 /// - `nested`: a step inside another sheet; closing it goes back.
@@ -216,6 +218,7 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
     let title: String?
     let closeLabel: String?
     let maxHeightFraction: CGFloat
+    let searches: Bool
     let busy: Bool
     let unsaved: Bool?
     let nested: Bool
@@ -225,15 +228,18 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
     @Environment(\.mfpSheetControl) private var control
     @Environment(\.mfpSystemSheet) private var system
     @Environment(\.mfpSheetHeight) private var reported
+    @MfpTypingOnSide private var typingOnSide
     @State private var headerHeight: CGFloat = 0
     @State private var contentHeight: CGFloat = 0
     @State private var actionsHeight: CGFloat = 0
 
-    public init(_ title: String?, closeLabel: String? = nil, maxHeightFraction: CGFloat = 1, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
+    public init(_ title: String?, closeLabel: String? = nil, maxHeightFraction: CGFloat = 1, searches: Bool = false, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
                 onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content, @ViewBuilder actions: () -> Actions) {
-        self.title = title; self.closeLabel = closeLabel; self.maxHeightFraction = maxHeightFraction; self.busy = busy; self.unsaved = unsaved; self.nested = nested
+        self.title = title; self.closeLabel = closeLabel; self.maxHeightFraction = maxHeightFraction; self.searches = searches; self.busy = busy; self.unsaved = unsaved; self.nested = nested
         self.onDismiss = onDismiss; self.content = content(); self.actions = actions()
     }
+
+    private var full: Bool { searches && typingOnSide }
 
     private struct Closing: Equatable { let busy: Bool; let unsaved: Bool?; let nested: Bool }
 
@@ -248,7 +254,7 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
 
     private var inSystemSheet: some View {
         VStack(alignment: .leading, spacing: 0) {
-            header.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+            if !full { header.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 } }
             if scrollsInside {
                 WantedHeight {
                     padded
@@ -267,6 +273,7 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { actionsHeight = $0 }
             }
         }
+        .background { if full { MfpColor.bgApp.ignoresSafeArea() } }
         .onChange(of: headerHeight + contentHeight + actionsHeight, initial: true) { _, h in reported?.wrappedValue = h }
     }
 
@@ -286,10 +293,12 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
                 .contentShape(.rect)
                 .ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
             // .mfp-sheet: max-height 90% for every sheet; a content that does not fit scrolls.
-            HeightCap(fraction: min(maxHeightFraction, 0.9)) { VStack(alignment: .leading, spacing: 0) {
-                Capsule().fill(MfpColor.borderControl).frame(width: 36, height: 4).frame(maxWidth: .infinity)
-                    .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
-                header
+            HeightCap(fraction: full ? 1 : min(maxHeightFraction, 0.9)) { VStack(alignment: .leading, spacing: 0) {
+                if !full {
+                    Capsule().fill(MfpColor.borderControl).frame(width: 36, height: 4).frame(maxWidth: .infinity)
+                        .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
+                    header
+                }
                 if scrollsInside {
                     content
                 } else {
@@ -301,9 +310,10 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
                 }
                 actions
             }
-            .padding(.bottom, endsInContent ? 0 : MfpSpace.s6)
-            .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
-            .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
+            .padding(.bottom, endsInContent || full ? 0 : MfpSpace.s6)
+            .frame(maxWidth: full ? .infinity : 640, maxHeight: full ? .infinity : nil, alignment: .topLeading)  // --mfp-size-sheet-max
+            .background(full ? MfpColor.bgApp : MfpColor.bgSurfaceRaised,
+                        in: UnevenRoundedRectangle(topLeadingRadius: full ? 0 : 28, topTrailingRadius: full ? 0 : 28))
             // One modal element with the content inside: without it each child gets the trait and only the last one is read.
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal) }
@@ -333,9 +343,9 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
 }
 
 extension MfpContainedSheet where Actions == EmptyView {
-    public init(_ title: String?, closeLabel: String? = nil, maxHeightFraction: CGFloat = 1, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
+    public init(_ title: String?, closeLabel: String? = nil, maxHeightFraction: CGFloat = 1, searches: Bool = false, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
                 onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
-        self.init(title, closeLabel: closeLabel, maxHeightFraction: maxHeightFraction, busy: busy, unsaved: unsaved, nested: nested, onDismiss: onDismiss, content: content) { EmptyView() }
+        self.init(title, closeLabel: closeLabel, maxHeightFraction: maxHeightFraction, searches: searches, busy: busy, unsaved: unsaved, nested: nested, onDismiss: onDismiss, content: content) { EmptyView() }
     }
 }
 

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.goals
 
+import com.myfamilypal.core.designsystem.components.LocalMfpAboveNavigation
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -46,7 +47,7 @@ import java.time.LocalDate
  * Objetivos, Medidas and the body assessment drawn over the in-memory service, read and tapped as a person does (mocked
  * layer, DEC-261), in pt-BR. The test moves to the screen a tap leads to with [follow], as the app's navigation would.
  */
-class HealthScreens(private val compose: ComposeContentTestRule, val world: World = World()) {
+class HealthScreens(private val compose: ComposeContentTestRule, val world: World = World(), private val above: (@Composable () -> Unit)? = null) {
     val state get() = world.state
     val navigated = mutableListOf<MfpRoute>()
     var backs = 0
@@ -68,7 +69,7 @@ class HealthScreens(private val compose: ComposeContentTestRule, val world: Worl
     private fun show(screen: @Composable () -> Unit) {
         if (!shown) {
             compose.setContent {
-                CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalMfpNotice provides { notices += it }) { MfpTheme { Surface(Modifier.fillMaxSize()) { key(content) { content() } } } }
+                CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalMfpNotice provides { notices += it }, LocalMfpAboveNavigation provides above) { MfpTheme { Surface(Modifier.fillMaxSize()) { key(content) { content() } } } }
             }
             shown = true
         }

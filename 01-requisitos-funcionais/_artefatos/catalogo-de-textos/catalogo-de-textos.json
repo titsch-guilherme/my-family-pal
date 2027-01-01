@@ -874,7 +874,8 @@
         "ios:foods",
         "ios:menu",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "android:assistant"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -1017,7 +1018,8 @@
         "ios:goals",
         "ios:workouts",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "android:assistant"
       ]
     },
     "common.signOut": {
@@ -1096,7 +1098,8 @@
         "ios:recipes",
         "ios:menu",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "android:assistant"
       ]
     },
     "common.mainAction": {
@@ -10756,7 +10759,8 @@
         "name"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10767,7 +10771,8 @@
         "count"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10778,7 +10783,8 @@
         "name"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10789,7 +10795,8 @@
         "count"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },

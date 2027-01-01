@@ -20,6 +20,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -74,6 +75,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -683,7 +685,7 @@ fun MfpRestTimer(
             if (!done) RestAdjust(minusText, minusLabel, fg, onMinus)
             if (!done) RestAdjust(plusText, plusLabel, fg, onPlus)
             if (!done && pauseText != null) RestAction(pauseText, if (paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, fg, onTogglePause)
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { RestLine(label, time, fg, dimmed = paused, size = 28.sp) }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { RestLine(label, time, fg, dimmed = paused, size = 28.sp, whole = !done) }
         }
         return
     }
@@ -716,12 +718,23 @@ fun MfpRestTimer(
     }
 }
 
-/** The label and the time on one baseline. */
+/**
+ * The label and the time on one baseline. With [whole], a label that does not fit beside the time goes away instead of
+ * being cut, and the screen reader says it with the time (SAU-P-57).
+ */
 @Composable
-private fun RestLine(label: String, time: String, color: Color, modifier: Modifier = Modifier, dimmed: Boolean = false, size: TextUnit = 24.sp) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(label.uppercase(), color = color.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).alignByBaseline(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-        Text(time, color = if (dimmed) color.copy(alpha = 0.7f) else color, maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = size, lineHeight = size * 1.05f, fontFeatureSettings = "tnum"))
+private fun RestLine(label: String, time: String, color: Color, modifier: Modifier = Modifier, dimmed: Boolean = false, size: TextUnit = 24.sp, whole: Boolean = false) {
+    val labelStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp)
+    val timeStyle = MaterialTheme.typography.displayLarge.copy(fontSize = size, lineHeight = size * 1.05f, fontFeatureSettings = "tnum")
+    BoxWithConstraints(modifier) {
+        val fits = !whole || rememberTextMeasurer().let { m ->
+            val needed = m.measure(label.uppercase(), labelStyle, maxLines = 1).size.width + m.measure(time, timeStyle, maxLines = 1).size.width
+            needed + with(LocalDensity.current) { 12.dp.roundToPx() } <= constraints.maxWidth
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (fits) Text(label.uppercase(), color = color.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).alignByBaseline(), style = labelStyle)
+            Text(time, color = if (dimmed) color.copy(alpha = 0.7f) else color, maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline().then(if (fits) Modifier else Modifier.semantics { contentDescription = "$label $time" }), style = timeStyle)
+        }
     }
 }
 

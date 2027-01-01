@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
@@ -111,6 +112,24 @@ class RfSauExecucao017Test {
         tap("Atualizar treino")
         assertEquals(1, service.taken.size)
     }
+
+    /** The notice of a refused take, with the action still there. */
+    private fun noticeStaysAboveTheAction() {
+        open()
+        check(UPDATE)
+        service.online = false
+        tap("Atualizar treino")
+        val notice = compose.onNodeWithText("Não foi possível carregar", substring = true, useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val action = button("Atualizar treino").getUnclippedBoundsInRoot()
+        assertTrue(notice.bottom < action.top, "the notice ends at ${notice.bottom}, the action starts at ${action.top}")
+    }
+
+    @Test
+    fun `DIV-2736 the notice of the saved summary stays above the action`() = noticeStaysAboveTheAction()
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w320dp-h844dp", fontScale = 2f)
+    fun `DIV-2736 with the 200 percent font the notice of the saved summary stays above the action`() = noticeStaysAboveTheAction()
 
     @Test
     fun `(RF-SAU-EXECUCAO-017) C03 Usar as cargas de hoje`() {
