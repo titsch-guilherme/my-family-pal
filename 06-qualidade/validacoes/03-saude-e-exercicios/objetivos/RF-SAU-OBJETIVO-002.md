@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-OBJETIVO-002 Criar objetivo
@@ -17,44 +17,44 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-002` | `b551821b36661582` | E38 |
-| Cenário | `Objetivo de peso` | `330b1f2d18296bcc` | E2 |
-| Cenário | `Medida corporal` | `8a6402417fc4f25d` | E2 |
-| Cenário | `Desempenho` | `7401d16ba6c2e699` | E2 |
-| Cenário | `Alvo igual ao valor atual` | `6b6d92577c38002e` | E2 |
-| Cenário | `Dependente com conta vinculada` | `d8a87080b9434a0c` | E2 |
-| Cenário | `Outro objetivo da mesma medida` | `9c1c0d501654bce5` | E28 |
-| Cenário | `Voltar um passo` | `001b97e33700ccd8` | E38 |
-| Cenário | `Trocar a medida` | `4dc00492d62c2f39` | E38 |
-| RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` | E2 |
-| RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` | E2 |
-| RN | `RN-SAU-OBJETIVO-003` | `788cf2efa85fa503` | E28 |
-| RN | `RN-SAU-OBJETIVO-010` | `6671f7b5c4cbfc6f` | E38 |
-| Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` | E2 |
-| Contrato | `codigo/contratos/health/events/GoalCreated.v1.json` | `869ff5bc3aa39b6f` | E18 |
-| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `568a86a898c9f878` | E18 |
-| Tela | `saude-e-exercicios/Objetivos` | `f4f3b1cc79d18936` | E38 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `SessionBar` | `ec1771b240ca363b` | E18 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E18 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-OBJETIVO-002` | `b551821b36661582` | E38 | — |
+| Cenário | `Objetivo de peso` | `330b1f2d18296bcc` | E2 | — |
+| Cenário | `Medida corporal` | `8a6402417fc4f25d` | E2 | — |
+| Cenário | `Desempenho` | `7401d16ba6c2e699` | E2 | — |
+| Cenário | `Alvo igual ao valor atual` | `6b6d92577c38002e` | E2 | — |
+| Cenário | `Dependente com conta vinculada` | `d8a87080b9434a0c` | E2 | — |
+| Cenário | `Outro objetivo da mesma medida` | `9c1c0d501654bce5` | E28 | — |
+| Cenário | `Voltar um passo` | `001b97e33700ccd8` | E38 | — |
+| Cenário | `Trocar a medida` | `4dc00492d62c2f39` | E38 | — |
+| RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` | E2 | — |
+| RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` | E2 | — |
+| RN | `RN-SAU-OBJETIVO-003` | `788cf2efa85fa503` | E28 | — |
+| RN | `RN-SAU-OBJETIVO-010` | `6671f7b5c4cbfc6f` | E38 | — |
+| Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` | E2 | — |
+| Contrato | `codigo/contratos/health/events/GoalCreated.v1.json` | `869ff5bc3aa39b6f` | E18 | — |
+| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `568a86a898c9f878` | E18 | — |
+| Tela | `saude-e-exercicios/Objetivos` | `6e857dfc0ef856f0` | E40 | and, ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `SessionBar` | `ec1771b240ca363b` | E18 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E18 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,16 +64,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Objetivo de peso | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E35 | passou |
 | C01 Objetivo de peso | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E36 | passou |
-| C01 Objetivo de peso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
+| C01 Objetivo de peso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
 | C02 Medida corporal | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E35 | passou |
 | C02 Medida corporal | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E36 | passou |
-| C02 Medida corporal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
+| C02 Medida corporal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
 | C03 Desempenho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E35 | passou |
 | C03 Desempenho | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E36 | passou |
-| C03 Desempenho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
+| C03 Desempenho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
 | C04 Alvo igual ao valor atual | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E35 | passou |
 | C04 Alvo igual ao valor atual | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E36 | passou |
-| C04 Alvo igual ao valor atual | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
+| C04 Alvo igual ao valor atual | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
 | C05 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E35 | passou |
 | C05 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E36 | passou |
 | C01 Objetivo de peso | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
@@ -81,7 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Desempenho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
 | C04 Alvo igual ao valor atual | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
 | C05 Dependente com conta vinculada | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
-| C05 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
+| C05 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
 | C01 Objetivo de peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E38 | passou |
 | C01 Objetivo de peso | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E38 | passou |
 | C01 Objetivo de peso | agente | unidade | `codigo/servicos/api-agente/tests/conversations/rf-sau.test.ts` | Local (Vitest) | E32 | passou |
@@ -95,7 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Dependente com conta vinculada | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E38 | passou |
 | C06 Outro objetivo da mesma medida | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E35 | passou |
 | C06 Outro objetivo da mesma medida | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E35 | passou |
-| C06 Outro objetivo da mesma medida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
+| C06 Outro objetivo da mesma medida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
 | C06 Outro objetivo da mesma medida | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E36 | passou |
 | C06 Outro objetivo da mesma medida | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
 | C06 Outro objetivo da mesma medida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RodadaR41Tests.swift` | Local (swift test, macOS e Xcode, simulador de iPhone) | E38 | passou |
@@ -108,8 +108,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Trocar a medida | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002ScreenTest.kt` | Local (JVM, Gradle) | E36 | passou |
 | C08 Trocar a medida | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E36 | passou |
 | C08 Trocar a medida | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002ScreenTests.swift` | Local (swift test, macOS) | E38 | passou |
-| C07 Voltar um passo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
-| C08 Trocar a medida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E34 | passou |
+| C07 Voltar um passo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
+| C08 Trocar a medida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E40 | passou |
 
 ## 2. Execuções
 
@@ -156,6 +156,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E37 | 2026-12-31 | `96321fb3d0` | Local (JVM, Gradle, nuvem) | passou | [PR 1115](https://github.com/titsch-guilherme/my-family-pal/pull/1115); app-android: treinos, objetivos e design system 1508, sem falha; o voltar do sistema também recua um passo (DIV-2656), visto também no app simulado, no emulador da MMB |
 | E38 | 2026-12-31 | `b989212c0c` | Local (swift test no macOS; simuladores iPhone 18 Pro e 18 Pro Max) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); r42 do 03 no iPhone |
 | E39 | 2026-12-31 | `a74b959c1a` | Dev (Maestro, simuladores de iPhone) | passou | [PR 1124](https://github.com/titsch-guilherme/my-family-pal/pull/1124); jornadas 03/02 (objetivos), 03, 05, 58 e 60 contra dev |
+| E40 | 2027-01-01 | `a2bbc8a33a` | Local (Vitest e Chromium, nuvem) | passou | [PR 1153](https://github.com/titsch-guilherme/my-family-pal/pull/1153); web: treinos 516, objetivos 189, ui-web 144 e teclado 70, sem falha; o aviso fica acima do botão fixo (r43, DIV-2736); capturas refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -186,6 +187,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V16 | 2026-12-31 | só agente: RF `RF-SAU-OBJETIVO-002` falta em agente, and, ios; Cenário `Voltar um passo` falta em agente, and, ios; Cenário `Trocar a medida` falta em agente, and, ios; RN `RN-SAU-OBJETIVO-010` falta em agente, and, ios; Tela `saude-e-exercicios/Objetivos` falta em and, ios | — | C01: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C02: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C03: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C04: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C05: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C06: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C07: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C08: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C09: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C10: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C11: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps; C12: a ferramenta do assistente não mudou: a rodada muda só o formulário e os avisos rápidos dos apps | E35 |
 | V17 | 2026-12-31 | só and: RF `RF-SAU-OBJETIVO-002` falta em and, ios; Cenário `Voltar um passo` falta em and, ios; Cenário `Trocar a medida` falta em and, ios; RN `RN-SAU-OBJETIVO-010` falta em and, ios; Tela `saude-e-exercicios/Objetivos` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08 | — | E36 |
 | V18 | 2026-12-31 | só ios: RF `RF-SAU-OBJETIVO-002` falta em ios; Cenário `Voltar um passo` falta em ios; Cenário `Trocar a medida` falta em ios; RN `RN-SAU-OBJETIVO-010` falta em ios; Tela `saude-e-exercicios/Objetivos` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08 | — | E38 |
+| V19 | 2027-01-01 | só web: Tela `saude-e-exercicios/Objetivos` f4f3b1cc→6e857dfc | C01, C02, C03, C04, C05, C06, C07, C08 | — | E40 |
 
 ## 5. Critérios retirados
 
