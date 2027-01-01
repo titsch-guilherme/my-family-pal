@@ -242,6 +242,10 @@ internal object MenuFormat {
     /** "a, b e c" in the language of the device. */
     fun listText(items: List<String>): String = android.icu.text.ListFormatter.getInstance(locale()).format(items)
 
+    /** "Não foi possível ler as restrições de Lia." (RN-ALI-RESTRICAO-006). */
+    fun unreadText(res: Resources, members: List<Member>): String =
+        res.getString(if (members.size == 1) R.string.menu_restrictions_unread else R.string.menu_restrictions_unread_many, listText(members.map { it.displayName }))
+
     /** What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta
      * vegetariana para Marina e sem amendoim para Lia", as the web's `tableRestrictionsText`. */
     fun tableRestrictionsText(res: Resources, members: List<Member>, restrictions: List<MemberRestrictions>): String {

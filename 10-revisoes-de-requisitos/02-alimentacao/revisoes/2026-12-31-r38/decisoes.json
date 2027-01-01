@@ -1,0 +1,227 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-31-r38",
+  "gerado_em": "2026-12-31T15:52:54",
+  "exportado_em": "2026-12-31T19:02:44Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread \"Montar refeição com vários alimentos no cardápio\" em 2026-12-31 19:02 UTC: \"aprovado, apenas o o icone de codigo de barras na busca, deve manter o mesmo atual\". O preenchimento deste arquivo é da thread.",
+  "itens": {
+    "PQ:ALI-P-77": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0fe8aedb2c8aba5d",
+      "tipo": "PQ",
+      "id": "ALI-P-77",
+      "titulo": "Qual é o **limite de quantidade** no diário? O exemplo do requisito diz 10 kg ou 10 L; a regra e o serviço param em 9.999."
+    },
+    "PQ:ALI-P-78": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6004cc40020157ca",
+      "tipo": "PQ",
+      "id": "ALI-P-78",
+      "titulo": "Ao trocar um prato do cardápio, o que o app diz quando **não conseguiu ler nem a lista de membros**? Hoje a regra manda dizer de quem faltou ler, e sem a lista não há nome."
+    },
+    "PQ:ALI-P-79": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eaf18b14f6c78082",
+      "tipo": "PQ",
+      "id": "ALI-P-79",
+      "titulo": "No passo a passo, as **3 sugestões** continuam, com a busca do Diário no lugar de \"Ver todas\"?"
+    },
+    "PQ:ALI-P-80": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "23ebec612786ce16",
+      "tipo": "PQ",
+      "id": "ALI-P-80",
+      "titulo": "Numa refeição com vários alimentos, **quem decide a quantidade** de cada pessoa?"
+    },
+    "PQ:ALI-P-81": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bfd937aa0e40ce1e",
+      "tipo": "PQ",
+      "id": "ALI-P-81",
+      "titulo": "**Qualquer alimento** da busca pode entrar no cardápio, mesmo os que a família não marcou para refeições?"
+    },
+    "PQ:ALI-P-82": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3664cc577e7cd7ef",
+      "tipo": "PQ",
+      "id": "ALI-P-82",
+      "titulo": "\"Gerar cardápio\" e \"Completar com o app\" passam a **montar combinações** de alimentos sozinhos?"
+    },
+    "PQ:ALI-P-83": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6cc0e2b03baa2cae",
+      "tipo": "PQ",
+      "id": "ALI-P-83",
+      "titulo": "A mesma busca vale também **fora do passo a passo**: no \"Escolher\" de um dia limpo e em \"Trocar\" e \"Adicionar item\" de Ajustar refeição?"
+    },
+    "RF:RF-ALI-CARDAPIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b93e83b27cb289c9",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-001",
+      "titulo": "Ver o cardápio da semana"
+    },
+    "RF:RF-ALI-CARDAPIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0a659710f4d0bda8",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-004",
+      "titulo": "Ajustar uma refeição"
+    },
+    "RF:RF-ALI-CARDAPIO-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4ce72c4489858785",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-016",
+      "titulo": "Montar o cardápio passo a passo"
+    },
+    "RF:RF-ALI-CARDAPIO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "92c12a589db88064",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-019",
+      "titulo": "Limpar o planejamento de um dia"
+    },
+    "RF:RF-ALI-CARDAPIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "435b3a375f80b850",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-021",
+      "titulo": "Montar uma refeição com vários alimentos"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d7c532d8cb33cb3b",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "afcf7ef91aa57126",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "RF:RF-ALI-DIARIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "32979362bcf40bd4",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-001",
+      "titulo": "Ver o diário do dia"
+    },
+    "RF:RF-ALI-DIARIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bb240b5d1da4895b",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-003",
+      "titulo": "Registrar um alimento numa refeição"
+    },
+    "RF:RF-ALI-RESTRICAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "25cf643be1005016",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-004",
+      "titulo": "Cardápio respeita as restrições de quem come"
+    },
+    "CAP:preferencias-e-restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd76d7a16196fd80",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RESTRICAO",
+      "titulo": "preferencias-e-restricoes"
+    },
+    "CT:RF-ALI-CARDAPIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0906d3a57fccfeb9",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-001 · casos de teste",
+      "titulo": "Ver o cardápio da semana"
+    },
+    "CT:RF-ALI-CARDAPIO-021": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "33d3b92951993924",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-021 · casos de teste",
+      "titulo": "Montar uma refeição com vários alimentos"
+    },
+    "CT:RF-ALI-DIARIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2909bfbb71db938c",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-001 · casos de teste",
+      "titulo": "Ver o diário do dia"
+    },
+    "CT:RF-ALI-RESTRICAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4ff71abaf7f807e1",
+      "tipo": "CT",
+      "id": "RF-ALI-RESTRICAO-004 · casos de teste",
+      "titulo": "Cardápio respeita as restrições de quem come"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "O ícone de código de barras na busca deve manter o mesmo atual. Corrigido antes do registro: os atalhos da busca do cardápio usam os mesmos ícones da busca do Diário.",
+      "hash": "5b8e8dd6866f0199",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6a365010745a86a8",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "FLUXO:alimentacao/02-planejar-a-semana": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fee2a7d9a80f6abf",
+      "tipo": "FLUXO",
+      "id": "alimentacao/02-planejar-a-semana",
+      "titulo": "Fluxo 02. Planejar a semana da família"
+    },
+    "ADR:ADR-0096": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "831440be00303688",
+      "tipo": "ADR",
+      "id": "ADR-0096",
+      "titulo": "Refeição do cardápio com vários itens, numa entrada só por refeição"
+    },
+    "PQ:ALI-P-75": {
+      "decisao": "aprovado",
+      "feedback": "A regra escrita (RN-ALI-CARDAPIO-028) foi apresentada e aprovada nesta rodada.",
+      "hash": "87e955dbd4b5687b",
+      "tipo": "PQ",
+      "id": "ALI-P-75",
+      "titulo": "Se o app fica aberto na **virada do dia**, o cardápio passa sozinho para o novo dia?"
+    }
+  }
+}

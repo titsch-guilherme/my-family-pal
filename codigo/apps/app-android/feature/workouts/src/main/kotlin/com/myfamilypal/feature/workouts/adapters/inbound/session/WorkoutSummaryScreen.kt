@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.feature.workouts.adapters.inbound.setTime
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -158,7 +160,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
         SummaryTopBar(s.workoutName, ui.date, stringResource(R.string.summary_back_to_workout), vm::backToWorkout, margin, Modifier.align(Alignment.CenterHorizontally))
         val offline = ui.saved?.synced == false
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::backToWorkout, {}), contentAlignment = Alignment.TopCenter) {
-            val wide = maxWidth >= 840.dp
+            val wide = maxWidth >= 840.dp && !mfpOneColumn()
             Column(
                 Modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -267,12 +269,16 @@ internal fun SummaryNumbers(sum: SessionSummary, compact: Boolean, wide: Boolean
     }
 }
 
-/** What the workout would take: each swap, each new rest and the supersets, one per line. */
+/** What the workout would take, one line for each change (RN-SAU-EXECUCAO-006). */
 @Composable
 internal fun changeLines(changes: SessionChanges, workoutName: String): List<String> =
     changes.swaps.map { stringResource(R.string.summary_update_workout_help, it.from, it.to, workoutName) } +
+        changes.added.map { stringResource(R.string.summary_change_added, it, workoutName) } +
+        changes.sets.map { stringResource(R.string.health_join_dot, it.exercise, if (it.count == 1) stringResource(R.string.health_count_sets_one, it.count) else stringResource(R.string.health_count_sets, it.count)) } +
         changes.rests.map { stringResource(R.string.health_join_dot, it.exercise, stringResource(R.string.session_rest_chip, clock(it.seconds))) } +
-        changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) }
+        changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) } +
+        changes.undone.map { stringResource(R.string.summary_change_superset_undone, joinedList(it)) } +
+        if (changes.reordered) listOf(stringResource(R.string.summary_change_order)) else emptyList()
 
 @Composable
 private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.summary_count_records_one, n) else stringResource(R.string.summary_count_records, n)
@@ -344,8 +350,10 @@ internal fun ExerciseCard(e: SessionExercise, editing: SummaryEdit? = null, onEd
         }
         val heads = listOf(stringResource(R.string.health_col_set), stringResource(R.string.summary_col_weight_reps), stringResource(R.string.summary_col1rm))
         BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (swapped) 12.dp else 8.dp)) {
-            // rs-sets: table-layout fixed, Série 44 and 1RM 112, the rest for load × reps.
-            val widths = listOf(44.dp, maxWidth - 44.dp - 112.dp, 112.dp)
+            // rs-sets: table-layout fixed, Série 44 and 1RM 112, the rest for load × reps. "Série" takes 2.5 times its 12 sp:
+            // with a large font its column grows, as in the SetTable.
+            val first = maxOf(44.dp, with(LocalDensity.current) { 12.sp.toDp() } * 2.55f)
+            val widths = listOf(first, maxWidth - first - 112.dp, 112.dp)
             Column {
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text(heads[0], Modifier.width(widths[0]), color = c.textSecondary, style = small)
@@ -357,10 +365,12 @@ internal fun ExerciseCard(e: SessionExercise, editing: SummaryEdit? = null, onEd
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text((r.set + 1).toString(), Modifier.width(widths[0]), color = c.textPrimary, style = body)
                         val edit = stringResource(R.string.summary_edit_set, r.set + 1)
-                        Row(
+                        // As in the prototype, "Recorde" goes below the set when it does not fit beside it.
+                        FlowRow(
                             Modifier.width(widths[1]).then(if (onEdit != null) Modifier.clickable(role = Role.Button, onClickLabel = edit) { onEdit(r.set) }.heightIn(min = 44.dp) else Modifier),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                            itemVerticalAlignment = Alignment.CenterVertically,
                         ) {
                             // The underline says the set can be corrected (RF-SAU-EXECUCAO-007 C06).
                             Text(r.text, color = c.textPrimary, style = body, modifier = if (onEdit == null) Modifier else Modifier.drawBehind { drawLine(c.borderStrong, Offset(0f, size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })

@@ -116,7 +116,7 @@ class RfAliDiario006Test : FoodsScreenTest() {
         s.clickLast("mililitros")
         assertTrue(s.valueOf("Quantidade").toDouble() > 9_999, s.valueOf("Quantidade"))
         s.click("Registrar tudo")
-        s.exists("Informe uma quantidade maior que 0.")
+        s.exists("Informe uma quantidade menor.")
         assertEquals(before, s.world.state.diary.entries.size)
     }
 

@@ -363,6 +363,7 @@ struct GoalProgress: View {
 struct GoalCard: View {
     let goal: Goal
     let action: () -> Void
+    @MfpLargeTextOnPhone private var largeText
 
     private var meta: String {
         let type = GFmt.typeLabel(goal)
@@ -386,7 +387,8 @@ struct GoalCard: View {
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top, spacing: MfpSpace.s2) {
+                // Beside the badge, a large text would break the words of the title.
+                (largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s2)) : AnyLayout(HStackLayout(alignment: .top, spacing: MfpSpace.s2))) {
                     VStack(alignment: .leading, spacing: 2) {
                         // Quebra de linha do navegador ("Desempenho · sem / prazo"), sem a do `Text` que evita a última
                         // palavra sozinha.
@@ -428,8 +430,9 @@ struct GoalCard: View {
 struct GoalsGrid<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @MfpLargeTextOnPhone private var largeText
     var body: some View {
-        if sizeClass == .regular {
+        if sizeClass == .regular, !largeText {
             TwoColumnRows(spacing: MfpSpace.s3) { content() }
         } else {
             VStack(spacing: MfpSpace.s3) { content() }

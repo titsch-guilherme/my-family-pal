@@ -182,7 +182,32 @@ describe('over the real services', () => {
       const refused = await using('cup');
       expect(refused).toMatchObject({ isError: true });
       expect(JSON.stringify(refused)).toContain('colherinha');
+      // Editing takes the same.
+      const foodId = idOf(await call(guilherme, 'create_composite_food', latte));
+      const editing = (measureId: string) => call(guilherme, 'update_composite_food', { foodId, ingredients: [line(sugar, measureId, 3)] });
+      expect(await editing('colherinha')).toMatchObject({ kind: 'done' });
+      expect((await detail(foodId)).composition.servingAmount).toBe(15);
+      const refusedEdit = await editing('cup');
+      expect(refusedEdit).toMatchObject({ isError: true });
+      expect(JSON.stringify(refusedEdit)).toContain('colherinha');
       expect(await call(guilherme, 'create_composite_food', { ...latte, ingredients: [line('made-up', 'gram', 2)] })).toMatchObject({ isError: true });
+    });
+
+    it('[RF-ALI-RECEITA-001] a recipe takes the measure of a food by its name too, when created and when edited, and refuses the others with the ones it has', async () => {
+      const { guilherme, sugar, milk, line } = await withIngredients();
+      const recipe = { name: 'Vitamina', servings: 1, meals: ['breakfast'] };
+      const measuresOf = async (recipeId: string) =>
+        ((await call(guilherme, 'get_recipe', { recipeId })).data as { ingredients: Array<{ measureName: string; quantity: number; flexible?: boolean }> }).ingredients.map(({ measureName, quantity, flexible }) => [measureName, quantity, flexible ?? false]);
+      const made = await call(guilherme, 'create_recipe', { ...recipe, ingredients: [{ ...line(sugar, 'colherinha', 2), flexible: true }] });
+      expect(made).toMatchObject({ kind: 'done' });
+      const recipeId = idOf(made);
+      expect(await measuresOf(recipeId)).toEqual([['colherinha', 2, true]]);
+      expect(await call(guilherme, 'update_recipe', { recipeId, ingredients: [line(milk, 'milliliter', 100), { ...line(sugar, 'colherinha', 3), flexible: false }] })).toMatchObject({ kind: 'done' });
+      expect(await measuresOf(recipeId)).toEqual([['milliliter', 100, false], ['colherinha', 3, false]]);
+      for (const refused of [await call(guilherme, 'create_recipe', { ...recipe, ingredients: [line(sugar, 'cup', 1)] }), await call(guilherme, 'update_recipe', { recipeId, ingredients: [line(sugar, 'cup', 1)] })]) {
+        expect(refused).toMatchObject({ isError: true });
+        expect(JSON.stringify(refused)).toContain('colherinha');
+      }
     });
 
     it('[RF-ALI-ALIMENTO-018] more ingredients than are read at once keep their order and their amounts', async () => {

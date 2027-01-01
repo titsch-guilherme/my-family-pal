@@ -6,10 +6,11 @@ import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { FAMILY_RESULTS } from './family.ts';
 import { createCompositeFood, updateCompositeFood } from './composite-foods.ts';
-import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
+import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe, withMeasureIds, type Ingredient } from './foods.ts';
 import { logFood } from './food-log.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { itemAmount } from './menu-items.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { generateWeeklyMenu } from './menu-generation.ts';
 import { setTrainingDefaults } from './training-defaults.ts';
@@ -94,17 +95,29 @@ const logPlannedMeal: DescribeDirect = async (args, context, read) => {
   if (isRefusal(whose)) return whose;
   const planned = plannedMeals.find(({ meal }) => meal === args.meal);
   if (!planned) return invalid('The menu has nothing planned for this meal of that day.');
+  const asked = args.items as ReadonlyArray<{ readonly itemId: string; readonly quantity?: number }> | undefined;
+  const eaten = (asked ?? []).map(({ itemId, quantity }) => {
+    const item = planned.items?.find((each) => each.itemId === itemId);
+    return item && { name: item.name, amount: itemAmount(item, quantity ?? item.quantity, context), kcal: item.quantity > 0 ? (item.kcal * (quantity ?? item.quantity)) / item.quantity : 0 };
+  });
+  if (eaten.includes(undefined)) return invalid('One of these items is not in this meal: use the itemId that get_food_diary shows in plannedMeals.');
+  const items = eaten.filter((each) => each !== undefined);
   const servings = Number(args.servings ?? planned.portion);
+  const name = items.length ? fitted(items.map((each) => each.name).join(', '), MAX_TITLE) : planned.recipeName;
+  const portion = items.length === 1 ? items[0]!.amount : items.length ? '' : portionLabel(servings, 'serving', context);
+  const kcal = items.length ? items.reduce((sum, each) => sum + each.kcal, 0) : (planned.kcal * servings) / planned.portion;
+  // Each item is an entry of its own, and what is undone in one touch is one entry.
+  const isOneEntry = (items.length || (planned.items?.length ?? 1)) === 1;
   const date = String(args.date);
   const meal = mealLabel(planned.meal, locale);
   const when = joined(meal, dateLabel(date, context));
   return {
     title: 'diary.atePlanned',
-    value: joined(planned.recipeName, when),
-    record: `${textOf('diary.atePlanned', locale)}: ${joined(planned.recipeName, meal, dayLabel(date, context))}`,
+    value: joined(name, when),
+    record: `${textOf('diary.atePlanned', locale)}: ${joined(name, meal, dayLabel(date, context))}`,
     ...whose,
-    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', context), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
-    undo: (made) => ({ service: 'nutrition', name: 'DeleteDiaryEntry', body: { familyId: member.familyId, entryId: (made as { entryIds: [string] }).entryIds[0] } }),
+    result: { title: name, meta: joined(when, portion, `${numberLabel(Math.round(kcal), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
+    ...(isOneEntry ? { undo: (made) => ({ service: 'nutrition', name: 'DeleteDiaryEntry', body: { familyId: member.familyId, entryId: (made as { entryIds: [string] }).entryIds[0] } }) } : {}),
   };
 };
 
@@ -127,12 +140,17 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
 };
 
 /** Only of a channel without proposal cards (RN-IA-MCP-005): the assistant proposes it. */
-const createRecipe: DescribeDirect = ({ name }) => ({
-  title: 'recipes.newRecipeTitle',
-  value: String(name),
-  result: { title: String(name), link: { destination: 'nutrition.recipe' } },
-  createdId: (made) => (made as { recipeId: string }).recipeId,
-});
+const createRecipe: DescribeDirect = async ({ name, ingredients: asked }, context, read) => {
+  const ingredients = await withMeasureIds(read, asked as readonly Ingredient[], [], context);
+  if (isRefusal(ingredients)) return ingredients;
+  return {
+    title: 'recipes.newRecipeTitle',
+    value: String(name),
+    result: { title: String(name), link: { destination: 'nutrition.recipe' } },
+    createdId: (made) => (made as { recipeId: string }).recipeId,
+    added: { ingredients },
+  };
+};
 
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */
 export const RESULTS: Readonly<Record<string, DescribeDirect>> = {

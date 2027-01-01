@@ -197,18 +197,19 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         val metric = metricOf(form) ?: return
         val latest = s.history(selectedMember(s).id, metric).firstOrNull()
         // What was typed or suggested for another measure is not kept: 81,4 kg would become 81,4 km (DIV-2415).
-        val same = form.valuesOf?.sameAs(metric) != false
+        // Of the same measure, both stay as the person left them (RN-SAU-OBJETIVO-010).
+        val same = form.valuesOf?.sameAs(metric) == true
         _create.value = form.copy(
             step = 3,
-            initial = latest?.let { formatMeasured(metric, it.value, locale) } ?: if (same) form.initial else "",
+            initial = if (same) form.initial else latest?.let { formatMeasured(metric, it.value, locale) }.orEmpty(),
             target = if (same) form.target else "",
             valuesOf = metric,
         )
     }
 
-    /** Writing the name of a performance with other capitals or spaces does not make it another one. */
+    /** Writing the name of a performance with other capitals or spaces around it does not make it another one. */
     private fun Metric.sameAs(other: Metric): Boolean {
-        fun String.plain() = trim().replace(Regex("\\s+"), " ").lowercase(locale)
+        fun String.plain() = trim().lowercase(locale)
         return this == other || this is PerformanceMetric && other is PerformanceMetric && unit == other.unit && name.plain() == other.name.plain()
     }
 
@@ -251,8 +252,6 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         HealthErrors.TITLE_INVALID -> "title" to HealthErrors.TITLE_INVALID
         else -> null
     }
-
-    override fun onGoalDeleted(goal: Goal) = Unit
 
     companion object {
         const val WEIGHT = "body-weight"

@@ -1,15 +1,87 @@
 package com.myfamilypal.feature.recipes
 
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.recipes.domain.Meal
+import com.myfamilypal.feature.recipes.domain.RecipeInput
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
+import org.robolectric.annotation.Config
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** RF-ALI-RECEITA-003: create a recipe (prototype Receitas, states `criar` and `ingrediente`). */
 class RfAliReceita003Test : RecipesScreenTest() {
+    private var refused = false
+    override fun world() = RecipesWorld { real ->
+        object : RecipesGateway by real {
+            override suspend fun createRecipe(familyId: String, input: RecipeInput): MfpResult<String> =
+                if (refused) MfpResult.Failure(MfpError.Network()) else real.createRecipe(familyId, input)
+        }
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-003) com a tela rolada até o fim, a recusa ao salvar vem para a vista, a cada tentativa (DIV-1163)`() {
+        s.form()
+        s.type("Nome", "Mingau de aveia")
+        s.click("Café da manhã")
+        s.type("Rende (porções)", "2")
+        addIngredient("aveia", "Aveia em flocos", "80")
+        refused = true
+        repeat(2) {
+            compose.onNodeWithContentDescription("Modo de preparo", substring = true).performScrollTo()
+            compose.onNodeWithText("Mingau de aveia").assertIsNotDisplayed()
+            s.click("Salvar receita")
+            s.idle(1_000)
+            compose.onNodeWithText("conexão", substring = true).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-003) com a tela rolada até o fim, o primeiro campo a corrigir vem para a vista (DIV-1163)`() {
+        s.form()
+        compose.onNodeWithContentDescription("Modo de preparo", substring = true).performScrollTo()
+        s.click("Salvar receita")
+        s.idle(1_000)
+        compose.onNodeWithContentDescription("Nome", substring = true).assertIsDisplayed().assertIsFocused()
+        s.type("Nome", "Mingau de aveia")
+        compose.onNodeWithContentDescription("Modo de preparo", substring = true).performScrollTo()
+        s.click("Salvar receita")
+        s.idle(1_000)
+        compose.onNodeWithText("Café da manhã").assertIsDisplayed()
+        // The message of the ingredients only exists after the attempt.
+        s.click("Café da manhã")
+        s.type("Rende (porções)", "2")
+        compose.onNodeWithText("Mingau de aveia").performScrollTo()
+        s.click("Salvar receita")
+        s.idle(1_000)
+        compose.onNodeWithText("ao menos um ingrediente", substring = true).assertIsDisplayed()
+    }
+
+    /** The second time, the name already has the focus. On a short phone, where the whole form rolls. */
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h400dp-port-notnight-xhdpi")
+    fun `(RF-ALI-RECEITA-003) o primeiro campo a corrigir vem para a vista a cada tentativa (DIV-1163)`() {
+        s.form()
+        repeat(2) {
+            compose.onNodeWithContentDescription("Modo de preparo", substring = true).performScrollTo()
+            s.idle()
+            compose.onNodeWithContentDescription("Nome", substring = true).assertIsNotDisplayed()
+            s.click("Salvar receita")
+            s.idle(1_000)
+            compose.onNodeWithContentDescription("Nome", substring = true).assertIsDisplayed().assertIsFocused()
+        }
+    }
+
     private fun addIngredient(search: String, name: String, quantity: String) {
         s.click("Adicionar ingrediente")
         s.type("Buscar alimento", search)

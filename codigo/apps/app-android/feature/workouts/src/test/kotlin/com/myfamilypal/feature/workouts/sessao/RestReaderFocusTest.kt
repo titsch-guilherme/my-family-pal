@@ -434,6 +434,38 @@ class RestReaderFocusTest {
         }
     }
 
+    /** The field stays when nothing was typed, so the person can go back to it. */
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) Quem insiste em voltar ao campo depois de fechar o teclado fica nele`() {
+        harness.open(runBlocking { world.sessions.goTo(world.start(PULL1), 3) })
+        compose.setContent {
+            view = LocalView.current
+            MfpTheme { WorkoutSessionScreen(harness.vm) }
+        }
+        val load = compose.onNodeWithContentDescription("Carga da série 1", substring = true)
+        load.performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        val field = load.fetchSemanticsNode().id
+        val chosen = compose.onNodeWithContentDescription("Trocar").fetchSemanticsNode().id
+        readerTo(compose.onNodeWithContentDescription("Trocar"))
+        compose.mainClock.advanceTimeBy(300)
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { SimulatedKeyboard.show(0) }
+        compose.mainClock.advanceTimeBy(50)
+        val readerAt = { id: Int -> compose.runOnUiThread { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.isAccessibilityFocused } }
+        repeat(2) {
+            readerTo(load)
+            compose.mainClock.advanceTimeBy(200)
+            assertTrue(readerAt(chosen), "volta ao controle escolhido")
+        }
+        readerTo(load)
+        repeat(25) {
+            compose.mainClock.advanceTimeBy(100)
+            assertTrue(readerAt(field), "fica no campo")
+        }
+        assertEquals(0, done())
+    }
+
     /** DIV-2650: with nothing changed the field stays, and TalkBack may be left without a place though the app still sees it there. */
     private fun closeAfterTheRest(lost: Boolean) {
         endOfRest(compose.onNodeWithText("Pullover com halter"))

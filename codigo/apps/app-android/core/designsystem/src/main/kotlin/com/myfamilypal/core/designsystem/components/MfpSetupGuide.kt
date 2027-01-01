@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -46,7 +47,8 @@ data class MfpSetupGuideStep(
  * SetupGuide (design system, `3-aprovado/SetupGuide`): the steps that make an area ready for use, each with its own
  * count. Steps to do keep their order and the done ones go to the end, so the next action stays on top; the first step
  * to do is the current one. `dismiss` is the Button Text, Small at the right of the header; `footer` holds the area's
- * main action, still available with steps to do.
+ * main action, still available with steps to do. With an accessibility font `dismiss` goes under the title and each
+ * action under its step: beside them, the words would split (DIV-2652).
  */
 @Composable
 fun MfpSetupGuide(
@@ -69,6 +71,12 @@ fun MfpSetupGuide(
     val done = steps.count { it.done }
     val ordered = steps.filter { !it.done } + steps.filter { it.done }
     val total = steps.size
+    val large = LocalDensity.current.accessibilityFont
+    val dismiss: @Composable () -> Unit = {
+        if (dismissText != null && onDismiss != null) {
+            MfpButton(dismissText, onDismiss, Modifier.pillHeight(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+        }
+    }
     MfpCard(modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
@@ -76,10 +84,9 @@ fun MfpSetupGuide(
                     MfpCardOverline(overline)
                     MfpCardTitle(title, Modifier.semantics { heading() }, display = displayTitle)
                 }
-                if (dismissText != null && onDismiss != null) {
-                    MfpButton(dismissText, onDismiss, Modifier.pillHeight(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
-                }
+                if (!large) dismiss()
             }
+            if (large) dismiss()
             if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.3.sp), color = c.textSecondary)
             tabs?.invoke()
             Column(Modifier.padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -107,6 +114,18 @@ fun MfpSetupGuide(
 @Composable
 private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneText: String) {
     val c = MfpTheme.colors
+    val large = LocalDensity.current.accessibilityFont
+    val action: @Composable () -> Unit = {
+        if (!step.done && step.actionText != null && step.onAction != null) {
+            MfpButton(
+                step.actionText,
+                step.onAction,
+                modifier = Modifier.pillHeight().then(if (step.actionLabel != null) Modifier.semantics { contentDescription = step.actionLabel } else Modifier),
+                style = MfpButtonStyle.Secondary,
+                size = MfpButtonSize.Small,
+            )
+        }
+    }
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -133,16 +152,12 @@ private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneTex
                 // Android resources drop the trailing space of "Feito. ": put it back between the two.
                 modifier = if (step.done) Modifier.semantics { contentDescription = doneText.trimEnd() + " " + step.meta } else Modifier,
             )
+            if (large) {
+                // The 2 of the column and 6 more: 8 between the text and its button.
+                Box(Modifier.padding(top = 6.dp)) { action() }
+            }
         }
-        if (!step.done && step.actionText != null && step.onAction != null) {
-            MfpButton(
-                step.actionText,
-                step.onAction,
-                modifier = Modifier.pillHeight().then(if (step.actionLabel != null) Modifier.semantics { contentDescription = step.actionLabel } else Modifier),
-                style = MfpButtonStyle.Secondary,
-                size = MfpButtonSize.Small,
-            )
-        }
+        if (!large) action()
     }
 }
 

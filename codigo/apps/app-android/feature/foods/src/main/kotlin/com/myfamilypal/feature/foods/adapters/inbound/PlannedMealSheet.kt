@@ -32,6 +32,7 @@ import com.myfamilypal.core.designsystem.components.MfpShortFieldRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTrackChanged
+import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryRules
@@ -52,9 +53,6 @@ import com.myfamilypal.feature.foods.domain.RecipeHit
 // the quantity or swaps an item, with the quantity that keeps the calories (RN-ALI-DIARIO-020).
 
 private const val SERVING = "serving"
-
-/** The most the service takes, as kept (CMD-LogPlannedMeal): the suggestion of a food with almost no calories may pass it. */
-private const val MAX_QUANTITY = 10_000.0
 
 /** One item "Registrar tudo" sends: [servings] when it is not the planned portion, or what was eaten instead. */
 data class PlannedRecord(
@@ -101,9 +99,10 @@ private data class Line(
     /** Whether it is no longer what the menu brought (RN-APP-TELA-006). */
     val touched get() = swap != null || !checked || amount != plan.portion || changes.isNotEmpty()
     private val changes get() = start?.let { dish?.settled?.changesFrom(it) }.orEmpty()
-    val valid get() = if (swap != null) amount != null && amount <= MAX_QUANTITY else DiaryRules.validServings(amount)
+    /** The suggestion of a food with almost no calories may pass the limit. */
+    val valid get() = if (swap != null) amount != null && amount <= DiaryFormat.MAX_QUANTITY else DiaryRules.validServings(amount)
 
-    fun typed(text: String) = copy(quantity = text, amount = DiaryFormat.parseQuantity(text)?.let { FoodUnits.storedQuantity(it, measureId) })
+    fun typed(text: String) = copy(quantity = text, amount = DiaryFormat.parseQuantity(text, measureId))
 
     /** The same amount in the units in use now: the account's choice may arrive with the sheet open. */
     fun inCurrentUnits() = if (amount == null) this else copy(quantity = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(amount, measureId)))
@@ -184,7 +183,7 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.diary_planned_sheet_title, FoodsFormat.lower(DiaryFormat.mealName(res, meal))), closeLabel = stringResource(R.string.common_close), busy = busy) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (chosen.any { it.adjusted?.hasFlexible == true }) DaySummaryCompact(chosen.fold(diary) { day, line -> day.with(line.values) }, inSheet = true)
-            if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+            if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
             lines.forEachIndexed { i, line ->
                 key(i) {
                     PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next -> change(i, next) }, onSwap = {
@@ -236,7 +235,7 @@ private fun PlannedLine(line: Line, memberName: String?, tried: Boolean, onChang
             value = line.quantity,
             onValueChange = { text -> onChange { it.typed(text) } },
             kind = MfpFieldKind.Decimal,
-            error = if (tried && !line.valid) stringResource(if (swap != null) R.string.add_food_quantity_invalid else R.string.diary_servings_invalid) else null,
+            error = if (tried && !line.valid) stringResource(if (swap != null) DiaryFormat.quantityError(line.quantity) else R.string.diary_servings_invalid) else null,
             modifier = short,
         )
     }, wide = { rest ->

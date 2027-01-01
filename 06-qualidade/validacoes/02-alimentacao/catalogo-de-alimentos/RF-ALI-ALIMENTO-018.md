@@ -17,42 +17,42 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-ALI-ALIMENTO-018` | `7ebaea6b4804cb26` | E2 |
-| Cenário | `Valores pelos ingredientes` | `ac0ddd29534622ff` | E2 |
-| Cenário | `Aparece na busca do diário` | `0dd85c1d0115cc60` | E2 |
-| Cenário | `Entra no cardápio no café da manhã e nos lanches` | `dfafe228c312cf09` | E2 |
-| Cenário | `Entra no cardápio como alimento do dia a dia` | `15758962c18e8110` | E2 |
-| Cenário | `Ingrediente editado` | `63c752f39d9ba3b9` | E2 |
-| Cenário | `Sem ingredientes` | `6925697bb003083c` | E2 |
-| RN | `RN-ALI-ALIMENTO-020` | `258b354a9c023fad` | E8 |
-| RN | `RN-ALI-ALIMENTO-021` | `150df074b350ce06` | E8 |
-| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `7a46ba03712d09b4` | E13 |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E11 |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `9f8a5b1b492c439a` | E13 |
-| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E11 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E2 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Fab` | `721c3d9673ee8979` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `MacroSplit` | `86205948271f3231` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E2 |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E2 |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E11 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E2 |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E2 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-ALI-ALIMENTO-018` | `7ebaea6b4804cb26` | E2 | — |
+| Cenário | `Valores pelos ingredientes` | `ac0ddd29534622ff` | E2 | — |
+| Cenário | `Aparece na busca do diário` | `0dd85c1d0115cc60` | E2 | — |
+| Cenário | `Entra no cardápio no café da manhã e nos lanches` | `dfafe228c312cf09` | E2 | — |
+| Cenário | `Entra no cardápio como alimento do dia a dia` | `15758962c18e8110` | E2 | — |
+| Cenário | `Ingrediente editado` | `63c752f39d9ba3b9` | E2 | — |
+| Cenário | `Sem ingredientes` | `6925697bb003083c` | E2 | — |
+| RN | `RN-ALI-ALIMENTO-020` | `258b354a9c023fad` | E8 | — |
+| RN | `RN-ALI-ALIMENTO-021` | `5b55b0e7b5ca13dd` | E15 | and, ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `7a46ba03712d09b4` | E13 | — |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E11 | — |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `9f8a5b1b492c439a` | E13 | — |
+| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E11 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E2 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Fab` | `721c3d9673ee8979` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `MacroSplit` | `86205948271f3231` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E2 | — |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E2 | — |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E11 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E2 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E2 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -60,17 +60,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Valores pelos ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E11 | passou |
+| C01 Valores pelos ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E15 | passou |
 | C01 Valores pelos ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
-| C02 Aparece na busca do diário | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E11 | passou |
-| C03 Entra no cardápio no café da manhã e nos lanches | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E11 | passou |
+| C02 Aparece na busca do diário | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E15 | passou |
+| C03 Entra no cardápio no café da manhã e nos lanches | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E15 | passou |
 | C03 Entra no cardápio no café da manhã e nos lanches | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
-| C04 Entra no cardápio como alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E11 | passou |
+| C04 Entra no cardápio como alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E15 | passou |
 | C04 Entra no cardápio como alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
-| C05 Ingrediente editado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E11 | passou |
+| C05 Ingrediente editado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E15 | passou |
 | C06 Sem ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
 | C02 Aparece na busca do diário | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
-| C06 Sem ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E11 | passou |
+| C06 Sem ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E15 | passou |
 | C05 Ingrediente editado | web | N/A | N/A — quem recalcula o composto é o serviço; o web só mostra os valores que ele devolve | — | — | — |
 | C05 Ingrediente editado | and | N/A | N/A — quem recalcula o composto é o serviço; o app só mostra os valores que ele devolve | — | — | — |
 | C01 Valores pelos ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
@@ -104,6 +104,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço, RF-ALI-ALIMENTO-021): os contratos do composto ganharam o campo opcional `servings`; command-side (430) e query-side (346) do `servico-alimentacao` |
 | E12 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 | E13 | 2026-12-31 | `f1686e6b5` | Local (Vitest) | passou | branch `claude/project-thread-ugmvnh` (PR do alimento composto pelo MCP e pelo assistente, DEC-2710): os contratos do composto só mudaram o `x-assistant`; command-side (499) e query-side (365) do `servico-alimentacao`, `api-agente` (794) e `mcp-membros` (130), estes com os serviços reais em memória |
+| E14 | 2026-12-31 | `be40f0c5a` | dev | passou | o que foi publicado do PR titsch-guilherme/my-family-pal#1104: jornada `04-assistente-ia/02` do MCP às 19:17 UTC, com conta de teste. `create_composite_food` com 200 g e 100 g ou mL em 4 porções dá porção de 75, e `update_composite_food` para 2 porções e um ingrediente dá 100, conferidos na leitura do alimento |
+| E15 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
 
 ## 3. RNF verificados junto
 
@@ -128,6 +130,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V10 | 2026-12-26 | Tela `alimentacao/Alimentos` fa94ae5e→1b4e5ba6; Componente `ScannerFrame` novo | — | C01: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C02: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C03: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C04: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C05: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF; C06: o protótipo só ganhou os estados da escolha do ingrediente pelo código de barras (rodada r31, DEC-2220), sem mudar os cenários deste RF | E11 |
 | V11 | 2026-12-26 | Tela `alimentacao/Alimentos` 1b4e5ba6→c1985651 | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C05: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C06: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E11 |
 | V12 | 2026-12-31 | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` 6bfc0bef→7a46ba03; Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` 683d21d6→9f8a5b1b | — | C01: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C02: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C03: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C04: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C05: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado; C06: o contrato só passou a ser exposto como ferramenta (x-assistant), com a mesma rota, os mesmos campos e o mesmo resultado | E13 |
+| V13 | 2026-12-31 | só ali: RN `RN-ALI-ALIMENTO-021` 150df074→5b55b0e7 | C01, C02, C03, C04, C05, C06 | — | E15 |
 
 ## 5. Critérios retirados
 

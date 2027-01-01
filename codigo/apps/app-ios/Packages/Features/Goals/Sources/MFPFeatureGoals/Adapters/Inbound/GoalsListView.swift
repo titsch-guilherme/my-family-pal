@@ -7,7 +7,10 @@ func flashText(_ e: GoalsFlashEvent) -> String {
     switch e {
     case .goalCreated(let t): T.goalsCreated(t)
     case .goalUpdated: T.goalsUpdated
-    case .goalCompleted(let t), .goalArchived(let t), .goalReactivated(let t), .goalDeleted(let t): t
+    case .goalCompleted: T.goalsCompletedNotice
+    case .goalArchived: T.goalsArchivedNotice
+    case .goalReactivated: T.goalsReactivatedNotice
+    case .goalDeleted: T.goalsDeletedNotice
     case .entryRecorded(let measure, let unit, let remaining):
         remaining.map { T.progressRecorded(GFmt.plain($0, unit, measure)) } ?? T.progressRecordedNoGoal
     case .entryUpdated: T.progressRecordedNoGoal

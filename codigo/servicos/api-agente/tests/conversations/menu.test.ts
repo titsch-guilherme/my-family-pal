@@ -166,6 +166,72 @@ describe('a meal of the menu, with the real services', () => {
     expect(await refused(world, 'update_menu_meal', { ...where, ingredientAmounts: [{ memberId: 'stranger', foodId, amount: 50 }] })).toContain('not in the family');
   });
 
+  describe('with several items (RF-ALI-CARDAPIO-021)', () => {
+    const food = (world: World, name: string, body: object = {}) =>
+      world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name, state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 }, ...body }).then(({ foodId }) => foodId);
+    const pick = (itemId: string, quantity: number, more: object = { measureId: 'gram' }) => ({ itemKind: 'food', itemId, quantity, ...more });
+    const itemsAt = async (world: World) => ((await menuOf(world))?.meals.find(({ date, meal }) => date === TODAY && meal === 'dinner') as unknown as { items?: ReadonlyArray<{ servings: ReadonlyArray<{ memberId: string; quantity: number }> }> })?.items;
+
+    it('[RF-ALI-CARDAPIO-021] C06 the card says what enters, what leaves and what changes of the meal', async () => {
+      const { world, menuId, soup } = await setup();
+      const where = { menuId, date: TODAY, meal: 'dinner' };
+      const [rice, egg] = [await food(world, 'Arroz'), await food(world, 'Ovo', { measures: [{ kind: 'unit', baseAmount: 50 }] })];
+      expect((await ask(world, 'update_menu_meal', { ...where, items: [pick(rice, 150), pick(egg, 100)] }, true)).meta).toBe('Jantar · Hoje: + Arroz 150 g · + Ovo 100 g · − Peixe');
+      expect((await ask(world, 'update_menu_meal', { ...where, items: [pick(rice, 200), { itemKind: 'recipe', itemId: soup, quantity: 1 }] }, true)).meta).toBe('Jantar · Hoje: Arroz 150 g → 200 g · + Sopa 1 porção · − Ovo');
+      expect(await itemsAt(world)).toHaveLength(2);
+      const { marinaId } = world.family;
+      const amount = (itemId: string) => ({ ...where, itemAmounts: [{ memberId: marinaId, itemId, quantity: 80 }] });
+      expect((await ask(world, 'update_menu_meal', amount(rice), true)).meta).toMatch(/^Jantar · Hoje: .* · Arroz \(Marina\) .* → 80 g$/);
+      expect((await itemsAt(world))?.[0]?.servings.find(({ memberId }) => memberId === marinaId)?.quantity).toBe(80);
+      expect(await refused(world, 'update_menu_meal', amount(egg))).toContain('not in the meal');
+      expect(await refused(world, 'update_menu_meal', { ...where, items: [pick(rice, 200), { itemKind: 'recipe', itemId: soup, quantity: 1 }] })).toContain('already has these items');
+      expect(await refused(world, 'update_menu_meal', { ...where, recipeId: soup, items: [pick(rice, 200)] })).toContain('not both');
+      // The soup alone takes the rest of the plate out.
+      expect((await ask(world, 'update_menu_meal', { ...where, recipeId: soup }, true)).meta).toContain('→ Sopa');
+      expect(await itemsAt(world)).toBeUndefined();
+    });
+
+    it('[RN-ALI-CARDAPIO-026] without a measure, the card and the menu both take the default one of the food', async () => {
+      const { world, menuId } = await setup();
+      const egg = await food(world, 'Ovo', { measures: [{ kind: 'unit', baseAmount: 50 }] });
+      const dinner = { menuId, date: TODAY, meal: 'dinner' };
+      const calories = async () => ((await menuOf(world))?.meals.find(({ date, meal }) => date === TODAY && meal === 'dinner')?.recipe as unknown as { perServing: { kcal: number } }).perServing.kcal;
+      await ask(world, 'update_menu_meal', { ...dinner, items: [pick(egg, 100)] }, true);
+      expect((await ask(world, 'update_menu_meal', { ...dinner, items: [pick(egg, 2, {})] }, true)).meta).toMatch(/^Jantar · Hoje: Ovo 100 g → 2 .*\(100 g\)$/);
+      expect(await calories()).toBe(100);
+      expect(await refused(world, 'update_menu_meal', { ...dinner, items: [pick(egg, 2, {})] })).toContain('already has these items');
+      // A food that is only in a plate goes alone to another meal.
+      expect((await ask(world, 'update_menu_meal', { ...dinner, meal: 'lunch', recipeId: egg }, true)).meta).toContain('Ovo');
+      expect(await dishAt(world, TODAY, 'lunch')).toBe('Ovo');
+    });
+
+    it('[RF-ALI-CARDAPIO-021] C07 with an item that someone may not eat, a draft waits for the touch, and the card says who', async () => {
+      const { world, menuId } = await setup();
+      const [rice, peanut] = [await food(world, 'Arroz'), await food(world, 'Amendoim', { allergens: ['peanut'], notForDiets: [] })];
+      await world.onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId: world.family.liaId, diet: null, restrictions: ['allergy-peanut'] });
+      const card = await ask(world, 'update_menu_meal', { menuId, date: TODAY, meal: 'dinner', items: [pick(rice, 150), pick(peanut, 20)] }, false);
+      expect(card).toMatchObject({ details: [{}, { value: 'Jantar · Hoje: + Arroz 150 g · + Amendoim 20 g · − Peixe' }, { value: 'Amendoim: Contém amendoim: atenção à alergia a amendoim de Lia' }] });
+      expect(await dishAt(world, TODAY, 'dinner')).toBe('Peixe');
+      expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+      expect(await itemsAt(world)).toHaveLength(2);
+    });
+
+    it('[RF-ALI-CARDAPIO-021] C09 what was planned is logged item by item, all of them or only the ones that were eaten', async () => {
+      const { world, menuId } = await setup();
+      const [rice, egg] = [await food(world, 'Arroz'), await food(world, 'Ovo')];
+      await world.onScreen(PEOPLE.marina, 'nutrition', 'UpdateMenuMeal', { menuId, date: TODAY, meal: 'dinner', items: [pick(rice, 150), pick(egg, 100)] });
+      const names = async () => (await world.nutritionCommands.store.list<{ name: string }>(world.family.familyId, 'entry')).map(({ data }) => data.name).toSorted();
+      const some = await ask(world, 'log_planned_meal', { date: TODAY, meal: 'dinner', items: [{ itemId: egg, quantity: 50 }] }, true);
+      expect(some).toMatchObject({ title: 'Ovo', meta: 'Jantar · Hoje · 50 g · 50 kcal', undo: { state: 'available' } });
+      expect(await names()).toEqual(['Ovo']);
+      const all = await ask(world, 'log_planned_meal', { date: TODAY, meal: 'dinner' }, true);
+      expect(all.title).toBe('Arroz e ovo');
+      expect(all).not.toHaveProperty('undo');
+      expect(await names()).toEqual(['Arroz', 'Ovo', 'Ovo']);
+      expect(await refused(world, 'log_planned_meal', { date: TODAY, meal: 'dinner', items: [{ itemId: 'nope' }] })).toContain('not in this meal');
+    });
+  });
+
   it('is repeated in others, saying what each one had', async () => {
     const { world, menuId, soup, approve } = await setup();
     await world.onScreen(PEOPLE.marina, 'nutrition', 'UpdateMenuMeal', { menuId, date: TODAY, meal: 'dinner', recipeId: soup });

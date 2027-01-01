@@ -6634,8 +6634,10 @@
         "member"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
-      ]
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-74)."
     },
     "addFood.restrictionConfirm": {
       "en-US": "{name} is marked as containing {allergen}. The warning doesn't stop you: log it anyway?",
@@ -6654,8 +6656,10 @@
       "en-US": "The warning doesn't stop you: log it anyway?",
       "pt-BR": "O aviso não impede: registrar mesmo assim?",
       "destinos": [
+        "android:foods",
         "web:foods"
-      ]
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-71)."
     },
     "addFood.restrictionListTitle": {
       "en-US": "Check {count} items",
@@ -9394,8 +9398,10 @@
         "member"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
-      ]
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
     },
     "menu.restrictionsUnreadMany": {
       "en-US": "We couldn't read the restrictions of {members}.",
@@ -9404,8 +9410,10 @@
         "members"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
-      ]
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-68)."
     },
     "menu.draftBanner": {
       "en-US": "Draft. Adjust anything you want and approve it so the family sees it as the week's menu.",
@@ -10555,26 +10563,6 @@
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
-    "diary.restrictionsUncheckedTitle": {
-      "en-US": "We couldn't check {member}'s restrictions",
-      "pt-BR": "Não foi possível conferir as restrições de {member}",
-      "parametros": [
-        "member"
-      ],
-      "destinos": [
-        "web:foods"
-      ]
-    },
-    "diary.dishGoneConfirm": {
-      "en-US": "{dish} is no longer in the catalog. The warning doesn't stop you: log it anyway?",
-      "pt-BR": "{dish} não está mais no catálogo. O aviso não impede: registrar mesmo assim?",
-      "parametros": [
-        "dish"
-      ],
-      "destinos": [
-        "web:foods"
-      ]
-    },
     "diary.date": {
       "en-US": "Date",
       "pt-BR": "Data",
@@ -10687,6 +10675,17 @@
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
+    "addFood.macrosAbove": {
+      "en-US": "From the macros, it would be about {n} kcal. Your number counts.",
+      "pt-BR": "Pelos macros, seriam cerca de {n} kcal. Vale o que você informou.",
+      "parametros": [
+        "n"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Calorias rápidas, ao registrar e ao alterar (RN-ALI-DIARIO-023, DEC-2720)."
+    },
     "addFood.quantityInvalid": {
       "en-US": "Enter a quantity greater than 0.",
       "pt-BR": "Informe uma quantidade maior que 0.",
@@ -10704,9 +10703,36 @@
       "en-US": "Enter a smaller quantity.",
       "pt-BR": "Informe uma quantidade menor.",
       "destinos": [
+        "android:foods",
+        "android:recipes",
         "web:foods",
         "web:recipes"
-      ]
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-72)."
+    },
+    "diary.restrictionsUncheckedTitle": {
+      "en-US": "We couldn't check {member}'s restrictions",
+      "pt-BR": "Não foi possível conferir as restrições de {member}",
+      "parametros": [
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
+    },
+    "diary.dishGoneConfirm": {
+      "en-US": "{dish} is no longer in the catalog. The warning doesn't stop you: log it anyway?",
+      "pt-BR": "{dish} não está mais no catálogo. O aviso não impede: registrar mesmo assim?",
+      "parametros": [
+        "dish"
+      ],
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Rodada r37 do módulo 02, aprovada em 2026-12-31 (ALI-P-70)."
     },
     "nutrition.unmarkFavorite": {
       "en-US": "Remove from favorites",
@@ -22212,7 +22238,9 @@
         "workout"
       ],
       "destinos": [
-        "web:workouts"
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.changeSupersetUndone": {
@@ -22222,14 +22250,18 @@
         "exercises"
       ],
       "destinos": [
-        "web:workouts"
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.changeOrder": {
       "en-US": "New exercise order",
       "pt-BR": "Nova ordem dos exercícios",
       "destinos": [
-        "web:workouts"
+        "android:workouts",
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.useTodayWeights": {
@@ -23135,28 +23167,36 @@
       "en-US": "Goal completed.",
       "pt-BR": "Objetivo concluído.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.archivedNotice": {
       "en-US": "Goal archived.",
       "pt-BR": "Objetivo arquivado.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.reactivatedNotice": {
       "en-US": "Goal reactivated.",
       "pt-BR": "Objetivo reativado.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.deletedNotice": {
       "en-US": "Goal deleted.",
       "pt-BR": "Objetivo excluído.",
       "destinos": [
-        "web:goals"
+        "android:goals",
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.editTitle": {
