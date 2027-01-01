@@ -57,7 +57,8 @@ describe('projector (SQS -> read table)', () => {
     ]);
     // A removal that arrives before the member keeps the late join from bringing them back.
     await family('MemberRemoved', { memberId: 'bia', kind: 'adult' }, '2026-12-09T10:00:00.000Z');
-    expect(await family('MemberJoined', { memberId: 'bia', kind: 'adult' }, '2026-12-08T10:00:00.000Z')).toBe('ignored');
+    await family('MemberJoined', { memberId: 'bia', kind: 'adult', userId: 'U-BIA' }, '2026-12-08T10:00:00.000Z');
+    expect((await members())?.[2]).toMatchObject({ memberId: 'bia', status: 'removed', userId: null, removedOn: '2026-12-09' });
     await family('FamilyDeleted', {}, '2026-12-10T10:00:00.000Z');
     expect(await t.read.getDirectory('F2')).toBeUndefined();
   });

@@ -102,8 +102,8 @@ describe('projector: family directory from the identity events (DEC-070 item 5)'
   it('an old event delivered late does not undo a newer one, and a removal before the join keeps the member out', async () => {
     const { views, project } = setup();
     await project(event('mfp.family.MemberRemoved.v1', { memberId: 'M3', kind: 'adult' }, '2026-12-05T10:00:00.000Z', 'E1'));
-    expect(await project(event('mfp.family.MemberJoined.v1', { memberId: 'M3', kind: 'adult', userId: 'U3' }, '2026-12-01T10:00:00.000Z', 'E0'))).toBe('ignored');
-    expect((await views.getDirectory(FAMILY))?.directory.members).toEqual([expect.objectContaining({ memberId: 'M3', status: 'removed' })]);
+    await project(event('mfp.family.MemberJoined.v1', { memberId: 'M3', kind: 'adult', userId: 'U3' }, '2026-12-01T10:00:00.000Z', 'E0'));
+    expect((await views.getDirectory(FAMILY))?.directory.members).toEqual([expect.objectContaining({ memberId: 'M3', userId: null, status: 'removed' })]);
     await project(event('mfp.family.FamilyDeleted.v1', {}, '2026-12-06T10:00:00.000Z', 'E9'));
     expect(await views.getDirectory(FAMILY)).toBeUndefined();
   });
