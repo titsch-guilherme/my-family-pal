@@ -204,6 +204,11 @@ private struct AddFoodContent: View {
             }
     }
 
+    private func meta(_ c: Chosen) -> String {
+        let weight = c.unitBase.map { FoodUnits.baseAmountText($0 * c.quantity, Fmt.unit(c.liquid)) }
+        return [DiaryFmt.quantityText(c.quantity, c.measureName), weight, "\(DiaryFmt.kcal(c.values.kcal)) kcal"].compactMap { $0 }.joined(separator: " · ")
+    }
+
     private func foodRow(_ f: FoodSummary) -> some View {
         let c = s.current(.of(f))
         var badges: [(MfpFoodBadgeKind, String)] = f.verified ? [(.verified, T.foodsVerified)] : []
@@ -247,7 +252,7 @@ private struct AddFoodContent: View {
                             ForEach(family) { f in foodRow(f) }
                         }
                         if !base.isEmpty {
-                            GroupHeading(T.foodsBaseCatalog).padding(.top, family.isEmpty && r.recipes.isEmpty ? 0 : MfpSpace.s2).padding(.bottom, MfpSpace.s1)
+                            GroupHeading(T.foodsBaseCatalog).padding(.top, family.isEmpty && r.recipes.isEmpty ? 0 : MfpSpace.s1).padding(.bottom, MfpSpace.s1)
                             ForEach(base) { f in foodRow(f) }
                         }
                     }
@@ -261,8 +266,8 @@ private struct AddFoodContent: View {
                     if let item = copies.first(where: { !$0.nutrients.isEmpty }) ?? copies.first {
                         QuickRow(model: model, s: s, item: item, onDetail: onDetail)
                     } else {
-                        MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
-                                    macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
+                        MfpFoodItem(c.name, meta: meta(c), macros: macrosOf(c.values),
+                                    badges: (c.verified ? [(.verified, T.foodsVerified)] : []) + (s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : []), selected: true,
                                     action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
                     }
                 }

@@ -395,7 +395,7 @@ private struct MealBlock: View {
         // The situation shows once the meal has records (prototype Diario: the dinner still ahead has the range only).
         let status = entries.isEmpty ? nil : summary?.status.map { MfpMealStatus(statusText($0), within: $0 == .within) }
         let items: [MfpMealLogItem] = day.future
-            ? planned.map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion, $0.serving)) }
+            ? planned.flatMap(\.lines).map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion, $0.serving)) }
             : entries.map { e in
                 let meta = DiaryFmt.dayMeta(day, e)
                 return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta,
@@ -418,7 +418,7 @@ private struct MealBlock: View {
 
     private func plannedText(_ p: PlannedMeal) -> AttributedString {
         var text = AttributedString("\(T.diaryOnTheMenu): ")
-        var name = AttributedString(p.recipeName)
+        var name = AttributedString(DiaryFmt.plannedName(p))
         name.font = MfpFont.sans(14, .subheadline, .bold)
         text += name
         text += AttributedString(" · \(DiaryFmt.plannedPortion(p.portion, p.serving)) · \(DiaryFmt.kcal(p.kcal)) kcal")

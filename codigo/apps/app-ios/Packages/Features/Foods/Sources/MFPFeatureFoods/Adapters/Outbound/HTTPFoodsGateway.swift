@@ -192,17 +192,31 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?,
                                ingredientAmounts: [IngredientAmount]) async throws -> LogResult {
-        let swap: PlannedReplacementDTO? = switch replacement {
-        case .food(let foodId, let measureId, let quantity): PlannedReplacementDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity)
-        case .recipe(let recipeId, let servings): PlannedReplacementDTO(kind: "recipe", recipeId: recipeId, quantity: servings)
-        case nil: nil
-        }
+        let swap = replacement.map(Self.replacement)
         let r = try await command(NutritionContracts.logPlannedMeal,
                                   LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
                                                      servings: swap == nil ? servings : nil, replacement: swap,
                                                      ingredientAmounts: Self.dto(ingredientAmounts), locale: locale),
                                   as: EntryIdsResult.self)
         return LogResult(entryIds: r.entryIds ?? [])
+    }
+
+    public func logPlannedItems(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [PlannedItemLog]) async throws -> LogResult {
+        let sent = items.map { i in
+            PlannedItemLogDTO(itemId: i.itemId, quantity: i.replacement == nil ? i.quantity : nil, replacement: i.replacement.map(Self.replacement),
+                              ingredientAmounts: Self.dto(i.ingredientAmounts))
+        }
+        let r = try await command(NutritionContracts.logPlannedMeal,
+                                  LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue, items: sent, locale: locale),
+                                  as: EntryIdsResult.self)
+        return LogResult(entryIds: r.entryIds ?? [])
+    }
+
+    private static func replacement(_ r: PlannedReplacement) -> PlannedReplacementDTO {
+        switch r {
+        case .food(let foodId, let measureId, let quantity): PlannedReplacementDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity)
+        case .recipe(let recipeId, let servings): PlannedReplacementDTO(kind: "recipe", recipeId: recipeId, quantity: servings)
+        }
     }
 
     public func copyMeal(familyId: String, memberId: String, fromDate: DiaryDay, fromMeal: Meal, toDate: DiaryDay, toMeal: Meal) async throws -> LogResult {
@@ -382,8 +396,13 @@ public actor HTTPFoodsGateway: FoodsGateway {
             plannedMeals: (d.plannedMeals ?? []).compactMap { p in
                 Meal(rawValue: p.meal).map { PlannedMeal(meal: $0, recipeId: p.recipeId, recipeName: p.recipeName, portion: p.portion, kcal: p.kcal,
                                                                 serving: p.itemKind == "food" ? p.serving.map { FoodServing($0.quantity, $0.measureName) } : nil,
-                                                                ingredients: p.ingredients?.map(ingredient)) }
+                                                                ingredients: p.ingredients?.map(ingredient), items: p.items?.map(plannedItem)) }
             })
+    }
+
+    private static func plannedItem(_ i: PlannedItemDTO) -> PlannedItem {
+        PlannedItem(itemId: i.itemId, name: i.name, quantity: i.quantity, kcal: i.kcal,
+                    serving: i.itemKind == "food" ? i.serving.map { FoodServing($0.quantity, $0.measureName) } : nil, ingredients: i.ingredients?.map(ingredient))
     }
 
     static func quick(_ d: QuickItemDTO) -> QuickItem {

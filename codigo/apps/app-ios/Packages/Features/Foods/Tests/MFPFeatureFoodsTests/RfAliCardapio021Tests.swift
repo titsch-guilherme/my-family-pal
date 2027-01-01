@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 @testable import MFPDesignSystem
 import Testing
 import ViewInspector
@@ -53,6 +54,7 @@ import ViewInspector
         // What belongs to the diary only is not here.
         #expect(!has(screen, "Calorias rápidas") && !has(screen, "Refeição") && has(screen, "Código de barras") && has(screen, "Cadastrar"))
         try await choose(m, "Pão italiano", "Banana")
+        m.setTab(.chosen)
         #expect(DiaryFmt.addChosen(2) == "Adicionar 2 itens" && DiaryFmt.addChosen(1) == "Adicionar 1 item")
         #expect(DiaryFmt.startingSummary(4, kcal: 406.5) == "Escolhidos: 4 itens · 407 kcal. O app calcula a quantidade de cada pessoa a partir destas.")
         await add(m)
@@ -254,5 +256,73 @@ import ViewInspector
         #expect(m.warning?.unread == "Não foi possível ler as restrições de todos." && picked.items == nil)
         await m.logWarned()
         #expect(picked.items?.map(\.itemId) == ["receita-salada-de-grao-de-bico"])
+    }
+
+    // MARK: C09, in the diary
+
+    private func plate() async -> (FoodsWorld, DiaryModel) {
+        let w = FoodsWorld { s in
+            s.entries.removeAll { $0.memberId == "guilherme" && $0.date == today && $0.entry.meal != .breakfast }
+            s.planned["guilherme"]?[today]?.insert(FakeFoodsData.plannedPlate, at: 0)
+        }
+        return (w, await w.diary())
+    }
+
+    private func sheet(_ m: DiaryModel) throws -> PlannedLog {
+        let day = try #require(m.day)
+        let plan = try #require(DiaryFmt.offered(day, m.d, .lunch))
+        return PlannedLog(diary: m, meal: .lunch, plans: [plan])
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C09 Registrar o planejado com vários itens - desmarca a salada e registra os outros, cada um com a quantidade dele")
+    func c09() async throws {
+        let (w, m) = await plate()
+        let log = try sheet(m)
+        #expect(DiaryFmt.plannedName(FakeFoodsData.plannedPlate) == "Arroz integral cozido, feijão preto cozido e mais 2")
+        #expect(log.lines.map(\.name) == ["Arroz integral cozido", "Feijão preto cozido", "Ovo cozido", "Salada de folhas"])
+        #expect(log.lines.map(\.quantity) == ["265", "1,75", "1,75", "105"])
+        #expect(log.lines.map { log.measureOptions($0)[0].name } == ["gramas", "concha", "unidade", "gramas"])
+        log.lines[3].checked = false
+        #expect(await log.askToLogAll())
+        #expect(await w.gateway.plannedItemLogs == [["alimento-arroz-integral-cozido", "alimento-feijao-preto-cozido", "alimento-ovo-cozido"].map { PlannedItemLog(itemId: $0) }])
+        let logged = m.d.entries(of: .lunch)
+        #expect(logged.map(\.name) == ["Arroz integral cozido", "Feijão preto cozido", "Ovo cozido"])
+        #expect(logged.map(\.quantity) == [265, 1.75, 1.75] && logged.allSatisfy(\.fromMenu))
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C09 a quantidade mudada e o item trocado vão no mesmo registro")
+    func c09Changed() async throws {
+        let (w, m) = await plate()
+        let log = try sheet(m)
+        log.lines[0].quantity = "200"
+        log.openSwap(2)
+        await log.search("banana")
+        await log.pickFood(2, try #require(log.foods.first { $0.name == "Banana" }))
+        #expect(await log.askToLogAll())
+        let sent = try #require(await w.gateway.plannedItemLogs.first)
+        #expect(await w.gateway.plannedItemLogs.count == 1 && sent.map(\.quantity) == [200, nil, nil, nil])
+        guard case .food("alimento-banana", _, let quantity)? = sent[2].replacement else { Issue.record("no swap"); return }
+        #expect(quantity > 0)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C09 quantidade que não dá para ler não registra nada")
+    func c09Invalid() async throws {
+        let (w, m) = await plate()
+        let log = try sheet(m)
+        log.lines[1].quantity = "0"
+        #expect(await !log.askToLogAll())
+        #expect(log.error(log.lines[1]) != nil && log.error(log.lines[0]) == nil)
+        #expect(await w.gateway.plannedItemLogs.isEmpty)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C09 em onças, a quantidade que ninguém mudou vai como está no cardápio")
+    func c09Imperial() async throws {
+        let (w, m) = await plate()
+        try await UnitsInUse.$override.withValue(.imperial) {
+            let log = try sheet(m)
+            #expect(log.lines[0].quantity != "265")
+            #expect(await log.askToLogAll())
+            #expect(await w.gateway.plannedItemLogs.first?.allSatisfy { $0.quantity == nil } == true)
+        }
     }
 }

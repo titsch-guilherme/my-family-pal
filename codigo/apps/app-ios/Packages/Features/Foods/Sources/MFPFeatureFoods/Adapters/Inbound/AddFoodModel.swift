@@ -22,6 +22,11 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     public var servings: Int?
     /// What the member changed in the ingredients; `unitValues` already has it (RF-ALI-DIARIO-019).
     public var ingredientAmounts: [IngredientAmount] = []
+    /// Of a food of the search: what one unit of the measure weighs, in g or mL (nil in the plain ones), and "Verificado", as in
+    /// its row there.
+    public var unitBase: Double?
+    public var liquid = false
+    public var verified = false
 
     public var id: String { "\(kind.rawValue)#\(itemId)" }
     public var values: Macros { unitValues * quantity }
@@ -56,12 +61,13 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     public static func of(_ item: FoodSummary) -> Chosen {
         if let measure = item.defaultMeasure {
             let q = item.defaultQuantity ?? 1
-            return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, q), quantity: q, measureName: measure)
+            return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, q), quantity: q, measureName: measure, unitBase: item.baseAmount / q,
+                          liquid: item.liquid, verified: item.verified)
         }
         // No measure: grams (or milliliters) of the base amount.
         let universal = item.liquid ? "milliliter" : "gram"
         return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, item.baseAmount), quantity: item.baseAmount,
-                      measureId: universal, measureName: universal)
+                      measureId: universal, measureName: universal, verified: item.verified)
     }
 }
 

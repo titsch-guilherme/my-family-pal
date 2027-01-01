@@ -40133,6 +40133,7 @@
       "destinos": [
         "web:foods",
         "web:menu",
+        "ios:foods",
         "ios:menu"
       ]
     },

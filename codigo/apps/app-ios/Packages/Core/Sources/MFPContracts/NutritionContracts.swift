@@ -283,6 +283,13 @@ public struct FoodServingDTO: Codable, Equatable, Sendable {
 public struct PlannedMealDTO: Codable, Equatable, Sendable {
     public let meal: String, recipeId: String, recipeName: String, portion: Double, kcal: Double, itemKind: String?, serving: FoodServingDTO?
     public let ingredients: [DishIngredientDTO]?
+    /// The foods and recipes of a meal with several (RF-ALI-CARDAPIO-021), each one in its measure.
+    public let items: [PlannedItemDTO]?
+}
+
+public struct PlannedItemDTO: Codable, Equatable, Sendable {
+    public let itemId: String, name: String, itemKind: String?, quantity: Double, kcal: Double, serving: FoodServingDTO?
+    public let ingredients: [DishIngredientDTO]?
 }
 
 public struct FoodDiaryDTO: Codable, Equatable, Sendable {
@@ -363,13 +370,24 @@ public struct LogPlannedMealBody: Codable, Equatable, Sendable {
     public let replacement: PlannedReplacementDTO?
     /// Of the planned dish, or of what came in its place.
     public let ingredientAmounts: [EatenAmountDTO]?
+    /// Of a meal with several items, the ones the person ate (RF-ALI-CARDAPIO-021); absent, all of them as planned.
+    public let items: [PlannedItemLogDTO]?
     /// The app's language: the diary keeps the name of a base-catalog food in it (DEC-347). Absent, it is in English.
     public let locale: String?
     public init(familyId: String, memberId: String, date: String, meal: String, servings: Double? = nil, replacement: PlannedReplacementDTO? = nil,
-                ingredientAmounts: [EatenAmountDTO]? = nil, locale: String? = nil) {
-        self.ingredientAmounts = ingredientAmounts
+                ingredientAmounts: [EatenAmountDTO]? = nil, items: [PlannedItemLogDTO]? = nil, locale: String? = nil) {
+        self.ingredientAmounts = ingredientAmounts; self.items = items
         self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal; self.servings = servings; self.replacement = replacement
         self.locale = locale
+    }
+}
+
+public struct PlannedItemLogDTO: Codable, Equatable, Sendable {
+    public let itemId: String
+    /// In the measure of the item; absent keeps the member's. Not with `replacement`.
+    public let quantity: Double?, replacement: PlannedReplacementDTO?, ingredientAmounts: [EatenAmountDTO]?
+    public init(itemId: String, quantity: Double? = nil, replacement: PlannedReplacementDTO? = nil, ingredientAmounts: [EatenAmountDTO]? = nil) {
+        self.itemId = itemId; self.quantity = quantity; self.replacement = replacement; self.ingredientAmounts = ingredientAmounts
     }
 }
 

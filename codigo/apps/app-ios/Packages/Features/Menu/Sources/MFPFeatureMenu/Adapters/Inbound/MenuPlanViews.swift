@@ -213,7 +213,7 @@ struct MenuPlanView: View {
             MfpIconButton(T.menuRemoveItemNamed(MFmt.nameInText(name)), glyph: MfpGlyph.close) { Task { await model.remove(item.itemId, meal) } }
                 .padding(.top, -6).padding(.trailing, -10)
         }
-        .padding(.top, MfpSpace.s2 + 1).padding(.bottom, MfpSpace.s2)
+        .padding(.vertical, MfpSpace.s2)
         .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
     }
 

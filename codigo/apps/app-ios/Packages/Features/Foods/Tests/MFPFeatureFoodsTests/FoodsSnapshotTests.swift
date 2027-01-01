@@ -485,8 +485,9 @@ import UIKit
     @Test("[RF-ALI-CARDAPIO-021] C01 adicionar-alimento-cardapio-escolhidos")
     func cardapioEscolhidos() async throws {
         let m = await paraOCardapio()
-        for n in ["Arroz integral cozido", "Ovo cozido", "Salada de folhas"] { m.toggle(try quick(m, n)) }
+        m.toggle(try quick(m, "Arroz integral cozido"))
         try await escolher(m, "Feijão preto cozido")
+        for n in ["Ovo cozido", "Salada de folhas"] { m.toggle(try quick(m, n)) }
         m.setTab(.chosen)
         try await adicionar("adicionar-alimento-cardapio-escolhidos", m)
     }

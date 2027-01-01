@@ -473,4 +473,5 @@ enum T {
     static func addFoodUseListConfirm(_ total: String, _ meal: String) -> String { pick("O aviso não impede: usar os \(total) itens no \(meal) mesmo assim?", "The warning doesn't stop you: use the \(total) items for \(meal) anyway?") }
     static func addFoodUseConfirm(_ meal: String) -> String { pick("O aviso não impede: usar no \(meal) mesmo assim?", "The warning doesn't stop you: use it for \(meal) anyway?") }
     static var menuMealFull: String { pick("Uma refeição tem no máximo 10 itens.", "A meal can have up to 10 items.") }
+    static func menuPlateMore(_ first: String, _ second: String, _ count: String) -> String { pick("\(first), \(second) e mais \(count)", "\(first), \(second) and \(count) more") }
 }

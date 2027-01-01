@@ -161,6 +161,16 @@ enum DiaryFmt {
         quantityText(FoodRules.round2(portion * (serving?.quantity ?? 1)), serving?.measureName ?? "serving")
     }
 
+    /// The dish of a planned meal; of one with several items, up to three names, or two and how many are left (RN-ALI-CARDAPIO-026 d).
+    static func plannedName(_ p: PlannedMeal) -> String {
+        guard let items = p.items else { return p.recipeName }
+        let names = items.enumerated().map { i, item in
+            // Inside a sentence; an acronym stays as it is.
+            i == 0 || !Fmt.pt || item.name.prefix(2).filter(\.isUppercase).count == 2 ? item.name : Fmt.lower(String(item.name.prefix(1))) + item.name.dropFirst()
+        }
+        return names.count > 3 ? T.menuPlateMore(names[0], names[1], String(names.count - 2)) : Fmt.joinNames(names)
+    }
+
     /// The measure of a planned item: "porção", "xícara" or "porção (150 g)".
     static func plannedUnit(_ serving: FoodServing?) -> String {
         guard let serving else { return T.nutritionServing }

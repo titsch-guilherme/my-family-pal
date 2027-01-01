@@ -156,6 +156,15 @@ public enum FakeFoodsData {
         return PlannedMeal(meal: .lunch, recipeId: recipe, recipeName: "Frango ao curry com arroz", portion: 1, kcal: 743.1,
                            ingredients: FakeDishes.planned(recipe, portion: 1, adjusted: [IngredientAmount(foodId: "alimento-arroz-branco-cru", amount: 80)]))
     }
+    /// Lunch with four foods of the search of the menu (`PLANNED_PLATE` of the web fake, RF-ALI-CARDAPIO-021).
+    public static var plannedPlate: PlannedMeal {
+        PlannedMeal(meal: .lunch, recipeId: "alimento-arroz-integral-cozido", recipeName: "Arroz integral cozido", portion: 1.75, kcal: 714.5, serving: FoodServing(150, "gram"), items: [
+            PlannedItem(itemId: "alimento-arroz-integral-cozido", name: "Arroz integral cozido", quantity: 265, kcal: 326, serving: FoodServing(150, "gram")),
+            PlannedItem(itemId: "alimento-feijao-preto-cozido", name: "Feijão preto cozido", quantity: 1.75, kcal: 231, serving: FoodServing(1, "concha")),
+            PlannedItem(itemId: "alimento-ovo-cozido", name: "Ovo cozido", quantity: 1.75, kcal: 136.5, serving: FoodServing(1, "unit")),
+            PlannedItem(itemId: "alimento-salada-de-folhas", name: "Salada de folhas", quantity: 105, kcal: 21, serving: FoodServing(60, "gram")),
+        ])
+    }
     public static var plannedTomorrow: [PlannedMeal] { web.plannedTomorrow }
     public static var favorites: [String: [QuickItem]] { web.favorites.mapValues { $0.map(\.item) } }
     public static var targets: [String: FakeTargets] { web.targets.mapValues(\.fake) }
