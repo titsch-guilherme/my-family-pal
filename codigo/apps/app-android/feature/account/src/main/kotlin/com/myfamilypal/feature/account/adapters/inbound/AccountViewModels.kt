@@ -24,6 +24,7 @@ import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.application.CodeFor
 import com.myfamilypal.feature.account.application.PasswordFlow
 import com.myfamilypal.feature.account.domain.AccountContext
+import com.myfamilypal.feature.account.domain.AccountReading
 import com.myfamilypal.feature.account.domain.AccountRules
 import com.myfamilypal.feature.account.domain.LegalVersions
 import com.myfamilypal.feature.account.domain.NoPasswordGateway
@@ -276,7 +277,7 @@ class TermsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            when (val r = useCases.gateway.getMyContext()) {
+            when (val r = useCases.gateway.readAccount()) {
                 is MfpResult.Success -> show(r.value)
                 // Without the account there is no telling which of the two texts is true: the start says that it could not
                 // be read and offers to try again.
@@ -288,12 +289,12 @@ class TermsViewModel @Inject constructor(
     /** The version on the screen, and so the only one [accept] sends (DIV-2842). */
     private var shown: String? = null
 
-    private fun show(account: AccountContext?) {
-        val version = AccountRules.termsInForce(account)
+    private fun show(reading: AccountReading) {
+        val version = AccountRules.termsInForce(reading)
         shown = version
         _versions.value = AccountRules.legalVersions(version)
         // Once seen, "Os termos mudaram" stays: this is read again only after the service refused the version.
-        if (_newVersion.value != true) _newVersion.value = account?.let(AccountRules::needsNewAcceptance) ?: false
+        if (_newVersion.value != true) _newVersion.value = reading.account?.let(AccountRules::needsNewAcceptance) ?: false
     }
 
     fun accept() {
@@ -305,7 +306,7 @@ class TermsViewModel @Inject constructor(
             NewAccount.userId = session.session.value?.userId
             val r = useCases.acceptTerms(shown)
             if (r is MfpResult.Failure && (r.error as? MfpError.Validation)?.code == TERMS_OUTDATED) {
-                (useCases.gateway.getMyContext() as? MfpResult.Success)?.let {
+                (useCases.gateway.readAccount() as? MfpResult.Success)?.let {
                     val before = shown
                     show(it.value)
                     _newerVersion.value = shown != before
