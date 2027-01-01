@@ -334,14 +334,14 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   });
 
   it.each([
-    ['svc-alimentacao', ['FAMILY#*']],
-    ['svc-saude', ['FAMILY#*']],
-    ['svc-tarefas-e-calendario', ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS']],
-    ['svc-notificacoes', ['FAMILY#*']],
-  ])('[RNF-PRIV-006] %s: a deleted family is erased 15 minutes later, by a rule of its own, and only what belongs to families', (service, partitions) => {
+    ['svc-alimentacao', ['FAMILY#*'], ['MemberLeft', 'MemberRemoved']],
+    ['svc-saude', ['FAMILY#*'], ['MemberLeft', 'MemberRemoved']],
+    ['svc-tarefas-e-calendario', ['FAMILY#*', 'EXTCAL#*', 'SYNC', 'REMINDERS'], []],
+    ['svc-notificacoes', ['FAMILY#*'], []],
+  ])('[RNF-PRIV-006] %s: a deleted family is erased 15 minutes later, by a rule of its own, and only what belongs to families', (service, partitions, ofMembers) => {
     const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
     const [[, rule]] = ofType(stack, 'AWS::Events::Rule').filter(([id]) => id.startsWith('DataErasure')) as [[string, Resource]];
-    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.FamilyDeleted.' }] });
+    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': ['FamilyDeleted', ...ofMembers].map((name) => ({ prefix: `mfp.family.${name}.` })) });
     const [[, queue]] = ofType(stack, 'AWS::SQS::Queue').filter(([id]) => id.startsWith('DataErasureQueue')) as [[string, Resource]];
     expect(queue.Properties).toMatchObject({ DelaySeconds: 900, VisibilityTimeout: 720, RedrivePolicy: { maxReceiveCount: 5 } });
     const reach = statements(stack).filter((s) => s.id.startsWith('DataErasureServiceRole') && actions(s).some((action) => action.startsWith('dynamodb:')));
