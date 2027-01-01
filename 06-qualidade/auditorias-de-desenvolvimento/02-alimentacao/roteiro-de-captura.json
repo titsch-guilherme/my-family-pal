@@ -8570,7 +8570,7 @@
   {
    "id": "adicionar-alimento-cardapio-nao-lida",
    "tela": "AdicionarAlimento",
-   "estado": "cardapioAviso",
+   "estado": "cardapioNaoLida",
    "rfs": [
     "RF-ALI-RESTRICAO-004",
     "RF-ALI-CARDAPIO-021"
@@ -8590,14 +8590,14 @@
      {
       "preencher": {
        "campo": "Buscar alimento ou receita",
-       "valor": "grão"
+       "valor": "feijão"
       }
      },
      {
       "pausa": 700
      },
      {
-      "clicar": "Escolher Salada de grão-de-bico"
+      "clicar": "Escolher Feijão branco cozido"
      },
      {
       "pausa": 300
@@ -8616,9 +8616,8 @@
      "large"
     ]
    },
-   "como_chegar": "Busca do cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
+   "como_chegar": "AdicionarAlimento, estado `cardapioNaoLida` do protótipo: buscar \"feijão\" no cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local), escolher um item e tocar em \"Adicionar 1 item\"",
    "so_evidencia": [
-    "web",
     "and",
     "ios"
    ]
@@ -8626,7 +8625,7 @@
   {
    "id": "adicionar-alimento-cardapio-sem-lista",
    "tela": "AdicionarAlimento",
-   "estado": "cardapioAviso",
+   "estado": "cardapioSemLista",
    "rfs": [
     "RF-ALI-RESTRICAO-004",
     "RF-ALI-CARDAPIO-021"
@@ -8646,14 +8645,14 @@
      {
       "preencher": {
        "campo": "Buscar alimento ou receita",
-       "valor": "grão"
+       "valor": "feijão"
       }
      },
      {
       "pausa": 700
      },
      {
-      "clicar": "Escolher Salada de grão-de-bico"
+      "clicar": "Escolher Feijão branco cozido"
      },
      {
       "pausa": 300
@@ -8672,9 +8671,8 @@
      "large"
     ]
    },
-   "como_chegar": "Busca do cardápio sem a lista de membros (persona `sem-lista` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
+   "como_chegar": "AdicionarAlimento, estado `cardapioSemLista` do protótipo: buscar \"feijão\" no cardápio sem a lista de membros (persona `sem-lista` no web local), escolher um item e tocar em \"Adicionar 1 item\"",
    "so_evidencia": [
-    "web",
     "and",
     "ios"
    ]

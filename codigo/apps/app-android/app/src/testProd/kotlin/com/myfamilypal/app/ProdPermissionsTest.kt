@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.Application
 import android.content.pm.PackageManager
 import androidx.test.core.app.ApplicationProvider
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,10 +14,10 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36], application = Application::class)
 class ProdPermissionsTest {
     @Test
-    fun `prod não pede o microfone enquanto esconde o Assistente (DEC-2671)`() {
+    fun `prod declara o microfone, que o ditado do Assistente pede ao ser tocado (DEC-2790)`() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val asked = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty().toList()
         assertTrue("$asked", Manifest.permission.INTERNET in asked)
-        assertFalse("$asked", Manifest.permission.RECORD_AUDIO in asked)
+        assertTrue("$asked", Manifest.permission.RECORD_AUDIO in asked)
     }
 }

@@ -456,7 +456,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     pulsed.current = null;
     setFocusSet(null);
     clearDrafts(e, s);
-    void run((x) => uc.logged(x, e, s, values, at), (x) => uc.saveSet(x, e, s));
+    void run((x) => uc.logged(x, e, s, values, at), (x, base) => uc.saveSet(x, e, s, base));
     // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
     if (!latest.current.exercises.every(isFinished)) return;
     if (behindSheet) summaryDue.current = true;
@@ -497,7 +497,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     if (!values || refusesTime(e, values)) return;
     setEditing(null);
     clearDrafts(e, s);
-    void run((x) => uc.corrected(x, e, s, values), (x) => uc.saveSet(x, e, s));
+    void run((x) => uc.corrected(x, e, s, values), (x, base) => uc.saveSet(x, e, s, base));
   };
   /**
    * The keyboard was closed on the set (RF-SAU-EXECUCAO-002 C08, C09): with what was typed and every field filled, the

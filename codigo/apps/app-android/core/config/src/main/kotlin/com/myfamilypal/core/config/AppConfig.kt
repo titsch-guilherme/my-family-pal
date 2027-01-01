@@ -22,7 +22,7 @@ data class AppConfig(
     val buildNumber: String = "",
     /**
      * Origin of the assistant service (`/agent/...`), without trailing slash. The same as [baseUrl] behind the edge; `dev`
-     * has no edge yet, so there the service answers at an origin of its own, the `agentBaseUrl` of the web-app.
+     * and `prod` have no edge yet, so there the service answers at an origin of its own, the `agentBaseUrl` of the web-app.
      */
     val agentBaseUrl: String = baseUrl,
 ) {

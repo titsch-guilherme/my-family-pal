@@ -1,5 +1,5 @@
 // The HTTP adapter of the guided session over the health contract answers (x-result, commit 73dea14f): the draft
-// revision comes from StartWorkoutSession and LogWorkoutSet, and FinishWorkoutSession names the next workout by
+// revision comes from StartWorkoutSession, and FinishWorkoutSession names the next workout by
 // `nextWorkoutId` (resolved to the plan position and name for the snackbar).
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
 import GetExerciseHistory from '@mfp/contracts/health/queries/GetExerciseHistory.v1.json' with { type: 'json' };
@@ -88,10 +88,10 @@ describe('HTTP session gateway (x-result answers)', () => {
     expect(calls.map((c) => c.path.split('/').pop()).filter((name) => !(name! in context))).toEqual(['GetActiveWorkoutSession']);
   });
 
-  it('follows the revision LogWorkoutSet answers', async () => {
-    const { http } = fakeHttp({ ...context, LogWorkoutSet: { status: 'completed', aggregateId: 's-1', result: { revision: 7, restSeconds: 90 } } });
+  it('a set logged goes with the whole session and its revision, never by position alone (DEC-2800)', async () => {
+    const { http } = fakeHttp({ ...context, UpdateWorkoutSessionDraft: { status: 'completed', aggregateId: 's-1' } });
     const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
-    expect((await gateway.logSet(session, 0, 0)).revision).toBe(7);
+    expect((await gateway.logSet(session, 0, 0)).revision).toBe(session.revision + 1);
   });
 
   it('resolves nextWorkoutId to the plan position and name', async () => {
@@ -169,7 +169,6 @@ describe('HTTP session gateway follows the health contract', () => {
     ...context,
     StartWorkoutSession: { status: 'completed', aggregateId: 's-1', result: { sessionId: 's-1', revision: 1, exercises: [] } },
     GetActiveWorkoutSession: { session: wire },
-    LogWorkoutSet: { status: 'completed', aggregateId: 's-1', result: { revision: 4, restSeconds: 90 } },
     UpdateWorkoutSessionDraft: { status: 'completed', aggregateId: 's-1' },
     FinishWorkoutSession: { status: 'completed', aggregateId: 's-1', result: { durationMinutes: 58, setCount: 1, volumeKg: 168, musclesPrimary: [], musclesSecondary: [], records: [], nextWorkoutId: null, createdWorkoutId: null } },
     DiscardWorkoutSession: { status: 'completed', aggregateId: 's-1' },
@@ -192,7 +191,7 @@ describe('HTTP session gateway follows the health contract', () => {
     await gateway.finishSession({ ...logged, workoutId: null }, { finishedAt: '2026-12-08T13:40:00Z', updateWorkout: false, useTodayLoadsAsTargets: false, recordedBy: 'm-1', saveAsNewWorkoutName: 'Treino livre 8/12' });
     await gateway.discardSession(logged);
     const checked = expectCommandsFollowContract(calls);
-    expect(new Set(checked)).toEqual(new Set(['StartWorkoutSession', 'LogWorkoutSet', 'UpdateWorkoutSessionDraft', 'FinishWorkoutSession', 'DiscardWorkoutSession']));
+    expect(new Set(checked)).toEqual(new Set(['StartWorkoutSession', 'UpdateWorkoutSessionDraft', 'FinishWorkoutSession', 'DiscardWorkoutSession']));
   });
 
   it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-120, B4)', async () => {

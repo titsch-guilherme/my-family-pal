@@ -21,6 +21,8 @@ object prodAuth {
 android {
     // Robolectric needs the resources (pt strings, themes) to render screens on the JVM.
     testOptions.unitTests.isIncludeAndroidResources = true
+    // One copy of Android per version tested stays in memory (11, 12, 13, 15 and 16): they do not fit in Gradle's 512 MB.
+    testOptions.unitTests.all { it.maxHeapSize = "1g" }
     defaultConfig {
         applicationId = "com.myfamilypal.app"
         // A CI passa -Pmfp.versionCode (número da execução) para cada build distribuído ser maior que o anterior.
@@ -103,7 +105,10 @@ android {
             dimension = "backend"
             buildConfigField("String", "ENVIRONMENT", "\"prod\"")
             buildConfigField("String", "API_BASE_URL", "\"https://my-family-pal.com\"")
-            buildConfigField("String", "AGENT_BASE_URL", "\"https://my-family-pal.com\"")
+            // Como em dev, o assistente (`/agent`) responde na origem da própria API enquanto não há CloudFront: o
+            // endereço público é o `agentBaseUrl` de https://my-family-pal.com/app/config.json, que muda se a API for
+            // recriada.
+            buildConfigField("String", "AGENT_BASE_URL", "\"https://20if86gg37.execute-api.us-east-1.amazonaws.com\"")
             manifestPlaceholders["inviteHost"] = "my-family-pal.com"
             manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app"
             // Cognito de prod (pilha mfp-prod-identity). Se os ids ficarem vazios, o release não compila e o debug abre
