@@ -45,7 +45,7 @@ public struct AssessmentView: View {
 
     public var body: some View {
         HealthPage(title: title, overline: overline, onBack: back, sectionNav: AnyView(EmptyView()), data: nil, select: { _ in },
-                   form: true, snackbar: snackbar) {
+                   form: true, step: data == nil ? nil : step, snackbar: snackbar) {
             if data == nil {
                 GoalsNotRead(model: model)
             } else {
@@ -98,12 +98,20 @@ public struct AssessmentView: View {
 
     // MARK: Passos
 
+    private var step: String? {
+        switch model.step {
+        case .chooseProtocol: T.healthStep(1, 2, T.assessmentStepProtocol)
+        case .values: T.healthStep(2, 2, protocolName)
+        case .profile: T.assessmentBeforeCalc
+        default: nil
+        }
+    }
+
     private func option(_ title: String, _ description: String, _ id: String) -> some View {
         MfpCheckbox(title, isOn: Binding(get: { model.choice == id }, set: { if $0 { model.choice = id } }), description: description, card: true)
     }
 
     @ViewBuilder private var protocolStep: some View {
-        StepLabel(T.healthStep(1, 2, T.assessmentStepProtocol))
         // sx-opt: as opções e a dica com 10 entre si; a dica em body-sm (14/1.45).
         VStack(alignment: .leading, spacing: 10) {
             option(T.assessmentProtocolSkinfold3, T.assessmentProtocolSkinfold3Help, MeasureCatalog.jp3Male)
@@ -131,7 +139,6 @@ public struct AssessmentView: View {
     }
 
     @ViewBuilder private var valuesStep: some View {
-        StepLabel(T.healthStep(2, 2, protocolName))
         if model.choice == AssessmentModel.free {
             // proto-form-col sx-opt: aviso, medidas (sx-opt) e campos com 10 entre eles.
             VStack(alignment: .leading, spacing: 10) {
@@ -201,7 +208,6 @@ public struct AssessmentView: View {
     }
 
     @ViewBuilder private var profileStep: some View {
-        StepLabel(T.assessmentBeforeCalc)
         // proto-form-col sx-opt: banner, sex and date of birth 10 apart; 8 under the sex label.
         VStack(alignment: .leading, spacing: 10) {
             MfpBanner(T.assessmentProfileBanner, tone: .info, glyph: MfpGlyph.info)

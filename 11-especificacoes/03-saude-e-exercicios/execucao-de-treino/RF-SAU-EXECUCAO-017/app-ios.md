@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-017-app-ios
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-017
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 79a05a0b55d0adea
-atualizado: 2026-12-31
+base: d49f874560509530
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-EXECUCAO-017 · app-ios — Atualizar o treino pelo resumo de um treino já salvo
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r46 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ResumoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-39 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-39, SAU-P-44, SAU-P-60 |
 
 **Pronta.**
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre`, `porFazer`, `corrigir`, `jaSalvo`, `jaSalvoMarcado`, `jaSalvoAtualizado`, `jaSalvoLivre` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
+| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre`, `porFazer`, `corrigir`, `jaSalvo`, `jaSalvoMarcado`, `jaSalvoAtualizado`, `jaSalvoLivre`, `variasMudancas` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -63,6 +63,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | medium | NavigationRail | 1 | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+
+- ResumoTreino: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -163,6 +165,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-2049** (2026-12-26): **A exceção da DEC-2040 vale também para o PR 805.** O PR entra com 6 pendências do `RF-SAU-TREINO-001` no iOS: registro a revalidar, casos C01 a C03 sem teste mockado, e a aderência abaixo de 95% em `ios-treinos-plano-plano-semanal-expanded-nativo.png` e `ios-treinos-plano-plano-semanal-large-nativo.png`. As três c…
 - **DEC-2240** (2026-12-26): **O PR do iPhone que junta e substitui os PRs 805 e 806 pode entrar sem os casos C05 a C08 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Dona: a thread do login por senha nos apps, que os entrega no terceiro PR do iPhone, logo d…
 - **DEC-2433** (2026-12-28): **O PR 916 pode entrar sem os casos C05 a C07 do `RF-IDF-AUTH-010` no iOS** (excluir a conta com a senha atual, `DIV-2194`): cenários sem teste, sem registro mockado e sem captura. Motivo: o PR entrega o C08 (Google recusado ou de outra conta), e o login por senha ainda não existe no iPhone. Dona: a thread "Levar o…
+- **DEC-2601** (2026-12-31): **O PR 1101 pode entrar com 17 itens do portão em aberto no iPhone:** (1) 8 itens dos cenários novos da rodada r37: `RF-ALI-RESTRICAO-004` C05 e C06 (restrições de alguém que não foram lidas, na página da refeição e ao trocar a receita) e `RF-ALI-DIARIO-006` C08 (prato que saiu do catálogo). Dona: a thread "Levar os…
+- **DEC-2765** (2027-01-01): **Rodada r46 da Saúde, nas duas opções recomendadas.** `SAU-P-59`: durante o treino, a busca de "Trocar" e de "Adicionar exercício depois deste" que não acha nada mostra só "Nenhum exercício com esse nome", abaixo do campo, sem botão de criar (`DIV-2762`). `SAU-P-60`: a nota geral do treino aparece, só para leitura,…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -170,7 +174,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-018` | **Resumo de um treino já salvo:** quem conclui pelo assistente abre o resumo depois de salvar (`RF-IA-TREINO-007`). Ele mostra os mesmos números, mapa e exercícios do resumo, só para leitura: não salva, não descarta e não corrige séries. As opções da `RN-SAU-EXECUCAO-006` aparecem desmarcadas, num cartão "Levar para o treino", com o botão "Atualizar treino" ("Salvar treino novo" no treino livre), ligado só com uma opção marcada. Elas só aparecem quando há o que levar **e** o treino não mudou depois que a sessão começou: atualizar não pode desfazer uma edição mais nova, nem a feita durante o treino (SAU-P-39). Depois de atualizar, somem. A sessão salva não muda. Sem conexão, as opções esperam o envio da sessão. O único caminho para este resumo é "Abrir resumo"; "voltar" continua sem reabrir um treino salvo (`RF-SAU-EXECUCAO-008` C06). |
+| `RN-SAU-EXECUCAO-018` | **Resumo de um treino já salvo:** quem conclui pelo assistente abre o resumo depois de salvar (`RF-IA-TREINO-007`). Ele mostra os mesmos números, mapa e exercícios do resumo, só para leitura: não salva, não descarta e não corrige séries. Se o treino tem nota geral, ela aparece depois dos exercícios; sem nota, nada aparece no lugar (decidido em 2027-01-01, SAU-P-60). As opções da `RN-SAU-EXECUCAO-006` aparecem desmarcadas, com as mesmas linhas do que muda (decidido em 2026-12-31, SAU-P-44), num cartão "Levar para o treino", com o botão "Atualizar treino" ("Salvar treino novo" no treino livre), ligado só com uma opção marcada. Elas só aparecem quando há o que levar **e** o treino não mudou depois que a sessão começou: atualizar não pode desfazer uma edição mais nova, nem a feita durante o treino (SAU-P-39). Depois de atualizar, somem. A sessão salva não muda. Sem conexão, as opções esperam o envio da sessão. O único caminho para este resumo é "Abrir resumo"; "voltar" continua sem reabrir um treino salvo (`RF-SAU-EXECUCAO-008` C06). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -191,6 +195,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C06 O treino mudou depois | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017Tests.swift` |
 | C07 Treino livre | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017Tests.swift` |
 | C08 Resumo de um dependente | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017Tests.swift` |
+| C09 Linhas do que muda no treino salvo | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao017Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-017] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-017 codigo/` achar todos.
 
@@ -207,20 +212,21 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-017` | `f11bbb988b44ba98` |
-| Cenário | `Abrir o resumo do treino salvo` | `9b1787e0291b8250` |
+| Cenário | `Abrir o resumo do treino salvo` | `fefb007e89e7ccf6` |
 | Cenário | `Levar as mudanças para o treino` | `9ad528f3b7644db3` |
+| Cenário | `Linhas do que muda no treino salvo` | `a45f8b400bac59f9` |
 | Cenário | `Nada a levar` | `4aafb0bddb2ec49c` |
 | Cenário | `Nenhuma opção marcada` | `3efb002a1fc53dfe` |
 | Cenário | `O treino mudou depois` | `d875730c2fb52ecd` |
 | Cenário | `Resumo de um dependente` | `3de4b68fff92e3fb` |
 | Cenário | `Treino livre` | `3facaa3715135349` |
 | Cenário | `Usar as cargas de hoje` | `d4669b856235f2c7` |
-| RN | `RN-SAU-EXECUCAO-018` | `58e46de0080c6b28` |
+| RN | `RN-SAU-EXECUCAO-018` | `cf581a2366c10f1c` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `6ffaf81b0c8cbc9e` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` |
 | Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `6bd0b1161e66d3b7` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `b17ec92d828d3fb7` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -253,3 +259,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-31 | base alterada; status em implementação → a atualizar | Cenário `O treino mudou depois` (d270f426→d875730c); Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` (ff07e123→6ffaf81b); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (4bb5e470→6bd0b116); RN `RN-SAU-EXECUCAO-018` (c8e2ee06→58e46de0) |
 | 2026-12-31 | status a atualizar → implementada |  |
 | 2026-12-31 | status implementada → em implementação |  |
+| 2027-01-01 | base alterada; status em implementação → a atualizar | Cenário `Abrir o resumo do treino salvo` (9b1787e0→fefb007e); Cenário `Linhas do que muda no treino salvo` (novo); RN `RN-SAU-EXECUCAO-018` (58e46de0→cf581a23); Tela `saude-e-exercicios/ResumoTreino` (3cdc9d50→b17ec92d) |

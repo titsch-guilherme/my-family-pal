@@ -34,9 +34,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -114,26 +111,10 @@ private fun AddFoodContentOf(viewModel: AddFoodViewModel) {
     val detailFood by viewModel.detailFood.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
-    LeavingScreen(viewModel)
+    LaunchedEffect(Unit) { viewModel.shown() }
+    LeavingScreen(viewModel::inFront, viewModel::leftScreen)
     ShowNotice(viewModel::takeNotice, snackbar)
     AddFoodScreen(state, busy, error, detailFood, snackbar, viewModel)
-}
-
-/**
- * Tells [viewModel] when the person goes to another screen of the app: as the change starts, and not when this one is gone, at
- * the end of its animation, or an answer in between would speak on a screen that is going away. Turning the device, or leaving
- * the app, pauses the activity as well, and is not leaving.
- */
-@Composable
-private fun LeavingScreen(viewModel: AddFoodViewModel) {
-    val activity = LocalContext.current.activity()
-    LaunchedEffect(Unit) { viewModel.shown() }
-    LifecycleResumeEffect(viewModel) {
-        viewModel.inFront()
-        onPauseOrDispose {
-            if ((activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != false) viewModel.leftScreen()
-        }
-    }
 }
 
 @Composable
@@ -370,7 +351,7 @@ private fun AddFoodContent(
     when {
         s.searching -> when (val r = s.search) {
             null, Load.Loading -> FoodsLoading()
-            is Load.Failed -> FoodsLoadError(null)
+            is Load.Failed -> FoodsLoadError({ vm.setText(s.text) })
             is Load.Ready -> if (r.value.foods.isEmpty() && r.value.recipes.isEmpty()) {
                 MfpEmptyState(
                     title = stringResource(R.string.add_food_nothing_found, s.text.trim()),
@@ -843,7 +824,7 @@ private fun CameraReader(vm: BarcodeScanner) {
 }
 
 /** The activity the screen is in, also inside a context with another language or theme. */
-private tailrec fun android.content.Context.activity(): android.app.Activity? = when (this) {
+internal tailrec fun android.content.Context.activity(): android.app.Activity? = when (this) {
     is android.app.Activity -> this
     is android.content.ContextWrapper -> baseContext.activity()
     else -> null

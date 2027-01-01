@@ -1,4 +1,5 @@
 import Foundation
+import MFPContracts
 import MFPNetworking
 import SwiftUI
 import Testing
@@ -60,6 +61,31 @@ import ViewInspector
         #expect(!all.contains(T.summarySave))
         #expect(throws: (any Error).self) { try button(m, "20 kg × 10") }
         #expect(try view(m).inspect().findAll(ViewType.Button.self).allSatisfy { (try? $0.accessibilityLabel().string()) != T.summaryDiscardWorkout })
+    }
+
+    @Test("[RF-SAU-EXECUCAO-017][RF-SAU-EXECUCAO-006] 017 C01 e 006 C02: a nota do treino, só para leitura; sem nota, nada no lugar")
+    func note() async throws {
+        let w = await World()
+        let written = "Dormi mal, o ombro incomodou na remada."
+        let session = try await finished(w)
+        let m = await open(w, savedSession(of: session, workoutName: "Puxar 1", changes: swap, note: written))
+        let all = try texts(m)
+        #expect(all.contains(T.summaryNoteLabel) && all.contains(written))
+        #expect(try view(m).inspect().findAll(ViewType.TextField.self).isEmpty)
+        // It stays after the changes go to the workout.
+        m.updateWorkout = true
+        await m.take()
+        #expect(try texts(m).contains(written))
+        let without = await open(w, savedSession(of: session, id: "s-plain", workoutName: "Puxar 1", changes: swap))
+        #expect(!(try texts(without)).contains(T.summaryNoteLabel))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-017] C01 a nota vem do serviço; em branco ou ausente, não há nota",
+          arguments: [(#","note":"Dormi mal""#, "Dormi mal"), (#","note":"  ""#, nil), ("", nil)] as [(String, String?)])
+    func noteFromService(extra: String, note: String?) throws {
+        let body = #"{"sessionId":"s-9","memberId":"m-1","performedAt":"2026-12-08T12:50:00Z","durationMinutes":40,"setCount":0,"volumeKg":0,"musclesPrimary":[],"musclesSecondary":[],"records":[],"exercises":[]\#(extra)}"#
+        let d = try JSONDecoder().decode(WorkoutSessionSummaryResponse.self, from: Data(body.utf8))
+        #expect(try HTTPWorkoutsGateway.savedSession(d, library: []).note == note)
     }
 
     @Test("[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino")

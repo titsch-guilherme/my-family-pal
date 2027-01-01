@@ -1,6 +1,7 @@
 import { plain } from './plain-text.ts';
 
 const PT_MADE = 'registrei|anotei|gravei|salvei|lancei|adicionei|acrescentei|inclui|coloquei|cadastrei|criei|atualizei|alterei|mudei|troquei|corrigi|ajustei|defini|marquei|desmarquei|apaguei|exclui|removi|tirei|cancelei|arquivei|descartei|finalizei|encerrei|conclui|iniciei|comecei|copiei|dupliquei|repeti|aprovei|converti|renomeei|favoritei';
+const PT_MAKE = 'registrar|anotar|gravar|salvar|lancar|adicionar|acrescentar|incluir|colocar|cadastrar|criar|atualizar|alterar|mudar|trocar|corrigir|ajustar|marcar|desmarcar|apagar|excluir|remover|tirar|cancelar|arquivar|finalizar|encerrar|concluir|iniciar|copiar|duplicar';
 const PT_DONE = '(registrad|anotad|gravad|salv|lancad|adicionad|acrescentad|incluid|cadastrad|criad|atualizad|alterad|mudad|trocad|corrigid|ajustad|definid|marcad|desmarcad|apagad|excluid|removid|cancelad|arquivad|descartad|finalizad|encerrad|concluid|iniciad|copiad|duplicad|aprovad|renomead)[oa]s?';
 const EN_DONE = 'logged|recorded|saved|added|created|updated|changed|set|swapped|corrected|adjusted|marked|unmarked|deleted|removed|canceled|cancelled|archived|discarded|finished|ended|completed|started|copied|duplicated|approved|converted|renamed';
 
@@ -17,7 +18,7 @@ const pt = (claim: string): Said => ({ claim: new RegExp(claim), denied: PT_DENI
 const en = (claim: string): Said => ({ claim: new RegExp(claim), denied: EN_DENIED });
 
 /** The assistant says that it made something, in the two languages it writes, without accents. */
-const MADE = [pt(`\\b(${PT_MADE})\\b`), en(`\\bi( have| ve|ve|( have)? just)? (${EN_DONE})\\b`)];
+const MADE = [pt(`\\b(${PT_MADE})\\b`), pt(`\\bacabei de (${PT_MAKE})\\b`), en(`\\bi( have| ve|ve)?( now| just| already| successfully)* (${EN_DONE})\\b`)];
 
 /** Something is said to be made, without saying by whom. What was looked up is told in the same words. */
 const DONE = [
@@ -29,8 +30,8 @@ const DONE = [
   en(`\\b(is|are|was|were|been|s) (now )?(${EN_DONE})\\b`),
   pt('^feito\\b'),
   en('^(done|all set)\\b'),
-  // "Série 3 registrada".
-  pt('^\\S+( \\S+){0,5} (registrad|salv|anotad|gravad)[oa]s?\\b'),
+  // "Série 3 registrada", "Leite adicionado à lista", "Série 3 feita".
+  pt(`^(?!(quando|se|com|depois|assim|caso|cada)\\b)\\S+( \\S+){0,5} (${PT_DONE}\\b|feit[oa]s?$)`),
 ];
 
 /** "O plano inclui 3 treinos" tells what it has: only the accent makes it "incluí". */
@@ -42,13 +43,18 @@ const isSaid = (words: string, { claim, denied }: Said): boolean => {
   return found !== null && !denied.test(words.slice(0, found.index + found[0].length));
 };
 
+const clausesOf = (text: string): readonly string[] => text.split(/[.,;:!?\n]+/).map((part) => plain(part.normalize('NFC').replace(PRESENT, '$1em')).trim());
+
 /**
  * Whether an answer says that something was changed. By words, and never by the model: it is the model that says it without
  * using the tool, as in its earlier messages, which it reads without the tools it used (DIV-2813). [lookedUp]: data was read for
  * this answer, so "foi registrado" may be about it, and only what the assistant says that it did itself counts.
  */
 export const claimsAChange = (text: string, lookedUp: boolean): boolean =>
-  text
-    .split(/[.,;:!?\n]+/)
-    .map((part) => plain(part.normalize('NFC').replace(PRESENT, '$1em')).trim())
-    .some((words) => (lookedUp ? MADE : [...MADE, ...DONE]).some((said) => isSaid(words, said)));
+  clausesOf(text).some((words) => (lookedUp ? MADE : [...MADE, ...DONE]).some((said) => isSaid(words, said)));
+
+const EN_NOT_DONE = new RegExp(`\\b(not|never|didnt|havent|hasnt|wasnt|isnt)( yet| been| actually)* (${EN_DONE}|log|record|save|add|create|update|change|delete|remove)\\b`);
+
+/** Whether an answer says that something was not done: "não registrei", "nada foi salvo", "it was not saved". */
+export const deniesAChange = (text: string): boolean =>
+  clausesOf(text).some((words) => EN_NOT_DONE.test(words) || [...MADE, ...DONE].some((said) => said.claim.test(words) && !isSaid(words, said)));

@@ -52,6 +52,7 @@ class HttpSavedSessions(private val store: HttpHealthStore) : SavedSessions {
                 changes = dto.workoutChanges?.toDomain(),
                 loadsDiffer = dto.workoutChanges?.loadsDiffer ?: false,
                 canSaveAsWorkout = dto.canSaveAsWorkout,
+                note = dto.note?.takeIf { it.isNotBlank() },
             ),
         )
     }
@@ -132,6 +133,7 @@ internal data class SessionSummaryDto(
     val exercises: List<SummaryExerciseDto> = emptyList(),
     val workoutChanges: WorkoutChangesDto? = null,
     val canSaveAsWorkout: Boolean = false,
+    val note: String? = null,
 )
 
 @Serializable

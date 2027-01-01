@@ -4,6 +4,7 @@ import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.AppNotice
 import com.myfamilypal.core.navigation.AppNotices
@@ -172,7 +174,7 @@ class FoodsScreens(
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { LaunchedEffect(Unit) { world.notices.notices.collect { world.told += it } }; frame { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalMfpOnline provides world.connectivity.online.collectAsState().value, LocalBarcodeReader provides world.reader) { LaunchedEffect(Unit) { world.notices.notices.collect { world.told += it } }; frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }
@@ -185,18 +187,18 @@ class FoodsScreens(
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun menuMeals(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMenuMealsRoute(id, vm) } }
-    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { DiaryRoute(member, date, vm) } }
+    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity, world.notices).also { vm -> show { DiaryRoute(member, date, vm) } }
     fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
-        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity, world.notices).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
     /** Follows the last "Alterar registro" the diary opened (MfpRoute.DiaryEntryEdit). */
     fun edit() = (world.navigator.routes.last() as com.myfamilypal.core.navigation.MfpRoute.DiaryEntryEdit).let { r ->
-        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(r.memberId, r.date, r.entryId, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity, world.notices).also { vm -> show { EditEntryRoute(r.memberId, r.date, r.entryId, vm) } }
     }
     /** "Alterar registro" of one entry of today. */
     fun editEntry(entryId: String, member: String = "guilherme", date: String = "2026-12-12") =
-        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(member, date, entryId, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity, world.notices).also { vm -> show { EditEntryRoute(member, date, entryId, vm) } }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
-        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { NutrientsRoute(member, date, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity, world.notices).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
     private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes, world.healthNotice)
     fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }

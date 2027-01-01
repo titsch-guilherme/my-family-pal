@@ -6652,7 +6652,8 @@
       "cenario": "C04",
       "titulo": "Duas pessoas marcando ao mesmo tempo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "41-lista-de-compras-a-dois"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",

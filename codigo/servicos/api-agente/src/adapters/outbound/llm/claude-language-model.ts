@@ -121,7 +121,7 @@ const messageOf = (message: ModelMessage): MessageParam => {
 };
 
 /** Tools and instructions are the same for everyone of a role, so they are what the provider caches. */
-const inputOf = ({ modelId, fields }: ClaudeConfig, { instructions, context, tools, messages, maxOutputTokens }: ModelRequest): MessageCreateParamsStreaming => ({
+const inputOf = ({ modelId, fields }: ClaudeConfig, { instructions, context, tools, messages, maxOutputTokens, mustUse }: ModelRequest): MessageCreateParamsStreaming => ({
   ...fields,
   model: modelId,
   max_tokens: maxOutputTokens,
@@ -138,6 +138,7 @@ const inputOf = ({ modelId, fields }: ClaudeConfig, { instructions, context, too
           input_schema: inputSchema as Tool.InputSchema,
           ...(index === tools.length - 1 ? CACHED : {}),
         })),
+        ...(mustUse ? { tool_choice: { type: 'tool' as const, name: mustUse } } : {}),
       }
     : {}),
 });

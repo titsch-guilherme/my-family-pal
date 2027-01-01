@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest';
+import type { Message, MessagePart } from '../src/domain/conversation.ts';
+import { asksForMore, madeIn, onlyWantsToKnow, wasMade, type Made } from '../src/domain/made-before.ts';
+
+describe('asksForMore (DIV-2814)', () => {
+  it.each([
+    'você registrou?', 'voce registrou', 'registrou?', 'registrou mesmo?', 'você registrou as 10 com 30?', 'Foi registrado mesmo?', 'tem certeza?', 'tem certeza que salvou os 82 quilos?',
+    'obrigado', 'valeu!', 'ok', 'beleza', 'show de bola', 'qual é o nome da minha família?', 'deu certo?', 'cancelou mesmo?', 'concluiu também?', 'removeu mesmo?', 'não precisa registrar de novo', 'não registra mais nada', '10 com 30?', 'sério?',
+    'did you log it?', 'are you sure?', 'thanks', 'was it saved?', 'have you logged the 10 with 30?', "don't log it again", '',
+  ])('not in "%s"', (text) => {
+    expect(asksForMore(text, false)).toBe(false);
+  });
+
+  it.each([
+    'fiz 10 com 30', 'fiz 10', '10 com 30', 'dez com trinta', 'mais 10 feitas', 'mais uma', 'mais uma igual', 'outra igual', 'outra', 'de novo', 'tenta de novo', 'repete', 'repete a última', 'a mesma coisa', 'feito', 'pronto',
+    'registra meu peso de hoje: 82 quilos', 'Registre outra série.', 'pode registrar outra?', 'registrou? então faz de novo', 'não apareceu, registra de novo', 'comi arroz', 'eu também quero', 'terminei', 'estou fazendo outra', 'vou fazer mais uma', 'apaga', 'põe na lista', 'marque como comprado',
+    'did 10 with 30', 'log it again', 'can you log it again?', 'same again', 'one more', 'another one', 'add milk', 'I ate rice',
+  ])('in "%s"', (text) => {
+    expect(asksForMore(text, false)).toBe(true);
+  });
+
+  // From the review of PR 1231: words of a request in what only asks, thanks or says goodbye, and the other way around.
+  it.each([
+    'anotou mesmo?', 'salvou isso?', 'não apareceu aqui', 'nao apareceu', 'cadê?', 'cadê meu peso?', 'já está feito?', 'tá salvo?', 'está salvo mesmo?', 'a série foi salva?', 'foi salva?', 'ficou salvo?', 'tá salva', 'ta salvo mesmo', 'isso mesmo', 'é isso mesmo', 'sério mesmo?', 'é mesmo?', 'obrigado por registrar', 'valeu por anotar', 'obrigado por isso', 'obrigada por tudo', 'por hoje é só', 'por enquanto é isso', 'até amanhã', 'até mais', 'até logo', 'até a próxima', 'deu pra registrar?', 'deu certo', 'você registrou 71,4 quilos', 'voce registrou 32,5 quilos', 'registrou 10 com 32.5?', 'registrou 71,4 quilos?', 'só quero ter certeza', 'quero ver se foi', 'quero saber se está salvo', 'quero conferir', 'quero confirmar se salvou', 'confere de novo', 'olha de novo', 'verifica de novo por favor', 'confere pra mim', 'apareceu duas vezes', 'tem duas iguais', 'ficou duplicado', 'faz sentido', 'tanto faz', 'muito bem feito', 'você também', 'pra você também', 'obrigado, pra você também', 'conseguiu registrar?', 'esqueceu de registrar?', 'legal', 'que bom', 'boa', 'perfeito', 'entendi', 'blz', 'vlw', 'show', 'tá bom', 'tudo certo?', 'foi?', 'foi', 'confirma?', 'confirma que salvou', 'onde eu vejo isso?', 'was the set logged?', 'is my set saved?', 'is the set there?', 'did my weight save?', 'did that save?', 'did the set get logged', 'is it saved?', 'thanks for the log', 'thank you for logging it', 'well done', 'thanks, you too', "I don't see it", "it didn't show up", 'got it', 'great', 'check again', 'look again', 'are you sure it was saved?', 'have you saved the set?', 'what about the set?', 'is there a record?', 'see you later', 'já registrou a série?', 'já registrou a serie',
+  ])('not in "%s", either', (text) => {
+    expect(asksForMore(text, false)).toBe(false);
+  });
+
+  it.each([
+    'fiz 10 com 30', 'fiz 10 com 32,5', '10 com 32.5', 'mais uma', 'mais 1', '+1', 'mais uma igual', 'outra', 'igual', 'a mesma coisa', 'mesma carga', 'mesmo peso', 'o mesmo', 'de novo', 'denovo', 'fis 10 com 30', 'fiz mais dez', 'regista outra', 'registra denovo', 'oitenta e dois', 'quarenta', 'comi isso ontem também', 'pro Pedro também', 'bota mais uma', 'põe mais uma', 'pode pôr no almoço', 'quero registrar de novo', 'quero outra', 'faz de novo', 'faça outra', 'repete', 'idem', 'fiz outra série igual', 'olha, fiz outra', 'olha fiz mais uma', 'confere e registra de novo', 'registra a mesma série', 'acabei a série', 'feito', 'terminei a série', 'anota aí', 'salva', 'salva aí', 'bebi 300 ml', 'almocei o mesmo de ontem', 'I ate rice', 'I just ate rice', 'I did it again', 'just did it again', 'did another set', 'did 10 with 30', 'set my weight to 80', 'log another set', 'log it again', 'save it', 'one more set', 'same as before', 'same again', 'same weight', 'add another', '10 reps', 'did the same', 'put it in', 'start again', 'log the set again', 'please log it again', 'registra outra por favor', 'registra por favor', 'põe por favor', 'obrigado, registra outra', 'valeu por anotar agora registra outra', 'e mesmo peso de ontem', 'set 3: 10 with 30', 'log my weight', 'can you log my weight?', 'I had rice', 'o almoço foi igual ao de ontem', 'hoje comi 2 ovos', 'tomei um café', 'dezoito', 'deu pra fazer 10 com 30',
+  ])('in "%s", too', (text) => {
+    expect(asksForMore(text, false)).toBe(true);
+  });
+
+  it.each(['o que esse plano inclui?', 'qual treino começa na segunda?', 'quantas séries faltam pra finalizar?', 'quando o plano começa?', 'what does this plan include?', 'which workouts did you add?'])('"%s" wants to know (DIV-2830)', (text) => {
+    expect(asksForMore(text, false)).toBe(false);
+  });
+
+  it.each(['pode registrar outra?', 'que tal registrar outra?', 'o que acha de registrar outra?', 'what about another set?', 'qual é o treino? registra outra'])('"%s" asks for it (DIV-2830)', (text) => {
+    expect(asksForMore(text, false)).toBe(true);
+  });
+
+  it.each(['ok', 'uhum', 'ta bom', 'isso mesmo', 'sim por favor', 'vamos', 'sure'])('"%s" answers a question too', (text) => {
+    expect(asksForMore(text, true)).toBe(true);
+  });
+
+  it('"sim" asks for it only when it answers a question', () => {
+    expect(asksForMore('sim', true)).toBe(true);
+    expect(asksForMore('pode, por favor', true)).toBe(true);
+    expect(asksForMore('yes, please', true)).toBe(true);
+    expect(asksForMore('sim', false)).toBe(false);
+    expect(asksForMore('obrigado', true)).toBe(false);
+    expect(asksForMore('você registrou?', true)).toBe(false);
+  });
+});
+
+describe('wasMade (DIV-2814)', () => {
+  const me = { memberId: 'guilherme', date: '2027-01-01' };
+  const before: readonly Made[] = [{ tool: 'log_workout_set', args: { reps: 10, loadKg: 30 } }, { tool: 'log_food', args: { items: [{ foodId: 'rice', quantity: 150 }], note: 'Almoço' } }];
+
+  it.each([
+    ['the same', 'log_workout_set', { loadKg: 30, reps: 10 }],
+    ['with less, which the app fills in', 'log_workout_set', {}],
+    ['with more than it had', 'log_workout_set', { reps: 10, loadKg: 30, setIndex: 2 }],
+    ['written another way', 'log_food', { items: [{ foodId: 'rice', quantity: 150 }], note: 'almoco' }],
+  ])('%s', (_what, tool, args) => {
+    expect(wasMade(before, tool, args, me)).toBe(true);
+  });
+
+  it.each([
+    ['another value', 'log_workout_set', { reps: 12, loadKg: 30 }],
+    ['another tool', 'finish_workout_session', {}],
+    ['another food', 'log_food', { items: [{ foodId: 'beans', quantity: 150 }] }],
+    ['one more food', 'log_food', { items: [{ foodId: 'rice', quantity: 150 }, { foodId: 'beans', quantity: 80 }] }],
+  ])('not with %s', (_what, tool, args) => {
+    expect(wasMade(before, tool, args, me)).toBe(false);
+  });
+});
+
+describe('wasMade: for whom, when and what (review of PR 1231)', () => {
+  const me = { memberId: 'guilherme', date: '2027-01-01' };
+  const weight: readonly Made[] = [{ tool: 'record_progress', args: { measureId: 'body-weight', value: 71.4 } }];
+
+  it('the same for the person of the chat, today, said or not', () => {
+    expect(wasMade(weight, 'record_progress', { measureId: 'body-weight', value: 71.4, memberId: 'guilherme', date: '2027-01-01' }, me)).toBe(true);
+  });
+
+  it.each([{ memberId: 'pedro' }, { date: '2026-12-31' }])('not with %j', (other) => {
+    expect(wasMade(weight, 'record_progress', { measureId: 'body-weight', value: 71.4, ...other }, me)).toBe(false);
+  });
+
+  it('another field of the same record is another change', () => {
+    const updated: readonly Made[] = [{ tool: 'update_diary_entry', args: { entryId: 'e', entryDate: '2027-01-01', quantity: 150 } }, { tool: 'update_my_preferences', args: { language: 'en-US' } }];
+    expect(wasMade(updated, 'update_diary_entry', { entryId: 'e', entryDate: '2027-01-01', meal: 'dinner' }, me)).toBe(false);
+    expect(wasMade(updated, 'update_my_preferences', { food: 'oz' }, me)).toBe(false);
+    expect(wasMade(updated, 'update_diary_entry', { entryId: 'e', entryDate: '2027-01-01', quantity: 150, memberId: 'guilherme' }, me)).toBe(true);
+  });
+});
+
+describe('madeIn (DIV-2814)', () => {
+  const message = (made: readonly Made[], ...parts: MessagePart[]): Message => ({ messageId: 'm', role: 'assistant', createdAt: '2027-01-01T12:00:00.000Z', state: 'complete', parts, made });
+  const direct: Made = { tool: 'record_progress', args: {}, actionId: 'a' };
+  const onCard: Made = { tool: 'delete_workout', args: {}, onCard: true };
+  const result = (actionId: string, state: string): MessagePart => ({ type: 'result_card', actionId, undo: { state } });
+
+  it('leaves out what was undone', () => {
+    const other: Made = { ...direct, actionId: 'b' };
+    expect(madeIn(message([direct, other], result('a', 'done'), result('b', 'available')))).toEqual([other]);
+  });
+
+  it.each([
+    ['confirmation', 'confirmed', true],
+    ['confirmation', 'pending', false],
+    ['confirmation', 'rejected', false],
+    ['confirmation', 'expired', false],
+    ['proposal', 'saved', true],
+    ['proposal', 'pending', false],
+  ] as const)('of a %s that is %s: %s', (type, state, isMade) => {
+    expect(madeIn(message([onCard], { type, state }))).toHaveLength(isMade ? 1 : 0);
+  });
+
+  it('a list confirmed that failed, or was undone, is open to be asked for', () => {
+    expect(madeIn(message([onCard], { type: 'confirmation', state: 'confirmed' }, { type: 'notice', kind: 'error' }))).toEqual([]);
+    expect(madeIn(message([onCard], { type: 'confirmation', state: 'confirmed' }, result('x', 'done')))).toEqual([]);
+  });
+
+  it('nothing of an answer from before this was kept', () => {
+    expect(madeIn({ messageId: 'm', role: 'assistant', createdAt: '', state: 'complete', parts: [] })).toEqual([]);
+  });
+});
+
+describe('onlyWantsToKnow (DIV-2830)', () => {
+  it.each(['você salvou o plano?', 'voce salvou o plano', 'oi, você salvou o plano?', 'o que esse plano inclui?', 'o plano está salvo?', 'tem certeza?', 'já salvou?', 'obrigado', 'did you save the plan?', 'is it saved?', 'what does this plan include?'])('"%s" only wants to know', (text) => {
+    expect(onlyWantsToKnow(text)).toBe(true);
+  });
+
+  it.each(['renomeia o treino B', 'deleta o treino B', 'renomeia o treino que você criou', 'pode renomear o treino que você criou?', 'você salvou o plano? então renomeia', 'deu certo, renomeia o treino B', 'convida a Jessica', 'can you rename the one you created?', 'rename the workout you saved', 'fiz 10 com 30', 'e o jantar?'])('"%s" may ask for something', (text) => {
+    expect(onlyWantsToKnow(text)).toBe(false);
+  });
+});

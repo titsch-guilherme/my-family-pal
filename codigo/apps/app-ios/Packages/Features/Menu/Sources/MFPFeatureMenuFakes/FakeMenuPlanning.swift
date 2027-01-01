@@ -86,6 +86,7 @@ extension FakeMenuGateway {
 
     public func previewDay(familyId: String, _ input: PreviewInput) async throws -> DayPreview {
         try check()
+        while state.holdPreview { try await Task.sleep(for: .milliseconds(1)) }
         if let e = state.failPreviewWith { throw e }
         try adult()
         let lateSnack = input.includeLateSnack ?? input.choices.contains { $0.meal == .lateSnack && $0.content != nil }

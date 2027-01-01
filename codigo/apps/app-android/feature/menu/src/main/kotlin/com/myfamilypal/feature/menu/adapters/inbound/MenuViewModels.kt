@@ -333,8 +333,10 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         _pastWeeks.value = Load.Loading
         viewModelScope.launch {
             val weeks = (1..PAST_WEEKS).map { s.weekStart.minusWeeks(it) }
-            val found = weeks.map { w -> async { (useCases.week(s.context, w) as? MfpResult.Success)?.value } }.awaitAll().filterNotNull()
-            _pastWeeks.value = Load.Ready(found)
+            val read = weeks.map { w -> async { useCases.week(s.context, w) } }.awaitAll()
+            // None could be read: there may be weeks to repeat, and the sheet does not say there are none.
+            val failed = read.filterIsInstance<MfpResult.Failure>()
+            _pastWeeks.value = if (failed.size == read.size) Load.Failed(failed.first().error) else Load.Ready(read.mapNotNull { (it as? MfpResult.Success)?.value })
         }
     }
 
@@ -500,17 +502,22 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 @HiltViewModel
 class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: MenuChanges) : MenuBaseViewModel(useCases, changes) {
     data class Day(val date: LocalDate, val meals: List<MenuMeal>)
-    data class State(val context: MenuContext, val today: Day, val tomorrow: Day, val draft: Boolean)
+    /** [tomorrowUnread]: tomorrow is in the next week's menu, which could not be read, and may be being read again ([retrying]). */
+    data class State(val context: MenuContext, val today: Day, val tomorrow: Day, val draft: Boolean, val tomorrowUnread: Boolean = false, val retrying: Boolean = false)
 
     private val _state = MutableStateFlow<Load<State>>(Load.Loading)
     val state: StateFlow<Load<State>> = _state.asStateFlow()
 
     init {
         load()
-        reloadOnChanges { load() }
+        // What is on screen stays when this reading fails, as the week does.
+        reloadOnChanges { load(keep = _state.value is Load.Ready) }
     }
 
-    fun retry() = load()
+    fun retry() {
+        _state.value = Load.Loading
+        load()
+    }
 
     /** The screen is back in front: the day is read again, as in [MenuWeekViewModel.shown]. */
     fun shown() {
@@ -537,11 +544,33 @@ class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: Me
                 is MfpResult.Success -> r.value
                 is MfpResult.Failure -> return@launch fail(r.error)
             }
-            // Tomorrow may be in the next week's menu.
-            val tomorrowWeek = if (MenuRules.mondayOf(tomorrow) == MenuRules.mondayOf(today)) thisWeek else (useCases.week(ctx, tomorrow) as? MfpResult.Success)?.value
-            _state.value = Load.Ready(
-                State(ctx, Day(today, MenuRules.mealsOf(thisWeek, today)), Day(tomorrow, MenuRules.mealsOf(tomorrowWeek, tomorrow)), thisWeek?.status == com.myfamilypal.feature.menu.domain.MenuStatus.Draft),
-            )
+            val draft = thisWeek?.status == com.myfamilypal.feature.menu.domain.MenuStatus.Draft
+            val state = State(ctx, Day(today, MenuRules.mealsOf(thisWeek, today)), Day(tomorrow, MenuRules.mealsOf(thisWeek, tomorrow)), draft)
+            // Tomorrow may be in the next week's menu, which may fail alone: today stays, and tomorrow says so (DIV-2802).
+            _state.value = Load.Ready(if (MenuRules.mondayOf(tomorrow) == MenuRules.mondayOf(today)) state else withTomorrow(state))
+        }
+    }
+
+    /** [state] with tomorrow read from its own week; what was already on screen stays when the reading fails. */
+    private suspend fun withTomorrow(state: State): State {
+        val date = state.tomorrow.date
+        return when (val r = useCases.week(state.context, date)) {
+            is MfpResult.Success -> state.copy(tomorrow = Day(date, MenuRules.mealsOf(r.value, date)), tomorrowUnread = false, retrying = false)
+            is MfpResult.Failure -> {
+                val before = (_state.value as? Load.Ready)?.value?.takeIf { it.tomorrow.date == date && !it.tomorrowUnread }
+                state.copy(tomorrow = before?.tomorrow ?: state.tomorrow, tomorrowUnread = before == null, retrying = false)
+            }
+        }
+    }
+
+    /** "Tentar de novo" of tomorrow reads its menu only. */
+    fun retryTomorrow() {
+        val asked = (_state.value as? Load.Ready)?.value?.takeIf { it.tomorrowUnread && !it.retrying }?.copy(retrying = true) ?: return
+        _state.value = Load.Ready(asked)
+        viewModelScope.launch {
+            val read = withTomorrow(asked)
+            // The days were read again meanwhile: theirs is the newer answer.
+            if ((_state.value as? Load.Ready)?.value === asked) _state.value = Load.Ready(read)
         }
     }
 

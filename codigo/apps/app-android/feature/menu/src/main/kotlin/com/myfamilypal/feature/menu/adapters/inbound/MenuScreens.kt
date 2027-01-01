@@ -52,6 +52,7 @@ import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSetupGuide
 import com.myfamilypal.core.designsystem.components.MfpSetupGuideStep
+import com.myfamilypal.core.designsystem.components.MfpRereadOnReconnect
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
@@ -411,7 +412,7 @@ private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: 
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.menu_repeat_which_week), closeLabel = stringResource(R.string.common_close)) {
         when (val w = weeks) {
             Load.Loading -> MenuLoading(MenuShape.List, modifier = Modifier.padding(horizontal = 16.dp))
-            is Load.Failed -> Note(stringResource(R.string.common_load_error), Modifier.padding(horizontal = 16.dp))
+            is Load.Failed -> MenuLoadError(vm::loadPastWeeks)
             is Load.Ready -> {
                 // The weeks before the one on screen, the current week included: next week repeats this one (DIV-206).
                 val past = w.value
@@ -449,7 +450,7 @@ fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
             is Load.Ready -> {
                 val t = s.value
                 val days = listOf(t.today to stringResource(R.string.nutrition_today), t.tomorrow to stringResource(R.string.nutrition_tomorrow))
-                if (days.all { it.first.meals.isEmpty() }) {
+                if (!t.tomorrowUnread && days.all { it.first.meals.isEmpty() }) {
                     MfpEmptyState(
                         title = stringResource(R.string.menu_no_menu_today),
                         icon = MenuIcons.Calendar,
@@ -462,7 +463,12 @@ fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
                     // The group label and the cards are items of the page (prototype Cardapio, `hoje`); an adult adjusts a meal.
                     days.forEach { (day, whenText) ->
                         GroupHeading("$whenText, ${MenuFormat.weekdayInText(day.date)} ${day.date.dayOfMonth}")
-                        if (day.meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))
+                        if (t.tomorrowUnread && day === t.tomorrow) {
+                            MfpRereadOnReconnect(viewModel::retryTomorrow)
+                            MfpBanner(loadErrorText(), tone = MfpTone.Danger, actions = {
+                                MfpButton(stringResource(R.string.common_retry), viewModel::retryTomorrow, style = MfpButtonStyle.Text, busy = t.retrying)
+                            })
+                        } else if (day.meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))
                         else day.meals.forEach { m -> FamilyMealCard(m, t.context, onAdjust = if (t.context.canEdit) ({ viewModel.adjust(m) }) else null) }
                     }
                 }

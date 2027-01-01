@@ -1,7 +1,7 @@
 // Pieces shared by the TreinosPlano and BibliotecaExercicios screens: icons (same paths as the approved prototypes),
 // the TopBar, the health header (sections, whose workouts, guardian banner), the member in the URL and the queries.
 
-import { Avatar, Banner, Button, EmptyState, FirstLoad, ProgressBar, SkeletonList, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { Avatar, Banner, Button, EmptyState, FirstLoad, ProgressBar, SkeletonList, TopBar, iconButtonClass, useOnlineStatus, type AvatarTone } from '@mfp/ui';
 import { DestinationSectionNav, useAskedMember } from '@mfp/web-navigation/react';
 import { useMutation, useQuery, useQueryClient, type QueryClient, type UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -198,10 +198,13 @@ export function MembersHeader(props: { readonly household: Household; readonly m
 
 /**
  * What a screen shows while a read it needs has not arrived. A read that failed is tried again by the person, and the
- * screen goes back to loading meanwhile.
+ * screen goes back to loading meanwhile. Without connection and with nothing stored there is nothing to wait for: it says
+ * so, and the screen opens when the connection returns (DIV-2804).
  */
 export function LoadState(props: { readonly of: ReadonlyArray<UseQueryResult<unknown>> }) {
+  const online = useOnlineStatus();
   const failed = props.of.filter((read) => read.error && !(read.isFetching && read.data === undefined));
+  if (!failed.length && !online) return <EmptyState role="status" title={t.data.offlineAction} />;
   // First load: nothing for 300 ms, then the skeleton of the list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
   if (!failed.length) return <FirstLoad loading skeleton={<SkeletonList label={t.common.loading} />} />;
   return (

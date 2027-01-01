@@ -5631,7 +5631,12 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:recipes",
+        "android:menu",
         "web:recipes",
+        "web:menu",
+        "web:goals",
+        "web:workouts",
         "web:tasks",
         "web:calendar"
       ]
@@ -10778,7 +10783,8 @@
       ],
       "destinos": [
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10790,7 +10796,8 @@
       ],
       "destinos": [
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10802,7 +10809,8 @@
       ],
       "destinos": [
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10814,7 +10822,8 @@
       ],
       "destinos": [
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -40446,6 +40455,7 @@
       "en-US": "A week can have up to 150 items.",
       "pt-BR": "A semana tem no máximo 150 itens.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },
@@ -40453,6 +40463,7 @@
       "en-US": "This week's menu got too big. Remove some items and try again.",
       "pt-BR": "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ]
     },

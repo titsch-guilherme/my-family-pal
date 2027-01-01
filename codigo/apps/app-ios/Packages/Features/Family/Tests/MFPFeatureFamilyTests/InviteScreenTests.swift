@@ -71,6 +71,19 @@ import MFPFeatureFamilyFakes
         #expect(navigation.familyChanges == 0)
         #expect(await w.gateway.member("m-lia1")?.userId == nil)
     }
+
+    @Test("[RF-IDF-CONVITE-011] C01 (DIV-2772) sem sessão, \"Ir para o app\" não abre a área principal")
+    func unavailableWithoutSession() async throws {
+        for signedIn in [false, true] {
+            let w = World(signedIn: signedIn)
+            let model = w.invite("nao-existe")
+            await model.refresh()
+            #expect(model.state == .unavailable)
+            try InviteView(model: model, legal: LegalLinks(environment: .dev, language: "pt-BR"), navigator: navigation)
+                .inspect().find(button: T.acceptGoToApp).tap()
+            #expect(navigation.routes == (signedIn ? [.home] : []))
+        }
+    }
 }
 
 // Join invite screens on iOS, mocked layer (DEC-482): cases that E2E does not reach while the dev app does not receive

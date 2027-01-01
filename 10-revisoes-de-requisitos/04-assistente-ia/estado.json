@@ -829,6 +829,105 @@
           "hash": "242f06b7932a13c6",
           "hash_anterior": "8ffffaab35a87e33",
           "feedback": "correção mecânica (DEC-054: só mudaram destinos); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: nenhum texto aprovado muda; menu.weekFull e menu.menuTooLarge passam a ter o destino android:menu",
+          "divergencias": [
+            "DIV-2802"
+          ],
+          "hash": "02aabc88c9c6c2f0",
+          "hash_anterior": "45f4be1e7bbe982d",
+          "feedback": "correção mecânica (DEC-054: nenhum texto aprovado muda; menu.weekFull e menu.menuTooLarge passam a ter o destino android:menu); DIV-2802"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado, só com destinos do web",
+          "divergencias": [
+            "DIV-2803",
+            "DIV-2804"
+          ],
+          "hash": "4e15c025eb1ac923",
+          "hash_anterior": "02aabc88c9c6c2f0",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado, só com destinos do web); DIV-2803, DIV-2804"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "b0b05accd716cc5a",
+          "hash_anterior": "b322a0d5a2f8c647",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "5faf2da447d22d9f",
+          "hash_anterior": "45f4be1e7bbe982d",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "3abc788266c69c4d",
+          "hash_anterior": "4e15c025eb1ac923",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: texto já aprovado, só com destinos do Android",
+          "divergencias": [
+            "DIV-2805"
+          ],
+          "hash": "e98bc7cb8a6173e9",
+          "hash_anterior": "3abc788266c69c4d",
+          "feedback": "correção mecânica (DEC-054: texto já aprovado, só com destinos do Android); DIV-2805"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2763 (coordenador, por delegação do Guilherme; a revisar por ele): a tela dos termos mostra a versão que registra",
+          "divergencias": [
+            "DIV-2842"
+          ],
+          "hash": "601397fa9713b3eb",
+          "hash_anterior": "e98bc7cb8a6173e9",
+          "feedback": "correção mecânica (DEC-2763 (coordenador, por delegação do Guilherme; a revisar por ele): a tela dos termos mostra a versão que registra); DIV-2842"
         }
       ],
       "decisao": "aprovado",
@@ -836,7 +935,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "45f4be1e7bbe982d"
+      "hash": "601397fa9713b3eb"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",

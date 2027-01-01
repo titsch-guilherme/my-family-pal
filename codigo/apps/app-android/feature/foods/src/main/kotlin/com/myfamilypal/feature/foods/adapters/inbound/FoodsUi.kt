@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
+import com.myfamilypal.core.designsystem.components.MfpLoadError
 import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import androidx.compose.foundation.layout.Arrangement
@@ -76,6 +77,9 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LifecycleResumeEffect
 
 // Pieces shared by the food screens: frame, icons, effects and error texts.
 
@@ -207,13 +211,8 @@ internal fun FoodsWorking() {
 }
 
 @Composable
-internal fun FoodsLoadError(onRetry: (() -> Unit)?) {
-    MfpEmptyState(
-        title = stringResource(R.string.common_load_error),
-        tone = MfpTone.Danger,
-        actions = onRetry?.let { retry -> { MfpButton(stringResource(R.string.common_retry), retry, style = MfpButtonStyle.Outline) } },
-    )
-}
+internal fun FoodsLoadError(onRetry: (() -> Unit)?) =
+    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry)
 
 /** Group heading of a list ("Da família (3)", "Catálogo base"): 14 sp 600, secondary. */
 @Composable
@@ -314,6 +313,22 @@ internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostSt
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Tells when the person goes to another screen of the app ([left]) and when this one is the open one again ([inFront]): as the
+ * change starts, and not when this one is gone, at the end of its animation, or an answer in between would speak on a screen
+ * that is going away. Turning the device, or leaving the app, pauses the activity as well, and is not leaving.
+ */
+@Composable
+internal fun LeavingScreen(inFront: () -> Unit, left: () -> Unit) {
+    val activity = LocalContext.current.activity()
+    LifecycleResumeEffect(Unit) {
+        inFront()
+        onPauseOrDispose {
+            if ((activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != false) left()
         }
     }
 }

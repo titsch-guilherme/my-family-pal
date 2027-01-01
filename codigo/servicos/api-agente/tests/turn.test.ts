@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { runTurn } from '../src/application/turn.ts';
+import { runTurn, type TurnInput } from '../src/application/turn.ts';
 import { DEFAULT_OUTPUT_TOKENS, turnLimitsOf } from '../src/domain/limits.ts';
 import { DEFAULT_SETTINGS } from '../src/domain/usage-settings.ts';
 import { ModelError, type LanguageModel } from '../src/ports/language-model.ts';
+import type { AssistantTool } from '../src/ports/tools.ts';
 import type { TurnLog } from '../src/ports/turn-log.ts';
 import { GUILHERME } from './helpers.ts';
+import { ScriptedModel, call, say } from './scripted-model.ts';
 
-const run = (model: LanguageModel, stopped = new AbortController().signal, instructions = 'rules', record: TurnLog['record'] = () => undefined) => {
+const run = (model: LanguageModel, stopped = new AbortController().signal, instructions = 'rules', record: TurnLog['record'] = () => undefined, over: Partial<TurnInput> = {}) => {
   const caller = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'c', traceparent: 't' };
   return runTurn(
     { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit: () => undefined, log: { record, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
     {
+      closed: [],
       messageId: 'm',
       instructions,
       context: 'who',
@@ -18,11 +21,20 @@ const run = (model: LanguageModel, stopped = new AbortController().signal, instr
       tools: [],
       toolContext: { caller, member: GUILHERME, locale: 'pt-BR', conversationId: 'c', now: new Date('2026-12-08T13:30:00.000Z'), today: '2026-12-08' },
       stopped,
+      ...over,
     },
   );
 };
 
 describe('runTurn', () => {
+  it('a change that is not made again is recorded as repeated, and never as a block (DIV-2815)', async () => {
+    const records: unknown[] = [];
+    const tool: AssistantTool = { name: 'record_progress', description: '', inputSchema: {}, change: 'direct', validate: () => [], run: () => Promise.reject(new Error('made again')) };
+    const model = new ScriptedModel(call('record_progress', { value: 82 }), say('Já está registrado.'));
+    const { outcome, changed } = await run(model, undefined, undefined, (event, { reason }) => void records.push([event, reason]), { tools: [tool], closed: [{ tool: 'record_progress', args: { value: 82 } }] });
+    expect({ state: outcome.state, changed, records }).toEqual({ state: 'complete', changed: false, records: [['tool.repeated', 'made_before']] });
+  });
+
   it('what was generated until "Parar" counts, even when a piece still arrives after it', async () => {
     const stop = new AbortController();
     const model: LanguageModel = {

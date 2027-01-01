@@ -187,6 +187,8 @@ public struct FakeMenuState: Sendable {
     public var failRestrictionsOf: Set<String> = []
     /// While on, the restrictions are still loading.
     public var holdRestrictions = false
+    /// The service is still calculating: the preview does not answer.
+    public var holdPreview = false
     /// The list of dishes is from before the restrictions were set: it warns of nothing.
     public var staleDishes = false
 

@@ -21,6 +21,8 @@
 
     <string name="nav_menu_section">Menu</string>
 
+    <string name="data_offline_action">Offline. Try again when you\'re online</string>
+
     <string name="nutrition_breakfast">Breakfast</string>
     <string name="nutrition_lunch">Lunch</string>
     <string name="nutrition_afternoon_snack">Afternoon snack</string>
@@ -347,6 +349,8 @@
     <string name="shopping_gone">This item is no longer on the list.</string>
 
     <string name="menu_meal_full">A meal can have up to 10 items.</string>
+    <string name="menu_week_full">A week can have up to 150 items.</string>
+    <string name="menu_menu_too_large">This week\'s menu got too big. Remove some items and try again.</string>
     <string name="menu_add_item">Add item</string>
     <string name="menu_add_item_to">Add item to %1$s</string>
     <string name="menu_remove_item">Remove</string>
