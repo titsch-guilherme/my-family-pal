@@ -39,7 +39,10 @@ export function createFetchHttpClient(options: FetchHttpClientOptions): Streamin
     if (request.idempotencyKey !== undefined) headers.set(HeaderNames.idempotencyKey, request.idempotencyKey);
 
     if (request.authenticated !== false && options.session) {
-      const token = await options.session.getAccessToken();
+      // Sent without a token, the request would come back refused (401), and nobody asks a refusal again (DIV-2786).
+      const token = await options.session.getAccessToken().catch((cause: unknown) => {
+        throw connectionError(request, timeout, correlationId, cause);
+      });
       if (token) headers.set(HeaderNames.authorization, `Bearer ${token}`);
     }
 

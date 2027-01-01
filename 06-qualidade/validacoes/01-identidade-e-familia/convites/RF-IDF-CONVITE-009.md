@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [web-app, app-android, app-ios, landing-page]
 rf: RF-IDF-CONVITE-009
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-CONVITE-009 Tela de aceite: convite válido
@@ -24,14 +24,14 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sem recusa explícita (decidido em 2026-12-08, PQ-034)` | `cd6ccbcccf759a67` | E2 |
 | RN | `RN-IDF-CONVITE-015` | `ac03aa3851e1c80a` | E2 |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E2 |
-| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E5 |
+| Tela | `identidade-e-familia/AceitarConvite` | `37c68950fc9cd51e` | E6 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E6 |
-| Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` | E2 |
+| Fluxo | `identidade-e-familia/03-aceitar-convite` | `458ca73cf75cdfd9` | E6 |
 
 ## 1. Critérios de aceite → testes
 
@@ -39,14 +39,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Convite válido | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Convite válido | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Convite válido | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Convite válido | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Convite válido | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E6 | passou |
+| C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Convite válido | web | unidade (Vitest, rota pública sem poder renovar a sessão) | `codigo/apps/web-app/modules/family/tests/http-family-gateway.test.ts` | Local (Vitest) | E7 | passou |
 
 ## 2. Execuções
 
@@ -60,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
 | E5 | 2026-12-16 | `98d21922d` | Local macOS: Vitest (web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR do convite relido (branch `claude/project-thread-n2oaao`, DEC-473); web-app family 155, landing-page 176, Android 1756, iOS Family 168 e snapshots 115; nenhum falhou. Jornada 03 do Maestro no emulador Android contra dev com este código: passou (2026-12-16). No iOS o app de dev não recebe o link do convite (PQ-182): sem E2E do aceite no app |
 | E6 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, ios, land, web, depois da mudança do Sheet e do ActionDock |
+| E7 | 2027-01-01 | `a1cbe1487d` | Local Linux (nuvem): Vitest (web) e capturas no Chromium | passou | [PR 1209](https://github.com/titsch-guilherme/my-family-pal/pull/1209), `DIV-2786`: sem conseguir renovar a sessão agora, o pedido conta como falha de rede, e as rotas públicas seguem abrindo; web-auth 90, web-networking 64, web-runtime 8, família 241, conta 49, shell 257 e teclado 70, sem falha; capturas do login, da conta e do convite refeitas, 99,6% ou mais |
 
 ## 3. RNF verificados junto
 
@@ -76,6 +78,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-13 | Componente `Sheet` 893ee580→d93df143 | C01, C02 | — | E4 |
 | V3 | 2026-12-16 | Tela `identidade-e-familia/AceitarConvite` d67a1e89→8e8304c3 | C01, C02 | — | E5 |
 | V4 | 2026-12-16 | Componente `Sheet` d93df143→3bc0c698 | C01, C02 | — | E6 |
+| V5 | 2027-01-01 | só web: Tela `identidade-e-familia/AceitarConvite` 8e8304c3→37c68950; Fluxo `identidade-e-familia/03-aceitar-convite` d0a13056→458ca73c | C01, C02 | — | E7 |
+| V6 | 2027-01-01 | só and, ios, land: Tela `identidade-e-familia/AceitarConvite` falta em and, ios, land; Fluxo `identidade-e-familia/03-aceitar-convite` falta em and, ios, land | — | C01: no protótipo só mudou o estado de quem já está em outra família (textos, ícone e botões), e no fluxo só o convite indisponível; C02: no protótipo só mudou o estado de quem já está em outra família, e no fluxo só o convite indisponível | E6 |
 
 ## 5. Critérios retirados
 
