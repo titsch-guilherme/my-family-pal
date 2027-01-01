@@ -134,16 +134,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar um item só para uma pessoa | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
 | C05 Ver a refeição na semana | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
 | C07 Aviso de restrição para quem come | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (JVM, Gradle, nuvem) | E11 | passou |
-| C01 Compor o almoço com alimentos da busca | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C02 Porção de partida | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C03 Quantidades de cada pessoa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C04 Mudar um item só para uma pessoa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C05 Ver a refeição na semana | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C06 Adicionar e tirar um item | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C07 Aviso de restrição para quem come | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C09 Registrar o planejado com vários itens | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C10 Lista de compras com alimentos avulsos | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
-| C12 Alimento sem refeição marcada | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E12 | passou |
+| C01 Compor o almoço com alimentos da busca | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C02 Porção de partida | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C03 Quantidades de cada pessoa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C04 Mudar um item só para uma pessoa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C05 Ver a refeição na semana | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C06 Adicionar e tirar um item | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C07 Aviso de restrição para quem come | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C09 Registrar o planejado com vários itens | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C10 Lista de compras com alimentos avulsos | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
+| C12 Alimento sem refeição marcada | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/39-refeicao-com-varios-alimentos.yaml` | dev | E16 | passou |
 | C01 Compor o almoço com alimentos da busca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
 | C02 Porção de partida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
 | C03 Quantidades de cada pessoa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio021Tests.swift` | Local (swift test, macOS) | E13 | passou |
@@ -189,6 +189,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2027-01-01 | `ef9789fa24` | Local (swift test, macOS) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): suítes `Foods` 373, `Menu` 228, `Recipes` 76, `Core` 208, `Goals` 213 e `Workouts` 645, sem falha, na junção com o PR 1169 |
 | E14 | 2027-01-01 | `78c3a6fa37` | dev (Maestro, simulador do iPhone, iOS 27.2) | passou | [PR 1158](https://github.com/titsch-guilherme/my-family-pal/pull/1158): jornada 02/39 do iPhone, às 15:31 UTC, com o mesmo código do app e o mesmo roteiro deste PR |
 | E15 | 2027-01-01 | `70ee075b4f` | Local (JVM, Gradle, nuvem) | passou | [PR 1177](https://github.com/titsch-guilherme/my-family-pal/pull/1177): DIV-2677, DIV-2678 e DIV-2679 no Android; suíte completa do app Android: 5.369 testes, nenhuma falha |
+| E16 | 2027-01-01 | `bb0939dfd8` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/39 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

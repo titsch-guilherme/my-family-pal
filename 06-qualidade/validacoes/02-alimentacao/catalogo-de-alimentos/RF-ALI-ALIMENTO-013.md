@@ -61,14 +61,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Detalhe com nutrientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-013.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Detalhe com nutrientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento013Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Detalhe com nutrientes | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E4 | passou |
 | C01 Detalhe com nutrientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento013Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Detalhe com nutrientes | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/11-codigo-de-barras-e-escolhidos.yaml` | dev | E5 | passou |
 | C01 Detalhe com nutrientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Nutriente não informado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-013.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Nutriente não informado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento013Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Nutriente não informado | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/01-catalogo-de-alimentos.yaml` | dev | E6 | passou |
 | C02 Nutriente não informado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento013Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Nutriente não informado | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Cadastrar nutrientes opcionais | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-013.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Cadastrar nutrientes opcionais | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento013Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Cadastrar nutrientes opcionais | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/01-catalogo-de-alimentos.yaml` | dev | E6 | passou |
 | C03 Cadastrar nutrientes opcionais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento013Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Cadastrar nutrientes opcionais | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-013.test.tsx` | Local (Vitest) | E1 | passou |
 
@@ -81,6 +85,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2027-01-01 | `ea5a0158d1` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-DIARIO-021` no Android (branch `claude/registro-termina-sozinho-android-1798787663`); as linhas sob Gordura usam o nome curto (DIV-2752); testes e Lint do módulo `feature:foods`, nenhuma falha |
+| E4 | 2027-01-01 | `78a48a70e9` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/11 do Android no emulador, com o app de dev desse commit |
+| E5 | 2027-01-01 | `c32535b551` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/11 do iPhone no simulador, com o app de dev desse commit |
+| E6 | 2027-01-01 | `78a48a70e9` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/01 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 
