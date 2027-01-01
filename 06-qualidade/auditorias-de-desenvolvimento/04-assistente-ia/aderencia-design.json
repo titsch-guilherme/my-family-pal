@@ -11762,8 +11762,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:24"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:23:56"
     },
     {
       "arquivo": "web-assistente-treino-desatualizado-expanded.png",
@@ -11785,8 +11785,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:26"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:23:58"
     },
     {
       "arquivo": "web-assistente-treino-desatualizado-large.png",
@@ -11799,17 +11799,17 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-treino-desatualizado-large-light-web.png",
       "diff_img": "diff-web-assistente-treino-desatualizado-large.png",
-      "ssim": 0.9817,
+      "ssim": 0.9812,
       "layout": 1,
-      "cor": 0.9953,
+      "cor": 0.9943,
       "conteudo": 0.2814,
-      "aderencia": 0.9899,
+      "aderencia": 0.9895,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:27"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:23:59"
     },
     {
       "arquivo": "web-assistente-treino-desatualizado-medium.png",
@@ -11831,8 +11831,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:29"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:01"
     },
     {
       "arquivo": "web-assistente-treino-descanso-compact.png",
@@ -12314,8 +12314,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:30"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:02"
     },
     {
       "arquivo": "web-assistente-treino-fora-do-limite-expanded.png",
@@ -12328,17 +12328,17 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-treino-fora-do-limite-expanded-light-web.png",
       "diff_img": "diff-web-assistente-treino-fora-do-limite-expanded.png",
-      "ssim": 0.9791,
+      "ssim": 0.9788,
       "layout": 0.9997,
       "cor": 0.9951,
       "conteudo": 0.4263,
-      "aderencia": 0.9885,
+      "aderencia": 0.9884,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:32"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:03"
     },
     {
       "arquivo": "web-assistente-treino-fora-do-limite-large.png",
@@ -12360,8 +12360,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:33"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:05"
     },
     {
       "arquivo": "web-assistente-treino-fora-do-limite-medium.png",
@@ -12383,8 +12383,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:35"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:06"
     },
     {
       "arquivo": "web-assistente-treino-hoje-compact.png",
@@ -13234,8 +13234,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:36"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:07"
     },
     {
       "arquivo": "web-assistente-treino-serie-desfeita-compact.png",
@@ -13257,8 +13257,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:38"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:09"
     },
     {
       "arquivo": "web-assistente-treino-serie-desfeita-expanded.png",
@@ -13280,8 +13280,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:39"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:10"
     },
     {
       "arquivo": "web-assistente-treino-serie-desfeita-large.png",
@@ -13298,13 +13298,13 @@
       "layout": 1,
       "cor": 0.996,
       "conteudo": 0.3182,
-      "aderencia": 0.9925,
+      "aderencia": 0.9924,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:41"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:12"
     },
     {
       "arquivo": "web-assistente-treino-serie-desfeita-medium.png",
@@ -13326,8 +13326,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:42"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:13"
     },
     {
       "arquivo": "web-assistente-treino-serie-expanded.png",
@@ -13349,8 +13349,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:44"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:14"
     },
     {
       "arquivo": "web-assistente-treino-serie-large.png",
@@ -13372,8 +13372,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:45"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:16"
     },
     {
       "arquivo": "web-assistente-treino-serie-medium.png",
@@ -13386,17 +13386,17 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-treino-serie-medium-light-web.png",
       "diff_img": "diff-web-assistente-treino-serie-medium.png",
-      "ssim": 0.9758,
+      "ssim": 0.9753,
       "layout": 1,
       "cor": 0.9929,
       "conteudo": 0.4254,
-      "aderencia": 0.9865,
+      "aderencia": 0.9862,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:47"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:17"
     },
     {
       "arquivo": "web-assistente-treino-serie-voz-compact.png",
@@ -13418,8 +13418,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:48"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:18"
     },
     {
       "arquivo": "web-assistente-treino-serie-voz-expanded.png",
@@ -13432,17 +13432,17 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-treino-serie-voz-expanded-light-web.png",
       "diff_img": "diff-web-assistente-treino-serie-voz-expanded.png",
-      "ssim": 0.9699,
+      "ssim": 0.9775,
       "layout": 1,
-      "cor": 0.9945,
-      "conteudo": 0.4057,
-      "aderencia": 0.9839,
+      "cor": 0.9946,
+      "conteudo": 0.4051,
+      "aderencia": 0.9877,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:49"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:20"
     },
     {
       "arquivo": "web-assistente-treino-serie-voz-large.png",
@@ -13455,17 +13455,17 @@
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "prototipo_img": "proto-Assistente-treino-serie-voz-large-light-web.png",
       "diff_img": "diff-web-assistente-treino-serie-voz-large.png",
-      "ssim": 0.9773,
+      "ssim": 0.9831,
       "layout": 1,
       "cor": 0.9958,
-      "conteudo": 0.3194,
-      "aderencia": 0.9878,
+      "conteudo": 0.3189,
+      "aderencia": 0.9907,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:51"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:21"
     },
     {
       "arquivo": "web-assistente-treino-serie-voz-medium.png",
@@ -13487,8 +13487,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "6e72e7fd",
-      "comparado_em": "2027-01-01T21:44:52"
+      "sha": "47f779e5e0",
+      "comparado_em": "2027-01-01T22:24:23"
     },
     {
       "arquivo": "web-assistente-treino-troca-compact.png",
