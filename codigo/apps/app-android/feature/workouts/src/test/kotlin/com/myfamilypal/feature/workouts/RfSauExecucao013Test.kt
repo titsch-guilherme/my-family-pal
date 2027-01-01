@@ -2,6 +2,9 @@ package com.myfamilypal.feature.workouts
 
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
+import com.myfamilypal.core.testing.EN_US
+import com.myfamilypal.core.testing.PT_BR
+import com.myfamilypal.core.testing.withLocale
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.shownLoad
 import com.myfamilypal.feature.workouts.adapters.inbound.storedLoad
@@ -28,7 +31,9 @@ class RfSauExecucao013Test {
     @Test
     fun `(RF-SAU-EXECUCAO-013) C01 Carga sugerida em libras`() {
         assertEquals(30.9, shownLoad(14.0))
-        assertEquals("30.9", WorkoutSessionViewModel.plain(14.0))
+        // The field has the decimal mark of the language (DIV-2637), whatever the language of the machine that runs the test.
+        withLocale(PT_BR) { assertEquals("30,9", WorkoutSessionViewModel.plain(14.0)) }
+        withLocale(EN_US) { assertEquals("30.9", WorkoutSessionViewModel.plain(14.0)) }
     }
 
     @Test
