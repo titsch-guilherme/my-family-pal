@@ -196,7 +196,7 @@ class ToolGate {
 
   /** What exists and would be there twice, with the tool that changes it. */
   #alreadyThere({ name, change }: AssistantTool, input: unknown): ToolOutcome | undefined {
-    const there = change ? createdBefore(this.#toChange, name, input) : undefined;
+    const there = change ? createdBefore(this.#toChange, name, input, { memberId: this.#context.member.memberId }) : undefined;
     const update = name.replace(/^(create|propose)_/, 'update_');
     return there && this.#tools.has(update) ? alreadyThere(there, update) : undefined;
   }
