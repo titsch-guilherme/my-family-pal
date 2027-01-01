@@ -10698,6 +10698,7 @@
         "n"
       ],
       "destinos": [
+        "android:foods",
         "ios:foods",
         "web:foods"
       ],

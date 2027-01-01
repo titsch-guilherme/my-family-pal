@@ -9,6 +9,7 @@ import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -31,8 +32,8 @@ class RfAppTela002Test : FoodsScreenTest() {
         override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> =
             later { real.logFood(familyId, memberId, date, meal, items) }
 
-        override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>): MfpResult<Unit> =
-            later { real.updateDiaryEntry(familyId, entryId, meal, measureId, quantity, ingredientAmounts) }
+        override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges?): MfpResult<Unit> =
+            later { real.updateDiaryEntry(familyId, entryId, meal, measureId, quantity, ingredientAmounts, quick) }
 
         override suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult> =
             later { real.copyDiaryMeal(familyId, memberId, fromDate, fromMeal, toDate, toMeal) }

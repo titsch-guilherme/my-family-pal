@@ -2,11 +2,9 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,7 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
@@ -46,7 +43,6 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
-import com.myfamilypal.core.designsystem.components.MfpFieldPlace
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpFoodBadge
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
@@ -68,7 +64,6 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTabs
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
-import com.myfamilypal.core.designsystem.components.mfpFieldPlace
 import com.myfamilypal.core.designsystem.components.mfpShowAtEach
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.FoodUnits
@@ -660,22 +655,9 @@ private fun HowMuchScreen(
  */
 @Composable
 private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onLog: (LogItem.Quick) -> Unit, onClose: () -> Unit) {
-    var name by retain { mutableStateOf("") }
-    var kcalText by retain { mutableStateOf("") }
-    var carbs by retain { mutableStateOf("") }
-    var protein by retain { mutableStateOf("") }
-    var fat by retain { mutableStateOf("") }
+    val fields = retain { QuickFieldsState() }
     var tried by retain { mutableStateOf(false) }
-    fun number(text: String): Double? = if (text.isBlank()) null else typedNumber(text).toDoubleOrNull() ?: Double.NaN
-    val k = number(kcalText)
-    val kcalOk = k != null && !k.isNaN() && k == Math.floor(k) && k >= 1 && k <= 5000
-    fun macroOk(text: String) = number(text).let { it == null || (!it.isNaN() && it >= 0 && it <= 500) }
-    val valid = kcalOk && macroOk(carbs) && macroOk(protein) && macroOk(fat) && name.trim().length <= 60
-    // The calories, the first field to correct, may be above what is on screen (DIV-2651).
-    val kcalPlace = remember { MfpFieldPlace() }
     val scope = rememberCoroutineScope()
-    val optional = stringResource(R.string.nutrition_optional)
-    val macroError = stringResource(R.string.add_food_macro_limit)
     // While it is sent, going back keeps the screen (RF-APP-TELA-002 C05).
     BackHandler { if (!busy) onClose() }
     FoodsFrame(
@@ -688,49 +670,14 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
             MfpActionDock(nutri = true) {
                 MfpButton(stringResource(R.string.nutrition_log), {
                     tried = true
-                    if (valid) {
-                        onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
-                    } else if (!kcalOk) {
-                        scope.launch { kcalPlace.show() }
-                    }
+                    val texts = fields.texts
+                    if (texts.valid) onLog(LogItem.Quick(texts.values, texts.name.trim().ifEmpty { null })) else scope.launch { fields.showWrong() }
                 }, Modifier.fillMaxWidth(), large = true, busy = busy)
             }
         },
     ) {
         Note(stringResource(R.string.add_food_quick_hint))
-        MfpField(
-            label = stringResource(R.string.nutrition_calories),
-            value = kcalText,
-            onValueChange = { kcalText = it },
-            modifier = Modifier.mfpFieldPlace(kcalPlace),
-            kind = MfpFieldKind.Integer,
-            unit = "kcal",
-            error = if (tried && !kcalOk) stringResource(R.string.add_food_quick_limit) else null,
-        )
-        MfpField(label = stringResource(R.string.add_food_description), value = name, onValueChange = { name = it }, optionalLabel = optional, help = stringResource(R.string.add_food_description_hint), maxLength = 60)
-        val carbsField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_carbs), value = carbs, onValueChange = { carbs = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(carbs)) macroError else null) }
-        val proteinField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = { protein = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(protein)) macroError else null) }
-        val fatField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = { fat = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(fat)) macroError else null) }
-        if (mfpCompactWindow()) {
-            // Prototype `sx-fields`: the macros 16 dp apart, more than the 12 dp of the page.
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                carbsField(Modifier)
-                proteinField(Modifier)
-                fatField(Modifier)
-            }
-        } else {
-            // From 600 px, in two columns.
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
-                    carbsField(Modifier.weight(1f))
-                    proteinField(Modifier.weight(1f))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    fatField(Modifier.weight(1f))
-                    Spacer(Modifier.weight(1f))
-                }
-            }
-        }
+        QuickFields(fields, showErrors = tried)
         if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
     }
 }

@@ -1,0 +1,131 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-020] 37 alterar calorias rápidas"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 37 — Alterar os valores de um registro de calorias rápidas (módulo 02, Android). Caixa preta contra dev
+# (ADR-0066): uma conta de teste vazia registra calorias rápidas no almoço e muda um valor por vez em "Alterar registro".
+# Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-020 · C01, C02, C03, C04 e C06
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Café na padaria"
+      KCAL: "250"
+      CARBOIDRATO: "30"
+      PROTEINA: "8"
+      GORDURA: "5"
+
+# Fora do limite não salva; só as calorias mudam, e os outros valores ficam (C06 e C01).
+- runFlow:
+    file: ../../subflows/alterar-calorias-rapidas.yaml
+    env:
+      REGISTRO: "Café na padaria"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "5001"
+- extendedWaitUntil:
+    visible: "Informe de 1 a 5.000 kcal."
+    timeout: 15000
+- tapOn: "Salvar"
+- assertVisible: "Alterar registro"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "300"
+- assertNotVisible: "Informe de 1 a 5.000 kcal."
+- takeScreenshot: ${PLAT}-e2e-02-37-alterar-registro
+- runFlow: ../../subflows/salvar-calorias-rapidas.yaml
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Café na padaria"
+      VALOR: "300 kcal"
+
+# Só a proteína muda (C02), a gordura apagada volta a ficar sem valor (C03) e a descrição é trocada (C04).
+- runFlow:
+    file: ../../subflows/alterar-calorias-rapidas.yaml
+    env:
+      REGISTRO: "Café na padaria"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "12"
+- runFlow: ../../subflows/salvar-calorias-rapidas.yaml
+- runFlow:
+    file: ../../subflows/alterar-calorias-rapidas.yaml
+    env:
+      REGISTRO: "Café na padaria"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: ""
+- scrollUntilVisible:
+    element: "Descrição.*"
+    direction: UP
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Descrição.*"
+- eraseText: 40
+- inputText: "Lanche da rua"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow: ../../subflows/salvar-calorias-rapidas.yaml
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Lanche da rua"
+      VALOR: "300 kcal"
+
+# Os nutrientes do dia têm as calorias e a proteína novas, o carboidrato de antes e nenhuma gordura (C01, C02 e C03).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Mais ações"
+- tapOn: "Nutrientes de hoje"
+- extendedWaitUntil:
+    visible: "300 kcal"
+    timeout: 15000
+- assertVisible: "12 g"
+- assertVisible: "30 g"
+- assertVisible: "0 g"
+- takeScreenshot: ${PLAT}-e2e-02-37-nutrientes-de-hoje

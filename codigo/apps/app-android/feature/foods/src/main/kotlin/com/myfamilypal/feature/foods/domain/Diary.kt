@@ -227,3 +227,16 @@ object DiaryRules {
         (kcal * p.fat / 100 / 9).roundToInt(),
     )
 }
+
+/** What changes in an entry of quick calories, each value on its own (RN-ALI-DIARIO-023): null stays as it is. */
+data class QuickChanges(
+    val kcal: Double? = null,
+    val proteinG: Double? = null,
+    val carbsG: Double? = null,
+    val fatG: Double? = null,
+    /** Empty goes back to the default description. */
+    val name: String? = null,
+) {
+    val hasValues get() = kcal != null || proteinG != null || carbsG != null || fatG != null
+    val isEmpty get() = !hasValues && name == null
+}

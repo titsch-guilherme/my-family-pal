@@ -401,6 +401,7 @@
     <string name="add_food_logged_one">%1$s registrado no %2$s.</string>
     <string name="add_food_quick_limit">Informe de 1 a 5.000 kcal.</string>
     <string name="add_food_macro_limit">Até 500 g.</string>
+    <string name="add_food_macros_above">Pelos macros, seriam cerca de %1$s kcal. Vale o que você informou.</string>
     <string name="add_food_quantity_invalid">Informe uma quantidade maior que 0.</string>
     <string name="add_food_quantity_too_large">Informe uma quantidade menor.</string>
 

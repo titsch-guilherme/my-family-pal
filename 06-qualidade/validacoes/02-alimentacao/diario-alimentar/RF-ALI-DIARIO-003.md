@@ -110,6 +110,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-31 | `3e432f0549` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1114; jornadas 02/03 (MMB), 02/11 e 02/14 (Air) passaram inteiras |
 | E13 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; aviso só de dieta com a pergunta e quantidade acima do limite; pacote `Foods` do app-ios 354 de 354 |
 | E14 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornadas 02/03, 02/11, 02/14 e 02/28 passaram inteiras na primeira vez, com o C07 na 02/28 |
+| E15 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornadas 02/03 e 02/38, com o aviso de dieta (C07), passaram inteiras, no lote com os PRs 1127 e 1128 |
 
 ## 3. RNF verificados junto
 

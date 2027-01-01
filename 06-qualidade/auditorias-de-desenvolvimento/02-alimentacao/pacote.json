@@ -791,7 +791,7 @@
     "TEXTO:diary.restrictionsUncheckedTitle": "cb542866e0124a45",
     "TEXTO:menu.restrictionsUnread": "16e0e3f690a31ec4",
     "TEXTO:menu.restrictionsUnreadMany": "1968ddd27a1eb421",
-    "TEXTO:addFood.macrosAbove": "fce962491a42ccc8",
+    "TEXTO:addFood.macrosAbove": "1aa0c6ae8d29744d",
     "TEXTO:addFood.addCount": "b512fb2d7598cf24",
     "TEXTO:addFood.addCountOne": "3946573897a63591",
     "TEXTO:addFood.addTo": "ae430caefdc65f31",
@@ -17175,6 +17175,15 @@
       "para": "876387bbd024165b"
     },
     {
+      "item": "TEXTO:addFood.macrosAbove",
+      "classe": "decisao",
+      "ref": "DEC-2720",
+      "em": "2026-12-31T23:47:30",
+      "sha": "b6f8f645bf",
+      "de": "d73e9373de4da8c5",
+      "para": "f1a0cbcc099329ea"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "decisao",
       "ref": "DEC-2700",
@@ -17614,6 +17623,15 @@
       "sha": "1067151109",
       "de": "",
       "para": "664694d45ca3e672"
+    },
+    {
+      "item": "TEXTO:addFood.macrosAbove",
+      "classe": "mecanica",
+      "ref": "DEC-054",
+      "em": "2027-01-01T03:58:13",
+      "sha": "e1b75c9eff",
+      "de": "f1a0cbcc099329ea",
+      "para": "1aa0c6ae8d29744d"
     }
   ]
 }

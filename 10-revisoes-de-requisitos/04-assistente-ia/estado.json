@@ -398,20 +398,6 @@
         },
         {
           "rodada": "2026-12-28-r26",
-          "data": "2027-01-01",
-          "revisor": "Coordenador do projeto, por delegação do Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção",
-          "divergencias": [
-            "DIV-1257"
-          ],
-          "hash": "a2adc9d04237f8aa",
-          "hash_anterior": "01ab0c52877d6c8c",
-          "feedback": "correção mecânica (DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção); DIV-1257"
-        },
-        {
-          "rodada": "2026-12-28-r26",
           "data": "2026-12-31",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -423,6 +409,48 @@
           "hash": "d63eba21e24cafe3",
           "hash_anterior": "01ab0c52877d6c8c",
           "feedback": "correção mecânica (DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele); DIV-1258"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a junção de textos já aprovados não muda nenhum deles",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "c4c59921eb3d1e2e",
+          "hash_anterior": "720e3ba1593c0081",
+          "feedback": "correção mecânica (DEC-054: a junção de textos já aprovados não muda nenhum deles); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02",
+          "divergencias": [
+            "DIV-2721"
+          ],
+          "hash": "b16df1181070f6c6",
+          "hash_anterior": "00a4755be4799870",
+          "feedback": "correção mecânica (DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02); DIV-2721"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "a2adc9d04237f8aa",
+          "hash_anterior": "01ab0c52877d6c8c",
+          "feedback": "correção mecânica (DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção); DIV-1257"
         },
         {
           "rodada": "2026-12-28-r26",
@@ -465,20 +493,6 @@
           "hash": "de4da63413df292d",
           "hash_anterior": "c3378f8a2f971f0f",
           "feedback": "correção mecânica (DEC-2700: textos da r38); DIV-2700"
-        },
-        {
-          "rodada": "2026-12-28-r26",
-          "data": "2026-12-31",
-          "revisor": "Coordenador do projeto, por delegação do Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: a junção de textos já aprovados não muda nenhum deles",
-          "divergencias": [
-            "DIV-1257"
-          ],
-          "hash": "c4c59921eb3d1e2e",
-          "hash_anterior": "720e3ba1593c0081",
-          "feedback": "correção mecânica (DEC-054: a junção de textos já aprovados não muda nenhum deles); DIV-1257"
         },
         {
           "rodada": "2026-12-28-r26",
@@ -528,6 +542,20 @@
           "revisor": "Coordenador do projeto, por delegação do Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02",
+          "divergencias": [
+            "DIV-2721"
+          ],
+          "hash": "4dbd75d96fd0f83c",
+          "hash_anterior": "c4c59921eb3d1e2e",
+          "feedback": "correção mecânica (DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02); DIV-2721"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-2721: regra e textos aprovados pelo responsável",
           "divergencias": [
             "DIV-2723"
@@ -542,7 +570,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "c4c59921eb3d1e2e"
+      "hash": "4dbd75d96fd0f83c"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
