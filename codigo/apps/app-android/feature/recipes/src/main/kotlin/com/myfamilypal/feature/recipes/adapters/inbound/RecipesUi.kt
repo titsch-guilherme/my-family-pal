@@ -45,6 +45,7 @@ import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpLoadError
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
@@ -173,13 +174,8 @@ internal fun RecipesLoading(shape: RecipesShape, what: String = stringResource(R
 }
 
 @Composable
-internal fun RecipesLoadError(onRetry: (() -> Unit)?) {
-    MfpEmptyState(
-        title = stringResource(R.string.common_load_error),
-        tone = MfpTone.Danger,
-        actions = onRetry?.let { retry -> { MfpButton(stringResource(R.string.common_retry), retry, style = MfpButtonStyle.Outline) } },
-    )
-}
+internal fun RecipesLoadError(onRetry: (() -> Unit)?, onReconnect: (() -> Unit)? = onRetry) =
+    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry, onReconnect)
 
 /** Small note under a block: 13 sp, secondary. */
 @Composable

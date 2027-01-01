@@ -333,8 +333,10 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         _pastWeeks.value = Load.Loading
         viewModelScope.launch {
             val weeks = (1..PAST_WEEKS).map { s.weekStart.minusWeeks(it) }
-            val found = weeks.map { w -> async { (useCases.week(s.context, w) as? MfpResult.Success)?.value } }.awaitAll().filterNotNull()
-            _pastWeeks.value = Load.Ready(found)
+            val read = weeks.map { w -> async { useCases.week(s.context, w) } }.awaitAll()
+            // None could be read: there may be weeks to repeat, and the sheet does not say there are none.
+            val failed = read.filterIsInstance<MfpResult.Failure>()
+            _pastWeeks.value = if (failed.size == read.size) Load.Failed(failed.first().error) else Load.Ready(read.mapNotNull { (it as? MfpResult.Success)?.value })
         }
     }
 

@@ -69,7 +69,7 @@ fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(
         FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onBarcode = viewModel::scanIngredient, onDone = viewModel::ingredientChosen)
         return
     }
-    FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save)
+    FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save, viewModel::retry)
 }
 
 @Composable
@@ -82,6 +82,7 @@ internal fun FoodFormScreen(
     onEdit: ((FoodForm) -> FoodForm) -> Unit,
     onAddIngredient: () -> Unit,
     onSave: () -> FormField?,
+    onReconnect: () -> Unit = {},
 ) {
     val places = remember { FormField.entries.associateWith { MfpFieldPlace() } }
     val scope = rememberCoroutineScope()
@@ -103,7 +104,7 @@ internal fun FoodFormScreen(
     ) {
         when (state) {
             Load.Loading -> FoodsLoading(FoodsShape.Item)
-            is Load.Failed -> FoodsLoadError(null)
+            is Load.Failed -> FoodsLoadError(null, onReconnect)
             is Load.Ready -> FormBody(state.value, error, attempt, places, onEdit, onAddIngredient)
         }
     }

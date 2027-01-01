@@ -69,6 +69,8 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.LocalMfpOnline
+import com.myfamilypal.core.designsystem.components.MfpLoadError
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMealCard
 import com.myfamilypal.core.designsystem.components.MfpMealServing
@@ -246,13 +248,12 @@ private fun DayCards(still: Boolean) {
 }
 
 @Composable
-internal fun MenuLoadError(onRetry: (() -> Unit)?) {
-    MfpEmptyState(
-        title = stringResource(R.string.common_load_error),
-        tone = MfpTone.Danger,
-        actions = onRetry?.let { retry -> { MfpButton(stringResource(R.string.common_retry), retry, style = MfpButtonStyle.Outline) } },
-    )
-}
+internal fun MenuLoadError(onRetry: (() -> Unit)?, onReconnect: (() -> Unit)? = onRetry) =
+    MfpLoadError(stringResource(R.string.common_load_error), stringResource(R.string.data_offline_action), stringResource(R.string.common_retry), onRetry, onReconnect)
+
+/** The same for a part of the screen, in a banner. */
+@Composable
+internal fun loadErrorText() = stringResource(if (LocalMfpOnline.current) R.string.common_load_error else R.string.data_offline_action)
 
 /** Small note: 13 sp, secondary. */
 @Composable
