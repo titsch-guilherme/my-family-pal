@@ -1012,17 +1012,17 @@
       "id": "saude-e-exercicios/ExecucaoTreino",
       "titulo": "Execução guiada do treino",
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "a1d889b2e7fa03c2",
+      "hash": "65b5b4e977528de9",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
         "RF-SAU-EXECUCAO-004": "8918a0d6e884b6b8",
-        "RF-SAU-EXECUCAO-005": "c2710143176826b4",
+        "RF-SAU-EXECUCAO-005": "dc5813e6514a66db",
         "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
@@ -1253,6 +1253,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a1d889b2e7fa03c2"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "65b5b4e977528de9"
         }
       ]
     },
@@ -1891,14 +1899,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c2710143176826b4"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc5813e6514a66db"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r39",
-      "data": "2026-12-26",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "c2710143176826b4"
+      "hash": "dc5813e6514a66db"
     },
     "RF:RF-SAU-EXECUCAO-006": {
       "tipo": "RF",
@@ -2145,14 +2161,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "eb53a640244654ca"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "898b9c184e9e0f14"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "eb53a640244654ca"
+      "hash": "898b9c184e9e0f14"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -2576,14 +2600,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a9707cc7c7e18656"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "08be226f573ba5ca"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "a9707cc7c7e18656"
+      "hash": "08be226f573ba5ca"
     },
     "RF:RF-SAU-OBJETIVO-005": {
       "tipo": "RF",
@@ -2642,14 +2674,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b18fc9f305791d54"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2be71981a4546d27"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "b18fc9f305791d54"
+      "hash": "2be71981a4546d27"
     },
     "RF:RF-SAU-OBJETIVO-007": {
       "tipo": "RF",
@@ -2732,14 +2772,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5e800f24a59362d1"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6b03065136aa142b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "5e800f24a59362d1"
+      "hash": "6b03065136aa142b"
     },
     "RF:RF-SAU-PROGRESSO-001": {
       "tipo": "RF",
@@ -3717,14 +3765,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "863e1849bde4e57a"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fc9548e17bf2f1b7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "data": "2026-12-16",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "863e1849bde4e57a"
+      "hash": "fc9548e17bf2f1b7"
     },
     "COMP:SegmentedControl": {
       "tipo": "COMP",
@@ -4155,21 +4211,29 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6e857dfc0ef856f0"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bf8c1aad3bef321b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r43",
+      "rodada": "2027-01-01-r45",
       "data": "2027-01-01",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "6e857dfc0ef856f0",
+      "hash": "bf8c1aad3bef321b",
       "rfs_hash": {
-        "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
+        "RF-SAU-EXECUCAO-015": "b126d9cb4dbea468",
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
         "RF-SAU-OBJETIVO-002": "d44ccdd0197a1b1f",
-        "RF-SAU-OBJETIVO-004": "a9707cc7c7e18656",
+        "RF-SAU-OBJETIVO-004": "08be226f573ba5ca",
         "RF-SAU-OBJETIVO-005": "141e2385bcea4e6b",
-        "RF-SAU-OBJETIVO-006": "b18fc9f305791d54",
+        "RF-SAU-OBJETIVO-006": "2be71981a4546d27",
         "RF-SAU-OBJETIVO-007": "3deda94b15355108",
         "RF-SAU-PROGRESSO-009": "201ec02cd24b5ee3"
       }
@@ -5241,14 +5305,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4ca73d4d8c68e890"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "325d073a9788bf65"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r39",
-      "data": "2026-12-26",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "4ca73d4d8c68e890"
+      "hash": "325d073a9788bf65"
     },
     "CT:RF-SAU-EXECUCAO-006": {
       "tipo": "CT",
@@ -5692,14 +5764,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9be336f5757c23e0"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9e246da5384188f7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "9be336f5757c23e0"
+      "hash": "9e246da5384188f7"
     },
     "CT:RF-SAU-OBJETIVO-005": {
       "tipo": "CT",
@@ -6540,14 +6620,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "aaf8f35bc5159e07"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b126d9cb4dbea468"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "aaf8f35bc5159e07"
+      "hash": "b126d9cb4dbea468"
     },
     "RF:RF-SAU-EXERCICIO-007": {
       "tipo": "RF",
@@ -6661,14 +6749,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "11674171044f9e16"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7e0ac3fadcf94944"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "11674171044f9e16"
+      "hash": "7e0ac3fadcf94944"
     },
     "CT:RF-SAU-EXERCICIO-007": {
       "tipo": "CT",
@@ -6803,14 +6899,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ec1771b240ca363b"
+        },
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "af43c3b9ac91b5c7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "ec1771b240ca363b"
+      "hash": "af43c3b9ac91b5c7"
     },
     "RF:RF-SAU-EXECUCAO-013": {
       "tipo": "RF",
@@ -7953,6 +8057,132 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "8f23aac83bb77dd4"
+    },
+    "PQ:SAU-P-52": {
+      "tipo": "PQ",
+      "id": "SAU-P-52",
+      "titulo": "\"Excluir objetivo\" só tem \"Arquivar\" e \"Excluir\": quem desiste não tem botão para isso. Pôr \"Cancelar\"? (DIV-2638)",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "289ae97177d7b263"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "feedback": "",
+      "hash": "289ae97177d7b263"
+    },
+    "PQ:SAU-P-54": {
+      "tipo": "PQ",
+      "id": "SAU-P-54",
+      "titulo": "Com o treino em andamento, onde fica o aviso (\"Objetivo arquivado.\")? No web ele cobre parte do cartão \"Continuar\" (DIV-2739)",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5483adf2c05fd14e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "feedback": "",
+      "hash": "5483adf2c05fd14e"
+    },
+    "PQ:SAU-P-55": {
+      "tipo": "PQ",
+      "id": "SAU-P-55",
+      "titulo": "Com a letra em 200%, o cartão \"Continuar\" corta \"Exercício 1 de 7\" e esconde a contagem do descanso. O que muda? (DIV-2653)",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "Desde que o cartão ainda possa ser tocado e o leitor de tela diga \"Continuar\" sem o botão. Conferido no código do Android, do iPhone e na regra do componente.",
+          "hash": "236036ed0bf6f73d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "feedback": "Desde que o cartão ainda possa ser tocado e o leitor de tela diga \"Continuar\" sem o botão. Conferido no código do Android, do iPhone e na regra do componente.",
+      "hash": "236036ed0bf6f73d"
+    },
+    "PQ:SAU-P-56": {
+      "tipo": "PQ",
+      "id": "SAU-P-56",
+      "titulo": "Durante o treino, com o celular deitado e o teclado aberto, a busca de \"Trocar\" e de \"Adicionar exercício\" não mostra nenhum resultado. O que sai? (DIV-2654)",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "eeb0eaa5743fcf2d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "feedback": "",
+      "hash": "eeb0eaa5743fcf2d"
+    },
+    "PQ:SAU-P-57": {
+      "tipo": "PQ",
+      "id": "SAU-P-57",
+      "titulo": "No celular deitado mais baixo, com a letra em 200%, o descanso mostra \"DESCAN…\". O que fazer com o rótulo? (DIV-2731)",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "Desde que o tempo restante continue visível ou lido pelo leitor de tela. Conferido na regra: o tempo nunca corta.",
+          "hash": "97e75329a7b0c099"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "feedback": "Desde que o tempo restante continue visível ou lido pelo leitor de tela. Conferido na regra: o tempo nunca corta.",
+      "hash": "97e75329a7b0c099"
+    },
+    "PQ:SAU-P-58": {
+      "tipo": "PQ",
+      "id": "SAU-P-58",
+      "titulo": "Sair de \"Editar objetivo\" com algo mudado descarta tudo sem perguntar. Perguntar antes?",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r45",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a601239388d5738d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r45",
+      "data": "2027-01-01",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "feedback": "",
+      "hash": "a601239388d5738d"
     }
   },
   "rodadas": [
@@ -8450,7 +8680,11 @@
       "rodada": "2027-01-01-r45",
       "gerada_em": "2027-01-01T06:25:28",
       "itens": 234,
-      "registrada_em": null
+      "registrada_em": "2027-01-01T06:27:35",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "aprovados": 19,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
