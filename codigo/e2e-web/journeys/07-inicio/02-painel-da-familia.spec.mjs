@@ -26,6 +26,8 @@ test.use({ timezoneId });
 
 const MEALS = ['Café da manhã', 'Almoço', 'Lanche da tarde', 'Jantar'];
 const WEEKDAYS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+/** "12 a 18 de janeiro" or, over the turn of a month, "28 de dezembro a 3 de janeiro". */
+const WEEK = /\d+(?: de \S+)? a \d+ de \S+/;
 const SETTLED = { timeout: 30_000 };
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const main = (page) => page.getByRole('main');
@@ -212,7 +214,7 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
   });
 
   await test.step('o aviso do rascunho leva ao cardápio da semana; em outro navegador os passos dispensados não voltam; aprovado, não há aviso (RESUMO-002 C01 e C06, PASSOS-003 C01)', async () => {
-    const week = (await main(page).getByText(/\d+ a \d+ de \S+/).first().innerText()).match(/\d+ a \d+ de \S+/)[0];
+    const week = (await main(page).getByText(WEEK).first().innerText()).match(WEEK)[0];
     const other = await browser.newContext({ locale: 'pt-BR', timezoneId });
     try {
       const second = await other.newPage();
@@ -303,7 +305,7 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
     const energy = widget(ruiPage, /^Seu resumo do dia: restam [\d.]+ kcal/);
     await expect(energy).toBeVisible(SETTLED);
     const left = number((await energy.getAttribute('aria-label')).match(/restam ([\d.]+) kcal/)[1]);
-    // One more than what is left: the recipes add up to a fraction of a calorie, and the target has to be reached.
+    // One more than what is left: the recipes add up to a fraction of a calorie, and the target has to be reached. The total ends from 1.800 to 1.802.
     await quickCalories(ruiPage, 'Jantar', left + 1);
     await openHome(ruiPage);
     await expect(widget(ruiPage, /^Dia completo, 4 de 5, Falta o treino$/)).toBeVisible(SETTLED);
@@ -328,10 +330,10 @@ test('[RF-INI-PAINEL-001][RF-INI-PAINEL-002][RF-INI-PAINEL-003][RF-INI-PAINEL-00
   await test.step('Marina vê os três no Diário, no Treino de hoje e na Semana de treinos, e o visto no anel do Rui (PAINEL-002 C01, PAINEL-004 C01, PAINEL-005 C01, PAINEL-007 C01, PAINEL-010 C01)', async () => {
     await openHome(page);
     const diary = main(page).getByRole('region', { name: 'Diário da família' });
-    await seen(page, (within) => expect(diary.getByRole('link', { name: /^Rui, 1\.80[01] de 1\.800 calorias, dia completo$/ })).toBeVisible(within));
+    await seen(page, (within) => expect(diary.getByRole('link', { name: /^Rui, 1\.80[012] de 1\.800 calorias, dia completo$/ })).toBeVisible(within));
     await expect(diary.getByRole('link')).toHaveCount(3);
     await expect(diary.getByRole('link', { name: 'Marina Teste, 1.240 de 2.100 calorias' })).toContainText('59%');
-    await expect(diary.getByRole('link', { name: /^Rui, 1\.80[01] de 1\.800 calorias, dia completo$/ })).toContainText('meta atingida');
+    await expect(diary.getByRole('link', { name: /^Rui, 1\.80[012] de 1\.800 calorias, dia completo$/ })).toContainText('meta atingida');
     await expect(diary.getByRole('link', { name: 'Lia, 0 de 4 refeições' })).toBeVisible();
     const workout = widget(page, /^Treino de hoje, 1 de 2 feitos, /);
     await expect(workout).toBeVisible();

@@ -145,7 +145,12 @@ test('[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULO
       await refuseCookies(guestPage);
       await signIn(guestPage, guest);
       await nav(guestPage).waitFor({ state: 'attached' });
-      if (!(await tour(guestPage).isVisible())) await nav(guestPage).getByRole('link', { name: 'Início' }).click();
+      // The app may already be on its way to the Home, where the tour comes up over the navigation while the link is being
+      // clicked: the click has its own limit, and the tour being there is what counts.
+      await expect(async () => {
+        if (!(await tour(guestPage).isVisible())) await nav(guestPage).getByRole('link', { name: 'Início' }).click({ timeout: 2_000 });
+        await expect(tour(guestPage)).toBeVisible({ timeout: 2_000 });
+      }).toPass({ timeout: 30_000 });
       await shows(guestPage, WELCOME);
       await expect(tour(guestPage).getByText(`1 de ${pages.length}`, { exact: true })).toBeVisible();
       await action(guestPage, 'Pular').click();
