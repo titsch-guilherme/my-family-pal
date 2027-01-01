@@ -1,6 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
-import { claimsAChange } from '../domain/claimed-change.ts';
+import { claimsAChange, deniesAChange } from '../domain/claimed-change.ts';
 import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
@@ -35,6 +35,10 @@ export interface TurnInput {
   readonly toolContext: ToolContext;
   /** What was changed before in this conversation, when the request of now does not ask for anything to be done: none of it is made again. */
   readonly closed: readonly Made[];
+  /** The person only asks about what was done: there is nothing to do. */
+  readonly wantsToKnow?: boolean;
+  /** The tool that the request surely asks for: the answer starts with it (DIV-2818). */
+  readonly mustUse?: string | undefined;
   /** Aborted when the person touches "Parar". */
   readonly stopped: AbortSignal;
 }
@@ -355,6 +359,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   let modelCalls = 0;
   let toolCalls = 0;
+  let mustUse = input.tools.find(({ name }) => name === input.mustUse)?.name;
 
   const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
     log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
@@ -374,6 +379,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       tools: input.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })),
       messages,
       maxOutputTokens: limits.outputTokensPerCall,
+      ...(mustUse ? { mustUse } : {}),
     };
     for (let attempt = 1; ; attempt += 1) {
       checkSignals();
@@ -456,6 +462,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     for (;;) {
       const wasOwed = owed;
       const answer = await ask(wasOwed);
+      mustUse = undefined;
       for (const delta of text.close()) emit({ type: 'text.delta', messageId, ...delta });
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
@@ -473,7 +480,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       } else if (wasOwed && answer.stop === 'end') {
         const isOld = answer.blocks.some((block) => block.type === 'text' && block.text.includes(NOTHING_NEW));
         log.record('turn.unbacked', { outcome: isOld ? 'told_before' : 'not_done' });
-        if (isOld) return { state: 'complete' };
+        // The person only wanted to know, and it told of what was made before (DIV-2830), unless it now says that it was not.
+        const takesBack = answer.blocks.some((block) => block.type === 'text' && deniesAChange(block.text));
+        const isTold = input.wantsToKnow && !takesBack && input.closed.length > 0 && input.closed.every(({ offPhone }) => !offPhone);
+        if (isOld || isTold) return { state: 'complete' };
         // What the person reads last is that nothing was changed.
         throw failed(NOTICES.failed);
       } else if (answer.stop === 'end' && !text.isEmpty) {

@@ -43,13 +43,18 @@ const isSaid = (words: string, { claim, denied }: Said): boolean => {
   return found !== null && !denied.test(words.slice(0, found.index + found[0].length));
 };
 
+const clausesOf = (text: string): readonly string[] => text.split(/[.,;:!?\n]+/).map((part) => plain(part.normalize('NFC').replace(PRESENT, '$1em')).trim());
+
 /**
  * Whether an answer says that something was changed. By words, and never by the model: it is the model that says it without
  * using the tool, as in its earlier messages, which it reads without the tools it used (DIV-2813). [lookedUp]: data was read for
  * this answer, so "foi registrado" may be about it, and only what the assistant says that it did itself counts.
  */
 export const claimsAChange = (text: string, lookedUp: boolean): boolean =>
-  text
-    .split(/[.,;:!?\n]+/)
-    .map((part) => plain(part.normalize('NFC').replace(PRESENT, '$1em')).trim())
-    .some((words) => (lookedUp ? MADE : [...MADE, ...DONE]).some((said) => isSaid(words, said)));
+  clausesOf(text).some((words) => (lookedUp ? MADE : [...MADE, ...DONE]).some((said) => isSaid(words, said)));
+
+const EN_NOT_DONE = new RegExp(`\\b(not|never|didnt|havent|hasnt|wasnt|isnt)( yet| been| actually)* (${EN_DONE}|log|record|save|add|create|update|change|delete|remove)\\b`);
+
+/** Whether an answer says that something was not done: "não registrei", "nada foi salvo", "it was not saved". */
+export const deniesAChange = (text: string): boolean =>
+  clausesOf(text).some((words) => EN_NOT_DONE.test(words) || [...MADE, ...DONE].some((said) => said.claim.test(words) && !isSaid(words, said)));

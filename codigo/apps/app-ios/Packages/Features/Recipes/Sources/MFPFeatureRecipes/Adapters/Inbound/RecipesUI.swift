@@ -392,16 +392,25 @@ func restrictionWarnings(_ recipe: RecipeDetail, restrictions: MemberRestriction
 
 private let coreOrder = ["carbohydrate", "protein", "fat"]
 
+/// A nutrient's name under its parent ("Saturada" under "Gordura"), as the prototype.
+private func childName(_ id: String) -> String {
+    switch id {
+    case "saturated-fat": T.nutritionSaturated
+    case "unsaturated-fat": T.nutritionUnsaturated
+    default: RFmt.nutrientName(id)
+    }
+}
+
 /// RF-ALI-RECEITA-009 C02: the facts of one serving; a nutrient some ingredient lacks gets "*".
 func factsRows(_ recipe: RecipeDetail) -> [MfpNutritionRow] {
     let informed = recipe.nutrientsPerServing
     let partial = Set(recipe.partialNutrients)
-    func label(_ id: String) -> String { partial.contains(id) ? "\(RFmt.nutrientName(id)) *" : RFmt.nutrientName(id) }
+    func label(_ id: String, _ name: String) -> String { partial.contains(id) ? "\(name) *" : name }
     func value(_ id: String, _ n: Double) -> String { "\(RFmt.num(n)) \(RFmt.nutrientUnit(id))" }
     let order = RFmt.nutrientOrder
     let ids = informed.keys.sorted { (order.firstIndex(of: $0) ?? 999, $0) < (order.firstIndex(of: $1) ?? 999, $1) }
     func children(_ parent: String) -> [MfpNutritionRow] {
-        ids.filter { RFmt.nutrientParent($0) == parent }.map { MfpNutritionRow(id: $0, label: label($0), value: value($0, informed[$0]!), level: .child) }
+        ids.filter { RFmt.nutrientParent($0) == parent }.map { MfpNutritionRow(id: $0, label: label($0, childName($0)), value: value($0, informed[$0]!), level: .child) }
     }
     let p = recipe.perServing
     let core = ["carbohydrate": p.carbsG, "protein": p.proteinG, "fat": p.fatG]
@@ -411,7 +420,7 @@ func factsRows(_ recipe: RecipeDetail) -> [MfpNutritionRow] {
         rows += children(id)
     }
     for id in ids where RFmt.nutrientParent(id) == nil && !coreOrder.contains(id) && id != "energy" {
-        rows.append(MfpNutritionRow(id: id, label: label(id), value: value(id, informed[id]!)))
+        rows.append(MfpNutritionRow(id: id, label: label(id, RFmt.nutrientName(id)), value: value(id, informed[id]!)))
     }
     return rows
 }

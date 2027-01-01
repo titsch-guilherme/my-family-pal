@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-DIARIO-021
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario]
-afeta: [web-app, app-android]
+afeta: [web-app, app-android, app-ios]
 rf: RF-ALI-DIARIO-021
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2027-01-01
@@ -62,6 +62,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sair, e não dá para gravar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
 | C04 Sair com vários itens escolhidos | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
 | C05 Sair de "Comi o planejado" | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-021.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Sair enquanto o app ainda lê | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario021Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Sair, e o item tem restrição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario021Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C03 Sair, e não dá para gravar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario021Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C04 Sair com vários itens escolhidos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario021Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C05 Sair de "Comi o planejado" | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario021Test.kt` | Local (JVM, Gradle, nuvem) | E6 | passou |
 
 ## 2. Execuções
@@ -76,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2027-01-01 | `70ee075b4f` | Local (JVM, Gradle, nuvem) | passou | [PR 1177](https://github.com/titsch-guilherme/my-family-pal/pull/1177): junção final, com os casos do app em segundo plano, pausado e girado; suíte completa do app Android: 5.369 testes, nenhuma falha |
 | E5 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 | E6 | 2027-01-01 | `89fa57ef74` | Local (JVM, Gradle, nuvem) | passou | PR 1225; suíte do 02 inteira, 5.438 testes, 0 falhas |
+| E7 | 2027-01-01 | `74f82ab3f3` | Local (swift test, macOS) | passou | [PR 1210](https://github.com/titsch-guilherme/my-family-pal/pull/1210); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

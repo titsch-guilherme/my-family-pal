@@ -166,6 +166,8 @@ public actor FakeFoodsGateway: FoodsGateway {
     private var heldIds: Set<String> = []
     private var heldReads: [String: [CheckedContinuation<Void, Never>]] = [:]
     public func holdReads(of id: String) { heldIds.insert(id) }
+    /// The next ones go through; those waiting stay.
+    public func letReadsPass(of id: String) { heldIds.remove(id) }
     /// How many reads of it are waiting.
     public func waitingReads(of id: String) -> Int { heldReads[id]?.count ?? 0 }
     public func answerReads(of id: String) {
@@ -499,7 +501,10 @@ public actor FakeFoodsGateway: FoodsGateway {
         return RecentAndFavorites(recent: recent, favorites: familyFavorites())
     }
 
+    /// The logs wait and fail as the reads do, by this id.
+    public static let logs = "logFood"
     public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
+        try await read(Self.logs)
         let me = try access(memberId)
         try assertNotFuture(date)
         guard !items.isEmpty, items.count <= 20 else { throw refused("invalid-items") }
