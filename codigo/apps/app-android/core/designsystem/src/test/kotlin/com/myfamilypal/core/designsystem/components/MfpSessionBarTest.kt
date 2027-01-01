@@ -78,6 +78,21 @@ class MfpSessionBarTest {
         assertEquals(false, docks.carriesAboveNavigation)
     }
 
+    /** A dock of the screen's own, as in Objetivos: the notices of the app stay above it too (DIV-2736). */
+    @Test
+    fun `what a screen puts in MfpAboveDock counts as a dock while it is there`() {
+        val docks = MfpDocks()
+        var withDock by mutableStateOf(true)
+        compose.setContent {
+            MfpTheme { CompositionLocalProvider(LocalMfpDocks provides docks) { if (withDock) MfpAboveDock { MfpButton("Novo objetivo", {}) } } }
+        }
+        compose.waitForIdle()
+        assertTrue(docks.height > 0)
+        withDock = false
+        compose.waitForIdle()
+        assertEquals(0, docks.height)
+    }
+
     @Test
     fun `(RF-IA-TREINO-002) a tela que precisa do rodape inteiro esconde a barra so enquanto esta nela`() {
         val docks = MfpDocks()

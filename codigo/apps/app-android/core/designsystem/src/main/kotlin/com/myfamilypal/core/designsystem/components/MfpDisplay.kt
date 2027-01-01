@@ -583,7 +583,7 @@ fun MfpActionDock(
     content: @Composable () -> Unit,
 ) {
     val bg = MfpTheme.colors.bgApp
-    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).mfpCountsAsDock()) {
+    MfpAboveDock(modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction)) {
         BoxWithConstraints(
             Modifier
                 .fillMaxWidth()
@@ -623,6 +623,15 @@ class MfpDocks {
 
 val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
 
+/** What a screen keeps at its bottom edge: the notices of the app itself stay above it ([MfpDocks]). */
+@Composable
+internal fun Modifier.mfpCountsAsDock(): Modifier {
+    val docks = LocalMfpDocks.current
+    val self = remember { Any() }
+    DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
+    return onSizeChanged { docks?.heights?.set(self, it.height) }
+}
+
 /** While on screen, a main screen of the phone has no tab bar: it takes that room, and the one of the system bar. */
 @Composable
 fun MfpHideTabBar() {
@@ -632,15 +641,6 @@ fun MfpHideTabBar() {
         docks.withoutTabBar += self
         onDispose { docks.withoutTabBar -= self }
     }
-}
-
-/** What a screen keeps at its bottom edge: the notices of the app itself stay above it ([MfpDocks]). */
-@Composable
-internal fun Modifier.mfpCountsAsDock(): Modifier {
-    val docks = LocalMfpDocks.current
-    val self = remember { Any() }
-    DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
-    return onSizeChanged { docks?.heights?.set(self, it.height) }
 }
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */

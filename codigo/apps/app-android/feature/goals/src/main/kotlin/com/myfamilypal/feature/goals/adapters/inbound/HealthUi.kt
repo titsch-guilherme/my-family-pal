@@ -26,10 +26,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.core.navigation.UnitsInUse
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Alignment
@@ -39,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -261,7 +267,9 @@ internal fun HealthFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MfpTheme.colors
-    val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+    val compact = mfpCompactWindow()
+    val margin = if (compact) 16.dp else 24.dp
+    var dockHeight by remember { mutableIntStateOf(0) }
     Box(modifier.fillMaxSize().background(c.bgApp)) {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -286,13 +294,20 @@ internal fun HealthFrame(
                             Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
                         }
                     }
-                    dock?.invoke()
+                    if (dock != null) Box(Modifier.onSizeChanged { dockHeight = it.height }) { dock() }
                 }
             }
         }
         if (dimmed) Box(Modifier.matchParentSize().background(c.scrim))
         // mfp-snackbar-host: 24 above the tab bar (64), so 88 from the bottom on detail screens, which have no tab bar.
-        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = if (onBack != null) 88.dp else 20.dp), wideBottom = wideBottom)
+        // Always above the dock, whatever the height of its button (Snackbar README, DIV-2736).
+        val overDock = if (dock != null) with(LocalDensity.current) { dockHeight.toDp() } else 0.dp
+        val bottom = when {
+            onBack != null -> maxOf(88.dp, overDock + 10.dp)
+            dock != null -> overDock + if (compact) 18.dp else 6.dp
+            else -> 20.dp
+        }
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom), wideBottom = wideBottom)
     }
 }
 
