@@ -64,6 +64,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Excluir a repetição | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-008.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Excluir tudo | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-008.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Cancelar | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-008.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Excluir tudo de uma tarefa dividida | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E3 | passou |
+| C05 Excluir as próximas de uma tarefa dividida | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E3 | passou |
+| C04 Excluir tudo de uma tarefa dividida | web | — | N/A — quem acha as partes da tarefa é o serviço; a tela manda o mesmo pedido de sempre | — | — | — |
+| C05 Excluir as próximas de uma tarefa dividida | web | — | N/A — quem acha as partes da tarefa é o serviço; a tela manda o mesmo pedido de sempre | — | — | — |
 
 ## 2. Execuções
 
@@ -73,6 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `dac6d258f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#557; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 | E2 | 2026-12-24 | `54445ad57e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E3 | 2027-01-01 | `63ec4fe91a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#NNNN; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
