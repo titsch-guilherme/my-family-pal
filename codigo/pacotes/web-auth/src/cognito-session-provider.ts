@@ -78,6 +78,11 @@ interface TokenResponse {
 }
 
 const PENDING_KEY = 'mfp.auth.pending';
+/**
+ * The person asked for another account and nobody signed in yet. Cognito may still have the session of the previous one, so
+ * every sign-in of this tab asks who it is until one succeeds, also after cancelling at Google or going back (DIV-2782).
+ */
+const CHOOSE_ACCOUNT_KEY = 'mfp.auth.choose-account';
 
 /** Tokens answered by the token handler (never the refresh token). */
 interface HandlerTokens {
@@ -105,6 +110,8 @@ export type AuthErrorCode =
   | 'missing-code'
   | 'token-exchange-failed'
   | 'idp-error'
+  // The person gave up at Google (RF-IDF-AUTH-007 C01): not a failure.
+  | 'cancelled'
   | 'account-blocked'
   // Reauthentication that came back with another account (RF-IDF-AUTH-010, DIV-2141).
   | 'other-account'
@@ -124,12 +131,15 @@ export class AuthError extends Error {
   readonly code: AuthErrorCode;
   /** Only in the callback of a refused reauthentication, which keeps the session: the screen that asked for it. */
   readonly returnTo: string | undefined;
+  /** Only in the callback of a sign-in that did not happen: where the person was going, such as the invite, to try again from there. */
+  readonly goingTo: string | undefined;
 
-  constructor(code: AuthErrorCode, message: string, returnTo?: string) {
+  constructor(code: AuthErrorCode, message: string, returnTo?: string, goingTo?: string) {
     super(message);
     this.name = 'AuthError';
     this.code = code;
     this.returnTo = returnTo;
+    this.goingTo = goingTo;
   }
 }
 
@@ -275,6 +285,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       user: tokens.id_token ? userFromIdToken(tokens.id_token) : (previous?.user ?? { subject: subjectOf(tokens.access_token) }),
     };
     store.set(session);
+    storage.removeItem(CHOOSE_ACCOUNT_KEY);
     return session;
   };
 
@@ -353,6 +364,8 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       ...(signInOptions?.reauthenticate && current ? { account: accountOf(current.accessToken) } : {}),
     };
     storage.setItem(PENDING_KEY, JSON.stringify(pending));
+    if (signInOptions?.chooseAccount) storage.setItem(CHOOSE_ACCOUNT_KEY, '1');
+    const chooseAccount = storage.getItem(CHOOSE_ACCOUNT_KEY) !== null;
     navigate(
       buildAuthorizeUrl({
         authority: options.domain,
@@ -362,11 +375,74 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
         state: pending.state,
         codeChallenge: pkce.challenge,
         ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
-        ...(signInOptions?.chooseAccount ? { prompt: 'login select_account' as const } : signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
+        ...(chooseAccount ? { prompt: 'login select_account' as const } : signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
         ...(signInOptions?.loginHint ? { loginHint: signInOptions.loginHint } : {}),
         ...(signInOptions?.addPasskey ? { addPasskey: true } : {}),
       }),
     );
+  };
+
+  const finishRedirect = async (url: string, pending: PendingLogin | null): Promise<{ readonly returnTo: string }> => {
+    const params = new URL(url).searchParams;
+    // Only for a sign-in that this tab started: this ends the session and erases the family's data of the browser, so a
+    // link with the message in its address must not be enough.
+    const ours = pending !== null && (params.get('state') ?? pending.state) === pending.state;
+    if (params.get('error') && ours && saysBlocked(params.get('error_description'))) {
+      if (pending.account) return keepSession(blockedError(), pending.returnTo);
+      endBlocked();
+      throw blockedError();
+    }
+    if (params.get('error')) {
+      const cancelled = ours && !pending.account && params.get('error') === 'access_denied';
+      const refused = new AuthError(cancelled ? 'cancelled' : 'idp-error', `Login recusado: ${params.get('error')}`);
+      // Cancelled at Google, for example: who was reauthenticating is still signed in.
+      if (ours && pending.account) return keepSession(refused, pending.returnTo);
+      throw refused;
+    }
+    // Who already had a session at Cognito registers the passkey and comes back without a code. Without the cookie of
+    // the handler the tokens were lost on the way: the live session at Cognito gives new ones, with nothing to type.
+    if (pending?.addPasskey && !params.has('code')) {
+      if (!(await refresh())) {
+        await signIn({ returnTo: pending.returnTo });
+        // The page is leaving: what waits for the callback must not move it somewhere else.
+        return new Promise(() => {});
+      }
+      return { returnTo: pending.returnTo };
+    }
+    if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'invalid state in the callback');
+    const code = params.get('code');
+    if (!code) throw new AuthError('missing-code', 'callback without code');
+    const direct = () =>
+      tokenRequest({ grant_type: 'authorization_code', code, redirect_uri: options.redirectUri, code_verifier: pending.verifier });
+    const { account } = pending;
+    const orRefused = <T>(exchange: () => Promise<T>): Promise<T> =>
+      account ? exchange().catch((error: unknown) => (isBlockedError(error) || isOtherAccountError(error) ? keepSession(error, pending.returnTo) : Promise.reject(error))) : orBlocked(exchange);
+    let tokens: TokenResponse | null;
+    if (handlerUrl) {
+      try {
+        tokens = await orRefused(() => callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri, ...(account ? { account } : {}) }));
+        renewInMemory = false;
+      } catch (error) {
+        // Handler missing or unreachable (route not deployed, proxy error, network): the sign-in must not depend
+        // on it. Exchange the code directly, as without the handler; the session then lasts only while the tab is
+        // open. A 400 (Cognito refused the code) is not retried: the code is single use.
+        if (!(error instanceof HandlerError)) throw error;
+        if (error.status === 400) throw new AuthError('token-exchange-failed', error.message);
+        tokens = await orRefused(direct);
+        // This session renews with its refresh token in memory, like the local environment.
+        renewInMemory = true;
+      }
+    } else {
+      tokens = await orRefused(direct);
+    }
+    if (!tokens) throw new AuthError('token-exchange-failed', 'the token handler refused the code');
+    if (account && !sameAccount(account, accountOf(tokens.access_token))) {
+      // Exchanged here, without the handler: these tokens are dropped, and its cookie, if any, is still the old one.
+      return keepSession(otherAccountError(), pending.returnTo);
+    }
+    refreshThroughApi = false;
+    applyTokens(tokens, null);
+    return { returnTo: pending.returnTo };
   };
 
   return {
@@ -403,68 +479,15 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
     signIn,
 
     async handleRedirectCallback(url: string) {
-      const params = new URL(url).searchParams;
       const raw = storage.getItem(PENDING_KEY);
       storage.removeItem(PENDING_KEY);
       const pending = raw ? (JSON.parse(raw) as PendingLogin) : null;
-      // Only for a sign-in that this tab started: this ends the session and erases the family's data of the browser, so a
-      // link with the message in its address must not be enough.
-      const ours = pending !== null && (params.get('state') ?? pending.state) === pending.state;
-      if (params.get('error') && ours && saysBlocked(params.get('error_description'))) {
-        if (pending.account) return keepSession(blockedError(), pending.returnTo);
-        endBlocked();
-        throw blockedError();
+      try {
+        return await finishRedirect(url, pending);
+      } catch (error) {
+        if (error instanceof AuthError && pending && error.returnTo === undefined) throw new AuthError(error.code, error.message, undefined, pending.returnTo);
+        throw error;
       }
-      if (params.get('error')) {
-        const refused = new AuthError('idp-error', `Login recusado: ${params.get('error')}`);
-        // Cancelled at Google, for example: who was reauthenticating is still signed in.
-        if (ours && pending.account) return keepSession(refused, pending.returnTo);
-        throw refused;
-      }
-      // Who already had a session at Cognito registers the passkey and comes back without a code. Without the cookie of
-      // the handler the tokens were lost on the way: the live session at Cognito gives new ones, with nothing to type.
-      if (pending?.addPasskey && !params.has('code')) {
-        if (!(await refresh())) {
-          await signIn({ returnTo: pending.returnTo });
-          // The page is leaving: what waits for the callback must not move it somewhere else.
-          return new Promise(() => {});
-        }
-        return { returnTo: pending.returnTo };
-      }
-      if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'invalid state in the callback');
-      const code = params.get('code');
-      if (!code) throw new AuthError('missing-code', 'callback without code');
-      const direct = () =>
-        tokenRequest({ grant_type: 'authorization_code', code, redirect_uri: options.redirectUri, code_verifier: pending.verifier });
-      const { account } = pending;
-      const orRefused = <T>(exchange: () => Promise<T>): Promise<T> =>
-        account ? exchange().catch((error: unknown) => (isBlockedError(error) || isOtherAccountError(error) ? keepSession(error, pending.returnTo) : Promise.reject(error))) : orBlocked(exchange);
-      let tokens: TokenResponse | null;
-      if (handlerUrl) {
-        try {
-          tokens = await orRefused(() => callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri, ...(account ? { account } : {}) }));
-          renewInMemory = false;
-        } catch (error) {
-          // Handler missing or unreachable (route not deployed, proxy error, network): the sign-in must not depend
-          // on it. Exchange the code directly, as without the handler; the session then lasts only while the tab is
-          // open. A 400 (Cognito refused the code) is not retried: the code is single use.
-          if (!(error instanceof HandlerError)) throw error;
-          if (error.status === 400) throw new AuthError('token-exchange-failed', error.message);
-          tokens = await orRefused(direct);
-          // This session renews with its refresh token in memory, like the local environment.
-          renewInMemory = true;
-        }
-      } else {
-        tokens = await orRefused(direct);
-      }
-      if (!tokens) throw new AuthError('token-exchange-failed', 'the token handler refused the code');
-      if (account && !sameAccount(account, accountOf(tokens.access_token))) {
-        // Exchanged here, without the handler: these tokens are dropped, and its cookie, if any, is still the old one.
-        return keepSession(otherAccountError(), pending.returnTo);
-      }
-      refreshThroughApi = false;
-      applyTokens(tokens, null);
-      return { returnTo: pending.returnTo };
     },
 
     ...(handlerUrl || region

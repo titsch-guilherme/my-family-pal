@@ -145,6 +145,33 @@ describe('adaptador Cognito', () => {
     expect(authorize.searchParams.get('prompt')).toBe('login select_account');
   });
 
+  it('[RF-IDF-AUTH-007] C01 cancelled at Google: says where the person was going, and the next sign-ins still ask which account (DIV-2782)', async () => {
+    const navigate = vi.fn<(url: string) => void>();
+    const storage = memoryStorage();
+    const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ access_token: jwt({ sub: 'bia' }), expires_in: 900 }));
+    const page = () => createCognitoSessionProvider({ ...base, transientStorage: storage, navigate, fetch: fetchMock });
+    const last = () => new URL(navigate.mock.calls.at(-1)![0]).searchParams;
+
+    await page().signIn({ returnTo: '/invite/abc', chooseAccount: true });
+    const back = page().handleRedirectCallback(`${base.redirectUri}?error=access_denied&state=${last().get('state')}`);
+    await expect(back).rejects.toMatchObject({ code: 'cancelled', goingTo: '/invite/abc', returnTo: undefined });
+
+    const again = page();
+    await again.signIn({ returnTo: '/invite/abc' });
+    expect(last().get('prompt')).toBe('login select_account');
+    await again.handleRedirectCallback(`${base.redirectUri}?code=x&state=${last().get('state')}`);
+    await again.signIn();
+    expect(last().has('prompt')).toBe(false);
+  });
+
+  it('[RF-IDF-AUTH-007] only the sign-in of this tab counts as cancelled', async () => {
+    const navigate = vi.fn<(url: string) => void>();
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate, fetch: vi.fn<typeof fetch>() });
+    await expect(provider.handleRedirectCallback(`${base.redirectUri}?error=access_denied`)).rejects.toMatchObject({ code: 'idp-error', goingTo: undefined });
+    await provider.signIn({ returnTo: '/home' });
+    await expect(provider.handleRedirectCallback(`${base.redirectUri}?error=access_denied&state=other`)).rejects.toMatchObject({ code: 'idp-error' });
+  });
+
   it('redirects with PKCE and exchanges the code for the token in the callback', async () => {
     const storage = memoryStorage();
     const navigate = vi.fn<(url: string) => void>();
@@ -254,7 +281,7 @@ describe('adaptador Cognito', () => {
     it('[RF-IDF-AUTH-010] C08 cancelled at Google, the session goes on and the error says where to go back to', async () => {
       const result = await reauthenticated(BIA, { handler: 'answers', cancelled: true });
       expect(result).toMatchObject({ outcome: 'idp-error', backTo: '/account/profile', status: 'authenticated', token: result.ana });
-      expect(await reauthenticated(BIA, { handler: 'answers', cancelled: true, reauthenticate: false })).toMatchObject({ outcome: 'idp-error', backTo: undefined, status: 'unknown' });
+      expect(await reauthenticated(BIA, { handler: 'answers', cancelled: true, reauthenticate: false })).toMatchObject({ outcome: 'cancelled', backTo: undefined, status: 'unknown' });
     });
 
     it('when it is the current account that is blocked, its session ends as blocked', async () => {
