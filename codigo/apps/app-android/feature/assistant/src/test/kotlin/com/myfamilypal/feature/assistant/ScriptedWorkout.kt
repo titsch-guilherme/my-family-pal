@@ -8,6 +8,7 @@ import com.myfamilypal.feature.assistant.domain.WorkoutOnDevice
 import com.myfamilypal.feature.assistant.domain.WorkoutValue
 import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
 import java.time.Instant
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -37,7 +38,14 @@ class ScriptedWorkout(open: Workout? = null) : WorkoutOnDevice {
     override val changes: Flow<Unit> = state.map { }
     override val sent = MutableSharedFlow<String>(extraBufferCapacity = 1)
     override fun now() = clock
-    override suspend fun open(sessionId: String?) = workout?.takeIf { sessionId == null || it.sessionId == sessionId }
+
+    /** Holds the next readings of the workout, until the test completes it: the device takes a moment to answer. */
+    var reading: CompletableDeferred<Unit>? = null
+
+    override suspend fun open(sessionId: String?): Workout? {
+        reading?.await()
+        return workout?.takeIf { sessionId == null || it.sessionId == sessionId }
+    }
 
     override suspend fun start(workoutId: String?, memberId: String?, sessionId: String?): Workout? {
         done += "start $workoutId $memberId $sessionId"

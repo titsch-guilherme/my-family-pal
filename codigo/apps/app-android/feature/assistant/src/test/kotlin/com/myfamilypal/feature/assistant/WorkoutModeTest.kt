@@ -14,6 +14,9 @@ import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.SimulatedKeyboard
+import com.myfamilypal.feature.assistant.adapters.inbound.Block
+import com.myfamilypal.feature.assistant.adapters.inbound.blocksOf
+import com.myfamilypal.feature.assistant.application.ActionOutcome
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.Conversation
 import com.myfamilypal.feature.assistant.domain.MessagePart
@@ -22,6 +25,7 @@ import com.myfamilypal.feature.assistant.domain.SaidSet
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import com.myfamilypal.feature.assistant.fake.PrototypeViews
 import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -52,6 +56,13 @@ class WorkoutModeTest {
     private fun AssistantHarness.answers(vararg parts: MessagePart) {
         val id = "answer-${gateway.asked.size}"
         says(AnswerEvent.Started("conv", id), *parts.mapIndexed { index, part -> AnswerEvent.PartAdded(id, index, part) }.toTypedArray(), AnswerEvent.Completed(id))
+    }
+
+    /** The text first, as the person sees it arrive, and then what is asked of the device and the end. */
+    private fun AssistantHarness.arrives(text: MessagePart.Text, action: SessionAction) {
+        val id = "answer-${gateway.asked.size}"
+        says(AnswerEvent.Started("conv", id), AnswerEvent.TextDelta(id, 0, text.text))
+        says(AnswerEvent.PartAdded(id, 1, action), AnswerEvent.Completed(id))
     }
 
     private fun started(revision: Int = 0, workoutId: String? = "puxar-1") = SessionAction(PrototypeWorkouts.SESSION, revision, SessionAction.Action.Start, workoutId, titleKey = "session.startWorkout")
@@ -303,6 +314,47 @@ class WorkoutModeTest {
         app.send("fiz 10 com 30")
         app.answers(MessagePart.Text("Registrado: série 2. Faltam 2 séries."), PrototypeWorkouts.logged(2, 10))
         app.sees("Registrado: série 2. Faltam 2 séries.", "Série 2 registrada")
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C09 o leitor de tela só ouve a resposta depois que o aparelho diz o que fez (DIV-2816)`() {
+        val said = MessagePart.Text("Registrado: série 2. Faltam 2 séries.")
+        val app = training()
+        app.send("fiz 10 com 30")
+        app.tap("Registrar série")
+        workout.reading = CompletableDeferred()
+        // The answer ends before the device says that it refused.
+        app.arrives(said, PrototypeWorkouts.logged(2, 10))
+        app.sees(said.text)
+        assertEquals(emptyList(), app.announced().filter { said.text in it })
+        workout.reading?.complete(Unit)
+        app.settle()
+        assertEquals(emptyList(), app.announced().filter { said.text in it })
+        assertEquals(1, app.announced().count { "Nada foi registrado: o treino mudou enquanto eu respondia." in it })
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C03 o leitor de tela ouve a resposta do que foi registrado (DIV-2816)`() {
+        val said = MessagePart.Text("Registrado: série 2. Faltam 2 séries.")
+        val app = training()
+        app.send("fiz 10 com 30")
+        workout.reading = CompletableDeferred()
+        app.arrives(said, PrototypeWorkouts.logged(2, 10))
+        app.sees(said.text)
+        assertEquals(emptyList(), app.announced().filter { said.text in it })
+        workout.reading?.complete(Unit)
+        app.settle()
+        assertEquals(1, app.announced().count { said.text in it }, "${app.announced()}")
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-007) C04 o que foi dito antes da confirmação fica, quando o aparelho recusa (DIV-2816)`() {
+        val asked = PrototypeConversations.byState.getValue("treino-descartar").messages.last()
+        val discard = SessionAction(PrototypeWorkouts.SESSION, 7, SessionAction.Action.Discard, titleKey = "assistant.workout.discard")
+        val message = asked.copy(parts = asked.parts + discard)
+        val blocks = blocksOf(message, mapOf(SessionAction.key(message.messageId, message.parts.lastIndex) to ActionOutcome.Stale))
+        assertEquals(asked.parts.first(), (blocks.first() as Block.Bubble).parts.single())
+        assertEquals(Block.NotDone(isStale = true), blocks.last())
     }
 
     @Test
