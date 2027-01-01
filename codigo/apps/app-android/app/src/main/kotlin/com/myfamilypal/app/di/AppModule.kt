@@ -89,6 +89,7 @@ object AppModule {
         recipes: com.myfamilypal.feature.recipes.adapters.inbound.RecipesChanges,
         menu: com.myfamilypal.feature.menu.adapters.inbound.MenuChanges,
         createdFood: com.myfamilypal.core.navigation.CreatedFood,
+        pickedFoods: com.myfamilypal.core.navigation.PickedFoods,
     ): com.myfamilypal.app.session.SessionDataCleanup =
         com.myfamilypal.app.session.SessionDataCleanup(cache) {
             // Items just created and not yet read belong to the account that leaves (RN-APP-DADOS-008, DEC-531).
@@ -101,6 +102,7 @@ object AppModule {
             recipes.signedOut()
             menu.signedOut()
             createdFood.signedOut()
+            pickedFoods.signedOut()
             com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
             // The notification of a workout in progress names the workout and the exercise (RN-IDF-AUTH-015): without a
             // session to follow, its worker takes it away and ends.

@@ -482,7 +482,7 @@ private fun MealBlock(
         return author?.let { res.getString(R.string.diary_member_logged, it) }.orEmpty()
     }
     val items = if (day.future) {
-        planned.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion, it.serving)) }
+        planned.flatMap { it.lines }.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion, it.serving)) }
     } else {
         entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", listOf(DiaryFormat.entryMeta(res, e), loggedBy(e)).filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null }, DiaryFormat.entryIngredients(res, e)) { onOpen(e) } }
     }
@@ -500,8 +500,8 @@ private fun MealBlock(
         planned = plan?.let {
             buildAnnotatedString {
                 append("$onTheMenu: ")
-                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(it.recipeName) }
-                append(" · ${DiaryFormat.plannedPortion(res, it.portion, it.serving)} · ${DiaryFormat.kcal(it.kcal)} kcal")
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(if (it.items.isEmpty()) it.recipeName else FoodsFormat.plateName(res, it.items.map { i -> i.name })) }
+                append(" · ${DiaryFormat.plannedPortion(res, it.portion, it.serving.takeIf { _ -> it.items.isEmpty() })} · ${DiaryFormat.kcal(it.kcal)} kcal")
             }
         },
         plannedAction = plan?.let { { MfpButton(stringResource(R.string.diary_ate_planned), { onPlanned(planned) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },

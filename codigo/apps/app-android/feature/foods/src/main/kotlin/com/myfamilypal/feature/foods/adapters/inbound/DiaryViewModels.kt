@@ -6,6 +6,7 @@ import com.myfamilypal.core.common.map
 import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.PlannedItemLog
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodDetail
@@ -265,8 +266,16 @@ class DiaryViewModel @Inject constructor(
 
     private suspend fun logAll(day: Day, meal: Meal, records: List<PlannedRecord>): MfpResult<List<String>> {
         val ids = mutableListOf<String>()
-        for (r in records) {
+        // The items of a meal with several go at once: all of them are recorded, or none (RF-ALI-CARDAPIO-021 C09).
+        val items = records.mapNotNull { r -> r.itemId?.let { PlannedItemLog(it, r.servings, r.replacement, r.ingredientAmounts) } }
+        for (r in records.filter { it.itemId == null }) {
             when (val done = diary.logPlanned(day.context, day.memberId, day.date, meal, r.servings, r.replacement, r.ingredientAmounts)) {
+                is MfpResult.Failure -> return done
+                is MfpResult.Success -> ids += done.value.entryIds
+            }
+        }
+        if (items.isNotEmpty()) {
+            when (val done = diary.logPlannedItems(day.context, day.memberId, day.date, meal, items)) {
                 is MfpResult.Failure -> return done
                 is MfpResult.Success -> ids += done.value.entryIds
             }
