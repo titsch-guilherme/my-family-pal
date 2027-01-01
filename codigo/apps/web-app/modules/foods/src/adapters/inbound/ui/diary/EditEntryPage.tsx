@@ -129,14 +129,16 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
     if (!online) return snackbar({ text: t.data.offlineAction });
     if (!hasQuantity && !quickValid(quick.texts)) return;
     const ingredientAmounts = dish && start ? changedAmounts(dish, start) : [];
-    // A quantity only means something in its measure: changing one also sends the other when it was changed elsewhere.
+    // A quantity only means something in its measure, and the amount of an ingredient in the portion of the dish: changing
+    // one also sends the others, as the person saw them, when they were changed elsewhere.
     const newQuantity = hasQuantity && q !== null && q !== (opened.quantity ?? 1);
     const newMeasure = !!measureId && measureId !== opened.measureId;
+    const newAmounts = ingredientAmounts.length > 0;
     const changes = {
       ...(meal !== opened.meal ? { meal } : {}),
-      ...(hasQuantity && q !== null && (newQuantity || (newMeasure && q !== entry.quantity)) ? { quantity: q } : {}),
-      ...(measureId && (newMeasure || (newQuantity && measureId !== entry.measureId)) ? { measureId } : {}),
-      ...(ingredientAmounts.length > 0 ? { ingredientAmounts } : {}),
+      ...(hasQuantity && q !== null && (newQuantity || ((newMeasure || newAmounts) && q !== entry.quantity)) ? { quantity: q } : {}),
+      ...(measureId && (newMeasure || ((newQuantity || newAmounts) && measureId !== entry.measureId)) ? { measureId } : {}),
+      ...(newAmounts ? { ingredientAmounts } : {}),
       ...(hasQuantity ? {} : quickChanges(opened, quick.texts)),
     };
     if (Object.keys(changes).length === 0) return void navigate(back);
