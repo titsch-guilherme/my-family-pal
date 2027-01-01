@@ -58,18 +58,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Receita com alérgeno fica de fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Receita com alérgeno fica de fora | and | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
+| C01 Receita com alérgeno fica de fora | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/06-cardapio-da-semana.yaml` | dev | E12 | passou |
 | C01 Receita com alérgeno fica de fora | ios | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
 | C01 Receita com alérgeno fica de fora | web | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
 | C02 Dieta de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Dieta de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
+| C02 Dieta de um membro | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/06-cardapio-da-semana.yaml` | dev | E12 | passou |
 | C02 Dieta de um membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Dieta de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Poucas receitas compatíveis | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Poucas receitas compatíveis | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
+| C03 Poucas receitas compatíveis | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/06-cardapio-da-semana.yaml` | dev | E12 | passou |
 | C03 Poucas receitas compatíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C03 Poucas receitas compatíveis | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Troca manual de receita | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Troca manual de receita | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliCardapio021Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
+| C04 Troca manual de receita | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/02-alimentacao/06-cardapio-da-semana.yaml` | dev | E12 | passou |
 | C04 Troca manual de receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C04 Troca manual de receita | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E8 | passou |
 | C05 Restrições de alguém não lidas na página da refeição | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle, nuvem) | E11 | passou |
@@ -105,6 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; pacote `Menu` do app-ios 215 de 215, e capturas `cardapio-refeicao-nao-lida`, `cardapio-trocar-nao-lida` e `cardapio-trocar-sem-lista` (a última com a `DEC-2602`) |
 | E10 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornada 02/06 passou inteira na primeira vez |
 | E11 | 2027-01-01 | `a64e3ccf25` | Local (JVM, Gradle, nuvem) | passou | PR do `RF-ALI-CARDAPIO-021` no Android: suíte do app em dev, prod e mock, Lint e `verifyArchitecture` sem falha; capturas das telas em 95% ou mais |
+| E12 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/06 do Android no emulador, com o app de dev desse commit |
 
 ## 3. RNF verificados junto
 

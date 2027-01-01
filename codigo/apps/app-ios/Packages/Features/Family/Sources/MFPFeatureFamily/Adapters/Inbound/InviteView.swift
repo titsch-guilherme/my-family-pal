@@ -10,11 +10,18 @@ struct InviteView: View {
     let legal: LegalLinks
     let navigator: any Navigator
     @State private var confirm: Confirm?
+    @Environment(\.dismiss) private var dismiss
+
+    /// Without a session the invite only closes, over the intro: the main area is for who is signed in (DIV-2772).
+    private func goToApp() {
+        if model.signedIn { navigator.go(to: .home) } else { dismiss() }
+    }
 
     var body: some View {
         content
             .task { await model.refresh() }
             .onChange(of: model.accepted) { _, ok in if ok { Task { await navigator.familyChanged(); navigator.go(to: .home) } } }
+            .onChange(of: model.flash.sessionsEnded) { confirm = nil; Task { await model.sessionEnded() } }
             .confirmHost($confirm)
     }
 
@@ -38,7 +45,7 @@ struct InviteView: View {
             entry {
                 MfpEmptyState(T.acceptUnavailableTitle, message: T.acceptUnavailableBody, glyph: MfpGlyph.linkBroken, tone: .danger).inColumn()
             } bottom: {
-                MfpButton(T.acceptGoToApp, variant: .outline, large: true) { navigator.go(to: .home) }
+                MfpButton(T.acceptGoToApp, variant: .outline, large: true) { goToApp() }
             }
         case .alreadyMember:
             entry {
@@ -66,7 +73,7 @@ struct InviteView: View {
                 }
             } bottom: {
                 MfpButton(T.acceptOtherAccount, variant: .google, large: true) { Task { await model.signInWithOtherAccount() } }
-                MfpButton(T.acceptGoToApp, variant: .text) { navigator.go(to: .home) }
+                MfpButton(T.acceptGoToApp, variant: .text) { goToApp() }
             }
         case .otherFamily(let preview, let data, let blocked, let onlyAdult):
             let current = data.family.name

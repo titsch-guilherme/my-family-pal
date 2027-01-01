@@ -1,0 +1,97 @@
+import type { Message, MessagePart } from './conversation.ts';
+import { plain } from './plain-text.ts';
+
+/** A change the assistant made in an answer, or proposed on its card: the tool and what it got. */
+export interface Made {
+  readonly tool: string;
+  readonly args: Readonly<Record<string, unknown>>;
+  /** Of the result card, which can be undone. */
+  readonly actionId?: string;
+  /** It waited for the touch of the person: the card says what became of it. */
+  readonly onCard?: true;
+  /** Sent to the phone, which told that it did not apply it, or that the person undid it there. */
+  readonly offPhone?: true;
+}
+
+const isUndone = ({ type, undo }: MessagePart): boolean => type === 'result_card' && (undo as { state?: unknown } | undefined)?.state === 'done';
+
+const SESSION_TOOLS: Readonly<Record<string, string>> = { start: 'start_workout_session', log_set: 'log_workout_set', finish: 'finish_workout_session', discard: 'discard_workout_session' };
+
+/** The phone said that it did not apply it, or that the person undid it there. */
+export const isOffPhone = ({ type, state }: MessagePart): boolean => type === 'session_action' && (state === 'stale' || state === 'undone' || state === 'failed');
+
+/** What one answer changed, as things are now: without what was undone, and without what the person did not accept. What is off the phone is marked. */
+export const madeIn = ({ made = [], parts }: Message): readonly Made[] =>
+  made.map((each): Made => (parts.some((part) => isOffPhone(part) && SESSION_TOOLS[String(part.action)] === each.tool) ? { ...each, offPhone: true } : each)).filter(({ actionId, onCard }) => {
+    if (!onCard) return !parts.some((part) => isUndone(part) && part.actionId === actionId);
+    const isAccepted = parts.some(({ type, state }) => (type === 'confirmation' && state === 'confirmed') || (type === 'proposal' && state === 'saved'));
+    return isAccepted && !parts.some((part) => isUndone(part) || (part.type === 'notice' && part.kind === 'error'));
+  });
+
+const isObject = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Nothing in one is different in the other. What only one of them says is a default the other left out. */
+const agrees = (one: unknown, other: unknown): boolean => {
+  if (isObject(one) && isObject(other)) return Object.entries(one).every(([key, value]) => other[key] === undefined || agrees(value, other[key]));
+  if (Array.isArray(one) && Array.isArray(other)) return one.length === other.length && one.every((value, index) => agrees(value, other[index]));
+  if (typeof one === 'string' && typeof other === 'string') return plain(one).trim() === plain(other).trim();
+  return one === other;
+};
+
+/** What a change that did not say them was about: the person of the chat, on that day. */
+export type Defaults = Readonly<Record<'memberId' | 'date', string>>;
+
+/** One of these changes only what it says: with one more field, it is another change. */
+const isPartial = (tool: string): boolean => tool.startsWith('update_');
+
+/**
+ * Whether the same tool already made it. Without "memberId", it was for the person of the chat: the same weight for someone
+ * else is another change, and saying that it was made would not be true.
+ */
+export const wasMade = (before: readonly Made[], tool: string, args: unknown, defaults: Defaults): boolean =>
+  before.some((each) => each.tool === tool && agrees({ ...defaults, ...each.args }, args) && !(isPartial(tool) && isObject(args) && Object.keys(args).some((key) => !(key in defaults) && !(key in each.args))));
+
+const words = (list: string): RegExp => new RegExp(`\\b(${list})\\b`);
+
+const PT_DONE = '(registr|anot|grav|lanc|adicion|acrescent|coloc|cadastr|cri|atualiz|alter|mud|troc|ajust|marc|apag|cancel|arquiv|descart|finaliz|encerr|inici|copi|duplic|aprov)ad[oa]s?|(inclu|exclu|conclu|remov|defin|corrig|convert)id[oa]s?|salv[oa]s';
+/** Asks or doubts whether it was done: the numbers and the "mesmo" of "registrou as 10 mesmo?" are about what is done. */
+const CHECKS = words(
+  // Any verb of what someone else did, or of what is on the screen, such as "cancelou", "concluiu" and "apareceu".
+  `(?!estou)[a-z]{3,}(ou|iu|eu|aram|iram|eram)|fez|${PT_DONE}|salvo|(foi|esta|ta|fica) (mesmo |ja |realmente )?(salva|feit[oa]|pront[oa])|(tem|tens|ter) certeza|tem (um|uma|\\d+|dois|duas|tres)|deu (certo|(pra|para) (?!faz))|(?<!\\b(i|just) )did (you|it|that|this|they|my|the(?! same))|have you|(has|was|were|is|are) (it|that|this|they|those|you|the|my)`,
+);
+/** Said with words of a request, and asking for nothing: "obrigado por registrar", "até amanhã", "isso mesmo", "você também", "muito bem feito". */
+const PLEASANTRIES =
+  /\b((obrigad[oa]|brigad[oa]|valeu|gracas|thanks|thank you) (por|pel[oa]|a|for)( the)?( [a-z]+)?|por (isso|hoje|enquanto|ora|agora|que|favor)|ate (a|o|amanha|mais|logo|ja|la|breve|depois|segunda|terca|quarta|quinta|sexta|sabado|domingo)|(voce|vc|ti) tambem|you too|(isso|e|serio|jura|verdade|certo|ta|esta|foi|sim) mesmo(?! (peso|valor|tempo|treino|dia))|(bem|well) (feito|done)|faz sentido|tanto faz)\b/g;
+/** Asks to look, and not to do: "confere de novo", "quero ver se foi". */
+const LOOKS = /^(por favor |pode |so |eu |please |can you |could you )*(quero (saber|ver|conferir|confirmar|ter|entender)|confere|confira|confirma|confirme|verifica|verifique|checa|olha|olhe|veja|ve|mostra|check|look|see|show|confirm)\b/;
+const DENIES = words('nao|nem|nada|nunca|sem|dont|do not|not|never|nothing|no need');
+const AGAIN = words('outr[oa]s?|mais (um|uma|\\d+|dois|duas|tres)|de novo|[dn][ei]novo|novamente|outra vez|igual|iguais|idem|mesm[oa]s?|tambem|another|again|same|one more|\\d+ more|too|as well');
+const ASKS = words(
+  '(registr|anot|grav|salv|lanc|adicion|acrescent|cadastr|cri|atualiz|alter|mud|troc|ajust|marc|desmarc|apag|remov|tir|cancel|arquiv|descart|finaliz|encerr|inici|comec|copi|duplic|repet|aprov|bot|faz|mont|coloc)(a|e|ar|er)|(marqu|desmarqu|coloqu|troqu|apagu|dupliqu)e|(inclu|exclu|conclu)(a|i|ir)|repita|faca|ponha|poe|por|comece|quero|(?<!\\b(the|my|a|this|that|your|last|next|first) )(log|record|save|add|create|update|change|set|swap|mark|unmark|delete|remove|cancel|archive|discard|finish|end|start|copy|approve|repeat|redo|put)',
+);
+/** Tells what the person did. */
+const DID = words('fiz|fizemos|comi|comemos|bebi|tomei|almocei|jantei|lanchei|pesei|treinei|corri|medi|comprei|terminei|acabei|conclui|feit[oa]|pront[oa]|did|ate|drank|had|done|weighed|finished');
+/** A value to keep. */
+const VALUES = words(
+  '\\d+|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dez[a-z]{4,5}|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred',
+);
+const AGREES = /^(sim|isso|pode|claro|quero|manda|bora|vamos|confirmo|ok|okay|uhum|aham|ta bom|com certeza|por favor|yes|yep|yeah|sure|please|go ahead|do it)\b/;
+
+/** The comma of "32,5" ends nothing. */
+const CLAUSES = /(?:[^.?!;,\n]|(?<=\d)[.,](?=\d))+[.?!;,\n]*/g;
+
+/**
+ * Whether a message asks for something to be done, and not about what was done before. By words, and only to let the same
+ * change be made a second time: when it is wrong, the assistant says that it was done already and offers another.
+ * [asked]: what the assistant wrote last ends in a question, and "sim" answers it.
+ */
+export const asksForMore = (text: string, asked: boolean): boolean =>
+  (text.match(CLAUSES) ?? []).some((clause) => {
+    const isQuestion = clause.includes('?');
+    const whole = plain(clause).trim();
+    const said = whole.replace(PLEASANTRIES, ' ').trim();
+    if (CHECKS.test(said)) return false;
+    if (LOOKS.test(said) && !DID.test(said) && !ASKS.test(said.replace(LOOKS, ''))) return false;
+    if (DENIES.test(said)) return false;
+    return AGAIN.test(said) || ASKS.test(said) || (!isQuestion && (DID.test(said) || VALUES.test(said) || (asked && AGREES.test(whole))));
+  });

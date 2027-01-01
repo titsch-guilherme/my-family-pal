@@ -3,7 +3,10 @@ package com.myfamilypal.feature.foods.adapters.inbound
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.navigation.AppNotice
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.networking.ConnectivityMonitor
+import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.PlannedItemLog
@@ -22,13 +25,17 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 // Screen state of the diary (prototype Diario): one member and one day, the item actions and copying a meal.
@@ -36,13 +43,35 @@ import kotlinx.coroutines.launch
 /** A day that has the meal to copy (RF-ALI-DIARIO-010). */
 data class CopySource(val date: LocalDate, val entries: List<DiaryEntry>)
 
-/** RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -013, -014, -015: the day of a member. */
+/** "Registrar tudo" of the open sheet: while it reads, the sheet may close; while it records, it stays until the answer. */
+enum class PlannedStep { Reading, Sending }
+
+/** "Registrar tudo" on its way: the day and the meal it was tapped on, and what it logs. */
+private class PlannedRegistration(
+    val at: DiaryViewModel.Day,
+    val meal: Meal,
+    val records: List<PlannedRecord>,
+    val onWarning: (List<PlannedRecord>, RestrictionWarning) -> Unit,
+    val onDone: () -> Unit,
+) {
+    var left = false
+
+    /** The reads are over and the command was sent: it can no longer be taken back. */
+    var sending = false
+    var work: Job? = null
+
+    /** Who waits for it on the screen. */
+    var waiting: Job? = null
+}
+
+/** RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -013, -014, -015, -021 C05: the day of a member. */
 @HiltViewModel
 class DiaryViewModel @Inject constructor(
     private val diary: DiaryUseCases,
     useCases: FoodsUseCases,
     changes: FoodsChanges,
     private val connectivity: ConnectivityMonitor,
+    private val notices: AppNotices,
 ) : FoodsBaseViewModel(useCases, changes) {
     data class Day(
         val context: FoodsContext,
@@ -52,6 +81,8 @@ class DiaryViewModel @Inject constructor(
         val now: LocalDateTime,
         val diary: Load<FoodDiary>,
         val favorites: Set<String> = emptySet(),
+        /** [FoodsChanges.version] when the reading of [diary] started. */
+        val readAt: Int = 0,
     ) {
         val self get() = memberId == context.memberId
         val member get() = context.members.firstOrNull { it.memberId == memberId }
@@ -205,13 +236,14 @@ class DiaryViewModel @Inject constructor(
      */
     private fun fetch(day: Day) {
         val reading = ++readings
+        val readAt = changes.version.value
         viewModelScope.launch {
             val answer = diary.day(day.context, day.memberId, day.date)
             val now = stillOn(day)?.takeIf { reading > shownDay } ?: return@launch
             when (answer) {
                 is MfpResult.Success -> {
                     shownDay = reading
-                    _state.value = Load.Ready(now.copy(diary = Load.Ready(answer.value)))
+                    _state.value = Load.Ready(now.copy(diary = Load.Ready(answer.value), readAt = readAt))
                 }
                 is MfpResult.Failure -> if (now.diary !is Load.Ready) _state.value = Load.Ready(now.copy(diary = Load.Failed(answer.error)))
             }
@@ -234,48 +266,145 @@ class DiaryViewModel @Inject constructor(
         refresh(quiet = true)
     }
 
+    private var registration: PlannedRegistration? = null
+
+    private val _plannedStep = MutableStateFlow<PlannedStep?>(null)
+    val plannedStep: StateFlow<PlannedStep?> = _plannedStep.asStateFlow()
+
+    /** The meals not offered now: the ones on their way, and the ones logged that the day on screen does not show yet. */
+    val plannedOnTheWay: StateFlow<Set<PlannedOnTheWay>> = combine(changes.plannedOnTheWay, changes.plannedLogged, _state) { onTheWay, logged, day ->
+        val readAt = (day as? Load.Ready)?.value?.readAt ?: 0
+        onTheWay + logged.filterValues { it > readAt }.keys
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, changes.plannedOnTheWay.value)
+
+    /** False once the person went to another screen of the app, until this one comes back. */
+    private var onScreen = true
+
     /**
      * RF-ALI-DIARIO-006: "Registrar tudo" logs each checked item of the planned meal, as it was planned, with another
      * quantity or swapped; the Snackbar undoes them all. Items with something the member avoids go to [onWarning] first, all
-     * in one warning, and nothing is logged until it is [confirmed] (RN-ALI-DIARIO-012). "Trocar" during the reads gives up
-     * ([giveUp]).
+     * in one warning, and nothing is logged until it is [confirmed] (RN-ALI-DIARIO-012). Who changes an item during the reads gives up
+     * ([giveUp]); who closes the sheet or goes to another screen leaves it to end by itself ([leavePlanned]).
      */
-    fun logPlanned(meal: Meal, records: () -> List<PlannedRecord>, confirmed: Boolean, onWarning: (List<PlannedRecord>, RestrictionWarning) -> Unit, onDone: () -> Unit) {
+    fun logPlanned(meal: Meal, records: List<PlannedRecord>, confirmed: Boolean, onWarning: (List<PlannedRecord>, RestrictionWarning) -> Unit, onDone: () -> Unit) {
         val day = current() ?: return
-        if (records().isEmpty() || !canChange()) return
-        var logged = emptyList<PlannedRecord>()
-        var warning: RestrictionWarning? = null
-        runReading({ logging ->
-            when (val r = if (confirmed) MfpResult.Success(records() to null) else check(day, records)) {
-                is MfpResult.Failure -> r
-                is MfpResult.Success -> {
-                    logged = r.value.first
-                    warning = r.value.second
-                    if (warning == null) {
-                        logging()
-                        logAll(day, meal, logged)
-                    } else {
-                        MfpResult.Success(emptyList())
-                    }
-                }
+        if (records.isEmpty() || !canChange()) return
+        val r = PlannedRegistration(day, meal, records, onWarning, onDone)
+        r.waiting = run({
+            // It survives the screen, which only waits for it while it is open.
+            val work = changes.beyondScreens.async(start = CoroutineStart.LAZY) {
+                changes.whileOnTheWay(PlannedOnTheWay(day.memberId, day.date, meal)) { settle(r, logOnce(r, confirmed)) }
             }
-        }) { ids ->
-            warning?.let { return@runReading onWarning(logged, it) }
-            if (ids.isEmpty()) return@runReading
-            changed()
-            onDone()
-            val only = logged.singleOrNull()
-            val notice = if (only != null) FoodsNotice.PlannedLogged(meal, only.name, only.amount) else FoodsNotice.Logged(logged.size, null, meal)
-            emit(FoodsEffect.Undoable(notice) { run({ removeAll(day, ids) }) { changed() } })
+            r.work = work
+            registration = r
+            _plannedStep.value = PlannedStep.Reading
+            work.await()
+            MfpResult.Success(Unit)
+        }) {}
+    }
+
+    private sealed interface PlannedEnd {
+        data class Logged(val items: List<PlannedRecord>, val ids: List<String>) : PlannedEnd
+        data class Asking(val items: List<PlannedRecord>, val warning: RestrictionWarning) : PlannedEnd
+        data class Failed(val error: ActionError) : PlannedEnd
+    }
+
+    private suspend fun logOnce(r: PlannedRegistration, confirmed: Boolean): PlannedEnd {
+        val items = r.records
+        if (!confirmed) {
+            when (val warning = check(r.at, items)) {
+                is MfpResult.Failure -> return PlannedEnd.Failed(warning.error.toAction())
+                is MfpResult.Success -> warning.value?.let { return PlannedEnd.Asking(items, it) }
+            }
+        }
+        r.sending = true
+        if (registration === r) _plannedStep.value = PlannedStep.Sending
+        return when (val sent = logAll(r.at, r.meal, items)) {
+            is MfpResult.Failure -> PlannedEnd.Failed(sent.error.toAction())
+            is MfpResult.Success -> PlannedEnd.Logged(items, sent.value)
         }
     }
 
-    /** The items as they are when the reads end, and the warning about them, if any. */
-    private suspend fun check(day: Day, records: () -> List<PlannedRecord>): MfpResult<Pair<List<PlannedRecord>, RestrictionWarning?>> =
+    private fun settle(r: PlannedRegistration, end: PlannedEnd) {
+        if (registration === r) {
+            registration = null
+            _plannedStep.value = null
+        }
+        when {
+            end is PlannedEnd.Logged -> {
+                changes.logged(PlannedOnTheWay(r.at.memberId, r.at.date, r.meal))
+                refresh(quiet = true)
+                // Left already: another meal may be open by now.
+                if (!r.left) r.onDone()
+                val only = end.items.singleOrNull()
+                val notice = if (only != null) FoodsNotice.PlannedLogged(r.meal, only.name, only.amount) else FoodsNotice.Logged(end.items.size, null, r.meal)
+                say(notice, r.at, end.ids)
+            }
+            r.left -> {
+                // The message goes to the screen the person is on, and no question opens over it (RF-ALI-DIARIO-021 C05).
+                val items = r.records
+                say(FoodsNotice.NotLogged(items.size, items.singleOrNull()?.name, restriction = end is PlannedEnd.Asking))
+            }
+            end is PlannedEnd.Asking -> r.onWarning(end.items, end.warning)
+            end is PlannedEnd.Failed -> fail(end.error)
+        }
+    }
+
+    /** On the diary, its Snackbar; on another screen, the message of the app. With [ids], "Desfazer" takes them out of [day]. */
+    private fun say(notice: FoodsNotice, day: Day? = null, ids: List<String> = emptyList()) {
+        if (onScreen) return emit(if (day == null) FoodsEffect.Snackbar(notice) else FoodsEffect.Undoable(notice) { run({ removeAll(day, ids) }) { changed() } })
+        val undo = day?.let {
+            AppNotice.Action({ it.getString(R.string.nutrition_undo) }) { _ ->
+                changes.beyondScreens.launch {
+                    removeAll(it, ids)
+                    changes.changed()
+                }
+            }
+        }
+        notices.show(AppNotice({ noticeText(it, notice) }, undo))
+    }
+
+    /**
+     * The sheet of the planned meal was closed, or the person went to another screen, after "Registrar tudo": it goes on by
+     * itself, with what was there when it was tapped (RN-ALI-DIARIO-024), and the sheet does not wait open for them to log it again.
+     */
+    fun leavePlanned() {
+        val r = registration ?: return
+        registration = null
+        _plannedStep.value = null
+        r.left = true
+        r.waiting?.cancel()
+        r.onDone()
+    }
+
+    /** What changes the answer takes it back; what was already sent goes on. */
+    override fun giveUp() {
+        super.giveUp()
+        val r = registration?.takeUnless { it.sending } ?: return
+        registration = null
+        _plannedStep.value = null
+        r.work?.cancel()
+    }
+
+    /** The diary is the open screen, also after a gesture to leave it that was given up. */
+    fun inFront() {
+        onScreen = true
+    }
+
+    /** Another screen of the app is open now, over this one or in its place. */
+    fun leftScreen() {
+        onScreen = false
+        leavePlanned()
+    }
+
+    override fun onCleared() = leftScreen()
+
+    /** The warning about the items, if any. */
+    private suspend fun check(day: Day, records: List<PlannedRecord>): MfpResult<RestrictionWarning?> =
         when (val avoids = diary.gateway.getDietaryRestrictions(day.context.familyId, day.memberId)) {
             is MfpResult.Failure -> avoids
-            is MfpResult.Success -> diary.conflicts(day.context, avoids.value, records) { it.source }
-                .map { (items, conflicts) -> items to conflicts.takeIf { it.isNotEmpty() }?.let { RestrictionWarning(avoids.value, it, items.size) } }
+            is MfpResult.Success -> diary.conflicts(day.context, avoids.value, { records }) { it.source }
+                .map { (_, conflicts) -> conflicts.takeIf { it.isNotEmpty() }?.let { RestrictionWarning(avoids.value, it, records.size) } }
         }
 
     private suspend fun logAll(day: Day, meal: Meal, records: List<PlannedRecord>): MfpResult<List<String>> {

@@ -140,7 +140,7 @@ export interface SessionActionPart {
   readonly titleKey: string;
   readonly titleParams?: Readonly<Record<string, string>>;
   readonly meta?: string;
-  readonly state: 'proposed' | 'applied' | 'stale' | 'undone';
+  readonly state: 'proposed' | 'applied' | 'stale' | 'undone' | 'failed';
 }
 /** The workout saved on the panel: this screen says so, and the service keeps no message of it. */
 export interface WorkoutDonePart {

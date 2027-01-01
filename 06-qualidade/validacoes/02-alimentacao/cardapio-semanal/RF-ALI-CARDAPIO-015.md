@@ -138,8 +138,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2027-01-01 | `78a48a70e9` | dev | passou | PR titsch-guilherme/my-family-pal#1177; jornada 02/19 do Android no emulador, com o app de dev desse commit |
 | E18 | 2027-01-01 | `b6c75b37fa` | Local (Vitest, nuvem) | passou | [PR 1214](https://github.com/titsch-guilherme/my-family-pal/pull/1214), rodada r43: suítes `web-app/foods` 436, `web-app/menu` 256 e `web-app/recipes` 84, sem falha; capturas das telas mudadas refeitas |
 | E19 | 2027-01-01 | `25a9976743` | dev (Playwright, web-app publicado de `25a9976743`) | passou | [PR 1183](https://github.com/titsch-guilherme/my-family-pal/pull/1183): jornada web 28, às 12:34 UTC, com os PRs 1171 e 1179 publicados; registrada no PR 1214 |
-| E20 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | PR de "Ajustar refeição" no iPhone (branch `claude/project-thread-gsq5a6`, a abrir): DIV-2677 no iPhone; a parte (h) da `RN-ALI-CARDAPIO-026`, do limite da semana, não é deste RF: é do `RF-ALI-CARDAPIO-021` C14 e C15; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
-| E21 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | PR de "Ajustar refeição" no iPhone (branch `claude/project-thread-gsq5a6`, a abrir); jornada 02/19, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
+| E20 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250): DIV-2677 no iPhone; a parte (h) da `RN-ALI-CARDAPIO-026`, do limite da semana, não é deste RF: é do `RF-ALI-CARDAPIO-021` C14 e C15; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
+| E21 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250); jornada 02/19, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
 
 ## 3. RNF verificados junto
 
