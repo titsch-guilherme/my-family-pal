@@ -111,6 +111,17 @@ export const generateMenu = async (page, { lateSnack = false } = {}) => {
   await expect(main(page)).toContainText('· rascunho');
 };
 
+/** Picks foods and recipes for a meal of the menu, in the search of the diary already open (RN-ALI-CARDAPIO-027). */
+export const pickForMenu = async (page, ...names) => {
+  await expect(page.getByRole('heading', { level: 1, name: /^Adicionar ao / })).toBeVisible();
+  for (const item of names) {
+    const { query, name } = typeof item === 'string' ? { query: item, name: item } : item;
+    await page.getByRole('searchbox', { name: 'Buscar alimento ou receita' }).fill(query);
+    await page.getByRole('button', { name: `Escolher ${name}`, exact: true }).first().click();
+  }
+  await page.getByRole('button', { name: names.length === 1 ? 'Adicionar 1 item' : `Adicionar ${names.length} itens` }).click();
+};
+
 /** Approves the draft on screen. */
 export const approveMenu = async (page) => {
   await main(page).getByRole('status').filter({ hasText: /^Rascunho\./ }).getByRole('button', { name: 'Aprovar' }).click();
