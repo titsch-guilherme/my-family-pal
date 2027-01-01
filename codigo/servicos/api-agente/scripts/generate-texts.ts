@@ -226,6 +226,7 @@ const KEYS = [
   'workouts.countWorkouts',
   'workouts.countWorkoutsOne',
   'workouts.cycleSummary',
+  'workouts.cycleSummaryOne',
   'workouts.createWorkoutPlan',
   'workouts.dayN',
   'workouts.newWorkout',

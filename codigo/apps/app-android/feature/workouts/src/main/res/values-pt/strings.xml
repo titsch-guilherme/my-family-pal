@@ -196,6 +196,7 @@
     <string name="workouts_week_label">Semana do plano</string>
     <string name="workouts_time_of">Horário de %1$s</string>
     <string name="workouts_cycle_summary">Ciclo de %1$s dias · %2$s, %3$s</string>
+    <string name="workouts_cycle_summary_one">Ciclo de %1$s dia · %2$s, %3$s</string>
     <string name="workouts_count_workouts">%1$s treinos</string>
     <string name="workouts_count_workouts_one">%1$s treino</string>
     <string name="workouts_count_rests">%1$s folgas</string>

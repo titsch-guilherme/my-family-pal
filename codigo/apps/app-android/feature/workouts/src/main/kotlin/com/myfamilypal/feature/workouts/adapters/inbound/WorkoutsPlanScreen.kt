@@ -304,7 +304,7 @@ private fun planMeta(o: WorkoutsOverview): String {
     val parts = if (builtBy != null) {
         listOfNotNull(model, stringResource(R.string.workouts_workouts_and_rests, wText, rText), builtBy, next)
     } else {
-        listOfNotNull(model, stringResource(R.string.workouts_cycle_summary, plan.cycle.size, wText, rText), next)
+        listOfNotNull(model, cycleSummary(plan.cycle.size, wText, rText), next)
     }
     return parts.joinToString(DOT)
 }

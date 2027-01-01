@@ -19,10 +19,14 @@ const countText = (n: number, one: (n: number) => string, many: (n: number) => s
 const workoutsText = (n: number) => countText(n, t.workouts.countWorkoutsOne, t.workouts.countWorkouts);
 const exercisesText = (n: number) => countText(n, t.workouts.countExercisesOne, t.workouts.countExercises);
 
+/** "Ciclo de 8 dias · 6 treinos, 2 folgas"; "Ciclo de 1 dia" with a single position (DIV-224). */
+export const cycleSummaryText = (days: number, workouts: string, rests: string) =>
+  (days === 1 ? t.workouts.cycleSummaryOne : t.workouts.cycleSummary)(days, workouts, rests);
+
 /** "Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas" / "Por dia da semana · 3 treinos". */
 export function planSummaryText(p: PlanSummary): string {
   if (p.model === 'weekly') return dot(t.workouts.planByWeekday, workoutsText(p.workouts));
-  return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(p.days, workoutsText(p.workouts), countText(p.rests, t.workouts.countRestsOne, t.workouts.countRests)));
+  return dot(t.workouts.workoutPlanByStructure, cycleSummaryText(p.days, workoutsText(p.workouts), countText(p.rests, t.workouts.countRestsOne, t.workouts.countRests)));
 }
 
 /** "8 exercícios · cerca de 1 h 05 · ontem". */

@@ -1712,6 +1712,14 @@ export const TEXTS = {
       "Ciclo de {days} dias · {workouts}, {rests}"
     ]
   },
+  "workouts.cycleSummaryOne": {
+    "en-US": [
+      "{days}-day cycle · {workouts}, {rests}"
+    ],
+    "pt-BR": [
+      "Ciclo de {days} dia · {workouts}, {rests}"
+    ]
+  },
   "workouts.createWorkoutPlan": {
     "en-US": [
       "Create workout plan"

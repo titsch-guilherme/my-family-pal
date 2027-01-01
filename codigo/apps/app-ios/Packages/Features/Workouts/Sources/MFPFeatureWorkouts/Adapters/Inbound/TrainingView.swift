@@ -355,7 +355,7 @@ public struct TrainingView: View {
         let c = PlanRules.counts(plan.cycle)
         var parts = [T.workoutsWorkoutPlanByStructure]
         if own, d.planAuthor == nil {
-            parts.append(T.workoutsCycleSummary(c.days, Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
+            parts.append(Fmt.cycle(c.days, Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
             if let next = d.next, let w = next.workout { parts.append(T.workoutsNextRef(T.workoutsDayWithName(next.position + 1, w.name))) }
         } else {
             parts.append(T.workoutsWorkoutsAndRests(Fmt.workouts(c.workouts), Fmt.rests(c.rests)))

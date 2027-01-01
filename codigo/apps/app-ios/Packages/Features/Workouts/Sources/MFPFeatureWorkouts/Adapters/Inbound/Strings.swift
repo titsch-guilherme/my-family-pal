@@ -198,6 +198,7 @@ enum T {
     static var workoutsWeekLabel: String { pick("Semana do plano", "Plan week") }
     static func workoutsTimeOf(_ day: String) -> String { pick("Horário de \(day)", "Time on \(day)") }
     static func workoutsCycleSummary(_ days: Int, _ workouts: String, _ rests: String) -> String { pick("Ciclo de \(days) dias · \(workouts), \(rests)", "\(days)-day cycle · \(workouts), \(rests)") }
+    static func workoutsCycleSummaryOne(_ days: Int, _ workouts: String, _ rests: String) -> String { pick("Ciclo de \(days) dia · \(workouts), \(rests)", "\(days)-day cycle · \(workouts), \(rests)") }
     static func workoutsCountWorkouts(_ count: Int) -> String { pick("\(count) treinos", "\(count) workouts") }
     static func workoutsCountWorkoutsOne(_ count: Int) -> String { pick("\(count) treino", "\(count) workout") }
     static func workoutsCountRests(_ count: Int) -> String { pick("\(count) folgas", "\(count) rest days") }

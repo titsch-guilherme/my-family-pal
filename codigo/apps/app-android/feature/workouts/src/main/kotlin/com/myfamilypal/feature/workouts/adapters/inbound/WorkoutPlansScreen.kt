@@ -140,12 +140,17 @@ private fun exerciseCount(n: Int): String = if (n == 1) stringResource(R.string.
 @Composable
 private fun workoutCount(n: Int): String = if (n == 1) stringResource(R.string.workouts_count_workouts_one, n) else stringResource(R.string.workouts_count_workouts, n)
 
+/** "Ciclo de 8 dias · 6 treinos, 2 folgas"; "Ciclo de 1 dia" with a single position (DIV-224). */
+@Composable
+internal fun cycleSummary(days: Int, workouts: String, rests: String): String =
+    stringResource(if (days == 1) R.string.workouts_cycle_summary_one else R.string.workouts_cycle_summary, days, workouts, rests)
+
 /** "Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas" or "Por dia da semana · 3 treinos". */
 @Composable
 private fun summaryText(p: PlanSummary): String {
     if (p.model == PlanModel.Weekly) return listOf(stringResource(R.string.workouts_plan_by_weekday), workoutCount(p.workouts)).joinToString(DOT)
     val rests = if (p.rests == 1) stringResource(R.string.workouts_count_rests_one, p.rests) else stringResource(R.string.workouts_count_rests, p.rests)
-    return listOf(stringResource(R.string.workouts_workout_plan_by_structure), stringResource(R.string.workouts_cycle_summary, p.days, workoutCount(p.workouts), rests)).joinToString(DOT)
+    return listOf(stringResource(R.string.workouts_workout_plan_by_structure), cycleSummary(p.days, workoutCount(p.workouts), rests)).joinToString(DOT)
 }
 
 /** Whose plan it is, what it has and when it was saved. */
