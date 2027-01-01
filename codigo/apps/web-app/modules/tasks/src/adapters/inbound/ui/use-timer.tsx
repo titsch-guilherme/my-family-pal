@@ -42,7 +42,10 @@ export function TimerProvider({ children }: { readonly children?: ReactNode }) {
     const look = () => setTimer(kept(device));
     providers.add(look);
     document.addEventListener('visibilitychange', look);
+    // Leaving the family keeps the page and the timer the shell draws: it stops with what the browser forgot (ADR-0038).
+    const stopListening = device.onForgotten(look);
     return () => {
+      stopListening();
       providers.delete(look);
       document.removeEventListener('visibilitychange', look);
     };

@@ -69,6 +69,7 @@ export const createMemoryDevice = (): DeviceStore => {
     celebrate: (id, date) => void celebrated.set(id, date),
     timer: () => timer,
     setTimer: (next) => void (timer = next),
+    onForgotten: () => () => undefined,
   };
 };
 

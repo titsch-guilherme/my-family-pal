@@ -27,4 +27,7 @@ it('[RF-TAR-HABITO-004] with the storage blocked the timer lasts while the page 
   });
   browserDeviceStore.setTimer(timer);
   expect(browserDeviceStore.timer()).toEqual(timer);
+  // Nor does it stay there once the family is forgotten.
+  forgetFamilyStorage();
+  expect(browserDeviceStore.timer()).toBeNull();
 });
