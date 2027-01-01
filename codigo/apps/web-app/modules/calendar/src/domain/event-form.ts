@@ -35,10 +35,10 @@ export const INTERVAL_MAX: Readonly<Record<RepeatUnit, number>> = { day: 30, wee
 const HOUR = 3_600_000;
 const defaultReminders = (allDay: boolean): ReadonlyArray<Reminder> => [allDay ? 'dayBeforeAt9' : '30min'];
 
-/** An hour long, from the next full hour. */
+/** An hour long, from the next full hour. Only today moves on to the next day: another day is the one that was chosen, so there it still ends. */
 export const emptyForm = (date: string, now: Date): EventForm => {
   const start = dateOf(date);
-  start.setHours(now.getHours() + 1);
+  start.setHours(date === localDate(now) ? now.getHours() + 1 : Math.min(now.getHours() + 1, 22));
   const end = new Date(start.getTime() + HOUR);
   const startDate = localDate(start);
   return {
@@ -64,14 +64,16 @@ export const emptyForm = (date: string, now: Date): EventForm => {
 const UNIT_OF = { daily: 'day', weekly: 'week', monthly: 'month', yearly: 'year' } as const;
 
 export const formOf = ({ title, when, memberIds, location, notes, recurrence, reminders }: EventDetail, now: Date): EventForm => {
-  const blank = emptyForm(when.allDay ? when.startDate : localDate(new Date(when.start)), now);
+  const startDate = when.allDay ? when.startDate : localDate(new Date(when.start));
   const end = when.allDay ? null : (when.end ?? when.start);
   return {
-    ...blank,
+    ...emptyForm(startDate, now),
+    startDate,
+    weekdays: [weekdayOf(startDate)],
     title: title ?? '',
     allDay: when.allDay,
     ...(when.allDay
-      ? { startDate: when.startDate, endDate: when.endDate, startTime: '09:00', endTime: '10:00' }
+      ? { endDate: when.endDate, startTime: '09:00', endTime: '10:00' }
       : { startTime: timeOf(when.start), endDate: localDate(new Date(end ?? when.start)), endTime: timeOf(end ?? when.start) }),
     memberIds,
     reminders,
@@ -102,8 +104,17 @@ export const withStart = (form: EventForm, changes: Partial<Pick<EventForm, 'sta
   return { ...changes, endDate: localDate(end), endTime: timeOf(end.toISOString()) };
 };
 
-/** The reminders of an event with an hour do not go for one of the whole day, and the other way around. */
-export const withAllDay = (form: EventForm, allDay: boolean): Partial<EventForm> => ({ allDay, reminders: form.reminders.length > 0 ? defaultReminders(allDay) : [] });
+/** The reminders of an event with an hour do not go for one of the whole day, and the other way around. Until midnight is still one day. */
+export const withAllDay = (form: EventForm, allDay: boolean): Partial<EventForm> => {
+  const { startDate, startTime, endDate, endTime } = form;
+  const midnight = endTime === '00:00' && startTime > endTime;
+  return {
+    allDay,
+    reminders: form.reminders.length > 0 ? defaultReminders(allDay) : [],
+    ...(midnight && allDay && endDate > startDate ? { endDate: addDays(endDate, -1) } : {}),
+    ...(midnight && !allDay ? { endDate: addDays(endDate, 1) } : {}),
+  };
+};
 
 /** In a new event the weekday follows the date while nobody chose others; the day of the month always does. */
 export const withDate = (form: EventForm, startDate: string, editing: boolean): Partial<EventForm> => {
@@ -113,8 +124,26 @@ export const withDate = (form: EventForm, startDate: string, editing: boolean): 
 
 export type FormField = 'title' | 'start' | 'end' | 'weekdays' | 'until';
 
-/** What is missing or wrong, by field, in the order of the screen. */
-export const validate = (form: EventForm): ReadonlyArray<FormField> => {
+/** The first day a repetition by weeks falls on; the weeks start on Monday, as in the service (ISO 8601). */
+const firstOfWeeks = ({ startDate, weekdays, interval }: EventForm): string => {
+  if (weekdays.length === 0) return startDate;
+  const monday = addDays(startDate, -((dateOf(startDate).getDay() + 6) % 7));
+  const days = [0, 7 * interval].flatMap((week) => [0, 1, 2, 3, 4, 5, 6].map((day) => addDays(monday, week + day)));
+  return days.find((day) => day >= startDate && weekdays.includes(weekdayOf(day))) ?? startDate;
+};
+
+/** The end of the repetition has to be after this day, for it to have at least one date. */
+export const endsAfter = (form: EventForm, editing: boolean): string => {
+  const beforeFirst = addDays(form.unit === 'week' ? firstOfWeeks(form) : form.startDate, -1);
+  // A new one that ends on the day it starts does not repeat; of one that exists, it can be the last time.
+  return editing || beforeFirst > form.startDate ? beforeFirst : form.startDate;
+};
+
+/**
+ * What is missing or wrong, by field, in the order of the screen. `before`: the event being changed. Its last time falls on
+ * the end of the repetition, so the end is only looked at when the repetition changes.
+ */
+export const validate = (form: EventForm, before?: EventForm): ReadonlyArray<FormField> => {
   const noStart = !form.allDay && form.startTime === '';
   const backwards = form.allDay ? form.endDate < form.startDate : form.endTime === '' || (!noStart && endOf(form) < startOf(form));
   const wrong: ReadonlyArray<readonly [FormField, boolean]> = [
@@ -122,7 +151,7 @@ export const validate = (form: EventForm): ReadonlyArray<FormField> => {
     ['start', noStart],
     ['end', backwards],
     ['weekdays', form.repeats && form.unit === 'week' && form.weekdays.length === 0],
-    ['until', form.repeats && form.until !== '' && form.until <= form.startDate],
+    ['until', form.repeats && form.until !== '' && (!before || changesRepetition(before, form)) && form.until <= endsAfter(form, before !== undefined)],
   ];
   return wrong.flatMap(([field, is]) => (is ? [field] : []));
 };

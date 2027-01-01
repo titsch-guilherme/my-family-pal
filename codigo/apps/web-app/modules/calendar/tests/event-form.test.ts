@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { daysIn, moved } from '../src/domain/calendar.ts';
 import { instantOf } from '../src/domain/dates.ts';
-import { changesOf, changesRepetition, emptyForm, recurrenceOf, validate, withAllDay, withDate, withStart, type EventForm } from '../src/domain/event-form.ts';
+import { changesOf, changesRepetition, emptyForm, endsAfter, formOf, recurrenceOf, validate, withAllDay, withDate, withStart, type EventForm } from '../src/domain/event-form.ts';
+import type { EventDetail } from '../src/domain/event.ts';
 import { workoutItems } from '../src/domain/layers.ts';
 
 const ZONE = 'America/New_York';
@@ -12,6 +13,41 @@ describe('form of an event', () => {
   it('starts on the next full hour, even when it is of the next day', () => {
     expect(form()).toMatchObject({ startDate: '2026-12-08', startTime: '10:00', endDate: '2026-12-08', endTime: '11:00' });
     expect(emptyForm('2026-12-08', new Date(instantOf('2026-12-08', '22:10')))).toMatchObject({ startTime: '23:00', endDate: '2026-12-09', endTime: '00:00' });
+  });
+
+  it('late at night, only today moves on to the next day', () => {
+    const late = new Date(instantOf('2026-12-08', '23:10'));
+    expect(emptyForm('2026-12-08', late)).toMatchObject({ startDate: '2026-12-09', startTime: '00:00', endDate: '2026-12-09', weekdays: ['WE'] });
+    expect(emptyForm('2026-12-20', late)).toMatchObject({ startDate: '2026-12-20', startTime: '22:00', endDate: '2026-12-20', endTime: '23:00', weekdays: ['SU'] });
+  });
+
+  it('[RF-TAR-CALENDARIO-003] an event opened late at night keeps its day', () => {
+    const late = new Date(instantOf('2026-12-08', '23:10'));
+    const event = { title: 'Ioga', memberIds: [], location: null, notes: null, recurrence: null, reminders: [] } as unknown as EventDetail;
+    const timed = formOf({ ...event, when: { allDay: false, start: instantOf('2026-12-08', '14:00'), end: instantOf('2026-12-08', '15:00') } }, late);
+    expect(timed).toMatchObject({ startDate: '2026-12-08', startTime: '14:00', endDate: '2026-12-08', endTime: '15:00', weekdays: ['TU'] });
+    expect(validate(timed, timed)).toEqual([]);
+    expect(formOf({ ...event, when: { allDay: true, startDate: '2026-12-08', endDate: '2026-12-08' } }, late)).toMatchObject({ startDate: '2026-12-08', endDate: '2026-12-08', weekdays: ['TU'] });
+  });
+
+  it('until midnight is one day, and the hours come back as they were', () => {
+    const before = emptyForm('2026-12-08', new Date(instantOf('2026-12-08', '22:10')));
+    const day = { ...before, ...withAllDay(before, true) };
+    expect(day).toMatchObject({ allDay: true, startDate: '2026-12-08', endDate: '2026-12-08' });
+    expect({ ...day, ...withAllDay(day, false) }).toEqual(before);
+  });
+
+  it('[RF-TAR-CALENDARIO-003] the last time of a repetition can be changed; a repetition needs at least one date', () => {
+    const last = form({ repeats: true, weekdays: ['TU'], until: '2026-12-08' });
+    expect(validate({ ...last, title: 'Natação' }, last)).toEqual([]);
+    expect(validate(last)).toEqual(['until']);
+    // Fridays, from Tuesday to Thursday.
+    const none = form({ repeats: true, weekdays: ['FR'], until: '2026-12-10' });
+    expect([validate(none), endsAfter(none, false)]).toEqual([['until'], '2026-12-10']);
+    expect(validate({ ...none, until: '2026-12-11' })).toEqual([]);
+    expect(validate({ ...last, weekdays: ['FR'] }, last)).toEqual(['until']);
+    // Every two weeks on Mondays, from a Tuesday: the first one is in the week after the next.
+    expect(endsAfter(form({ repeats: true, weekdays: ['MO'], interval: 2 }), false)).toBe('2026-12-20');
   });
 
   it('moving the start keeps how long it takes', () => {

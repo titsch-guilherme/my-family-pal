@@ -2,6 +2,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { instantOf } from '../src/domain/dates.ts';
+import { movingClock } from './clock.ts';
 import { cell, day, dialog, line, pickDate, press, renderNew, setOnline, sheet, tick, titles, type } from './harness.tsx';
 
 const sent = (calls: Awaited<ReturnType<typeof renderNew>>['calls']) => calls.createEvent.mock.calls[0]?.[0];
@@ -46,6 +47,16 @@ describe('RF-TAR-CALENDARIO-002 Criar um evento', () => {
     expect(await cell(/^15 de dezembro, 2 eventos/)).toBeTruthy();
     expect(sent(calls).recurrence).toMatchObject({ mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['TU'], until: '2027-06-29' });
     expect(sent(calls).recurrence.timeZone).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  });
+
+  it('[RF-TAR-CALENDARIO-002] the hour that passes is not a change of the person: leaving asks nothing', async () => {
+    const clock = movingClock('2026-12-08', '09:59');
+    const { location } = await renderNew('/calendar/new', { now: clock.now });
+    clock.to('2026-12-08', '10:01');
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    press('Voltar');
+    await waitFor(() => expect(location()).toBe('/calendar'));
+    expect(screen.queryByText('Sair sem salvar?')).toBeNull();
   });
 
   it('[RF-TAR-CALENDARIO-002] C01 a double click creates it once', async () => {

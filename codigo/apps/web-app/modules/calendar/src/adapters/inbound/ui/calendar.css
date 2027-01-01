@@ -6,7 +6,7 @@ body:has(.cal-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
 @media (min-width: 600px) { body:has(.cal-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; } }
 /* The internal screens have no navigation bar. */
 body:has(.cal-screen):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
-.mfp-snackbar__text:last-child { padding-right: 10px; }
+body:has(.cal-page, .cal-screen) .mfp-snackbar__text:last-child { padding-right: 10px; }
 .cal-bar { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 600px) { .cal-bar { flex-direction: row; align-items: center; justify-content: space-between; } .cal-bar > .mfp-segmented { min-width: 260px; } }
 .cal-nav { display: flex; align-items: center; gap: 4px; }

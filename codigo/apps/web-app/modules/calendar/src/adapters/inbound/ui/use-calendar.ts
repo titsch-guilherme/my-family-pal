@@ -200,9 +200,10 @@ export function useEventCommand({ familyId }: FamilyContext) {
   const running = useRef(false);
   const command = useMutation({
     mutationFn: (run: (gateway: CalendarGateway, familyId: string) => Promise<void>) => run(gateway, familyId),
-    onSuccess: () => void client.invalidateQueries({ queryKey: keys.family(familyId), predicate: ({ queryKey }) => queryKey[2] !== 'edit' }),
+    // Also when it failed: a part of it may have been saved, or what is on the screen is not there anymore.
     onSettled: () => {
       running.current = false;
+      void client.invalidateQueries({ queryKey: keys.family(familyId), predicate: ({ queryKey }) => queryKey[2] !== 'edit' });
     },
   });
   const mutate: typeof command.mutate = (...call) => {

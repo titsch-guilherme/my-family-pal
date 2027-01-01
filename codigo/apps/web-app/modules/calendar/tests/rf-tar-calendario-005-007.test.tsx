@@ -1,7 +1,19 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { cell, day, line, renderCalendar, sheet, titles } from './harness.tsx';
+
+/** Keys so close together that nothing else runs in between; each one goes after what the field shows by then. */
+const typeFast = (field: HTMLInputElement, keys: ReadonlyArray<string>) =>
+  act(() => {
+    for (const key of keys) {
+      const typed = `${field.value}${key}`;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(field, typed);
+      field.dispatchEvent(new InputEvent('input', { bubbles: true, data: key }));
+      // What was just typed is still there when the handler ends.
+      expect(field.value).toBe(typed);
+    }
+  });
 
 describe('RF-TAR-CALENDARIO-005 Buscar no calendário', () => {
   it('[RF-TAR-CALENDARIO-005] C01 from the next ones to the past ones, and opens in the calendar', async () => {
@@ -19,6 +31,14 @@ describe('RF-TAR-CALENDARIO-005 Buscar no calendário', () => {
   it('[RF-TAR-CALENDARIO-005] C02 says that nothing was found', async () => {
     await renderCalendar('/calendar/search?q=zebra');
     expect(await screen.findByText('Nenhum evento com esse texto')).toBeTruthy();
+  });
+
+  it('[RF-TAR-CALENDARIO-005] typing fast loses no letter, and the address follows', async () => {
+    const { location } = await renderCalendar('/calendar/search');
+    const field = (await screen.findByLabelText('Buscar')) as HTMLInputElement;
+    typeFast(field, [...'reunião da lia']);
+    expect(field.value).toBe('reunião da lia');
+    await waitFor(() => expect(new URLSearchParams(location().split('?')[1]).get('q')).toBe('reunião da lia'));
   });
 
   it('[RF-TAR-CALENDARIO-005] one letter is not asked', async () => {
