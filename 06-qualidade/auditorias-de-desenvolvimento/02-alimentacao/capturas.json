@@ -58272,6 +58272,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-adicionar-alimento-calorias-rapidas-aviso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "caloriasRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Calorias rápidas, com os macros acima das calorias",
+      "roteiro": "adicionar-alimento-calorias-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-calorias-rapidas-aviso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "caloriasRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Calorias rápidas, com os macros acima das calorias",
+      "roteiro": "adicionar-alimento-calorias-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-calorias-rapidas-aviso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "caloriasRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Calorias rápidas, com os macros acima das calorias",
+      "roteiro": "adicionar-alimento-calorias-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-calorias-rapidas-aviso-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "caloriasRapidasAviso",
+      "rfs": [
+        "RF-ALI-DIARIO-020"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Calorias rápidas, com os macros acima das calorias",
+      "roteiro": "adicionar-alimento-calorias-rapidas-aviso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:44",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-adicionar-alimento-calorias-rapidas-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -59438,9 +59522,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:01:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:13",
       "origem": "playwright"
     },
     {
@@ -59482,9 +59566,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:01:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:24",
       "origem": "playwright"
     },
     {
@@ -59526,9 +59610,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:01:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:30",
       "origem": "playwright"
     },
     {
@@ -59570,9 +59654,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:01:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:36:18",
       "origem": "playwright"
     },
     {
@@ -62612,9 +62696,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:01",
       "origem": "playwright"
     },
     {
@@ -62656,9 +62740,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:09",
       "origem": "playwright"
     },
     {
@@ -62698,9 +62782,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:17",
       "origem": "playwright"
     },
     {
@@ -62740,9 +62824,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:27",
       "origem": "playwright"
     },
     {
@@ -62782,9 +62866,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:31",
       "origem": "playwright"
     },
     {
@@ -62824,9 +62908,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:22",
       "origem": "playwright"
     },
     {
@@ -62868,9 +62952,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:12",
       "origem": "playwright"
     },
     {
@@ -62912,9 +62996,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27479)",
-      "sha": "72645509cf",
-      "capturado_em": "2026-12-28T09:05:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10570)",
+      "sha": "88a2cde7f7",
+      "capturado_em": "2027-01-01T05:37:05",
       "origem": "playwright"
     },
     {

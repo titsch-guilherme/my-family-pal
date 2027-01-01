@@ -911,6 +911,75 @@
    "como_chegar": "AdicionarAlimento, estado `caloriasRapidas` do protótipo: Calorias rápidas"
   },
   {
+   "id": "adicionar-alimento-calorias-rapidas-aviso",
+   "tela": "AdicionarAlimento",
+   "estado": "caloriasRapidasAviso",
+   "rfs": [
+    "RF-ALI-DIARIO-020"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Calorias rápidas, com os macros acima das calorias",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Calorias rápidas"
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "300"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Descrição (opcional)",
+       "valor": "Festa na escola"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato (opcional)",
+       "valor": "40"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína (opcional)",
+       "valor": "10"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura (opcional)",
+       "valor": "20"
+      }
+     },
+     {
+      "esperar": "Pelos macros"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `caloriasRapidasAviso` do protótipo: Calorias rápidas, com os macros acima das calorias"
+  },
+  {
    "id": "adicionar-alimento-receita-flexivel",
    "tela": "AdicionarAlimento",
    "estado": "receitaFlexivel",
