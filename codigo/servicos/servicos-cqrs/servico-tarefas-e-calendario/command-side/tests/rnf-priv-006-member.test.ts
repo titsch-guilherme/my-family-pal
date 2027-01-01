@@ -154,7 +154,10 @@ describe('[RNF-PRIV-006] items the documents do not show', () => {
   it('the events of the outbox about them go, and the ones of others stay', () => {
     const event = (data: object) => withoutMember(item('EVENT#1', { detail: { data } }), 'M1');
     expect([event({ memberId: 'M1' }), event({ completedBy: 'M1', occurrenceKey: 'S~2026-12-23~open' }), event({ occurrenceKey: 'S~2026-12-23~M1' })]).toEqual([undefined, undefined, undefined]);
-    expect(event({ completedBy: 'M2', occurrenceKey: 'S~2026-12-23~M2' })).toBeDefined();
+    // Who a chore, an event of the calendar or a reminder is for, also with others.
+    expect([event({ seriesId: 'S', memberIds: ['M1'] }), event({ eventId: 'E', memberIds: ['M2', 'M1'] }), event({ recipientMemberIds: ['M2', 'M1'] })]).toEqual([undefined, undefined, undefined]);
+    expect(event({ recipientMemberIds: ['M2'], target: { kind: 'task', occurrenceKey: 'S~2026-12-23~M1' } })).toBeUndefined();
+    for (const data of [{ completedBy: 'M2', occurrenceKey: 'S~2026-12-23~M2' }, { eventId: 'E', memberIds: ['M2', 'M10'] }, { seriesId: 'S', memberIds: [], open: true }]) expect(event(data)).toBeDefined();
     expect(withoutMember(item('PENDING#x', { startedBy: 'M1' }), 'M1')).toBeUndefined();
     expect(withoutMember(item('ASKED#waiting#R1', { memberId: 'M1' }), 'M1')).toBeUndefined();
   });
