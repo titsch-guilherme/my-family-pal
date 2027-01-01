@@ -121,6 +121,9 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -613,6 +616,9 @@ fun MfpDialog(
     dismissOnScrim: Boolean = true,
     /** The system back: gives up without choosing anything, also on a destructive Dialog, except while it is being sent. */
     onBack: (() -> Unit)? = if (dismissOnScrim) onDismiss else null,
+    /** Another way out between the two, as "Arquivar" beside "Excluir". */
+    other: String? = null,
+    onOther: () -> Unit = {},
     content: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
@@ -679,6 +685,7 @@ fun MfpDialog(
                 // row may start 2 dp earlier, over the transparent padding of the dismiss button.
                 FlowRow(Modifier.startOverhang(2.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MfpButton(dismiss, onDismiss, style = MfpButtonStyle.Text, enabled = !busy)
+                    if (other != null) MfpButton(other, onOther, style = MfpButtonStyle.Text, enabled = !busy)
                     MfpButton(confirm, onConfirm, style = if (danger) MfpButtonStyle.Danger else MfpButtonStyle.Primary, busy = busy, enabled = confirmEnabled)
                 }
             }
@@ -709,6 +716,8 @@ private fun Modifier.startOverhang(extra: Dp) = layout { measurable, constraints
  * resposta da tela quando ela sabe melhor (uma linha incluída ou removida). Ocupa no máximo 90% da altura da tela.
  * `inset` é a margem lateral do conteúdo (0 para uma tabela de ponta a ponta); o cabeçalho e as ações ficam em 20 dp.
  * `scrolls = false` quando o conteúdo já traz a própria lista (LazyColumn).
+ * `searches` marca a folha que é uma busca: no celular deitado, com o teclado aberto, ela ocupa a tela inteira e o conteúdo
+ * traz o próprio fechar ao lado do campo (SAU-P-56); ao fechar o teclado, volta a ser folha.
  * `actionsGap` é o espaço entre o conteúdo e as ações (12 dp na folha de séries do plano, como no protótipo).
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -723,6 +732,7 @@ fun MfpSheet(
     inset: Dp = 20.dp,
     actionsGap: Dp = 16.dp,
     scrolls: Boolean = true,
+    searches: Boolean = false,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -735,6 +745,8 @@ fun MfpSheet(
     val dismiss by rememberUpdatedState(onDismiss)
     val finger = remember { FingerDown() }
     val room = remember { MfpTypingRoom() }
+    // Known inside the sheet: the keyboard belongs to its window, not to the one of the screen behind.
+    var full by remember { mutableStateOf(false) }
     // mfp-sheet: at most 90% of the screen, less the handle above the content.
     val tallest = (LocalConfiguration.current.screenHeightDp * 0.9f).dp - HANDLE
     // On the parts of the sheet, not on its `modifier`: that one covers the top of the window, over the scrim.
@@ -763,27 +775,31 @@ fun MfpSheet(
         sheetState = state,
         containerColor = c.bgSurfaceRaised,
         scrimColor = if (dimBehind) c.scrim.copy(alpha = c.scrim.alpha * veilWhileDragged(state, finger)) else Color.Transparent,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        sheetMaxWidth = if (full) Dp.Unspecified else BottomSheetDefaults.SheetMaxWidth,
+        sheetGesturesEnabled = !full,
+        shape = if (full) RectangleShape else RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         // mfp-sheet: padding 8 20 24, gap 16; mfp-sheet__handle 36 × 4, border-control, 4 above and below.
         // The whole row is watched, not only the handle: the sheet also drags from beside it.
-        dragHandle = {
+        dragHandle = if (full) null else ({
             Box(Modifier.fillMaxWidth().then(watch).padding(top = 12.dp, bottom = 4.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp)))
             }
-        },
+        }),
     ) {
+        val typing = searches && mfpTypingOnSide()
+        SideEffect { full = typing }
         // The sheet covers the navigation, so what stays above it does not come to the sheet's own dock.
         CompositionLocalProvider(LocalMfpTypedFields provides typed, LocalMfpAboveNavigation provides null, LocalMfpTypingRoom provides room) {
-            Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).mfpSheetRoom(room, padding = 40.dp).padding(top = 16.dp, bottom = 24.dp)) {
-                if (title != null) {
+            Column((if (full) Modifier.fillMaxHeight() else Modifier.heightIn(max = tallest)).fillMaxWidth().then(watch).mfpSheetRoom(room, padding = 40.dp).padding(top = if (full) 8.dp else 16.dp, bottom = if (full) 0.dp else 24.dp)) {
+                if (title != null && !full) {
                     Row(Modifier.mfpSheetPart(room, MfpFixedPart.TopBar).padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
                         MfpIconButton(MfpGlyphs.Close, closeLabel, ::close, enabled = !busy)
                     }
                 }
                 Column(
-                    Modifier.fillMaxWidth().weight(1f, fill = false).then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(horizontal = inset),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    Modifier.fillMaxWidth().weight(1f, fill = false).then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(horizontal = if (full) 16.dp else inset),
+                    verticalArrangement = Arrangement.spacedBy(if (full) 6.dp else 16.dp),
                     content = content,
                 )
                 if (actions != null) Column(Modifier.mfpSheetPart(room, MfpFixedPart.MainAction).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = actionsGap), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)

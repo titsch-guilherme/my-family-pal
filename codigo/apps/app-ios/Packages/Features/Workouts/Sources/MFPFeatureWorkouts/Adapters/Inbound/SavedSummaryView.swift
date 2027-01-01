@@ -45,19 +45,26 @@ public struct SavedSummaryView: View {
                         }
                     }
                     .mfpScrollsWithKeyboard()
-                    .safeAreaInset(edge: .bottom, spacing: 0) { MfpAction(.fixed) { if model.offered { dock } } }
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        // A real (zero-height) view even without the button, so the notice has a place at the bottom.
+                        VStack(spacing: 0) { MfpAction(.fixed) { if model.offered { dock } } }
+                            .frame(maxWidth: .infinity)
+                            .overlay(alignment: .top) { notice }
+                    }
                 }
             }
             .background(MfpColor.bgApp)
         }
-        .overlay {
-            // Centrado na janela inteira, como no SummaryView; com o botão na tela, fica acima dele.
-            Color.clear.mfpSnackbar(snackbar)
-                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: model.offered ? -84 : -12)
-                .allowsHitTesting(snackbar.current != nil)
-        }
         .onChange(of: model.notice) { _, notice in if let notice { snackbar.show(Self.message(notice)) } }
         .task { if model.state.value == nil { await model.load() } }
+    }
+
+    /// 24 pt above the button, whatever its height, or above the bottom without it; centered in the whole window, as in SummaryView.
+    private var notice: some View {
+        Color.clear.frame(height: 0).frame(maxWidth: .infinity)
+            .mfpSnackbar(snackbar, inset: 24 - MfpSpace.s3)
+            .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0)
+            .allowsHitTesting(snackbar.current != nil)
     }
 
     private static func message(_ n: SavedSummaryModel.Notice) -> MfpSnackbarMessage {

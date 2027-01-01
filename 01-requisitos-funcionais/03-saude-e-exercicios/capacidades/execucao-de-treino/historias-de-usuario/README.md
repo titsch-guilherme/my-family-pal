@@ -323,6 +323,12 @@ Cenário: Exercício trocado que ficou na sessão
   Dado que o "Abdominal supra" ficou na sessão com a série feita, num superset, e a "Prancha" entrou no lugar dele
   Então ele não oferece "Adicionar série", "Pular exercício" nem "Trocar"
   E quem faz parte do superset é a "Prancha": o "Abdominal supra" não conta no limite de 4 exercícios nem na soma do descanso
+
+Cenário: Buscar com o celular deitado
+  Dado o celular deitado, com o teclado aberto na busca de "Trocar" ou de "Adicionar exercício"
+  Quando o usuário digita "supino"
+  Então a busca ocupa a tela inteira e o primeiro resultado aparece inteiro logo abaixo do campo
+  E a folha, com o título e a explicação, volta quando o teclado fecha (decidido em 2027-01-01, SAU-P-56)
 ```
 
 **Casos de teste**
@@ -341,6 +347,7 @@ Cenário: Exercício trocado que ficou na sessão
 | C10 Trocar com todas as séries feitas | and, ios, web | — | — | — |
 | C11 Voltar ao exercício trocado | and, ios, web | — | — | and, ios, web |
 | C12 Exercício trocado que ficou na sessão | and, ios, web | and, ios, web | — | — |
+| C13 Buscar com o celular deitado | — | and, ios | and, ios | — |
 
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 
@@ -728,6 +735,15 @@ Cenário: Sessão de outro membro
 
 Cenário: Leitor de tela
   Então o cartão é um botão só, lido como "Treino em andamento: Puxar 1, 12 minutos, exercício 3 de 7. Continuar"
+
+Cenário: Aviso com o cartão na tela
+  Dado que o cartão está em Objetivos
+  Quando o dono arquiva um objetivo
+  Então o aviso "Objetivo arquivado." aparece acima do cartão, sem cobrir nada dele (decidido em 2027-01-01, SAU-P-54)
+
+Cenário: Letra grande
+  Dado o celular em pé com a letra em 200% e o descanso correndo
+  Então o cartão mostra "Descanso 0:45 · Exercício 3 de 7" inteiro, em mais de uma linha, sem reticências (decidido em 2027-01-01, SAU-P-55)
 ```
 
 **Casos de teste**
@@ -741,6 +757,8 @@ Cenário: Leitor de tela
 | C05 Tela larga | — | and, ios, web | and, ios, web | — |
 | C06 Sessão de outro membro | — | and, ios, web | — | — |
 | C07 Leitor de tela | — | and, ios, web | — | — |
+| C08 Aviso com o cartão na tela | — | and, ios, web | and, ios, web | — |
+| C09 Letra grande | — | and, ios | and, ios | — |
 
 ### RF-SAU-EXECUCAO-016 — Marcar a série por tempo com cronômetro ou contagem regressiva
 

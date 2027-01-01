@@ -11,7 +11,6 @@ enum class MemberKind { Adult, Dependent }
 data class HealthMember(
     val id: String,
     val name: String,
-    val initial: String,
     val tone: Int,
     val kind: MemberKind,
     val hasAccount: Boolean = kind == MemberKind.Adult,

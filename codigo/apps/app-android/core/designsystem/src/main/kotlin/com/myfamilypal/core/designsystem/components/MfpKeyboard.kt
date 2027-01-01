@@ -100,6 +100,11 @@ fun mfpFooterPanel(): MfpFooterPanel {
     return if (left / density.fontScale >= MIN_HEIGHT_FOR_PANEL) MfpFooterPanel.OneLine else MfpFooterPanel.Hidden
 }
 
+/** A phone on its side with the keyboard open: of a search, only the way out, the field and the results fit (SAU-P-48, SAU-P-56). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun mfpTypingOnSide(): Boolean = mfpLowWindow() && WindowInsets.isImeVisible
+
 /** Top bar (64), the set being edited with its header (130), the one-line panel (60) and the action (84). */
 private const val MIN_HEIGHT_FOR_PANEL = 338f
 

@@ -301,6 +301,13 @@ public final class GoalFormModel: GoalsActionModel {
     public var title = ""
     /// A pessoa mexeu no nome: o app para de sugerir.
     public var titleEdited = false
+    /// "Descartar o que você mudou?" is on screen.
+    public var askingToDiscard = false
+    /// What the edition opened with.
+    private struct Opened { let title: String, target: String, deadline: Day? }
+    @ObservationIgnored private var opened: Opened?
+    /// The name, the target or the deadline is no longer what the edition opened with (RN-SAU-OBJETIVO-012).
+    public var changed: Bool { opened.map { $0.title != title || $0.target != targetText || $0.deadline != deadline } ?? false }
 
     public init(useCases: GoalsUseCases, session: GoalsSession, editing: Goal? = nil) {
         self.editing = editing
@@ -316,6 +323,7 @@ public final class GoalFormModel: GoalsActionModel {
             title = g.title
             titleEdited = true
             step = .values
+            opened = Opened(title: title, target: targetText, deadline: deadline)
         }
     }
 

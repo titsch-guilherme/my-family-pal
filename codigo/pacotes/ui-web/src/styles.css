@@ -28,6 +28,14 @@ body,
    ActionDock it closes the content area, below the screen. */
 .mfp-shell > .mfp-screen > .mfp-pane { flex: 1; }
 @media (min-width: 600px) { .mfp-session-bar { width: min(100% - 2 * var(--mfp-space-4), 640px); margin-inline: auto; } }
+/* With the SessionBar on the screen the snackbar sits above it (README do SessionBar, SAU-P-54), whatever height the
+   module gives it: 12 px above the card, or the height drawn in Objetivos over an ActionDock. */
+body:has(.mfp-session-bar) .mfp-snackbar-host { bottom: 152px !important; }
+body:has(.mfp-session-bar):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 236px !important; }
+@media (min-width: 600px) {
+  body:has(.mfp-session-bar) .mfp-snackbar-host { bottom: 84px !important; }
+  body:has(.mfp-session-bar):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 156px !important; }
+}
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
 /* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep
