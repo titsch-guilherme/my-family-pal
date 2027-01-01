@@ -1357,9 +1357,9 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "e576e3117c",
-      "capturado_em": "2027-01-01T13:33:12",
-      "origem": "swift-snapshot-testing"
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-voltou-da-criacao-compact-nativo.png",
@@ -1378,9 +1378,9 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "e576e3117c",
-      "capturado_em": "2027-01-01T13:33:12",
-      "origem": "swift-snapshot-testing"
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-barra-compact-escuro-nativo.png",
@@ -1732,8 +1732,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1753,8 +1753,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1774,8 +1774,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1795,8 +1795,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1837,8 +1837,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1860,8 +1860,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1882,8 +1882,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
@@ -1904,8 +1904,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b196a10239",
-      "capturado_em": "2026-12-31T21:47:57",
+      "sha": "a4d4db8486",
+      "capturado_em": "2027-01-01T14:52:54",
       "origem": "xctest-render"
     },
     {
