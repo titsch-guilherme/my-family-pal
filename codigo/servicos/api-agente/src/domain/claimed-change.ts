@@ -1,6 +1,7 @@
 import { plain } from './plain-text.ts';
 
 const PT_MADE = 'registrei|anotei|gravei|salvei|lancei|adicionei|acrescentei|inclui|coloquei|cadastrei|criei|atualizei|alterei|mudei|troquei|corrigi|ajustei|defini|marquei|desmarquei|apaguei|exclui|removi|tirei|cancelei|arquivei|descartei|finalizei|encerrei|conclui|iniciei|comecei|copiei|dupliquei|repeti|aprovei|converti|renomeei|favoritei';
+const PT_MAKE = 'registrar|anotar|gravar|salvar|lancar|adicionar|acrescentar|incluir|colocar|cadastrar|criar|atualizar|alterar|mudar|trocar|corrigir|ajustar|marcar|desmarcar|apagar|excluir|remover|tirar|cancelar|arquivar|finalizar|encerrar|concluir|iniciar|copiar|duplicar';
 const PT_DONE = '(registrad|anotad|gravad|salv|lancad|adicionad|acrescentad|incluid|cadastrad|criad|atualizad|alterad|mudad|trocad|corrigid|ajustad|definid|marcad|desmarcad|apagad|excluid|removid|cancelad|arquivad|descartad|finalizad|encerrad|concluid|iniciad|copiad|duplicad|aprovad|renomead)[oa]s?';
 const EN_DONE = 'logged|recorded|saved|added|created|updated|changed|set|swapped|corrected|adjusted|marked|unmarked|deleted|removed|canceled|cancelled|archived|discarded|finished|ended|completed|started|copied|duplicated|approved|converted|renamed';
 
@@ -17,7 +18,7 @@ const pt = (claim: string): Said => ({ claim: new RegExp(claim), denied: PT_DENI
 const en = (claim: string): Said => ({ claim: new RegExp(claim), denied: EN_DENIED });
 
 /** The assistant says that it made something, in the two languages it writes, without accents. */
-const MADE = [pt(`\\b(${PT_MADE})\\b`), en(`\\bi( have| ve|ve|( have)? just)? (${EN_DONE})\\b`)];
+const MADE = [pt(`\\b(${PT_MADE})\\b`), pt(`\\bacabei de (${PT_MAKE})\\b`), en(`\\bi( have| ve|ve)?( now| just| already| successfully)* (${EN_DONE})\\b`)];
 
 /** Something is said to be made, without saying by whom. What was looked up is told in the same words. */
 const DONE = [
@@ -29,8 +30,8 @@ const DONE = [
   en(`\\b(is|are|was|were|been|s) (now )?(${EN_DONE})\\b`),
   pt('^feito\\b'),
   en('^(done|all set)\\b'),
-  // "Série 3 registrada".
-  pt('^\\S+( \\S+){0,5} (registrad|salv|anotad|gravad)[oa]s?\\b'),
+  // "Série 3 registrada", "Leite adicionado à lista", "Série 3 feita".
+  pt(`^(?!(quando|se|com|depois|assim|caso|cada)\\b)\\S+( \\S+){0,5} (${PT_DONE}\\b|feit[oa]s?$)`),
 ];
 
 /** "O plano inclui 3 treinos" tells what it has: only the accent makes it "incluí". */

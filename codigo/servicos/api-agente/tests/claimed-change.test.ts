@@ -20,6 +20,13 @@ describe('claimsAChange (DIV-2813)', () => {
     'A 3ª série do Supino foi registrada no treino.',
     'Adicionei leite sem lactose à lista.',
     'Registrei o almoço e não falta mais nada hoje.',
+    'Peso atualizado para 82 kg.',
+    'Treino concluído.',
+    'Leite adicionado à lista.',
+    'Série 3 feita.',
+    'Acabei de registrar a série 3.',
+    "I've now added milk to the list.",
+    'I have successfully logged your lunch.',
   ])('says that something was done: %s', (text) => {
     expect(claimsAChange(text, false)).toBe(true);
   });
@@ -29,6 +36,9 @@ describe('claimsAChange (DIV-2813)', () => {
     'Nada foi salvo. Quer tentar de novo?',
     'Quer que eu registre a série 3?',
     'Vou registrar a série atual.',
+    'Com a série 3 feita, faltam 2 exercícios.',
+    'Quando o treino for concluído, eu mostro o resumo.',
+    'Série 3 não registrada.',
     'Faltam 2 séries neste exercício.',
     'Sua família se chama Teste.',
     "I didn't log it. Do you want me to try again?",

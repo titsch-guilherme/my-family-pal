@@ -11,6 +11,7 @@ const run = (model: LanguageModel, stopped = new AbortController().signal, instr
   return runTurn(
     { model, limits: turnLimitsOf(DEFAULT_SETTINGS, DEFAULT_OUTPUT_TOKENS), emit: () => undefined, log: { record, error: () => undefined }, records: { now: () => new Date(), newId: () => 'a', write: () => Promise.resolve() } },
     {
+      closed: [],
       messageId: 'm',
       instructions,
       context: 'who',
