@@ -652,8 +652,11 @@ public final class MenuTodayModel {
             if MenuRules.mondayOf(tomorrow) != MenuRules.mondayOf(today) {
                 do { tomorrowWeek = try await useCases.week(ctx, tomorrow) } catch { tomorrowWeek = nil; unread = true }
             }
+            var next = Day(date: tomorrow, meals: MenuRules.mealsOf(tomorrowWeek, tomorrow))
+            // Read before, tomorrow stays as it was.
+            if unread, let s = state.value, !s.tomorrowUnread, s.tomorrow.date == tomorrow, s.context.familyId == ctx.familyId { next = s.tomorrow; unread = false }
             state = .ready(State(context: ctx, today: Day(date: today, meals: MenuRules.mealsOf(thisWeek, today)),
-                                 tomorrow: Day(date: tomorrow, meals: MenuRules.mealsOf(tomorrowWeek, tomorrow)), draft: thisWeek?.status == .draft, tomorrowUnread: unread))
+                                 tomorrow: next, draft: thisWeek?.status == .draft, tomorrowUnread: unread))
         } catch {
             if !keep { state = .failed(asMenuError(error)) }
         }
@@ -665,7 +668,10 @@ public final class MenuTodayModel {
         guard let s = state.value, s.tomorrowUnread, !readingTomorrow else { return }
         readingTomorrow = true
         defer { readingTomorrow = false }
-        guard let week = try? await useCases.week(s.context, s.tomorrow.date), var now = state.value, now.tomorrow.date == s.tomorrow.date else { return }
+        // No menu for that week is an answer too: only a failure keeps the notice.
+        let week: WeeklyMenu?
+        do { week = try await useCases.week(s.context, s.tomorrow.date) } catch { return }
+        guard var now = state.value, now.tomorrow.date == s.tomorrow.date else { return }
         now.tomorrow = Day(date: s.tomorrow.date, meals: MenuRules.mealsOf(week, s.tomorrow.date))
         now.tomorrowUnread = false
         state = .ready(now)

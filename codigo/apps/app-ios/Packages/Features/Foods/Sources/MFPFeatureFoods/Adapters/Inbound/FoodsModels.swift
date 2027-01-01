@@ -129,6 +129,15 @@ public final class FoodsChanges {
     func isGoingOn(_ meal: Meal, memberId: String, date: DiaryDay) -> Bool {
         plannedGoingOn.contains { $0.meal == meal && $0.day.memberId == memberId && $0.day.date == date }
     }
+    private struct PlannedMealOfDay: Hashable { let memberId: String, date: DiaryDay, meal: Meal }
+    /// The `version` from which a diary shows each meal logged from the menu: one read before it still has the meal as planned.
+    private var plannedLoggedAt: [PlannedMealOfDay: Int] = [:]
+    /// Call it before `changed()`.
+    func logged(_ t: PlannedTrip) { plannedLoggedAt[PlannedMealOfDay(memberId: t.day.memberId, date: t.day.date, meal: t.meal)] = version + 1 }
+    /// The diary read at `readAt` does not show yet what was logged of this meal.
+    func isLoggedAfter(_ readAt: Int, _ meal: Meal, memberId: String, date: DiaryDay) -> Bool {
+        (plannedLoggedAt[PlannedMealOfDay(memberId: memberId, date: date, meal: meal)] ?? 0) > readAt
+    }
     /// How many times a notice asked for the day it speaks of: the diary goes to it, whatever is open over it.
     public private(set) var dayAsks = 0
     /// Counts the accounts that left: what one asked for is not done nor told once it is gone.
@@ -178,6 +187,7 @@ public final class FoodsChanges {
         notice = nil
         said = nil
         plannedGoingOn = []
+        plannedLoggedAt = [:]
         signOuts += 1
         version += 1
     }

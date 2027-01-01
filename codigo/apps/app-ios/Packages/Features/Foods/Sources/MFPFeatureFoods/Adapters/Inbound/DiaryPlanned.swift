@@ -196,6 +196,10 @@ public final class PlannedLog {
     private var asks = 0
     /// "Registrar tudo" is waiting for the items and the restrictions of what is on screen now.
     public var checking: Bool { asking?.lines == lines && swapping == nil && picking == nil }
+    /// While it reads, the sheet closes without asking: what was there at the tap goes to the diary (RN-ALI-DIARIO-024).
+    var unsaved: Bool? { checking ? false : nil }
+    /// "Registrar tudo" goes on without the sheet, which does not wait open for the person to log it again.
+    public private(set) var left = false
     /// What is checked conflicts with the member's restrictions: "Registrar tudo" asks first.
     public private(set) var warning: RestrictionWarning?
 
@@ -238,11 +242,13 @@ public final class PlannedLog {
     /// The sheet was closed or its screen left: what "Registrar tudo" had begun goes on by itself (RN-ALI-DIARIO-024). With the
     /// warning open, or something changed since the tap, there is nothing to go on with.
     public func leave() {
+        // The question covers the screen without leaving it.
+        guard warning == nil else { return }
         let reading = checking
         cancelLog()
         guard let t = trip else { return }
         trip = nil
-        if t.sent || reading { diary.leave(t) }
+        if t.sent || reading { left = true; diary.leave(t) }
     }
 
     /// The answer to `ask` is about what is on screen. A late one also ends the question: the lines may come back to what was
@@ -324,7 +330,7 @@ struct PlannedMealSheet: View {
             PickerSheet(label: T.nutritionMeasure, value: log.lines[i].measureId, options: log.measureOptions(log.lines[i]),
                         pick: { log.setMeasure(i, $0) }, nested: true, close: { log.picking = nil })
         } else {
-            MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy,
+            MfpContainedSheet(T.diaryPlannedSheetTitle(Fmt.lower(DiaryFmt.mealName(log.meal))), closeLabel: T.commonClose, busy: log.diary.busy, unsaved: log.unsaved,
                               onDismiss: { log.leave(); close() }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     if let totals = log.dayTotals { DaySummaryCompact(targets: log.diary.day?.diary.value?.targets, totals: totals, inSheet: true) }

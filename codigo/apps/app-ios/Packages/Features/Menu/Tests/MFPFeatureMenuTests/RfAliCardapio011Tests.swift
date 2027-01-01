@@ -55,6 +55,34 @@ import ViewInspector
         #expect(throws: (any Error).self) { try screen.inspect().find(text: T.commonLoadError) }
     }
 
+    @Test("[RF-ALI-CARDAPIO-011] C01 No domingo, a semana seguinte falha e não tem cardápio - tentar de novo mostra amanhã sem refeições (DIV-2802)")
+    func rfAliCardapio011SundayNoMenu() async throws {
+        let w = MenuWorld()
+        w.clock.go(to: fakeMenuToday.adding(days: 1))
+        await w.edit { $0.menus[nextWeek] = nil; $0.failWeeks = [nextWeek] }
+        let m = await w.today()
+        #expect(m.state.value?.tomorrowUnread == true)
+        await w.edit { $0.failWeeks = [] }
+        await m.retryTomorrow()
+        let t = try #require(m.state.value)
+        #expect(!t.tomorrowUnread && t.tomorrow.meals.isEmpty && !t.today.meals.isEmpty)
+        let screen = MenuTodayView(model: m, onBack: {}, onOpenWeek: {})
+        #expect(throws: (any Error).self) { try screen.inspect().find(text: T.commonLoadError) }
+    }
+
+    @Test("[RF-ALI-CARDAPIO-011] C01 No domingo, amanhã já lido fica quando só a releitura da semana seguinte falha (DIV-2802)")
+    func rfAliCardapio011SundayReread() async throws {
+        let w = await MenuWorld().withDraft()
+        w.clock.go(to: fakeMenuToday.adding(days: 1))
+        let m = await w.today()
+        let before = try #require(m.state.value).tomorrow
+        #expect(!before.meals.isEmpty)
+        await w.edit { $0.failWeeks = [nextWeek] }
+        await m.load()
+        let t = try #require(m.state.value)
+        #expect(t.tomorrow == before && !t.tomorrowUnread)
+    }
+
     @Test("[RF-ALI-CARDAPIO-011] RN-ALI-CARDAPIO-028 sem rede na virada, o que estava na tela fica, e a próxima conferência tenta de novo") func rfAliCardapio011TurnOffline() async throws {
         let w = MenuWorld(), m = await w.today()
         let sunday = fakeMenuToday.adding(days: 1)

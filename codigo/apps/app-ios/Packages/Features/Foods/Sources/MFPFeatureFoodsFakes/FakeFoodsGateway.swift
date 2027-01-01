@@ -440,6 +440,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         try access(memberId)
         let state = self.state   // a slow answer brings the day as it was when it was read
         diaryReads += 1
+        try await read(Self.days)
         if state.diaryDelay > .zero { try await Task.sleep(for: state.diaryDelay) }
         let targets = state.targets[memberId]?.targets
         let target = targets?.effectiveKcal
@@ -503,6 +504,8 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     /// The logs wait and fail as the reads do, by this id.
     public static let logs = "logFood"
+    /// For `holdReads` and `failReads`: the day of the diary.
+    public static let days = "diary"
     public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
         try await read(Self.logs)
         let me = try access(memberId)

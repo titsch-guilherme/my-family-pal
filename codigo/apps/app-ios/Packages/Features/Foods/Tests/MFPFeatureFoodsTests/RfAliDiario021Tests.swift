@@ -507,4 +507,93 @@ import ViewInspector
         #expect(await dinners(w) == 0)
         #expect(w.changes.said == nil && w.changes.plannedGoingOn.isEmpty)
     }
+
+    /// "Comi o planejado" of the dinner on screen can be tapped; the meal already logged no longer has it.
+    private func offered(_ m: DiaryModel) -> Bool {
+        let screen = DiaryDayView(model: m, sectionNav: nil, snackbar: MfpSnackbarCenter(), navigator: nil, onNavigate: { _ in })
+        return (try? screen.inspect().find(text: T.diaryAtePlanned).isResponsive()) ?? false
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 voltar por outro Diário, lido antes do registro - a refeição só volta quando o dia for relido") func plannedOtherDiary() async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        m.onScreen = false
+        log.leave()
+        // The person is back, on a diary opened now, which still has the dinner as planned.
+        let back = DiaryModel(useCases: w.useCases, changes: w.changes)
+        await back.load()
+        #expect(back.d.plannedMeals.contains { $0.meal == .dinner } && !offered(back))
+        await w.gateway.answerReads(of: "guilherme")
+        _ = await tapped.value
+        await m.goingOn?.value
+        #expect(await dinners(w) == 1)
+        #expect(try !goingOn(m) && !offered(back))
+        await back.load()
+        #expect(back.d.entries.contains { $0.meal == .dinner && $0.fromMenu })
+        #expect(back.offersPlanned(.dinner))
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 o dia não é relido depois do registro - a refeição não entra em dobro", arguments: [false, true])
+    func plannedDayNotReread(stays: Bool) async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        m.rereadDelay = .seconds(60)
+        if !stays { log.leave() }
+        await w.gateway.failReads(of: FakeFoodsGateway.days)
+        await w.gateway.answerReads(of: "guilherme")
+        #expect(await tapped.value == stays)
+        await m.goingOn?.value
+        #expect(await dinners(w) == 1)
+        #expect(!m.busy && m.d.plannedMeals.contains { $0.meal == .dinner } && !offered(m))
+        await w.gateway.failReads(of: FakeFoodsGateway.days, times: 0)
+        await m.refresh()
+        #expect(m.d.entries.contains { $0.meal == .dinner && $0.fromMenu } && m.offersPlanned(.dinner))
+        m.rereadTask?.cancel()
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 com um item mudado antes do toque - fechar durante a leitura não pergunta \"Descartar?\"") func plannedNoQuestion() async throws {
+        let w = free()
+        let m = await w.diary()
+        let log = PlannedLog(diary: m, meal: .dinner, plans: m.d.plannedMeals.filter { $0.meal == .dinner })
+        log.lines[0].quantity = "2"
+        #expect(log.unsaved == nil)
+        await w.gateway.holdReads(of: "guilherme")
+        let tapped = Task { await log.askToLogAll() }
+        try await waiting(w, "guilherme")
+        #expect(log.unsaved == false)
+        log.lines[0].quantity = "3"
+        #expect(log.unsaved == nil)
+        await w.gateway.answerReads(of: "guilherme")
+        _ = await tapped.value
+        #expect(log.unsaved == nil)
+        #expect(await dinners(w) == 0)
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 a folha não espera aberta quando o registro segue sozinho") func plannedSheetCloses() async throws {
+        let w = free()
+        let (m, log, tapped) = try await tapPlanned(w, held: "guilherme")
+        let screen = DiaryDayView(model: m, sectionNav: nil, snackbar: MfpSnackbarCenter(), navigator: nil, onNavigate: { _ in }, sheet: .planned(log))
+        #expect(screen.holdsDay)
+        log.leave()
+        #expect(!screen.holdsDay)
+        await w.gateway.answerReads(of: "guilherme")
+        _ = await tapped.value
+        await m.goingOn?.value
+        #expect(await dinners(w) == 1)
+    }
+
+    @Test("[RF-ALI-DIARIO-021] C05 a pergunta da restrição cobre a tela sem fechar - continua aberta, e \"Registrar\" grava") func plannedQuestionStays() async throws {
+        let w = world()
+        let m = await w.diary()
+        let ctx = try #require(m.day).context
+        let log = PlannedLog(diary: m, meal: .dinner, plans: m.d.plannedMeals.filter { $0.meal == .dinner })
+        await log.pickRecipe(0, try #require(try await m.useCases.searchRecipes(ctx, text: "curry").first))
+        #expect(await log.askToLogAll() == false)
+        #expect(log.warning != nil)
+        log.leave()
+        #expect(log.warning != nil && !log.left && m.goingOn == nil)
+        log.cancelLog()
+        #expect(await log.logAll())
+        #expect(await dinners(w) == 1)
+    }
 }

@@ -23,6 +23,8 @@ public final class DiaryModel: FoodsCommandModel {
         public internal(set) var now: DiaryNow
         public var diary: Load<FoodDiary> = .loading
         public var favorites: Set<String> = []
+        /// The `FoodsChanges.version` when the diary on screen was asked for.
+        var readAt = 0
 
         public var isSelf: Bool { memberId == context.memberId }
         public var member: FamilyMember? { context.members.first { $0.memberId == memberId } }
@@ -176,12 +178,12 @@ public final class DiaryModel: FoodsCommandModel {
     /// dropped: after logging, the total never goes back (RF-ALI-DIARIO-003).
     private func fetch(_ d: Day) async {
         reads += 1
-        let read = reads
+        let read = reads, readAt = changes.version
         let result: Result<FoodDiary, Error>
         do { result = .success(try await useCases.day(d.context, member: d.memberId, date: d.date)) } catch { result = .failure(error) }
         if var now = shown(d), read > lastRead {
             switch result {
-            case .success(let diary): now.diary = .ready(diary); lastRead = read
+            case .success(let diary): now.diary = .ready(diary); now.readAt = readAt; lastRead = read
             case .failure(let e): if now.diary.value == nil { now.diary = .failed(asFoodsError(e)) }
             }
             state = .ready(now)
@@ -254,6 +256,13 @@ public final class DiaryModel: FoodsCommandModel {
         if !items.isEmpty { t.entryIds += try await useCases.logPlannedItems(d.context, member: d.memberId, date: d.date, meal: t.meal, items: items).entryIds }
     }
 
+    /// "Comi o planejado" is offered: not while the meal is being logged, nor while the day on screen was read before it was
+    /// (RN-ALI-DIARIO-024: it enters once).
+    func offersPlanned(_ meal: Meal) -> Bool {
+        guard let d = day, !busy else { return false }
+        return !changes.isGoingOn(meal, memberId: d.memberId, date: d.date) && !changes.isLoggedAfter(d.readAt, meal, memberId: d.memberId, date: d.date)
+    }
+
     /// The last "Registrar tudo" that goes on without its sheet (the tests wait for it).
     @ObservationIgnored private(set) var goingOn: Task<Void, Never>?
     /// The diary is the screen the person is on; anywhere else, the app says how it ended.
@@ -283,6 +292,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     private func entered(_ t: PlannedTrip) async {
         guard t.signOuts == changes.signOuts else { return }
+        changes.logged(t)
         await changed()
         changes.ended(t)
         let ids = t.entryIds, d = t.day
