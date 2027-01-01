@@ -2520,14 +2520,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c48280f379e6c414"
+        },
+        {
+          "rodada": "2027-01-01-r40",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f3af9ce6930f0c0e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r39",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r40",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c48280f379e6c414"
+      "hash": "f3af9ce6930f0c0e"
     },
     "RF:RF-ALI-DIARIO-001": {
       "tipo": "RF",
@@ -4130,6 +4138,20 @@
           "decisao": "aprovado",
           "feedback": "O ícone de código de barras na busca deve manter o mesmo atual. Corrigido antes do registro: os atalhos da busca do cardápio usam os mesmos ícones da busca do Diário.",
           "hash": "5b8e8dd6866f0199"
+        },
+        {
+          "rodada": "2026-12-31-r38",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2721: regra e textos aprovados pelo responsável",
+          "divergencias": [
+            "DIV-2723"
+          ],
+          "hash": "19c101e099e67f86",
+          "hash_anterior": "5b8e8dd6866f0199",
+          "feedback": "correção mecânica (DEC-2721: regra e textos aprovados pelo responsável); DIV-2723"
         }
       ],
       "decisao": "aprovado",
@@ -4137,7 +4159,7 @@
       "data": "2026-12-31",
       "revisor": "Guilherme",
       "feedback": "O ícone de código de barras na busca deve manter o mesmo atual. Corrigido antes do registro: os atalhos da busca do cardápio usam os mesmos ícones da busca do Diário.",
-      "hash": "5b8e8dd6866f0199",
+      "hash": "19c101e099e67f86",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -4158,6 +4180,7 @@
         "RF-ALI-DIARIO-009": "891195a5080e567e",
         "RF-ALI-DIARIO-017": "ba5b82171390cf18",
         "RF-ALI-DIARIO-019": "f0ad398aadaaed71",
+        "RF-ALI-DIARIO-021": "dc4d686c000bbe2c",
         "RF-ALI-RESTRICAO-004": "25cf643be1005016",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
       }
@@ -11069,6 +11092,69 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "831440be00303688"
+    },
+    "PQ:ALI-P-86": {
+      "tipo": "PQ",
+      "id": "ALI-P-86",
+      "titulo": "O que o app faz quando a pessoa **sai da tela logo depois de tocar em \"Registrar\"**, enquanto ele ainda lê o alimento e as restrições?",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r40",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "56aa6fed6d5c16dc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r40",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "56aa6fed6d5c16dc"
+    },
+    "RF:RF-ALI-DIARIO-021": {
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-021",
+      "titulo": "Registrar mesmo saindo da tela",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r40",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc4d686c000bbe2c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r40",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dc4d686c000bbe2c"
+    },
+    "CT:RF-ALI-DIARIO-021": {
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-021 · casos de teste",
+      "titulo": "Registrar mesmo saindo da tela",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r40",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "00d3140eaa4dab3c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r40",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "00d3140eaa4dab3c"
     }
   },
   "rodadas": [
@@ -11552,6 +11638,20 @@
       "propagado": {
         "em": "2026-12-31T15:46:32",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-31 15:45 UTC (\"Aprovado\")"
+      }
+    },
+    {
+      "rodada": "2027-01-01-r40",
+      "gerada_em": "2027-01-01T01:04:58",
+      "itens": 366,
+      "registrada_em": "2027-01-01T01:08:27",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 2,
+      "propagado": {
+        "em": "2027-01-01T01:08:27",
+        "confirmado_por": "Guilherme, cartão na thread 'Editar cada valor do registro rápido', 2027-01-01 01:02 UTC"
       }
     }
   ],
