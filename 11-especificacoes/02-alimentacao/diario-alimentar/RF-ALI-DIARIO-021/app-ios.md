@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-DIARIO-021-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Levar os RFs novos da alimentação ao iPhone
 rf: RF-ALI-DIARIO-021
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -255,3 +255,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2027-01-01 | criada | gerada a partir do RF aprovado |
+| 2027-01-01 | status a fazer → em implementação | Levar os RFs novos da alimentação ao iPhone |
