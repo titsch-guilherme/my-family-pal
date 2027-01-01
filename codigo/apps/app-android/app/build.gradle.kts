@@ -21,6 +21,8 @@ object prodAuth {
 android {
     // Robolectric needs the resources (pt strings, themes) to render screens on the JVM.
     testOptions.unitTests.isIncludeAndroidResources = true
+    // One copy of Android per version tested stays in memory (11, 12, 13, 15 and 16): they do not fit in Gradle's 512 MB.
+    testOptions.unitTests.all { it.maxHeapSize = "1g" }
     defaultConfig {
         applicationId = "com.myfamilypal.app"
         // A CI passa -Pmfp.versionCode (número da execução) para cada build distribuído ser maior que o anterior.
