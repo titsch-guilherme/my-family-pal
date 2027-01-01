@@ -434,6 +434,27 @@ class SessionScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-005) C14 Busca sem resultado durante o treino`() {
+        openedPullover()
+        val before = x.current.exercises
+        fun none(times: Int) = compose.onAllNodesWithText("Nenhum exercício com esse nome").assertCountEquals(times)
+        fun search(text: String) { compose.runOnIdle { x.vm.search(text) }; compose.waitForIdle() }
+        for (open in listOf({ x.tap("Trocar só hoje"); none(0); x.tap("Buscar outro exercício") }, { x.tap("Adicionar exercício depois deste") })) {
+            x.tapLabel("Mais ações do exercício")
+            open()
+            none(0)
+            search("trampolim")
+            none(1)
+            compose.onAllNodesWithText("Criar exercício", substring = true).assertCountEquals(0)
+            search("supino")
+            none(0)
+            compose.runOnIdle { x.vm.close() }
+            compose.waitForIdle()
+        }
+        assertEquals(before, x.current.exercises)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-005) C03 Adicionar exercício na hora`() {
         openedPullover()
         x.tapLabel("Mais ações do exercício")

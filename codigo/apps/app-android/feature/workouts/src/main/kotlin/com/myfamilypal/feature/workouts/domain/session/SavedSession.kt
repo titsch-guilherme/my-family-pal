@@ -21,6 +21,8 @@ data class SavedSession(
     val loadsDiffer: Boolean,
     /** Free workout that did not become a workout of the library yet. */
     val canSaveAsWorkout: Boolean,
+    /** "Nota do treino", only to be read; null without one (RN-SAU-EXECUCAO-009). */
+    val note: String? = null,
 ) {
     val offers: Boolean get() = changes?.any == true || loadsDiffer || canSaveAsWorkout
 
