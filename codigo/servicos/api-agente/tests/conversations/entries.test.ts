@@ -131,7 +131,7 @@ describe('entries of progress, with the real services', () => {
     const world = await makeWorld(new ScriptedModel(weigh(71, { date: '2026-12-20' }), say('A data não pode ser no futuro.')));
     const { events } = await world.send('peso 71 no dia 20', guilherme);
     expect(world.reached.at(-1)).toEqual({ query: 'RecordProgress', status: 422 });
-    expect(world.lastAnswers()[0]?.content).toContain('refused these values');
+    expect(world.lastAnswers()[0]?.content).toContain('future-date');
     expect(events.at(-1)).toMatchObject({ state: 'complete' });
     expect(await weightsOf(world, world.family.guilhermeId)).toEqual([]);
   });

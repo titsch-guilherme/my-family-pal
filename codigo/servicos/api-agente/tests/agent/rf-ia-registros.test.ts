@@ -92,7 +92,7 @@ describe('RF-IA-LIMITES-002 Paridade com a interface', () => {
     const chat = await setup(new ScriptedModel(weigh(71, { date: '2026-12-20' }), say('A data não pode ser no futuro.')), { refuse: { RecordProgress: refused } });
     const { events } = await chat.send('peso 71 no dia 20');
     expect(events.filter(({ type }) => type === 'part.added')).toEqual([]);
-    expect(chat.model.requests.at(-1)?.messages.at(-1)).toMatchObject({ role: 'tools', answers: [{ failed: true, content: expect.stringContaining('refused these values') }] });
+    expect(chat.model.requests.at(-1)?.messages.at(-1)).toMatchObject({ role: 'tools', answers: [{ failed: true, content: expect.stringContaining('\\"validation-failed\\"') }] });
   });
 });
 
