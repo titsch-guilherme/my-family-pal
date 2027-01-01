@@ -177,6 +177,85 @@ private func picked(_ names: String...) -> [PickedItem] { names.map(pickOf) }
         #expect(await w.meal(sat, .lunch)?.items[0].members == [.init("guilherme", 200, manual: true), .init("marina", 225), .init("lia", 150)])
     }
 
+    /// Does `meanwhile` between asking the service, with `ask`, and its answer.
+    private func whileWorking(_ w: MenuWorld, _ m: MenuMealModel, ask: @escaping @MainActor () async -> Void, meanwhile: () -> Void) async {
+        await w.edit { $0.holdPreview = true }
+        let asked = Task { await ask() }
+        while !m.previewing { await Task.yield() }
+        meanwhile()
+        await w.edit { $0.holdPreview = false }
+        await asked.value
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C04 mudar um item enquanto o serviço tira outro - a mudança fica, e é salva (DIV-2677)") func c04Meanwhile() async throws {
+        let w = MenuWorld(.several)
+        let m = await w.adjust(sat, .lunch)
+        m.setItem("guilherme", rice, 200)
+        await whileWorking(w, m, ask: { await m.remove(salad) }) { m.setItem("guilherme", rice, 50) }
+        #expect(m.itemBar(salad) == nil && m.itemBar(rice)?.value == 50)
+        #expect(await m.save())
+        #expect(await w.meal(sat, .lunch)?.items.first { $0.itemId == rice }?.quantity(of: "guilherme") == 50)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C04 mudar a porção do prato enquanto o serviço tira um item - o resto do prato acompanha (DIV-2677)") func c04PlateMeanwhile() async throws {
+        let w = MenuWorld(.several)
+        let m = await w.adjust(sat, .lunch)
+        await whileWorking(w, m, ask: { await m.remove(salad) }) { m.setPlate("guilherme", 1) }
+        let a = try #require(m.content?.adjustment), own = a.portion("guilherme")
+        #expect(own.servings == 1 && own.amounts[rice] == 150 && own.amounts[beans] == 1)
+        // Who was not touched has what the service gave.
+        #expect(!a.isEdited("lia") && a.portion("lia").amounts[rice] == 150)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-015] C06 mudar um item enquanto o serviço volta ao calculado - a mudança fica (DIV-2677)") func c04BackMeanwhile() async throws {
+        let w = MenuWorld(.several)
+        let first = await w.adjust(sat, .lunch)
+        first.setItem("guilherme", rice, 200)
+        #expect(await first.save())
+        let m = await w.adjust(sat, .lunch)
+        await whileWorking(w, m, ask: { await m.backToCalculated() }) { m.setItem("guilherme", beans, 3) }
+        let a = try #require(m.content?.adjustment)
+        #expect(a.portion("guilherme").amounts[beans] == 3 && a.portion("guilherme").amounts[rice] == a.calculated("guilherme").amounts[rice])
+        #expect(a.calculated("guilherme").amounts[rice] != 200)
+    }
+
+    private static let curry = "receita-curry", grain = "alimento-arroz-branco-cru"
+    private static func curryItem(_ quantity: Double = 1, rice: Double = 80) -> MenuItem {
+        MenuItem(food: false, curry, "Curry", quantity: 1, perServing: .zero, members: [.init("guilherme", quantity)],
+                 flexible: [FlexibleIngredient(foodId: grain, name: "Arroz branco cru", amountPerServing: 80, members: [.init("guilherme", rice)])])
+    }
+    /// A plate with the curry and the salad, or the curry alone.
+    private func curryMeal(_ items: [MenuItem]) async throws -> MenuMeal {
+        var meal = try #require(await MenuWorld(.several).meal(sat, .lunch))
+        meal.recipeId = Self.curry
+        meal.serving = nil
+        meal.servings = [MenuServing("guilherme", 1)]
+        meal.items = items
+        if items.isEmpty { meal.flexible = Self.curryItem().flexible }
+        return meal
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C04 só o que mudou depois do pedido vai por cima da resposta (DIV-2677)") func c04OnTop() async throws {
+        let leaves = MenuItem(food: true, salad, "Salada", quantity: 60, serving: FoodServing(60, "gram"), perServing: .zero, members: [.init("guilherme", 60)])
+        let meal = try await curryMeal([Self.curryItem(), leaves]), answer = try await curryMeal([Self.curryItem(1.5, rice: 90)])
+        let before = meal.portion("guilherme"), key = flexibleKey(Self.curry, Self.grain)
+        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before) == nil)
+        // What was changed of an item that left goes with it.
+        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before.with(leaves, 30)) == nil)
+        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before.with(key, 100))?.amounts == [Self.curry: 1.5, key: 100])
+    }
+
+    @Test("[RF-ALI-CARDAPIO-021] C04 a receita só que vira prato leva o que mudou depois do pedido, e o contrário também (DIV-2677)") func c04Form() async throws {
+        let leaves = MenuItem(food: true, salad, "Salada", quantity: 60, serving: FoodServing(60, "gram"), perServing: .zero, members: [.init("guilherme", 105)])
+        let single = try await curryMeal([]), plate = try await curryMeal([Self.curryItem(), leaves]), key = flexibleKey(Self.curry, Self.grain)
+        let dish = single.portion("guilherme"), items = plate.portion("guilherme")
+        #expect(single.rebased(on: plate, "guilherme", before: dish, now: dish.with(Self.grain, 100))?.amounts == [Self.curry: 1, key: 100, salad: 105])
+        #expect(single.rebased(on: plate, "guilherme", before: dish, now: dish.with(servings: 2))?.amounts == [Self.curry: 2, key: 160, salad: 105])
+        #expect(plate.rebased(on: single, "guilherme", before: items, now: items.with(Self.curryItem(), 2)) == Portion(servings: 2, amounts: [Self.grain: 160]))
+        // None of the only dish is not a serving: what the service gave stays.
+        #expect(plate.rebased(on: single, "guilherme", before: items, now: items.with(Self.curryItem(), 0)) == nil)
+    }
+
     @Test("[RF-ALI-CARDAPIO-021] C04 a quantidade digitada de um item vai até o que o serviço aceita (DIV-2678)") func c04Most() async throws {
         let m = await MenuWorld(.several).adjust(sat, .lunch)
         for id in [rice, beans] {
