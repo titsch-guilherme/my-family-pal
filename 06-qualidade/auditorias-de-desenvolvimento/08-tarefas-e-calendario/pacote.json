@@ -625,7 +625,7 @@
     "ROTEIRO": "2821436ada6bbab0",
     "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
-    "TEXTO:menu.dayGroup": "c4a885ead55cabd0",
+    "TEXTO:menu.dayGroup": "c418ac01be7f99ed",
     "TEXTO:menu.rangeSameMonth": "b6fa507155372096",
     "TEXTO:menu.rangeTwoMonths": "85addec90cc43251",
     "TEXTO:ops.when": "6f734771a836e2ed",
@@ -2344,6 +2344,15 @@
       "para": "e13fbb3a8e06d4ba"
     },
     {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DEC-2604",
+      "em": "2027-01-01T01:12:19",
+      "sha": "6251838000",
+      "de": "d128e81d43b67a86",
+      "para": "adfbd16e090ed4e0"
+    },
+    {
       "item": "DADOS",
       "classe": "decisao",
       "ref": "DEC-1262",
@@ -2648,6 +2657,15 @@
       "sha": "f64034326b",
       "de": "f242364e2c1098e8",
       "para": "b413ad9986ce6d38"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DIV-1910",
+      "em": "2027-01-01T10:03:03",
+      "sha": "7d844683b2",
+      "de": "c4a885ead55cabd0",
+      "para": "c418ac01be7f99ed"
     },
     {
       "item": "TEXTO:shell.moduleUnavailable",

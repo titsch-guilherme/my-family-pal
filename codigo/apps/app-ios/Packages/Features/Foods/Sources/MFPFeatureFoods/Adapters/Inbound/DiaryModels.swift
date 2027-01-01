@@ -166,8 +166,11 @@ public final class DiaryModel: FoodsCommandModel {
         public let name: String, amount: String
         /// What the member changed in the dish (RF-ALI-DIARIO-019).
         public let ingredientAmounts: [IngredientAmount]
-        public init(servings: Double? = nil, replacement: PlannedReplacement? = nil, name: String, amount: String, ingredientAmounts: [IngredientAmount] = []) {
-            self.ingredientAmounts = ingredientAmounts
+        /// The item of a meal with several, whose `servings` are in its measure.
+        public let itemId: String?
+        public init(servings: Double? = nil, replacement: PlannedReplacement? = nil, name: String, amount: String, ingredientAmounts: [IngredientAmount] = [],
+                    itemId: String? = nil) {
+            self.ingredientAmounts = ingredientAmounts; self.itemId = itemId
             self.servings = servings; self.replacement = replacement; self.name = name; self.amount = amount
         }
     }
@@ -183,10 +186,15 @@ public final class DiaryModel: FoodsCommandModel {
         guard let d = day, !picks.isEmpty, canChange() else { return false }
         var ids: [String] = []
         guard await run({
-            for p in picks {
+            for p in picks where p.itemId == nil {
                 ids += try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: meal, servings: p.servings, replacement: p.replacement,
                                                      ingredientAmounts: p.ingredientAmounts).entryIds
             }
+            // The items of one meal go together: all of them are logged, or none.
+            let items = picks.compactMap { p in
+                p.itemId.map { PlannedItemLog(itemId: $0, quantity: p.servings, replacement: p.replacement, ingredientAmounts: p.ingredientAmounts) }
+            }
+            if !items.isEmpty { ids += try await useCases.logPlannedItems(d.context, member: d.memberId, date: d.date, meal: meal, items: items).entryIds }
         }) else {
             if !ids.isEmpty { await changed() }
             return false

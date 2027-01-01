@@ -22,6 +22,11 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     public var servings: Int?
     /// What the member changed in the ingredients; `unitValues` already has it (RF-ALI-DIARIO-019).
     public var ingredientAmounts: [IngredientAmount] = []
+    /// Of a food of the search: what one unit of the measure weighs, in g or mL (nil in the plain ones), and "Verificado", as in
+    /// its row there.
+    public var unitBase: Double?
+    public var liquid = false
+    public var verified = false
 
     public var id: String { "\(kind.rawValue)#\(itemId)" }
     public var values: Macros { unitValues * quantity }
@@ -30,6 +35,8 @@ public struct Chosen: Equatable, Sendable, Identifiable {
         kind == .food ? .food(foodId: itemId, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts)
             : .recipe(recipeId: itemId, quantity: quantity, ingredientAmounts: ingredientAmounts)
     }
+
+    var toCheck: ItemToLog { ItemToLog(kind: kind, id: itemId, name: name) }
 
     private static func per(_ m: Macros, _ q: Double) -> Macros { m * (q > 0 ? 1 / q : 1) }
 
@@ -54,12 +61,13 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     public static func of(_ item: FoodSummary) -> Chosen {
         if let measure = item.defaultMeasure {
             let q = item.defaultQuantity ?? 1
-            return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, q), quantity: q, measureName: measure)
+            return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, q), quantity: q, measureName: measure, unitBase: item.baseAmount / q,
+                          liquid: item.liquid, verified: item.verified)
         }
         // No measure: grams (or milliliters) of the base amount.
         let universal = item.liquid ? "milliliter" : "gram"
         return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, item.baseAmount), quantity: item.baseAmount,
-                      measureId: universal, measureName: universal)
+                      measureId: universal, measureName: universal, verified: item.verified)
     }
 }
 
@@ -124,6 +132,7 @@ public struct HowMuch: Sendable {
         c.quantity = q ?? item.quantity
         c.measureId = measure?.measureId ?? item.measureId
         c.measureName = measure.map { $0.name ?? $0.kind } ?? item.measureName
+        if let measure { c.unitBase = measure.baseAmount }
         chosen = c
     }
 }
@@ -212,7 +221,11 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         public let memberId: String
         public let date: DiaryDay
         public var meal: Meal
-        public var diary: FoodDiary
+        /// The day it logs to; nil for a meal of the menu, which is everyone's.
+        public var diary: FoodDiary?
+        public var menu: MenuMealSearch?
+        /// Who eats the meal of the menu, for the warnings of "Quanto?".
+        public var everyone: [MemberRestrictions] = []
         public var quick = RecentAndFavorites(recent: [], favorites: [])
         public var excluded: [String] = []
         /// The member's restrictions, for "atenção à intolerância à lactose" (DEC-740).
@@ -230,6 +243,13 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         public var searching: Bool { !FoodsUseCases.searchText(text).isEmpty }
         public var memberName: String { context.members.first { $0.memberId == memberId }?.displayName ?? context.memberNames[memberId] ?? "" }
         public func isChosen(_ key: String) -> Bool { chosen.contains { $0.id == key } }
+        /// The meal of the menu has no room for one more (RN-ALI-CARDAPIO-026); a swap changes the one picked.
+        public var full: Bool { menu.map { !$0.swap && chosen.count >= $0.room } ?? false }
+        /// The chosen items with this one: in the place of itself, or of the only one of a swap.
+        public func choosing(_ c: Chosen) -> [Chosen] {
+            if isChosen(c.id) { return chosen.map { $0.id == c.id ? c : $0 } }
+            return menu?.swap == true ? [c] : full ? chosen : chosen + [c]
+        }
         public func current(_ c: Chosen) -> Chosen { chosen.first { $0.id == c.id } ?? c }
         public func isFavorite(_ key: String) -> Bool { quick.favorites.contains { $0.id == key } }
         /// DEC-742: in each group of the search, the member's favorites come first, then the order of the search (by name).
@@ -243,6 +263,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         public static func == (a: State, b: State) -> Bool {
             a.context == b.context && a.memberId == b.memberId && a.date == b.date && a.meal == b.meal && a.diary == b.diary && a.quick == b.quick
                 && a.excluded == b.excluded && a.restrictions == b.restrictions && a.diet == b.diet && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
+                && a.menu == b.menu && a.everyone == b.everyone
                 && a.found?.foodId == b.found?.foodId && a.found?.code == b.found?.code
         }
     }
@@ -276,9 +297,13 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     private let meal: Meal?
     private let recipeId: String?
     private var closed = false
+    private let menu: MenuMealSearch?
+    private let onPicked: ([Chosen]) -> Void
 
-    public init(useCases: FoodsUseCases, changes: FoodsChanges, memberId: String? = nil, date: DiaryDay? = nil, meal: Meal? = nil, recipeId: String? = nil) {
-        self.memberId = memberId; self.date = date; self.meal = meal; self.recipeId = recipeId
+    /// `menu`: it picks foods for this meal of the menu and hands them over to `onPicked`; nothing is logged.
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, memberId: String? = nil, date: DiaryDay? = nil, meal: Meal? = nil, recipeId: String? = nil,
+                menu: MenuMealSearch? = nil, onPicked: @escaping ([Chosen]) -> Void = { _ in }) {
+        self.memberId = memberId; self.date = date; self.meal = meal; self.recipeId = recipeId; self.menu = menu; self.onPicked = onPicked
         super.init(useCases: useCases, changes: changes)
     }
 
@@ -303,6 +328,14 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         state = .loading
         do {
             let context = try await useCases.context()
+            if let menu {
+                let own = try useCases.member(context, asked: nil)
+                state = .ready(State(context: context, memberId: own, date: menu.date, meal: menu.meal, diary: nil, menu: menu))
+                await refreshQuick()
+                let everyone = await useCases.familyRestrictions(context)
+                update { $0.everyone = everyone }
+                return
+            }
             let asked = memberId ?? changes.memberId
             let member = try useCases.member(context, asked: asked)
             // The diary under it still showed someone who left the family: it closes, and logs nothing to the user (DIV-2148).
@@ -380,14 +413,12 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     /// "+" adds the item to the chosen ones; on a chosen one it takes it out (RF-ALI-DIARIO-017).
     public func toggle(_ c: Chosen) {
-        update { s in if s.isChosen(c.id) { s.chosen.removeAll { $0.id == c.id } } else { s.chosen.append(c) } }
+        update { s in if s.isChosen(c.id) { s.chosen.removeAll { $0.id == c.id } } else { s.chosen = s.choosing(c) } }
     }
 
     /// "Escolher" of "Quanto?": adds or replaces with the quantity and measure chosen.
     public func choose(_ c: Chosen) {
-        update { s in
-            if let i = s.chosen.firstIndex(where: { $0.id == c.id }) { s.chosen[i] = c } else { s.chosen.append(c) }
-        }
+        update { $0.chosen = $0.choosing(c) }
     }
 
     public func openDetail(_ c: Chosen) async {
@@ -473,37 +504,49 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     /// "Registrar N itens" (RF-ALI-DIARIO-017 C03): logs, or asks once about everything that conflicts. What fails to be read is
     /// not logged, and `error` says so.
     public func logChosen() async {
-        guard !busy, !checkingChosen, let s = current, !s.chosen.isEmpty else { return }
+        guard !busy, let s = current, !s.chosen.isEmpty else { return }
+        let items = s.chosen.map(\.toCheck)
+        await ask({ [useCases] in try await useCases.restrictionWarning(s.context, member: s.memberId, memberName: s.memberName, items: items) }) { await $0.log(s.chosen) }
+    }
+
+    /// "Adicionar N itens" and "Adicionar ao almoço": hands the items over to the menu, or asks once about everyone who eats the
+    /// meal (RF-ALI-CARDAPIO-021 C07).
+    public func addToMenu(_ items: [Chosen]) async {
+        guard let menu, let s = current, !items.isEmpty else { return }
+        let toCheck = items.map(\.toCheck)
+        await ask({ [useCases] in try await useCases.menuWarning(s.context, meal: menu.meal, items: toCheck) }) { $0.onPicked(items) }
+    }
+
+    /// Runs `go` when there is nothing to ask, or after the person says yes to the warning.
+    private func ask(_ check: () async throws -> RestrictionWarning?, then go: @escaping @MainActor (AddFoodModel) async -> Void) async {
+        guard !checkingChosen, let s = current else { return }
         clearError()
         asks += 1
         let mine = asked(s)
         asking = mine
         let answer: Result<RestrictionWarning?, Error>
-        do {
-            answer = .success(try await useCases.restrictionWarning(s.context, member: s.memberId, memberName: s.memberName,
-                                                                    items: s.chosen.map { ItemToLog(kind: $0.kind, id: $0.itemId, name: $0.name) }))
-        } catch {
-            answer = .failure(error)
-        }
+        do { answer = .success(try await check()) } catch { answer = .failure(error) }
         guard asking == mine else { return }
         // Answered, also when it is late: what was chosen may come back to what was asked, and nobody would answer again.
         asking = nil
         guard let now = current, asked(now) == mine else { return }
         switch answer {
         case .failure(let error): self.error = ActionError(error)
-        case .success(let found?): warning = found
-        case .success(nil): await log(s.chosen)
+        case .success(let found?): warned = go; warning = found
+        case .success(nil): await go(self)
         }
     }
+    private var warned: (@MainActor (AddFoodModel) async -> Void)?
 
-    /// "Registrar" of the warning: everything that is chosen.
+    /// "Registrar" or "Usar mesmo assim" of the warning: everything it asked about.
     public func logWarned() async {
-        warning = nil
-        if let s = current { await log(s.chosen) }
+        let go = warned
+        cancelLog()
+        await go?(self)
     }
 
     /// "Cancelar" of the warning, or the list was left: nothing is logged and what was chosen stays (C04).
-    public func cancelLog() { asking = nil; warning = nil }
+    public func cancelLog() { asking = nil; warning = nil; warned = nil }
 
     /// RF-ALI-DIARIO-009 C01: the heart of "Quanto?".
     public func setFavorite(_ c: Chosen, _ favorite: Bool) async {

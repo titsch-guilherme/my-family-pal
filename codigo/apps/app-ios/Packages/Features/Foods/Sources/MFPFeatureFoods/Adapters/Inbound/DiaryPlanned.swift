@@ -47,12 +47,20 @@ public final class PlannedLog {
 
     public init(diary: DiaryModel, meal: Meal, plans: [PlannedMeal]) {
         self.diary = diary; self.meal = meal
-        lines = plans.enumerated().map { Line(id: $0.offset, plan: $0.element, quantity: Fmt.num($0.element.portion, 2), measureId: Self.serving) }
+        lines = plans.flatMap(\.lines).enumerated().map { i, plan in
+            Line(id: i, plan: plan, quantity: Self.typed(plan), measureId: Self.measure(plan))
+        }
         for i in lines.indices {
             let plan = lines[i].plan
             lines[i].start = plan.ingredients.map { Dish(portion: plan.portion, ingredients: $0) }
             lines[i].dish = lines[i].start
         }
+    }
+
+    /// An item of a meal with several is in its own measure; anything else, in servings.
+    private static func measure(_ plan: PlannedMeal) -> String { plan.itemId == nil ? serving : plan.serving?.measureName ?? serving }
+    private static func typed(_ plan: PlannedMeal) -> String {
+        plan.itemId == nil ? Fmt.num(plan.portion, 2) : Fmt.typed(FoodUnits.typedQuantity(plan.portion, measure(plan)))
     }
 
     public var chosen: [Line] { lines.filter(\.checked) }
@@ -62,7 +70,13 @@ public final class PlannedLog {
         return l.plan.portion > 0 ? l.plan.kcal / l.plan.portion : 0
     }
     /// The quantity of a line as kept: a swapped food typed in oz or fl oz goes back to g or mL (RN-ALI-ALIMENTO-011).
-    func qty(_ l: Line) -> Double? { DiaryFmt.parseQuantity(l.quantity).flatMap { l.swap != nil ? FoodUnits.storedQuantity($0, l.measureId) : $0 } }
+    /// An item of the menu that was not touched keeps the exact quantity of the menu.
+    func qty(_ l: Line) -> Double? {
+        if l.swap == nil, l.plan.itemId != nil, l.quantity == Self.typed(l.plan) { return l.plan.portion }
+        return DiaryFmt.parseQuantity(l.quantity).flatMap { inServings(l) ? $0 : FoodUnits.storedQuantity($0, l.measureId) }
+    }
+    /// The planned recipe or food of a meal with one dish.
+    private func inServings(_ l: Line) -> Bool { l.swap == nil && l.plan.itemId == nil }
     /// The ingredients in the quantity typed; while it cannot be read, as they were.
     func dish(_ l: Line) -> Dish? {
         guard let dish = l.dish, let q = qty(l) else { return l.dish }
@@ -89,11 +103,11 @@ public final class PlannedLog {
     /// RN-ALI-DIARIO-020: the planned recipe takes 0.25 to 3 servings in steps of 0.25; a swapped item any valid quantity.
     func invalid(_ l: Line) -> Bool {
         let q = qty(l)
-        return l.swap == nil ? !PlannedSwap.validServings(q) : q == nil
+        return inServings(l) ? !PlannedSwap.validServings(q) : q == nil
     }
     func error(_ l: Line) -> String? {
         guard submitted, l.checked, invalid(l) else { return nil }
-        return l.swap == nil ? T.diaryServingsInvalid : FoodUnits.quantityError(l.quantity)
+        return inServings(l) ? T.diaryServingsInvalid : FoodUnits.quantityError(l.quantity)
     }
 
     /// RN-ALI-DIARIO-020: the new item comes with the quantity that keeps the calories of the one it replaces.
@@ -229,7 +243,8 @@ public final class PlannedLog {
             }
             return DiaryModel.PlannedPick(servings: replacement == nil && q != l.plan.portion ? q : nil, replacement: replacement,
                                           name: l.name, amount: amount(l, q),
-                                          ingredientAmounts: dish(l).flatMap { dish in l.start.map { dish.settled.changes(from: $0) } } ?? [])
+                                          ingredientAmounts: dish(l).flatMap { dish in l.start.map { dish.settled.changes(from: $0) } } ?? [],
+                                          itemId: l.plan.itemId)
         }
         return await diary.logPlanned(meal, picks)
     }
@@ -244,7 +259,10 @@ public final class PlannedLog {
 
     /// The measure as the prototype's select shows it ("escumadeira", "gramas"), without the amount of the edit screen.
     func measureOptions(_ l: Line) -> [(id: String, name: String)] {
-        guard let s = l.swap, s.kind == .food else { return [(id: Self.serving, name: DiaryFmt.plannedUnit(l.swap == nil ? l.plan.serving : nil))] }
+        if l.swap == nil, l.plan.itemId != nil, FoodUnits.plainBase(l.measureId) != nil {
+            return [(id: l.measureId, name: DiaryFmt.measureOption(Measure(l.measureId, kind: l.measureId, name: nil, baseAmount: 1), liquid: false))]
+        }
+        guard let s = l.swap, s.kind == .food else { return [(id: l.measureId, name: DiaryFmt.plannedUnit(l.swap == nil ? l.plan.serving : nil))] }
         return s.measures.map { m in
             (id: m.measureId, name: m.measureId == "gram" || m.measureId == "milliliter" ? DiaryFmt.measureOption(m, liquid: s.liquid)
                 : DiaryFmt.measureLabel(m.name ?? m.kind, 1))

@@ -58,8 +58,8 @@ import ViewInspector
         let m = await MenuWorld().withDraft().adjust(mon, .dinner)
         let screen = try MenuMealView(model: m, snackbar: MfpSnackbarCenter(), onBack: {}).inspect()
         let items = screen.findAll(ViewType.Button.self).filter { (try? $0.labelView().find(MfpListItem<EmptyView, EmptyView>.self)) != nil }
-        #expect(try items.map { try $0.labelView().find(ViewType.Text.self).string() } == ["Trocar a receita", "Repetir em outros dias", "Deixar a refeição vazia"])
-        try items[1].tap()
+        #expect(try items.map { try $0.labelView().find(ViewType.Text.self).string() } == ["Trocar", "Adicionar item", "Repetir em outros dias", "Deixar a refeição vazia"])
+        try items[2].tap()
         #expect(m.sheet == .repeatMeal)
     }
 
