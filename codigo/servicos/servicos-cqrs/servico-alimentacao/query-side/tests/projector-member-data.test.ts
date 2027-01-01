@@ -102,10 +102,23 @@ describe('projector: family directory from the identity events (DEC-070 item 5)'
   it('an old event delivered late does not undo a newer one, and a removal before the join keeps the member out', async () => {
     const { views, project } = setup();
     await project(event('mfp.family.MemberRemoved.v1', { memberId: 'M3', kind: 'adult' }, '2026-12-05T10:00:00.000Z', 'E1'));
-    expect(await project(event('mfp.family.MemberJoined.v1', { memberId: 'M3', kind: 'adult', userId: 'U3' }, '2026-12-01T10:00:00.000Z', 'E0'))).toBe('ignored');
-    expect((await views.getDirectory(FAMILY))?.directory.members).toEqual([expect.objectContaining({ memberId: 'M3', status: 'removed' })]);
+    await project(event('mfp.family.MemberJoined.v1', { memberId: 'M3', kind: 'adult', userId: 'U3' }, '2026-12-01T10:00:00.000Z', 'E0'));
+    expect((await views.getDirectory(FAMILY))?.directory.members).toEqual([expect.objectContaining({ memberId: 'M3', userId: null, status: 'removed' })]);
     await project(event('mfp.family.FamilyDeleted.v1', {}, '2026-12-06T10:00:00.000Z', 'E9'));
     expect(await views.getDirectory(FAMILY)).toBeUndefined();
+  });
+
+  it('a health event that comes before the member joins is kept, and one of a member who left is not (DIV-1261)', async () => {
+    const { views, project } = setup();
+    const linked = event('mfp.family.AccountLinkedToMember.v1', { memberId: 'M2', userId: 'U2' }, '2026-12-02T10:00:00.000Z', 'E2');
+    const profile = (day: string, heightCm: number, id: string) => event('mfp.health.HealthProfileUpdated.v1', { memberId: 'M2', updatedAt: `${day}T10:00:00.000Z`, heightCm }, `${day}T10:00:00.000Z`, id);
+    await project(linked);
+    expect(await project(profile('2026-12-03', 170, 'E3'))).toBe('applied');
+    await project(event('mfp.family.MemberJoined.v1', { memberId: 'M2', kind: 'dependent' }, '2026-12-01T10:00:00.000Z', 'E1'));
+    expect(await views.getHealth(FAMILY, 'M2')).toMatchObject({ health: { profile: { heightCm: 170 } } });
+    await project(event('mfp.family.MemberLeft.v1', { memberId: 'M2', kind: 'dependent' }, '2026-12-04T10:00:00.000Z', 'E4'));
+    expect(await project(profile('2026-12-05', 171, 'E5'))).toBe('ignored');
+    expect(await views.getHealth(FAMILY, 'M2')).toBeUndefined();
   });
 
   it('a deleted family stays deleted: a late event brings back neither a member nor their health data (DIV-2347)', async () => {

@@ -56,7 +56,7 @@ describe('B8 removed-member tombstone', () => {
     const h = await makeHarness();
     const family = (name: string, data: Record<string, unknown>, time: string) => h.container.project(cloudEvent(`mfp.family.${name}.v1`, data, 'F3', time));
     expect(await family('MemberRemoved', { memberId: 'ana', kind: 'adult' }, '2026-12-05T10:00:00.000Z')).toBe('applied');
-    expect(await family('MemberJoined', { memberId: 'ana', kind: 'adult', role: 'member', userId: 'U-ANA' }, '2026-12-01T10:00:00.000Z')).toBe('ignored');
+    await family('MemberJoined', { memberId: 'ana', kind: 'adult', role: 'member', userId: 'U-ANA' }, '2026-12-01T10:00:00.000Z');
     const ana = (await h.read.getDirectory('F3'))?.directory.members.find((m) => m.memberId === 'ana');
     expect(ana).toMatchObject({ status: 'removed', userId: null, updatedAt: '2026-12-05T10:00:00.000Z' });
     // MemberLeft works the same way.

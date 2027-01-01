@@ -11,7 +11,7 @@ interface BatchQueueEvent {
 
 /** SQS input adapter of the batches: one slice per message. The logs never say what is in the lines. */
 export const createCatalogBatchHandler =
-  (batches: CatalogBatchWorker, { log: root, metrics }: Worker) =>
+  (batches: CatalogBatchWorker, { log: root, metrics, totals }: Worker) =>
   async ({ Records }: BatchQueueEvent): Promise<SqsBatchResponseLike> => {
     const batchItemFailures: { itemIdentifier: string }[] = [];
     for (const { messageId, body, attributes } of Records) {
@@ -24,6 +24,7 @@ export const createCatalogBatchHandler =
       } catch (error) {
         log.error({ outcome: 'error', error_code: error instanceof Error ? error.name : 'unknown' }, 'slice failed');
         metrics.count('CatalogBatchSliceFailed', { kind: step.phase });
+        totals.count('EventFailed');
         if (Number(attributes?.ApproximateReceiveCount ?? 1) >= MAX_RECEIVES) await batches.giveUp(step);
         batchItemFailures.push({ itemIdentifier: messageId });
       }

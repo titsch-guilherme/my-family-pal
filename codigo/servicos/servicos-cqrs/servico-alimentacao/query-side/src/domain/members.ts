@@ -16,6 +16,8 @@ export interface DirectoryMember {
   readonly userId: string | null;
   readonly status: 'active' | 'removed';
   readonly updatedAt: string;
+  /** The parts of the member that changed before `updatedAt`. */
+  readonly partsAt?: Readonly<Partial<Record<'account' | 'role' | 'status', string>>> | undefined;
   /** State of the linked account. */
   readonly access?: AccessState | undefined;
 }

@@ -384,6 +384,34 @@
         },
         {
           "rodada": "2026-12-28-r26",
+          "data": "2026-12-31",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "01ab0c52877d6c8c",
+          "hash_anterior": "00a4755be4799870",
+          "feedback": "correção mecânica (DEC-1265: textos decididos pelo coordenador na ausência do Guilherme, a revisar por ele); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "a2adc9d04237f8aa",
+          "hash_anterior": "01ab0c52877d6c8c",
+          "feedback": "correção mecânica (DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
           "data": "2027-01-01",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -423,14 +451,28 @@
           "hash": "de4da63413df292d",
           "hash_anterior": "c3378f8a2f971f0f",
           "feedback": "correção mecânica (DEC-2700: textos da r38); DIV-2700"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção da main sem escolha nova; valem os textos já aprovados de cada lado (DEC-2700 e DEC-1265)",
+          "divergencias": [
+            "DIV-2700"
+          ],
+          "hash": "c48e1acb24522416",
+          "hash_anterior": "a2adc9d04237f8aa",
+          "feedback": "correção mecânica (DEC-054: junção da main sem escolha nova; valem os textos já aprovados de cada lado (DEC-2700 e DEC-1265)); DIV-2700"
         }
       ],
       "decisao": "aprovado",
       "rodada": "2026-12-28-r26",
       "data": "2026-12-28",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "de4da63413df292d"
+      "hash": "c48e1acb24522416"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
