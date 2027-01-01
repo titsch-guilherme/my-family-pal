@@ -257,4 +257,69 @@ describe('RF-ALI-DIARIO-021 Registrar mesmo saindo da tela', () => {
     expect(await screen.findByText('Não foi possível registrar Banana. Tente de novo.')).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
   });
+
+  /** "Registrar tudo" of the planned dinner tapped, and the sheet closed. */
+  const logPlanned = async (gateway: Partial<FoodsGateway>, close = true) => {
+    const h = await renderFoods('/diary', { gateway });
+    fireEvent.click(await screen.findByRole('button', { name: 'Comi o planejado' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Registrar jantar' });
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
+    if (close) {
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Fechar' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    }
+    return h;
+  };
+  const atePlanned = () => screen.queryByRole<HTMLButtonElement>('button', { name: 'Comi o planejado' });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado": registra uma vez, e a refeição não é oferecida de novo enquanto isso', async () => {
+    const reads = slow(['getDietaryRestrictions'], { getDietaryRestrictions: async () => FREE });
+    const h = await logPlanned(reads.gateway);
+    expect(atePlanned()!.disabled).toBe(true);
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+    reads.arrive();
+    expect(await screen.findByText('Jantar registrado: Omelete de legumes, 1,25 porção.')).toBeTruthy();
+    await settled(h);
+    expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1);
+    expect(atePlanned()).toBeNull();
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado", com restrição: não registra, não pergunta e avisa', async () => {
+    const fake = createFakeFoodsGateway(createFakeFoodsState());
+    const reads = slow(['getDietaryRestrictions'], {
+      getDietaryRestrictions: async () => ({ ...FREE, excludedAllergens: ['milk'] }) as never,
+      getRecipe: async (...args) => ({ ...(await fake.getRecipe(...args)), allergens: ['milk'] }) as never,
+    });
+    const h = await logPlanned(reads.gateway);
+    reads.arrive();
+    expect(await screen.findByText('Omelete de legumes não foi registrado: confira a restrição antes.')).toBeTruthy();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+    await waitFor(() => expect(atePlanned()!.disabled).toBe(false));
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado", e não dá para gravar: a leitura falha', async () => {
+    const reads = slow(['getDietaryRestrictions']);
+    const h = await logPlanned(reads.gateway);
+    reads.fail();
+    expect(await screen.findByText('Não foi possível registrar Omelete de legumes. Tente de novo.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Sair de "Comi o planejado", e não dá para gravar: a gravação falha', async () => {
+    const h = await logPlanned({ getDietaryRestrictions: async () => FREE, logPlannedMeal: async () => Promise.reject(new Error('unavailable')) });
+    expect(await screen.findByText('Não foi possível registrar Omelete de legumes. Tente de novo.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1);
+  });
+
+  it('[RF-ALI-DIARIO-021] C05 Mudar de tela com a gravação a caminho, e ela falha: avisa na outra tela', async () => {
+    let refuse = () => undefined as void;
+    const sending = new Promise<never>((_resolve, reject) => (refuse = () => reject(new Error('unavailable'))));
+    const h = await logPlanned({ getDietaryRestrictions: async () => FREE, logPlannedMeal: () => sending }, false);
+    await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalledTimes(1));
+    fireEvent.click(document.querySelector('a[href*="/diary/meal/"]')!);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    refuse();
+    expect(await screen.findByText('Não foi possível registrar Omelete de legumes. Tente de novo.')).toBeTruthy();
+  });
 });

@@ -1278,14 +1278,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d7c532d8cb33cb3b"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8a063c0a2c6eafc1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r38",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r43",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d7c532d8cb33cb3b"
+      "hash": "8a063c0a2c6eafc1"
     },
     "RF:RF-ALI-CARDAPIO-001": {
       "tipo": "RF",
@@ -2544,14 +2552,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f3af9ce6930f0c0e"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f9ff1b607d81a048"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r40",
+      "rodada": "2027-01-01-r43",
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f3af9ce6930f0c0e"
+      "hash": "f9ff1b607d81a048"
     },
     "RF:RF-ALI-DIARIO-001": {
       "tipo": "RF",
@@ -4192,14 +4208,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cd61588430d08b39"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d2b144de48dae01b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r42",
+      "rodada": "2027-01-01-r43",
       "data": "2027-01-01",
-      "revisor": "Coordenador, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cd61588430d08b39",
+      "hash": "d2b144de48dae01b",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -4212,7 +4236,7 @@
         "RF-ALI-ALIMENTO-015": "124017682113bbdd",
         "RF-ALI-ALIMENTO-020": "d86c028bb40745e8",
         "RF-ALI-CARDAPIO-016": "4ce72c4489858785",
-        "RF-ALI-CARDAPIO-021": "435b3a375f80b850",
+        "RF-ALI-CARDAPIO-021": "7954bf361d987391",
         "RF-ALI-DIARIO-003": "bb240b5d1da4895b",
         "RF-ALI-DIARIO-004": "7ec4a07e7e0f0b57",
         "RF-ALI-DIARIO-005": "ad1cad88f64f322c",
@@ -4221,7 +4245,7 @@
         "RF-ALI-DIARIO-017": "ba5b82171390cf18",
         "RF-ALI-DIARIO-019": "f0ad398aadaaed71",
         "RF-ALI-DIARIO-020": "2d6a586a732a260c",
-        "RF-ALI-DIARIO-021": "dc4d686c000bbe2c",
+        "RF-ALI-DIARIO-021": "8179a5190987b1a5",
         "RF-ALI-RESTRICAO-004": "25cf643be1005016",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
       }
@@ -4753,14 +4777,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "33c0b402a880c905"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7519d96c2a45cc80"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r42",
+      "rodada": "2027-01-01-r43",
       "data": "2027-01-01",
-      "revisor": "Coordenador, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "33c0b402a880c905",
+      "hash": "7519d96c2a45cc80",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "b93e83b27cb289c9",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -4781,7 +4813,7 @@
         "RF-ALI-CARDAPIO-018": "d6c55ffcb9603fd9",
         "RF-ALI-CARDAPIO-019": "92c12a589db88064",
         "RF-ALI-CARDAPIO-020": "993ec19ed568648d",
-        "RF-ALI-CARDAPIO-021": "435b3a375f80b850",
+        "RF-ALI-CARDAPIO-021": "7954bf361d987391",
         "RF-ALI-COMPRAS-001": "b989e230e891c1dc",
         "RF-ALI-COMPRAS-002": "67694065cea14b78",
         "RF-ALI-COMPRAS-008": "cd6f9cf96b09d227",
@@ -11180,14 +11212,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "435b3a375f80b850"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7954bf361d987391"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r38",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r43",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "435b3a375f80b850"
+      "hash": "7954bf361d987391"
     },
     "CT:RF-ALI-CARDAPIO-021": {
       "tipo": "CT",
@@ -11201,14 +11241,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "33d3b92951993924"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0cc166f24b12c694"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r38",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r43",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "33d3b92951993924"
+      "hash": "0cc166f24b12c694"
     },
     "ADR:ADR-0096": {
       "tipo": "ADR",
@@ -11264,14 +11312,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dc4d686c000bbe2c"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8179a5190987b1a5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r40",
+      "rodada": "2027-01-01-r43",
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dc4d686c000bbe2c"
+      "hash": "8179a5190987b1a5"
     },
     "CT:RF-ALI-DIARIO-021": {
       "tipo": "CT",
@@ -11285,14 +11341,92 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "00d3140eaa4dab3c"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "27ab13376d339af6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r40",
+      "rodada": "2027-01-01-r43",
       "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "00d3140eaa4dab3c"
+      "hash": "27ab13376d339af6"
+    },
+    "PQ:ALI-P-84": {
+      "tipo": "PQ",
+      "id": "ALI-P-84",
+      "titulo": "O que o app diz quando o **cardápio da semana passa do limite**? Hoje aparece \"Não foi possível salvar. Tente de novo.\", e tentar de novo não resolve.",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3298d9f7dff5a656"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r43",
+          "divergencias": [
+            "DIV-2700"
+          ],
+          "hash": "6f294ca0d98c033d",
+          "hash_anterior": "3298d9f7dff5a656",
+          "feedback": "correção mecânica (DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r43); DIV-2700"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r43",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6f294ca0d98c033d"
+    },
+    "PQ:ALI-P-87": {
+      "tipo": "PQ",
+      "id": "ALI-P-87",
+      "titulo": "Quem toca em **\"Registrar tudo\" em \"Comi o planejado\"** e sai antes de terminar também tem o registro concluído? Hoje ele se perde sem aviso, como acontecia em \"Registrar\" (`ALI-P-86`).",
+      "historico": [
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a8fc37cc9696ccdc"
+        },
+        {
+          "rodada": "2027-01-01-r43",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r43",
+          "divergencias": [
+            "DIV-2700"
+          ],
+          "hash": "937d7cc503fc014e",
+          "hash_anterior": "a8fc37cc9696ccdc",
+          "feedback": "correção mecânica (DEC-054: a linha da pergunta passou a registrar a decisão aprovada na r43); DIV-2700"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2027-01-01-r43",
+      "data": "2027-01-01",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "937d7cc503fc014e"
     }
   },
   "rodadas": [
@@ -11824,7 +11958,15 @@
       "rodada": "2027-01-01-r43",
       "gerada_em": "2027-01-01T12:40:51",
       "itens": 368,
-      "registrada_em": null
+      "registrada_em": "2027-01-01T14:56:34",
+      "revisor": "Guilherme",
+      "aprovados": 10,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T14:56:34",
+        "confirmado_por": "Guilherme, thread \"Montar refeição com vários alimentos no cardápio\", 2027-01-01 14:52 UTC (cartão \"Aprovar tudo\") e 14:55 UTC (\"R43 aprovado\")"
+      }
     }
   ],
   "auditorias": [

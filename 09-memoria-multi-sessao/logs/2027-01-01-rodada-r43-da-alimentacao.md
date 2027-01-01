@@ -1,7 +1,7 @@
 ---
 status: ativo
 data: 2027-01-01
-resumo: "Rodada r43 do módulo 02, proposta: pergunta de restrição desenhada na busca do cardápio (DIV-2700), textos do limite da semana (ALI-P-84) e registro do planejado que termina sozinho (ALI-P-87)"
+resumo: "Rodada r43 do módulo 02, aprovada pelo Guilherme: pergunta de restrição desenhada na busca do cardápio (DIV-2700), textos do limite da semana (ALI-P-84) e registro do planejado que termina sozinho (ALI-P-87)"
 pedido: 98-prompt/2027-01-01-rodada-r43-da-alimentacao.md
 ---
 
@@ -10,10 +10,11 @@ pedido: 98-prompt/2027-01-01-rodada-r43-da-alimentacao.md
 - **Protótipos (DIV-2700):** `trocarNaoLida` e `trocarSemLista` saem do Cardápio; `cardapioNaoLida` e `cardapioSemLista` entram em AdicionarAlimento, com os textos já aprovados. O ovo passa de "un" para "unidade".
 - **ALI-P-84 (PQ-2700):** dois textos para a semana que passa do limite (`RN-ALI-CARDAPIO-026`, `RF-ALI-CARDAPIO-021` C14 e C15). Entram no catálogo de textos só depois da aprovação.
 - **ALI-P-87 (PQ-2701):** "Registrar tudo" de "Comi o planejado" segue a `RN-ALI-DIARIO-024` (`RF-ALI-DIARIO-021` C05). Sem texto novo.
-- Nada foi aplicado no código nem no catálogo. A reabertura não foi propagada.
+- **Aprovada inteira pelo Guilherme** em 2027-01-01, 14:52 UTC (cartão "Aprovar tudo") e 14:55 UTC ("R43 aprovado").
+- **Web:** os dois textos (`week-full`, `menu-too-large`) em `error-text.ts` do cardápio; "Registrar tudo" termina sozinho, e "Comi o planejado" da mesma refeição fica desativado enquanto o registro está a caminho, para não entrar em dobro. foods 433 e menu 251 testes, nenhum falhou.
+- O serviço não muda: já responde com os dois códigos.
 
 ## O que falta
 
-- A resposta do Guilherme.
-- Protótipos na main só depois que o Android e o iPhone mudarem a troca do cardápio.
-- Depois da aprovação: textos no catálogo e os três apps.
+- O PR entra depois do 1169 (Android) e do 1158 (iPhone), por pedido do coordenador: muda protótipos e regras citados pelos registros deles. Depois da junção: roteiro de captura, capturas do web, registros de validação e recarimbo do catálogo de textos (DEC-054).
+- Android e iPhone: textos, C05 e capturas da busca.
