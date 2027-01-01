@@ -485,7 +485,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     fun setText(text: String) {
         val s = current() ?: return
         val needle = FoodsUseCases.searchText(text)
-        update { it.copy(text = text, search = if (needle.isEmpty()) null else it.search ?: Load.Loading) }
+        update { it.copy(text = text, search = if (needle.isEmpty()) null else it.search?.takeIf { found -> found !is Load.Failed } ?: Load.Loading) }
         searchJob?.cancel()
         if (needle.isEmpty()) return
         searchJob = viewModelScope.launch {

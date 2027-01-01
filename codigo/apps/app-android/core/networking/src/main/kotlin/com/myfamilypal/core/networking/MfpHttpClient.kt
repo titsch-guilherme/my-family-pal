@@ -40,6 +40,7 @@ object MfpHttpClient {
         timeZone: () -> String = { java.time.ZoneId.systemDefault().id },
         traceObserver: TraceObserver = TraceObserver.None,
         pause: suspend (millis: Long) -> Unit = { delay(it) },
+        isOnline: () -> Boolean = { true },
     ): HttpClient = HttpClient(engine) {
         expectSuccess = true
 
@@ -54,7 +55,10 @@ object MfpHttpClient {
             this.timeZone = timeZone
             this.traceObserver = traceObserver
         }
-        install(ThrottledRequests) { this.pause = pause }
+        install(ThrottledRequests) {
+            this.pause = pause
+            this.isOnline = isOnline
+        }
 
         defaultRequest {
             url(config.baseUrl)

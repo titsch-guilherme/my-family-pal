@@ -55,7 +55,7 @@ internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, titl
     when (val food = state.food) {
         is Load.Ready -> QuantityStep(food.value, title, food.value.foodId in duplicates, picker, snackbar, error, busy, onDone)
         else -> FoodsFrame(title, snackbar, onBack = picker::back) {
-            if (food is Load.Failed) FoodsLoadError { picker.choose(state.foodId) } else FoodsLoading()
+            if (food is Load.Failed) FoodsLoadError({ picker.choose(state.foodId) }) else FoodsLoading()
         }
     }
 }
