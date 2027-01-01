@@ -79,4 +79,23 @@ class RfAliCardapio011Test : MenuScreenTest() {
         s.exists("Não foi possível carregar")
         s.exists("HOJE, DOMINGO 13")
     }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-011) C01 a releitura depois de ajustar falha - as refeições continuam na tela (DIV-2802)`() {
+        var offline = false
+        val w = MenuWorld { real ->
+            object : MenuGateway by real {
+                override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate): MfpResult<WeeklyMenu?> =
+                    if (offline) MfpResult.Failure(MfpError.Network()) else real.getWeeklyMenu(familyId, weekStart)
+            }
+        }
+        val s = screens(w)
+        s.today()
+        val shown = s.mealNames()
+        offline = true
+        w.changes.changed()
+        s.idle()
+        assertEquals(shown, s.mealNames())
+        s.absent("Não foi possível carregar")
+    }
 }

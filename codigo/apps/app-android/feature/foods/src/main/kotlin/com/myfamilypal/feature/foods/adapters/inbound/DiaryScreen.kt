@@ -127,7 +127,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
 internal class DiaryActions(
     val go: (LocalDate?, String?) -> Unit,
     val retry: () -> Unit,
-    val logPlanned: (Meal, () -> List<PlannedRecord>, Boolean, (List<PlannedRecord>, RestrictionWarning) -> Unit, () -> Unit) -> Unit,
+    val logPlanned: (Meal, List<PlannedRecord>, Boolean, (List<PlannedRecord>, RestrictionWarning) -> Unit, () -> Unit) -> Unit,
     val giveUpPlanned: () -> Unit,
     /** RN-ALI-DIARIO-024: the sheet closes, and what was asked ends by itself. */
     val leavePlanned: () -> Unit,

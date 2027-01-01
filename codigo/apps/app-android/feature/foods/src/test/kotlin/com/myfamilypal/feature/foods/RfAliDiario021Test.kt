@@ -13,6 +13,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import com.myfamilypal.feature.foods.domain.IngredientAmount
 import com.myfamilypal.feature.foods.domain.LogItem
@@ -37,9 +38,15 @@ class RfAliDiario021Test : FoodsScreenTest() {
         /** "Registrar tudo" sent, with its meal, and what holds its answer. */
         val planned = mutableListOf<Meal>()
         var holdPlanned: CompletableDeferred<Unit>? = null
+        var holdDay: CompletableDeferred<Unit>? = null
         var offline = false
         var refuse = false
         val sent = mutableListOf<List<LogItem>>()
+
+        override suspend fun getFoodDiary(familyId: String, memberId: String, date: LocalDate): MfpResult<FoodDiary> {
+            holdDay?.await()
+            return real.getFoodDiary(familyId, memberId, date)
+        }
 
         override suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions> {
             holdRestrictions?.await()
@@ -499,5 +506,47 @@ class RfAliDiario021Test : FoodsScreenTest() {
         reads.arrive()
         assertEquals(0, slow.planned.size)
         s.absent("Não foi", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 mudar a quantidade durante a leitura volta atrás - só registra o que a pessoa pedir de novo`() {
+        s.world
+        free()
+        val reads = logDinner()
+        s.type("Quantidade", "2")
+        reads.arrive()
+        assertEquals(0, slow.planned.size)
+        s.click("Registrar tudo")
+        assertEquals(listOf(Meal.Dinner), slow.planned)
+        s.exists("2 porções · do cardápio")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 apagar a quantidade durante a leitura e fechar - a folha pergunta antes de descartar`() {
+        s.world
+        free()
+        val reads = logDinner()
+        s.type("Quantidade", "")
+        s.tap("Fechar")
+        reads.arrive()
+        assertEquals(0, slow.planned.size)
+        s.exists("Registrar jantar")
+        s.exists("Descartar")
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-021) C05 a refeição registrada não é oferecida até o dia ser lido de novo`() {
+        s.world
+        free()
+        val reads = logDinner()
+        s.tap("Fechar")
+        slow.holdDay = CompletableDeferred()
+        reads.arrive()
+        assertEquals(listOf(Meal.Dinner), slow.planned)
+        atePlanned[0].assertIsNotEnabled()
+        slow.holdDay!!.arrive()
+        s.absent("Comi o planejado")
+        s.click("Desfazer")
+        atePlanned[0].assertIsEnabled()
     }
 }

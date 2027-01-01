@@ -161,6 +161,16 @@ class FoodsChanges @Inject constructor() {
         }
     }
 
+    private val _plannedLogged = MutableStateFlow(emptyMap<PlannedOnTheWay, Int>())
+    /** The [version] each meal of the menu was logged at: a diary read before it still shows the meal as planned, and does not offer it. */
+    val plannedLogged: StateFlow<Map<PlannedOnTheWay, Int>> = _plannedLogged.asStateFlow()
+
+    /** [meal] was logged. Call it while it is still on its way. */
+    fun logged(meal: PlannedOnTheWay) {
+        _plannedLogged.update { it + (meal to version.value + 1) }
+        changed()
+    }
+
     /** Where what was asked goes on after its screen closes, until it ends or the person signs out (RN-ALI-DIARIO-024). */
     val beyondScreens: CoroutineScope by lazy { CoroutineScope(goingOn + Dispatchers.Main.immediate) }
     private val goingOn = SupervisorJob()

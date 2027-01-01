@@ -187,7 +187,7 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
         return
     }
     val chosen = lines.filter { it.checked }
-    // While it reads, the sheet may close, without asking: what was typed goes to the diary (RN-ALI-DIARIO-024).
+    // While it reads, the sheet may close, without asking: what was there at the tap goes to the diary (RN-ALI-DIARIO-024).
     val reading = step == PlannedStep.Reading
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.diary_planned_sheet_title, FoodsFormat.lower(DiaryFormat.mealName(res, meal))), closeLabel = stringResource(R.string.common_close), busy = busy && !reading, unsaved = if (reading) false else null) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -195,7 +195,11 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
             if (error != null) MfpBanner(commandErrorText(error), Modifier.mfpShowAtEach(), tone = MfpTone.Danger)
             lines.forEachIndexed { i, line ->
                 key(i) {
-                    PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next -> change(i, next) }, onSwap = {
+                    PlannedLine(line, memberName.takeUnless { self }, tried, onChange = { next ->
+                        // "Registrar tudo" is asked again for what is on screen now.
+                        actions.giveUpPlanned()
+                        change(i, next)
+                    }, onSwap = {
                         actions.giveUpPlanned()
                         swapping = i
                     })
@@ -203,16 +207,14 @@ internal fun PlannedMealSheet(planned: List<PlannedMeal>, diary: FoodDiary, memb
             }
             MfpButton(stringResource(R.string.diary_log_all), {
                 tried = true
-                // What counts is what is checked, and in which quantity, when the reads of the warning end.
-                fun records() = lines.filter { it.checked }.let { now -> if (now.all { it.valid }) now.map { it.record(res) } else emptyList() }
-                actions.logPlanned(meal, ::records, false, { records, warning -> asking = records to warning }, onClose)
+                if (chosen.all { it.valid }) actions.logPlanned(meal, chosen.map { it.record(res) }, false, { records, warning -> asking = records to warning }, onClose)
             }, Modifier.fillMaxWidth(), enabled = chosen.isNotEmpty(), busy = busy)
         }
     }
     asking?.let { (records, warning) ->
         RestrictionDialog(warning, memberName, onConfirm = {
             asking = null
-            actions.logPlanned(meal, { records }, true, { _, _ -> }, onClose)
+            actions.logPlanned(meal, records, true, { _, _ -> }, onClose)
         }, onDismiss = { asking = null })
     }
 }
