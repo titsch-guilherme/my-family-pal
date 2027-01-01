@@ -10,7 +10,7 @@ const SETS = [
   'fiz 10 com 30', 'Fiz 10 com 30.', 'fiz 10', 'fiz 10 reps', 'fiz 3 repetições com 80', 'eu fiz 10 com 32,5', 'fiz 10 com 32.5 kg', 'fiz dez com trinta', 'já fiz 12 com 30 quilos', 'fiz 10 com 30 de novo', 'fiz mais 10 com 30', 'repeti 10 com 30',
   'registra 10 com 30', 'did 10 with 30', 'I did 10 reps at 65 lb', 'just did 10 with 30', 'log 10 with 30', 'did 10 with 30 again',
 ];
-const ONE_MORE = ['outra', 'mais uma', 'mais uma igual', 'fiz mais uma', 'fiz mais 1', 'foi mais uma', 'registra outra', 'outra série', 'repeti a mesma série', 'fiz a mesma', 'de novo', 'one more', 'another one', 'one more set', 'did the same', 'did the same set again', 'same again'];
+const ONE_MORE = ['outra', 'mais uma', 'mais uma igual', 'fiz mais uma', 'fiz mais 1', 'foi mais uma', 'registra outra', 'outra série', 'repeti a mesma série', 'fiz a mesma', 'de novo', 'one more', 'another one', 'one more set', 'did the same', 'did the same set again', 'same again', 'fiz mais uma agora', 'did another one now', 'mais uma!'];
 
 describe('setToolFor (DIV-2818)', () => {
   it.each(SETS)('"%s" logs a set', (text) => {
@@ -22,6 +22,10 @@ describe('setToolFor (DIV-2818)', () => {
     expect(setToolFor(text, LOGGED)).toBe('log_workout_set');
     expect(asksForMore(text, false)).toBe(true);
     expect(setToolFor(text, [])).toBeUndefined();
+  });
+
+  it.each(['foi outra', 'foi outra série', 'de novo!', 'De novo...', 'mais uma...', 'mais uma agora', 'outra agora', 'one more now', 'another one now', 'same again!', 'outra?', 'só mais uma', 'vou fazer mais uma'])('"%s", right after a set, may correct, complain or plan: it is left to the model', (text) => {
+    expect(setToolFor(text, LOGGED)).toBeUndefined();
   });
 
   it('one more is left to the model when the set is off the phone, was undone, or something was asked', () => {
