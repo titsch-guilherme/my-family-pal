@@ -1,6 +1,6 @@
 /**
- * What "Personalizar navegação" offers (RN-APP-NAV-001, RN-INI-ATALHO-001), without what no environment shows yet: the
- * destination `tasks` comes in with its screens. A test compares it with the web-app.
+ * What "Personalizar navegação" offers (RN-APP-NAV-001, RN-INI-ATALHO-001), without what prod hides: the
+ * destinations `tasks` and `calendar` come in when prod shows them (DIV-1266). A test compares it with the web-app.
  */
 export const DESTINATIONS = {
   home: [],
