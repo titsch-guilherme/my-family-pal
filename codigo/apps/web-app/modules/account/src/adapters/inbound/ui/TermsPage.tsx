@@ -9,7 +9,7 @@ import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { firstName, needsNewAcceptance } from '../../../domain/account.ts';
+import { firstName, legalVersions, needsNewAcceptance, termsInForce } from '../../../domain/account.ts';
 import { useAccountUseCases } from '../../../di/account-dependencies.tsx';
 import { t } from './texts.ts';
 
@@ -75,7 +75,8 @@ export function TermsPage() {
   // Once seen, it stays: accepting reads the account again just before the screen is left.
   if (context.data && needsNewAcceptance(context.data)) older.current = true;
   const changed = older.current;
-  const version = changed ? t.terms.newVersion : t.terms.version;
+  const versions = legalVersions(termsInForce(context.data));
+  const meta = changed ? t.terms.newVersion : t.terms.version;
 
   const accept = async () => {
     if (busy) return;
@@ -110,10 +111,10 @@ export function TermsPage() {
           </div>
           <ul className="mfp-list mfp-list--divided" aria-label={t.terms.documents}>
             <li>
-              <ListItem as="a" href={legalHref('terms', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.terms} meta={version} chevron />
+              <ListItem as="a" href={legalHref('terms', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.terms} meta={versions ? meta(versions.terms) : undefined} chevron />
             </li>
             <li>
-              <ListItem as="a" href={legalHref('privacy', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.policy} meta={version} chevron />
+              <ListItem as="a" href={legalHref('privacy', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.policy} meta={versions ? meta(versions.privacy) : undefined} chevron />
             </li>
           </ul>
           {/* Termos: the note keeps the paragraph margin of the prototype (14 px above the documents). */}

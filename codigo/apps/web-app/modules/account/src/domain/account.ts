@@ -22,6 +22,12 @@ export const CURRENT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
 /** The version in force (RN-IDF-AUTH-011): the service's, or the bundled one when it does not say. */
 export const termsInForce = (context: AccountContext | null | undefined): string => context?.currentTermsVersion || CURRENT_TERMS_VERSION;
 
+/** What the terms screen says of each document: the numbers of the version that accepting records (RN-LND-LEGAL-004). */
+export function legalVersions(version: string): { readonly terms: string; readonly privacy: string } | null {
+  const match = /^terms-([^+]+)\+privacy-(.+)$/.exec(version);
+  return match?.[1] && match[2] ? { terms: match[1], privacy: match[2] } : null;
+}
+
 /** Where the person lands after signing in (RF-IDF-AUTH-005). */
 export type StartDestination = 'terms' | 'create-family' | 'home';
 

@@ -25,6 +25,7 @@ import com.myfamilypal.feature.account.application.CodeFor
 import com.myfamilypal.feature.account.application.PasswordFlow
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.AccountRules
+import com.myfamilypal.feature.account.domain.LegalVersions
 import com.myfamilypal.feature.account.domain.NoPasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordProblem
@@ -265,10 +266,17 @@ class TermsViewModel @Inject constructor(
     private val _newVersion = MutableStateFlow<Boolean?>(null)
     val newVersion: StateFlow<Boolean?> = _newVersion.asStateFlow()
 
+    /** The number of each document: the version in force, the one [accept] sends (RN-LND-LEGAL-004). */
+    private val _versions = MutableStateFlow<LegalVersions?>(null)
+    val versions: StateFlow<LegalVersions?> = _versions.asStateFlow()
+
     init {
         viewModelScope.launch {
             when (val r = useCases.gateway.getMyContext()) {
-                is MfpResult.Success -> _newVersion.value = r.value?.let(AccountRules::needsNewAcceptance) ?: false
+                is MfpResult.Success -> {
+                    _versions.value = AccountRules.legalVersions(AccountRules.termsInForce(r.value))
+                    _newVersion.value = r.value?.let(AccountRules::needsNewAcceptance) ?: false
+                }
                 // Without the account there is no telling which of the two texts is true: the start says that it could not
                 // be read and offers to try again.
                 is MfpResult.Failure -> go(MfpRoute.AccountStart, reset = true)
