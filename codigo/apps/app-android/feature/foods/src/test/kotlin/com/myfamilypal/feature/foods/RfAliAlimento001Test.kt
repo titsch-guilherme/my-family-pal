@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
@@ -75,5 +76,28 @@ class RfAliAlimento001Test : FoodsScreenTest() {
         assertEquals(25, ready.value.items.size)
         screens.click("Carregar mais")
         screens.exists("Alimento 30")
+    }
+
+    /** The texts of the card of [name] on the list: the name, the measure, the badges and the macros. */
+    private fun card(name: String) = compose.onNodeWithText(name).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-001) Os alimentos da família vêm em ordem de nome, com o selo Favorito do membro (DEC-740, DIV-304)`() {
+        fun top(name: String) = compose.onNodeWithText(name).fetchSemanticsNode().positionInRoot.y
+        // Kept in another order: the list still comes by name.
+        s.world.state.family = s.world.state.family.sortedByDescending { it.name }
+        s.list()
+        val names = listOf("Granola caseira", "Iogurte de morango da Lia", "Pão de queijo da vó")
+        assertEquals(names, names.sortedBy(::top))
+        // Only the one marked carries the badge.
+        assertEquals(listOf("Granola caseira"), names.filter { "Favorito" in card(it) })
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-001) Sem favoritos, nenhum alimento da lista leva o selo (DEC-740, DIV-304)`() {
+        s.world.state.diary.favorites = mutableMapOf()
+        s.list()
+        s.exists("Granola caseira")
+        s.absent("Favorito")
     }
 }
