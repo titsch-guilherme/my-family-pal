@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folh
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-TELA-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado
@@ -32,7 +32,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-APP-TELA-005` | `3454b726c8d26229` | E6 |
 | RN | `RN-APP-TELA-006` | `b44c2e2af0ef3569` | E6 |
 | RN | `RN-APP-TELA-007` | `1576c09961fa6275` | E6 |
-| Tela | `compartilhado/TecladoEFolhas` | `f256488a366ea20c` | E6 |
+| Tela | `compartilhado/TecladoEFolhas` | `4f78f8fc22a904d1` | E6 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E6 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E6 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E6 |
@@ -116,6 +116,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-17 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08 | — | E6 |
+| V2 | 2027-01-01 | Tela `compartilhado/TecladoEFolhas` f256488a→4f78f8fc | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C05: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C06: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C07: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C08: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E6 |
 
 ## 5. Critérios retirados
 

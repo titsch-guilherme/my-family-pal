@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2027-01-01-r15",
+  "gerado_em": "2027-01-01T06:18:25",
+  "exportado_em": "2027-01-01T06:16:16Z",
+  "revisor": "Coordenador, por delegação do Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador em 2027-01-01 06:16 UTC, com a delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"), pelo resumo da thread. Só o menu muda nas telas. DEC-2750. Para o Guilherme revisar quando voltar.",
+  "itens": {
+    "TELA:inicio/Inicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7cf187cf88a9af94",
+      "tipo": "TELA",
+      "id": "inicio/Inicio",
+      "titulo": "Início (adulto)"
+    },
+    "TELA:inicio/InicioPainel": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "99fbdf6f08bd3a49",
+      "tipo": "TELA",
+      "id": "inicio/InicioPainel",
+      "titulo": "Início (painel da família)"
+    }
+  }
+}

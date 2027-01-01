@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-PROGRESSO-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras
@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/events/BodyAssessmentRecorded.v1.json` | `39a1a95a1525c1fc` | E2 |
 | Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `cdef55538c246456` | E19 |
 | Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `5cb28cdfcd3a8242` | E3 |
-| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `4de3104e8222ea8f` | E19 |
+| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `8a64180c4b20e21c` | E19 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -128,6 +128,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-25 | só sau: Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` falta em and, sau, web; Tela `saude-e-exercicios/AvaliacaoCorporal` falta em and, web | C01, C02, C03, C04 | — | E17 |
 | V8 | 2026-12-25 | só web: Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` falta em and, web; Tela `saude-e-exercicios/AvaliacaoCorporal` falta em and, web | C01, C02, C03, C04 | — | E18 |
 | V9 | 2026-12-25 | só and: Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` falta em and; Tela `saude-e-exercicios/AvaliacaoCorporal` falta em and | C01, C02, C03, C04 | — | E19 |
+| V10 | 2027-01-01 | Tela `saude-e-exercicios/AvaliacaoCorporal` 4de3104e→8a64180c | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E19 |
 
 ## 5. Critérios retirados
 

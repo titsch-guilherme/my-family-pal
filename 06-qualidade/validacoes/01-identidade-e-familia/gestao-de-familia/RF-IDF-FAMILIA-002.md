@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-FAMILIA-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-FAMILIA-002 Tela Família (gerenciar membros)
@@ -27,8 +27,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/family/queries/GetFamily.v1.json` | `c078b11a577883e9` | E11 |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `e84e018c307ba105` | E11 |
 | Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `013acaf2c66fa9e1` | E11 |
-| Tela | `identidade-e-familia/Familia` | `316ea26f902e08a8` | E11 |
-| Tela | `identidade-e-familia/FamiliaAdaptativa` | `79d664624b35df89` | E11 |
+| Tela | `identidade-e-familia/Familia` | `026f7bace7136477` | E11 |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `e8317c7355039829` | E11 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E8 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -112,6 +112,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03 | — | E9 |
 | V9 | 2026-12-17 | só ios, web: Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` f70e0f03→6aa6900c; Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E10 |
 | V10 | 2026-12-28 | Contrato `codigo/contratos/family/queries/GetFamily.v1.json` 0cb02caa→c078b11a; Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` 0f942220→e84e018c; Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` 6aa6900c→013acaf2; Tela `identidade-e-familia/Familia` c992c05b→316ea26f; Tela `identidade-e-familia/FamiliaAdaptativa` f29d7d81→79d66462; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and; Componente `Snackbar` 40edabe7→4043294f; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` 4c52b2b7→e301676c | C01, C02, C03 | — | E11 |
+| V11 | 2027-01-01 | Tela `identidade-e-familia/Familia` 316ea26f→026f7bac; Tela `identidade-e-familia/FamiliaAdaptativa` 79d66462→e8317c73 | — | C01: no protótipo só o menu mudou (DEC-2750): no rail e na barra do web, Família fica em "Mais", como o app já faz (RN-APP-NAV-002), e a lista de membros é igual; C02: no protótipo só o menu mudou (DEC-2750): no rail e na barra do web, Família fica em "Mais", como o app já faz (RN-APP-NAV-002), e a lista de membros é igual; C03: no protótipo só o menu mudou (DEC-2750): no rail e na barra do web, Família fica em "Mais", como o app já faz (RN-APP-NAV-002), e a lista de membros é igual | E11 |
 
 ## 5. Critérios retirados
 

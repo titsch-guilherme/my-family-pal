@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-004
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis
@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Nada é enfileirado` | `ee6fc46d00806c7f` | E1 |
 | Cenário | `A ação volta com a conexão` | `591f863ff9c04c1c` | E1 |
 | RN | `RN-APP-DADOS-005` | `e11f3ee9744d5521` | E1 |
-| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E7 |
+| Tela | `compartilhado/DadosEConexao` | `624d0043ef398bd0` | E11 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -104,6 +104,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-24 | só ios: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E9 |
 | V10 | 2026-12-24 | só web: Componente `Snackbar` falta em and, web | C01, C02, C03 | — | E10 |
 | V11 | 2026-12-24 | só and: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` falta em and | C01, C02, C03 | — | E11 |
+| V12 | 2027-01-01 | Tela `compartilhado/DadosEConexao` b1fbc593→624d0043 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E11 |
 
 ## 5. Critérios retirados
 

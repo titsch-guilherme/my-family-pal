@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-OBJETIVO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-OBJETIVO-003 Ver andamento do objetivo
@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-OBJETIVO-004` | `ad619b8a4951cfff` | E2 |
 | Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `e1bc598566c60c7a` | E19 |
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E19 |
-| Tela | `saude-e-exercicios/Progresso` | `9c383552f704c384` | E23 |
+| Tela | `saude-e-exercicios/Progresso` | `fdd0ac5756bf6647` | E23 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -132,6 +132,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V12 | 2026-12-28 | só web: RN `RN-SAU-OBJETIVO-003` falta em and, ios, web; Tela `saude-e-exercicios/Progresso` falta em and, ios, web | C01, C02, C03 | — | E21 |
 | V13 | 2026-12-28 | só ios: RN `RN-SAU-OBJETIVO-003` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios | C01, C02, C03 | — | E22 |
 | V14 | 2026-12-28 | só and: RN `RN-SAU-OBJETIVO-003` falta em and; Tela `saude-e-exercicios/Progresso` falta em and | C01, C02, C03 | — | E23 |
+| V15 | 2027-01-01 | Tela `saude-e-exercicios/Progresso` 9c383552→fdd0ac57 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E23 |
 
 ## 5. Critérios retirados
 

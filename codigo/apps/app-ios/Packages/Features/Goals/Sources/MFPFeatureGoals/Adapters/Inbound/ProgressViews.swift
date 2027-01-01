@@ -25,14 +25,13 @@ public struct MeasuresView: View {
         GeometryReader { geo in
             HealthPage(title: T.navMeasurements, overline: data.map { $0.member.kind == .dependent ? T.healthOverlineMember($0.member.displayName) : T.navHealth } ?? T.navHealth,
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
-                       snackbar: sizeClass == .regular ? snackbar : nil) {
+                       // As in Objetivos: always above the dock, 18 pt on the phone (DIV-2736).
+                       snackbar: snackbar, snackbarInset: sizeClass != .regular && data?.canManage ?? false ? 18 - MfpSpace.s3 : 0) {
                 if let d = data { content(d, wide: geo.size.width >= 840 && !largeText) } else { GoalsNotRead(model: model) }
             } dock: {
                 if data?.canManage ?? false { GoalsDock(T.progressRecordAnyMeasure) { onRecord() } }
             }
         }
-        // As in Objetivos: over the tab bar on the phone, over the dock beside the navigation.
-        .overlay { if sizeClass != .regular { Color.clear.mfpSnackbar(snackbar) } }
         .goalsNotice(model.session, on: snackbar)
         .task { if model.state == .loading || model.showsAnotherMember { await model.refresh() } }
     }
