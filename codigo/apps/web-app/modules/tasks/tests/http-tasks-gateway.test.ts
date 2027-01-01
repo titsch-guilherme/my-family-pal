@@ -132,6 +132,8 @@ describe('HTTP gateway of the tasks', () => {
     ['version-conflict', 409, 'changed'],
     ['date-outside-cycle', 422, 'dateOutsideCycle'],
     ['too-many-tasks', 422, 'tooMany'],
+    ['too-many-exceptions', 422, 'tooManyChanges'],
+    ['occurrence-handled', 409, 'marked'],
     ['template-not-found', 404, 'gone'],
     ['template-exists', 409, 'templateExists'],
     ['too-many-templates', 422, 'boxFull'],

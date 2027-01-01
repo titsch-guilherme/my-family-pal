@@ -100,8 +100,10 @@ const handledOf = (series: TaskSeries, window: Window): Occurrence[] =>
     return o ? [o] : [];
   });
 
+const alreadyHandled = (): ConflictError => new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+
 const assertOpen = (window: Window, o: Occurrence): void => {
-  if (handled(window, o)) throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+  if (handled(window, o)) throw alreadyHandled();
   if (hasEnded(o, window.today)) throw new DomainError('occurrence-closed', 'Esta vez já passou.', 422);
 };
 
@@ -251,7 +253,7 @@ const splitSingle = (series: TaskSeries, window: Window, only: string | null): S
 const splitChain = (series: TaskSeries, window: Window, only: string | null): Split => {
   const chain = Object.entries(series.chain ?? {});
   const moving = chain.filter(([slot]) => only === null || slot === only);
-  if (moving.length === 0) throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+  if (moving.length === 0) throw alreadyHandled();
   const left = Object.fromEntries(chain.filter((entry) => !moving.includes(entry)));
   const { assignment } = series;
   const turn = moving[0]?.[1].n ?? 0;
@@ -290,7 +292,7 @@ const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only
   // An earlier edit already ended the series there: cutting again would bring back the days another series now has.
   if (from >= (series.endsBefore ?? '9999') || (only !== null && !activeOf(series, window, from).includes(only))) {
     if (hasEnded(target, today)) throw new DomainError('occurrence-closed', 'Esta vez já passou.', 422);
-    throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+    throw alreadyHandled();
   }
   // Done or skipped ahead of the cut: they stay with the old series, and the new one does not ask for them again.
   const ahead = handledOf(series, window).filter((o) => (o.originalDate as string) >= from && (only === null || o.memberId === only));
@@ -439,6 +441,9 @@ export const updateTask = (work: Work, window: Window, input: UpdateInput, activ
   assertAdult(work.actor);
   const series = find(work, input.seriesId);
   const { changes, scope, seriesId } = input;
+  const opened = input.occurrenceKey === undefined ? undefined : occurrenceOf(series, window.directory, input.occurrenceKey, window.marks.get(input.occurrenceKey));
+  // Marking can change the version too, and then it is the mark that the person has to hear about (TAR-P-28).
+  if (opened && handled(window, opened) && (series.recurrence ? scope === 'this' : series.finished)) throw alreadyHandled();
   if (series.version !== input.expectedVersion) throw new ConflictError('A tarefa mudou enquanto era editada. Abra de novo para ver como ficou.', 'version-conflict');
   checkType(series, changes);
   if (changes.assignment && changes.assignment.kind !== 'open') for (const id of changes.assignment.memberIds) activeMember(work.directory, id);
