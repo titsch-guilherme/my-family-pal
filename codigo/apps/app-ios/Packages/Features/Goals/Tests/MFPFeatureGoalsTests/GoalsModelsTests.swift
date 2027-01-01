@@ -129,7 +129,7 @@ private let g = FakeGoalsGateway.self
         let entries = try #require(model.data).history(of: goal).count
         await w.gateway.setLaggingReads(2)
         #expect(await model.archive(goal))
-        #expect(session.flash == .goalArchived(goal.title))
+        #expect(session.flash == .goalArchived && flashText(.goalArchived) == T.goalsArchivedNotice)
         #expect(!model.goals.contains { $0.goalId == g.weightGoal })
         model.status = .archived
         #expect(model.goals.contains { $0.goalId == g.weightGoal })

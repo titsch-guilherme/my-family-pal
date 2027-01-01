@@ -17,10 +17,10 @@ public enum Load<Value: Equatable & Sendable>: Equatable, Sendable {
 public enum GoalsFlashEvent: Equatable, Sendable {
     case goalCreated(String)
     case goalUpdated
-    case goalCompleted(String)
-    case goalArchived(String)
-    case goalReactivated(String)
-    case goalDeleted(String)
+    case goalCompleted
+    case goalArchived
+    case goalReactivated
+    case goalDeleted
     /// Registro novo: a medida, a unidade e quanto falta para o primeiro objetivo que ele conta (nil sem objetivo).
     case entryRecorded(MeasureKey, unit: String, remaining: Double?)
     case entryUpdated
@@ -254,25 +254,25 @@ public final class GoalsListModel: GoalsActionModel {
     public func complete(_ goal: Goal) async -> Bool {
         reachedPrompt = nil
         let ok = await act({ try await useCases.setStatus($0, goal, .completed) }, settled: { d, _ in d.goal(goal.goalId)?.status == .completed }) != nil
-        if ok { session.flash = .goalCompleted(goal.title) }
+        if ok { session.flash = .goalCompleted }
         return ok
     }
 
     public func archive(_ goal: Goal) async -> Bool {
         let ok = await act({ try await useCases.setStatus($0, goal, .archived) }, settled: { d, _ in d.goal(goal.goalId)?.status == .archived }) != nil
-        if ok { session.flash = .goalArchived(goal.title) }
+        if ok { session.flash = .goalArchived }
         return ok
     }
 
     public func reactivate(_ goal: Goal) async -> Bool {
         let ok = await act({ try await useCases.setStatus($0, goal, .active) }, settled: { d, _ in d.goal(goal.goalId)?.status == .active }) != nil
-        if ok { session.flash = .goalReactivated(goal.title); status = .active }
+        if ok { session.flash = .goalReactivated; status = .active }
         return ok
     }
 
     public func delete(_ goal: Goal) async -> Bool {
         let ok = await act { [session] (d: MemberHealth) -> Void in try await useCases.deleteGoal(d, goal); session.forget(goalId: goal.goalId) } != nil
-        if ok { session.flash = .goalDeleted(goal.title) }
+        if ok { session.flash = .goalDeleted }
         return ok
     }
 }
@@ -404,7 +404,7 @@ public final class GoalFormModel: GoalsActionModel {
     private func startValues() {
         guard editing == nil, let m = measure else { return }
         if let was = valuesOf {
-            if was.unit != unit || !was.measure.same(as: m) {
+            if was.unit.lowercased() != unit.lowercased() || !was.measure.same(as: m) {
                 initialText = ""; targetText = ""
                 if !titleEdited { title = "" }
             } else if was.member != data?.member.memberId {

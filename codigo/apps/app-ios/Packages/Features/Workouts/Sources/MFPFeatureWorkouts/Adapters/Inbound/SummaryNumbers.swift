@@ -9,6 +9,7 @@ struct SummaryNumbers: View {
     let regular: Bool
     var editing: SummaryModel?
     @State private var showAll = false
+    @MfpLargeTextOnPhone private var largeText
 
     /// "Mandou bem, Guilherme. Você bateu 2 recordes hoje."
     static func praise(_ name: String, records: Int) -> String {
@@ -17,7 +18,7 @@ struct SummaryNumbers: View {
     }
 
     @ViewBuilder var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: largeText ? 1 : regular ? 4 : 2), spacing: MfpSpace.s3) {
             stat(T.summaryDuration, Fmt.duration(minutes: summary.durationMinutes))
             stat(T.summaryVolume, "\(Fmt.integer(Fmt.shownLoad(summary.volumeKg))) \(Fmt.loadUnit)")
             stat(T.summarySets, "\(summary.sets)")
@@ -77,10 +78,10 @@ struct SummaryNumbers: View {
         let e = row.exercise
         let perDumbbell = e.exercise.equipment == .dumbbellPair && e.exercise.logType.hasLoad
         return VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+            (largeText ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))) {
                 Text(e.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
                     .mfpLineHeight(1.3, size: 15)  // .rs-ex h3: 700 15/1.3
-                Spacer(minLength: 0)
+                if !largeText { Spacer(minLength: 0) }
                 Text(perDumbbell ? T.healthJoinDot(Fmt.sets(row.rows.count), T.healthPerDumbbell) : Fmt.sets(row.rows.count))
                     .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
             }
@@ -95,7 +96,7 @@ struct SummaryNumbers: View {
                     // Colunas fixas como o SetRow (DIV-069): Série 44, 1RM 112, carga × repetições com o resto.
                     Text(T.healthColSet).mfpSetColumn()
                     Text(T.summaryColWeightReps).frame(maxWidth: .infinity, alignment: .leading)
-                    Text(T.summaryCol1rm).frame(width: 112, alignment: .trailing)
+                    Text(T.summaryCol1rm).frame(width: largeText ? nil : 112, alignment: .trailing)
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
@@ -103,7 +104,7 @@ struct SummaryNumbers: View {
                     HStack(spacing: 0) {
                         Text("\(r.index + 1)").mfpSetColumn()
                         setValue(r, e)
-                        Text(oneRm(r, e.exercise)).frame(width: 112, alignment: .trailing)
+                        Text(oneRm(r, e.exercise)).frame(width: largeText ? nil : 112, alignment: .trailing)
                     }
                     .font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     // .rs-sets td: 14/1.3, 6 de respiro, mais o 1 da borda de cima (a sobreposição não ocupa lugar).
