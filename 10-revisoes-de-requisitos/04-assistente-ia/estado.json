@@ -395,6 +395,20 @@
           "hash": "738788198dd12c2e",
           "hash_anterior": "00a4755be4799870",
           "feedback": "correção mecânica (DEC-2700: textos da refeição com vários itens aprovados na r38; DEC-054 para os destinos do web); DIV-2700"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2700: textos da refeição com vários itens aprovados na r38; DEC-054 para os destinos do web",
+          "divergencias": [
+            "DIV-2700"
+          ],
+          "hash": "c3378f8a2f971f0f",
+          "hash_anterior": "738788198dd12c2e",
+          "feedback": "correção mecânica (DEC-2700: textos da refeição com vários itens aprovados na r38; DEC-054 para os destinos do web); DIV-2700"
         }
       ],
       "decisao": "aprovado",
@@ -402,7 +416,7 @@
       "data": "2026-12-28",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "738788198dd12c2e"
+      "hash": "c3378f8a2f971f0f"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
