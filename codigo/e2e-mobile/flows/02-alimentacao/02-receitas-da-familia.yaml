@@ -288,6 +288,12 @@ onFlowComplete:
     element: "onça.*"
     direction: DOWN
 - assertNotVisible: ".*colher de sopa.*"
+# No Android, o toque dado logo depois da rolagem já se perdeu uma vez: esperar a folha parar.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - waitForAnimationToEnd
 - tapOn: "Fechar"
 # "1.500" digitado em português é mil e quinhentos, não um e meio (DEC-2011). No iPhone entra com a regra de lá.
 - runFlow:
