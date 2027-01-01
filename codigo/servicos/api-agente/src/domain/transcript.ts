@@ -1,5 +1,6 @@
 import type { Message, MessagePart } from './conversation.ts';
-import { isOffPhone, madeIn, type Made } from './made-before.ts';
+import { claimsAChange } from './claimed-change.ts';
+import { isOffPhone, isUndone, madeIn, type Made } from './made-before.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
@@ -78,10 +79,13 @@ const cardText = (part: MessagePart, message: Message, asked: Asked | undefined)
   }
 };
 
+/** "Registrei a série 1" of what the phone refused, or the person undid, says the opposite of its card: with both, the model said that it was saved (DIV-2834). */
+const takenBack = ({ parts }: Message, text: string): boolean => parts.some((part) => isOffPhone(part) || isUndone(part)) && claimsAChange(text, false);
+
 const textOf = (message: Message, asked: Asked | undefined): string =>
   message.parts
     .flatMap((part) => {
-      if (part.type === 'text') return message.filtered ? [] : [String(part.text)];
+      if (part.type === 'text') return message.filtered || takenBack(message, String(part.text)) ? [] : [String(part.text)];
       // What was written before the failure may say the opposite (DIV-2813).
       const denies = part.messageKey === 'assistant.error.failed' && !message.filtered && message.parts.some(({ type }) => type === 'text');
       const card = denies ? JSON.stringify({ notDone: 'nothing was changed' }) : cardText(part, message, asked);
