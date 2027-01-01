@@ -84,6 +84,7 @@ class SessionCleanupWiringTest {
         foods.viewDay("m-a", LocalDate.of(2026, 12, 26))
         foods.keepStale("m-a:70")
         IngredientFor.entries.forEach { createdFood.give("food-1", it) }
+        createdFood.giveCode("7891000100103")
 
         // The same account coming back to the app keeps what it was writing.
         cleanup.onSession("u-a")
@@ -97,6 +98,7 @@ class SessionCleanupWiringTest {
         assertNull(foods.takeDay())
         assertEquals(emptySet(), foods.keptStale.value)
         IngredientFor.entries.forEach { assertNull(createdFood.foodId(it).value) }
+        assertNull(createdFood.scannedCode.value)
     }
 
     @Test

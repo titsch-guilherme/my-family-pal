@@ -818,6 +818,7 @@
       "en-US": "Close",
       "pt-BR": "Fechar",
       "destinos": [
+        "android:assistant",
         "android:family",
         "ios:family",
         "web:family",
@@ -2076,6 +2077,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -2696,6 +2698,7 @@
       "pt-BR": "Compartilhar convite",
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family",
         "web:family",
         "web:assistant"
@@ -2715,6 +2718,7 @@
       ],
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family"
       ]
     },
@@ -2723,6 +2727,7 @@
       "pt-BR": "Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.",
       "destinos": [
         "android:family",
+        "android:assistant",
         "ios:family",
         "web:family",
         "web:assistant"
@@ -3113,6 +3118,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3168,6 +3174,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3190,6 +3197,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3215,6 +3223,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3246,6 +3255,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -3309,6 +3319,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4372,6 +4383,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4397,6 +4409,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4422,6 +4435,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4452,6 +4466,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4465,6 +4480,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -4495,6 +4511,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -6084,6 +6101,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -6130,6 +6148,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7028,6 +7047,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7112,6 +7132,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7165,6 +7186,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7308,6 +7330,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7621,6 +7644,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -7847,6 +7871,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8104,6 +8129,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8123,6 +8149,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8302,6 +8329,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8349,6 +8377,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8704,6 +8733,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -8970,6 +9000,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9079,6 +9110,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9290,6 +9322,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9300,6 +9333,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9448,6 +9482,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9503,6 +9538,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9644,6 +9680,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9675,6 +9712,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9688,6 +9726,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9707,6 +9746,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -9718,6 +9758,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -9736,6 +9777,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -10269,6 +10311,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
@@ -10807,6 +10850,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
@@ -15798,6 +15842,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -15819,6 +15864,7 @@
         "android:menu",
         "ios:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
@@ -17543,6 +17589,7 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "android:assistant",
         "web:assistant",
         "ios:menu"
       ]
@@ -17800,6 +17847,7 @@
         "web:goals",
         "web:tasks",
         "web:calendar",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -17945,6 +17993,7 @@
         "android:family",
         "ios:family",
         "web:family",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -18224,6 +18273,7 @@
       "en-US": "lb",
       "pt-BR": "lb",
       "destinos": [
+        "android:assistant",
         "android:foods",
         "android:workouts",
         "ios:workouts",
@@ -18297,6 +18347,7 @@
         "minutes:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19014,6 +19065,7 @@
       "en-US": "Estimated 1RM",
       "pt-BR": "1RM estimado",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19024,6 +19076,7 @@
       "en-US": "Heaviest weight",
       "pt-BR": "Maior carga",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19069,6 +19122,7 @@
       "en-US": "Most reps",
       "pt-BR": "Mais repetições",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19135,6 +19189,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -19145,6 +19200,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
@@ -19213,6 +19269,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -19562,6 +19619,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -19684,6 +19742,7 @@
       "en-US": "Empty workout",
       "pt-BR": "Treino livre",
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19698,6 +19757,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
@@ -19724,6 +19784,7 @@
       "pt-BR": "Plano de treino ativo",
       "destinos": [
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
@@ -19876,6 +19937,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -19890,6 +19952,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:assistant",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -20592,6 +20655,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -20649,6 +20713,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -20734,6 +20799,7 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "Título da confirmação simples de excluir treino (RF-SAU-TREINO-005); o corpo é workouts.deleteWorkoutBody."
@@ -20767,6 +20833,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -20788,6 +20855,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -20812,6 +20880,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -20843,6 +20912,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -21121,6 +21191,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -21135,6 +21206,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -21265,6 +21337,7 @@
       "destinos": [
         "android:workouts",
         "web:workouts",
+        "android:assistant",
         "web:assistant",
         "ios:workouts"
       ],
@@ -23229,6 +23302,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23296,6 +23370,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23324,6 +23399,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23334,6 +23410,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ],
       "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
@@ -23389,6 +23466,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -23402,6 +23480,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -24034,6 +24113,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -24167,6 +24247,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },
@@ -24645,6 +24726,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "android:assistant",
         "web:assistant"
       ]
     },

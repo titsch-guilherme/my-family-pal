@@ -615,6 +615,10 @@ class MfpDocks {
     internal val carriers = mutableStateListOf<Any>()
     /** A dock on screen shows it, so the app does not. */
     val carriesAboveNavigation: Boolean get() = carriers.isNotEmpty()
+
+    /** Who asks for the room of the tab bar ([MfpHideTabBar]). */
+    internal val withoutTabBar = mutableStateListOf<Any>()
+    val hidesTabBar: Boolean get() = withoutTabBar.isNotEmpty()
 }
 
 val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
@@ -626,6 +630,17 @@ internal fun Modifier.mfpCountsAsDock(): Modifier {
     val self = remember { Any() }
     DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
     return onSizeChanged { docks?.heights?.set(self, it.height) }
+}
+
+/** While on screen, a main screen of the phone has no tab bar: it takes that room, and the one of the system bar. */
+@Composable
+fun MfpHideTabBar() {
+    val docks = LocalMfpDocks.current ?: return
+    DisposableEffect(docks) {
+        val self = Any()
+        docks.withoutTabBar += self
+        onDispose { docks.withoutTabBar -= self }
+    }
 }
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */

@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -44,35 +45,50 @@ import com.myfamilypal.core.designsystem.components.mfpTightTouch
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.ScrollToTopOnReselect
 import com.myfamilypal.feature.assistant.R
+import com.myfamilypal.feature.assistant.application.ActionOutcome
 import com.myfamilypal.feature.assistant.domain.ActionDomain
+import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.domain.ToolState
+import com.myfamilypal.feature.assistant.domain.WorkoutDone
 import kotlinx.coroutines.flow.collectLatest
 
-private val HEALTH: ImageVector by lazy { mfpStrokeIcon("Health", MfpNavGlyphs.HEALTH) }
+internal val HEALTH: ImageVector by lazy { mfpStrokeIcon("Health", MfpNavGlyphs.HEALTH) }
 private val FOOD: ImageVector by lazy { mfpStrokeIcon("Food", MfpNavGlyphs.FOOD) }
-private val FAMILY: ImageVector by lazy { mfpStrokeIcon("Family", MfpNavGlyphs.FAMILY) }
+private val FAMILY: ImageVector by lazy { mfpStrokeIcon("Person", "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7") }
 
 /** What stands on its own in the conversation: text and result cards share a bubble, the rest goes between bubbles. */
 internal sealed interface Block {
     data class Bubble(val parts: List<MessagePart>, val isLast: Boolean) : Block
     data class Status(val key: String) : Block
     data class Notice(val part: MessagePart.Notice) : Block
+    data class Card(val part: MessagePart.Card) : Block
+    data class Choice(val part: MessagePart.Choice) : Block
+    data class View(val part: MessagePart.View) : Block
+    /** What was asked of the workout of this device was not done. */
+    data class NotDone(val isStale: Boolean) : Block
+    data class WorkoutSaved(val summary: WorkoutDone) : Block
+    data class ShareInvite(val inviteId: String) : Block
+    data object Scanner : Block
+    data object PickPhoto : Block
+    data class Screen(val route: MfpRoute) : Block
+    data object FullWorkout : Block
 }
 
-internal fun blocksOf(message: Message): List<Block> {
+internal fun blocksOf(message: Message, outcomes: Map<String, ActionOutcome> = emptyMap()): List<Block> {
     val blocks = mutableListOf<Block>()
     var inside = mutableListOf<MessagePart>()
     fun close() {
         if (inside.isNotEmpty()) blocks += Block.Bubble(inside, isLast = false)
         inside = mutableListOf()
     }
-    for (part in message.parts) when (part) {
+    for ((index, part) in message.parts.withIndex()) when (part) {
         is MessagePart.Text -> if (part.text.isNotEmpty()) inside += part
         is MessagePart.ResultCard -> inside += part
         is MessagePart.ToolStatus -> if (part.state == ToolState.Running) {
@@ -83,6 +99,57 @@ internal fun blocksOf(message: Message): List<Block> {
             close()
             blocks += Block.Notice(part)
         }
+        is MessagePart.Card -> {
+            close()
+            blocks += Block.Card(part)
+        }
+        is MessagePart.Choice -> {
+            close()
+            blocks += Block.Choice(part)
+        }
+        is MessagePart.View -> {
+            close()
+            blocks += Block.View(part)
+        }
+        is MessagePart.SessionAction -> when (val outcome = outcomes[MessagePart.SessionAction.key(message.messageId, index)]) {
+            null, ActionOutcome.Running -> Unit
+            is ActionOutcome.Finished -> {
+                close()
+                blocks += Block.WorkoutSaved(outcome.summary)
+            }
+            ActionOutcome.Failed, ActionOutcome.Stale -> {
+                close()
+                blocks += Block.NotDone(isStale = outcome == ActionOutcome.Stale)
+            }
+            // The panel that opened already says that it started.
+            else -> if (part.action != MessagePart.SessionAction.Action.Start || outcome == ActionOutcome.Past) inside += part
+        }
+        is MessagePart.WorkoutSaved -> {
+            close()
+            blocks += Block.WorkoutSaved(part.summary)
+        }
+        is MessagePart.ShareInvite -> {
+            close()
+            blocks += Block.ShareInvite(part.inviteId)
+        }
+        MessagePart.PickPhoto -> {
+            close()
+            blocks += Block.PickPhoto
+        }
+        // Shown by the request itself, as its photo or its mark.
+        MessagePart.Attachment -> Unit
+        MessagePart.OpenScanner -> {
+            close()
+            blocks += Block.Scanner
+        }
+        is MessagePart.OpenScreen -> routeOf(part.link)?.let {
+            close()
+            blocks += Block.Screen(it)
+        }
+        MessagePart.OpenWorkout -> {
+            close()
+            blocks += Block.FullWorkout
+        }
         MessagePart.Unknown -> Unit
     }
     // An answer cut before it said anything still shows that it was cut.
@@ -92,18 +159,35 @@ internal fun blocksOf(message: Message): List<Block> {
 
 /**
  * The messages of one conversation. Everything that is not text of the assistant is drawn by the app from typed parts
- * (ADR-0056). [onRetry] is `null` while nothing can be sent.
+ * (ADR-0056). Each action is `null` while it cannot be done.
  */
 @Composable
 internal fun ConversationView(
     conversation: Conversation,
     contentPadding: PaddingValues,
     onRetry: ((Message) -> Unit)?,
+    onChoose: ((Chosen, label: String) -> Unit)?,
+    onDecide: ((pendingActionId: String, Decision) -> Unit)?,
+    /** Takes the person to the field, to say what to change in a proposal. */
+    onAdjust: (() -> Unit)?,
     onOpen: (MfpRoute) -> Unit,
+    onShareInvite: ((inviteId: String) -> Unit)?,
+    /** `null` where no photo can be sent: its button is not there. */
+    onPickPhoto: (() -> Unit)?,
+    /** Why the photo just chosen cannot be sent. */
+    photoProblem: String?,
     banner: (@Composable () -> Unit)?,
+    /** Invite whose link is on its way. */
+    sharingInviteId: String? = null,
+    onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)? = null,
+    /** What became of each request to the workout of this device, and "Desfazer" of a set. */
+    outcomes: Map<String, ActionOutcome> = emptyMap(),
+    onUndo: (key: String) -> Unit = {},
+    /** `null` with no workout in progress: its button is not there. */
+    onOpenWorkout: (() -> Unit)? = null,
     list: LazyListState = rememberLazyListState(),
 ) {
-    val shown = remember(conversation.messages) { conversation.messages.map { it to blocksOf(it) }.filter { it.second.isNotEmpty() } }
+    val shown = remember(conversation.messages, outcomes) { conversation.messages.map { it to blocksOf(it, outcomes) }.filter { (message, blocks) -> blocks.isNotEmpty() || message.hasPhoto } }
     // An answer seen arriving is read aloud when it ends. What was already there when the screen opened is not.
     var arriving by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(conversation.answerInProgress?.messageId) { conversation.answerInProgress?.let { arriving = it.messageId } }
@@ -113,14 +197,26 @@ internal fun ConversationView(
         if (banner != null) item("banner") { Column(Modifier.padding(bottom = 4.dp)) { banner() } }
         items(shown, key = { (message) -> message.messageId }) { (message, blocks) ->
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(MfpChatGap)) {
-                val retry = onRetry?.let { ask -> { ask(message) } }
+                val retry = onRetry?.takeIf { conversation.toAskAgain(message) != null }?.let { ask -> { ask(message) } }
                 if (message.role == Role.User) UserMessage(message, retry)
-                else AssistantMessage(message, blocks, announce = message.messageId == arriving && message.state != MessageState.Streaming, retry, onOpen)
+                else AssistantMessage(
+                    message, blocks,
+                    announce = message.messageId == arriving && message.state != MessageState.Streaming,
+                    deciding = conversation.deciding,
+                    onRetry = retry,
+                    // An older question was answered by what was asked after it.
+                    onChoose = onChoose.takeIf { message.messageId == conversation.messages.last().messageId },
+                    onDecide, onAdjust, onOpen, onShareInvite, sharingInviteId, canAsk = onChoose != null, onPickPhoto, onStartWorkout, outcomes, onUndo, onOpenWorkout,
+                )
             }
         }
+        if (photoProblem != null) item("photo-problem") { ProblemBubble(photoProblem) }
         conversation.activity?.let { key -> item("activity") { MfpChatStatus(stringResource(statusText(key))) } }
     }
 }
+
+/** Where the list is, in an order that grows towards the end. */
+private fun LazyListState.place(): Long = firstVisibleItemIndex * 1_000_000L + firstVisibleItemScrollOffset
 
 /**
  * A request just sent goes into view. The answer is followed only by who is reading its end, so the text never jumps
@@ -130,9 +226,12 @@ internal fun ConversationView(
 private fun FollowTheEnd(list: LazyListState, lastRequest: String?) {
     var isFollowing by remember { mutableStateOf(true) }
     LaunchedEffect(list) {
-        // Only scrolling back leaves the end: text that arrives meanwhile leaves it behind for a moment, too.
-        snapshotFlow { list.isScrollInProgress }.collect { isScrolling ->
-            if (!isScrolling) isFollowing = !list.canScrollForward || (isFollowing && !list.lastScrolledBackward)
+        // Only going back leaves the end: text that arrives meanwhile leaves it behind for a moment, too. The place itself is
+        // compared, because `lastScrolledBackward` is already false when a fling stops at the top.
+        var last = list.place()
+        snapshotFlow { list.place() to list.canScrollForward }.collect { (place, canScrollForward) ->
+            isFollowing = !canScrollForward || (isFollowing && place >= last)
+            last = place
         }
     }
     LaunchedEffect(list, lastRequest) { isFollowing = true }
@@ -145,19 +244,73 @@ private fun FollowTheEnd(list: LazyListState, lastRequest: String?) {
 @Composable
 private fun UserMessage(message: Message, onRetry: (() -> Unit)?) {
     val notSent = message.state == MessageState.NotSent
-    MfpChatBubble(MfpChatFrom.User, authorLabel = stringResource(R.string.assistant_said_you), meta = if (notSent) stringResource(R.string.assistant_not_sent) else null, announce = notSent) {
+    MfpChatBubble(MfpChatFrom.User, authorLabel = stringResource(R.string.assistant_said_you), meta = if (notSent) stringResource(R.string.assistant_not_sent) else if (message.hasPhoto) stringResource(R.string.assistant_photo_sent) else if (message.isDictated) stringResource(R.string.assistant_voice_dictated) else null, metaIcon = MICROPHONE.takeIf { message.isDictated && !notSent && !message.hasPhoto }, announce = notSent) {
+        message.photo?.let { SentPhoto(it) }
         // What the person wrote is shown as written: no Markdown.
-        MfpChatText(message.text, plain = true)
+        if (message.text.isNotEmpty()) MfpChatText(message.text, plain = true)
     }
     if (notSent && onRetry != null) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { RetryButton(onRetry) }
 }
 
 @Composable
-private fun AssistantMessage(message: Message, blocks: List<Block>, announce: Boolean, onRetry: (() -> Unit)?, onOpen: (MfpRoute) -> Unit) {
+private fun AssistantMessage(
+    message: Message,
+    blocks: List<Block>,
+    announce: Boolean,
+    deciding: String?,
+    onRetry: (() -> Unit)?,
+    onChoose: ((Chosen, label: String) -> Unit)?,
+    onDecide: ((pendingActionId: String, Decision) -> Unit)?,
+    onAdjust: (() -> Unit)?,
+    onOpen: (MfpRoute) -> Unit,
+    onShareInvite: ((inviteId: String) -> Unit)?,
+    sharingInviteId: String?,
+    canAsk: Boolean,
+    onPickPhoto: (() -> Unit)?,
+    onStartWorkout: ((workoutId: String, memberId: String?) -> Unit)?,
+    outcomes: Map<String, ActionOutcome>,
+    onUndo: (key: String) -> Unit,
+    onOpenWorkout: (() -> Unit)?,
+) {
+    /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
+    fun retryOf(notice: MessagePart.Notice): (() -> Unit)? {
+        val unsaved = message.unsavedProposal
+        return when {
+            // Only a touch saves: when it is the answer that failed, nobody touched the card yet.
+            message.state == MessageState.Failed -> onRetry.takeIf { notice.retry }
+            unsaved != null && notice.kind == NoticeKind.Error && notice.messageKey != "assistant.menu.notApplied" ->
+                onDecide?.let { decide -> { decide(unsaved.pendingActionId, Decision.Confirm) } }
+            else -> null
+        }
+    }
     for (block in blocks) when (block) {
         is Block.Status -> MfpChatStatus(stringResource(statusText(block.key)))
         // An answer that failed is asked again. The rest of a request done in part is said, not offered (RF-IA-CONVERSA-008).
-        is Block.Notice -> Notice(block.part, onRetry.takeIf { block.part.retry && message.state == MessageState.Failed })
+        is Block.Notice -> Notice(block.part, retryOf(block.part))
+        is Block.Card -> key(block.part.pendingActionId) {
+            val id = block.part.pendingActionId
+            val decide = onDecide?.let { send -> { decision: Decision -> send(id, decision) } }
+            when (val card = block.part) {
+                is MessagePart.Confirmation -> ConfirmationCard(card, announce, deciding == id, decide, onAskAgain = onRetry)
+                is MessagePart.Proposal -> ProposalCard(card, announce, deciding == id, decide, onAdjust, onAskAgain = onRetry, onOpen)
+            }
+        }
+        is Block.Choice -> Choices(block.part, onChoose)
+        is Block.View -> ViewCard(block.part, announce, onOpen, onStartWorkout)
+        is Block.NotDone -> ProblemBubble(stringResource(if (block.isStale) R.string.assistant_workout_stale else R.string.assistant_error_failed))
+        is Block.WorkoutSaved -> WorkoutSummaryCard(block.summary, onOpen)
+        is Block.ShareInvite -> MfpButton(
+            stringResource(R.string.assistant_card_share_invite),
+            { onShareInvite?.invoke(block.inviteId) },
+            style = MfpButtonStyle.Secondary,
+            enabled = onShareInvite != null,
+            busy = block.inviteId == sharingInviteId,
+        )
+        // The code read is asked right away, so it is offered only while something can be asked.
+        Block.Scanner -> MfpButton(stringResource(R.string.assistant_card_open_scanner), { onOpen(MfpRoute.AssistantBarcode) }, style = MfpButtonStyle.Secondary, enabled = canAsk)
+        Block.PickPhoto -> if (onPickPhoto != null) MfpButton(stringResource(R.string.assistant_card_pick_photo), onPickPhoto, style = MfpButtonStyle.Secondary)
+        is Block.Screen -> MfpButton(stringResource(R.string.assistant_card_open_on_screen), { onOpen(block.route) }, style = MfpButtonStyle.Secondary)
+        Block.FullWorkout -> if (onOpenWorkout != null) MfpButton(stringResource(R.string.assistant_workout_open_full), onOpenWorkout, style = MfpButtonStyle.Secondary)
         is Block.Bubble -> MfpChatBubble(
             MfpChatFrom.Assistant,
             authorLabel = stringResource(R.string.assistant_said_assistant),
@@ -167,8 +320,12 @@ private fun AssistantMessage(message: Message, blocks: List<Block>, announce: Bo
             block.parts.forEachIndexed { index, part ->
                 val isEnd = block.isLast && index == block.parts.lastIndex
                 when (part) {
-                    is MessagePart.Text -> MfpChatText(part.text, Modifier.padding(top = if (index > 0) 8.dp else 0.dp), caret = isEnd && message.state == MessageState.Streaming)
+                    is MessagePart.Text -> MfpChatText(part.text, Modifier.padding(top = if (index == 0 || block.parts[index - 1] is MessagePart.SessionAction) 0.dp else 8.dp), caret = isEnd && message.state == MessageState.Streaming)
                     is MessagePart.ResultCard -> ResultCard(part, Modifier.padding(top = 12.dp), onOpen)
+                    is MessagePart.SessionAction -> {
+                        val key = MessagePart.SessionAction.key(message.messageId, message.parts.indexOfFirst { it === part })
+                        SessionResult(part, outcomes[key], Modifier.padding(top = 12.dp)) { onUndo(key) }
+                    }
                     else -> Unit
                 }
             }
@@ -177,8 +334,11 @@ private fun AssistantMessage(message: Message, blocks: List<Block>, announce: Bo
 }
 
 @Composable
+internal fun ProblemBubble(text: String) = MfpChatBubble(MfpChatFrom.Error, announce = true) { MfpChatText(text, plain = true) }
+
+@Composable
 private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen: (MfpRoute) -> Unit) {
-    val route = part.link?.let(::routeOf)
+    val route = part.link?.let { routeOf(it, isOwn = part.targetName == null) }
     MfpChatResult(
         title = if (part.targetName != null) "${part.title} · ${part.targetName}" else part.title,
         icon = when (part.domain) {
@@ -196,7 +356,7 @@ private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen:
         actions = route?.let {
             {
                 // A menu is a draft to look over before it is approved.
-                val label = if (it == MfpRoute.Menu) R.string.assistant_card_review else R.string.assistant_card_open
+                val label = if (it == MfpRoute.Menu || it is MfpRoute.MenuWeek) R.string.assistant_card_review else R.string.assistant_card_open
                 MfpButton(stringResource(label), { onOpen(it) }, Modifier.mfpTightTouch(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
             }
         },
@@ -206,7 +366,8 @@ private fun ResultCard(part: MessagePart.ResultCard, modifier: Modifier, onOpen:
 @Composable
 private fun Notice(part: MessagePart.Notice, onRetry: (() -> Unit)?) {
     val (title, body) = noticeText(part)
-    if (part.kind == NoticeKind.Safety) {
+    // A request of the menu that did not fit: the menu itself was made (RN-IA-CARDAPIO-003).
+    if (part.kind == NoticeKind.Safety || part.messageKey == "assistant.menu.notApplied") {
         MfpBanner(title, tone = MfpTone.Warning)
         return
     }

@@ -7,10 +7,13 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Decision
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
+import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.Role
+import com.myfamilypal.feature.assistant.domain.SharedInvite
 import kotlinx.coroutines.delay
 
 /**
@@ -29,12 +32,13 @@ class FakeAssistantGateway(
     override suspend fun conversation(conversationId: String): MfpResult<Conversation> =
         stored[conversationId]?.let { MfpResult.Success(it) } ?: MfpResult.Failure(MfpError.NotFound("conversation-not-found"))
 
-    override suspend fun send(request: AssistantRequest, conversationId: String?, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+    override suspend fun send(request: AssistantRequest, conversationId: String?, onAsked: () -> Unit, onEvent: suspend (AnswerEvent) -> Unit): MfpResult<Unit> {
+        onAsked()
         val number = ++answers
         val id = conversationId ?: "conv-local-$number"
         val messageId = "answer-$number"
         val before = stored[id]?.messages.orEmpty()
-        val question = Message(request.clientMessageId, Role.User, MessageState.Complete, listOf(MessagePart.Text(request.text)))
+        val question = Message(request.clientMessageId, Role.User, MessageState.Complete, listOfNotNull(MessagePart.Attachment.takeIf { request.photo != null }, MessagePart.Text(request.text)))
         fun keep(text: String, state: MessageState) {
             stored[id] = Conversation(id, before + question + Message(messageId, Role.Assistant, state, listOf(MessagePart.Text(text))))
         }
@@ -55,6 +59,16 @@ class FakeAssistantGateway(
         onEvent(AnswerEvent.Completed(messageId))
         return MfpResult.Success(Unit)
     }
+
+    /** Any touch works, and shows when the conversation is read again. */
+    override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {
+        delay(stepMs)
+        val resolution = if (decision == Decision.Confirm) Resolution.Done else Resolution.Rejected
+        stored.replaceAll { _, talk -> talk.copy(deciding = pendingActionId).decided(resolution).copy(outdated = false) }
+        return MfpResult.Success(resolution)
+    }
+
+    override suspend fun invite(inviteId: String): MfpResult<SharedInvite> = MfpResult.Success(SharedInvite("https://my-family-pal.com/i/$inviteId", "Guilherme", "Família Castro"))
 
     override suspend fun stop(conversationId: String, messageId: String): MfpResult<Unit> = MfpResult.Success(Unit)
 

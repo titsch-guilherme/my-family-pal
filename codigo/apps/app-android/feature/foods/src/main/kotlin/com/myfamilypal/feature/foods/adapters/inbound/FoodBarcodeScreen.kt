@@ -35,6 +35,7 @@ import kotlinx.coroutines.launch
 
 // "Ler código de barras" of the food list (RF-ALI-ALIMENTO-002, -008; prototype Alimentos): the same reader as
 // "Adicionar alimento", without a meal. A food found opens its detail; a code not found offers the form with it.
+// Opened from the assistant (RF-IA-CONVERSA-010), it only reads the code.
 // Opened from "Escolha o ingrediente" (RF-ALI-RECEITA-013, RF-ALI-ALIMENTO-022), the food goes back to the form that asked.
 
 @HiltViewModel
@@ -47,6 +48,9 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
 
     /** Counts the steps opened: an answer asked in an earlier one is late. */
     private var step = 0
+
+    /** Opened from the conversation with the assistant: the code goes back to it, and the assistant looks for the food. */
+    var givesCode = false
 
     init {
         load()
@@ -103,6 +107,10 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
 
     private fun lookup(code: String) {
         val s = current() ?: return
+        if (givesCode) {
+            createdFood.giveCode(code)
+            return closeScanner()
+        }
         val asked = step
         // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again.
         run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }, handled = { step != asked }) { r ->
@@ -118,7 +126,8 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
 }
 
 @Composable
-fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel(), ingredientFor: IngredientFor? = null) {
+fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel(), ingredientFor: IngredientFor? = null, givesCode: Boolean = false) {
+    LaunchedEffect(vm, givesCode) { vm.givesCode = givesCode }
     val state by vm.state.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
@@ -144,7 +153,7 @@ fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel(), ingredientFor: 
     BackHandler(enabled = scan != null && scan != Scan.Camera) { back() }
     FoodsFrame(
         title = stringResource(if (scan is Scan.Typing) R.string.add_food_type_code else R.string.add_food_scan_title),
-        overline = stringResource(R.string.nav_nutrition),
+        overline = if (givesCode) null else stringResource(R.string.nav_nutrition),
         snackbar = snackbar,
         onBack = back,
         dock = if (scan is Scan.Typing) ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), large = true, busy = busy) } }) else null,

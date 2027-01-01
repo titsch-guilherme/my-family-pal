@@ -149,7 +149,7 @@ object LiveModule {
     @Provides
     fun provideMenuClock(): MenuClock = MenuClock { LocalDate.now() }
 
-    /** Assistente (04): api-agente over HTTP. The destination stays hidden until the module is ready (VariantDestinations). */
+    /** Assistente (04): api-agente over HTTP. The destination shows in dev only (VariantDestinations, DEC-2671). */
     @Provides
     @Singleton
     fun provideAssistantGateway(http: HttpAssistantGateway): AssistantGateway = http
