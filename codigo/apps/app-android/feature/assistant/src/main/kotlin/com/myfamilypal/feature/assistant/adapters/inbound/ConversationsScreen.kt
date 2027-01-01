@@ -21,10 +21,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -69,7 +69,14 @@ private val LIST: ImageVector by lazy { mfpStrokeIcon("List", "M8 6h12M8 12h12M8
 fun ConversationsRoute(viewModel: ConversationsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navigator = LocalMfpNavigator.current
-    val context = LocalContext.current
+    val texts by rememberUpdatedState(
+        mapOf(
+            ConversationsEvent.Deleted to stringResource(R.string.assistant_history_deleted),
+            ConversationsEvent.Failed to stringResource(R.string.assistant_error_failed),
+            ConversationsEvent.NotLoaded to stringResource(R.string.common_load_error),
+            ConversationsEvent.Offline to stringResource(R.string.assistant_offline),
+        ),
+    )
     val snackbars = remember { SnackbarHostState() }
     LifecycleResumeEffect(viewModel) {
         viewModel.read()
@@ -77,13 +84,8 @@ fun ConversationsRoute(viewModel: ConversationsViewModel = hiltViewModel()) {
     }
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
-            when (event) {
-                ConversationsEvent.ToConversation -> navigator.back()
-                ConversationsEvent.Deleted -> snackbars.showSnackbar(MfpSnackbarVisuals(context.getString(R.string.assistant_history_deleted)))
-                ConversationsEvent.Failed -> snackbars.showSnackbar(MfpSnackbarVisuals(context.getString(R.string.assistant_error_failed), error = true))
-                ConversationsEvent.NotLoaded -> snackbars.showSnackbar(MfpSnackbarVisuals(context.getString(R.string.common_load_error), error = true))
-                ConversationsEvent.Offline -> snackbars.showSnackbar(MfpSnackbarVisuals(context.getString(R.string.assistant_offline), error = true))
-            }
+            if (event == ConversationsEvent.ToConversation) navigator.back()
+            else texts[event]?.let { snackbars.showSnackbar(MfpSnackbarVisuals(it, error = event != ConversationsEvent.Deleted)) }
         }
     }
     val newConversation = stringResource(R.string.assistant_new_conversation)
