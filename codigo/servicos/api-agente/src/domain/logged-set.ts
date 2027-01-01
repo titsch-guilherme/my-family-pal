@@ -1,5 +1,5 @@
 import type { Message } from './conversation.ts';
-import { madeIn } from './made-before.ts';
+import { isOffPhone, madeIn } from './made-before.ts';
 
 const TOOL = 'log_workout_set';
 
@@ -50,6 +50,5 @@ export const setToolFor = (text: string, history: readonly Message[]): string | 
   // "Outra" may answer what was asked.
   const isAsking = last.parts.some(({ type, text: written }) => type === 'text' && String(written).includes('?'));
   // What the phone did not apply, or was undone there, is not one to repeat.
-  const isOff = last.parts.some(({ type, state }) => type === 'session_action' && state !== 'proposed');
-  return !isAsking && !isOff && madeIn(last).some(({ tool }) => tool === TOOL) ? TOOL : undefined;
+  return !isAsking && !last.parts.some(isOffPhone) && madeIn(last).some(({ tool }) => tool === TOOL) ? TOOL : undefined;
 };
