@@ -29,6 +29,30 @@ import Testing
         #expect(d.router.entry == .intro)
     }
 
+    @Test("[RF-IDF-CONVITE-014] C03 (DIV-2772) \"Entrar com outra conta\" no convite: quem entra não vê as telas que a pessoa anterior tinha abertas")
+    func anotherAccountByTheInvite() async {
+        let d = await openedHome()
+        d.router.go(to: .familyMember(id: "m-old"))
+        d.router.workoutsDeep = true
+        d.router.goalsDeep = true
+        DestinationMember.shared.memberId = "m-old"
+        d.recipes.flow.stack = [.create]
+        d.menu.flow.stack = [.shopping]
+        d.router.go(to: .invite(token: "convite"))
+        // What the button does before the sign-in page opens: the main area leaves the screen, with its stacks and conversation.
+        await d.session.signOut()
+        #expect(d.router.entry == .intro && d.router.pendingInviteToken == "convite")
+        _ = await d.session.signIn()
+        d.router.go(to: .home)
+        #expect(d.router.entry == nil && d.router.pendingInviteToken == nil && d.router.selectedTab == .home)
+        #expect(d.router.familyPath.isEmpty && !d.router.workoutsDeep && !d.router.goalsDeep)
+        #expect(DestinationMember.shared.memberId == nil)
+        #expect(d.recipes.flow.stack.isEmpty && d.menu.flow.stack.isEmpty)
+        #expect(!d.homeModel.context.isReady)
+        #expect(await d.cache.value(forKey: "old") == nil)
+        await d.session.signOut()
+    }
+
     @Test("[RF-IDF-CONVITE-013] C02 (DIV-2101) a troca de família limpa o Início e o que o aparelho guarda, e lê o selo de Família de novo")
     func anotherFamily() async {
         let d = await openedHome()

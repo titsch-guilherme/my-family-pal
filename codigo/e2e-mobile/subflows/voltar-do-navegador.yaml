@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "voltar do navegador ao app"
+---
+# No Android o link abre o navegador do aparelho, e o voltar do sistema devolve ao app. No iPhone a página abre numa folha.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    file: fechar-navegador-do-app.yaml

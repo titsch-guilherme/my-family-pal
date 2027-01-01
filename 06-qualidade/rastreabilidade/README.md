@@ -236,7 +236,7 @@ Contratos do membro (aceite, clientes conectados) a definir depois da aprovaçã
 |---|---|---|---|---|---|---|
 | RF-IA-TREINO-001 | Entrar e sair do modo treino | and, ios, web, agente, sau | QRY-GetAssistantStart, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002, RNF-AGENTE-QUAL-008 | ADR-0065, ADR-0056, ADR-0085 | R1 Assistente |
 | RF-IA-TREINO-002 | Painel do treino em andamento | and, ios, web, agente, sau | QRY-GetAssistantStart | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente |
-| RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002, RNF-AGENTE-QUAL-008 | ADR-0065, ADR-0056, ADR-0085 | R1 Assistente |
+| RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | and, ios, web, agente, sau | CMD-SendMessage, CMD-ReportSessionAction, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002, RNF-AGENTE-QUAL-008 | ADR-0065, ADR-0056, ADR-0085 | R1 Assistente |
 | RF-IA-TREINO-004 | Descanso entre séries | and, ios, web, agente, sau | — | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente |
 | RF-IA-TREINO-005 | Tirar dúvida do exercício | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente |
 | RF-IA-TREINO-006 | Andamento do treino e troca de exercício | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente |

@@ -76,4 +76,79 @@ import Testing
         #expect(NutritionReadScopes.kinds(ofPath: NutritionContracts.getFood) == ["food", "foodmeals"])
         #expect(NutritionReadScopes.kinds(ofPath: FamilyContracts.getMyContextPath).isEmpty)
     }
+
+    // MARK: Just joined a family (DIV-2761)
+
+    private static func refused(_ code: String) -> APIError { .problem(ProblemDetails(type: "https://my-family-pal.com/errors/\(code)", title: "Forbidden", status: 403, code: code)) }
+
+    /// The clock only goes on with the waits and with `pass`.
+    private final class Clock: @unchecked Sendable {
+        private let lock = NSLock()
+        private var at = ContinuousClock.Instant.now
+        private var waited: [Duration] = []
+        func wait(_ duration: Duration) { lock.withLock { at += duration; waited.append(duration) } }
+        func pass(_ duration: Duration) { lock.withLock { at += duration } }
+        var now: ContinuousClock.Instant { lock.withLock { at } }
+        var waits: [Duration] { lock.withLock { waited } }
+        func versions() -> ReadYourWrites { ReadYourWrites(wait: { self.wait($0) }, now: { self.now }) }
+    }
+
+    private static func list(_ versions: ReadYourWrites, refusals: Int = .max, code: String = "not-a-family-member") async throws -> Int {
+        let log = Log()
+        return try await versions.readMany({ $0.hasPrefix("food/") }) { pending in
+            let asked = await log.send(pending)
+            if asked <= refusals { throw refused(code) }
+            return asked
+        }
+    }
+
+    @Test("[RNF-CQRS-CONS-001] DIV-2761: logo depois de entrar numa família, o serviço que ainda não a conhece é perguntado de novo")
+    func waitsForTheServiceToKnowTheFamily() async throws {
+        let clock = Clock(), versions = clock.versions()
+        await versions.record(Self.wrote("f-1", 3) + Self.wrote("u-1", 2))
+        #expect(try await Self.list(versions, refusals: 2) == 3)
+        #expect(clock.waits == [.seconds(1), .seconds(2)])
+    }
+
+    @Test("[RNF-CQRS-CONS-001] DIV-2761: a recusa que continua depois das esperas é mostrada")
+    func theRefusalStandsAfterTheWaits() async throws {
+        let clock = Clock(), versions = clock.versions()
+        await versions.record(Self.wrote("f-1", 3))
+        await #expect(throws: APIError.self) { try await Self.list(versions) }
+        #expect(clock.waits == ReadYourWrites.delays)
+        // The next read does not wait again for it.
+        await #expect(throws: APIError.self) { try await Self.list(versions) }
+        #expect(clock.waits == ReadYourWrites.delays)
+    }
+
+    @Test("[RNF-CQRS-CONS-001] DIV-2761: convite aceito no Safari, a família vista pela primeira vez também espera")
+    func aFamilySeenForTheFirstTime() async throws {
+        let clock = Clock(), versions = clock.versions()
+        await versions.accountRead("u-1", familyId: nil)
+        await #expect(throws: APIError.self) { try await Self.list(versions) }
+        #expect(clock.waits.isEmpty)
+        await versions.accountRead("u-1", familyId: "f-1")
+        #expect(try await Self.list(versions, refusals: 1) == 2)
+        #expect(clock.waits == [.seconds(1)])
+        // The same family read again opens no new wait.
+        clock.pass(ReadYourWrites.joiningTime)
+        await versions.accountRead("u-1", familyId: "f-1")
+        await #expect(throws: APIError.self) { try await Self.list(versions) }
+        #expect(clock.waits == [.seconds(1)])
+        // Another account of the same family does.
+        await versions.accountRead("u-2", familyId: "f-1")
+        #expect(try await Self.list(versions, refusals: 1) == 2)
+    }
+
+    @Test("[RNF-CQRS-CONS-001] DIV-2761: sem ter entrado em família, um minuto depois ou com outra recusa, o erro aparece na hora")
+    func theRefusalStandsAtOnce() async throws {
+        let clock = Clock(), versions = clock.versions()
+        await versions.record(Self.wrote("food/a", 1))
+        await #expect(throws: APIError.self) { try await Self.list(versions) }
+        await versions.record(Self.wrote("f-1", 3))
+        await #expect(throws: APIError.self) { try await Self.list(versions, code: "dependent-own-data-only") }
+        clock.pass(ReadYourWrites.joiningTime)
+        await #expect(throws: APIError.self) { try await Self.list(versions) }
+        #expect(clock.waits.isEmpty)
+    }
 }

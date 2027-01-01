@@ -5,7 +5,8 @@ import MFPContracts
 
 /// Cada middleware ajusta o `URLRequest` já montado (cabeçalhos obrigatórios do ADR-0018).
 public protocol RequestMiddleware: Sendable {
-    func adapt(_ request: URLRequest, for api: APIRequest) async -> URLRequest
+    /// Throws when the request cannot go: nothing is sent.
+    func adapt(_ request: URLRequest, for api: APIRequest) async throws -> URLRequest
     /// The service refused the request; called before the caller gets the error.
     func refused(status: Int, problem: ProblemDetails) async
 }
@@ -18,8 +19,16 @@ public struct AuthorizationMiddleware: RequestMiddleware {
     private let session: any SessionProvider
     public init(session: any SessionProvider) { self.session = session }
 
-    public func adapt(_ request: URLRequest, for api: APIRequest) async -> URLRequest {
-        guard let token = await session.accessToken() else { return request }
+    /// With the session on and its token not renewed now (no connection, or Cognito unable to answer), the request does not
+    /// go: the service would answer 401, and the screen would take it for a session that is over. It fails as any other
+    /// failure of the network (DIV-2778).
+    public func adapt(_ request: URLRequest, for api: APIRequest) async throws -> URLRequest {
+        guard let token = await session.accessToken() else {
+            if !FamilyContracts.publicPaths.contains(api.path), await session.currentSession() != nil {
+                throw APIError.transport("The token of the session could not be renewed")
+            }
+            return request
+        }
         var request = request
         request.setValue("Bearer \(token)", forHTTPHeaderField: ContractHeader.authorization)
         return request

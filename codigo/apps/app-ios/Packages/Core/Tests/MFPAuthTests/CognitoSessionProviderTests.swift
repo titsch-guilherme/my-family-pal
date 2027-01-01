@@ -23,6 +23,31 @@ private struct NoNetwork: TokenEndpoint {
     func revoke(refreshToken: String) async {}
 }
 
+/// Answers only after `release()`: what happens meanwhile is up to the test.
+private actor SlowEndpoint: TokenEndpoint {
+    private let reply: @Sendable () throws -> TokenResponse?
+    private var asked: CheckedContinuation<Void, Never>?
+    private var gate: CheckedContinuation<Void, Never>?
+    private var waiting = false
+    init(_ reply: @escaping @Sendable () throws -> TokenResponse?) { self.reply = reply }
+
+    func token(_ form: [String: String]) async throws -> TokenResponse? {
+        // A sign-in in the browser is not held: only the renewal is.
+        guard form["grant_type"] == "refresh_token" else {
+            return TokenResponse(accessToken: jwt(#"{"sub":"u-2","exp":4102444800}"#), idToken: nil, refreshToken: "r-2", expiresIn: 3600)
+        }
+        waiting = true
+        asked?.resume()
+        asked = nil
+        await withCheckedContinuation { gate = $0 }
+        return try reply()
+    }
+
+    func revoke(refreshToken: String) async {}
+    func untilAsked() async { if !waiting { await withCheckedContinuation { asked = $0 } } }
+    func release() { gate?.resume(); gate = nil }
+}
+
 private actor Ended {
     private(set) var count = 0
     func add() { count += 1 }
@@ -93,6 +118,27 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await provider.reauthenticate() == .success)
         #expect(seen.prompts == ["", "login"])
         #expect(seen.ephemeral == [false, true])
+    }
+
+    @Test("[RF-IDF-CONVITE-014] C03 (DIV-2781) entrar com outra conta pergunta qual, também no login seguinte a uma desistência, e a outra conta toma o lugar")
+    func anotherAccountIsAskedFor() async {
+        let ana = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: jwt(#"{"sub":"s-bia","mfp:uid":"u-bia","exp":4102444800}"#), idToken: nil, refreshToken: "r-bia", expiresIn: 3600))
+        let seen = Seen()
+        let browser = FakeBrowser(reply: { login in
+            seen.prompts.append(login.queryItems!.first { $0.name == "prompt" }?.value ?? "")
+            return seen.prompts.count == 1 ? nil : URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=\(state(login))")
+        }, ephemeralSeen: { seen.ephemeral.append($0) })
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(ana), authenticator: browser)
+        await provider.signOut()
+        #expect(await provider.signInWithAnotherAccount() == .cancelled)
+        #expect(await provider.signIn() == .success)
+        #expect(await provider.currentSession()?.userId == "u-bia")
+        await provider.signOut()
+        #expect(await provider.signIn() == .success)
+        #expect(seen.prompts == ["login select_account", "login select_account", ""])
+        // The browser's own session: Google lists the accounts that are already there.
+        #expect(seen.ephemeral == [false, false, false])
     }
 
     /// Reauthenticates a session of `u-ana` and gets the tokens with these claims.
@@ -211,6 +257,60 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await renewedEnded.count == 0)
     }
 
+    /// A renewal in course over an expired token, in a store that outlives the provider as the Keychain does.
+    private func renewing(_ reply: @escaping @Sendable () throws -> TokenResponse?) -> (CognitoSessionProvider, SlowEndpoint, MemoryStore) {
+        let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
+        let (endpoint, store) = (SlowEndpoint(reply), MemoryStore(old))
+        let browser = FakeBrowser { URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=c&state=\(state($0))") }
+        return (CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: browser), endpoint, store)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) leaving the account while the token is renewed: the late answer does not bring the session back")
+    func signOutDuringTheRenewal() async {
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let (provider, endpoint, store) = renewing { TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600) }
+        async let token = provider.accessToken()
+        await endpoint.untilAsked()
+        await provider.signOut()
+        await endpoint.release()
+        #expect(await token == nil)
+        #expect(store.value == nil)
+        #expect(await provider.currentSession() == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) leaving the account while the token is renewed tells the app once: a late notice would close the sign-in of who comes next")
+    func signOutDuringTheRenewalTellsOnce() async {
+        let (provider, endpoint, _) = renewing { nil }
+        let ended = Ended()
+        let session = AppSession(inner: provider, onEnd: { await ended.add() }, onBlocked: {})
+        async let token = session.accessToken()
+        await endpoint.untilAsked()
+        await session.signOut()
+        await endpoint.release()
+        #expect(await token == nil)
+        #expect(await ended.count == 1)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2617) another person enters while the token of the one before is renewed: no late answer touches the new session",
+          arguments: ["renewed", "refused", "blocked"])
+    func anotherPersonEntersDuringTheRenewal(answer: String) async {
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let (provider, endpoint, store) = renewing {
+            if answer == "blocked" { throw AccountBlockedError() }
+            return answer == "renewed" ? TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600) : nil
+        }
+        async let token = provider.accessToken()
+        await endpoint.untilAsked()
+        await provider.signOut()
+        #expect(await provider.signIn() == .success)
+        await endpoint.release()
+        // Nor does the request of the first person go with the token of the second.
+        #expect(await token == nil)
+        #expect(store.value?.refreshToken == "r-2")
+        #expect(await provider.currentSession()?.userId == "u-2")
+        #expect(await provider.isBlocked() == false)
+    }
+
     @Test("[RF-IDF-AUTH-012] C01 a refresh refused because the account is blocked tells the block, and not the end of the session")
     func blockedRefreshTellsTheBlock() async {
         let blocked = Ended()
@@ -229,16 +329,37 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await session.currentSession() == nil)
     }
 
-    @Test("[RF-IDF-AUTH-006] (DIV-2100) only 400 and 401 are a refusal of the sign-in service; the rest may pass")
+    @Test("[RF-IDF-AUTH-006] (DIV-2100, DIV-2785) only an answer about the token is a refusal of the sign-in service; the rest may pass")
     func onlyARefusalEndsTheSession() throws {
-        for status in [400, 401] { #expect(try TokenAnswer.read(status, nil) == nil) }
+        let refusal = Data(#"{"error":"invalid_grant"}"#.utf8)
+        for status in [400, 401] { #expect(try TokenAnswer.read(status, nil, body: refusal) == nil) }
         for status in [0, 200, 302, 403, 404, 408, 429, 500, 503] {
-            #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(status, nil) }
+            #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(status, nil, body: refusal) }
         }
+        #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(400, nil) }
         // InitiateAuth: the limit of requests comes with 400, and a challenge with 200.
         #expect(throws: TokenEndpointUnavailable.self) {
             try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"TooManyRequestsException"}"#.utf8))
         }
+        // The token trigger that could not run, such as with the database out, also comes with 400 (DIV-2785).
+        for type in ["UserLambdaValidationException", "UnexpectedLambdaException", "InvalidLambdaResponseException"] {
+            let body = #"{"__type":"\#(type)","message":"PreTokenGeneration failed with error Service unavailable."}"#
+            #expect(throws: TokenEndpointUnavailable.self, "\(type)") { try HTTPPasswordAuthAPI.answer(400, Data(body.utf8)) }
+        }
+        // `/oauth2/token`: the documentation does not say which `error` comes, so each one that could.
+        for error in ["invalid_request", "invalid_grant", "server_error"] {
+            let body = #"{"error":"\#(error)","error_description":"PreTokenGeneration failed with error Service unavailable."}"#
+            #expect(throws: TokenEndpointUnavailable.self, "\(error)") { try TokenAnswer.read(400, nil, body: Data(body.utf8)) }
+        }
+        for error in ["invalid_client", "unauthorized_client"] {
+            #expect(try TokenAnswer.read(400, nil, body: Data(#"{"error" : "\#(error)"}"#.utf8)) == nil)
+        }
+        // And the trigger that refused on purpose is a refusal.
+        for reason in ["Password sign-in is disabled in this environment.", "This Google account was not invited to this environment."] {
+            let body = #"{"__type":"UserLambdaValidationException","message":"PreTokenGeneration failed with error \#(reason)"}"#
+            #expect(try HTTPPasswordAuthAPI.answer(400, Data(body.utf8)) == nil)
+        }
+        #expect(try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"NotAuthorizedException","message":"Refresh Token has expired"}"#.utf8)) == nil)
         #expect(try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"NotAuthorizedException"}"#.utf8)) == nil)
         #expect(try HTTPPasswordAuthAPI.answer(200, Data(#"{"ChallengeName":"NEW_PASSWORD_REQUIRED"}"#.utf8)) == nil)
         #expect(throws: TokenEndpointUnavailable.self) { try HTTPPasswordAuthAPI.answer(500, Data()) }

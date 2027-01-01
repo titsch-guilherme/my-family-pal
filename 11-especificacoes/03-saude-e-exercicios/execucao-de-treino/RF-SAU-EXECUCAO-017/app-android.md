@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-017-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-017
@@ -285,4 +285,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-31 | base alterada | Cenário `O treino mudou depois` (d270f426→d875730c); Contrato `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` (ff07e123→6ffaf81b); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (4bb5e470→6bd0b116); RN `RN-SAU-EXECUCAO-018` (c8e2ee06→58e46de0) |
 | 2026-12-31 | status a fazer → implementada |  |
 | 2026-12-31 | status implementada → a fazer |  |
+| 2027-01-01 | status a fazer → implementada |  |
 | 2027-01-01 | base alterada | Cenário `Abrir o resumo do treino salvo` (9b1787e0→fefb007e); Cenário `Linhas do que muda no treino salvo` (novo); RN `RN-SAU-EXECUCAO-018` (58e46de0→cf581a23); Tela `saude-e-exercicios/ResumoTreino` (3cdc9d50→b17ec92d) |
