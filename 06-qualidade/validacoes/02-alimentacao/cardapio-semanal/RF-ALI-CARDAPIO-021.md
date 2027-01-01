@@ -200,8 +200,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2027-01-01 | `89fa57ef74` | Local (JVM, Gradle, nuvem) | passou | PR 1225; suíte do 02 inteira, 5.438 testes, 0 falhas |
 | E19 | 2027-01-01 | `fd3deb00dd` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#1225; as 132 capturas das telas mudadas refeitas no Android e comparadas com o protótipo da r43, todas com 95% ou mais |
 | E20 | 2027-01-01 | `89fa57ef74` | dev | passou | PR titsch-guilherme/my-family-pal#1225; jornada 02/39 do Android no emulador, com o app de dev desse commit |
-| E21 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | PR de "Ajustar refeição" no iPhone (branch `claude/project-thread-gsq5a6`, a abrir): DIV-2677, DIV-2678 e DIV-2679 no iPhone; C14 e C15 não entram aqui; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
-| E22 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | PR de "Ajustar refeição" no iPhone (branch `claude/project-thread-gsq5a6`, a abrir); jornada 02/39, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
+| E21 | 2027-01-01 | `a561d53e58` | Local (swift test, macOS) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250): DIV-2677, DIV-2678 e DIV-2679 no iPhone; C14 e C15 não entram aqui; pacotes `Menu` 238, `Foods` 397, `Recipes` 76 e `Core` 208 do app-ios, sem falha; capturas do módulo 02 refeitas |
+| E22 | 2027-01-01 | `14022bf267` | dev (Maestro, simulador do iPhone) | passou | [PR 1250](https://github.com/titsch-guilherme/my-family-pal/pull/1250); jornada 02/39, no lote com os outros dois PRs da alimentação no iPhone e o PR 1177; passou inteira na primeira vez |
 
 ## 3. RNF verificados junto
 
