@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-016
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-TREINO-016 Copiar treino ou plano para outro membro da família
@@ -28,7 +28,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/commands/CopyWorkout.v1.json` | `9b1baae762ffc6e7` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E2 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E22 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `dc8a5ff9b3757f6d` | E22 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E14 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -135,6 +135,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V11 | 2026-12-30 | só web: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01, C02, C03, C04 | — | E20 |
 | V12 | 2026-12-30 | só and: Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01, C02, C03, C04 | — | E21 |
 | V13 | 2026-12-30 | só ios: Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01, C02, C03, C04 | — | E22 |
+| V14 | 2027-01-01 | Tela `saude-e-exercicios/TreinosPlano` 7ef133d3→dc8a5ff9 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E22 |
 
 ## 5. Critérios retirados
 

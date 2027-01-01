@@ -1,11 +1,11 @@
 {
   "modulo": "07-inicio",
-  "sha": "d2d88ceed4",
-  "base": "db93f1f03c293aa73322c94dd8459e26342b0cb2",
-  "gerado_em": "2026-12-26T02:03:18",
+  "sha": "e65d01e3d3",
+  "base": "local/r41-r42",
+  "gerado_em": "2027-01-01T06:35:50",
   "telas": {
     "Inicio": {
-      "hash": "430bafc8f286538f",
+      "hash": "1c64fd63e47e8282",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -36,10 +36,77 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "inicio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "avisoDispensado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "nadaPendente": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "familiaNova": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "passoFeito": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "lancheDaNoite": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "comAtalhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erroTreino": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semConexao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acaoSemConexao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "carregando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "InicioPainel": {
-      "hash": "0e5026bf8b371331",
+      "hash": "8924971a9eefdd15",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -70,18 +137,309 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "vazio": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "guiaAlimentacao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "guiaSaude": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "andamento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acimaDaMeta": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinoEmAndamento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "feito": [
+          "medium",
+          "expanded",
+          "compact",
+          "large"
+        ],
+        "sequenciaZerada": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "erroSaude": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semConexao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "carregando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     }
   },
-  "escopo": {},
+  "escopo": {
+    "Inicio": {
+      "rfs": [
+        "RF-INI-ATALHO-001",
+        "RF-INI-ATALHO-003",
+        "RF-INI-PASSOS-001",
+        "RF-INI-PASSOS-002",
+        "RF-INI-PASSOS-003",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-007",
+        "RF-INI-RESUMO-008"
+      ],
+      "capacidades": [
+        "atalhos",
+        "primeiros-passos",
+        "resumo-do-dia"
+      ],
+      "telas_sem_mudanca": [
+        "NavegacaoPrincipal"
+      ]
+    },
+    "InicioPainel": {
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-007"
+      ],
+      "capacidades": [
+        "painel-da-familia",
+        "primeiros-passos",
+        "resumo-do-dia"
+      ],
+      "telas_sem_mudanca": []
+    }
+  },
   "achados": [],
-  "aceitos": [],
+  "aceitos": [
+    {
+      "checagem": "texto",
+      "tela": "Inicio",
+      "detalhe": "\"Calendário\" entrou em large (11 estado(s): acaoSemConexao, avisoDispensado, carregando, comAtalhos, erroTreino, familiaNova…); não em compact, expanded, medium",
+      "onde": [
+        "Inicio:acaoSemConexao@compact",
+        "Inicio:acaoSemConexao@expanded",
+        "Inicio:acaoSemConexao@medium",
+        "Inicio:avisoDispensado@compact",
+        "Inicio:avisoDispensado@expanded",
+        "Inicio:avisoDispensado@medium",
+        "Inicio:carregando@compact",
+        "Inicio:carregando@expanded",
+        "Inicio:carregando@medium",
+        "Inicio:comAtalhos@compact",
+        "Inicio:comAtalhos@expanded",
+        "Inicio:comAtalhos@medium"
+      ],
+      "ocorrencias": 33,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Inicio",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (11 estado(s): acaoSemConexao, avisoDispensado, carregando, comAtalhos, erroTreino, familiaNova…); não em large",
+      "onde": [
+        "Inicio:acaoSemConexao@large",
+        "Inicio:avisoDispensado@large",
+        "Inicio:carregando@large",
+        "Inicio:comAtalhos@large",
+        "Inicio:erroTreino@large",
+        "Inicio:familiaNova@large",
+        "Inicio:inicio@large",
+        "Inicio:lancheDaNoite@large",
+        "Inicio:nadaPendente@large",
+        "Inicio:passoFeito@large",
+        "Inicio:semConexao@large"
+      ],
+      "ocorrencias": 11,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Inicio",
+      "detalhe": "\"Tarefas\" entrou em large (11 estado(s): acaoSemConexao, avisoDispensado, carregando, comAtalhos, erroTreino, familiaNova…); não em compact, expanded, medium",
+      "onde": [
+        "Inicio:acaoSemConexao@compact",
+        "Inicio:acaoSemConexao@expanded",
+        "Inicio:acaoSemConexao@medium",
+        "Inicio:avisoDispensado@compact",
+        "Inicio:avisoDispensado@expanded",
+        "Inicio:avisoDispensado@medium",
+        "Inicio:carregando@compact",
+        "Inicio:carregando@expanded",
+        "Inicio:carregando@medium",
+        "Inicio:comAtalhos@compact",
+        "Inicio:comAtalhos@expanded",
+        "Inicio:comAtalhos@medium"
+      ],
+      "ocorrencias": 33,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Inicio",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (11 estado(s): acaoSemConexao, avisoDispensado, carregando, comAtalhos, erroTreino, familiaNova…); continua em large",
+      "onde": [
+        "Inicio:acaoSemConexao@large",
+        "Inicio:avisoDispensado@large",
+        "Inicio:carregando@large",
+        "Inicio:comAtalhos@large",
+        "Inicio:erroTreino@large",
+        "Inicio:familiaNova@large",
+        "Inicio:inicio@large",
+        "Inicio:lancheDaNoite@large",
+        "Inicio:nadaPendente@large",
+        "Inicio:passoFeito@large",
+        "Inicio:semConexao@large"
+      ],
+      "ocorrencias": 11,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioPainel",
+      "detalhe": "\"Calendário\" entrou em large (11 estado(s): acimaDaMeta, andamento, carregando, erroSaude, feito, guiaAlimentacao…); não em compact, expanded, medium",
+      "onde": [
+        "InicioPainel:acimaDaMeta@compact",
+        "InicioPainel:acimaDaMeta@expanded",
+        "InicioPainel:acimaDaMeta@medium",
+        "InicioPainel:andamento@compact",
+        "InicioPainel:andamento@expanded",
+        "InicioPainel:andamento@medium",
+        "InicioPainel:carregando@compact",
+        "InicioPainel:carregando@expanded",
+        "InicioPainel:carregando@medium",
+        "InicioPainel:erroSaude@compact",
+        "InicioPainel:erroSaude@expanded",
+        "InicioPainel:erroSaude@medium"
+      ],
+      "ocorrencias": 33,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioPainel",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (11 estado(s): acimaDaMeta, andamento, carregando, erroSaude, feito, guiaAlimentacao…); não em large",
+      "onde": [
+        "InicioPainel:acimaDaMeta@large",
+        "InicioPainel:andamento@large",
+        "InicioPainel:carregando@large",
+        "InicioPainel:erroSaude@large",
+        "InicioPainel:feito@large",
+        "InicioPainel:guiaAlimentacao@large",
+        "InicioPainel:guiaSaude@large",
+        "InicioPainel:semConexao@large",
+        "InicioPainel:sequenciaZerada@large",
+        "InicioPainel:treinoEmAndamento@large",
+        "InicioPainel:vazio@large"
+      ],
+      "ocorrencias": 11,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioPainel",
+      "detalhe": "\"Tarefas\" entrou em large (11 estado(s): acimaDaMeta, andamento, carregando, erroSaude, feito, guiaAlimentacao…); não em compact, expanded, medium",
+      "onde": [
+        "InicioPainel:acimaDaMeta@compact",
+        "InicioPainel:acimaDaMeta@expanded",
+        "InicioPainel:acimaDaMeta@medium",
+        "InicioPainel:andamento@compact",
+        "InicioPainel:andamento@expanded",
+        "InicioPainel:andamento@medium",
+        "InicioPainel:carregando@compact",
+        "InicioPainel:carregando@expanded",
+        "InicioPainel:carregando@medium",
+        "InicioPainel:erroSaude@compact",
+        "InicioPainel:erroSaude@expanded",
+        "InicioPainel:erroSaude@medium"
+      ],
+      "ocorrencias": 33,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    },
+    {
+      "checagem": "texto",
+      "tela": "InicioPainel",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (8 estado(s): acimaDaMeta, andamento, carregando, erroSaude, feito, semConexao…); continua em large",
+      "onde": [
+        "InicioPainel:acimaDaMeta@large",
+        "InicioPainel:andamento@large",
+        "InicioPainel:carregando@large",
+        "InicioPainel:erroSaude@large",
+        "InicioPainel:feito@large",
+        "InicioPainel:semConexao@large",
+        "InicioPainel:sequenciaZerada@large",
+        "InicioPainel:treinoEmAndamento@large"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true,
+      "decisao": "DEC-2750"
+    }
+  ],
   "resumo": {
     "telas": 2,
     "celulas": 88,
-    "telas_mudadas": 0,
+    "telas_mudadas": 2,
     "bloqueios": 0,
     "conferir": 0,
-    "aceitos": 0
+    "aceitos": 8
   }
 }
