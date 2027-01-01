@@ -1,5 +1,5 @@
 import type { Message, MessagePart } from './conversation.ts';
-import { madeIn, type Made } from './made-before.ts';
+import { isOffPhone, madeIn, type Made } from './made-before.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
@@ -88,7 +88,7 @@ const doneIn = (part: MessagePart, message: Message): ReadonlyArray<unknown> | u
   if (part.type === 'result_card') return (part.undo as { state: string } | undefined)?.state === 'done' ? undefined : [part.title, part.meta];
   if (message.state === 'interrupted') return undefined;
   if (part.type === 'proposal' && part.state === 'saved') return [part.kind, part.title, (part.target as { displayName: string } | undefined)?.displayName, ...(part.items as ReadonlyArray<{ title: string }>).map(({ title }) => title)];
-  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(message)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
+  if (part.type === 'confirmation' && part.state === 'confirmed' && !hasFailed(message) && !message.parts.some(isOffPhone)) return [part.titleKey, ...Object.values((part.titleParams as object | undefined) ?? {}), ...(part.details as ReadonlyArray<{ value: string }>).map(({ value }) => value)];
   return undefined;
 };
 
