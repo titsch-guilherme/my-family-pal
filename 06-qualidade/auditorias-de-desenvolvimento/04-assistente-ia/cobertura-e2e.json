@@ -1035,7 +1035,8 @@
       "cenario": "C05",
       "titulo": "Toque repetido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-LIMITES-005",
@@ -1320,7 +1321,8 @@
       "cenario": "C03",
       "titulo": "Escolha por botão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-CONVERSA-004",
@@ -1678,7 +1680,8 @@
       "cenario": "C06",
       "titulo": "Um pedido de cada vez",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-CONVERSA-011",
@@ -2018,7 +2021,8 @@
       "cenario": "C05",
       "titulo": "Números vêm do serviço",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-CONVERSA-016",
@@ -2040,7 +2044,8 @@
       "cenario": "C06",
       "titulo": "Cartão de outro membro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-CONVERSA-016",
@@ -2215,7 +2220,8 @@
       "cenario": "C09",
       "titulo": "Proposta expira",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-PLANOS-001",
@@ -2236,7 +2242,8 @@
       "cenario": "C02",
       "titulo": "Escolher a foto",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-RECEITA-001",
@@ -2299,7 +2306,8 @@
       "cenario": "C03",
       "titulo": "Registrar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-propostas-e-escolhas"
     },
     {
       "rf": "RF-IA-REGISTRO-001",
