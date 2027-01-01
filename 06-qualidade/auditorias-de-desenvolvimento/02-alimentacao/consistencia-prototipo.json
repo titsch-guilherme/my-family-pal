@@ -1,11 +1,11 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "cd5318245a",
-  "base": "0bf8728e98cb3f91cd88248def86d2a83eb8d411",
-  "gerado_em": "2027-01-01T04:17:15",
+  "sha": "ec4216443f",
+  "base": "origin/main",
+  "gerado_em": "2027-01-01T06:02:09",
   "telas": {
     "AdicionarAlimento": {
-      "hash": "be38c7f999b0c9c5",
+      "hash": "1da75f25b724d5f8",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -37,20 +37,20 @@
         }
       },
       "mudou": {
+        "busca": [
+          "medium",
+          "large",
+          "expanded"
+        ],
         "resultados": [
           "medium",
           "expanded",
           "large"
         ],
-        "busca": [
-          "medium",
-          "expanded",
-          "large"
-        ],
         "favoritos": [
+          "expanded",
           "medium",
-          "large",
-          "expanded"
+          "large"
         ],
         "escolhidos": [
           "medium",
@@ -59,8 +59,8 @@
         ],
         "avisoVarios": [
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "descartar": [
           "medium",
@@ -73,13 +73,13 @@
           "large"
         ],
         "cadastrar": [
-          "large",
-          "medium",
-          "expanded"
-        ],
-        "semResultado": [
           "medium",
           "expanded",
+          "large"
+        ],
+        "semResultado": [
+          "expanded",
+          "medium",
           "large"
         ],
         "detalhe": [
@@ -88,6 +88,7 @@
           "large"
         ],
         "detalheMarca": [
+          "compact",
           "expanded",
           "medium",
           "large"
@@ -98,8 +99,8 @@
           "large"
         ],
         "receita": [
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "receitaFlexivel": [
@@ -133,8 +134,8 @@
           "large"
         ],
         "caloriasRapidas": [
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "cardapioBusca": [
@@ -149,8 +150,8 @@
         ],
         "cardapioDetalhe": [
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "cardapioEscolhidos": [
           "medium",
@@ -165,7 +166,7 @@
       }
     },
     "Alimentos": {
-      "hash": "04d930f09c01d1a6",
+      "hash": "fe675b98756e978b",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -205,8 +206,8 @@
         ],
         "vazioFamilia": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "detalheBase": [
@@ -215,13 +216,14 @@
           "large"
         ],
         "detalheMarca": [
+          "compact",
           "medium",
           "expanded",
           "large"
         ],
         "adicionado": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -242,8 +244,8 @@
         ],
         "acoes": [
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "criar": [
           "medium",
@@ -277,8 +279,8 @@
         ],
         "escolherIngrediente": [
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "leitorIngrediente": [
           "medium",
@@ -291,8 +293,8 @@
           "large"
         ],
         "naoEncontradoIngrediente": [
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "ingrediente": [
@@ -364,8 +366,8 @@
         "semanaAtendida": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "semanaFlexivel": [
           "compact",
@@ -404,8 +406,8 @@
         ],
         "montarDia": [
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "montarVarios": [
           "medium",
@@ -424,12 +426,12 @@
         ],
         "montarCopiar": [
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "montarCopiarPrimeiro": [
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "montarCopiado": [
@@ -444,8 +446,8 @@
         ],
         "montarCompletando": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "montarResumo": [
@@ -477,8 +479,8 @@
           "large"
         ],
         "gerandoMovimentoReduzido": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
@@ -508,14 +510,14 @@
         ],
         "aprovado": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "refeicao": [
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "refeicaoNaoLida": [
           "medium",
@@ -529,8 +531,8 @@
         ],
         "trocarSemLista": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "refeicaoFlexivel": [
@@ -555,8 +557,8 @@
         ],
         "refeicaoVarios": [
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "trocarReceita": [
           "medium",
@@ -564,8 +566,8 @@
           "large"
         ],
         "duplicarRefeicao": [
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "duplicarSemana": [
@@ -605,8 +607,8 @@
           "large"
         ],
         "semanaPassada": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
@@ -690,8 +692,8 @@
         ],
         "editarRapidasAviso": [
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "removido": [
           "compact",
@@ -719,8 +721,8 @@
         ],
         "comiPlanejado": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "registrarFlexivel": [
@@ -755,8 +757,8 @@
         ],
         "ingredientesAbertos": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "editarFlexivel": [
@@ -812,8 +814,8 @@
           "large"
         ],
         "liaPropria": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -886,8 +888,8 @@
           "large"
         ],
         "removido": [
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "comprados": [
@@ -1054,8 +1056,8 @@
         "lista": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "vazio": [
           "compact",
@@ -1116,8 +1118,8 @@
         ],
         "ingrediente": [
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "ingredienteFlexivel": [
           "medium",
@@ -1125,8 +1127,8 @@
           "large"
         ],
         "editar": [
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "excluir": [
@@ -1186,8 +1188,8 @@
           "large"
         ],
         "alergias": [
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "salvo": [
@@ -1196,8 +1198,8 @@
           "large"
         ],
         "dependente": [
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ]
       }
@@ -1469,6 +1471,23 @@
     {
       "checagem": "parcial",
       "tela": "Cardapio",
+      "detalhe": "`mfp-button` \"Ver agora\": saiu em Cardapio: gerando@expanded, gerandoMovimentoReduzido@compact, gerandoMovimentoReduzido@large, montarCompletando@large; continua como era em Cardapio: gerando@compact, gerando@large, gerando@medium, gerandoMovimentoReduzido@expanded, gerandoMovimentoReduzido@medium, montarCompletando@compact (+2)",
+      "onde": [
+        "Cardapio:gerando@compact",
+        "Cardapio:gerando@large",
+        "Cardapio:gerando@medium",
+        "Cardapio:gerandoMovimentoReduzido@expanded",
+        "Cardapio:gerandoMovimentoReduzido@medium",
+        "Cardapio:montarCompletando@compact",
+        "Cardapio:montarCompletando@expanded",
+        "Cardapio:montarCompletando@medium"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": true
+    },
+    {
+      "checagem": "parcial",
+      "tela": "Cardapio",
       "detalhe": "`mfp-chip` \"Lia\": saiu em Cardapio: trocarSemLista@compact, trocarSemLista@expanded, trocarSemLista@large, trocarSemLista@medium; continua como era em Cardapio: duplicarRefeicao@compact, duplicarRefeicao@expanded, duplicarRefeicao@large, duplicarRefeicao@medium, refeicao@compact, refeicao@expanded (+34); Diario: acima@compact, acima@expanded, acima@large, acima@medium, avisoPlanejado@compact, avisoPlanejado@expanded (+90); MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14); Restricoes: dependente@compact, dependente@expanded, dependente@large, dependente@medium, salvo@compact, salvo@expanded (+6)",
       "onde": [
         "Cardapio:duplicarRefeicao@compact",
@@ -1510,668 +1529,45 @@
     },
     {
       "checagem": "texto",
-      "tela": "AdicionarAlimento",
-      "detalhe": "\"Calendário\" entrou em large (20 estado(s): aviso, avisoVarios, busca, cadastrar, cardapioAviso, cardapioBusca…); não em compact, expanded, medium",
-      "onde": [
-        "AdicionarAlimento:aviso@compact",
-        "AdicionarAlimento:aviso@expanded",
-        "AdicionarAlimento:aviso@medium",
-        "AdicionarAlimento:avisoVarios@compact",
-        "AdicionarAlimento:avisoVarios@expanded",
-        "AdicionarAlimento:avisoVarios@medium",
-        "AdicionarAlimento:busca@compact",
-        "AdicionarAlimento:busca@expanded",
-        "AdicionarAlimento:busca@medium",
-        "AdicionarAlimento:cadastrar@compact",
-        "AdicionarAlimento:cadastrar@expanded",
-        "AdicionarAlimento:cadastrar@medium"
-      ],
-      "ocorrencias": 60,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "AdicionarAlimento",
-      "detalhe": "\"Mais\" entrou em expanded, medium (25 estado(s): aviso, avisoVarios, busca, cadastrar, caloriasRapidas, cardapioAviso…); não em compact, large",
-      "onde": [
-        "AdicionarAlimento:aviso@compact",
-        "AdicionarAlimento:aviso@large",
-        "AdicionarAlimento:avisoVarios@compact",
-        "AdicionarAlimento:avisoVarios@large",
-        "AdicionarAlimento:busca@compact",
-        "AdicionarAlimento:busca@large",
-        "AdicionarAlimento:cadastrar@compact",
-        "AdicionarAlimento:cadastrar@large",
-        "AdicionarAlimento:caloriasRapidas@compact",
-        "AdicionarAlimento:caloriasRapidas@large",
-        "AdicionarAlimento:cardapioAviso@compact",
-        "AdicionarAlimento:cardapioAviso@large"
-      ],
-      "ocorrencias": 50,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "AdicionarAlimento",
-      "detalhe": "\"Tarefas\" entrou em large (20 estado(s): aviso, avisoVarios, busca, cadastrar, cardapioAviso, cardapioBusca…); não em compact, expanded, medium",
-      "onde": [
-        "AdicionarAlimento:aviso@compact",
-        "AdicionarAlimento:aviso@expanded",
-        "AdicionarAlimento:aviso@medium",
-        "AdicionarAlimento:avisoVarios@compact",
-        "AdicionarAlimento:avisoVarios@expanded",
-        "AdicionarAlimento:avisoVarios@medium",
-        "AdicionarAlimento:busca@compact",
-        "AdicionarAlimento:busca@expanded",
-        "AdicionarAlimento:busca@medium",
-        "AdicionarAlimento:cadastrar@compact",
-        "AdicionarAlimento:cadastrar@expanded",
-        "AdicionarAlimento:cadastrar@medium"
-      ],
-      "ocorrencias": 60,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "AdicionarAlimento",
-      "detalhe": "\"Família\" saiu de expanded, medium (25 estado(s): aviso, avisoVarios, busca, cadastrar, caloriasRapidas, cardapioAviso…); continua em large",
-      "onde": [
-        "AdicionarAlimento:aviso@large",
-        "AdicionarAlimento:avisoVarios@large",
-        "AdicionarAlimento:busca@large",
-        "AdicionarAlimento:cadastrar@large",
-        "AdicionarAlimento:caloriasRapidas@large",
-        "AdicionarAlimento:cardapioAviso@large",
-        "AdicionarAlimento:cardapioBusca@large",
-        "AdicionarAlimento:cardapioDetalhe@large",
-        "AdicionarAlimento:cardapioEscolhidos@large",
-        "AdicionarAlimento:cardapioResultados@large",
-        "AdicionarAlimento:codigoInvalido@large",
-        "AdicionarAlimento:descartar@large"
-      ],
-      "ocorrencias": 25,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Alimentos",
-      "detalhe": "\"Calendário\" entrou em large (16 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em compact, expanded, medium",
-      "onde": [
-        "Alimentos:acoes@compact",
-        "Alimentos:acoes@expanded",
-        "Alimentos:acoes@medium",
-        "Alimentos:adicionado@compact",
-        "Alimentos:adicionado@expanded",
-        "Alimentos:adicionado@medium",
-        "Alimentos:alergenos@compact",
-        "Alimentos:alergenos@expanded",
-        "Alimentos:alergenos@medium",
-        "Alimentos:criar@compact",
-        "Alimentos:criar@expanded",
-        "Alimentos:criar@medium"
-      ],
-      "ocorrencias": 48,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Alimentos",
-      "detalhe": "\"Mais\" entrou em compact, expanded, medium (24 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em large",
-      "onde": [
-        "Alimentos:acoes@large",
-        "Alimentos:adicionado@large",
-        "Alimentos:alergenos@large",
-        "Alimentos:criar@large",
-        "Alimentos:criarComposto@large",
-        "Alimentos:criarCompostoErro@large",
-        "Alimentos:criarCompostoPorcoes@large",
-        "Alimentos:criarErro@large",
-        "Alimentos:criarPorcao@large",
-        "Alimentos:detalheBase@large",
-        "Alimentos:detalheDependente@large",
-        "Alimentos:detalheFamilia@large"
-      ],
-      "ocorrencias": 24,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Alimentos",
-      "detalhe": "\"Tarefas\" entrou em large (16 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em compact, expanded, medium",
-      "onde": [
-        "Alimentos:acoes@compact",
-        "Alimentos:acoes@expanded",
-        "Alimentos:acoes@medium",
-        "Alimentos:adicionado@compact",
-        "Alimentos:adicionado@expanded",
-        "Alimentos:adicionado@medium",
-        "Alimentos:alergenos@compact",
-        "Alimentos:alergenos@expanded",
-        "Alimentos:alergenos@medium",
-        "Alimentos:criar@compact",
-        "Alimentos:criar@expanded",
-        "Alimentos:criar@medium"
-      ],
-      "ocorrencias": 48,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Alimentos",
-      "detalhe": "\"Família\" saiu de compact, expanded, medium (24 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); continua em large",
-      "onde": [
-        "Alimentos:acoes@large",
-        "Alimentos:adicionado@large",
-        "Alimentos:alergenos@large",
-        "Alimentos:criar@large",
-        "Alimentos:criarComposto@large",
-        "Alimentos:criarCompostoErro@large",
-        "Alimentos:criarCompostoPorcoes@large",
-        "Alimentos:criarErro@large",
-        "Alimentos:criarPorcao@large",
-        "Alimentos:detalheBase@large",
-        "Alimentos:detalheDependente@large",
-        "Alimentos:detalheFamilia@large"
-      ],
-      "ocorrencias": 24,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
       "tela": "Cardapio",
-      "detalhe": "\"Calendário\" entrou em large (46 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em compact, expanded, medium",
+      "detalhe": "\"Abrindo o caderno de receitas…\" entrou em compact, expanded, large (2 estado(s): gerando, gerandoMovimentoReduzido); não em medium",
       "onde": [
-        "Cardapio:aprovado@compact",
-        "Cardapio:aprovado@expanded",
-        "Cardapio:aprovado@medium",
-        "Cardapio:aprovar@compact",
-        "Cardapio:aprovar@expanded",
-        "Cardapio:aprovar@medium",
-        "Cardapio:avisos@compact",
-        "Cardapio:avisos@expanded",
-        "Cardapio:avisos@medium",
-        "Cardapio:descartado@compact",
-        "Cardapio:descartado@expanded",
-        "Cardapio:descartado@medium"
-      ],
-      "ocorrencias": 138,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Cardapio",
-      "detalhe": "\"Mais\" entrou em compact, expanded, medium (48 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em large",
-      "onde": [
-        "Cardapio:aprovado@large",
-        "Cardapio:aprovar@large",
-        "Cardapio:avisos@large",
-        "Cardapio:descartado@large",
-        "Cardapio:descartar@large",
-        "Cardapio:diaLimpo@large",
-        "Cardapio:doisAvisos@large",
-        "Cardapio:duplicarRefeicao@large",
-        "Cardapio:duplicarSemana@large",
-        "Cardapio:gerando@large",
-        "Cardapio:gerandoDemorado@large",
-        "Cardapio:gerandoMovimentoReduzido@large"
-      ],
-      "ocorrencias": 48,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Cardapio",
-      "detalhe": "\"Tarefas\" entrou em large (46 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em compact, expanded, medium",
-      "onde": [
-        "Cardapio:aprovado@compact",
-        "Cardapio:aprovado@expanded",
-        "Cardapio:aprovado@medium",
-        "Cardapio:aprovar@compact",
-        "Cardapio:aprovar@expanded",
-        "Cardapio:aprovar@medium",
-        "Cardapio:avisos@compact",
-        "Cardapio:avisos@expanded",
-        "Cardapio:avisos@medium",
-        "Cardapio:descartado@compact",
-        "Cardapio:descartado@expanded",
-        "Cardapio:descartado@medium"
-      ],
-      "ocorrencias": 138,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Cardapio",
-      "detalhe": "\"Família\" saiu de compact, expanded, medium (48 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); continua em large",
-      "onde": [
-        "Cardapio:aprovado@large",
-        "Cardapio:aprovar@large",
-        "Cardapio:avisos@large",
-        "Cardapio:descartado@large",
-        "Cardapio:descartar@large",
-        "Cardapio:diaLimpo@large",
-        "Cardapio:doisAvisos@large",
-        "Cardapio:duplicarRefeicao@large",
-        "Cardapio:duplicarSemana@large",
-        "Cardapio:gerando@large",
-        "Cardapio:gerandoDemorado@large",
-        "Cardapio:gerandoMovimentoReduzido@large"
-      ],
-      "ocorrencias": 48,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Diario",
-      "detalhe": "\"Calendário\" entrou em large (27 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editarFlexivel…); não em compact, expanded, medium",
-      "onde": [
-        "Diario:acima@compact",
-        "Diario:acima@expanded",
-        "Diario:acima@medium",
-        "Diario:avisoPlanejado@compact",
-        "Diario:avisoPlanejado@expanded",
-        "Diario:avisoPlanejado@medium",
-        "Diario:comiPlanejado@compact",
-        "Diario:comiPlanejado@expanded",
-        "Diario:comiPlanejado@medium",
-        "Diario:copiado@compact",
-        "Diario:copiado@expanded",
-        "Diario:copiado@medium"
-      ],
-      "ocorrencias": 81,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Diario",
-      "detalhe": "\"Mais\" entrou em compact, expanded, medium (31 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editar…); não em large",
-      "onde": [
-        "Diario:acima@large",
-        "Diario:avisoPlanejado@large",
-        "Diario:comiPlanejado@large",
-        "Diario:copiado@large",
-        "Diario:copiarRefeicao@large",
-        "Diario:editar@large",
-        "Diario:editarFlexivel@large",
-        "Diario:editarRapidas@large",
-        "Diario:editarRapidasAviso@large",
-        "Diario:futuro@large",
-        "Diario:hoje@large",
-        "Diario:ingredientes@large"
-      ],
-      "ocorrencias": 31,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Diario",
-      "detalhe": "\"Tarefas\" entrou em large (27 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editarFlexivel…); não em compact, expanded, medium",
-      "onde": [
-        "Diario:acima@compact",
-        "Diario:acima@expanded",
-        "Diario:acima@medium",
-        "Diario:avisoPlanejado@compact",
-        "Diario:avisoPlanejado@expanded",
-        "Diario:avisoPlanejado@medium",
-        "Diario:comiPlanejado@compact",
-        "Diario:comiPlanejado@expanded",
-        "Diario:comiPlanejado@medium",
-        "Diario:copiado@compact",
-        "Diario:copiado@expanded",
-        "Diario:copiado@medium"
-      ],
-      "ocorrencias": 81,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Diario",
-      "detalhe": "\"Família\" saiu de compact, expanded, medium (31 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editar…); continua em large",
-      "onde": [
-        "Diario:acima@large",
-        "Diario:avisoPlanejado@large",
-        "Diario:comiPlanejado@large",
-        "Diario:copiado@large",
-        "Diario:copiarRefeicao@large",
-        "Diario:editar@large",
-        "Diario:editarFlexivel@large",
-        "Diario:editarRapidas@large",
-        "Diario:editarRapidasAviso@large",
-        "Diario:futuro@large",
-        "Diario:hoje@large",
-        "Diario:ingredientes@large"
-      ],
-      "ocorrencias": 31,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "ListaDeCompras",
-      "detalhe": "\"Calendário\" entrou em large (9 estado(s): adicionar, arrastar, comprados, editar, limpo, lista…); não em expanded, medium",
-      "onde": [
-        "ListaDeCompras:adicionar@expanded",
-        "ListaDeCompras:adicionar@medium",
-        "ListaDeCompras:arrastar@expanded",
-        "ListaDeCompras:arrastar@medium",
-        "ListaDeCompras:comprados@expanded",
-        "ListaDeCompras:comprados@medium",
-        "ListaDeCompras:editar@expanded",
-        "ListaDeCompras:editar@medium",
-        "ListaDeCompras:limpo@expanded",
-        "ListaDeCompras:limpo@medium",
-        "ListaDeCompras:lista@expanded",
-        "ListaDeCompras:lista@medium"
-      ],
-      "ocorrencias": 18,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "ListaDeCompras",
-      "detalhe": "\"Mais\" entrou em expanded, medium (11 estado(s): adicionar, arrastar, carregando, comprados, editar, limpo…); não em compact, large",
-      "onde": [
-        "ListaDeCompras:adicionar@compact",
-        "ListaDeCompras:adicionar@large",
-        "ListaDeCompras:arrastar@compact",
-        "ListaDeCompras:arrastar@large",
-        "ListaDeCompras:carregando@compact",
-        "ListaDeCompras:carregando@large",
-        "ListaDeCompras:comprados@compact",
-        "ListaDeCompras:comprados@large",
-        "ListaDeCompras:editar@compact",
-        "ListaDeCompras:editar@large",
-        "ListaDeCompras:limpo@compact",
-        "ListaDeCompras:limpo@large"
-      ],
-      "ocorrencias": 22,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "ListaDeCompras",
-      "detalhe": "\"Tarefas\" entrou em large (9 estado(s): adicionar, arrastar, comprados, editar, limpo, lista…); não em expanded, medium",
-      "onde": [
-        "ListaDeCompras:adicionar@expanded",
-        "ListaDeCompras:adicionar@medium",
-        "ListaDeCompras:arrastar@expanded",
-        "ListaDeCompras:arrastar@medium",
-        "ListaDeCompras:comprados@expanded",
-        "ListaDeCompras:comprados@medium",
-        "ListaDeCompras:editar@expanded",
-        "ListaDeCompras:editar@medium",
-        "ListaDeCompras:limpo@expanded",
-        "ListaDeCompras:limpo@medium",
-        "ListaDeCompras:lista@expanded",
-        "ListaDeCompras:lista@medium"
-      ],
-      "ocorrencias": 18,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "ListaDeCompras",
-      "detalhe": "\"Família\" saiu de expanded, medium (11 estado(s): adicionar, arrastar, carregando, comprados, editar, limpo…); continua em large",
-      "onde": [
-        "ListaDeCompras:adicionar@large",
-        "ListaDeCompras:arrastar@large",
-        "ListaDeCompras:carregando@large",
-        "ListaDeCompras:comprados@large",
-        "ListaDeCompras:editar@large",
-        "ListaDeCompras:limpo@large",
-        "ListaDeCompras:lista@large",
-        "ListaDeCompras:mover@large",
-        "ListaDeCompras:removido@large",
-        "ListaDeCompras:semConexao@large",
-        "ListaDeCompras:vazia@large"
-      ],
-      "ocorrencias": 11,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "MetaNutricional",
-      "detalhe": "\"Calendário\" entrou em large (4 estado(s): antiga, remover, sugerida, ver); não em compact, expanded, medium",
-      "onde": [
-        "MetaNutricional:antiga@compact",
-        "MetaNutricional:antiga@expanded",
-        "MetaNutricional:antiga@medium",
-        "MetaNutricional:remover@compact",
-        "MetaNutricional:remover@expanded",
-        "MetaNutricional:remover@medium",
-        "MetaNutricional:sugerida@compact",
-        "MetaNutricional:sugerida@expanded",
-        "MetaNutricional:sugerida@medium",
-        "MetaNutricional:ver@compact",
-        "MetaNutricional:ver@expanded",
-        "MetaNutricional:ver@medium"
-      ],
-      "ocorrencias": 12,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "MetaNutricional",
-      "detalhe": "\"Mais\" entrou em compact, expanded, medium (11 estado(s): antiga, dependente, diaADia, gramas, historico, outroAdulto…); não em large",
-      "onde": [
-        "MetaNutricional:antiga@large",
-        "MetaNutricional:dependente@large",
-        "MetaNutricional:diaADia@large",
-        "MetaNutricional:gramas@large",
-        "MetaNutricional:historico@large",
-        "MetaNutricional:outroAdulto@large",
-        "MetaNutricional:percentual@large",
-        "MetaNutricional:remover@large",
-        "MetaNutricional:sem@large",
-        "MetaNutricional:sugerida@large",
-        "MetaNutricional:ver@large"
-      ],
-      "ocorrencias": 11,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "MetaNutricional",
-      "detalhe": "\"Tarefas\" entrou em large (4 estado(s): antiga, remover, sugerida, ver); não em compact, expanded, medium",
-      "onde": [
-        "MetaNutricional:antiga@compact",
-        "MetaNutricional:antiga@expanded",
-        "MetaNutricional:antiga@medium",
-        "MetaNutricional:remover@compact",
-        "MetaNutricional:remover@expanded",
-        "MetaNutricional:remover@medium",
-        "MetaNutricional:sugerida@compact",
-        "MetaNutricional:sugerida@expanded",
-        "MetaNutricional:sugerida@medium",
-        "MetaNutricional:ver@compact",
-        "MetaNutricional:ver@expanded",
-        "MetaNutricional:ver@medium"
-      ],
-      "ocorrencias": 12,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "MetaNutricional",
-      "detalhe": "\"Família\" saiu de compact, expanded, medium (11 estado(s): antiga, dependente, diaADia, gramas, historico, outroAdulto…); continua em large",
-      "onde": [
-        "MetaNutricional:antiga@large",
-        "MetaNutricional:dependente@large",
-        "MetaNutricional:diaADia@large",
-        "MetaNutricional:gramas@large",
-        "MetaNutricional:historico@large",
-        "MetaNutricional:outroAdulto@large",
-        "MetaNutricional:percentual@large",
-        "MetaNutricional:remover@large",
-        "MetaNutricional:sem@large",
-        "MetaNutricional:sugerida@large",
-        "MetaNutricional:ver@large"
-      ],
-      "ocorrencias": 11,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Receitas",
-      "detalhe": "\"Calendário\" entrou em large (11 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em compact, expanded, medium",
-      "onde": [
-        "Receitas:acoes@compact",
-        "Receitas:acoes@expanded",
-        "Receitas:acoes@medium",
-        "Receitas:catalogoBase@compact",
-        "Receitas:catalogoBase@expanded",
-        "Receitas:catalogoBase@medium",
-        "Receitas:criar@compact",
-        "Receitas:criar@expanded",
-        "Receitas:criar@medium",
-        "Receitas:detalhe@compact",
-        "Receitas:detalhe@expanded",
-        "Receitas:detalhe@medium"
-      ],
-      "ocorrencias": 33,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Receitas",
-      "detalhe": "\"Mais\" entrou em compact, expanded, medium (17 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em large",
-      "onde": [
-        "Receitas:acoes@large",
-        "Receitas:catalogoBase@large",
-        "Receitas:criar@large",
-        "Receitas:detalhe@large",
-        "Receitas:detalheBase@large",
-        "Receitas:detalheFlexivel@large",
-        "Receitas:digitarCodigoIngrediente@large",
-        "Receitas:editar@large",
-        "Receitas:escolherIngrediente@large",
-        "Receitas:excluida@large",
-        "Receitas:excluir@large",
-        "Receitas:ingrediente@large"
-      ],
-      "ocorrencias": 17,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Receitas",
-      "detalhe": "\"Tarefas\" entrou em large (11 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em compact, expanded, medium",
-      "onde": [
-        "Receitas:acoes@compact",
-        "Receitas:acoes@expanded",
-        "Receitas:acoes@medium",
-        "Receitas:catalogoBase@compact",
-        "Receitas:catalogoBase@expanded",
-        "Receitas:catalogoBase@medium",
-        "Receitas:criar@compact",
-        "Receitas:criar@expanded",
-        "Receitas:criar@medium",
-        "Receitas:detalhe@compact",
-        "Receitas:detalhe@expanded",
-        "Receitas:detalhe@medium"
-      ],
-      "ocorrencias": 33,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Receitas",
-      "detalhe": "\"Família\" saiu de compact, expanded, medium (17 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); continua em large",
-      "onde": [
-        "Receitas:acoes@large",
-        "Receitas:catalogoBase@large",
-        "Receitas:criar@large",
-        "Receitas:detalhe@large",
-        "Receitas:detalheBase@large",
-        "Receitas:detalheFlexivel@large",
-        "Receitas:digitarCodigoIngrediente@large",
-        "Receitas:editar@large",
-        "Receitas:escolherIngrediente@large",
-        "Receitas:excluida@large",
-        "Receitas:excluir@large",
-        "Receitas:ingrediente@large"
-      ],
-      "ocorrencias": 17,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Restricoes",
-      "detalhe": "\"Calendário\" entrou em large (1 estado(s): alergias); não em expanded, medium",
-      "onde": [
-        "Restricoes:alergias@expanded",
-        "Restricoes:alergias@medium"
+        "Cardapio:gerando@medium",
+        "Cardapio:gerandoMovimentoReduzido@medium"
       ],
       "ocorrencias": 2,
       "bloqueia": true
     },
     {
       "checagem": "texto",
-      "tela": "Restricoes",
-      "detalhe": "\"Mais\" entrou em expanded, medium (5 estado(s): alergias, dependente, dieta, salvo, ver); não em compact, large",
+      "tela": "Cardapio",
+      "detalhe": "\"Convencendo o brócolis a participar…\" entrou em compact, large (2 estado(s): gerando, montarCompletando); não em expanded",
       "onde": [
-        "Restricoes:alergias@compact",
-        "Restricoes:alergias@large",
-        "Restricoes:dependente@compact",
-        "Restricoes:dependente@large",
-        "Restricoes:dieta@compact",
-        "Restricoes:dieta@large",
-        "Restricoes:salvo@compact",
-        "Restricoes:salvo@large",
-        "Restricoes:ver@compact",
-        "Restricoes:ver@large"
-      ],
-      "ocorrencias": 10,
-      "bloqueia": true
-    },
-    {
-      "checagem": "texto",
-      "tela": "Restricoes",
-      "detalhe": "\"Tarefas\" entrou em large (1 estado(s): alergias); não em expanded, medium",
-      "onde": [
-        "Restricoes:alergias@expanded",
-        "Restricoes:alergias@medium"
+        "Cardapio:gerando@expanded",
+        "Cardapio:montarCompletando@expanded"
       ],
       "ocorrencias": 2,
       "bloqueia": true
     },
     {
       "checagem": "texto",
-      "tela": "Restricoes",
-      "detalhe": "\"Família\" saiu de expanded, medium (5 estado(s): alergias, dependente, dieta, salvo, ver); continua em large",
-      "onde": [
-        "Restricoes:alergias@large",
-        "Restricoes:dependente@large",
-        "Restricoes:dieta@large",
-        "Restricoes:salvo@large",
-        "Restricoes:ver@large"
-      ],
-      "ocorrencias": 5,
-      "bloqueia": true
-    },
-    {
-      "checagem": "cenario",
       "tela": "Cardapio",
-      "detalhe": "\"Ver agora\" é citado em RF-ALI-CARDAPIO-018:C03, estava em Cardapio e saiu de todos os protótipos do módulo",
+      "detalhe": "\"Convencendo o brócolis a participar…\" saiu de expanded, large (3 estado(s): gerando, gerandoMovimentoReduzido, montarCompletando); continua em compact, medium",
       "onde": [
-        "Cardapio:"
+        "Cardapio:gerando@compact",
+        "Cardapio:gerando@medium",
+        "Cardapio:gerandoMovimentoReduzido@compact",
+        "Cardapio:gerandoMovimentoReduzido@medium",
+        "Cardapio:montarCompletando@compact",
+        "Cardapio:montarCompletando@medium"
       ],
-      "ocorrencias": 1,
-      "bloqueia": true
-    },
-    {
-      "checagem": "cenario",
-      "tela": "Cardapio",
-      "detalhe": "\"Ver agora\" é citado em RF-ALI-CARDAPIO-018:C03, estava em Cardapio e saiu de todos os protótipos do módulo",
-      "onde": [
-        "Cardapio:"
-      ],
-      "ocorrencias": 1,
+      "ocorrencias": 6,
       "bloqueia": true
     },
     {
       "checagem": "tamanho",
       "tela": "AdicionarAlimento",
-      "detalhe": "mudou só em expanded, large, medium (25 estado(s): resultados, busca, favoritos, escolhidos, avisoVarios, descartar…); compact iguais à base",
+      "detalhe": "mudou só em expanded, large, medium (24 estado(s): busca, resultados, favoritos, escolhidos, avisoVarios, descartar…); compact iguais à base",
       "onde": [
         "AdicionarAlimento:aviso@compact",
         "AdicionarAlimento:avisoVarios@compact",
@@ -2186,13 +1582,13 @@
         "AdicionarAlimento:codigoInvalido@compact",
         "AdicionarAlimento:descartar@compact"
       ],
-      "ocorrencias": 25,
+      "ocorrencias": 24,
       "bloqueia": false
     },
     {
       "checagem": "tamanho",
       "tela": "Alimentos",
-      "detalhe": "mudou só em expanded, large, medium (21 estado(s): detalheBase, detalheMarca, detalheFamilia, detalheSemAlergenos, detalheDependente, acoes…); compact iguais à base",
+      "detalhe": "mudou só em expanded, large, medium (20 estado(s): detalheBase, detalheFamilia, detalheSemAlergenos, detalheDependente, acoes, criar…); compact iguais à base",
       "onde": [
         "Alimentos:acoes@compact",
         "Alimentos:alergenos@compact",
@@ -2205,9 +1601,9 @@
         "Alimentos:detalheBase@compact",
         "Alimentos:detalheDependente@compact",
         "Alimentos:detalheFamilia@compact",
-        "Alimentos:detalheMarca@compact"
+        "Alimentos:detalheSemAlergenos@compact"
       ],
-      "ocorrencias": 21,
+      "ocorrencias": 20,
       "bloqueia": false
     },
     {
@@ -2319,31 +1715,688 @@
       ],
       "ocorrencias": 5,
       "bloqueia": false
-    },
-    {
-      "checagem": "regra",
-      "tela": "AdicionarAlimento",
-      "detalhe": "em compact o ActionDock tem o botão alinhado ao fim; adaptatividade.md 3.6 pede botão de largura total",
-      "onde": [
-        "AdicionarAlimento:aviso@compact",
-        "AdicionarAlimento:cardapioDetalhe@compact",
-        "AdicionarAlimento:detalhe@compact",
-        "AdicionarAlimento:detalheMarca@compact",
-        "AdicionarAlimento:liquido@compact",
-        "AdicionarAlimento:receita@compact",
-        "AdicionarAlimento:receitaFlexivel@compact"
-      ],
-      "ocorrencias": 7,
-      "bloqueia": true
     }
   ],
-  "aceitos": [],
+  "aceitos": [
+    {
+      "checagem": "texto",
+      "tela": "AdicionarAlimento",
+      "detalhe": "\"Calendário\" entrou em large (20 estado(s): aviso, avisoVarios, busca, cadastrar, cardapioAviso, cardapioBusca…); não em compact, expanded, medium",
+      "onde": [
+        "AdicionarAlimento:aviso@compact",
+        "AdicionarAlimento:aviso@expanded",
+        "AdicionarAlimento:aviso@medium",
+        "AdicionarAlimento:avisoVarios@compact",
+        "AdicionarAlimento:avisoVarios@expanded",
+        "AdicionarAlimento:avisoVarios@medium",
+        "AdicionarAlimento:busca@compact",
+        "AdicionarAlimento:busca@expanded",
+        "AdicionarAlimento:busca@medium",
+        "AdicionarAlimento:cadastrar@compact",
+        "AdicionarAlimento:cadastrar@expanded",
+        "AdicionarAlimento:cadastrar@medium"
+      ],
+      "ocorrencias": 60,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AdicionarAlimento",
+      "detalhe": "\"Mais\" entrou em expanded, medium (25 estado(s): aviso, avisoVarios, busca, cadastrar, caloriasRapidas, cardapioAviso…); não em compact, large",
+      "onde": [
+        "AdicionarAlimento:aviso@compact",
+        "AdicionarAlimento:aviso@large",
+        "AdicionarAlimento:avisoVarios@compact",
+        "AdicionarAlimento:avisoVarios@large",
+        "AdicionarAlimento:busca@compact",
+        "AdicionarAlimento:busca@large",
+        "AdicionarAlimento:cadastrar@compact",
+        "AdicionarAlimento:cadastrar@large",
+        "AdicionarAlimento:caloriasRapidas@compact",
+        "AdicionarAlimento:caloriasRapidas@large",
+        "AdicionarAlimento:cardapioAviso@compact",
+        "AdicionarAlimento:cardapioAviso@large"
+      ],
+      "ocorrencias": 50,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AdicionarAlimento",
+      "detalhe": "\"Tarefas\" entrou em large (20 estado(s): aviso, avisoVarios, busca, cadastrar, cardapioAviso, cardapioBusca…); não em compact, expanded, medium",
+      "onde": [
+        "AdicionarAlimento:aviso@compact",
+        "AdicionarAlimento:aviso@expanded",
+        "AdicionarAlimento:aviso@medium",
+        "AdicionarAlimento:avisoVarios@compact",
+        "AdicionarAlimento:avisoVarios@expanded",
+        "AdicionarAlimento:avisoVarios@medium",
+        "AdicionarAlimento:busca@compact",
+        "AdicionarAlimento:busca@expanded",
+        "AdicionarAlimento:busca@medium",
+        "AdicionarAlimento:cadastrar@compact",
+        "AdicionarAlimento:cadastrar@expanded",
+        "AdicionarAlimento:cadastrar@medium"
+      ],
+      "ocorrencias": 60,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "AdicionarAlimento",
+      "detalhe": "\"Família\" saiu de expanded, medium (25 estado(s): aviso, avisoVarios, busca, cadastrar, caloriasRapidas, cardapioAviso…); continua em large",
+      "onde": [
+        "AdicionarAlimento:aviso@large",
+        "AdicionarAlimento:avisoVarios@large",
+        "AdicionarAlimento:busca@large",
+        "AdicionarAlimento:cadastrar@large",
+        "AdicionarAlimento:caloriasRapidas@large",
+        "AdicionarAlimento:cardapioAviso@large",
+        "AdicionarAlimento:cardapioBusca@large",
+        "AdicionarAlimento:cardapioDetalhe@large",
+        "AdicionarAlimento:cardapioEscolhidos@large",
+        "AdicionarAlimento:cardapioResultados@large",
+        "AdicionarAlimento:codigoInvalido@large",
+        "AdicionarAlimento:descartar@large"
+      ],
+      "ocorrencias": 25,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Alimentos",
+      "detalhe": "\"Calendário\" entrou em large (16 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em compact, expanded, medium",
+      "onde": [
+        "Alimentos:acoes@compact",
+        "Alimentos:acoes@expanded",
+        "Alimentos:acoes@medium",
+        "Alimentos:adicionado@compact",
+        "Alimentos:adicionado@expanded",
+        "Alimentos:adicionado@medium",
+        "Alimentos:alergenos@compact",
+        "Alimentos:alergenos@expanded",
+        "Alimentos:alergenos@medium",
+        "Alimentos:criar@compact",
+        "Alimentos:criar@expanded",
+        "Alimentos:criar@medium"
+      ],
+      "ocorrencias": 48,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Alimentos",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (24 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em large",
+      "onde": [
+        "Alimentos:acoes@large",
+        "Alimentos:adicionado@large",
+        "Alimentos:alergenos@large",
+        "Alimentos:criar@large",
+        "Alimentos:criarComposto@large",
+        "Alimentos:criarCompostoErro@large",
+        "Alimentos:criarCompostoPorcoes@large",
+        "Alimentos:criarErro@large",
+        "Alimentos:criarPorcao@large",
+        "Alimentos:detalheBase@large",
+        "Alimentos:detalheDependente@large",
+        "Alimentos:detalheFamilia@large"
+      ],
+      "ocorrencias": 24,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Alimentos",
+      "detalhe": "\"Tarefas\" entrou em large (16 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); não em compact, expanded, medium",
+      "onde": [
+        "Alimentos:acoes@compact",
+        "Alimentos:acoes@expanded",
+        "Alimentos:acoes@medium",
+        "Alimentos:adicionado@compact",
+        "Alimentos:adicionado@expanded",
+        "Alimentos:adicionado@medium",
+        "Alimentos:alergenos@compact",
+        "Alimentos:alergenos@expanded",
+        "Alimentos:alergenos@medium",
+        "Alimentos:criar@compact",
+        "Alimentos:criar@expanded",
+        "Alimentos:criar@medium"
+      ],
+      "ocorrencias": 48,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Alimentos",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (24 estado(s): acoes, adicionado, alergenos, criar, criarComposto, criarCompostoErro…); continua em large",
+      "onde": [
+        "Alimentos:acoes@large",
+        "Alimentos:adicionado@large",
+        "Alimentos:alergenos@large",
+        "Alimentos:criar@large",
+        "Alimentos:criarComposto@large",
+        "Alimentos:criarCompostoErro@large",
+        "Alimentos:criarCompostoPorcoes@large",
+        "Alimentos:criarErro@large",
+        "Alimentos:criarPorcao@large",
+        "Alimentos:detalheBase@large",
+        "Alimentos:detalheDependente@large",
+        "Alimentos:detalheFamilia@large"
+      ],
+      "ocorrencias": 24,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Cardapio",
+      "detalhe": "\"Calendário\" entrou em large (46 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em compact, expanded, medium",
+      "onde": [
+        "Cardapio:aprovado@compact",
+        "Cardapio:aprovado@expanded",
+        "Cardapio:aprovado@medium",
+        "Cardapio:aprovar@compact",
+        "Cardapio:aprovar@expanded",
+        "Cardapio:aprovar@medium",
+        "Cardapio:avisos@compact",
+        "Cardapio:avisos@expanded",
+        "Cardapio:avisos@medium",
+        "Cardapio:descartado@compact",
+        "Cardapio:descartado@expanded",
+        "Cardapio:descartado@medium"
+      ],
+      "ocorrencias": 138,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Cardapio",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (48 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em large",
+      "onde": [
+        "Cardapio:aprovado@large",
+        "Cardapio:aprovar@large",
+        "Cardapio:avisos@large",
+        "Cardapio:descartado@large",
+        "Cardapio:descartar@large",
+        "Cardapio:diaLimpo@large",
+        "Cardapio:doisAvisos@large",
+        "Cardapio:duplicarRefeicao@large",
+        "Cardapio:duplicarSemana@large",
+        "Cardapio:gerando@large",
+        "Cardapio:gerandoDemorado@large",
+        "Cardapio:gerandoMovimentoReduzido@large"
+      ],
+      "ocorrencias": 48,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Cardapio",
+      "detalhe": "\"Tarefas\" entrou em large (46 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); não em compact, expanded, medium",
+      "onde": [
+        "Cardapio:aprovado@compact",
+        "Cardapio:aprovado@expanded",
+        "Cardapio:aprovado@medium",
+        "Cardapio:aprovar@compact",
+        "Cardapio:aprovar@expanded",
+        "Cardapio:aprovar@medium",
+        "Cardapio:avisos@compact",
+        "Cardapio:avisos@expanded",
+        "Cardapio:avisos@medium",
+        "Cardapio:descartado@compact",
+        "Cardapio:descartado@expanded",
+        "Cardapio:descartado@medium"
+      ],
+      "ocorrencias": 138,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Cardapio",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (48 estado(s): aprovado, aprovar, avisos, descartado, descartar, diaLimpo…); continua em large",
+      "onde": [
+        "Cardapio:aprovado@large",
+        "Cardapio:aprovar@large",
+        "Cardapio:avisos@large",
+        "Cardapio:descartado@large",
+        "Cardapio:descartar@large",
+        "Cardapio:diaLimpo@large",
+        "Cardapio:doisAvisos@large",
+        "Cardapio:duplicarRefeicao@large",
+        "Cardapio:duplicarSemana@large",
+        "Cardapio:gerando@large",
+        "Cardapio:gerandoDemorado@large",
+        "Cardapio:gerandoMovimentoReduzido@large"
+      ],
+      "ocorrencias": 48,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Diario",
+      "detalhe": "\"Calendário\" entrou em large (27 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editarFlexivel…); não em compact, expanded, medium",
+      "onde": [
+        "Diario:acima@compact",
+        "Diario:acima@expanded",
+        "Diario:acima@medium",
+        "Diario:avisoPlanejado@compact",
+        "Diario:avisoPlanejado@expanded",
+        "Diario:avisoPlanejado@medium",
+        "Diario:comiPlanejado@compact",
+        "Diario:comiPlanejado@expanded",
+        "Diario:comiPlanejado@medium",
+        "Diario:copiado@compact",
+        "Diario:copiado@expanded",
+        "Diario:copiado@medium"
+      ],
+      "ocorrencias": 81,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Diario",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (31 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editar…); não em large",
+      "onde": [
+        "Diario:acima@large",
+        "Diario:avisoPlanejado@large",
+        "Diario:comiPlanejado@large",
+        "Diario:copiado@large",
+        "Diario:copiarRefeicao@large",
+        "Diario:editar@large",
+        "Diario:editarFlexivel@large",
+        "Diario:editarRapidas@large",
+        "Diario:editarRapidasAviso@large",
+        "Diario:futuro@large",
+        "Diario:hoje@large",
+        "Diario:ingredientes@large"
+      ],
+      "ocorrencias": 31,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Diario",
+      "detalhe": "\"Tarefas\" entrou em large (27 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editarFlexivel…); não em compact, expanded, medium",
+      "onde": [
+        "Diario:acima@compact",
+        "Diario:acima@expanded",
+        "Diario:acima@medium",
+        "Diario:avisoPlanejado@compact",
+        "Diario:avisoPlanejado@expanded",
+        "Diario:avisoPlanejado@medium",
+        "Diario:comiPlanejado@compact",
+        "Diario:comiPlanejado@expanded",
+        "Diario:comiPlanejado@medium",
+        "Diario:copiado@compact",
+        "Diario:copiado@expanded",
+        "Diario:copiado@medium"
+      ],
+      "ocorrencias": 81,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Diario",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (31 estado(s): acima, avisoPlanejado, comiPlanejado, copiado, copiarRefeicao, editar…); continua em large",
+      "onde": [
+        "Diario:acima@large",
+        "Diario:avisoPlanejado@large",
+        "Diario:comiPlanejado@large",
+        "Diario:copiado@large",
+        "Diario:copiarRefeicao@large",
+        "Diario:editar@large",
+        "Diario:editarFlexivel@large",
+        "Diario:editarRapidas@large",
+        "Diario:editarRapidasAviso@large",
+        "Diario:futuro@large",
+        "Diario:hoje@large",
+        "Diario:ingredientes@large"
+      ],
+      "ocorrencias": 31,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ListaDeCompras",
+      "detalhe": "\"Calendário\" entrou em large (9 estado(s): adicionar, arrastar, comprados, editar, limpo, lista…); não em expanded, medium",
+      "onde": [
+        "ListaDeCompras:adicionar@expanded",
+        "ListaDeCompras:adicionar@medium",
+        "ListaDeCompras:arrastar@expanded",
+        "ListaDeCompras:arrastar@medium",
+        "ListaDeCompras:comprados@expanded",
+        "ListaDeCompras:comprados@medium",
+        "ListaDeCompras:editar@expanded",
+        "ListaDeCompras:editar@medium",
+        "ListaDeCompras:limpo@expanded",
+        "ListaDeCompras:limpo@medium",
+        "ListaDeCompras:lista@expanded",
+        "ListaDeCompras:lista@medium"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ListaDeCompras",
+      "detalhe": "\"Mais\" entrou em expanded, medium (11 estado(s): adicionar, arrastar, carregando, comprados, editar, limpo…); não em compact, large",
+      "onde": [
+        "ListaDeCompras:adicionar@compact",
+        "ListaDeCompras:adicionar@large",
+        "ListaDeCompras:arrastar@compact",
+        "ListaDeCompras:arrastar@large",
+        "ListaDeCompras:carregando@compact",
+        "ListaDeCompras:carregando@large",
+        "ListaDeCompras:comprados@compact",
+        "ListaDeCompras:comprados@large",
+        "ListaDeCompras:editar@compact",
+        "ListaDeCompras:editar@large",
+        "ListaDeCompras:limpo@compact",
+        "ListaDeCompras:limpo@large"
+      ],
+      "ocorrencias": 22,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ListaDeCompras",
+      "detalhe": "\"Tarefas\" entrou em large (9 estado(s): adicionar, arrastar, comprados, editar, limpo, lista…); não em expanded, medium",
+      "onde": [
+        "ListaDeCompras:adicionar@expanded",
+        "ListaDeCompras:adicionar@medium",
+        "ListaDeCompras:arrastar@expanded",
+        "ListaDeCompras:arrastar@medium",
+        "ListaDeCompras:comprados@expanded",
+        "ListaDeCompras:comprados@medium",
+        "ListaDeCompras:editar@expanded",
+        "ListaDeCompras:editar@medium",
+        "ListaDeCompras:limpo@expanded",
+        "ListaDeCompras:limpo@medium",
+        "ListaDeCompras:lista@expanded",
+        "ListaDeCompras:lista@medium"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "ListaDeCompras",
+      "detalhe": "\"Família\" saiu de expanded, medium (11 estado(s): adicionar, arrastar, carregando, comprados, editar, limpo…); continua em large",
+      "onde": [
+        "ListaDeCompras:adicionar@large",
+        "ListaDeCompras:arrastar@large",
+        "ListaDeCompras:carregando@large",
+        "ListaDeCompras:comprados@large",
+        "ListaDeCompras:editar@large",
+        "ListaDeCompras:limpo@large",
+        "ListaDeCompras:lista@large",
+        "ListaDeCompras:mover@large",
+        "ListaDeCompras:removido@large",
+        "ListaDeCompras:semConexao@large",
+        "ListaDeCompras:vazia@large"
+      ],
+      "ocorrencias": 11,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MetaNutricional",
+      "detalhe": "\"Calendário\" entrou em large (4 estado(s): antiga, remover, sugerida, ver); não em compact, expanded, medium",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@medium",
+        "MetaNutricional:sugerida@compact",
+        "MetaNutricional:sugerida@expanded",
+        "MetaNutricional:sugerida@medium",
+        "MetaNutricional:ver@compact",
+        "MetaNutricional:ver@expanded",
+        "MetaNutricional:ver@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MetaNutricional",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (11 estado(s): antiga, dependente, diaADia, gramas, historico, outroAdulto…); não em large",
+      "onde": [
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:dependente@large",
+        "MetaNutricional:diaADia@large",
+        "MetaNutricional:gramas@large",
+        "MetaNutricional:historico@large",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:percentual@large",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:sem@large",
+        "MetaNutricional:sugerida@large",
+        "MetaNutricional:ver@large"
+      ],
+      "ocorrencias": 11,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MetaNutricional",
+      "detalhe": "\"Tarefas\" entrou em large (4 estado(s): antiga, remover, sugerida, ver); não em compact, expanded, medium",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@medium",
+        "MetaNutricional:sugerida@compact",
+        "MetaNutricional:sugerida@expanded",
+        "MetaNutricional:sugerida@medium",
+        "MetaNutricional:ver@compact",
+        "MetaNutricional:ver@expanded",
+        "MetaNutricional:ver@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "MetaNutricional",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (11 estado(s): antiga, dependente, diaADia, gramas, historico, outroAdulto…); continua em large",
+      "onde": [
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:dependente@large",
+        "MetaNutricional:diaADia@large",
+        "MetaNutricional:gramas@large",
+        "MetaNutricional:historico@large",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:percentual@large",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:sem@large",
+        "MetaNutricional:sugerida@large",
+        "MetaNutricional:ver@large"
+      ],
+      "ocorrencias": 11,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Receitas",
+      "detalhe": "\"Calendário\" entrou em large (11 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em compact, expanded, medium",
+      "onde": [
+        "Receitas:acoes@compact",
+        "Receitas:acoes@expanded",
+        "Receitas:acoes@medium",
+        "Receitas:catalogoBase@compact",
+        "Receitas:catalogoBase@expanded",
+        "Receitas:catalogoBase@medium",
+        "Receitas:criar@compact",
+        "Receitas:criar@expanded",
+        "Receitas:criar@medium",
+        "Receitas:detalhe@compact",
+        "Receitas:detalhe@expanded",
+        "Receitas:detalhe@medium"
+      ],
+      "ocorrencias": 33,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Receitas",
+      "detalhe": "\"Mais\" entrou em compact, expanded, medium (17 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em large",
+      "onde": [
+        "Receitas:acoes@large",
+        "Receitas:catalogoBase@large",
+        "Receitas:criar@large",
+        "Receitas:detalhe@large",
+        "Receitas:detalheBase@large",
+        "Receitas:detalheFlexivel@large",
+        "Receitas:digitarCodigoIngrediente@large",
+        "Receitas:editar@large",
+        "Receitas:escolherIngrediente@large",
+        "Receitas:excluida@large",
+        "Receitas:excluir@large",
+        "Receitas:ingrediente@large"
+      ],
+      "ocorrencias": 17,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Receitas",
+      "detalhe": "\"Tarefas\" entrou em large (11 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); não em compact, expanded, medium",
+      "onde": [
+        "Receitas:acoes@compact",
+        "Receitas:acoes@expanded",
+        "Receitas:acoes@medium",
+        "Receitas:catalogoBase@compact",
+        "Receitas:catalogoBase@expanded",
+        "Receitas:catalogoBase@medium",
+        "Receitas:criar@compact",
+        "Receitas:criar@expanded",
+        "Receitas:criar@medium",
+        "Receitas:detalhe@compact",
+        "Receitas:detalhe@expanded",
+        "Receitas:detalhe@medium"
+      ],
+      "ocorrencias": 33,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Receitas",
+      "detalhe": "\"Família\" saiu de compact, expanded, medium (17 estado(s): acoes, catalogoBase, criar, detalhe, detalheBase, detalheFlexivel…); continua em large",
+      "onde": [
+        "Receitas:acoes@large",
+        "Receitas:catalogoBase@large",
+        "Receitas:criar@large",
+        "Receitas:detalhe@large",
+        "Receitas:detalheBase@large",
+        "Receitas:detalheFlexivel@large",
+        "Receitas:digitarCodigoIngrediente@large",
+        "Receitas:editar@large",
+        "Receitas:escolherIngrediente@large",
+        "Receitas:excluida@large",
+        "Receitas:excluir@large",
+        "Receitas:ingrediente@large"
+      ],
+      "ocorrencias": 17,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Restricoes",
+      "detalhe": "\"Calendário\" entrou em large (1 estado(s): alergias); não em expanded, medium",
+      "onde": [
+        "Restricoes:alergias@expanded",
+        "Restricoes:alergias@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Restricoes",
+      "detalhe": "\"Mais\" entrou em expanded, medium (5 estado(s): alergias, dependente, dieta, salvo, ver); não em compact, large",
+      "onde": [
+        "Restricoes:alergias@compact",
+        "Restricoes:alergias@large",
+        "Restricoes:dependente@compact",
+        "Restricoes:dependente@large",
+        "Restricoes:dieta@compact",
+        "Restricoes:dieta@large",
+        "Restricoes:salvo@compact",
+        "Restricoes:salvo@large",
+        "Restricoes:ver@compact",
+        "Restricoes:ver@large"
+      ],
+      "ocorrencias": 10,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Restricoes",
+      "detalhe": "\"Tarefas\" entrou em large (1 estado(s): alergias); não em expanded, medium",
+      "onde": [
+        "Restricoes:alergias@expanded",
+        "Restricoes:alergias@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    },
+    {
+      "checagem": "texto",
+      "tela": "Restricoes",
+      "detalhe": "\"Família\" saiu de expanded, medium (5 estado(s): alergias, dependente, dieta, salvo, ver); continua em large",
+      "onde": [
+        "Restricoes:alergias@large",
+        "Restricoes:dependente@large",
+        "Restricoes:dieta@large",
+        "Restricoes:salvo@large",
+        "Restricoes:ver@large"
+      ],
+      "ocorrencias": 5,
+      "bloqueia": true,
+      "decisao": "DEC-2722"
+    }
+  ],
   "resumo": {
     "telas": 8,
     "celulas": 692,
     "telas_mudadas": 8,
-    "bloqueios": 35,
+    "bloqueios": 4,
     "conferir": 13,
-    "aceitos": 0
+    "aceitos": 32
   }
 }
