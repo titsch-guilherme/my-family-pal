@@ -175,7 +175,6 @@ export interface SheetProps {
 
 export function Sheet({ open, title, onClose, children, actions, side, closeLabel = 'Fechar', dismissible = true, unsaved, illustration }: SheetProps) {
   const titleId = useId();
-  const texts = useContext(SheetTextsContext);
   const [asking, setAsking] = useState(false);
   const { handlers, hasChanged } = useChanges(open);
   /** True when the sheet closes; false when it stays (an action is being sent, or the person has to answer first). */
@@ -220,27 +219,13 @@ export function Sheet({ open, title, onClose, children, actions, side, closeLabe
         <div className="mfp-sheet__content">{children}</div>
         {actions ? <div className="mfp-sheet__actions">{actions}</div> : null}
       </section>
-      <Dialog
+      <DiscardDialog
         open={asking}
-        title={texts.discardTitle}
-        onClose={() => setAsking(false)}
-        actions={
-          <>
-            <button type="button" className="mfp-button mfp-button--text" data-autofocus onClick={() => setAsking(false)}>
-              {texts.keepEditing}
-            </button>
-            <button
-              type="button"
-              className="mfp-button mfp-button--danger"
-              onClick={() => {
-                setAsking(false);
-                onClose();
-              }}
-            >
-              {texts.discard}
-            </button>
-          </>
-        }
+        onKeep={() => setAsking(false)}
+        onDiscard={() => {
+          setAsking(false);
+          onClose();
+        }}
       />
     </>,
   );
@@ -256,6 +241,8 @@ export interface DialogProps {
   /** Confirmation: `role="alertdialog"`. */
   readonly alert?: boolean;
   readonly dismissible?: boolean;
+  /** False when a tap outside must not count as an answer; Esc still closes. */
+  readonly closesOutside?: boolean;
   /** Reinforced (destructive) confirmation: alert icon in the danger color above the title. */
   readonly danger?: boolean;
   /** What changes, one item per line (`mfp-dialog__consequences`), after the body. */
@@ -289,14 +276,14 @@ const useStickyActions = (open: boolean, dialog: { readonly current: HTMLElement
   return actions;
 };
 
-export function Dialog({ open, title, body, onClose, actions, alert = true, dismissible = true, danger, consequences, className, children }: DialogProps) {
+export function Dialog({ open, title, body, onClose, actions, alert = true, dismissible = true, closesOutside = true, danger, consequences, className, children }: DialogProps) {
   const titleId = useId();
   const bodyId = useId();
   const ref = useModal(open, onClose, dismissible);
   const actionsRef = useStickyActions(open, ref);
   if (!open) return null;
   return portal(
-    <div className="mfp-scrim" style={{ zIndex: 30, display: 'grid', placeItems: 'center' }} onClick={(e) => e.target === e.currentTarget && dismissible && onClose()}>
+    <div className="mfp-scrim" style={{ zIndex: 30, display: 'grid', placeItems: 'center' }} onClick={(e) => e.target === e.currentTarget && dismissible && closesOutside && onClose()}>
       <section
         ref={ref}
         className={className ? `mfp-dialog ${className}` : 'mfp-dialog'}
@@ -333,6 +320,28 @@ export function Dialog({ open, title, body, onClose, actions, alert = true, dism
         </div>
       </section>
     </div>,
+  );
+}
+
+/** The question asked before leaving what was changed and not saved (RN-APP-TELA-006); its texts come from `SheetTextsProvider`. */
+export function DiscardDialog({ open, onKeep, onDiscard }: { readonly open: boolean; readonly onKeep: () => void; readonly onDiscard: () => void }) {
+  const texts = useContext(SheetTextsContext);
+  return (
+    <Dialog
+      open={open}
+      title={texts.discardTitle}
+      onClose={onKeep}
+      actions={
+        <>
+          <button type="button" className="mfp-button mfp-button--text" data-autofocus onClick={onKeep}>
+            {texts.keepEditing}
+          </button>
+          <button type="button" className="mfp-button mfp-button--danger" onClick={onDiscard}>
+            {texts.discard}
+          </button>
+        </>
+      }
+    />
   );
 }
 

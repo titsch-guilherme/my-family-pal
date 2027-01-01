@@ -104,7 +104,6 @@ import com.myfamilypal.core.designsystem.components.MfpSetTableRow
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
-import com.myfamilypal.core.designsystem.components.avatarInitial
 import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalDestinationSections
@@ -217,7 +216,7 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
             o.members.forEach { m ->
                 val self = m.id == o.viewer.memberId
                 val label = if (self) stringResource(R.string.health_member_you) else m.name
-                MemberChip(label, avatarInitial(m.name), m.tone, selected = m.id == o.member.id, onClick = { vm.selectMember(m.id) })
+                MemberChip(label, m.name, m.tone, selected = m.id == o.member.id, onClick = { vm.selectMember(m.id) })
             }
         }
     }

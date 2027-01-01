@@ -113,7 +113,7 @@ export function GoalsPage() {
       if (g) setOverlay({ kind: 'delete', goal: g });
     }
     if (proto === 'avisoDependente') setOverlay({ kind: 'dependent' });
-    if (proto === 'arquivado') snackbar({ text: t.goals.archivedNotice, duration: 0 });
+    if (proto === 'arquivado' || proto === 'avisoComTreino') snackbar({ text: t.goals.archivedNotice, duration: 0 });
     if (proto === 'criado') {
       const g = active.find((x) => x.measureId === 'circumference-waist') ?? active[active.length - 1];
       if (g) snackbar({ text: t.goals.created(g.title), duration: 0 });
@@ -292,6 +292,7 @@ export function DeleteGoalDialog(props: {
     <Dialog
       open={!!goal}
       alert={false}
+      closesOutside={false}
       title={goal ? t.goals.deleteTitle(goal.title) : ''}
       body={goal ? (reinforced ? t.goals.deleteBody(goal.entryCount, lowerFirst(subjectName(goal))) : t.goals.deleteSimpleBody) : ''}
       onClose={props.onClose}
@@ -299,6 +300,9 @@ export function DeleteGoalDialog(props: {
         goal ? (
           reinforced ? (
             <>
+              <button type="button" className="mfp-button mfp-button--text" onClick={props.onClose}>
+                {t.common.cancel}
+              </button>
               <button type="button" className="mfp-button mfp-button--text" onClick={() => props.onArchive(goal)}>
                 {t.goals.archive}
               </button>

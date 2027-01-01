@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import kotlin.test.assertFalse
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -54,6 +57,13 @@ class LowRestTest {
         label("Menos 15 segundos").box(), label("Mais 15 segundos").box(), text(pause).box().topLeft, text("Pular descanso").box(), label("Trocar").box(),
     )
 
+    private fun SemanticsNodeInteraction.layout(): TextLayoutResult = mutableListOf<TextLayoutResult>().also { fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(it) }.first()
+
+    private fun unlabelled() {
+        text("DESCANSO").assertDoesNotExist()
+        label("Descanso 01:00").box()
+    }
+
     private fun check() {
         harness.open(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), pullover), pullover, 0) })
         compose.setContent {
@@ -63,6 +73,8 @@ class LowRestTest {
         }
         compose.waitForIdle()
         val start = buttons("Pausar")
+        // SAU-P-57: the word is whole or it is not there, and then the reader says it with the time.
+        assertFalse(text("DESCANSO").also { it.box() }.layout().isLineEllipsized(0))
         val plus = label("Mais 15 segundos").box().center
         tapAt(plus)
         text("Usar 1:15 sempre").box()
@@ -98,4 +110,13 @@ class LowRestTest {
     @Test
     @Config(sdk = [36], qualifiers = "pt-rBR-w844dp-h390dp-land-xhdpi", fontScale = 2f)
     fun `(RF-SAU-EXECUCAO-004) Celular deitado com letra em dobro, os botoes do descanso nao saem do lugar`() = check()
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w640dp-h360dp-land-xhdpi", fontScale = 2f)
+    fun `(RF-SAU-EXECUCAO-004) Celular pequeno deitado com letra em dobro, o rotulo que nao cabe some e o tempo fica`() {
+        harness.open(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), pullover), pullover, 0) })
+        compose.setContent { MfpTheme { MfpNavigationSuite(destinations = emptyList(), selected = null, onSelect = {}, showTabBar = false) { WorkoutSessionScreen(harness.vm) } } }
+        compose.waitForIdle()
+        unlabelled()
+    }
 }

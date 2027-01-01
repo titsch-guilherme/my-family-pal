@@ -3,13 +3,17 @@ package com.myfamilypal.feature.assistant
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantAction
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.ConversationSummary
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Feedback
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.SharedInvite
+import com.myfamilypal.feature.assistant.domain.UndoResult
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
@@ -64,6 +68,47 @@ class ScriptedGateway(var start: MfpResult<AssistantStart> = MfpResult.Success(P
     override suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution> {
         decided += pendingActionId to decision
         return resolution.await()
+    }
+
+    val undone = mutableListOf<String>()
+
+    /** What the next touch on "Desfazer" becomes, when the test says so. */
+    var undo = CompletableDeferred<MfpResult<UndoResult>>()
+
+    override suspend fun undo(actionId: String): MfpResult<UndoResult> {
+        undone += actionId
+        return undo.await()
+    }
+
+    val rated = mutableListOf<Pair<String, Feedback>>()
+
+    /** One answer for each rating, held until the test completes it; without one, it is taken. */
+    val ratings = ArrayDeque<CompletableDeferred<MfpResult<Unit>>>()
+
+    override suspend fun rate(conversationId: String, messageId: String, feedback: Feedback): MfpResult<Unit> {
+        rated += messageId to feedback
+        return ratings.removeFirstOrNull()?.await() ?: MfpResult.Success(Unit)
+    }
+
+    var listed: MfpResult<List<ConversationSummary>> = MfpResult.Success(emptyList())
+    var acted: MfpResult<List<AssistantAction>> = MfpResult.Success(emptyList())
+
+    /** `null` is "Apagar todas as conversas". */
+    val deleted = mutableListOf<String?>()
+    var deletion: MfpResult<Unit> = MfpResult.Success(Unit)
+
+    override suspend fun conversations() = listed
+
+    override suspend fun actions() = acted
+
+    override suspend fun deleteConversation(conversationId: String): MfpResult<Unit> {
+        deleted += conversationId
+        return deletion
+    }
+
+    override suspend fun deleteAllConversations(): MfpResult<Unit> {
+        deleted += null
+        return deletion
     }
 
     /** One answer for each time the link is read. */

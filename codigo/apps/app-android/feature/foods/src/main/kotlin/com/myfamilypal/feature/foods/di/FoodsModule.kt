@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.di
 
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
@@ -57,6 +58,10 @@ object FoodsModule {
     @Provides
     @Singleton
     fun providePickedFoods() = PickedFoods()
+
+    @Provides
+    @Singleton
+    fun provideAppNotices() = AppNotices()
 
     @Provides
     @Singleton

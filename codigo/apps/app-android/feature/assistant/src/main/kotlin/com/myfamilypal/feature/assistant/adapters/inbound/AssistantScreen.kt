@@ -68,6 +68,7 @@ import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
 import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Feedback
 import com.myfamilypal.feature.assistant.domain.MAX_MESSAGE_LENGTH
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.SharedInvite
@@ -75,7 +76,7 @@ import java.text.NumberFormat
 import kotlinx.coroutines.flow.collectLatest
 
 /** From medium up, bar, messages and field share one centred column. */
-private val COLUMN = 720.dp
+internal val COLUMN = 720.dp
 
 /** How much of the screen the panel of the workout takes at most: some of the conversation is always in view. */
 private const val PANEL_SHARE = 0.6f
@@ -103,6 +104,8 @@ data class AssistantActions(
     /** "Como fazer" of the panel of the workout. */
     val askInWorkout: (String) -> Unit = {},
     val workout: WorkoutActions = WorkoutActions(),
+    val undo: (actionId: String) -> Unit = {},
+    val rate: (messageId: String, Feedback) -> Unit = { _, _ -> },
 )
 
 @Composable
@@ -121,6 +124,7 @@ fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
             with(viewModel.coach) {
                 WorkoutActions(::enter, ::leave, ::step, ::log, ::skip, ::goTo, ::adjustRest, ::skipRest, ::finish, ::discard, ::undo, ::start, openFull = { navigator.navigate(MfpRoute.WorkoutSession(memberId = it)) }, now = ::now)
             },
+            viewModel::undo, viewModel::rate,
         )
     }
     val freeWorkout = stringResource(R.string.workouts_free_workout)
@@ -158,7 +162,7 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
         }
     }
     /** "Ajustar" was touched: the field asks what to change. */
-    var isAdjusting by rememberSaveable { mutableStateOf(false) }
+    var isAdjusting by rememberSaveable(state.conversation.conversationId) { mutableStateOf(false) }
     val adjust: () -> Unit = {
         isAdjusting = true
         field.requestFocus()
@@ -195,12 +199,15 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                 title = stringResource(R.string.assistant_title),
                 modifier = Modifier.padding(horizontal = side - margin),
                 large = true,
+                onBack = if (state.isResumed) ({ actions.open(MfpRoute.AssistantConversations) }) else null,
+                backLabel = stringResource(R.string.common_back),
                 actions = {
                     MfpIconButton(MfpGlyphs.Add, stringResource(R.string.assistant_new_conversation), onClick = {
                         actions.restart()
                         isAdjusting = false
                         if (state.isFieldEnabled) field.requestFocus()
                     })
+                    MfpIconButton(HISTORY, stringResource(R.string.assistant_history_title), { actions.open(MfpRoute.AssistantConversations) })
                 },
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -221,7 +228,9 @@ internal fun AssistantScreen(state: AssistantUiState, text: String, actions: Ass
                     banner = stateBanner(state),
                     onStartWorkout = actions.workout.start,
                     outcomes = state.coach.outcomes,
-                    onUndo = actions.workout.undo,
+                    onUndoSet = actions.workout.undo,
+                    onUndo = actions.undo.takeIf { state.online && !state.conversation.isBusy },
+                    onRate = actions.rate.takeIf { state.online },
                     onOpenWorkout = state.coach.workout?.let { { actions.workout.openFull(it.target?.memberId) } },
                 )
                 MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))

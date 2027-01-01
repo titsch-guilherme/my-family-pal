@@ -36,6 +36,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var sessionObservers: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.SessionObserver>
 
     /** What the feature modules keep above the main navigation (the workout in progress, RF-SAU-EXECUCAO-015). */
+    @Inject lateinit var notices: com.myfamilypal.core.navigation.AppNotices
     @Inject lateinit var aboveNavigation: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.AboveNavigation>
 
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
@@ -96,6 +97,7 @@ class MainActivity : ComponentActivity() {
                     memberPreferences = memberPreferences,
                     available = availableDestinations,
                     aboveNavigation = aboveNavigation,
+                    notices = notices,
                     // Voltar no Início fecha o app (RN-APP-NAV-011).
                     onExit = { finish() },
                 )

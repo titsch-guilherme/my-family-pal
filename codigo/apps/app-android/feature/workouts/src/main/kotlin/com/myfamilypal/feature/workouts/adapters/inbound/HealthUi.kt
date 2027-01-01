@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.components.MfpHealthGlyphs
+import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
@@ -311,17 +312,11 @@ internal fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier, style = MaterialTheme.typography.titleLarge)
 }
 
-/** Member chip of the selector (avatar of 22 dp inside a Chip). */
+/** Member chip of the selector: the avatar of [name] and the [label] ("Você" for the viewer). */
 @Composable
-internal fun MemberChip(name: String, initial: String, tone: Int, selected: Boolean, onClick: () -> Unit) {
+internal fun MemberChip(label: String, name: String, tone: Int, selected: Boolean, onClick: () -> Unit) {
     val c = MfpTheme.colors
     val shape = CircleShape
-    val (avatarBg, avatarFg) = when (tone) {
-        2 -> c.avatar2Bg to c.avatar2Fg
-        3 -> c.avatar3Bg to c.avatar3Fg
-        4 -> c.avatar4Bg to c.avatar4Fg
-        else -> c.avatar1Bg to c.avatar1Fg
-    }
     Row(
         Modifier
             .heightIn(min = 40.dp)
@@ -333,10 +328,8 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(22.dp).background(avatarBg, CircleShape), contentAlignment = Alignment.Center) {
-            Text(initial, color = avatarFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.Bold))
-        }
-        Text(name, color = if (selected) c.actionSecondaryFg else c.textPrimary, maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
+        MfpMiniAvatar(name, tone)
+        Text(label, color = if (selected) c.actionSecondaryFg else c.textPrimary, maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
     }
 }
 

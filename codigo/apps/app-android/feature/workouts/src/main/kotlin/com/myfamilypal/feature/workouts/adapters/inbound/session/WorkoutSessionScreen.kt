@@ -108,6 +108,7 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpHealthGlyphs
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpIcons
@@ -125,6 +126,7 @@ import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpLowWindow
 import com.myfamilypal.core.designsystem.components.mfpReaderFocus
+import com.myfamilypal.core.designsystem.components.mfpTypingOnSide
 import com.myfamilypal.core.designsystem.components.rememberMfpReaderFocus
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -1024,16 +1026,21 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
             MfpButton(stringResource(R.string.common_done), vm::close, Modifier.fillMaxWidth())
         }
-        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(if (e != null) R.string.session_add_after else R.string.workouts_add_exercise), vm::close, scrolls = !o.searching) {
+        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(if (e != null) R.string.session_add_after else R.string.workouts_add_exercise), vm::close, scrolls = !o.searching, searches = o.searching) {
             val catalog = ui.catalog
             val v = catalog?.vocabulary
             val all = catalog?.exercises.orEmpty()
             val inWorkout = SessionRules.notOffered(s.copy(current = at), o.swap)
             val current = e?.let { x -> all.firstOrNull { it.id == x.item.exerciseId } }
-            val body = if (o.swap) stringResource(R.string.session_swap_sheet_help) else e?.let { stringResource(R.string.session_add_after_help, it.item.name) }
+            val tight = o.searching && mfpTypingOnSide()
+            val body = if (tight) null else if (o.swap) stringResource(R.string.session_swap_sheet_help) else e?.let { stringResource(R.string.session_add_after_help, it.item.name) }
             if (body != null) Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))
             val list = if (o.searching) {
-                SearchField(o.query, vm::search, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
+                // The field keeps its place in the row, and with it the focus and the keyboard, when "Fechar" comes and goes.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (tight) MfpIconButton(MfpGlyphs.Close, stringResource(R.string.common_close), vm::close)
+                    Box(Modifier.weight(1f)) { SearchField(o.query, vm::search, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder)) }
+                }
                 // The same search as the library (ADR-0076).
                 remember(catalog, o.query, ui.lastUsed, inWorkout) { catalog?.let { ExerciseSearch.search(it.exercises, ExerciseQuery(o.query), ui.lastUsed.orEmpty(), it.locale) }.orEmpty().filterNot { it.id in inWorkout } }
             } else {

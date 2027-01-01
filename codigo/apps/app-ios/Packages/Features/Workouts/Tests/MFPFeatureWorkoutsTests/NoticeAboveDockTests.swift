@@ -60,6 +60,23 @@ import UIKit
           arguments: [CGSize(width: 390, height: 844), CGSize(width: 673, height: 841), CGSize(width: 1024, height: 768)])
     func everySize(_ size: CGSize) async throws { #expect(abs(try await summary(size) - 24) <= 1) }
 
+    @Test("[RF-SAU-EXECUCAO-017] C02 No treino já salvo, o aviso fica 24 pt acima do botão, com a letra de sempre e com a grande",
+          arguments: [(CGSize(width: 390, height: 844), UIContentSizeCategory.large), (CGSize(width: 390, height: 844), .accessibilityExtraLarge),
+                      (CGSize(width: 1024, height: 768), .large)])
+    func savedSummary(_ size: CGSize, _ text: UIContentSizeCategory) async throws {
+        let w = await World()
+        let session = try await w.start("w-pull1")
+        await w.gateway.addSaved(savedSession(of: session, workoutName: "Puxar 1", changes: SavedChanges(swaps: [.init(from: "Remada curvada", to: "Remada")], loadsDiffer: true)))
+        let model = SavedSummaryModel(sessionId: "s-saved", useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.load()
+        model.updateWorkout = true
+        await w.gateway.setOffline(true)
+        await model.take()
+        #expect(model.offered && model.notice == .failed)
+        let distance = try await gap(SavedSummaryView(model: model, onBack: {}), notice: T.workoutsError, button: T.summaryUpdateAction, size: size, text: text)
+        #expect(abs(distance - 24) <= 1)
+    }
+
     @Test("[RF-SAU-EXECUCAO-007] DIV-2736: com a letra grande o aviso continua acima dos botões fixos")
     func largeText() async throws {
         #expect(abs(try await summary(CGSize(width: 390, height: 844), text: .accessibilityExtraLarge) - 24) <= 1)

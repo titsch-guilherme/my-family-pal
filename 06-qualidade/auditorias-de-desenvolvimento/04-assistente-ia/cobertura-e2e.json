@@ -1057,7 +1057,8 @@
       "cenario": "C01",
       "titulo": "Minhas ações",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-LIMITES-013",
@@ -1079,7 +1080,8 @@
       "cenario": "C02",
       "titulo": "Resultado de cada ação",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-LIMITES-013",
@@ -1123,7 +1125,8 @@
       "cenario": "C05",
       "titulo": "Sem valores de saúde",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-LIMITES-013",
@@ -1145,7 +1148,8 @@
       "cenario": "C06",
       "titulo": "Nenhuma ação",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-LIMITES-013",
@@ -1337,7 +1341,8 @@
       "cenario": "C02",
       "titulo": "Desfazer um registro simples",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-005",
@@ -1427,7 +1432,8 @@
       "cenario": "C01",
       "titulo": "Lista de conversas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-009",
@@ -1471,7 +1477,8 @@
       "cenario": "C03",
       "titulo": "Retomar uma conversa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-009",
@@ -1493,7 +1500,8 @@
       "cenario": "C04",
       "titulo": "Nova conversa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-009",
@@ -1515,7 +1523,8 @@
       "cenario": "C05",
       "titulo": "Apagar uma conversa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-009",
@@ -1537,7 +1546,8 @@
       "cenario": "C06",
       "titulo": "Apagar todas as conversas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-009",
@@ -2075,7 +2085,8 @@
       "cenario": "C01",
       "titulo": "Avaliar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2096,7 +2107,8 @@
       "cenario": "C02",
       "titulo": "Não ajudou",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2138,7 +2150,8 @@
       "cenario": "C04",
       "titulo": "Trocar ou retirar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",
@@ -2159,7 +2172,8 @@
       "cenario": "C05",
       "titulo": "Sem obrigação",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-historico-desfazer-e-avaliar"
     },
     {
       "rf": "RF-IA-CONVERSA-017",

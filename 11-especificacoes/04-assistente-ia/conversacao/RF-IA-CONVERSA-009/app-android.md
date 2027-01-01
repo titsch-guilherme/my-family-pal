@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IA-CONVERSA-009-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Levar os RFs novos da alimentação ao Android
 rf: RF-IA-CONVERSA-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
 base: 807b32307d7ab498
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # RF-IA-CONVERSA-009 · app-android — Histórico de conversas
@@ -307,6 +307,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 <!-- manual:inicio -->
 Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+
+A entrada "Conectar outra IA" não está na lista: é do `RF-IA-MCP-002`. O histórico privado (C02) ainda não tem jornada, que pede uma segunda conta.
 <!-- manual:fim -->
 
 ## Histórico
@@ -327,3 +329,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `assistente-ia/HistoricoConversas` (94474f16→05bfe455) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (cb461d76→d9702e49) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6081e6d6→7a7d205e); Tela `assistente-ia/Assistente` (d9702e49→532708e7) |
+| 2027-01-01 | status a fazer → implementada | Levar os RFs novos da alimentação ao Android |

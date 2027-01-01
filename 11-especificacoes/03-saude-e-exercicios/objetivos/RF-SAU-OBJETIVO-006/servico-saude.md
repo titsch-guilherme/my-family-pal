@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 2a72907660a0800a
-atualizado: 2026-12-12
+base: 5b5b8844579a37cf
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-OBJETIVO-006 · servico-saude — Excluir objetivo
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r45 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-12 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-12, SAU-P-51, SAU-P-52 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-OBJETIVO-007` | **Excluir** apaga o objetivo e todos os seus registros de progresso, de forma irreversível. A tela informa quantos registros serão apagados e oferece "Arquivar". Confirmação **simples** se só houver o registro inicial; **reforçada** se houver outros registros. |
+| `RN-SAU-OBJETIVO-007` | **Excluir** apaga o objetivo e todos os seus registros de progresso, de forma irreversível. A tela informa quantos registros serão apagados e oferece "Arquivar" e "Cancelar", que fecha sem mudar nada (decidido em 2027-01-01, SAU-P-52). Confirmação **simples** se só houver o registro inicial; **reforçada** se houver outros registros. |
+| `RN-SAU-OBJETIVO-011` | **Avisos das ações:** depois de concluir, arquivar, reativar ou excluir, o app mostra "Objetivo concluído.", "Objetivo arquivado.", "Objetivo reativado." ou "Objetivo excluído." (en-US: "Goal completed.", "Goal archived.", "Goal reactivated.", "Goal deleted."), como já faz ao editar (SAU-P-42) (decidido em 2026-12-31, SAU-P-51). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/regras-de-negocio/README.md).
 
@@ -81,10 +82,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-OBJETIVO-006` | `d6115c4557e95b4d` |
-| Cenário | `Objetivo com histórico` | `6c1398dc7b9238c3` |
-| Cenário | `Objetivo sem registros além do inicial` | `cd0398fb2e7000ad` |
-| RN | `RN-SAU-OBJETIVO-007` | `df66ffad67ffdace` |
+| RF | `RF-SAU-OBJETIVO-006` | `4d460ad7dea5bdfa` |
+| Cenário | `Objetivo com histórico` | `2f000e571a56de50` |
+| Cenário | `Objetivo sem registros além do inicial` | `84b05bf9b5048ac9` |
+| RN | `RN-SAU-OBJETIVO-007` | `5a4cd8faeec962e3` |
+| RN | `RN-SAU-OBJETIVO-011` | `65ec888e87922741` |
 | Contrato | `codigo/contratos/health/commands/DeleteGoal.v1.json` | `d8f64bc35057d504` |
 | Contrato | `codigo/contratos/health/events/GoalDeleted.v1.json` | `40180858f7331941` |
 <!-- gerado:fim -->
@@ -101,3 +103,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Objetivo com histórico` (6c1398dc→2f000e57); Cenário `Objetivo sem registros além do inicial` (cd0398fb→84b05bf9); RF `RF-SAU-OBJETIVO-006` (d6115c45→4d460ad7); RN `RN-SAU-OBJETIVO-007` (df66ffad→5a4cd8fa); RN `RN-SAU-OBJETIVO-011` (novo) |
+| 2027-01-01 | status a atualizar → implementada |  |

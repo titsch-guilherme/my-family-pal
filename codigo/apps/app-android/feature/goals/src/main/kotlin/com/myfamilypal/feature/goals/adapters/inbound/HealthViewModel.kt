@@ -266,7 +266,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             _dialog.value = GoalDialog.DependentWarning(goal.memberId, editGoalId = goalId)
             return
         }
-        _edit.value = goalId to GoalForm(
+        val form = GoalForm(
             step = 3,
             type = goal.type,
             initial = formatMeasured(goal.metric, goal.initialValue, locale),
@@ -275,6 +275,17 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             title = goal.title,
             titleEdited = true,
         )
+        editOpened = form
+        _edit.value = goalId to form
+    }
+
+    private var editOpened: GoalForm? = null
+
+    /** Whether the name, the target or the deadline is no longer what the edition opened with (RN-SAU-OBJETIVO-012). */
+    fun editChanged(): Boolean {
+        val now = _edit.value?.second ?: return false
+        val before = editOpened ?: return false
+        return now.title != before.title || now.target != before.target || now.deadline != before.deadline
     }
 
     fun cancelEdit() {

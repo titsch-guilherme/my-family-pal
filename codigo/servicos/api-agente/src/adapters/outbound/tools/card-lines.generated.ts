@@ -216,6 +216,14 @@ export const TEXTS = {
       "Dependente"
     ]
   },
+  "calendar.title": {
+    "en-US": [
+      "Calendar"
+    ],
+    "pt-BR": [
+      "Calendário"
+    ]
+  },
   "dependent.cancelLinkBody": {
     "en-US": [
       "The link stops working and {name}'s profile goes back to having no account."
@@ -1518,6 +1526,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "A comprar"
+    ]
+  },
+  "tasks.title": {
+    "en-US": [
+      "Tasks"
+    ],
+    "pt-BR": [
+      "Tarefas"
     ]
   },
   "targets.editTitle": {

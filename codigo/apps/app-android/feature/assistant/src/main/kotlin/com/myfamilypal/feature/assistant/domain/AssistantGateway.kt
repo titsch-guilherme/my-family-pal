@@ -65,6 +65,21 @@ interface AssistantGateway {
     /** The touch on a card, which may already be over: the answer says what became of it (RF-IA-LIMITES-005). */
     suspend fun decide(pendingActionId: String, decision: Decision): MfpResult<Resolution>
 
+    /** "Desfazer" of a simple record (RF-IA-CONVERSA-005). */
+    suspend fun undo(actionId: String): MfpResult<UndoResult>
+
+    suspend fun rate(conversationId: String, messageId: String, feedback: Feedback): MfpResult<Unit>
+
+    /** The conversations of the person, from the last one used. */
+    suspend fun conversations(): MfpResult<List<ConversationSummary>>
+
+    suspend fun deleteConversation(conversationId: String): MfpResult<Unit>
+
+    suspend fun deleteAllConversations(): MfpResult<Unit>
+
+    /** What was done in the last 90 days, from the newest. */
+    suspend fun actions(): MfpResult<List<AssistantAction>>
+
     /** The invite of [MessagePart.ShareInvite], read only at the touch: its link is in no conversation (RN-IA-CONVERSA-011). */
     suspend fun invite(inviteId: String): MfpResult<SharedInvite>
 

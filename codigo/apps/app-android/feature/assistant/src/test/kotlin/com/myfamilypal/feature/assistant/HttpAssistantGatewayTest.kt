@@ -12,26 +12,35 @@ import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.assistant.adapters.outbound.HttpAssistantGateway
 import com.myfamilypal.feature.assistant.domain.ActionDomain
+import com.myfamilypal.feature.assistant.domain.ActionResult
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantAction
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
 import com.myfamilypal.feature.assistant.domain.CardLink
 import com.myfamilypal.feature.assistant.domain.Chosen
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.ConversationSummary
 import com.myfamilypal.feature.assistant.domain.Decision
+import com.myfamilypal.feature.assistant.domain.Feedback
+import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.Photo
+import com.myfamilypal.feature.assistant.domain.Rating
+import com.myfamilypal.feature.assistant.domain.RatingReason
 import com.myfamilypal.feature.assistant.domain.Resolution
-import com.myfamilypal.feature.assistant.domain.SharedInvite
-import com.myfamilypal.feature.assistant.domain.isNotInFamily
 import com.myfamilypal.feature.assistant.domain.SaidSet
 import com.myfamilypal.feature.assistant.domain.SessionContext
+import com.myfamilypal.feature.assistant.domain.SharedInvite
+import com.myfamilypal.feature.assistant.domain.UndoResult
+import com.myfamilypal.feature.assistant.domain.UndoState
 import com.myfamilypal.feature.assistant.domain.ViewTarget
-import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
+import com.myfamilypal.feature.assistant.domain.isNotInFamily
 import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
@@ -39,18 +48,19 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
+import java.io.File
+import java.time.Instant
+import java.time.LocalDate
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
-import java.time.LocalDate
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertIs
-import kotlin.test.assertTrue
 
 /** The HTTP adapter against the contracts of `codigo/contratos/agent` and the recorded answers of the example data. */
 class HttpAssistantGatewayTest {
@@ -58,14 +68,16 @@ class HttpAssistantGatewayTest {
     private val uploads = mutableListOf<HttpRequestData>()
     private var uploadStatus = HttpStatusCode.OK
 
-    private fun gateway(body: String, status: HttpStatusCode = HttpStatusCode.OK, type: String = "application/json") = HttpAssistantGateway(
+    private fun gateway(body: String, status: HttpStatusCode = HttpStatusCode.OK, type: String = "application/json") = gateway(status, type) { body }
+
+    private fun gateway(status: HttpStatusCode = HttpStatusCode.OK, type: String = "application/json", body: () -> String) = HttpAssistantGateway(
         ApiClient(
             MfpHttpClient.create(
                 AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "1.0", debug = true),
                 FakeSessionProvider(),
                 MockEngine { request ->
                     requests += request
-                    respond(body, status, headersOf(HttpHeaders.ContentType, type))
+                    respond(body(), status, headersOf(HttpHeaders.ContentType, type))
                 },
             ),
         ),
@@ -303,5 +315,67 @@ class HttpAssistantGatewayTest {
         val result = gateway(place).send(AssistantRequest("oi", "r1", "pt-BR", photo = Photo(byteArrayOf(1))), null, onAsked = { asked = true }) {}
         assertIs<MfpResult.Failure>(result)
         assertEquals(1 to false, requests.size to asked)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-005) (RF-IA-CONVERSA-017) reads what can be undone and what was said of each answer`() = runTest {
+        suspend fun last(case: String) = assertIs<MfpResult.Success<Conversation>>(gateway(example("GetConversation", case)).conversation("c1")).value.messages.last()
+        fun Message.undo() = parts.filterIsInstance<MessagePart.ResultCard>().single().undo?.state
+        assertEquals(listOf(UndoState.Available, UndoState.Done, UndoState.Expired), listOf("resultado", "desfeito", "avaliada").map { last(it).undo() })
+        assertEquals(listOf(null, Rating.Helped, Rating.NotHelped), listOf("resultado", "avaliada", "nao-ajudou").map { last(it).rating })
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-005) the undo - done, too late, refused, or not known`() = runTest {
+        suspend fun undo(body: String, status: HttpStatusCode) = gateway(body, status, if (status.value < 300) "application/json" else "application/problem+json").undo("act-1")
+        assertEquals(MfpResult.Success(UndoResult.Done), undo(accepted("{}"), HttpStatusCode.Accepted))
+        assertEquals("""{"actionId":"act-1"}""", requests.last().json.toString())
+        assertEquals("/agent/v1/commands/UndoAssistantAction", requests.last().url.encodedPath)
+        assertEquals(MfpResult.Success(UndoResult.Expired), undo("""{"title":"Conflict","code":"undo-expired"}""", HttpStatusCode.Conflict))
+        assertEquals(MfpResult.Success(UndoResult.Expired), undo("""{"title":"Not found","code":"action-not-found"}""", HttpStatusCode.NotFound))
+        assertEquals(MfpResult.Success(UndoResult.Refused), undo("""{"title":"Conflict","code":"undo-failed"}""", HttpStatusCode.Conflict))
+        assertIs<MfpResult.Failure>(undo("", HttpStatusCode.BadGateway))
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-017) C03 the rating says only what the person chose`() = runTest {
+        val gateway = gateway(accepted("{}"), HttpStatusCode.Accepted)
+        gateway.rate("c1", "m1", Feedback(Rating.Helped))
+        assertEquals("""{"conversationId":"c1","messageId":"m1","rating":"helped"}""", requests.last().json.toString())
+        gateway.rate("c1", "m1", Feedback())
+        assertEquals("""{"conversationId":"c1","messageId":"m1"}""", requests.last().json.toString())
+        for ((reason, name) in RatingReason.entries.zip(listOf("not_understood", "wrong_information", "unrequested_action", "other"))) {
+            gateway.rate("c1", "m1", Feedback(Rating.NotHelped, reason, sharesConversation = false))
+            assertEquals("""{"conversationId":"c1","messageId":"m1","rating":"not_helped","reason":"$name","shareConversation":false}""", requests.last().json.toString())
+        }
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-009) the list of conversations, and what deletes one or all of them`() = runTest {
+        val list = assertIs<MfpResult.Success<List<ConversationSummary>>>(gateway(example("ListConversations", "lista")).conversations()).value
+        assertEquals(ConversationSummary("conv-refeicao", "Almoço de hoje", Instant.parse("2026-12-08T13:01:00Z")) to 5, list.first() to list.size)
+        assertEquals("50", requests.single().url.parameters["limit"])
+        val gateway = gateway(accepted("{}"), HttpStatusCode.Accepted)
+        gateway.deleteConversation("c1")
+        assertEquals("/agent/v1/commands/DeleteConversation" to """{"conversationId":"c1"}""", requests.last().url.encodedPath to requests.last().json.toString())
+        gateway.deleteAllConversations()
+        assertEquals("/agent/v1/commands/DeleteAllConversations" to "{}", requests.last().url.encodedPath to requests.last().json.toString())
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-009) a list longer than one page is read to its end`() = runTest {
+        val pages = ArrayDeque(listOf("""{"items":[{"conversationId":"c1","title":"Um","updatedAt":"2026-12-08T13:01:00Z"}],"nextCursor":"next"}""", """{"items":[{"conversationId":"c2","title":"Dois","updatedAt":"2026-12-07T13:01:00Z"}]}"""))
+        val list = assertIs<MfpResult.Success<List<ConversationSummary>>>(gateway { pages.removeFirst() }.conversations()).value
+        assertEquals(listOf("c1", "c2"), list.map { it.conversationId })
+        assertEquals(listOf(null, "next"), requests.map { it.url.parameters["cursor"] })
+    }
+
+    @Test
+    fun `(RF-IA-LIMITES-013) reads every recorded action, with who asked and by which app`() = runTest {
+        val all = examples("ListMyAssistantActions").flatMap { case -> assertIs<MfpResult.Success<List<AssistantAction>>>(gateway(case.jsonObject.getValue("result").toString()).actions()).value }
+        assertEquals(ActionResult.entries.toSet(), all.map { it.outcome }.toSet())
+        assertEquals("Lia" to "Marina", all.first { it.actionId == "act-147" }.let { it.targetName to it.requestedBy })
+        assertEquals("Claude" to true, all.first { it.actionId == "act-160" }.let { it.client to it.isConfirmed })
+        assertEquals(listOf("act-152"), all.filter { it.isUndone }.map { it.actionId })
     }
 }
