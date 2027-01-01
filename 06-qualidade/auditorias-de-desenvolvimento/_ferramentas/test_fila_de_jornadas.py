@@ -176,6 +176,29 @@ class QueueTest(unittest.TestCase):
             time.sleep(0.1)
         self.fail(f"still alive: {estado}")
 
+    def test_a_run_by_hand_and_a_queue_never_share_a_worktree(self):
+        by_hand = lambda destino=None: fj.ad.cmd_testes(SimpleNamespace(modulo="02-x", executar=True, componentes=None, jornadas="1", destino=destino))
+        with mock.patch.object(fj.ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m)), mock.patch.object(fj.ad, "roda_jornadas", lambda m, s: "ios"), \
+                mock.patch.object(fj.ad, "raiz_imagens", lambda: str(self.pasta)), mock.patch.object(fj.ad, "rodar_testes") as rodar:
+            presas = fj.travar(fj.aparelhos(["A"], [], []))
+            with self.assertRaisesRegex(SystemExit, "fila de jornadas"):
+                by_hand()
+            rodar.assert_not_called()
+            rodar.return_value = []
+            by_hand("/d")   # the queue's own child, with a folder of its own
+            for f in presas:
+                f.close()
+
+            def queue_starts(a):
+                with self.assertRaisesRegex(SystemExit, "esta worktree"):
+                    fj.travar(fj.aparelhos(["B"], [], []))
+                return []
+            rodar.side_effect = queue_starts
+            by_hand()
+            self.assertEqual(rodar.call_count, 2)
+            for f in fj.travar(fj.aparelhos(["B"], [], [])):   # free again once the run ends
+                f.close()
+
 
 class PlanTest(unittest.TestCase):
     def test_each_platform_only_uses_its_devices(self):
@@ -201,14 +224,17 @@ class PlanTest(unittest.TestCase):
     def test_a_second_queue_does_not_share_a_device_or_a_worktree(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(fj.ad, "raiz_imagens", lambda: d):
             a, b, c = (fj.aparelhos([x], [], []) for x in "ABC")
-            primeira = fj.travar(a, Path(d, "w1"))
+            def travar(lista, worktree):
+                with mock.patch.object(fj.ad, "R", str(Path(d, worktree))):
+                    return fj.travar(lista)
+            primeira = travar(a, "w1")
             for lista, pasta, quem in ((a, "w2", "iPhone 1"), (b, "w1", "esta worktree")):
                 with self.assertRaisesRegex(SystemExit, quem):
-                    fj.travar(lista, Path(d, pasta))
-            outra = fj.travar(c, Path(d, "w3"))
+                    travar(lista, pasta)
+            outra = travar(c, "w3")
             for f in primeira:
                 f.close()
-            for f in (*outra, *fj.travar(a, Path(d, "w1"))):
+            for f in (*outra, *travar(a, "w1")):
                 f.close()
 
     def test_measured_time_is_the_median_of_the_last_passes(self):

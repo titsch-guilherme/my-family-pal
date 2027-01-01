@@ -68,7 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Receita de categoria incompatível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-004.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Receita de categoria incompatível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio004Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Receita de categoria incompatível | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio004Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Receita de categoria incompatível | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-004.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Receita de categoria incompatível | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-cardapio-021.test.tsx` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `b6611159` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#634; módulo `menu` do web-app 101 de 101 |
+| E4 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397 e menu 227, sem falha |
 
 ## 3. RNF verificados junto
 

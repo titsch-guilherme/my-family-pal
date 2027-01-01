@@ -398,6 +398,20 @@
         },
         {
           "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção",
+          "divergencias": [
+            "DIV-1257"
+          ],
+          "hash": "a2adc9d04237f8aa",
+          "hash_anterior": "01ab0c52877d6c8c",
+          "feedback": "correção mecânica (DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção); DIV-1257"
+        },
+        {
+          "rodada": "2026-12-28-r26",
           "data": "2026-12-31",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -413,16 +427,58 @@
         {
           "rodada": "2026-12-28-r26",
           "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2700: textos da refeição com vários itens aprovados na r38; DEC-054 para os destinos do web",
+          "divergencias": [
+            "DIV-2700"
+          ],
+          "hash": "738788198dd12c2e",
+          "hash_anterior": "00a4755be4799870",
+          "feedback": "correção mecânica (DEC-2700: textos da refeição com vários itens aprovados na r38; DEC-054 para os destinos do web); DIV-2700"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2700: textos da refeição com vários itens aprovados na r38; DEC-054 para os destinos do web",
+          "divergencias": [
+            "DIV-2700"
+          ],
+          "hash": "c3378f8a2f971f0f",
+          "hash_anterior": "738788198dd12c2e",
+          "feedback": "correção mecânica (DEC-2700: textos da refeição com vários itens aprovados na r38; DEC-054 para os destinos do web); DIV-2700"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2700: textos da r38",
+          "divergencias": [
+            "DIV-2700"
+          ],
+          "hash": "de4da63413df292d",
+          "hash_anterior": "c3378f8a2f971f0f",
+          "feedback": "correção mecânica (DEC-2700: textos da r38); DIV-2700"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
           "revisor": "Coordenador do projeto, por delegação do Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção",
+          "regra": "DEC-054: junção da main sem escolha nova; valem os textos já aprovados de cada lado (DEC-2700 e DEC-1265)",
           "divergencias": [
-            "DIV-1257"
+            "DIV-2700"
           ],
-          "hash": "a2adc9d04237f8aa",
-          "hash_anterior": "01ab0c52877d6c8c",
-          "feedback": "correção mecânica (DEC-054: destinos dos textos do PR 1124 e o texto do PR 1120 juntos; nenhum texto mudou na junção); DIV-1257"
+          "hash": "c48e1acb24522416",
+          "hash_anterior": "a2adc9d04237f8aa",
+          "feedback": "correção mecânica (DEC-054: junção da main sem escolha nova; valem os textos já aprovados de cada lado (DEC-2700 e DEC-1265)); DIV-2700"
         },
         {
           "rodada": "2026-12-28-r26",
@@ -444,7 +500,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "f8afd5a267e235cd"
+      "hash": "c48e1acb24522416"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -1952,14 +2008,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4f001ea5b0e65382"
+        },
+        {
+          "rodada": "2027-01-01-r29",
+          "data": "2027-01-01",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0073d0888fc7b7b5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r28",
-      "data": "2026-12-31",
+      "rodada": "2027-01-01-r29",
+      "data": "2027-01-01",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4f001ea5b0e65382"
+      "hash": "0073d0888fc7b7b5"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -5660,6 +5724,20 @@
       "propagado": {
         "em": "2026-12-31T15:47:12",
         "confirmado_por": "Guilherme, thread Criar alimentos compostos pelo MCP, 2026-12-31 15:46 UTC"
+      }
+    },
+    {
+      "rodada": "2027-01-01-r29",
+      "gerada_em": "2027-01-01T00:23:38",
+      "itens": 228,
+      "registrada_em": "2027-01-01T00:56:45",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T00:56:45",
+        "confirmado_por": "Guilherme, cartão na thread Montar refeição com vários alimentos no cardápio, 2027-01-01 00:55 UTC"
       }
     }
   ],

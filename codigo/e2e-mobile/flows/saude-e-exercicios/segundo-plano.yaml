@@ -3,6 +3,8 @@ name: "[RF-SAU-EXECUCAO-004] execucao-treino-segundo-plano"
 tags:
   - saude-e-exercicios
   - and
+onFlowStart:
+  - runFlow: ../../subflows/fechar-central-de-notificacoes.yaml
 ---
 # ExecucaoTreino · segundoPlano (ADR-0039): registrar uma série, sair do app durante o descanso e abrir a central de
 # notificações: a notificação fixa "Treino em andamento" com o exercício, a série, a contagem e "Pular descanso"/"+15 s".
@@ -50,23 +52,50 @@ tags:
     visible: "Pular descanso"
     timeout: 10000
 - pressKey: Home
-- swipe:
-    start: 50%, 0%
-    end: 50%, 70%
-- runFlow:
-    when:
-      visible: "Aguarde"
-    commands:
-      - tapOn: "Aguarde"
-# Com outras notificações na central, a do treino pode vir recolhida: puxá-la para baixo mostra as ações.
-- runFlow:
-    when:
+# Com o treino em andamento, a central se fecha sozinha se o gesto para no meio da tela: até 70% da altura ela não ficou
+# aberta em 12 de 12 tentativas; até 99%, em 2 s ou mais, ficou em 12 de 12 (medido no emulador em 31/12/2026). Se ainda
+# assim ela se fechar, abrir e expandir se repetem até as ações aparecerem; o que o fluxo confere continua o mesmo.
+# O ícone da barra de status também diz a série, depois de "Notificação do My Family Pal: ". O título sem dois-pontos só
+# existe com a central aberta.
+- repeat:
+    times: 4
+    while:
       notVisible: "Pular descanso"
     commands:
-      - swipe:
-          from:
-            text: ".*Série \\d+ de \\d+.*"
-          direction: DOWN
+      - runFlow:
+          when:
+            notVisible: "[^:]*Série \\d+ de \\d+.*"
+          commands:
+            - swipe:
+                start: 50%, 0%
+                end: 50%, 99%
+                duration: 2000
+            - extendedWaitUntil:
+                visible: "[^:]*Série \\d+ de \\d+.*"
+                timeout: 5000
+                optional: true
+      - runFlow:
+          when:
+            visible: "Aguarde"
+          commands:
+            - tapOn: "Aguarde"
+      # Com outras notificações na central, a do treino pode vir recolhida: puxá-la para baixo mostra as ações.
+      - runFlow:
+          when:
+            visible: "[^:]*Série \\d+ de \\d+.*"
+          commands:
+            - runFlow:
+                when:
+                  notVisible: "Pular descanso"
+                commands:
+                  - swipe:
+                      from:
+                        text: "[^:]*Série \\d+ de \\d+.*"
+                      direction: DOWN
+                      optional: true
+- extendedWaitUntil:
+    visible: "[^:]*Série \\d+ de \\d+.*"
+    timeout: 5000
 - extendedWaitUntil:
     visible: "Pular descanso"
     timeout: 10000
