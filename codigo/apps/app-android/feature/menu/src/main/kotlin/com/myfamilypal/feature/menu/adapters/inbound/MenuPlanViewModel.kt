@@ -3,6 +3,7 @@ package com.myfamilypal.feature.menu.adapters.inbound
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.PickedFoods
 import com.myfamilypal.feature.menu.application.MenuUseCases
 import com.myfamilypal.feature.menu.domain.CopySource
 import com.myfamilypal.feature.menu.domain.DayPreview
@@ -10,10 +11,12 @@ import com.myfamilypal.feature.menu.domain.Dish
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.MenuChoice
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuPlan
 import com.myfamilypal.feature.menu.domain.MenuRules
+import com.myfamilypal.feature.menu.domain.PickedItem
 import com.myfamilypal.feature.menu.domain.PreviewDay
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.Suggestion
@@ -33,10 +36,10 @@ import kotlinx.coroutines.sync.withLock
 /**
  * "Montar passo a passo" (prototype Cardapio, states montarInicio to montarSubstituir): the week and the meals to plan, a
  * step for each day and the summary that creates the draft. Each choice is kept on the device at once; the amounts and the
- * suggestions are the service's. RF-ALI-CARDAPIO-016, RN-ALI-CARDAPIO-021 and -022.
+ * suggestions are the service's. RF-ALI-CARDAPIO-016 and -021, RN-ALI-CARDAPIO-021 and -022.
  */
 @HiltViewModel
-class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: MenuChanges) : MenuBaseViewModel(useCases, changes) {
+class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: MenuChanges, private val pickedFoods: PickedFoods) : MenuBaseViewModel(useCases, changes) {
     enum class Waiting { Running, Ready }
 
     data class State(
@@ -61,6 +64,11 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val withTarget: List<Member> = emptyList(),
         /** Each day as the service last gave it; while it is calculated again, it stays as it was. */
         val previews: Map<LocalDate, Preview> = emptyMap(),
+        /**
+         * The restrictions in the meals "Copiar de" brings, by meal. The dishes are only the recipes and the foods marked for
+         * the menu; any other food is in a meal too, and only the service knows what it has (RN-ALI-CARDAPIO-026 f).
+         */
+        val copied: Load<Map<Meal, List<String>>> = Load.Loading,
         /** Code of the refused calculation. */
         val previewError: String? = null,
         /** The scene while the app completes the week (RF-ALI-CARDAPIO-018 C08). */
@@ -79,10 +87,25 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 return picked?.takeIf { it in waitingFor } ?: waitingFor.firstOrNull()
             }
 
-        /** What there is to choose from: without the warnings of now there is no list, as in "Trocar a receita" (DIV-2470). */
-        val toChoose: Load<List<Dish>> get() = dishesError?.let { Load.Failed(it) } ?: dishes
+        val knownDishes: List<Dish> get() = (dishes as? Load.Ready)?.value.orEmpty()
+        fun dishOf(id: String?): Dish? = knownDishes.firstOrNull { it.recipeId == id }
 
-        fun dishOf(id: String?): Dish? = (dishes as? Load.Ready)?.value?.firstOrNull { it.recipeId == id }
+        /** As the service last gave the meal, while it has what is chosen. */
+        fun plannedOf(choice: MenuChoice): MenuMeal? = previews[choice.date]?.day?.meals?.firstOrNull { it.meal == choice.meal }
+
+        /** The dish of a choice of a recipe alone, with what each person eats of it. */
+        fun amountsOf(choice: MenuChoice): MenuMeal? = plannedOf(choice)?.takeIf { it.items.isEmpty() && it.recipeId == choice.recipeId }
+
+        /** The items of the meal, whatever was chosen: a food of the app's choice comes with its serving in the preview. */
+        fun itemsOf(date: LocalDate, meal: Meal): List<PickedItem> {
+            val choice = plan?.choiceOf(date, meal) ?: return emptyList()
+            val recipeId = choice.recipeId ?: return choice.items
+            return amountsOf(choice)?.picked ?: listOf(PickedItem(isFood = false, recipeId, null, 1.0, dishOf(recipeId)?.name.orEmpty()))
+        }
+
+        /** What is known of the restrictions in a meal to copy; null while only the service can say, which keeps it from being chosen. */
+        fun warningsOf(choice: MenuChoice): List<String>? = (copied as? Load.Ready)?.value?.get(choice.meal)
+            ?: choice.ids.map { dishOf(it)?.warnings ?: return null }.flatten().distinct().takeIf { dishesError == null }
 
         /** What the service is asked for a day: with suggestions for the open meal when it is the day on screen. */
         fun asking(day: LocalDate): PreviewDay? = plan?.let { PreviewDay(day, it.choicesToSend(days), it.includeLateSnack, open.takeIf { _ -> day == date }) }
@@ -114,6 +137,7 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private var previewJob: Job? = null
     private var refreshJob: Job? = null
     private var completeJob: Job? = null
+    private var copyJob: Job? = null
 
     /** One write after the other: the last choice is the one that stays. */
     private val writing = Mutex()
@@ -192,9 +216,21 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         // Reading again keeps the names on screen when it fails.
         when (r) {
             is MfpResult.Success -> update { copy(dishes = Load.Ready(r.value), dishesError = null) }
-            is MfpResult.Failure -> return update { copy(dishes = dishes as? Load.Ready ?: Load.Failed(r.error), dishesError = r.error) }
+            is MfpResult.Failure -> update { copy(dishes = dishes as? Load.Ready ?: Load.Failed(r.error), dishesError = r.error) }
         }
-        checkPlan()
+        // What was just picked in the search goes in first, with the warnings it was chosen with.
+        takePicked()
+        if (r is MfpResult.Success) checkPlan()
+    }
+
+    /** What was picked in the search for a meal of this week (RN-ALI-CARDAPIO-027). */
+    private fun takePicked() {
+        val s = current() ?: return
+        val plan = s.plan ?: return
+        val picked = pickedFoods.take { LocalDate.parse(it.date) in s.days && Meal.of(it.meal) in plan.meals } ?: return
+        val slot = Slot(LocalDate.parse(picked.date), Meal.of(picked.meal)!!)
+        update { copy(step = step ?: s.days.indexOf(slot.date)) }
+        pick(MenuChoice.of(slot, MenuRules.withItems(s.itemsOf(slot.date, slot.meal), picked.foods.toItems())))
     }
 
     /** C12, on coming back: a dish that left the catalog, or that now conflicts with a restriction, is to choose again. */
@@ -255,12 +291,54 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         preview()
     }
 
-    /** [recipeId] null is "Não planejar". */
+    /** A suggestion, or "Não planejar" with [recipeId] null. */
     fun pick(meal: Meal, recipeId: String?) {
+        pick(MenuChoice(current()?.date ?: return, meal, recipeId))
+    }
+
+    /** A meal of "Copiar de" into the open one. */
+    fun copyInto(meal: Meal, from: MenuChoice) {
+        pick(from.copy(date = current()?.date ?: return, meal = meal))
+    }
+
+    private fun pick(choice: MenuChoice) {
+        val s = current() ?: return
+        update { copy(picked = null) }
+        keep((s.plan ?: return).accept(choice.ids, s.knownDishes).choose(listOf(choice)))
+    }
+
+    /** The search of the diary, for the open meal or for "Adicionar item" of one that is chosen. */
+    fun search(meal: Meal) {
         val s = current() ?: return
         val date = s.date ?: return
-        update { copy(picked = null) }
-        keep((s.plan ?: return).accept(s.dishOf(recipeId)).choose(date, meal, recipeId))
+        val items = s.itemsOf(date, meal)
+        // The serving of a food is only known from the preview: the choice keeps it, for when the search comes back.
+        if (items.isNotEmpty() && s.plan?.choiceOf(date, meal)?.recipeId != null) keep(s.plan.choose(listOf(MenuChoice.of(Slot(date, meal), items))))
+        emit(MenuEffect.Navigate(searchFor(date, meal, items.size)))
+    }
+
+    /** "Tirar" of an item. */
+    fun remove(meal: Meal, itemId: String) {
+        val s = current() ?: return
+        keep((s.plan ?: return).withoutItem(Slot(s.date ?: return, meal), itemId))
+    }
+
+    /** "Copiar de" opens with the restrictions of now. */
+    fun openCopy() {
+        refresh()
+        readCopied()
+    }
+
+    fun readCopied() {
+        val s = current() ?: return
+        val date = s.date ?: return
+        val source = s.source ?: return
+        copyJob?.cancel()
+        update { copy(copied = Load.Loading) }
+        copyJob = viewModelScope.launch {
+            val r = useCases.previewDay(s.context, PreviewDay(date, source.meals.map { it.copy(date = date) }, includeLateSnack = source.meals.any { it.meal == Meal.LateSnack }))
+            update { copy(copied = when (r) { is MfpResult.Success -> Load.Ready(r.value.meals.associate { it.meal to it.warnings.distinct() }); is MfpResult.Failure -> Load.Failed(r.error) }) }
+        }
     }
 
     /** "Trocar": the meal opens again. */
@@ -276,14 +354,14 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val date = s.date ?: return
         val source = s.source ?: return
         update { copy(picked = null) }
-        keep(source.meals.fold((s.plan ?: return).copyWholeDay(date, source)) { p, (_, id) -> p.accept(s.dishOf(id)) })
+        keep((s.plan ?: return).copyWholeDay(date, source).accept(source.meals.flatMap { it.ids }, s.knownDishes))
     }
 
     fun repeat(meal: Meal, dates: List<LocalDate>) {
         val s = current() ?: return
         val plan = s.plan ?: return
-        val recipeId = s.date?.let { plan.dishOf(it, meal) } ?: return
-        keep(dates.fold(plan) { p, d -> p.choose(d, meal, recipeId) })
+        val choice = s.date?.let { plan.choiceOf(it, meal) } ?: return
+        keep(plan.choose(dates.map { choice.copy(date = it) }))
     }
 
     /** What is on screen, as the service would make it: the open day with its suggestions, or every day on the summary. */
@@ -301,14 +379,20 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                         is MfpResult.Success -> {
                             update { copy(previews = previews + (input.date to Preview(input, r.value))) }
                             // C12: a dish that left the catalog in the middle of the plan opens its meal again.
-                            val gone = r.value.unavailable.filter { u -> current()?.plan?.dishOf(u.date, u.meal) != null }
-                            if (gone.isNotEmpty()) current()?.plan?.let { keep(it.reopen(gone)) }
+                            loseGone(r.value, asked = s.plan)
                         }
                         is MfpResult.Failure -> update { copy(previewError = errorCode(r.error)) }
                     }
                 }
             }
         }
+    }
+
+    /** What the service no longer has leaves the plan; what was chosen while it answered stays. */
+    private fun loseGone(day: DayPreview, asked: MenuPlan?) {
+        val plan = current()?.plan ?: return
+        val kept = plan.withoutLost(day.unavailable, asked ?: plan)
+        if (kept != plan) keep(kept)
     }
 
     fun retryPreview() = preview()
@@ -322,7 +406,7 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         completeJob = viewModelScope.launch {
             when (val r = useCases.previewDay(s.context, PreviewDay(s.days.first(), plan.choicesToSend(s.days), plan.includeLateSnack, complete = true))) {
                 is MfpResult.Success -> {
-                    val kept = plan.reopen(r.value.unavailable)
+                    val kept = plan.withoutLost(r.value.unavailable)
                     keep(kept.choose(r.value.completed.filter { it.recipeId != null && it.meal in plan.meals && it.date in s.days && kept.choiceOf(it.date, it.meal) == null }))
                     update { copy(waiting = Waiting.Ready) }
                 }
@@ -353,8 +437,15 @@ class MenuPlanViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             { writing.withLock { useCases.createPlanned(s.context, plan, s.days, replaceExisting) } },
             onError = { code ->
                 update { copy(replacing = code == "menu-exists") }
-                // C12: a dish someone deleted meanwhile opens its meal again; the days already calculated do not ask for it.
-                if (code != "menu-exists") refresh()
+                // C12: a dish someone deleted meanwhile opens its meal again; the days already calculated do not ask for it, and
+                // a food that is not among the dishes is only known to be gone by the service.
+                if (code != "menu-exists") {
+                    refresh()
+                    if (code != "network") viewModelScope.launch {
+                        val seen = useCases.previewDay(s.context, PreviewDay(s.days.first(), plan.choicesToSend(s.days), plan.includeLateSnack))
+                        if (seen is MfpResult.Success) loseGone(seen.value, asked = plan)
+                    }
+                }
             },
         ) {
             changes.openWeek(s.weekStart)

@@ -67,6 +67,7 @@ export const dev: EnvConfig = {
   // The Assistant has been shown in dev since before its model answered (DEC-1651).
   // Tasks and Calendar (module 08) are shown here since all their screens and services are in main (DEC-1267). Prod too (DEC-2790).
   webApp: { hiddenModules: [] },
+  nativeApps: { android: { missingDestinations: ['tasks', 'calendar'] }, ios: { missingDestinations: ['assistant', 'tasks', 'calendar'] } },
   assistant: {
     throttle: { rate: 5, burst: 10 },
     dependentPhotos: true,

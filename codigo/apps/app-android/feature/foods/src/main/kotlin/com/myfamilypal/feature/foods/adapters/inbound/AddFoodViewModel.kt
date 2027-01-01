@@ -4,6 +4,9 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.PickedFood
+import com.myfamilypal.core.navigation.PickedFoods
+import com.myfamilypal.feature.foods.domain.MenuWarning
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.BarcodeFormat
@@ -131,19 +134,29 @@ sealed interface Scan {
     data class NotFound(val code: String, val canCreate: Boolean) : Scan
 }
 
-/** RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017. */
+/** RN-ALI-CARDAPIO-026: items in a meal of the menu. */
+private const val MENU_ITEMS_MAX = 10
+
+/** RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017; RF-ALI-CARDAPIO-021 for a meal of the menu. */
 @HiltViewModel
-class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes), BarcodeScanner {
+class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges, private val pickedFoods: PickedFoods) : FoodsBaseViewModel(useCases, changes), BarcodeScanner {
     enum class Tab { Recent, Favorites, Chosen }
 
     data class Search(val foods: List<FoodSummary>, val recipes: List<RecipeHit>)
+
+    /**
+     * The search for a meal of the menu (RN-ALI-CARDAPIO-027): [room] items still fit, and [swap] is the item one of them
+     * takes the place of. [everyone]: what each person who eats avoids, the ones who were read.
+     */
+    data class ForMenu(val room: Int, val swap: String?, val everyone: Map<String, DietaryRestrictions> = emptyMap())
 
     data class State(
         val context: FoodsContext,
         val memberId: String,
         val date: LocalDate,
         val meal: Meal,
-        val diary: FoodDiary,
+        /** The day being logged; none for a meal of the menu. */
+        val diary: FoodDiary?,
         val quick: RecentAndFavorites = RecentAndFavorites(emptyList(), emptyList()),
         /** The diet and the allergens the member avoids, with the restrictions that say why; null until they are read. */
         val avoids: DietaryRestrictions? = null,
@@ -154,10 +167,21 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         val scan: Scan? = null,
         /** The food found by a code and the code, for "Produto encontrado · código …" in "Quanto?". */
         val found: Pair<String, String>? = null,
+        val menu: ForMenu? = null,
     ) {
         val searching get() = FoodsUseCases.searchText(text).isNotEmpty()
         val memberName get() = context.members.firstOrNull { it.memberId == memberId }?.displayName ?: context.memberNames[memberId].orEmpty()
         fun isChosen(key: String) = chosen.any { it.key == key }
+
+        /** The meal of the menu has no room for one more (RN-ALI-CARDAPIO-026); a swap changes the one picked. */
+        val full get() = menu != null && menu.swap == null && chosen.size >= menu.room
+
+        /** The chosen items with [c], in its place or as a new one; a swap keeps only one. */
+        fun with(c: Chosen) = when {
+            isChosen(c.key) -> chosen.map { if (it.key == c.key) c else it }
+            menu?.swap != null -> listOf(c)
+            else -> chosen + c
+        }
         fun current(c: Chosen) = chosen.firstOrNull { it.key == c.key } ?: c
         fun isFavorite(key: String) = quick.favorites.any { "${it.itemKind.wire}#${it.itemId}" == key }
     }
@@ -180,6 +204,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     /** "Registrar N itens" with something the member avoids: what will be logged and the one warning about it (RN-ALI-DIARIO-012). */
     val askingList: StateFlow<Pair<List<Chosen>, RestrictionWarning>?> = _askingList.asStateFlow()
+    private val _askingMenu = MutableStateFlow<Pair<List<Chosen>, MenuWarning>?>(null)
+
+    /** What goes into the meal of the menu and the one warning about it, waiting for "Usar mesmo assim" (RF-ALI-CARDAPIO-021 C07). */
+    val askingMenu: StateFlow<Pair<List<Chosen>, MenuWarning>?> = _askingMenu.asStateFlow()
     private val _logs = MutableStateFlow(0)
 
     /** Counts the registrations, so "Quanto?" and "Calorias rápidas" close after one. */
@@ -189,6 +217,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /** "Quanto?" to open on arrival: the recipe of "Registrar no diário" with 1 serving (RF-ALI-RECEITA-002). */
     val opening: StateFlow<Chosen?> = _opening.asStateFlow()
     private var asked: Triple<String, String, String>? = null
+    private var askedMenu: ForMenu? = null
     private var recipeAsked: String? = null
 
     /** Counts what "Quanto?" opened and closed: details asked for another item are late. */
@@ -364,10 +393,44 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         }
     }
 
+    /**
+     * The same search for a meal of the menu: there is no diary to read, and only who plans the menu picks foods for it. An
+     * address that is not of a meal goes back too.
+     */
+    fun loadForMenu(date: String, meal: String, room: Int, swap: String?) {
+        val menu = ForMenu(if (room in 1..MENU_ITEMS_MAX) room else MENU_ITEMS_MAX, swap)
+        if (asked == Triple("", date, meal) && askedMenu == menu) return
+        asked = Triple("", date, meal)
+        askedMenu = menu
+        _state.value = Load.Loading
+        viewModelScope.launch {
+            val day = runCatching { LocalDate.parse(date) }.getOrNull()
+            val of = Meal.of(meal)
+            when (val r = useCases.context()) {
+                is MfpResult.Failure -> _state.value = Load.Failed(r.error)
+                is MfpResult.Success -> if (day == null || of == null || !r.value.canEdit) {
+                    emit(FoodsEffect.Back)
+                } else {
+                    _state.value = Load.Ready(State(r.value, r.value.memberId, day, of, diary = null, menu = menu))
+                    refreshQuick()
+                    readEveryone()
+                }
+            }
+        }
+    }
+
+    /** What the family avoids, the members not read yet; who fails again stays out. */
+    private suspend fun readEveryone(): Map<String, DietaryRestrictions> {
+        val s = current() ?: return emptyMap()
+        val read = diary.everyone(s.context, s.menu?.everyone.orEmpty())
+        update { it.copy(menu = it.menu?.copy(everyone = it.menu.everyone + read)) }
+        return read
+    }
+
     fun retry() {
         val a = asked ?: return
         asked = null
-        load(a.first, a.second, a.third)
+        askedMenu?.let { loadForMenu(a.second, a.third, it.room, it.swap) } ?: load(a.first, a.second, a.third)
     }
 
     private fun current() = (state.value as? Load.Ready)?.value
@@ -408,10 +471,27 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     }
 
     /** "+" adds the item to the chosen ones; on a chosen one it takes it out (RF-ALI-DIARIO-017). */
-    fun toggle(c: Chosen) = update { s -> s.copy(chosen = if (s.isChosen(c.key)) s.chosen.filterNot { it.key == c.key } else s.chosen + c) }
+    fun toggle(c: Chosen) {
+        changing()
+        update { s ->
+            when {
+                s.isChosen(c.key) -> s.copy(chosen = s.chosen.filterNot { it.key == c.key })
+                s.full -> s
+                else -> s.copy(chosen = s.with(c))
+            }
+        }
+    }
 
     /** "Escolher" of "Quanto?": adds or replaces with the quantity and measure chosen. */
-    fun choose(c: Chosen) = update { s -> s.copy(chosen = if (s.isChosen(c.key)) s.chosen.map { if (it.key == c.key) c else it } else s.chosen + c) }
+    fun choose(c: Chosen) {
+        changing()
+        update { it.copy(chosen = it.with(c)) }
+    }
+
+    /** The question on its way was about the items as they were (the diary's asks about them as they are at the end). */
+    private fun changing() {
+        if (current()?.menu != null) giveUp()
+    }
 
     fun openDetail(c: Chosen) {
         giveUp()
@@ -425,6 +505,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     }
 
     fun closeDetail() {
+        changing()
         opened++
         _asking.value = null
         clearError()
@@ -553,6 +634,42 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /** "Cancelar": nothing is logged and the chosen items stay as they were (RF-ALI-DIARIO-017 C04). */
     fun cancelChosen() {
         _askingList.value = null
+    }
+
+    /** "Adicionar N itens": the chosen ones go to the meal of the menu. */
+    fun useChosen() = offer(current()?.chosen.orEmpty()) { it }
+
+    /** "Adicionar ao almoço" of "Quanto?": [c] goes with the ones already chosen, with the quantity typed by the end of the wait. */
+    fun useWithChosen(c: Chosen, latest: () -> Chosen? = { c }) {
+        val s = current() ?: return
+        offer(s.with(c)) { latest()?.let(s::with).orEmpty() }
+    }
+
+    /** One question with every item that may not suit someone, or whose restrictions could not be read; without any, they just go. */
+    private fun offer(items: List<Chosen>, atTheEnd: (List<Chosen>) -> List<Chosen>) {
+        val s = current() ?: return
+        if (items.isEmpty()) return
+        runReading({ diary.menuWarning(s.context, s.meal, readEveryone(), items.map { ItemSource(it.kind, it.id, it.name) }) }) { warning ->
+            val now = atTheEnd(items)
+            when {
+                now.isEmpty() -> Unit
+                warning.needed -> _askingMenu.value = now to warning
+                else -> use(now)
+            }
+        }
+    }
+
+    fun cancelUse() {
+        _askingMenu.value = null
+    }
+
+    /** The items wait for the screen of the menu that opened this one, which comes back. */
+    fun use(items: List<Chosen>) {
+        val s = current() ?: return
+        _askingMenu.value = null
+        val foods = items.map { PickedFood(it.kind == ItemKind.Food, it.id, it.measureId.takeIf { _ -> it.kind == ItemKind.Food }, it.quantity, it.name) }
+        pickedFoods.give(PickedFoods.Picked(s.date.toString(), s.meal.wire, foods, s.menu?.swap))
+        emit(FoodsEffect.Back)
     }
 
     /** CMD-LogFood with the items; the snackbar says what was logged. */
