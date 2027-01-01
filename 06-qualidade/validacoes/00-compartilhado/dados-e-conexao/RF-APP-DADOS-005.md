@@ -17,29 +17,29 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-APP-DADOS-005` | `074295231219b91c` | E1 |
-| Cenário | `Preferência sem conexão` | `264a4de8fd45b7cd` | E1 |
-| Cenário | `Conflito de preferência entre aparelhos` | `2f9bb0497f35794d` | E1 |
-| Cenário | `Trabalho em andamento previsto em requisito` | `dd490598b5fdf95e` | E1 |
-| RN | `RN-APP-DADOS-006` | `e1a9960cab1bed1b` | E1 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `716e1995c2e382ca` | E7 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E4 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E4 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E4 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-APP-DADOS-005` | `074295231219b91c` | E1 | — |
+| Cenário | `Preferência sem conexão` | `264a4de8fd45b7cd` | E1 | — |
+| Cenário | `Conflito de preferência entre aparelhos` | `2f9bb0497f35794d` | E1 | — |
+| Cenário | `Trabalho em andamento previsto em requisito` | `dd490598b5fdf95e` | E1 | — |
+| RN | `RN-APP-DADOS-006` | `e1a9960cab1bed1b` | E1 | — |
+| Tela | `compartilhado/NavegacaoPrincipal` | `c80090f4133ecc44` | E8 | and, ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E8 | and, ios |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E4 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E4 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E8 | and, ios |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -51,11 +51,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Preferência sem conexão | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Preferência sem conexão | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift` | Local (Xcode, simulador de iPhone) | E7 | passou |
 | C01 Preferência sem conexão | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Preferência sem conexão | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Preferência sem conexão | web | mockado (React + serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Preferência sem conexão | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E8 | passou |
+| C01 Preferência sem conexão | web | mockado (React + serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Conflito de preferência entre aparelhos | and | unitário (JUnit) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MemberPreferencesStoreTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Conflito de preferência entre aparelhos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Conflito de preferência entre aparelhos | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Conflito de preferência entre aparelhos | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E8 | passou |
 | C03 Trabalho em andamento previsto em requisito | and | unitário (JUnit + Ktor MockEngine) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Trabalho em andamento previsto em requisito | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Trabalho em andamento previsto em requisito | web | unitário (Vitest) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E8 | passou |
@@ -73,7 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-18 | `fc48844b9` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#266; web depois de trazer a main com o PR 334: shell 133, navegação 53, família 178, ui-web 90, receitas 35, alimentos 144 e teclado 16 testes |
 | E6 | 2026-12-18 | `78e4834e3` | Local (JVM, Gradle) | passou | Android unit-jvm do 00 na main com os PRs 334 e 266: 1117 testes, nenhuma falha, capturas Roborazzi gravadas de novo |
 | E7 | 2026-12-18 | `b0ec0bdd7` | Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro | passou | PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 8 de 8 (abrindo Personalizar navegação por Preferências; o simulador foi apagado e reconfigurado porque, depois do reinício do Mac, não apresentava o teclado de software); jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95% |
-| E8 | 2027-01-01 | `02deacadda` | Local (Vitest e Chromium, nuvem) | passou | [PR 1200](https://github.com/titsch-guilherme/my-family-pal/pull/1200), DIV-2787: web: workouts 524, goals 190 e ui-web 144, sem falha, com o erro real do cliente do app; capturas do resumo e de retomar refeitas, 98,5% ou mais; séries e treino salvos sem conexão vistos no Chromium com o build de produção e a API simulada |
+| E8 | 2027-01-01 | `9218159121` | Local (Vitest e Chromium, nuvem) | passou | [PR 1200](https://github.com/titsch-guilherme/my-family-pal/pull/1200), DIV-2787: web: workouts 524, goals 190 ui-web 144, shell 257, navegação 87 e teclado 70, sem falha, com o erro real do cliente do app; capturas do resumo e de retomar refeitas, 98,5% ou mais; séries e treino salvos sem conexão vistos no Chromium com o build de produção e a API simulada |
 
 ## 3. RNF verificados junto
 
@@ -93,6 +93,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2026-12-18 | só web: Tela `compartilhado/NavegacaoPrincipal` 43a54089→716e1995 | C01, C02, C03 | — | E5 |
 | V6 | 2026-12-18 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and, ios | C01, C02, C03 | — | E6 |
 | V7 | 2026-12-18 | só ios: Tela `compartilhado/NavegacaoPrincipal` falta em ios | C01, C02, C03 | — | E7 |
+| V8 | 2027-01-01 | só web: Tela `compartilhado/NavegacaoPrincipal` 716e1995→c80090f4; Componente `Chip` e8dd6477→7b4bc821; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E8 |
 
 ## 5. Critérios retirados
 
