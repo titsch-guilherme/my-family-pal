@@ -62,6 +62,8 @@ struct DiaryDayView: View {
         // A sheet opened for one member never goes on with another's data (DIV-2148).
         .onChange(of: day?.memberId) { old, _ in if old != nil { closeSheets() } }
         .task { await model.load() }
+        // With a sheet open or a change on its way, the day is the one in which the person started.
+        .mfpDayTurn(held: openSheet != nil || model.busy) { Task { await model.checkToday() } }
     }
 
     private func copy(_ meal: Meal) {
@@ -737,6 +739,7 @@ private struct DiaryDetailPage<Content: View>: View {
                 FoodsLoadError { Task { await model.retry() } }
             }
         }
+        .mfpDayTurn { Task { await model.checkToday(follow: false) } }
     }
 }
 

@@ -97,6 +97,12 @@ public final class FoodsChanges {
     /// Whose diary and which day (RF-ALI-DIARIO-001, -002).
     public var memberId: String?
     public var date: DiaryDay?
+    /// What was "today" when `date` was shown.
+    private var dateToday: DiaryDay?
+    func show(_ date: DiaryDay, today: DiaryDay) { self.date = date; dateToday = today }
+    /// The day someone chose to see; nil when it was only the today of then, which is no longer one for who starts now
+    /// (RN-ALI-CARDAPIO-028).
+    func chosenDate(today: DiaryDay) -> DiaryDay? { date == dateToday && date != today ? nil : date }
     /// "Ajustar" of a suggested target: "Alterar meta" opens with it instead of the target in force (RF-ALI-MACRO-010).
     public var draftTargets: Targets?
     /// What ended after its screen was left, said on whatever screen the person is on (RN-ALI-DIARIO-024).
@@ -140,6 +146,7 @@ public final class FoodsChanges {
     func signedOut() {
         memberId = nil
         date = nil
+        dateToday = nil
         draftTargets = nil
         notice = nil
         said = nil

@@ -56,7 +56,7 @@ public protocol MenuClock: Sendable { func today() -> MenuDay }
 
 public struct SystemMenuClock: MenuClock {
     let timeZone: TimeZone
-    public init(timeZone: TimeZone = .current) { self.timeZone = timeZone }
+    public init(timeZone: TimeZone = .autoupdatingCurrent) { self.timeZone = timeZone }
     public func today() -> MenuDay { MenuDay(Date(), timeZone: timeZone) }
 }
 
