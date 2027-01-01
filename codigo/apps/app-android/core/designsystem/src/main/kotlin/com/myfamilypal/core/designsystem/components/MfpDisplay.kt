@@ -246,12 +246,13 @@ fun MfpIconButton(
     checked: Boolean? = null,
     /** Glyph of a quieter `Standard` button, such as the grip of a list. */
     quiet: Boolean = false,
+    glyphSize: Dp = 22.dp,
 ) {
     val c = MfpTheme.colors
     val m = modifier.size(if (large) 48.dp else 44.dp).semantics { if (busy) stateDescription = "carregando" }
     val glyph: @Composable () -> Unit = {
         if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
-        else Icon(icon, contentDescription = label, modifier = Modifier.size(22.dp))
+        else Icon(icon, contentDescription = label, modifier = Modifier.size(glyphSize))
     }
     val action = { if (!busy) onClick() }
     if (checked != null) {
@@ -263,7 +264,7 @@ fun MfpIconButton(
             // A toggle keeps its style's look when off (tonal: the secondary fill, as the prototype's "+" on a food row).
             colors = IconButtonDefaults.iconToggleButtonColors(
                 containerColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryBg else androidx.compose.ui.graphics.Color.Transparent,
-                contentColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryFg else c.textPrimary,
+                contentColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryFg else if (quiet) c.textSecondary else c.textPrimary,
                 // Filled when on: the primary pair (the "chosen" check of a food row in the prototype).
                 checkedContainerColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryBg else c.actionSecondaryBg,
                 checkedContentColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryFg else c.actionSecondaryFg,
@@ -389,14 +390,24 @@ fun MfpListItemIcon(icon: ImageVector, modifier: Modifier = Modifier, module: Mf
 
 /** Lista dividida: um cartão com divisórias entre as linhas (grupos de configurações e atalhos). Use `divided = true` nas linhas. */
 @Composable
-fun MfpDividedList(modifier: Modifier = Modifier, items: List<@Composable () -> Unit>) {
+fun MfpDividedList(
+    modifier: Modifier = Modifier,
+    /** `true` draws the line inside the height of the row, as the `border-box` of the web list: rows of one height, all in view. */
+    lineInside: Boolean = false,
+    items: List<@Composable () -> Unit>,
+) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     // The 1 dp border takes room at the sides, as in CSS: a description breaks its line where the prototype does.
     Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape).padding(horizontal = 1.dp)) {
         items.forEachIndexed { index, item ->
-            if (index > 0) HorizontalDivider(color = c.borderDefault)
-            item()
+            if (index > 0 && !lineInside) HorizontalDivider(color = c.borderDefault)
+            if (lineInside && index < items.lastIndex) Box {
+                item()
+                HorizontalDivider(Modifier.align(Alignment.BottomCenter), color = c.borderDefault)
+            } else {
+                item()
+            }
         }
     }
 }

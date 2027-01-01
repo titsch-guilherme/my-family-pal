@@ -84,7 +84,7 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
 
     /** [initial]: what it asked was done, or not, before this screen opened. */
     fun begin(initial: Conversation = Conversation()) {
-        state.update { it.copy(outcomes = actionsOf(initial).associate { (key) -> key to ActionOutcome.Past }) }
+        state.update { it.copy(outcomes = pastOf(initial)) }
         scope.launch { device.changes.collect { read() } }
         scope.launch {
             device.sent.collect { sessionId ->
@@ -234,6 +234,14 @@ class Coach(private val device: WorkoutOnDevice, private val scope: CoroutineSco
             tell(key, if (undone) ActionOutcome.Undone else ActionOutcome.Done())
             if (!undone) notify(CoachNotice.Failed)
         }
+    }
+
+    private fun pastOf(conversation: Conversation) = actionsOf(conversation).associate { (key) -> key to ActionOutcome.Past }
+
+    /** Another conversation comes to the screen: what it asked of the workout is only told, never done again. */
+    fun resume(stored: Conversation) {
+        forget()
+        state.update { it.copy(outcomes = pastOf(stored)) }
     }
 
     /** "Nova conversa": what the old one asked is no longer on the screen. */

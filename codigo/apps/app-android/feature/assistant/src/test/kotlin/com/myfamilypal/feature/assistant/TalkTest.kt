@@ -6,20 +6,25 @@ import com.myfamilypal.feature.assistant.application.Talk
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
 import com.myfamilypal.feature.assistant.domain.AssistantRequest
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.Feedback
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
 import com.myfamilypal.feature.assistant.domain.Photo
+import com.myfamilypal.feature.assistant.domain.Rating
 import com.myfamilypal.feature.assistant.domain.Role
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.runCurrent
-import kotlinx.coroutines.test.runTest
+import com.myfamilypal.feature.assistant.domain.UndoResult
+import com.myfamilypal.feature.assistant.fake.PrototypeConversations
+import com.myfamilypal.feature.assistant.fake.PrototypeWorkouts
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 
 /** One request at a time, and what becomes of it when it is stopped, cut or refused. */
 class TalkTest {
@@ -84,6 +89,20 @@ class TalkTest {
         assertEquals("c1", talk.now.conversationId)
         assertEquals(listOf("r1", "r1:cut"), talk.now.messages.map { it.messageId })
         assertTrue(talk.now.outdated)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-011) stopping after a workout was saved on the panel still marks the answer as interrupted`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        talk.workoutSaved(PrototypeWorkouts.finished)
+        talk.stop()
+        assertEquals(listOf("r1", "r1:cut", "workout:${PrototypeWorkouts.finished.sessionId}"), talk.now.messages.map { it.messageId })
+        assertEquals(MessageState.Interrupted, talk.now.messages[1].state)
+        gateway.asked[0].says(AnswerEvent.Started("c1", "a1"))
+        runCurrent()
+        assertEquals(listOf("c1" to "a1"), gateway.stopped)
+        assertEquals("c1", talk.now.conversationId)
     }
 
     @Test
@@ -211,5 +230,51 @@ class TalkTest {
         runCurrent()
         assertNull(talk.reload())
         assertEquals(photo, talk.now.messages.first().photo)
+    }
+
+    private val undoable = PrototypeConversations.byState.getValue("resultado")
+
+    @Test
+    fun `(RF-IA-CONVERSA-017) ratings go one at a time, and only the last touch counts`() = runTest {
+        val talk = Talk(gateway, backgroundScope, undoable)
+        val first = CompletableDeferred<MfpResult<Unit>>()
+        gateway.ratings += first
+        gateway.ratings += CompletableDeferred<MfpResult<Unit>>(MfpResult.Failure(MfpError.Network()))
+        talk.rate("resultado-2", Feedback(Rating.Helped))
+        talk.rate("resultado-2", Feedback(Rating.NotHelped))
+        runCurrent()
+        assertEquals(1 to Rating.NotHelped, gateway.rated.size to talk.now.messages.last().rating)
+        first.complete(MfpResult.Success(Unit))
+        runCurrent()
+        // The second did not arrive: what the service took is what shows.
+        assertEquals(Rating.Helped to "resultado-2", talk.now.messages.last().rating to talk.now.notRated)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-005) the undo answered after another conversation came says nothing of it`() = runTest {
+        val talk = Talk(gateway, backgroundScope, undoable)
+        talk.undo("act-resultado")
+        runCurrent()
+        // Nothing else is asked while it is on its way, and it is not read again.
+        talk.undo("act-resultado")
+        ask(talk, "r1")
+        talk.reload()
+        assertEquals(Triple(1, 0, 0), Triple(gateway.undone.size, gateway.asked.size, gateway.reads))
+        talk.restart()
+        gateway.undo.complete(MfpResult.Success(UndoResult.Refused))
+        runCurrent()
+        assertEquals(Conversation(), talk.now)
+    }
+
+    @Test
+    fun `(RF-IA-CONVERSA-009) the answer arriving in the old conversation does not reach the resumed one`() = runTest {
+        val talk = Talk(gateway, backgroundScope)
+        ask(talk, "r1")
+        talk.resume(undoable)
+        gateway.asked[0].says(AnswerEvent.Started("c1", "a1"), AnswerEvent.TextDelta("a1", 0, "Olá"))
+        runCurrent()
+        assertEquals(undoable, talk.now)
+        ask(talk, "r2")
+        assertEquals("conv-resultado", gateway.asked[1].conversationId)
     }
 }
