@@ -178,6 +178,32 @@ import UIKit
         try await refeicao("cardapio-trocar-receita", m)
     }
 
+    @Test("[RF-ALI-RESTRICAO-004] C05 cardapio-refeicao-nao-lida")
+    func cardapioRefeicaoNaoLida() async throws { try await refeicao("cardapio-refeicao-nao-lida", await semLeitura()) }
+
+    @Test("[RF-ALI-RESTRICAO-004] C06 cardapio-trocar-nao-lida")
+    func cardapioTrocarNaoLida() async throws {
+        let m = await semLeitura()
+        await m.choose("Strogonoff leve de frango")
+        #expect(m.confirm != nil)
+        try await refeicao("cardapio-trocar-nao-lida", m)
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C07 cardapio-trocar-sem-lista")
+    func cardapioTrocarSemLista() async throws {
+        let w = MenuWorld(.unreadMember)
+        await w.edit { $0.failMembers = true }
+        let m = await w.adjust(MenuDay(2026, 12, 8), .lunch)
+        await m.choose("Sopa de lentilha")
+        #expect(m.confirm != nil)
+        try await refeicao("cardapio-trocar-sem-lista", m)
+    }
+
+    /// Lunch of 8 December with the restrictions of Lia not read, as the `sem-leitura` persona of the web.
+    private func semLeitura() async -> MenuMealModel {
+        await MenuWorld(.unreadMember).adjust(MenuDay(2026, 12, 8), .lunch)
+    }
+
     @Test("[RF-ALI-CARDAPIO-016] C01 cardapio-montar-inicio")
     func montarInicio() async throws { try await passo("cardapio-montar-inicio", await montagem().plan()) }
 

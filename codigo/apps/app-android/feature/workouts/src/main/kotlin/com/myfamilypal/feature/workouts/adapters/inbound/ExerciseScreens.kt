@@ -813,7 +813,7 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             ChipRow(stringResource(R.string.exercises_primary_muscle)) {
                 val shown = if (f.allMuscles) f.muscleOrder else (f.suggested + f.primaries).distinct()
                 shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, onClick = { viewModel.selectMuscle(m) }, leading = null) }
-                if (!f.allMuscles) MfpChip(stringResource(R.string.exercises_more_muscles), onClick = viewModel::showAllMuscles)
+                if (!f.allMuscles) MfpChip(stringResource(R.string.exercises_more_muscles), action = true, onClick = viewModel::showAllMuscles)
             }
         }
         EquipmentSelect(f.equipment, f.equipmentOrder, v, viewModel::setEquipment)

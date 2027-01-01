@@ -43,6 +43,11 @@ export class MemoryTable implements DocumentClientLike {
 
   async send(command: unknown): Promise<unknown> {
     const name = (command as object).constructor.name;
+    if (name === 'BatchWriteCommand') {
+      const tables = Object.values((command as { input: { RequestItems: Record<string, ReadonlyArray<{ DeleteRequest: { Key: Item } }>> } }).input.RequestItems);
+      for (const { DeleteRequest } of tables.flat()) this.items.delete(idOf(DeleteRequest.Key));
+      return {};
+    }
     const { input } = command as { input: Item & Write };
     if (name === 'GetCommand') return { Item: structuredClone(this.items.get(idOf(input.Key as Item))) };
     if (name === 'QueryCommand') {
@@ -60,12 +65,13 @@ export class MemoryTable implements DocumentClientLike {
     }
     if (name === 'TransactWriteCommand') {
       await this.#interrupt();
-      const writes = (input.TransactItems as ReadonlyArray<{ Put?: Write; Delete?: Write }>).map((w) => (w.Put ?? w.Delete) as Write);
+      const writes = (input.TransactItems as ReadonlyArray<{ Put?: Write; Delete?: Write; ConditionCheck?: Write }>).map((w) => (w.Put ?? w.Delete ?? w.ConditionCheck) as Write);
       const ids = writes.map((w) => idOf((w.Item ?? w.Key) as Item));
       if (new Set(ids).size !== ids.length) throw new Error('Transaction request cannot include multiple operations on one item');
       const reasons = writes.map((w, i) => ({ Code: holds(this.items.get(ids[i] as string), w) ? 'None' : 'ConditionalCheckFailed' }));
       if (reasons.some(({ Code }) => Code !== 'None')) throw named('TransactionCanceledException', { CancellationReasons: reasons });
-      for (const write of writes) this.#apply(write);
+      const checks = (input.TransactItems as ReadonlyArray<{ ConditionCheck?: Write }>).map((w) => w.ConditionCheck);
+      for (const write of writes) if (!checks.includes(write)) this.#apply(write);
       return {};
     }
     throw new Error(`MemoryTable does not know ${name}`);

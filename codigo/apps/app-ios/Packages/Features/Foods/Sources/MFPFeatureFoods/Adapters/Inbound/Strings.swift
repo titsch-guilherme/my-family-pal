@@ -98,7 +98,9 @@ enum T {
     static var addFoodCreateRecipe: String { pick("Criar receita", "Create recipe") }
     static var addFoodHowMuch: String { pick("Quanto?", "How much?") }
     static func addFoodRecipeSubtitle(_ count: String, _ allergen: String, _ restriction: String, _ member: String) -> String { pick("Receita da família · rende \(count) porções · contém \(allergen): atenção à \(restriction) de \(member)", "Family recipe · makes \(count) servings · contains \(allergen): mind \(member)'s \(restriction)") }
+    static func addFoodRecipeSubtitleOne(_ allergen: String, _ restriction: String, _ member: String) -> String { pick("Receita da família · rende 1 porção · contém \(allergen): atenção à \(restriction) de \(member)", "Family recipe · makes 1 serving · contains \(allergen): mind \(member)'s \(restriction)") }
     static func addFoodRestrictionConfirm(_ name: String, _ allergen: String) -> String { pick("\(name) está marcado com \(allergen). O aviso não impede: registrar mesmo assim?", "\(name) is marked as containing \(allergen). The warning doesn't stop you: log it anyway?") }
+    static var addFoodRestrictionConfirmDiet: String { pick("O aviso não impede: registrar mesmo assim?", "The warning doesn't stop you: log it anyway?") }
     static func addFoodRestrictionListTitle(_ count: String) -> String { pick("Atenção a \(count) itens", "Check \(count) items") }
     static var addFoodRestrictionListTitleOne: String { pick("Atenção a 1 item", "Check 1 item") }
     static func addFoodRestrictionListConfirm(_ total: String) -> String { pick("O aviso não impede: registrar os \(total) itens mesmo assim?", "The warning doesn't stop you: log the \(total) items anyway?") }
@@ -386,7 +388,11 @@ enum T {
     static func addFoodLoggedOne(_ name: String, _ meal: String) -> String { pick("\(name) registrado no \(meal).", "\(name) logged in \(meal).") }
     static var addFoodQuickLimit: String { pick("Informe de 1 a 5.000 kcal.", "Enter 1 to 5,000 kcal.") }
     static var addFoodMacroLimit: String { pick("Até 500 g.", "Up to 500 g.") }
+    static func addFoodMacrosAbove(_ n: String) -> String { pick("Pelos macros, seriam cerca de \(n) kcal. Vale o que você informou.", "From the macros, it would be about \(n) kcal. Your number counts.") }
     static var addFoodQuantityInvalid: String { pick("Informe uma quantidade maior que 0.", "Enter a quantity greater than 0.") }
+    static var addFoodQuantityTooLarge: String { pick("Informe uma quantidade menor.", "Enter a smaller quantity.") }
+    static func diaryRestrictionsUncheckedTitle(_ member: String) -> String { pick("Não foi possível conferir as restrições de \(member)", "We couldn't check \(member)'s restrictions") }
+    static func diaryDishGoneConfirm(_ dish: String) -> String { pick("\(dish) não está mais no catálogo. O aviso não impede: registrar mesmo assim?", "\(dish) is no longer in the catalog. The warning doesn't stop you: log it anyway?") }
     static var nutritionUnmarkFavorite: String { pick("Tirar dos favoritos", "Remove from favorites") }
     static var targetsGramsInvalid: String { pick("Use gramas inteiros: até 500 g de proteína, 1.000 g de carboidrato e 400 g de gordura.", "Use whole grams: up to 500 g of protein, 1,000 g of carbs and 400 g of fat.") }
     static var targetsMacroRequired: String { pick("Preencha pelo menos um macro.", "Fill in at least one macro.") }

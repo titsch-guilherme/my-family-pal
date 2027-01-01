@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folh
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-TELA-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-APP-TELA-001 Teclado aberto: campo e ação principal visíveis
@@ -47,13 +47,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Campo no fim do formulário | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C02 Ação principal com o teclado aberto | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C03 Série do treino durante o descanso | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C04 Passar para o próximo campo | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C05 Fonte grande e tela baixa | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
-| C05 Fonte grande e tela baixa | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E11 | passou |
-| C06 Avançar no teclado numérico do iPhone | ios |  |  |  |  |  |
+| C01 Campo no fim do formulário | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C02 Ação principal com o teclado aberto | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C03 Série do treino durante o descanso | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C04 Passar para o próximo campo | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C05 Fonte grande e tela baixa | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
+| C05 Fonte grande e tela baixa | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C06 Avançar no teclado numérico do iPhone | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
 | C01 Campo no fim do formulário | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C02 Ação principal com o teclado aberto | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C03 Série do treino durante o descanso | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
@@ -70,7 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppTela001Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E11 | passou |
+| C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E12 | passou |
 | C07 Celular deitado (decidido em 2026-12-28, DEC-2542) | web |  |  |  |  |  |
 
 ## 2. Execuções
@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-31 | `98ddc0b6c1` | Local (swift test, macOS) | passou | [PR 1062](https://github.com/titsch-guilherme/my-family-pal/pull/1062); Core 206 testes, com os do lugar da ação principal em `SheetAndKeyboardTests` |
 | E10 | 2026-12-31 | `98ddc0b6c1` | Local macOS: Xcode, simuladores iPhone 18 Pro e 18 Pro Max | passou | [PR 1062](https://github.com/titsch-guilherme/my-family-pal/pull/1062); `KeyboardAndSheetUITests` inteira no 18 Pro, com os oito casos novos do C07 (DIV-2593) e o do cardápio depois da DIV-2446; os C07 também no 18 Pro Max, em `aca6b3becc`, e o do cardápio em `8548e4c818`; jornada 00/01 contra dev, de primeira |
 | E11 | 2026-12-31 | `a2cb4e4d1e` | Local macOS: swift test e Xcode, simuladores iPhone 18 Pro e 18 Pro Max | passou | [PR 1081](https://github.com/titsch-guilherme/my-family-pal/pull/1081); `KeyboardAndSheetUITests` inteira no 18 Pro, 24 de 24, com o C03 (o descanso em uma linha, DIV-2449) e o C07 da série com o iPhone deitado, que passou também no 18 Pro Max; Core 207 testes |
+| E12 | 2027-01-01 | `b196a10239` | Local macOS: swift test e Xcode, simulador iPhone 18 Pro Max | passou | [PR 1142](https://github.com/titsch-guilherme/my-family-pal/pull/1142); `KeyboardAndSheetUITests` inteira, 31 de 31, com o C06 na série do treino em andamento e na folha "Editar séries e descanso"; Core 208 testes; jornada 00/01 contra dev, de primeira, em `0933682b7a` |
 
 ## 3. RNF verificados junto
 
@@ -115,4 +116,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 Nenhum.
 
 - O Chromium não abre o teclado do celular: `check-keyboard.mjs` troca a `visualViewport` por uma que encolhe como a do celular; os toques são reais (protocolo do DevTools). A conferência num aparelho com Safari e com Chrome fica para o ambiente `dev`.
-- iOS: o C06 segue adiado. O botão do teclado numérico diz "Registrar série" na execução, e o caso pede "Próximo": a escolha é do responsável (DIV-2448).
+- iOS: o C06 saiu do adiamento (DEC-638) depois da r42 do 03, que pôs "Próximo" na carga da série do treino e nenhuma barra nas repetições (SAU-P-50, DIV-2448).

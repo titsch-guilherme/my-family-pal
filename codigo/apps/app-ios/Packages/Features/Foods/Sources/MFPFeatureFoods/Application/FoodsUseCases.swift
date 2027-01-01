@@ -121,8 +121,8 @@ public final class FoodsUseCases: Sendable {
                                          ingredientAmounts: ingredientAmounts)
     }
     public func update(_ c: FoodsContext, entryId: String, meal: Meal? = nil, measureId: String? = nil, quantity: Double? = nil,
-                       ingredientAmounts: [IngredientAmount] = []) async throws {
-        try await gateway.updateEntry(familyId: c.familyId, entryId: entryId, meal: meal, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts)
+                       ingredientAmounts: [IngredientAmount] = [], quick: QuickChanges? = nil) async throws {
+        try await gateway.updateEntry(familyId: c.familyId, entryId: entryId, meal: meal, measureId: measureId, quantity: quantity, ingredientAmounts: ingredientAmounts, quick: quick)
     }
     public func remove(_ c: FoodsContext, entryId: String) async throws { try await gateway.deleteEntry(familyId: c.familyId, entryId: entryId) }
     @discardableResult

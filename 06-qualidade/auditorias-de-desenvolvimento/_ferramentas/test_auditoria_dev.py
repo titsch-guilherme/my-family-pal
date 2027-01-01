@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tokenize
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -1843,6 +1844,36 @@ class NomesDosTestesSwiftTest(unittest.TestCase):
             nomes = ad.nomes_swift()
         self.assertEqual(nomes, {("HomeTests.SameTests", "dependent"): "[RF-INI-A-001] C01 Dependente",
                                  ("GoalsTests.SameTests", "dependent"): "[RF-SAU-B-002] C02 Dependente"})
+
+
+class PythonDoMacTest(unittest.TestCase):
+    """The `python3` of the MacBook Air is 3.9, which rejects what f-strings only accept since 3.12."""
+
+    @unittest.skipUnless(hasattr(tokenize, "FSTRING_START"), "only Python 3.12+ splits an f-string into tokens")
+    def test_no_tool_needs_the_f_strings_of_python_3_12(self):
+        raiz = Path(__file__).resolve().parents[3]
+        erros = []
+        for arq in sorted(raiz.glob("*/**/_ferramentas/*.py")):
+            if {"node_modules", ".claude"} & set(arq.relative_to(raiz).parts):
+                continue
+            aspas = []
+            with open(arq, encoding="utf-8") as f:
+                for t in tokenize.generate_tokens(f.readline):
+                    if t.type == tokenize.FSTRING_START:
+                        nova = t.string.lstrip("rRfFbB")
+                    elif t.type == tokenize.STRING:
+                        nova = t.string.lstrip("rRbBuU")
+                        nova = nova[:3] if nova[:3] in ('"""', "'''") else nova[0]
+                    elif t.type == tokenize.FSTRING_END:
+                        aspas.pop()
+                        continue
+                    else:
+                        continue
+                    if aspas and (nova in aspas or "\\" in t.string):
+                        erros.append(f"{arq.relative_to(raiz)}:{t.start[0]}")
+                    if t.type == tokenize.FSTRING_START:
+                        aspas.append(nova)
+        self.assertEqual(erros, [])
 
 
 if __name__ == "__main__":

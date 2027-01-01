@@ -67,6 +67,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Dias não previstos | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Dependente com conta | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-habito.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Dias sem marcar | tar | — | N/A — a cor e o texto dos dias vazios são da tela | — | — | — |
+| C01 Mês do hábito | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-habito.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Dias sem marcar | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-habito.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Dias não previstos | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-habito.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Dependente com conta | web | — | N/A — a recusa é do serviço, e o caso não pede teste na tela; provado no servico-tarefas-e-calendario | — | — | — |
 
 ## 2. Execuções
 
@@ -75,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `186cd4de5f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#664; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-31 | `fc4ca8f40e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#1120; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

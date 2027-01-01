@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2027-01-01-r29",
+  "gerado_em": "2027-01-01T00:23:38",
+  "exportado_em": "2027-01-01T00:55:23Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread 'Montar refeição com vários alimentos no cardápio' em 2027-01-01 00:55 UTC ('Aprovar'): seis referências novas no catálogo de ferramentas, dos PRs 1103 e 1125.",
+  "itens": {
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0073d0888fc7b7b5",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    }
+  }
+}

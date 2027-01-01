@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-021
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 45efb85235f858b9
-atualizado: 2026-12-31
+base: 462c57f65bceca3b
+atualizado: 2027-01-01
 ---
 
 # RF-ALI-CARDAPIO-021 · app-android — Montar uma refeição com vários alimentos
@@ -375,7 +375,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-021.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-021 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-CARDAPIO-021.md](../../../../06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-021.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-021 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -400,11 +400,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ver a refeição na semana` | `aa687180ce800c48` |
 | RN | `RN-ALI-CARDAPIO-026` | `37bb0734620bb88c` |
 | RN | `RN-ALI-CARDAPIO-027` | `1a061057385c7e5b` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `dcec9ebec07ea31a` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `415ce96b3b801c8b` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `3e17a70aa48942f0` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `92f8b102e5df506f` |
-| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `7dc0bbcf70d49373` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `de0288b96110a449` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1b02b9ed82c13ac2` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` |
+| Contrato | `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` | `0ab27ad19fd07b60` |
 | Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` |
 | Tela | `alimentacao/Cardapio` | `6a365010745a86a8` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -443,7 +443,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+**Mudar um item à mão e depois adicionar ou tirar outro, antes de salvar (`DIV-2701`).** O web nasceu com este erro, e a revisão do PR 1133 o achou: a tela mostrava 50 g, 1,75, 1,75 e 105 g, e o cardápio guardava 50 g, 3, 3 e 180 g. Para nascer certo aqui:
+
+1. A prévia (`PreviewMenuDay.adjust`) leva tudo o que foi mudado à mão e ainda não foi salvo (`servings`, `itemAmounts`, `ingredientAmounts`), e "Salvar" manda os mesmos campos no `UpdateMenuMeal`.
+2. O que for mudado **depois** da última prévia, com item posto ou tirado ou depois de "Voltar ao calculado", vai com a porção do prato que está na tela (`servings`) e com todo item que difere dela. Sem isso o serviço recalcula os outros itens.
+3. Repita os testes `C04` "mudar um item e depois adicionar outro" e "mudar um item depois de tirar outro" de `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-021.test.tsx`; a lógica está em `modules/menu/src/domain/adjust.ts` (`changesOf`, `changesOn`, `reworks`).
+
+**"Copiar de":** o aviso de restrição vem da prévia do serviço, porque a lista de pratos só tem receitas e alimentos marcados para o cardápio.
 <!-- manual:fim -->
 
 ## Histórico
@@ -451,3 +457,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-31 | criada | gerada a partir do RF aprovado |
+| 2027-01-01 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (dcec9ebe→de0288b9); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (415ce96b→98b39ccb); Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (3e17a70a→1b02b9ed); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (92f8b102→a891ebeb); Contrato `codigo/contratos/nutrition/queries/PreviewMenuDay.v1.json` (7dc0bbcf→0ab27ad1) |

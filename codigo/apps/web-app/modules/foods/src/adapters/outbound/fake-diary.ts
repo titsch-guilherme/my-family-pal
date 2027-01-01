@@ -22,7 +22,7 @@ import {
   type TargetsHistoryItem,
 } from '../../domain/diary.ts';
 import type { Macros, Measure } from '../../domain/food.ts';
-import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
+import { FoodsError, type FoodsGateway, type PlannedItemLog } from '../../domain/foods-gateway.ts';
 import { ACTIVITY_LEVELS, NUTRITION_GOALS, RESTRICTIONS as RESTRICTION_NAMES, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { DAILY_FOODS, DIARY_ENTRIES, DIARY_TODAY, FAVORITES, HEALTH, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, PLANNED_TOMORROW_TOTALS, RESTRICTIONS, TARGETS, type FakeHealth, type StoredEntry } from './fake-diary-data.ts';
 import { changeIngredients, recipeIngredients, rescaled, withIngredients } from './fake-dishes.ts';
@@ -41,6 +41,7 @@ export const FAKE_DIARY_RECIPES: FakeRecipe[] = [
   { recipeId: 'receita-frango-ao-curry-com-arroz', name: 'Frango ao curry com arroz', perServing: { kcal: 620, proteinG: 43, carbsG: 65, fatG: 19 }, allergens: ['milk'], servings: 4 },
   { recipeId: 'receita-omelete-de-legumes', name: 'Omelete de legumes', perServing: { kcal: 410, proteinG: 27, carbsG: 6, fatG: 31 }, allergens: ['egg'], servings: 2 },
   { recipeId: 'receita-strogonoff-leve-de-frango', name: 'Strogonoff leve de frango', perServing: { kcal: 520, proteinG: 38, carbsG: 48, fatG: 19 }, allergens: ['milk'], servings: 4 },
+  { recipeId: 'receita-arroz-feijao-e-ovo', name: 'Arroz, feijão e ovo', perServing: { kcal: 560, proteinG: 27, carbsG: 78, fatG: 15 }, allergens: ['egg'], servings: 4 },
   { recipeId: 'receita-feijoada', name: 'Feijoada', perServing: { kcal: 810, proteinG: 48, carbsG: 62, fatG: 40 }, allergens: [], servings: 8 },
   { recipeId: 'receita-salada-de-grao-de-bico', name: 'Salada de grão-de-bico', perServing: { kcal: 350, proteinG: 14, carbsG: 45, fatG: 12 }, allergens: [], servings: 3 },
 ];
@@ -59,6 +60,8 @@ export interface FakeDiaryState {
   lateSnack: boolean;
   /** Whether the recipes keep their flexible ingredients. */
   flexibleRecipes?: boolean;
+  /** Whose restrictions fail to be read. */
+  unreadRestrictions?: string;
   /** The health area's data the suggested target reads (DEC-744). */
   health: Record<string, FakeHealth>;
   nextId: number;
@@ -358,6 +361,18 @@ export function fakeDiaryMethods(
       assertNotFuture(input.date);
       const plan = state.planned[input.memberId]?.[input.date]?.find((p) => p.meal === input.meal);
       if (!plan) throw new FoodsError('planned-meal-not-found');
+      if (plan.items) {
+        const chosen = input.items ?? plan.items.map((i): PlannedItemLog => ({ itemId: i.itemId }));
+        const created = chosen.map(({ itemId, quantity, replacement, ingredientAmounts }): StoredEntry => {
+          const item = plan.items!.find((i) => i.itemId === itemId);
+          if (!item) throw new FoodsError('item-not-in-meal');
+          const eaten = replacement ?? (item.itemKind === 'food' ? { kind: 'food' as const, foodId: itemId, measureId: item.serving!.measureId, quantity: quantity ?? item.quantity } : { kind: 'recipe' as const, recipeId: itemId, quantity: quantity ?? item.quantity });
+          const entry = foodEntry({ ...eaten, ...(ingredientAmounts ? { ingredientAmounts } : {}) }, { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId });
+          return { ...entry, kind: entry.kind === 'recipe' ? 'planned' : entry.kind, fromMenu: true };
+        });
+        state.entries = [...state.entries, ...created];
+        return { entryIds: created.map((e) => e.entryId) };
+      }
       // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
       if (input.replacement) {
         const swapped = foodEntry({ ...input.replacement, ...(input.ingredientAmounts ? { ingredientAmounts: input.ingredientAmounts } : {}) }, { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId });
@@ -581,6 +596,7 @@ export function fakeDiaryMethods(
     async getDietaryRestrictions(_familyId, memberId) {
       await wait();
       access(memberId);
+      if (state.unreadRestrictions === memberId) throw new FoodsError('unavailable');
       return restrictionsOf(memberId);
     },
     async setDietaryRestrictions(_familyId, memberId, diet, restrictions) {

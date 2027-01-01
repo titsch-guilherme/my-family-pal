@@ -215,5 +215,25 @@ import ViewInspector
         #expect(row.exercise.sets.map(\.record) == [false, true, false])
         #expect(row.exercise.swappedFrom?.name(.ptBR) == "Remada velha")
         #expect(s.changes?.loadsDiffer == true && !s.canSaveAsWorkout)
+        #expect(s.changes?.added == [] && s.changes?.sets == [] && s.changes?.undone == [] && s.changes?.reordered == false,
+                "a resposta anterior aos campos novos continua valendo")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-017] C09 O treino já salvo diz cada mudança: acrescentado, séries, superset desfeito e ordem (SAU-P-44)")
+    func everyChange() async throws {
+        let body = Self.body.replacingOccurrences(of: #""supersets":[],"other":false"#, with: #"""
+        "supersets":[["Rosca direta","Tríceps na corda"]],"added":["Barra fixa"],"setCounts":[{"exerciseName":"Remada nova","setCount":4}],
+        "supersetsUndone":[["Pullover com halter","Remada curvada com barra"]],"reordered":true,"other":true
+        """#)
+        let t = HTTPWorkoutsGatewayContractTests.RoutedTransport(HTTPWorkoutsGatewayContractTests.routes().merging(["/GetWorkoutSessionSummary": body]) { $1 })
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t))
+        let c = try #require(try await gw.savedSession(id: "s-1").changes)
+        #expect(c == SavedChanges(swaps: [.init(from: "Remada velha", to: "Remada nova")], added: ["Barra fixa"], sets: [.init(exercise: "Remada nova", count: 4)],
+                                  supersets: [["Rosca direta", "Tríceps na corda"]], undone: [["Pullover com halter", "Remada curvada com barra"]],
+                                  reordered: true, other: true, loadsDiffer: true))
+        let lines = try #require(SavedSummaryView.lines(c, workoutName: "Puxar 1")).split(separator: "\n").map(String.init)
+        #expect(lines.count == 6)
+        #expect(lines.contains(T.summaryChangeAdded("Barra fixa", "Puxar 1")) && lines.contains(T.summaryChangeOrder))
+        #expect(lines.contains(T.summaryChangeSupersetUndone(Fmt.list(["Pullover com halter", "Remada curvada com barra"]))))
     }
 }

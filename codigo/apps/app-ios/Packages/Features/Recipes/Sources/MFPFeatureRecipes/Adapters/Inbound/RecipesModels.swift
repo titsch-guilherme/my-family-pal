@@ -755,6 +755,11 @@ public struct IngredientQuantity: Equatable, Sendable {
     /// Grams (or mL) and values of the typed quantity.
     public var computed: (base: Double, values: Macros)? { quantity.map { RecipeRules.ingredientValues(food, measure, quantity: $0) } }
     public var invalid: Bool { tried && quantity == nil }
+    /// What is wrong with the quantity that was refused: too much of it, or none (RF-ALI-DIARIO-003 C05).
+    var error: String? {
+        guard invalid else { return nil }
+        return (Double(TypedNumber.normalized(text, portuguese: RFmt.pt)) ?? 0) > 0 ? T.addFoodQuantityTooLarge : T.addFoodQuantityInvalid
+    }
     /// An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
     public var canFlex: Bool { food.per100.kcal > 0 }
 

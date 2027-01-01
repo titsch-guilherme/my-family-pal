@@ -165,6 +165,25 @@ import ViewInspector
         #expect(await w.gateway.finished.first?.note == "Dormi mal")
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C08 O resumo mostra uma linha para cada mudança do treino (SAU-P-43)")
+    func oneLineForEachChange() async throws {
+        let (w, session, i) = try await pullover()
+        var s = try #require(session.session)
+        let original = await w.workout("w-pull1")
+        let name = s.exercises[i].exercise.name(.ptBR), sets = s.exercises[i].sets.count
+        SessionRules.addSet(&s, exercise: i)
+        SessionRules.addExercise(&s, ex("plank"), id: "new", history: [])
+        s.endedAt = w.clock.now
+        session.flow.session = s
+        session.flow.sessionWorkout = original
+        let m = SummaryModel(useCases: w.uc, flow: session.flow)
+        await m.load()
+        let view = SummaryView(model: m, onSaved: {}, onDiscarded: {})
+        let box = try view.inspect().find(MfpCheckbox.self, where: { (try? $0.find(text: T.summaryUpdateWorkout)) != nil })
+        let lines = [T.summaryChangeAdded(ex("plank").name(.ptBR), "Puxar 1"), T.healthJoinDot(name, T.healthCountSets(sets + 1))]
+        #expect(throws: Never.self) { try box.find(text: lines.joined(separator: "\n")) }
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] \"Descanso\" muda o descanso das próximas séries, de 0:00 a 10:00")
     func rest() async throws {
         let (_, m, i) = try await pullover()

@@ -167,6 +167,7 @@ struct HealthActionRow: View {
     var meta: String?
     var danger = false
     let action: () -> Void
+    @MfpLargeTextOnPhone private var largeText
     var body: some View {
         // `mfp-list-item` em cartão, com o ícone na caixa `mfp-list-item__icon` (44 × 44, `bg-subtle`, desenho de 22,
         // DIV-067). A ação de risco pinta o rótulo em `danger-fg` e a caixa em `danger-bg` com o ícone em `danger-fg`.
@@ -179,7 +180,7 @@ struct HealthActionRow: View {
                     .background(danger ? MfpColor.dangerBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(tint).lineLimit(1)
+                    Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(tint).lineLimit(largeText ? nil : 1)
                     if let meta {
                         Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
                             .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)

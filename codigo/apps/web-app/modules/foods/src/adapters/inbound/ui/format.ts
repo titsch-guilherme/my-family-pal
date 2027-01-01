@@ -65,6 +65,12 @@ export const shortDate = (iso: string) =>
 /** Allergen names joined as a sentence ("leite e ovo"). */
 export const joinNames = (names: readonly string[]) => new Intl.ListFormat(lang(), { style: 'long', type: 'conjunction' }).format(names);
 
+/** The items of a meal by name: up to three, or two and how many are left (RN-ALI-CARDAPIO-026 d). */
+export function plateName(names: readonly string[]): string {
+  const inside = names.map((name, i) => (i > 0 && lang() === 'pt-BR' && !/^\p{Lu}{2}/u.test(name) ? name.charAt(0).toLocaleLowerCase(lang()) + name.slice(1) : name));
+  return inside.length > 3 ? t.menu.plateMore(inside[0]!, inside[1]!, String(inside.length - 2)) : joinNames(inside);
+}
+
 export const lower = (text: string) => text.toLocaleLowerCase(lang());
 
 /** Calories of `base` g (or mL) of a food stored per 100. */

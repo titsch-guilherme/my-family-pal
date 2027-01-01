@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
 import android.icu.text.ListFormatter
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -122,6 +123,8 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
         return
     }
 
+    // The system back does what the arrow does: from the second step on, one step, and what was typed stays (DIV-2656).
+    BackHandler(enabled = form.step != AssessmentStep.Protocol, onBack = vm::back)
     val dock: @Composable () -> Unit = when (form.step) {
         AssessmentStep.Protocol -> ({ HealthDock(stringResource(R.string.common_continue), vm::next) })
         AssessmentStep.Fields -> ({ HealthDock(stringResource(R.string.assessment_save), vm::requestSave, enabled = vm.canSave(form) && !busy) })

@@ -253,10 +253,10 @@ describe('RF-INI-ATALHO-001 Atalhos no Início', () => {
     fireEvent.click(within(area).getByRole('link', { name: 'Medidas' }));
     expect(where()).toBe('/measurements');
   });
-  it('[RF-INI-ATALHO-001] C01 o destino de tarefas tem o nome dele', async () => {
-    await renderHome({ navigation: { shortcuts: resolveShortcuts(['tasks'], DESTINATIONS) } });
+  it('[RF-INI-ATALHO-001] C01 os destinos de tarefas e do calendário têm o nome deles', async () => {
+    await renderHome({ navigation: { shortcuts: resolveShortcuts(['tasks', 'calendar'], DESTINATIONS) } });
     const area = screen.getByRole('region', { name: 'Atalhos' });
-    expect(within(area).getAllByRole('link').map((a) => a.textContent)).toEqual(['Tarefas']);
+    expect(within(area).getAllByRole('link').map((a) => a.textContent)).toEqual(['Tarefas', 'Calendário']);
   });
   it('[RF-INI-ATALHO-001] C03 Sem atalhos: a área não aparece', async () => {
     await renderHome();
