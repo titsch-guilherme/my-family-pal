@@ -499,7 +499,10 @@ public actor FakeFoodsGateway: FoodsGateway {
         return RecentAndFavorites(recent: recent, favorites: familyFavorites())
     }
 
+    /// The logs wait and fail as the reads do, by this id.
+    public static let logs = "logFood"
     public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
+        try await read(Self.logs)
         let me = try access(memberId)
         try assertNotFuture(date)
         guard !items.isEmpty, items.count <= 20 else { throw refused("invalid-items") }

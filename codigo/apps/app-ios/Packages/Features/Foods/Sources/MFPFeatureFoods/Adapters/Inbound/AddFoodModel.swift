@@ -286,7 +286,9 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public var lookupRetryDelay: Duration = .milliseconds(700)
     private var searchTask: Task<Void, Never>?
     /// "Registrar" is waiting for what tells whether to ask about a restriction.
-    public private(set) var checking = false
+    public var checking: Bool { checkingId != nil }
+    private var checkingId: Int?
+    private var checks = 0
     /// Counts what "Quanto?" opened and closed: details asked for another item are late.
     private var opened = 0
     private var detailReading: Task<Error?, Never>?
@@ -370,7 +372,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         update { $0.quick = q }
     }
 
-    public func setMeal(_ meal: Meal) { update { $0.meal = meal } }
+    public func setMeal(_ meal: Meal) { drop(); update { $0.meal = meal } }
 
     public func setTab(_ tab: Tab) { update { $0.tab = tab; $0.text = ""; $0.search = nil } }
 
@@ -413,15 +415,18 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     /// "+" adds the item to the chosen ones; on a chosen one it takes it out (RF-ALI-DIARIO-017).
     public func toggle(_ c: Chosen) {
+        drop()
         update { s in if s.isChosen(c.id) { s.chosen.removeAll { $0.id == c.id } } else { s.chosen = s.choosing(c) } }
     }
 
     /// "Escolher" of "Quanto?": adds or replaces with the quantity and measure chosen.
     public func choose(_ c: Chosen) {
+        drop()
         update { $0.chosen = $0.choosing(c) }
     }
 
     public func openDetail(_ c: Chosen) async {
+        leave()
         opened += 1
         detailFood = nil
         detailRecipe = nil
@@ -430,7 +435,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         _ = await readDetail(s.context, c).value
     }
 
-    public func closeDetail() { opened += 1; clearError() }
+    public func closeDetail() { leave(); opened += 1; clearError() }
 
     /// The details, unless "Quanto?" already shows another item: an answer that comes late must not take the place of its own.
     /// It answers with the failure, if any.
@@ -471,11 +476,19 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     /// Before "Registrar" decides whether to ask about a restriction (RF-ALI-RESTRICAO-005): waits for what is still being read and
     /// reads once more what failed, because restrictions that are not known are not the same as none. False: nothing is to be
-    /// logged, because it failed again (`error` says so) or because "Quanto?" was left meanwhile.
-    public func readyToLog(_ c: Chosen) async -> Bool {
-        guard !checking, let s = current else { return false }
-        checking = true
-        defer { checking = false }
+    /// logged, because it failed again (`error` says so) or because "Quanto?" was left meanwhile. `logging`: the item with the
+    /// quantity and measure on screen, logged without it when it is left during the wait (RN-ALI-DIARIO-024).
+    public func readyToLog(_ c: Chosen, logging: Chosen? = nil) async -> Bool {
+        guard !checking, !busy, let s = current else { return false }
+        checks += 1
+        let mine = checks
+        checkingId = mine
+        let mineRequest = logging.map { Request(s, [$0], name: $0.name, signOuts: changes.signOuts) }
+        request = mineRequest
+        defer {
+            if checkingId == mine { checkingId = nil }
+            if let mineRequest, request === mineRequest { request = nil }
+        }
         clearError()
         let asked = opened
         _ = await restrictionsReading?.value
@@ -506,7 +519,10 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public func logChosen() async {
         guard !busy, let s = current, !s.chosen.isEmpty else { return }
         let items = s.chosen.map(\.toCheck)
+        let mine = Request(s, s.chosen, name: s.chosen.count == 1 ? s.chosen[0].name : nil, signOuts: changes.signOuts)
+        if !checkingChosen { request = mine }
         await ask({ [useCases] in try await useCases.restrictionWarning(s.context, member: s.memberId, memberName: s.memberName, items: items) }) { await $0.log(s.chosen) }
+        if request === mine { request = nil }
     }
 
     /// "Adicionar N itens" and "Adicionar ao almoço": hands the items over to the menu, or asks once about everyone who eats the
@@ -545,8 +561,95 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         await go?(self)
     }
 
-    /// "Cancelar" of the warning, or the list was left: nothing is logged and what was chosen stays (C04).
-    public func cancelLog() { asking = nil; warning = nil; warned = nil }
+    /// "Cancelar" of the warning, or "Descartar": nothing is logged and what was chosen stays (C04). What was already sent
+    /// cannot be taken back: it ends by itself.
+    public func cancelLog() {
+        if request?.sent == true { leave() }
+        drop()
+        warning = nil
+        warned = nil
+    }
+
+    // MARK: Left while logging (RF-ALI-DIARIO-021, RN-ALI-DIARIO-024)
+
+    /// One "Registrar", with the day, the meal and the person of the tap.
+    private final class Request {
+        let state: State, items: [Chosen], count: Int, name: String?, signOuts: Int
+        /// The log is on its way to the service, no longer the reads before it.
+        var sent = false
+        var left = false
+        /// Chosen items on their way to the diary, which come back if they do not enter it.
+        var takenOut: [Chosen] = []
+        init(_ state: State, _ items: [Chosen], name: String?, signOuts: Int) {
+            self.state = state; self.items = items; count = max(items.count, 1); self.name = name; self.signOuts = signOuts
+        }
+    }
+    /// What the screen waits for now.
+    private var request: Request?
+    /// The last log that goes on without its screen (the tests wait for it).
+    private(set) var goingOn: Task<Void, Never>?
+
+    /// What was asked to be logged changed: the reads still on their way are not about it any more.
+    private func drop() {
+        asking = nil
+        if request?.sent == false { request = nil }
+    }
+
+    /// The person went to another screen after "Registrar": the log goes on by itself, once, and the app says how it ended.
+    /// What waits for an answer of the person stays as it is: the warning covers the screen.
+    public func leave() {
+        guard warning == nil else { return }
+        asking = nil
+        checkingId = nil
+        guard let r = request else { return }
+        request = nil
+        r.left = true
+        update { s in
+            r.takenOut = s.chosen.filter { c in r.items.contains { $0.id == c.id } }
+            s.chosen.removeAll { c in r.items.contains { $0.id == c.id } }
+        }
+        // Already sent: `send` sees it was left when the answer comes.
+        if r.sent { letGo() } else { goingOn = Task { await goOn(r) } }
+    }
+
+    /// The reads before the log, without the screen. A restriction is not asked about over another screen: nothing is logged.
+    private func goOn(_ r: Request) async {
+        let s = r.state
+        do {
+            let warning = try await useCases.restrictionWarning(s.context, member: s.memberId, memberName: s.memberName, items: r.items.map(\.toCheck))
+            guard r.signOuts == changes.signOuts else { return }
+            if warning != nil { return notLogged(r, .notLoggedRestriction(count: r.count, name: r.name)) }
+            try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: r.items.map(\.logItem))
+        } catch {
+            return notLogged(r, .notLogged(count: r.count, name: r.name))
+        }
+        await loggedAway(r)
+    }
+
+    private func notLogged(_ r: Request, _ notice: FoodsNotice) {
+        guard r.signOuts == changes.signOuts else { return }
+        update { s in s.chosen += r.takenOut.filter { c in !s.isChosen(c.id) } }
+        changes.say(notice)
+    }
+
+    private func loggedAway(_ r: Request) async {
+        guard r.signOuts == changes.signOuts else { return }
+        changes.say(.logged(count: r.count, name: r.name, meal: r.state.meal))
+        await readDay(r.state)
+    }
+
+    /// Sends the log of `r`. True: it entered, and the person is still on the screen.
+    private func send(_ r: Request, _ items: [LogItem]) async -> Bool {
+        let s = r.state
+        guard !busy else { return false }
+        r.sent = true
+        request = r
+        let ok = await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: items) }, handled: { _ in r.left })
+        if request === r { request = nil }
+        guard r.left else { return ok }
+        if ok { await loggedAway(r) } else { notLogged(r, .notLogged(count: r.count, name: r.name)) }
+        return false
+    }
 
     /// RF-ALI-DIARIO-009 C01: the heart of "Quanto?".
     public func setFavorite(_ c: Chosen, _ favorite: Bool) async {
@@ -557,15 +660,16 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     /// CMD-LogFood with the items; back to the diary, which says what was logged.
     public func log(_ items: [Chosen], quickName: String? = nil) async {
         guard let s = current else { return }
-        if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: items.map(\.logItem)) }) {
-            await finish(s, count: items.count, name: items.count == 1 ? items[0].name : quickName, logged: items.map(\.id))
+        let name = items.count == 1 ? items[0].name : quickName
+        if await send(Request(s, items, name: name, signOuts: changes.signOuts), items.map(\.logItem)) {
+            await finish(s, count: items.count, name: name, logged: items.map(\.id))
         }
     }
 
     /// RF-ALI-DIARIO-007: quick calories (description optional).
     public func logQuick(_ values: Macros, name: String?, defaultName: String) async {
         guard let s = current else { return }
-        if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: [.quick(values: values, name: name)]) }) {
+        if await send(Request(s, [], name: name ?? defaultName, signOuts: changes.signOuts), [.quick(values: values, name: name)]) {
             await finish(s, count: 1, name: name ?? defaultName, logged: [])
         }
     }
@@ -580,6 +684,10 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         }
         done = true
         logs += 1
+        await readDay(s)
+    }
+
+    private func readDay(_ s: State) async {
         let diary = try? await useCases.day(s.context, member: s.memberId, date: s.date)
         if let diary { update { $0.diary = diary } }
         await refreshQuick()
@@ -590,7 +698,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     /// Counts the steps of the reader opened and closed: an answer asked in an earlier one is late (DIV-2222).
     private var step = 0
 
-    public func openScanner() { step += 1; clearError(); update { $0.scan = .camera } }
+    public func openScanner() { leave(); step += 1; clearError(); update { $0.scan = .camera } }
     public func typeCode() { step += 1; clearError(); update { $0.scan = .typing(text: "", tried: false) } }
     public func closeScanner() { step += 1; clearError(); update { $0.scan = nil } }
 

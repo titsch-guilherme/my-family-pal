@@ -33,6 +33,10 @@ public enum FoodsNotice: Equatable, Sendable {
     case restrictionsSaved
     /// "Pão italiano registrado no café da manhã." or "2 itens registrados no café da manhã."
     case logged(count: Int, name: String?, meal: Meal)
+    /// "Registrar" was left and nothing entered the diary: a restriction to check first, or a read or the log that failed
+    /// (RN-ALI-DIARIO-024). `name`: of the only item.
+    case notLoggedRestriction(count: Int, name: String?)
+    case notLogged(count: Int, name: String?)
     /// A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued.
     case offline
 }
@@ -95,6 +99,17 @@ public final class FoodsChanges {
     public var date: DiaryDay?
     /// "Ajustar" of a suggested target: "Alterar meta" opens with it instead of the target in force (RF-ALI-MACRO-010).
     public var draftTargets: Targets?
+    /// What ended after its screen was left, said on whatever screen the person is on (RN-ALI-DIARIO-024).
+    public struct Said: Equatable, Sendable {
+        let id: Int
+        public let notice: FoodsNotice
+        /// Something entered the diary.
+        public var logged: Bool { if case .logged = notice { true } else { false } }
+    }
+    public private(set) var said: Said?
+    private var saidCount = 0
+    /// Counts the accounts that left: what one asked for is not done nor told once it is gone.
+    private(set) var signOuts = 0
     /// How many times the member on screen turned out to have left the family (DIV-2148).
     public private(set) var departures = 0
     nonisolated public init() {}
@@ -111,6 +126,14 @@ public final class FoodsChanges {
         if let notice { self.notice = notice }
     }
 
+    /// Nobody is on the screen that asked: the app says it.
+    func say(_ notice: FoodsNotice) {
+        saidCount += 1
+        let now = Said(id: saidCount, notice: notice)
+        if now.logged { version += 1 }
+        said = now
+    }
+
     public func take() -> FoodsNotice? { defer { notice = nil }; return notice }
 
     /// The person left the account: nothing of theirs passes to the next one (DIV-1995).
@@ -119,6 +142,8 @@ public final class FoodsChanges {
         date = nil
         draftTargets = nil
         notice = nil
+        said = nil
+        signOuts += 1
         version += 1
     }
 }
@@ -178,13 +203,20 @@ public class FoodsCommandModel {
 
     public func clearError() { error = nil }
 
+    /// Counts the commands: one that was let go no longer holds the buttons.
+    private var runs = 0
+    /// The command on its way goes on by itself: the screen takes the next one.
+    func letGo() { runs += 1; busy = false }
+
     /// Runs `block`; a failure becomes `error` unless `handled` takes it. Returns whether it succeeded.
     @discardableResult
     func run(_ block: () async throws -> Void, handled: (ActionError) -> Bool = { _ in false }) async -> Bool {
         guard !busy else { return false }
         busy = true
         error = nil
-        defer { busy = false }
+        runs += 1
+        let mine = runs
+        defer { if mine == runs { busy = false } }
         do {
             try await block()
             return true

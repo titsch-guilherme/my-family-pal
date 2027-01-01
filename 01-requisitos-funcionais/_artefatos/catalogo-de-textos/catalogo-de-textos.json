@@ -10755,7 +10755,8 @@
         "name"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10766,7 +10767,8 @@
         "count"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10777,7 +10779,8 @@
         "name"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
@@ -10788,7 +10791,8 @@
         "count"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Mensagem passageira de quem saiu da tela depois de Registrar (RN-ALI-DIARIO-024)."
     },
