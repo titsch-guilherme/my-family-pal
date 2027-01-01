@@ -5,6 +5,9 @@ import { HttpError, type HttpClient, type HttpRequest } from '@mfp/web-networkin
 import { afterEach, describe, expect, it } from 'vitest';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
+import { createFakeSessionDevice } from '../src/adapters/outbound/fake-session-device.ts';
+import { changesOnTheirWay, createSessionUseCases, forgetEndedSessions, forgetFamilySessions } from '../src/application/session-use-cases.ts';
+import type { LibraryGateway } from '../src/domain/library-gateway.ts';
 import type { ActiveSession } from '../src/domain/session.ts';
 
 type Answer = unknown | ((request: HttpRequest) => unknown);
@@ -113,45 +116,100 @@ describe('DIV-166 the session says what was swapped and what was added today', (
 });
 
 describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
-  it('[RF-SAU-EXECUCAO-009] C02 a save without connection keeps no set, load or note, and is sent when the connection returns', async () => {
-    let online = false;
-    let finished = 0;
+  /** The gateway with the error of the app's real client, under the use cases; `state.fails` is how each command fails now. */
+  const visit = () => {
+    const state: { fails: HttpError | null; lostAnswer: boolean } = { fails: noConnection(), lostAnswer: false };
+    const sent: Array<{ readonly name: string; readonly body: { readonly sessionId: string; readonly finishedAt?: string; readonly exercises?: unknown } }> = [];
+    const command = (name: string, result: object) => (request: HttpRequest) => {
+      if (state.fails && !state.lostAnswer) throw state.fails;
+      sent.push({ name, body: request.body as never });
+      if (state.fails) throw state.fails;
+      return { status: 'completed', aggregateId: 's-1', result };
+    };
     const { http } = fakeHttp({
       ...context,
-      FinishWorkoutSession: () => {
-        if (!online) throw new TypeError('Failed to fetch');
-        finished += 1;
-        return { status: 'completed', aggregateId: 's-1', result: { nextWorkoutId: null } };
-      },
+      LogWorkoutSet: command('LogWorkoutSet', { revision: 4 }),
+      UpdateWorkoutSessionDraft: command('UpdateWorkoutSessionDraft', {}),
+      FinishWorkoutSession: command('FinishWorkoutSession', { nextWorkoutId: null }),
     });
-    const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
-    expect((await gateway.finishSession(session, finishOptions)).offline).toBe(true);
+    const household = createHttpHousehold(http);
+    const uc = createSessionUseCases(createHttpSessionGateway(http, household), {} as LibraryGateway, { ...household, now: () => Date.parse('2026-12-08T13:40:00Z') }, createFakeSessionDevice());
+    const connect = async (fails: HttpError | null = null) => {
+      state.fails = fails;
+      window.dispatchEvent(new Event('online'));
+      await new Promise((r) => setTimeout(r, 10));
+    };
+    const finish = () => uc.finish(session, { updateWorkout: false, useTodayLoadsAsTargets: false, recordedBy: 'm-1', note: 'cansado' });
+    return { state, sent, uc, connect, finish };
+  };
+  const noConnection = () => new HttpError({ kind: 'network', correlationId: 'c', cause: new TypeError('Failed to fetch') });
+  const unavailable = () => new HttpError({ kind: 'http', status: 503, correlationId: 'c' });
+  const refused = () => new HttpError({ kind: 'http', status: 422, correlationId: 'c' });
+  afterEach(() => forgetEndedSessions());
+
+  it('[RF-SAU-EXECUCAO-009] C02 a save without connection keeps no set, load or note, and is sent when the connection returns', async () => {
+    const { sent, connect, finish } = visit();
+    const result = await finish();
+    expect(result.offline).toBe(true);
     const stored = Object.keys(localStorage).map((k) => localStorage.getItem(k) ?? '').join('\n');
     expect(stored).not.toMatch(/loadKg|reps|pegada|cansado|pullover/i);
-    online = true;
-    window.dispatchEvent(new Event('online'));
-    await new Promise((r) => setTimeout(r, 10));
-    expect(finished).toBe(1);
+    expect(changesOnTheirWay()).toBe(1);
+    await connect(noConnection());
+    await connect(unavailable());
+    expect(sent).toEqual([]);
+    await connect();
+    await connect();
+    expect(sent.map((x) => x.name)).toEqual(['FinishWorkoutSession']);
+    expect(await result.sent).toMatchObject({ offline: false });
+    expect(changesOnTheirWay()).toBe(0);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 the answer of the save was lost: the same workout goes again, for the service to answer as saved', async () => {
+    const { state, sent, connect, finish } = visit();
+    state.lostAnswer = true;
+    expect((await finish()).offline).toBe(true);
+    await connect();
+    expect(sent).toHaveLength(2);
+    expect(sent[1]).toEqual(sent[0]);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 a save refused when the connection returns is told, and does not go again', async () => {
+    const { sent, connect, finish } = visit();
+    const { sent: arrival } = await finish();
+    const told = expect(arrival).rejects.toMatchObject({ status: 422 });
+    await connect(refused());
+    await told;
+    await connect();
+    expect(sent).toEqual([]);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 the family was left without connection: nothing of it goes later', async () => {
+    const { sent, uc, connect, finish } = visit();
+    uc.hold(session);
+    const { sent: arrival } = await finish();
+    uc.hold({ ...session, memberId: 'm-2' });
+    forgetFamilySessions();
+    await connect();
+    expect(await arrival).toBeNull();
+    expect(sent).toEqual([]);
+    expect(changesOnTheirWay()).toBe(0);
   });
 
   it('[RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: the sets logged without connection wait in the tab and go when it returns', async () => {
-    let online = false;
-    const sent: HttpRequest[] = [];
-    const { http } = fakeHttp({
-      ...context,
-      FinishWorkoutSession: (request: HttpRequest) => {
-        if (!online) throw new TypeError('Failed to fetch');
-        sent.push(request);
-        return { status: 'completed', aggregateId: 's-1', result: { nextWorkoutId: null } };
-      },
-    });
-    const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
-    expect((await gateway.finishSession(session, finishOptions)).offline).toBe(true);
+    const { sent, uc, connect } = visit();
+    const failure = await uc.saveSet(session, 0, 0).catch((e: unknown) => e);
+    expect(uc.foundNoConnection(failure)).toBe(true);
+    uc.hold(session);
+    // The screen that opens meanwhile has them, without asking the service.
+    expect(await uc.getActiveSession('m-1')).toBe(session);
+    expect(localStorage.length).toBe(0);
+    await connect(unavailable());
     expect(sent).toEqual([]);
-    online = true;
-    window.dispatchEvent(new Event('online'));
-    await new Promise((r) => setTimeout(r, 10));
-    expect(JSON.stringify(sent.map((r) => r.body))).toMatch(/"reps":12/);
+    await connect();
+    await connect();
+    expect(sent.map((x) => x.name)).toEqual(['UpdateWorkoutSessionDraft']);
+    expect(JSON.stringify(sent[0]!.body.exercises)).toMatch(/"reps":12/);
+    expect(changesOnTheirWay()).toBe(0);
   });
 
   it('a session kept whole by an older build is dropped from the browser when read', async () => {
