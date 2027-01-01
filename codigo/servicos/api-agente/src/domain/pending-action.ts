@@ -200,6 +200,12 @@ export const currentCards = ({ messages, pendingActionId }: Pick<Conversation, '
   }));
 };
 
+/** For the model, what a touch is still executing is not known to be made: the card already says "confirmed" (DIV-2833). */
+export const cardsForModel = (conversation: Pick<Conversation, 'messages' | 'pendingActionId'>, now: Date): Message[] => {
+  const executing = new Set(conversation.messages.filter(({ executingUntil }) => executingUntil).map(({ messageId }) => messageId));
+  return currentCards(conversation, now).map((message) => (executing.has(message.messageId) ? { ...message, state: 'interrupted' } : message));
+};
+
 /** The message with the card of this action in another state, and whatever is added after it. */
 export const withCard = (message: Message, pendingActionId: string, changes: { readonly state: string; readonly link?: SavedLink }): Message => ({
   ...message,
