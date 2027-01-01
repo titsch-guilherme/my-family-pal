@@ -207,33 +207,36 @@ extension HandChanges {
     }
 }
 
-extension Portion {
-    /// This portion, of `meal`, as `other` says it: a dish alone in servings, or in the quantity of its item in the plate. Nil
-    /// when it has no form there: none of the only dish of a meal is not a serving of it.
-    fileprivate func inForm(of other: MenuMeal, from meal: MenuMeal) -> Portion? {
-        if meal.items.isEmpty == other.items.isEmpty { return self }
-        if meal.items.isEmpty {
-            let own = amounts.map { (flexibleKey(meal.recipeId, $0.key), $0.value) } + [(meal.recipeId, cents(servings * (meal.serving?.quantity ?? 1)))]
-            return Portion(servings: 1, amounts: Dictionary(own) { $1 })
-        }
-        guard let quantity = amounts[other.recipeId], quantity > 0 else { return nil }
-        let prefix = flexibleKey(other.recipeId, "")
-        let own = amounts.filter { $0.key.hasPrefix(prefix) }.map { (String($0.key.dropFirst(prefix.count)), $0.value) }
-        return Portion(servings: min(MenuRules.servingMax, max(MenuRules.servingMin, quantity / (other.serving?.quantity ?? 1))), amounts: Dictionary(own) { $1 })
-    }
-}
-
 extension MenuMeal {
     /// The portion of the member in `answer`, from the service, which was asked with `before` on screen when it is `now` what is
-    /// there: only what changed while it worked goes on top of the answer (DEC-2770). Nil when nothing of it did.
-    func rebased(on answer: MenuMeal, _ memberId: String, before: Portion, now: Portion) -> Portion? {
-        guard let then = before.inForm(of: answer, from: self), let wanted = now.inForm(of: answer, from: self) else { return nil }
-        let given = answer.portion(memberId), moved = wanted.servings != then.servings
-        // With another serving of the plate everything moved: only what is not where the serving took it was changed.
-        let followed = moved ? then.with(servings: wanted.servings, items: items) : then
-        let start = moved ? given.with(servings: wanted.servings, items: answer.items) : given
-        let changed = wanted.amounts.filter { start.amounts[$0.key] != nil && $0.value != followed.amounts[$0.key] }
-        let out = Portion(servings: start.servings, amounts: start.amounts.merging(changed) { $1 })
+    /// there: the serving, when it is another, and only what was `touched` since go on top of the answer (DEC-2770). What just
+    /// followed the serving is not taken for a change: each step of the bar rounds it. Nil when nothing goes on top.
+    func rebased(on answer: MenuMeal, _ memberId: String, before: Portion, now: Portion, touched: Set<String>) -> Portion? {
+        let given = answer.portion(memberId), moved = now.servings != before.servings
+        var out = given
+        var changed = touched
+        // The key of what was touched here as the answer says it: a dish alone is one item in the plate.
+        var keyInAnswer: (String) -> String? = { $0 }
+        if items.isEmpty == answer.items.isEmpty {
+            if moved { out = given.with(servings: now.servings, items: answer.items) }
+        } else if items.isEmpty {
+            guard let item = answer.items.first(where: { $0.itemId == recipeId }) else { return nil }
+            if moved { out = given.with(item, now.servings * (serving?.quantity ?? 1)) }
+            keyInAnswer = { flexibleKey(item.itemId, $0) }
+        } else {
+            // None of the only dish of a meal is not a serving of it.
+            guard let quantity = now.amounts[answer.recipeId], quantity > 0 else { return nil }
+            if changed.remove(answer.recipeId) != nil || moved {
+                out = given.with(servings: min(MenuRules.servingMax, max(MenuRules.servingMin, quantity / (answer.serving?.quantity ?? 1))))
+            }
+            let prefix = flexibleKey(answer.recipeId, "")
+            keyInAnswer = { $0.hasPrefix(prefix) ? String($0.dropFirst(prefix.count)) : nil }
+        }
+        // The items first, as their ingredients follow them, and then the ingredients that were touched.
+        for item in answer.items where changed.remove(item.itemId) != nil { if let quantity = now.amounts[item.itemId] { out = out.with(item, quantity) } }
+        for key in changed {
+            if let amount = now.amounts[key], let its = keyInAnswer(key), out.amounts[its] != nil { out = out.with(its, amount) }
+        }
         return out == given ? nil : out
     }
 }
@@ -250,6 +253,8 @@ public struct MealAdjustment: Equatable, Sendable {
     private var recalculated: Recalculated?
     /// Whoever was not touched shows what the menu has.
     private var edits: [String: Portion] = [:]
+    /// The items and ingredients each one changed by hand since the service was last asked.
+    private var touched: [String: Set<String>] = [:]
 
     public init(_ meal: MenuMeal, dayTotals: [DayTotal]) { self.meal = meal; self.dayTotals = dayTotals }
 
@@ -259,7 +264,18 @@ public struct MealAdjustment: Equatable, Sendable {
     public func calculated(_ memberId: String) -> Portion { shown.portion(memberId) }
     public func portion(_ memberId: String) -> Portion { edits[memberId] ?? calculated(memberId) }
     public func isEdited(_ memberId: String) -> Bool { portion(memberId) != calculated(memberId) }
-    public mutating func set(_ memberId: String, _ portion: Portion) { edits[memberId] = portion }
+    /// One move of one bar. The one of the serving touches nothing else; with the one of an item, its ingredients only follow.
+    public mutating func set(_ memberId: String, _ portion: Portion) {
+        let last = self.portion(memberId)
+        if portion.servings == last.servings {
+            let keys = Set(portion.amounts.filter { $0.value != last.amounts[$0.key] }.keys)
+            let ofItems = keys.intersection(shown.items.map(\.itemId))
+            touched[memberId, default: []].formUnion(ofItems.isEmpty ? keys : ofItems)
+        }
+        edits[memberId] = portion
+    }
+    /// The service is asked now: what is touched from here on goes on top of its answer.
+    public mutating func asking() { touched = [:] }
 
     private func total(_ totals: [DayTotal], _ memberId: String) -> Macros? { totals.first { $0.memberId == memberId && $0.date == meal.date }?.values }
 
@@ -305,13 +321,13 @@ public struct MealAdjustment: Equatable, Sendable {
     /// for what the others changed meanwhile to go on top; nil when the meal starts over.
     public mutating func apply(_ input: PreviewInput.Adjust, _ result: DayPreview.Adjusted, keep: [String], asked: MealAdjustment?) {
         let changed = edits.compactMap { id, now in
-            asked.flatMap { a in a.shown.rebased(on: result.meal, id, before: a.portion(id), now: now) }.map { (id, $0) }
+            asked.flatMap { a in a.shown.rebased(on: result.meal, id, before: a.portion(id), now: now, touched: touched[id] ?? []) }.map { (id, $0) }
         }
         edits = edits.filter { keep.contains($0.key) }.merging(changed.filter { !keep.contains($0.0) }) { $1 }
         recalculated = Recalculated(input: input, result: result)
     }
 
-    public mutating func undo(_ memberId: String) { edits[memberId] = nil }
+    public mutating func undo(_ memberId: String) { edits[memberId] = nil; touched[memberId] = nil }
 
     /// What to save; nil when nothing changed.
     public func change(_ members: [Member]) -> MealChange? {

@@ -219,6 +219,18 @@ private func picked(_ names: String...) -> [PickedItem] { names.map(pickOf) }
         #expect(a.calculated("guilherme").amounts[rice] != 200)
     }
 
+    @Test("[RF-ALI-CARDAPIO-015] C06 arrastar a porção do prato enquanto o serviço volta ao calculado - os itens seguem a resposta (DIV-2677)") func c04DragMeanwhile() async throws {
+        let w = MenuWorld(.several)
+        let first = await w.adjust(sat, .lunch)
+        first.setItem("guilherme", rice, 50)
+        #expect(await first.save())
+        let m = await w.adjust(sat, .lunch)
+        // Each step rounds the 50 g: what is left over is not a change of whoever drags the serving.
+        await whileWorking(w, m, ask: { await m.backToCalculated() }) { for servings in stride(from: 1.5, through: 3, by: 0.25) { m.setPlate("guilherme", servings) } }
+        let own = try #require(m.content?.adjustment?.portion("guilherme"))
+        #expect(own.servings == 3 && own.amounts[rice] == 450 && own.amounts[beans] == 3)
+    }
+
     private static let curry = "receita-curry", grain = "alimento-arroz-branco-cru"
     private static func curryItem(_ quantity: Double = 1, rice: Double = 80) -> MenuItem {
         MenuItem(food: false, curry, "Curry", quantity: 1, perServing: .zero, members: [.init("guilherme", quantity)],
@@ -239,21 +251,21 @@ private func picked(_ names: String...) -> [PickedItem] { names.map(pickOf) }
         let leaves = MenuItem(food: true, salad, "Salada", quantity: 60, serving: FoodServing(60, "gram"), perServing: .zero, members: [.init("guilherme", 60)])
         let meal = try await curryMeal([Self.curryItem(), leaves]), answer = try await curryMeal([Self.curryItem(1.5, rice: 90)])
         let before = meal.portion("guilherme"), key = flexibleKey(Self.curry, Self.grain)
-        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before) == nil)
+        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before, touched: []) == nil)
         // What was changed of an item that left goes with it.
-        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before.with(leaves, 30)) == nil)
-        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before.with(key, 100))?.amounts == [Self.curry: 1.5, key: 100])
+        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before.with(leaves, 30), touched: [salad]) == nil)
+        #expect(meal.rebased(on: answer, "guilherme", before: before, now: before.with(key, 100), touched: [key])?.amounts == [Self.curry: 1.5, key: 100])
     }
 
     @Test("[RF-ALI-CARDAPIO-021] C04 a receita só que vira prato leva o que mudou depois do pedido, e o contrário também (DIV-2677)") func c04Form() async throws {
         let leaves = MenuItem(food: true, salad, "Salada", quantity: 60, serving: FoodServing(60, "gram"), perServing: .zero, members: [.init("guilherme", 105)])
         let single = try await curryMeal([]), plate = try await curryMeal([Self.curryItem(), leaves]), key = flexibleKey(Self.curry, Self.grain)
         let dish = single.portion("guilherme"), items = plate.portion("guilherme")
-        #expect(single.rebased(on: plate, "guilherme", before: dish, now: dish.with(Self.grain, 100))?.amounts == [Self.curry: 1, key: 100, salad: 105])
-        #expect(single.rebased(on: plate, "guilherme", before: dish, now: dish.with(servings: 2))?.amounts == [Self.curry: 2, key: 160, salad: 105])
-        #expect(plate.rebased(on: single, "guilherme", before: items, now: items.with(Self.curryItem(), 2)) == Portion(servings: 2, amounts: [Self.grain: 160]))
+        #expect(single.rebased(on: plate, "guilherme", before: dish, now: dish.with(Self.grain, 100), touched: [Self.grain])?.amounts == [Self.curry: 1, key: 100, salad: 105])
+        #expect(single.rebased(on: plate, "guilherme", before: dish, now: dish.with(servings: 2), touched: [])?.amounts == [Self.curry: 2, key: 160, salad: 105])
+        #expect(plate.rebased(on: single, "guilherme", before: items, now: items.with(Self.curryItem(), 2), touched: [Self.curry]) == Portion(servings: 2, amounts: [Self.grain: 160]))
         // None of the only dish is not a serving: what the service gave stays.
-        #expect(plate.rebased(on: single, "guilherme", before: items, now: items.with(Self.curryItem(), 0)) == nil)
+        #expect(plate.rebased(on: single, "guilherme", before: items, now: items.with(Self.curryItem(), 0), touched: [Self.curry]) == nil)
     }
 
     @Test("[RF-ALI-CARDAPIO-021] C04 a quantidade digitada de um item vai até o que o serviço aceita (DIV-2678)") func c04Most() async throws {

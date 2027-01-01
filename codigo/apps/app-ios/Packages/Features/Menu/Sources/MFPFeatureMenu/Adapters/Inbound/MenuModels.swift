@@ -509,6 +509,7 @@ public final class MenuMealModel: MenuCommandModel {
         previewing = true
         error = nil
         defer { previewing = false }
+        update { $0.adjustment?.asking() }
         do {
             guard let adjusted = try await useCases.preview(s.context, PreviewInput(date: date, adjust: input)).adjusted else { throw MenuError(.network) }
             update { $0.adjustment?.apply(input, adjusted, keep: keep, asked: startOver ? nil : s.adjustment) }
