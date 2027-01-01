@@ -506,6 +506,8 @@ fun MfpTopBar(
     onBack: (() -> Unit)? = null,
     backLabel: String = "Voltar",
     scrolled: Boolean = false,
+    /** Each new value takes the screen reader to the title, when what had it went away ([mfpTakesReaderFocus]). */
+    readerTurn: Any? = null,
 ) {
     val c = MfpTheme.colors
     val readerReturn = LocalMfpReaderReturn.current
@@ -533,7 +535,7 @@ fun MfpTopBar(
                     // vanished on the dark theme (DEC-191).
                     color = c.textPrimary,
                     // Fraunces is taller than line-height 1.15/1.2: the CSS line box, not the font's (mfp-top-bar 65 / 64).
-                    modifier = Modifier.mfpTakesReaderFocus(returned).semantics { heading() }.cssLineBox(titleStyle.lineHeight),
+                    modifier = Modifier.mfpTakesReaderFocus(readerTurn ?: returned).semantics { heading() }.cssLineBox(titleStyle.lineHeight),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

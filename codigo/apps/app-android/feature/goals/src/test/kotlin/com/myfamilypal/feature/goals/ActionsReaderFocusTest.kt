@@ -4,8 +4,15 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Before
@@ -90,5 +97,26 @@ class ActionsReaderFocusTest {
         compose.runOnIdle { @Suppress("DEPRECATION") ShadowDialog.getShownDialogs().last { it.isShowing }.onBackPressed() }
         app.settle()
         app.control("Mais ações").assertIsFocused()
+    }
+
+    @Test
+    fun `(RNF-USAB-006) after the goal is completed on the list its card is gone and the reader is on the title`() {
+        val app = HealthScreens(compose).apply { goals() }
+        app.control("Chegar a 78 kg").fetchSemanticsNode().config[SemanticsActions.CustomActions].first().action()
+        app.settle()
+        app.tap("Concluir")
+        app.settle()
+        compose.onNode(hasText("Objetivos") and isHeading()).assertIsFocused()
+    }
+
+    /** A pane title is another screen for TalkBack, which starts over from the top (DIV-2659). */
+    @Test
+    fun `(RNF-USAB-006) the notice of what was done is spoken and is not another screen`() {
+        val app = opened()
+        app.tap("Mais ações")
+        app.tap("Concluir")
+        app.sees("Objetivo concluído.")
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.PaneTitle)).assertCountEquals(0)
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion) and hasAnyDescendant(hasText("Objetivo concluído.")), useUnmergedTree = true).assertCountEquals(1)
     }
 }

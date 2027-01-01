@@ -248,6 +248,8 @@ internal fun HealthFrame(
     onMore: (() -> Unit)? = null,
     /** Each new value takes the screen reader to "Mais ações", when what opened from it closes (DIV-2659). */
     moreReaderTurn: Any? = null,
+    /** Each new value takes it to the title, when the card in use left the screen (DIV-2659). */
+    titleReaderTurn: Any? = null,
     dock: (@Composable () -> Unit)? = null,
     maxWidth: Dp = 720.dp,
     /** Large title (h1, wraps) or the regular one (h2, one line), as the prototype's `mfp-top-bar--large`. */
@@ -267,6 +269,7 @@ internal fun HealthFrame(
                     title = title,
                     overline = overline,
                     large = largeTitle,
+                    readerTurn = titleReaderTurn,
                     onBack = onBack,
                     backLabel = stringResource(R.string.common_back),
                     actions = onMore?.let { { MfpIconButton(MoreGlyph, stringResource(R.string.common_more_actions), it, Modifier.mfpTakesReaderFocus(moreReaderTurn)) } },
