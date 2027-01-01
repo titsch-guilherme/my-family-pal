@@ -209,6 +209,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E53 | 2027-01-01 | `344acd8181` | Local (JVM, Gradle, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); app-android: treinos, objetivos e design system 1575, sem falha; rodada r46 do 03 no Android; capturas das telas refeitas e comparadas com o protótipo |
 | E54 | 2027-01-01 | `344acd8181` | Local (Vitest e Chromium, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); web: treinos 571, objetivos 199 e ui-web 144, sem falha; rodada r46 do 03 no web; capturas das telas refeitas em `550a979a48` e comparadas com o protótipo; jornada 03/15 passou contra dev, com o módulo de treinos desta branch |
 | E55 | 2027-01-01 | `6c37a2505a` | Local (Vitest, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); servico-saude: command-side 334 e query-side 193; api-agente 1167, sem falha; o serviço e o assistente não mudaram nesta rodada |
+| E56 | 2027-01-01 | `3de920c8f3` | Dev (Maestro, emulador Android) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); jornadas 03/07, 40 e 49 contra dev, na primeira tentativa |
+| E57 | 2027-01-01 | `1853cf598a` | Dev (Playwright, nuvem) | passou | [PR 1238](https://github.com/titsch-guilherme/my-family-pal/pull/1238); as 14 jornadas web do 03 contra o serviço de dev, com o módulo de treinos desta branch servido no navegador |
 
 ## 3. RNF verificados junto
 
