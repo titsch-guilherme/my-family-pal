@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-005-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 4942d43670625c19
+base: 8d2f5414c1a74d99
 atualizado: 2027-01-01
 ---
 
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r45 (2027-01-01) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r46 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-37, SAU-P-56 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-37, SAU-P-56, SAU-P-59 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar **e** ninguém editou o treino depois que a sessão começou, para não desfazer a edição de outra pessoa (SAU-P-39); mudança de superset e de descanso entra na lista do que muda. A lista tem **uma linha para cada mudança**: troca, exercício acrescentado, número de séries, descanso, superset feito ou desfeito e nova ordem, com os textos da tabela de mensagens; exercício pulado não entra, porque continua no treino (decidido em 2026-12-31, SAU-P-43). Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). |
+| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar **e** ninguém editou o treino depois que a sessão começou, para não desfazer a edição de outra pessoa (SAU-P-39); mudança de superset e de descanso entra na lista do que muda. A lista tem **uma linha para cada mudança**: troca, exercício acrescentado, número de séries, descanso, superset feito ou desfeito e nova ordem, com os textos da tabela de mensagens; exercício pulado não entra, porque continua no treino (decidido em 2026-12-31, SAU-P-43). Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). Quando a busca de "Trocar" ou de "Adicionar exercício" não acha nada, a folha diz isso logo abaixo do campo, sem opção de criar exercício, que tiraria a pessoa do treino (decidido em 2027-01-01, SAU-P-59). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -75,6 +75,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C11 Voltar ao exercício trocado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
 | C12 Exercício trocado que ficou na sessão | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
 | C13 Buscar com o celular deitado | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
+| C14 Busca sem resultado durante o treino | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-005] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-005 codigo/` achar todos.
 
@@ -92,6 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` |
 | Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` |
+| Cenário | `Busca sem resultado durante o treino` | `94cbb14726a91227` |
 | Cenário | `Buscar com o celular deitado` | `787bfba699765843` |
 | Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` |
 | Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` |
@@ -104,7 +106,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Trocar na hora` | `bf023e9f50a8b423` |
 | Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` |
 | Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` |
-| RN | `RN-SAU-EXECUCAO-006` | `6c31a8310a9f0d79` |
+| RN | `RN-SAU-EXECUCAO-006` | `2b2808d070b4c66f` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
 <!-- gerado:fim -->
 
@@ -129,3 +131,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-28 | status a atualizar → implementada |  |
 | 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Buscar com o celular deitado` (novo); RN `RN-SAU-EXECUCAO-006` (7ad01570→6c31a831) |
 | 2027-01-01 | status a atualizar → implementada |  |
+| 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Busca sem resultado durante o treino` (novo); RN `RN-SAU-EXECUCAO-006` (6c31a831→2b2808d0) |

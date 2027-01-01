@@ -334,7 +334,7 @@ Cenário: Busca sem resultado durante o treino
   Dado que nenhum exercício se chama "supno"
   Quando o usuário digita "supno" na busca de "Trocar" ou de "Adicionar exercício"
   Então vê "Nenhum exercício com esse nome" logo abaixo do campo, sem opção de criar exercício
-  E a sessão, as séries e os relógios continuam como estavam [sugestão SAU-P-59]
+  E a sessão, as séries e os relógios continuam como estavam (decidido em 2027-01-01, SAU-P-59)
 ```
 
 **Casos de teste**
@@ -371,7 +371,7 @@ Cenário: Nota do exercício
 Cenário: Nota geral
   Quando o usuário escreve uma nota no resumo
   Então ela fica guardada com a sessão
-  E aparece, só para leitura, no resumo do treino já salvo [sugestão SAU-P-60]
+  E aparece, só para leitura, no resumo do treino já salvo (decidido em 2027-01-01, SAU-P-60)
 ```
 
 **Casos de teste**
@@ -875,7 +875,7 @@ Cenário: Abrir o resumo do treino salvo
   Quando toca em "Abrir resumo"
   Então vê a duração, o volume, as séries, os recordes, o mapa muscular e os exercícios do treino salvo
   E não vê "Salvar treino" nem "Descartar", e as séries não podem ser corrigidas ali
-  E, se o treino tem nota geral, vê "Nota do treino" com o texto, só para leitura; sem nota, nada aparece no lugar [sugestão SAU-P-60]
+  E, se o treino tem nota geral, vê "Nota do treino" com o texto, só para leitura; sem nota, nada aparece no lugar (decidido em 2027-01-01, SAU-P-60)
 
 Cenário: Levar as mudanças para o treino
   Dado que na sessão salva o usuário trocou um exercício

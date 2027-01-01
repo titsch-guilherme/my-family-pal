@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-017-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude, thread Conduzir o treino pelo assistente
 rf: RF-SAU-EXECUCAO-017
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 79a05a0b55d0adea
-atualizado: 2026-12-31
+base: d49f874560509530
+atualizado: 2027-01-01
 ---
 
 # RF-SAU-EXECUCAO-017 · web-app — Atualizar o treino pelo resumo de um treino já salvo
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-27-r41 (2026-12-27) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2027-01-01-r46 (2027-01-01) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ResumoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-39 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-39, SAU-P-44, SAU-P-60 |
 
 **Pronta.**
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre`, `porFazer`, `corrigir`, `jaSalvo`, `jaSalvoMarcado`, `jaSalvoAtualizado`, `jaSalvoLivre` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
+| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre`, `porFazer`, `corrigir`, `jaSalvo`, `jaSalvoMarcado`, `jaSalvoAtualizado`, `jaSalvoLivre`, `variasMudancas` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -63,6 +63,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | medium | NavigationRail | 1 | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+
+- ResumoTreino: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -188,7 +190,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1020** (2026-12-23): **O protótipo do resumo do treino e o do treino não iniciado seguem o que os apps já fazem, sem exceção de aderência.** (a) `ResumoTreino` em `semRecorde`: a barra de passos mostra os exercícios pendentes, porque nada foi feito. (b) `ResumoTreino` em `semRede`: as séries são texto, sem sublinhado e sem altura de toq…
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1257** (2026-12-24): **O web do módulo 08 entra em 5 PRs, e as capturas das telas de Tarefas ficam para o último:** (1) quadro, semana, filtro e busca; (2) formulários, editar e excluir; (3) caixa; (4) estrelas; (5) hábitos e cronômetro. Até o último, o módulo fica escondido em dev e prod (`hiddenModules`), e o portão de código dos PRs…
-- **DEC-1258** (2026-12-24): **A suíte `web-app/calendar` fica N/A no portão das cinco PRs do web de tarefas (`DEC-1257`).** A pasta do calendário só tem o arquivo de textos gerado, sem pacote nem teste. A suíte volta a ser cobrada na primeira PR do calendário no web, que traz o pacote e os testes. Todas as outras suítes continuam valendo. Dona…
+- **DEC-1265** (2026-12-31): **Os dois textos novos do web de Tarefas entram como propostos.** Aprovados depois pelo Guilherme, sem mudança, na r10 (TAR-P-35). `rewards.membersChanged`: "Os membros desta recompensa mudaram. Confira antes de continuar." ("The members of this reward changed. Check it before you go on."). `reminders.privacy`: "Pri…
+- **DEC-1266** (2027-01-01): **Ao sair da conta, o cronômetro para e some do aparelho, sem avisar o fim e sem mudar a tarefa (TAR-P-36), e os outros quatro itens da r11 ficam aprovados.** Correção de um fato: o resumo usado para decidir e a página da rodada diziam que, hoje, o cronômetro continua no web e quem entra depois vê o nome da tarefa.… _(vigente; a parada do cronômetro ao sair da conta (TAR-P-36) foi confirmada pelo Guilherme em 2027-01-01 12:09 UTC (chat do projeto: "Aprovados", em resposta ao resumo das rodadas, que da r11 trazia só ela); os outros quatro itens da r11, que não estavam nesse resumo, foram confirmados por ele em 2027-01-01 14:53 UTC (chat do projeto: "Ok para os 4", em resposta à mensagem do coordenador das 12:36 UTC, que os descrevia em quatro frases: o detalhe com que cada agenda começa, o aviso do fim em qualquer tela do web, a saída da conta sem aviso nem nome da tarefa, e esse caso só com testes automáticos internos). Ele respondeu a essa mensagem, não à página da rodada)_
+- **DEC-1267** (2027-01-01): **Tarefas e Calendário visíveis no web-app de dev.** `tasks` e `calendar` saem de `webApp.hiddenModules` de dev: aparecem os dois destinos na navegação e no Início de quem nunca escolheu atalhos. Cumpre a condição da DEC-1257, porque as telas e os serviços do módulo 08 estão na `main`. Entra só depois do reenvio dos… _(vigente; confirmada pelo Guilherme em 2027-01-01 14:56 UTC, só para `dev` (conversa da thread "Finalizar os RFs de Tarefas": "Podem", em resposta a "Tarefas e Calendário podem continuar visíveis em dev?"))_
+- **DEC-1269** (2027-01-01): **Com a conexão do Google desligada no ambiente, "Continuar no Google" responde "Google indisponível no momento".** O serviço recusa com um código próprio (`google-not-offered`, 422), separado de quando o Google não responde (`google-unavailable`, 503), e a tela deixa de culpar a conexão da pessoa. O texto é o `shel… _(vigente; aprovada pelo Guilherme em 2027-01-01 16:21 UTC (chat do projeto: "as 4 decisoes aprovadas", em resposta a "Com o Google desligado, a opção continua à vista e avisa que está indisponível"). O resumo que ele respondeu não dizia que o aviso só aparece depois do toque em "Continuar no Google", nem o texto dele: esses detalhes seguem **a revisar**)_
 - **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.…
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
@@ -218,6 +223,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-2543** (2026-12-28): **O serviço passa a entregar cada gravação às projeções por dois caminhos: o evento publicado direto depois de gravar, e o canal atual (stream e pipe) como garantia.** Opção B da proposta sobre a espera depois de criar a família, para acabar com os atrasos de 13 a 34 s. A ADR-0019 muda antes do código. Começa pela f…
 - **DEC-2544** (2026-12-28): **Registrar vários itens de uma vez, ou trocar um item em "Comi o planejado", mostra um aviso só de restrição alimentar, com a lista dos itens, antes de gravar.** O aviso não impede o registro. Texto, desenho e caso de teste vão para o responsável na próxima rodada do 02; até lá, nada muda nos apps. Alternativa recu…
 - **DEC-2547** (2026-12-28): **O registro de progresso feito no mesmo dia da criação do objetivo, antes dele, fica fora do histórico do objetivo.** Continua no histórico da medida. É o que o serviço e os três apps já fazem; nada muda. Alternativa recusada: incluí-lo, com dois valores no dia da partida
+- **DEC-2603** (2027-01-01): **Uma captura larga do web fica com 94,8%, e o PR 1127 pode entrar com ela.** `web-adicionar-alimento-liquido-large.png` tinha 95,6% na `main`. Caiu porque o menu lateral ganhou "Calendário" (PR 1132) e o protótipo não tem esse item (`DIV-2603`); o PR 1127 não muda a tela. A captura entra em `excecoes_aderencia` com…
+- **DEC-2705** (2027-01-01): **Dois comportamentos do web que a r43 não desenhou.** (1) No Diário, "Comi o planejado" fica desativado enquanto o registro daquela refeição ainda está a caminho, para ela não entrar em dobro. (2) Em "Hoje", no domingo, amanhã já está no cardápio da semana seguinte: se só ele não abre, as refeições de hoje ficam na…
+- **DEC-2765** (2027-01-01): **Rodada r46 da Saúde, nas duas opções recomendadas.** `SAU-P-59`: durante o treino, a busca de "Trocar" e de "Adicionar exercício depois deste" que não acha nada mostra só "Nenhum exercício com esse nome", abaixo do campo, sem botão de criar (`DIV-2762`). `SAU-P-60`: a nota geral do treino aparece, só para leitura,…
+- **DEC-2770** (2027-01-01): **Em "Ajustar refeição", o que a pessoa muda enquanto o serviço calcula fica por cima da resposta** (DIV-2677). Da resposta vale tudo o que a pessoa não tocou depois do pedido, e as barras continuam livres durante a espera. Alternativa recusada: travar as barras até a resposta, porque a barra travada fica com metade…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -225,7 +234,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-018` | **Resumo de um treino já salvo:** quem conclui pelo assistente abre o resumo depois de salvar (`RF-IA-TREINO-007`). Ele mostra os mesmos números, mapa e exercícios do resumo, só para leitura: não salva, não descarta e não corrige séries. As opções da `RN-SAU-EXECUCAO-006` aparecem desmarcadas, num cartão "Levar para o treino", com o botão "Atualizar treino" ("Salvar treino novo" no treino livre), ligado só com uma opção marcada. Elas só aparecem quando há o que levar **e** o treino não mudou depois que a sessão começou: atualizar não pode desfazer uma edição mais nova, nem a feita durante o treino (SAU-P-39). Depois de atualizar, somem. A sessão salva não muda. Sem conexão, as opções esperam o envio da sessão. O único caminho para este resumo é "Abrir resumo"; "voltar" continua sem reabrir um treino salvo (`RF-SAU-EXECUCAO-008` C06). |
+| `RN-SAU-EXECUCAO-018` | **Resumo de um treino já salvo:** quem conclui pelo assistente abre o resumo depois de salvar (`RF-IA-TREINO-007`). Ele mostra os mesmos números, mapa e exercícios do resumo, só para leitura: não salva, não descarta e não corrige séries. Se o treino tem nota geral, ela aparece depois dos exercícios; sem nota, nada aparece no lugar (decidido em 2027-01-01, SAU-P-60). As opções da `RN-SAU-EXECUCAO-006` aparecem desmarcadas, com as mesmas linhas do que muda (decidido em 2026-12-31, SAU-P-44), num cartão "Levar para o treino", com o botão "Atualizar treino" ("Salvar treino novo" no treino livre), ligado só com uma opção marcada. Elas só aparecem quando há o que levar **e** o treino não mudou depois que a sessão começou: atualizar não pode desfazer uma edição mais nova, nem a feita durante o treino (SAU-P-39). Depois de atualizar, somem. A sessão salva não muda. Sem conexão, as opções esperam o envio da sessão. O único caminho para este resumo é "Abrir resumo"; "voltar" continua sem reabrir um treino salvo (`RF-SAU-EXECUCAO-008` C06). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -246,6 +255,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C06 O treino mudou depois | cobre | Mockado | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` |
 | C07 Treino livre | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` |
 | C08 Resumo de um dependente | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` |
+| C09 Linhas do que muda no treino salvo | cobre | Mockado | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-017] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-017 codigo/` achar todos.
 
@@ -262,20 +272,21 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-017` | `f11bbb988b44ba98` |
-| Cenário | `Abrir o resumo do treino salvo` | `9b1787e0291b8250` |
+| Cenário | `Abrir o resumo do treino salvo` | `fefb007e89e7ccf6` |
 | Cenário | `Levar as mudanças para o treino` | `9ad528f3b7644db3` |
+| Cenário | `Linhas do que muda no treino salvo` | `a45f8b400bac59f9` |
 | Cenário | `Nada a levar` | `4aafb0bddb2ec49c` |
 | Cenário | `Nenhuma opção marcada` | `3efb002a1fc53dfe` |
 | Cenário | `O treino mudou depois` | `d875730c2fb52ecd` |
 | Cenário | `Resumo de um dependente` | `3de4b68fff92e3fb` |
 | Cenário | `Treino livre` | `3facaa3715135349` |
 | Cenário | `Usar as cargas de hoje` | `d4669b856235f2c7` |
-| RN | `RN-SAU-EXECUCAO-018` | `58e46de0080c6b28` |
+| RN | `RN-SAU-EXECUCAO-018` | `cf581a2366c10f1c` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `6ffaf81b0c8cbc9e` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` |
 | Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `6bd0b1161e66d3b7` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `b17ec92d828d3fb7` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -310,3 +321,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-28 | status a atualizar → implementada |  |
 | 2026-12-31 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (db14dfc5→6bd0b116) |
 | 2026-12-31 | status a atualizar → implementada |  |
+| 2027-01-01 | base alterada; status implementada → a atualizar | Cenário `Abrir o resumo do treino salvo` (9b1787e0→fefb007e); Cenário `Linhas do que muda no treino salvo` (novo); RN `RN-SAU-EXECUCAO-018` (58e46de0→cf581a23); Tela `saude-e-exercicios/ResumoTreino` (3cdc9d50→b17ec92d) |

@@ -9171,11 +9171,15 @@
       "rodada": "2027-01-01-r46",
       "gerada_em": "2027-01-01T19:56:02",
       "itens": 236,
-      "registrada_em": "2027-01-01T20:49:18",
+      "registrada_em": "2027-01-01T20:56:21",
       "revisor": "Guilherme",
       "aprovados": 9,
       "rejeitados": 0,
-      "pendentes": 1
+      "pendentes": 1,
+      "propagado": {
+        "em": "2027-01-01T20:56:21",
+        "confirmado_por": "Guilherme, cartão da thread Fechar a Saúde no Android, 2027-01-01 20:48 UTC"
+      }
     }
   ],
   "auditorias": [
