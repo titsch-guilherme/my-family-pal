@@ -63,8 +63,9 @@ export function useSessionData() {
 /**
  * The changes of the session on screen: each one shows at once and then goes to the service, one after the other
  * (RN-SAU-EXECUCAO-003: the person never waits for the service). Each draft carries the whole session, so a later change
- * that is saved also brings a failed one; when the last change fails, the screen goes back to what the service has, with
- * the message.
+ * that is saved also brings a failed one; when the last change is refused, the screen goes back to what the service has, with
+ * the message. Without connection nothing goes back: the changes stay on the screen and go when it returns
+ * (RF-SAU-EXECUCAO-009 C02).
  */
 export function useSessionChanges(memberId: string, session: ActiveSession, setSession: (s: ActiveSession) => void) {
   const uc = useSessionUseCases();
@@ -92,11 +93,15 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
         confirmed.current = saved;
         unsent.current = false;
         if (!uc.hasEnded(shown)) show({ ...latest.current, revision: saved.revision });
-      } catch {
+      } catch (e) {
+        if (uc.foundNoConnection(e)) {
+          if (!uc.hasEnded(shown) && uc.hold({ ...shown, revision: confirmed.current.revision })) snackbar({ text: t.session.notSynced });
+          return;
+        }
         failed.current = n;
         unsent.current = n !== count.current;
         if (uc.hasEnded(shown)) return;
-        if (n === count.current) show(confirmed.current);
+        if (n === count.current) show(uc.held(memberId) ?? confirmed.current);
         snackbar({ text: t.workouts.saveFailed, tone: 'error' });
       } finally {
         if (n === count.current) setSending(false);
@@ -107,8 +112,23 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
    * A change of the device state alone (the clock of a set) does not go to the service, unless a change before it did not
    * get there: then it goes as a draft and brings that one, or the screen would show as done a set the service never got.
    */
-  const keep = (edit: (s: ActiveSession) => ActiveSession): Promise<void> => run(edit, (s) => (unsent.current ? uc.change(s) : uc.keep(s)));
-  /** Waits for the changes made so far: false when another one came meanwhile or the last one did not get there. */
+  const keep = (edit: (s: ActiveSession) => ActiveSession): Promise<void> => run(edit, (s) => (unsent.current || uc.held(memberId) ? uc.change(s) : uc.keep(s)));
+  const resent = useRef((_saved: ActiveSession | null) => {});
+  resent.current = (saved) => {
+    if (uc.hasEnded(latest.current)) return;
+    if (saved) {
+      confirmed.current = saved;
+      show({ ...latest.current, revision: saved.revision });
+      return;
+    }
+    // Refused, as when the workout was finished on another device: what the service has is what there is.
+    snackbar({ text: t.workouts.saveFailed, tone: 'error' });
+    void uc.getActiveSession(memberId).then((s) => {
+      if (s) show((confirmed.current = s));
+    }, () => undefined);
+  };
+  useEffect(() => uc.onResent(memberId, (saved) => resent.current(saved)), [uc, memberId]);
+  /** Waits for the changes made so far: false when another one came meanwhile or the last one was refused. Those without connection wait in the session the next screen reads. */
   const settled = async (): Promise<boolean> => {
     const n = count.current;
     const before = failed.current;

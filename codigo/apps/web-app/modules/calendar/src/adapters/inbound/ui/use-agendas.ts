@@ -43,6 +43,7 @@ const REFUSED: Readonly<Record<AgendaRefusal, () => string>> = {
   limit: () => t.agendas.limit,
   accountLimit: () => t.agendas.accountLimit,
   expired: () => t.agendas.expired,
+  notOffered: () => t.shell.moduleUnavailable(t.agendas.google),
   permissionMissing: () => t.agendas.missingBody,
   wrongAccount: () => t.agendas.wrongAccount,
   gone: () => t.agendas.gone,
