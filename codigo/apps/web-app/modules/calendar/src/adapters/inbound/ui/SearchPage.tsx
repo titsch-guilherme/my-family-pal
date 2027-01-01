@@ -1,6 +1,7 @@
 // Search of an event by its title, place or notes (prototype Calendario, states busca and buscaVazia; RF-TAR-CALENDARIO-005).
 
 import { Button, EmptyState, Field, SkeletonList, isWaitingForNetwork } from '@mfp/ui';
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { daysOf, keyOf, type CalendarItem, type FamilyContext } from '../../../domain/calendar.ts';
 import { SEARCH_MAX, SEARCH_MIN, splitFound, type FoundDay } from '../../../domain/search.ts';
@@ -51,7 +52,12 @@ export function SearchPage() {
   const { now, today } = useClock();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const text = params.get('q') ?? '';
+  // The address follows the field, never the other way around: it changes later, and would take back what was just typed.
+  const [text, setText] = useState(() => params.get('q') ?? '');
+  const type = (typed: string) => {
+    setText(typed);
+    setParams(typed ? { q: typed } : {}, { replace: true });
+  };
   const context = useFamilyContext();
   const { found, asked } = useEventSearch(context.data, text, today);
 
@@ -86,7 +92,7 @@ export function SearchPage() {
         maxLength={SEARCH_MAX}
         autoFocus
         value={text}
-        onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+        onChange={(e) => type(e.target.value)}
       />
       {results()}
     </FormShell>

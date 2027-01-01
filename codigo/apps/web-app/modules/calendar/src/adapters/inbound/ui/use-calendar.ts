@@ -196,14 +196,8 @@ export function useEventSearch(context: FamilyContext | null | undefined, text: 
   return { found, asked } as const;
 }
 
-interface CommandOptions {
-  /** Reads again also when it failed: a part of it may have been saved. */
-  readonly evenIfFailed?: boolean;
-  readonly onSaved?: () => void;
-}
-
 /** Runs a command over the calendar and reads it again, without waiting: a slow read must not hold the screen. */
-export function useEventCommand({ familyId }: FamilyContext, { evenIfFailed = false, onSaved }: CommandOptions = {}) {
+export function useEventCommand({ familyId }: FamilyContext, onSaved?: () => void) {
   const { gateway } = useCalendarDependencies();
   const client = useQueryClient();
   // A second click comes before `isPending` reaches the screen, and the service would do it all again.
@@ -211,9 +205,10 @@ export function useEventCommand({ familyId }: FamilyContext, { evenIfFailed = fa
   const command = useMutation({
     mutationFn: (run: (gateway: CalendarGateway, familyId: string) => Promise<void>) => run(gateway, familyId),
     onSuccess: () => onSaved?.(),
-    onSettled: (_data, error) => {
+    // Also when it failed: a part of it may have been saved, or what is on the screen is not there anymore.
+    onSettled: () => {
       running.current = false;
-      if (!error || evenIfFailed) void client.invalidateQueries({ queryKey: keys.family(familyId), predicate: ({ queryKey }) => queryKey[2] !== 'edit' });
+      void client.invalidateQueries({ queryKey: keys.family(familyId), predicate: ({ queryKey }) => queryKey[2] !== 'edit' });
     },
   });
   const mutate: typeof command.mutate = (...call) => {
