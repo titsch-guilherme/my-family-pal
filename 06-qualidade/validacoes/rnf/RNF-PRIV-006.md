@@ -44,7 +44,7 @@ Requisito: [RNF-PRIV-006](../../../02-requisitos-nao-funcionais/01-sistema/priva
 - **Provado em `dev`:** a lista de compras (`DIV-2741`), no mesmo dia, com outra família de teste ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-prova-da-limpeza-em-dev.md)).
 - **Provado em `dev`:** Tarefas de quem sai, com os eventos do outbox (`DIV-2742`), no mesmo dia ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-prova-da-limpeza-em-dev.md)).
 - **Provado em `dev`:** o lembrete cancelado e o treino copiado de quem sai (`DIV-2743`), no mesmo dia ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-prova-da-limpeza-em-dev.md)).
-- **A repetir em `dev`:** a vez de quem saiu dada a quem fica (`DIV-2744`), que criava um evento do outbox logo depois da limpeza. A correção está testada.
+- **Provado em `dev`:** a vez de quem saiu dada a quem fica (`DIV-2744`), sem evento novo depois da limpeza, no mesmo dia ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-prova-da-limpeza-em-dev.md)).
 - **Sem prova em `dev`:** as agendas conectadas, porque nenhuma família de teste conectou uma, e a saída de um adulto, que usa a mesma limpeza do dependente. Com o prazo dos backups, é por isso que o registro segue `em andamento`.
 - **Saúde e notificações** têm teste próprio que cita este RNF desde a `DIV-2743` (`rnf-priv-006.test.ts` em cada uma).
 - **Fora desta prova:** o prazo de 90 dias dos backups, e os dados que ficaram de exclusões anteriores à limpeza.
