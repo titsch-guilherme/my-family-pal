@@ -60,6 +60,16 @@ const markWithout = (mark: TaskMark, memberId: string): TaskMark | undefined => 
   return claimedBy === memberId ? { ...mark, claimedBy: null, updatedBy: by, version: mark.version + 1 } : mark;
 };
 
+interface EventData {
+  readonly completedBy?: string;
+  readonly occurrenceKey?: string;
+  readonly target?: { readonly occurrenceKey?: string };
+}
+
+/** Besides the ids the kit looks for: who a completion counts for, and whose the time in a key is. */
+const isOfTheirTime = (data: EventData | undefined, memberId: string): boolean =>
+  data?.completedBy === memberId || [data?.occurrenceKey, data?.target?.occurrenceKey].some((key) => key !== undefined && parseKey(key)?.memberId === memberId);
+
 /**
  * What is left of an item without the member. Who created, changed or marked something of somebody else stays as an id that
  * no longer leads to anybody, as in the other services (PQ-215).
@@ -75,9 +85,6 @@ export const withoutMember: MemberErasure = (item, memberId) => {
   }
   if (kind === 'DAYDONE') return item.SK.endsWith(`~${memberId}`) ? undefined : item;
   if (kind === 'PENDING') return item['startedBy'] === memberId ? undefined : item;
-  if (kind === 'EVENT') {
-    const data = (item['detail'] as { readonly data?: { readonly completedBy?: string; readonly occurrenceKey?: string } } | undefined)?.data;
-    if (data?.completedBy === memberId || (data?.occurrenceKey && parseKey(data.occurrenceKey)?.memberId === memberId)) return undefined;
-  }
+  if (kind === 'EVENT' && isOfTheirTime((item['detail'] as { readonly data?: EventData } | undefined)?.data, memberId)) return undefined;
   return ['STAR', 'BALANCE', 'REQUEST', 'ASKED', 'EVENT'].includes(kind as string) && isOfMember(item, memberId) ? undefined : item;
 };
