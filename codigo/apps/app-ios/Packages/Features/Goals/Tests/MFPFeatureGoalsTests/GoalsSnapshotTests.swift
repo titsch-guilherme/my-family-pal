@@ -98,9 +98,13 @@ import UIKit
     func objetivosLista() async throws { try await gravarLista("objetivos-lista", await lista(World())) }
 
     /// O cartão que o app põe acima da navegação, com os textos do protótipo; aqui, sobre o rodapé de Objetivos.
-    private func gravarTreino(_ id: String, time: String, style: MfpSessionBarStyle) async throws {
+    @Test("[RF-SAU-EXECUCAO-015] C08 objetivos-aviso-com-treino")
+    func objetivosAvisoComTreino() async throws { try await gravarTreino("objetivos-aviso-com-treino", time: "12:04", style: .running, flash: .goalArchived) }
+
+    private func gravarTreino(_ id: String, time: String, style: MfpSessionBarStyle, flash: GoalsFlashEvent? = nil) async throws {
         let m = await lista(World())
         try await Captura.gravar(id, moldura: .destino) {
+            let _ = { m.session.flash = flash }()
             GoalsListView(model: m, sectionNav: secoes(1))
                 .environment(\.mfpAboveNavigation, AnyView(MfpSessionBar(title: "Puxar 1", time: time, meta: "Exercício 3 de 7",
                                                                          actionTitle: "Continuar", label: "Treino em andamento", style: style) {}))
@@ -179,6 +183,15 @@ import UIKit
     @Test("[RF-SAU-OBJETIVO-004] objetivos-editar")
     func objetivosEditar() async throws {
         try await gravarFormulario("objetivos-editar", try await formulario(World(), editing: F.weightGoal))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-004] C03 objetivos-editar-descartar")
+    func objetivosEditarDescartar() async throws {
+        let m = try await formulario(World(), editing: F.weightGoal) { $0.askingToDiscard = true }
+        try await Captura.gravar("objetivos-editar-descartar") {
+            GoalFormView(model: m, sectionNav: secoes(1))
+                .environment(\.mfpSheetTexts, MfpSheetTexts(discardTitle: "Descartar o que você mudou?", keepEditing: "Continuar editando", discard: "Descartar"))
+        }
     }
 
     @Test("[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-005] objetivos-concluidos")
