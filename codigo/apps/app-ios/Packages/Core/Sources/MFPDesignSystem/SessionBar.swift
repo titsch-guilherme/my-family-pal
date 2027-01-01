@@ -5,7 +5,8 @@ public enum MfpSessionBarStyle: Sendable, Equatable { case running, rest, paused
 
 /// SessionBar (`mfp-session-bar`): the workout in progress above the main navigation (RF-SAU-EXECUCAO-015). The whole
 /// card is one button, read as `label`; `actionTitle` only looks like a button. With a larger text size the title may
-/// take two lines.
+/// take two lines, the line under it takes what it needs, and `actionTitle` gives it its place when the two do not fit side
+/// by side (SAU-P-55).
 public struct MfpSessionBar: View {
     let title: String
     let time: String
@@ -31,7 +32,13 @@ public struct MfpSessionBar: View {
 
     public var body: some View {
         let regular = sizeClass == .regular
-        Button(action: action) { card }
+        Button(action: action) {
+            if larger {
+                ViewThatFits(in: .horizontal) { card(showsAction: true); card(showsAction: false) }
+            } else {
+                card(showsAction: true)
+            }
+        }
             .buttonStyle(SessionBarPress())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(label)
@@ -45,7 +52,9 @@ public struct MfpSessionBar: View {
             .frame(maxWidth: .infinity)
     }
 
-    private var card: some View {
+    private var larger: Bool { textSize > .large }
+
+    private func card(showsAction: Bool) -> some View {
         HStack(spacing: MfpSpace.s3) {
             MfpStrokeIcon(style == .paused ? "M9 6v12M15 6v12" : "M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11", size: 22)
                 .foregroundStyle(accent)
@@ -55,23 +64,28 @@ public struct MfpSessionBar: View {
                 Text(title)
                     .font(MfpFont.button)
                     .foregroundStyle(MfpColor.textPrimary)
-                    .lineLimit(textSize > .large ? 2 : 1)
+                    .lineLimit(larger ? 2 : 1)
+                    // Only the line under it says whether the action fits: a long name wraps instead.
+                    .frame(minWidth: 0, idealWidth: larger ? 0 : nil, maxWidth: .infinity, alignment: .leading)
                 Text("\(Text(time).font(MfpFont.label).foregroundStyle(timeColor))\(Text(verbatim: " · \(meta)"))")
                     .font(MfpFont.meta)
                     .foregroundStyle(MfpColor.textSecondary)
                     .monospacedDigit()
-                    .lineLimit(1)
+                    .lineLimit(showsAction ? 1 : nil)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
-            Text(actionTitle)
-                .font(MfpFont.sans(14, .body, .bold))
-                .foregroundStyle(MfpColor.actionPrimaryFg)
-                .lineLimit(1)
-                .fixedSize()
-                .padding(.horizontal, 17.5)
-                .frame(minHeight: 40)
-                .background(MfpColor.actionPrimaryBg, in: .capsule)
+            if showsAction {
+                Text(actionTitle)
+                    .font(MfpFont.sans(14, .body, .bold))
+                    .foregroundStyle(MfpColor.actionPrimaryFg)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .padding(.horizontal, 17.5)
+                    .frame(minHeight: 40)
+                    .background(MfpColor.actionPrimaryBg, in: .capsule)
+            }
         }
         // The CSS padding (8 8 8 12) comes after the borders: 4 at the start, 1 on the other sides.
         .padding(.leading, 16).padding(.trailing, 9).padding(.vertical, 9)
