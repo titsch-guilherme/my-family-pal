@@ -51,7 +51,7 @@ class MenuRotationTest {
             val context = ApplicationProvider.getApplicationContext<Application>()
             shadowOf(context.packageManager).addActivityIfNotPresent(ComponentName(context, MenuTurnedActivity::class.java))
             val world = MenuWorld { Slow(it).also { g -> slow = g } }.withDraft()
-            val vm = MenuMealViewModel(world.useCases, world.changes)
+            val vm = MenuMealViewModel(world.useCases, world.changes, world.pickedFoods)
             MenuTurnedActivity.screen = { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { MfpTheme { MenuMealRoute(NEXT_WEEK.toString(), Meal.Dinner.wire, vm) } } }
         }
     }

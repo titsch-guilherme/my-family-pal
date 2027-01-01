@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "escolher vários itens da busca para uma refeição do cardápio"
+---
+# Na busca do Diário aberta pelo Cardápio (CARDAPIO-021): escolhe cada item pelo "+" e confirma todos.
+# env: ITENS (os nomes, como na lista, separados por ";").
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 20000
+- evalScript: ${output.itens = ITENS.split(';')}
+- evalScript: ${output.total = output.itens.length}
+- repeat:
+    while:
+      true: ${output.itens.length > 0}
+    commands:
+      - evalScript: ${output.item = output.itens.shift()}
+      - runFlow:
+          file: escolher-na-busca.yaml
+          env:
+            BUSCA: ${output.item}
+            ALIMENTO: ${output.item}
+- tapOn: "Adicionar ${output.total} itens"
+- waitForAnimationToEnd

@@ -7,13 +7,13 @@
 // comes from the service too (cr01 SAU-008).
 
 import { uiLocale } from '@mfp/web-navigation';
-import { readUntilProjected, type HttpClient } from '@mfp/web-networking';
+import { HttpError, readUntilProjected, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { pausedMs } from '../../domain/session-pause.ts';
 import { previousBest, type PreviousBest } from '../../domain/exercises.ts';
 import { doneSets, isDone, recordCount, setsOfRecords, withPreviousBest, type ActiveSession, type FinishResult, type SavedSession, type SessionExercise, type SessionProgress, type SessionSet } from '../../domain/session.ts';
-import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
+import { NotSent, type ExerciseChoice, type SessionGateway } from '../../domain/session-gateway.ts';
 import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, TimerMode, Workout } from '../../domain/workouts.ts';
 import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
@@ -161,14 +161,12 @@ const isStale = (e: unknown): boolean =>
 const isWorkoutChanged = (e: unknown): boolean =>
   typeof e === 'object' && e !== null && (e as { status?: number }).status === 409 && (e as { problem?: { code?: string } }).problem?.code === 'workout-changed';
 
-const isOffline = (e: unknown): boolean => e instanceof TypeError || (typeof e === 'object' && e !== null && (e as { status?: number }).status === 0);
-
-/** Runs [task] at the next `online` event of the page, once; a failure waits for the next one. */
-function retryWhenOnline(task: () => Promise<unknown>): void {
-  const target = globalThis as { addEventListener?: (type: string, fn: () => void, opts?: { once?: boolean }) => void };
-  if (!target.addEventListener) return;
-  target.addEventListener('online', () => void task().catch((e: unknown) => (isOffline(e) ? retryWhenOnline(task) : undefined)), { once: true });
-}
+/** What the app's client says of a command without an answer about what it asked (DIV-2787). */
+const notSent = (e: unknown): NotSent | null => {
+  if (!(e instanceof HttpError)) return null;
+  if (e.kind === 'network' || e.kind === 'timeout') return new NotSent(true, e);
+  return e.kind === 'http' && !e.isClientError ? new NotSent(false, e) : null;
+};
 
 /**
  * The library the session searches when the person types (ADR-0076: the downloaded catalog ranked in the app, the same
@@ -183,7 +181,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   // X-Time-Zone on every health call (DEC-120) and the wait for the versions this page wrote (ADR-0078, DEC-900).
   const calls = createHealthCalls(client, household);
   const get = <T>(name: string, params: Record<string, string>, call?: Call) => calls.get<T>(name, params, call);
-  const send = async <T>(name: string, body: object) => (await calls.send<T>(name, body)) as unknown as { result?: T } & T;
+  const send = async <T>(name: string, body: object) => (await calls.send<T>(name, body).catch((e: unknown) => Promise.reject(notSent(e) ?? e))) as unknown as { result?: T } & T;
 
   // One read for each exercise and language. It is shared, so leaving the screen that asked first does not cancel it, and
   // one that failed is not kept: the next read of the session asks again (DIV-2086).
@@ -383,7 +381,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       } catch (e) {
         if (!isStale(e)) throw e;
         // Another tab or browser moved the draft on: read the service's revision and send this change once more.
-        const { session: current } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId: session.memberId });
+        const { session: current } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId: session.memberId }).catch((e: unknown) => Promise.reject(notSent(e) ?? e));
         if (!current || current.sessionId !== session.sessionId || current.revision === undefined) throw e;
         next = { ...session, revision: current.revision + 1 };
         await draft(next.revision);
@@ -421,11 +419,9 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
         const workoutEdited = (options.updateWorkout || options.useTodayLoadsAsTargets) && r.result?.workoutUpdated === false;
         return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false, ...(workoutEdited ? { workoutEdited } : {}) };
       } catch (e) {
-        if (!isOffline(e)) throw e;
-        // Nothing of the session goes to the browser's storage (cr01 SAU-007): the draft is in the service. While the
-        // page is open, the same Finish (idempotent by session) is sent again when the connection returns; if the
-        // page closes first, the session is resumed from the service and saved again.
-        retryWhenOnline(() => send('FinishWorkoutSession', body).then(() => writeDevice(session.sessionId, null)));
+        // Nothing of the session goes to the browser's storage (cr01 SAU-007): while the page is open, the use case sends
+        // the same Finish again (idempotent by session); if the page closes first, the draft is in the service.
+        if (!(e instanceof NotSent && e.offline)) throw e;
         return { next: null, offline: true };
       }
     },

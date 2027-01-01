@@ -23,6 +23,17 @@ describe('RF-IA-CONVERSA-002 Pedido em linguagem natural', () => {
     expect(chat.model.requests[2]?.context).toContain('Escreva tudo em português do Brasil');
   });
 
+  it('asks for the dates as people say them, before and after the tools (RN-IA-CONVERSA-002, DIV-2776)', async () => {
+    const chat = await makeChat(new ScriptedModel(call('search_exercises', { text: 'squat' }), say('You have one.')));
+    await chat.send({ text: 'Which squats are there?', locale: 'en-US' });
+    expect(chat.model.requests[0]?.context).toContain('"Monday, January 4", never "2027-01-04"');
+    expect(chat.model.requests[1]?.messages.at(-1)).toMatchObject({ note: expect.stringContaining('never "2027-01-04"') });
+
+    chat.model.add(say('Oi!'));
+    await chat.send('Oi');
+    expect(chat.model.requests[2]?.context).toContain('"segunda, 4 de janeiro", nunca "2027-01-04"');
+  });
+
   it('a suggestion asks for what its button says, in the language of the app', async () => {
     const chat = await makeChat(new ScriptedModel(say('Ok.')));
     await chat.send({ suggestionId: 'weeklyMenu', locale: 'en-US' });

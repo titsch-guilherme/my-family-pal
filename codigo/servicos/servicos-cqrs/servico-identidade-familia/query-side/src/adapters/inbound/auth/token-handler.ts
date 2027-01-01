@@ -7,6 +7,7 @@
 //   POST /api/auth/v1/token    { code, codeVerifier, redirectUri } -> exchanges the code, sets the cookie
 //                              with `account`, a reauthentication: another account is refused and the session stays
 //   POST /api/auth/v1/refresh  (cookie)                            -> new access/ID tokens
+//                              401 clears the cookie (refused); 503 keeps it (Cognito could not answer now)
 //   POST /api/auth/v1/logout   (cookie)                            -> revokes the refresh token, clears the cookie
 //   POST /api/auth/v1/password { email, password }                 -> password sign-in (ADR-0071), sets the cookie
 //   POST /api/auth/v1/session  { refreshToken }                    -> only where E2E test accounts exist (ADR-0066)
@@ -30,6 +31,7 @@ export interface TokenSet {
 /** Cognito calls the handler needs (implemented with `fetch` in the Lambda entry, faked in tests). */
 export interface CognitoTokens {
   exchangeCode(input: { code: string; codeVerifier: string; redirectUri: string }): Promise<TokenSet>;
+  /** Throws an `Error` named after the Cognito exception, as `signInWithPassword` does; only a refusal ends the session. */
   refresh(refreshToken: string): Promise<TokenSet>;
   revoke(refreshToken: string): Promise<void>;
   /**
@@ -92,6 +94,23 @@ export function readCookie(event: HttpEvent): string | null {
 /** The token trigger refused a blocked account (RN-BKO-ACAO-003); Cognito wraps the trigger's message in its own error. */
 const isBlocked = (failure: unknown): boolean => failure instanceof Error && /account is blocked/i.test(failure.message);
 const blocked = () => error(403, 'account-blocked', [clearCookie()]);
+
+const REFUSALS = new Set(['NotAuthorizedException', 'UserNotFoundException', 'PasswordResetRequiredException', 'UserNotConfirmedException', 'no-tokens']);
+/**
+ * Whether Cognito refused this refresh token, or only could not answer now: too many requests, an internal error, no
+ * network (DIV-2784). The token trigger refuses on purpose with its own messages (a flag turned off, an e-mail not
+ * invited any more); any other error of it is a failure, such as a database that did not answer.
+ */
+const isRefused = (failure: unknown): boolean =>
+  failure instanceof Error &&
+  (REFUSALS.has(failure.name) ||
+    (failure.name === 'UserLambdaValidationException' && /(disabled in|not invited to) this environment/i.test(failure.message)));
+/** The cookie stays: the same refresh token works once the failure passes. */
+const unavailable = (failure: unknown) => {
+  // Only the name: the message may carry data of the person.
+  console.warn(JSON.stringify({ level: 'warn', msg: 'session not renewed now', error: failure instanceof Error ? failure.name : 'unknown' }));
+  return error(503, 'temporarily-unavailable');
+};
 
 /**
  * RN-IDF-SENHA-008: a wrong password and an unknown e-mail answer the same. A correct password of an account still
@@ -197,7 +216,7 @@ export function createTokenHandler(options: TokenHandlerOptions) {
           return json(200, publicTokens(tokens), tokens.refreshToken ? [setCookie(tokens.refreshToken)] : undefined);
         } catch (failure) {
           if (isBlocked(failure)) return blocked();
-          return error(401, 'no-session', [clearCookie()]);
+          return isRefused(failure) ? error(401, 'no-session', [clearCookie()]) : unavailable(failure);
         }
       }
       case 'logout': {
@@ -232,7 +251,7 @@ export function createTokenHandler(options: TokenHandlerOptions) {
           return json(200, publicTokens(tokens), [setCookie(tokens.refreshToken ?? refreshToken)]);
         } catch (failure) {
           if (isBlocked(failure)) return blocked();
-          return error(401, 'no-session');
+          return isRefused(failure) ? error(401, 'no-session') : unavailable(failure);
         }
       }
       default:

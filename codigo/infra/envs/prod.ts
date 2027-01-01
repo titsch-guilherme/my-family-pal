@@ -67,6 +67,7 @@ export const prod: EnvConfig = {
   // servico-alimentacao is up in prod with the base catalog loaded: foods, recipes and menu are shown, together (DEC-344).
   // Tasks and Calendar (module 08) stay hidden until all their screens are there and their services are deployed here.
   webApp: { hiddenModules: ['tasks', 'calendar'] },
+  nativeApps: { android: { missingDestinations: ['assistant', 'tasks', 'calendar'] }, ios: { missingDestinations: ['assistant', 'tasks', 'calendar'] } },
   // No `dependentPhotos`: `validate` refuses it in prod (RN-IA-CONVERSA-024).
   assistant: {
     throttle: { rate: 5, burst: 10 },

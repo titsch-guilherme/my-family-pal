@@ -122,6 +122,12 @@ sealed interface MfpRoute : NavKey {
 
     /** Cardápio da família (módulo 02): ajustar uma refeição (`date` ISO, `meal` do contrato) e o cardápio de hoje. */
     @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
+
+    /**
+     * The search of the diary for a meal of the menu (RF-ALI-CARDAPIO-021): [room] items still fit, or one goes in the place of
+     * [swap]. What is picked comes back in [PickedFoods].
+     */
+    @Serializable data class MenuFoodSearch(val date: String, val meal: String, val room: Int, val swap: String? = null) : MfpRoute
     @Serializable data object MenuToday : MfpRoute
 
     /** "Montar passo a passo" of the week that starts on [week] (ISO; RF-ALI-CARDAPIO-016); [resume] opens the first day still to choose. */

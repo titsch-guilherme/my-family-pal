@@ -122,7 +122,7 @@ export function SignInPage() {
 export function AuthCallbackPage() {
   const session = useSessionProvider();
   const navigate = useNavigate();
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<{ readonly goingTo: string | undefined } | null>(null);
   const started = useRef(false);
 
   useEffect(() => {
@@ -138,7 +138,12 @@ export function AuthCallbackPage() {
         // Cognito answers the pre-sign-up rejection of the dev allowlist in the redirect (RF-IDF-AUTH-009 C02).
         const description = new URL(globalThis.location.href).searchParams.get('error_description') ?? '';
         if (/invit|allowlist|not allowed/i.test(description)) navigate(`${routes.auth.signIn()}?error=restricted`, { replace: true });
-        else setFailed(true);
+        else {
+          const goingTo = error instanceof AuthError ? error.goingTo : undefined;
+          // Gave up at Google: back to where the sign-in started, the invite included, with no error (RF-IDF-AUTH-007 C01, FL-IDF-CONVITE-03 E2).
+          if (error instanceof AuthError && error.code === 'cancelled') navigate(safeReturnTo(goingTo), { replace: true });
+          else setFailed({ goingTo });
+        }
         return undefined;
       });
   }, [session, navigate]);
@@ -149,7 +154,7 @@ export function AuthCallbackPage() {
       role="alert"
       tone="danger"
       title={t.shell.signInFailedTitle}
-      actions={<Button onClick={() => navigate(routes.auth.signIn(), { replace: true })}>{t.common.retry}</Button>}
+      actions={<Button onClick={() => navigate(failed.goingTo ? safeReturnTo(failed.goingTo) : routes.auth.signIn(), { replace: true })}>{t.common.retry}</Button>}
     />
   );
 }

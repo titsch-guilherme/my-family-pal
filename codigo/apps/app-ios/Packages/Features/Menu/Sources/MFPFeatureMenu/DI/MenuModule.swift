@@ -27,10 +27,10 @@ public final class MenuModule: Sendable {
         changes.changed()
     }
 
-    /// Food → Cardápio.
-    @MainActor public func makeRootView(connectivity: any ConnectivityMonitor, sectionNav: AnyView? = nil, onLink: ((MenuLink) -> Void)? = nil,
+    /// Food → Cardápio. `search`: the Diary's, for the items of a meal (RF-ALI-CARDAPIO-021).
+    @MainActor public func makeRootView(connectivity: any ConnectivityMonitor, search: @escaping MenuSearchScreen, sectionNav: AnyView? = nil, onLink: ((MenuLink) -> Void)? = nil,
                                         onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        MenuRootView(useCases: useCases, shopping: shopping, connectivity: connectivity, changes: changes, flow: flow, sectionNav: sectionNav, onLink: onLink, onDepthChange: onDepthChange)
+        MenuRootView(useCases: useCases, shopping: shopping, connectivity: connectivity, changes: changes, flow: flow, search: search, sectionNav: sectionNav, onLink: onLink, onDepthChange: onDepthChange)
     }
 
     /// The shopping list over another section of Alimentação (RF-ALI-COMPRAS-008). `onOpenMenu` leads to Cardápio, always on the week.
