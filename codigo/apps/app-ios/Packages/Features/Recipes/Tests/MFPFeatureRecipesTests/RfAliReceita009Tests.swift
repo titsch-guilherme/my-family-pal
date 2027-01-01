@@ -20,6 +20,8 @@ import Testing
         #expect(T.recipesNutrientsPerServing == "Nutrientes por porção")
         #expect(rows.contains { $0.label == "Fibras" && $0.value == "2,1 g" })
         #expect(rows.contains { $0.label == "Sódio *" })
+        // Under Gordura, the short name (DIV-2771).
+        #expect(rows.map(\.label) == ["Calorias", "Carboidrato", "Fibras", "Proteína", "Gordura", "Saturada", "Sódio *"])
         #expect(T.recipesPartialNote == "* Parcial: algum ingrediente não informa este dado.")
     }
 }

@@ -1496,7 +1496,53 @@
     }
   ],
   "telas_por_plataforma": [],
-  "adiamentos": [],
+  "adiamentos": [
+    {
+      "rf": "RF-ALI-DIARIO-021",
+      "componentes": [
+        "app-ios"
+      ],
+      "casos": [
+        "C05"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios"
+      ],
+      "decisao": "DEC-2605",
+      "gatilho": "PR da rodada r43 no iPhone",
+      "motivo": "Sair de \"Comi o planejado\" durante a conferência não registra nem avisa no iPhone até o PR da r43."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "componentes": [
+        "app-ios"
+      ],
+      "casos": [
+        "C14",
+        "C15"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios"
+      ],
+      "decisao": "DEC-2605",
+      "gatilho": "PR da rodada r43 no iPhone",
+      "motivo": "O iPhone mostra o aviso geral de falha ao salvar, sem dizer o limite, até o PR da r43."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-021",
+      "componentes": [
+        "app-ios"
+      ],
+      "verificacoes": [
+        "base"
+      ],
+      "decisao": "DEC-2605",
+      "gatilho": "PR da rodada r43 no iPhone",
+      "motivo": "A r43 mudou o RF e somou cenários que o iPhone ainda não tem; a base do iPhone é revalidada no PR da r43."
+    }
+  ],
   "consistencia": {
     "aceitos": [
       {
