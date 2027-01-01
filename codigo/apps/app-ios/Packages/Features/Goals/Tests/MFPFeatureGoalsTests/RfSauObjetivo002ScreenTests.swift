@@ -114,6 +114,41 @@ import ViewInspector
         #expect(m.initialText.isEmpty && m.targetText.isEmpty, "a unidade nova pede valores novos")
     }
 
+    @Test("[RF-SAU-OBJETIVO-002] C07 Voltar um passo guarda a medida, a partida e o alvo; só o primeiro passo sai (SAU-P-45)")
+    func backOneStep() async {
+        let m = GoalFormModel(useCases: World().useCases, session: GoalsSession())
+        await m.refresh()
+        m.type = .bodyMeasure
+        m.next()
+        m.measureId = "circumference-waist"
+        m.next()
+        m.initialText = "91"; m.targetText = "86"
+        #expect(m.back() && m.step == .measure && m.measureId == "circumference-waist")
+        m.next()
+        #expect(m.initialText == "91" && m.targetText == "86")
+        #expect(m.back() && m.back() && m.step == .type)
+        #expect(!m.back(), "só o primeiro passo sai do formulário")
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C08 Trocar a medida apaga a partida e o alvo; maiúsculas e espaços não contam (SAU-P-46)")
+    func anotherMeasure() async {
+        let m = GoalFormModel(useCases: World().useCases, session: GoalsSession())
+        await m.refresh()
+        m.type = .performance
+        m.next()
+        m.performanceName = "Correr"; m.performanceUnit = "min"
+        m.next()
+        m.initialText = "40"; m.targetText = "30"
+        _ = m.back()
+        m.performanceName = " correr "; m.performanceUnit = "Min "
+        m.next()
+        #expect(m.initialText == "40" && m.targetText == "30")
+        _ = m.back()
+        m.performanceName = "Correr na rua"
+        m.next()
+        #expect(m.initialText.isEmpty && m.targetText.isEmpty)
+    }
+
     @Test("[RF-SAU-OBJETIVO-002] C03 Desempenho: a sugestão de um exercício não passa para outro da mesma unidade (DIV-2415)")
     func valuesOfAnotherExercise() async throws {
         let w = World()

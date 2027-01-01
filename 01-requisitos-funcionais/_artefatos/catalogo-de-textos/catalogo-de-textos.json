@@ -22238,7 +22238,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.changeSupersetUndone": {
@@ -22249,7 +22250,8 @@
       ],
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.changeOrder": {
@@ -22257,7 +22259,8 @@
       "pt-BR": "Nova ordem dos exercícios",
       "destinos": [
         "android:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:workouts"
       ]
     },
     "summary.useTodayWeights": {
@@ -23164,7 +23167,8 @@
       "pt-BR": "Objetivo concluído.",
       "destinos": [
         "android:goals",
-        "web:goals"
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.archivedNotice": {
@@ -23172,7 +23176,8 @@
       "pt-BR": "Objetivo arquivado.",
       "destinos": [
         "android:goals",
-        "web:goals"
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.reactivatedNotice": {
@@ -23180,7 +23185,8 @@
       "pt-BR": "Objetivo reativado.",
       "destinos": [
         "android:goals",
-        "web:goals"
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.deletedNotice": {
@@ -23188,7 +23194,8 @@
       "pt-BR": "Objetivo excluído.",
       "destinos": [
         "android:goals",
-        "web:goals"
+        "web:goals",
+        "ios:goals"
       ]
     },
     "goals.editTitle": {

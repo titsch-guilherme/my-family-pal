@@ -598,8 +598,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let summary = SessionSummary(durationMinutes: d.durationMinutes, volumeKg: d.volumeKg, sets: d.setCount, primary: Set(d.musclesPrimary.compactMap(muscle)),
                                      secondary: Set(d.musclesSecondary.compactMap(muscle)), exercises: exercises)
         let changes = d.workoutChanges.map { c in
-            SavedChanges(swaps: c.swaps.map { .init(from: $0.from, to: $0.to) }, rests: c.rests.map { .init(exercise: $0.exerciseName, seconds: $0.restSeconds) },
-                         supersets: c.supersets, other: c.other, loadsDiffer: c.loadsDiffer)
+            SavedChanges(swaps: c.swaps.map { .init(from: $0.from, to: $0.to) }, added: c.added ?? [],
+                         sets: (c.setCounts ?? []).map { .init(exercise: $0.exerciseName, count: $0.setCount) },
+                         rests: c.rests.map { .init(exercise: $0.exerciseName, seconds: $0.restSeconds) },
+                         supersets: c.supersets, undone: c.supersetsUndone ?? [], reordered: c.reordered ?? false, other: c.other, loadsDiffer: c.loadsDiffer)
         }
         return SavedSession(id: d.sessionId, memberId: d.memberId, workoutName: d.workoutName, performedAt: performed, summary: summary, changes: changes,
                             canSaveAsWorkout: d.canSaveAsWorkout ?? false)
