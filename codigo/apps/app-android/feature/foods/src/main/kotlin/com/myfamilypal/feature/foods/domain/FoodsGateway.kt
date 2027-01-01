@@ -34,7 +34,7 @@ interface FoodsGateway {
     suspend fun getFoodDiary(familyId: String, memberId: String, date: LocalDate): MfpResult<FoodDiary>
     suspend fun listRecentAndFavoriteItems(familyId: String, memberId: String): MfpResult<RecentAndFavorites>
     suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult>
-    suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal? = null, measureId: String? = null, quantity: Double? = null, ingredientAmounts: List<IngredientAmount> = emptyList()): MfpResult<Unit>
+    suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal? = null, measureId: String? = null, quantity: Double? = null, ingredientAmounts: List<IngredientAmount> = emptyList(), quick: QuickChanges? = null): MfpResult<Unit>
     suspend fun deleteDiaryEntry(familyId: String, entryId: String): MfpResult<Unit>
 
     /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */

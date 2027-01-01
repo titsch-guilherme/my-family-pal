@@ -93,7 +93,7 @@ public final class PlannedLog {
     }
     func error(_ l: Line) -> String? {
         guard submitted, l.checked, invalid(l) else { return nil }
-        return l.swap == nil ? T.diaryServingsInvalid : T.addFoodQuantityInvalid
+        return l.swap == nil ? T.diaryServingsInvalid : FoodUnits.quantityError(l.quantity)
     }
 
     /// RN-ALI-DIARIO-020: the new item comes with the quantity that keeps the calories of the one it replaces.

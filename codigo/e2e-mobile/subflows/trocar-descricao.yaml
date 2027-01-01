@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: "trocar a descrição das calorias rápidas"
+---
+# O toque é no fim do campo, para o cursor ficar depois do texto e o antigo sair inteiro. env: VALOR (vazio só apaga).
+- scrollUntilVisible:
+    element: "Descrição.*"
+    direction: UP
+- runFlow:
+    when:
+      visible:
+        text: "Descrição.*"
+        index: 1
+    commands:
+      - tapOn:
+          text: "Descrição.*"
+          index: 1
+          point: "95%,50%"
+- runFlow:
+    when:
+      notVisible:
+        text: "Descrição.*"
+        index: 1
+    commands:
+      - tapOn:
+          text: "Descrição.*"
+          point: "95%,50%"
+- eraseText: 60
+- runFlow:
+    when:
+      true: ${VALOR != ""}
+    commands:
+      - inputText: ${VALOR}
+- runFlow: fechar-teclado.yaml
+- runFlow: fechar-teclado-da-folha.yaml

@@ -39,6 +39,7 @@ import com.myfamilypal.core.contracts.NewMeasureDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.PercentDto
 import com.myfamilypal.core.contracts.PlannedMealDto
+import com.myfamilypal.core.contracts.QuickChangesDto
 import com.myfamilypal.core.contracts.QuickItemDto
 import com.myfamilypal.core.contracts.RecentAndFavoritesDto
 import com.myfamilypal.core.contracts.RecipeIngredientDto
@@ -101,6 +102,7 @@ import com.myfamilypal.feature.foods.domain.NewMeasure
 import com.myfamilypal.feature.foods.domain.PercentSplit
 import com.myfamilypal.feature.foods.domain.PlannedMeal
 import com.myfamilypal.feature.foods.domain.ProfileField
+import com.myfamilypal.feature.foods.domain.QuickChanges
 import com.myfamilypal.feature.foods.domain.QuickItem
 import com.myfamilypal.feature.foods.domain.RecentAndFavorites
 import com.myfamilypal.feature.foods.domain.RecipeHit
@@ -125,6 +127,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -236,8 +239,15 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
         return nutrition.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
     }
 
-    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>) =
-        nutrition.command<UpdateDiaryEntryBody, CommandAck>(N.updateDiaryEntry, UpdateDiaryEntryBody(familyId, entryId, meal?.wire, measureId, quantity, ingredientAmounts.dto())).map { }
+    override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?, ingredientAmounts: List<IngredientAmount>, quick: QuickChanges?) =
+        nutrition.command<UpdateDiaryEntryBody, CommandAck>(
+            N.updateDiaryEntry,
+            UpdateDiaryEntryBody(
+                familyId, entryId, meal?.wire, measureId, quantity, ingredientAmounts.dto(),
+                quickName = quick?.name?.let { if (it.isEmpty()) JsonNull else JsonPrimitive(it) },
+                quick = quick?.takeIf { it.hasValues }?.let { QuickChangesDto(it.kcal, it.proteinG, it.carbsG, it.fatG) },
+            ),
+        ).map { }
 
     override suspend fun deleteDiaryEntry(familyId: String, entryId: String) =
         nutrition.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }

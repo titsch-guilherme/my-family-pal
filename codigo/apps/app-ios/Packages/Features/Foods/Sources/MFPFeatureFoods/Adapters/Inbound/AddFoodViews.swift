@@ -357,7 +357,7 @@ private struct HowMuchPage: View {
             if item.kind == .recipe {
                 guard let a = recipeConflict, let n = item.servings else { return "" }
                 let name = Fmt.lower(Fmt.allergenName(a))
-                return T.addFoodRecipeSubtitle(String(n), name, restrictionOf(a, s.restrictions).map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
+                return DiaryFmt.recipeSubtitle(servings: n, name, restrictionOf(a, s.restrictions).map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
             }
             return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.branded ? f.brand : nil, f.branded ? f.barcode.map { T.foodsBarcodeLine($0) } : nil,
                                        f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
@@ -399,7 +399,7 @@ private struct HowMuchPage: View {
             if recipeConflict == nil { ForEach(conflict.reasons, id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) } }
             MfpQuantityRow { width in
                 // Grams or millilitres as the measure: the unit inside the field (prototype AdicionarAlimento `liquido`, "250 mL").
-                MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal,
+                MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? FoodUnits.quantityError(quantity) : nil, kind: .decimal,
                          unit: FoodUnits.plainBase(chosenMeasureId))
                     .frame(width: width)
                 if !measures.isEmpty {
@@ -478,7 +478,6 @@ private struct QuickCaloriesPage: View {
     let close: () -> Void
     @State private var form: QuickCalories
     @State private var tried = false
-    @Environment(\.horizontalSizeClass) private var sizeClass
 
     init(model: AddFoodModel, meal: Meal, form: QuickCalories, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
         self.model = model; self.meal = meal; self.snackbar = snackbar; self.close = close
@@ -486,31 +485,10 @@ private struct QuickCaloriesPage: View {
     }
 
     var body: some View {
-        let kcalOk = form.kcalOk
         FoodsPage(title: T.addFoodQuickCalories, overline: DiaryFmt.mealName(meal), large: true, onBack: close, maxWidth: 720,
                   spacing: MfpSpace.s3, snackbar: snackbar) {
             Note(T.addFoodQuickHint)
-            MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
-            MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
-            // The macros two by two on regular widths (prototype `.sx-fields`), one under the other on the phone.
-            if sizeClass == .regular {
-                HStack(alignment: .top, spacing: MfpSpace.s3) {
-                    macro(T.nutritionCarbs, $form.carbs).frame(maxWidth: .infinity)
-                    macro(T.nutritionProtein, $form.protein).frame(maxWidth: .infinity)
-                }
-                HStack(alignment: .top, spacing: MfpSpace.s3) {
-                    macro(T.nutritionFat, $form.fat).frame(maxWidth: .infinity)
-                    Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
-                }
-            } else {
-                // `.sx-fields` keeps 16 pt between the macros, more than the page's 12.
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                    macro(T.nutritionCarbs, $form.carbs)
-                    macro(T.nutritionProtein, $form.protein)
-                    macro(T.nutritionFat, $form.fat)
-                }
-                .padding(.top, 2)
-            }
+            QuickFields(form: $form, showErrors: tried)
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: {
             FoodsDock(title: T.nutritionLog, busy: model.busy) {
@@ -520,9 +498,49 @@ private struct QuickCaloriesPage: View {
             }
         }
     }
+}
+
+/// The fields of quick calories, shared by "Calorias rápidas" and "Alterar registro" (RF-ALI-DIARIO-007, -020): calories,
+/// description and macros, each typed on its own: none is worked out from the others (RN-ALI-DIARIO-023).
+struct QuickFields: View {
+    @Binding var form: QuickCalories
+    let showErrors: Bool
+    /// Over the macros on regular widths: in a page that starts at the top, the help text above ends 1 pt short of the prototype;
+    /// the sheet, centered, is right without it.
+    var macrosTop: CGFloat = 0
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    @ViewBuilder var body: some View {
+        let above = form.kcalOfMacrosAbove.map { T.addFoodMacrosAbove(DiaryFmt.kcal($0)) }
+        MfpField(T.nutritionCalories, text: $form.kcal, error: showErrors && !form.kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
+            // On one field only: around them all, it would speak once for each.
+            .onChange(of: above) { _, text in if let text { AccessibilityNotification.Announcement(text).post() } }
+        MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
+        // The macros two by two on regular widths, one under the other on the phone. `.sx-fields` keeps 16 pt between them in
+        // both directions, more than the page's 12.
+        VStack(alignment: .leading, spacing: MfpSpace.s4) {
+            if sizeClass == .regular {
+                HStack(alignment: .top, spacing: MfpSpace.s4) {
+                    macro(T.nutritionCarbs, $form.carbs).frame(maxWidth: .infinity)
+                    macro(T.nutritionProtein, $form.protein).frame(maxWidth: .infinity)
+                }
+                HStack(alignment: .top, spacing: MfpSpace.s4) {
+                    macro(T.nutritionFat, $form.fat).frame(maxWidth: .infinity)
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                }
+            } else {
+                macro(T.nutritionCarbs, $form.carbs)
+                macro(T.nutritionProtein, $form.protein)
+                macro(T.nutritionFat, $form.fat)
+            }
+        }
+        .padding(.top, sizeClass == .regular ? macrosTop : 2)
+        // It only tells: the calories typed count, and nothing stops saving.
+        if let above { Note(above) }
+    }
 
     private func macro(_ label: String, _ text: Binding<String>) -> some View {
-        MfpField(label, text: text, error: tried && !QuickCalories.macroOk(text.wrappedValue) ? T.addFoodMacroLimit : nil, optionalLabel: T.nutritionOptional, kind: .decimal, unit: "g")
+        MfpField(label, text: text, error: showErrors && !QuickCalories.macroOk(text.wrappedValue) ? T.addFoodMacroLimit : nil, optionalLabel: T.nutritionOptional, kind: .decimal, unit: "g")
     }
 }
 

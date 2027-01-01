@@ -477,6 +477,10 @@ struct EditEntryPage: View {
     @State private var picking: Picking?
     /// The ingredients as the member changed them; nil until then (RF-ALI-DIARIO-019 C06).
     @State private var changed: Dish?
+    /// Quick calories (RF-ALI-DIARIO-020). `opened`: the entry as the page opened, since the diary is read again meanwhile
+    /// and a field nobody touched must not undo a change made elsewhere.
+    @State private var quick: QuickCalories
+    @State private var opened: DiaryEntry
     private enum Picking: Hashable { case measure, meal }
 
     init(model: DiaryModel, entry: DiaryEntry, who: String?, close: @escaping () -> Void) {
@@ -484,6 +488,8 @@ struct EditEntryPage: View {
         _quantity = State(initialValue: Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)))
         _measureId = State(initialValue: entry.measureId ?? "")
         _meal = State(initialValue: entry.meal)
+        _quick = State(initialValue: QuickCalories(entry))
+        _opened = State(initialValue: entry)
     }
 
     var body: some View {
@@ -510,7 +516,7 @@ struct EditEntryPage: View {
                 if hasQuantity {
                     // 120 pt for how much and the measure beside it (prototype `.sx-qty`).
                     MfpQuantityRow { width in
-                        MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
+                        MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? FoodUnits.quantityError(quantity) : nil, kind: .decimal)
                             .frame(width: measures.isEmpty && edit.dish == nil ? nil : width)
                         if !measures.isEmpty {
                             PickerField(label: T.nutritionMeasure, value: measureId, options: measureOptions, chevron: false) { picking = .measure }
@@ -518,14 +524,18 @@ struct EditEntryPage: View {
                             PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(entry.measureName, 1))], chevron: false) {}
                         }
                     }
+                } else {
+                    QuickFields(form: $quick, showErrors: true, macrosTop: 1)
                 }
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
-                VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    if edit.dish == nil { total }
-                    Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
-                          T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
+                if hasQuantity {
+                    VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                        if edit.dish == nil { total }
+                        Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
+                              T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
+                    }
+                    .accessibilityElement(children: .combine)
                 }
-                .accessibilityElement(children: .combine)
             }
             if let dish = edit.dish {
                 let member = model.day.flatMap { $0.isSelf ? nil : $0.memberName }
@@ -534,10 +544,11 @@ struct EditEntryPage: View {
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: {
             FoodsDock(title: T.commonSave, busy: model.busy) {
-                guard !hasQuantity || q != nil else { return }
+                let changes = hasQuantity ? nil : quick.changes(from: opened)
+                guard hasQuantity ? q != nil : changes != nil else { return }
                 Task {
-                    if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil,
-                                            ingredientAmounts: edit.ingredientAmounts) { close() }
+                    if await model.saveEdit(hasQuantity ? entry : opened, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil,
+                                            ingredientAmounts: edit.ingredientAmounts, quick: changes) { close() }
                 }
             }
         }
