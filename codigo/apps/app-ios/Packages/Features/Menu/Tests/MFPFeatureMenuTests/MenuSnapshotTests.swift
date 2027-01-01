@@ -172,7 +172,10 @@ import UIKit
 
     @Test("[RF-ALI-CARDAPIO-015] cardapio-trocar-receita")
     func cardapioTrocarReceita() async throws {
-        let m = await MenuWorld(.flexible).adjust(MenuDay(2026, 12, 8), .lunch)
+        // The rest of the Tuesday as the prototype has it (`troca`).
+        let w = MenuWorld(.flexible)
+        await w.edit { $0.restOfDay = ["guilherme": Macros(1514, 80, 131, 74), "marina": Macros(1198, 62, 99, 60), "lia": Macros(1024, 60, 110, 38)] }
+        let m = await w.adjust(MenuDay(2026, 12, 8), .lunch)
         await m.choose("Salada de grão-de-bico")
         try await refeicao("cardapio-trocar-receita", m)
     }

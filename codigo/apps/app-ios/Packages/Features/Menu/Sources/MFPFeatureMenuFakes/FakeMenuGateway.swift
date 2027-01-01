@@ -181,6 +181,8 @@ public struct FakeMenuState: Sendable {
     public var failDetailsWith: MenuError?
     /// Only the reading of the members fails: the context comes without them, as from the real gateway (DIV-2583).
     public var failMembers = false
+    /// What each member has in the other meals of a day, where the prototype has its own numbers.
+    public var restOfDay: [String: Macros] = [:]
     /// Members whose restrictions fail to load.
     public var failRestrictionsOf: Set<String> = []
     /// While on, the restrictions are still loading.
@@ -248,6 +250,13 @@ public actor FakeMenuGateway: MenuGateway {
 
     private var me: String { state.persona == .dependent ? "lia" : "guilherme" }
 
+    /// Of each day; with `restOfDay`, the lunch and that.
+    func totals(_ meals: [MenuMeal]) -> [DayTotal] {
+        state.restOfDay.isEmpty ? fakeTotals(meals) : meals.filter { $0.meal == .lunch }.flatMap { lunch in
+            state.restOfDay.map { id, rest in DayTotal(id, lunch.date, sumOf([rest, lunch.values(lunch.portion(id))])) }
+        }
+    }
+
     private func same(_ a: MenuMeal, _ b: Slot) -> Bool { a.date == b.date && a.meal == b.meal }
 
     public func context() async throws -> MenuContext? {
@@ -259,7 +268,7 @@ public actor FakeMenuGateway: MenuGateway {
     public func weeklyMenu(familyId: String, weekStart: MenuDay) async throws -> WeeklyMenu? {
         try check()
         guard var menu = state.menus[MenuRules.mondayOf(weekStart)] else { return nil }
-        menu.dayTotals = fakeTotals(menu.meals)
+        menu.dayTotals = totals(menu.meals)
         if state.persona == .dependent {
             menu.dayTotals.removeAll { $0.memberId != me }
             menu.coverage = []

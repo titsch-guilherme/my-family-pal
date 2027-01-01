@@ -144,7 +144,7 @@ extension FakeMenuGateway {
         case nil: false
         }
         if let before, isSwap { meals[i] = keepingKcal(before, meals[i]) }
-        return .init(meal: meals[i], dayTotals: fakeTotals(meals.filter { $0.date == date }))
+        return .init(meal: meals[i], dayTotals: totals(meals.filter { $0.date == date }))
     }
 }
 

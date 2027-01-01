@@ -120,14 +120,15 @@ func planningWeek(_ menu: WeeklyMenu) -> WeeklyMenu {
     return next
 }
 
+func sumOf(_ values: [Macros]) -> Macros {
+    values.reduce(Macros(0, 0, 0, 0)) { Macros($0.kcal + $1.kcal, $0.proteinG + $1.proteinG, $0.carbsG + $1.carbsG, $0.fatG + $1.fatG) }
+}
+
 /// What each member eats in each day with meals, as the service adds it up.
 public func fakeTotals(_ meals: [MenuMeal]) -> [DayTotal] {
     Set(meals.map(\.date)).sorted().flatMap { date in
         fakeMenuMembers.map { m in
-            let values = meals.filter { $0.date == date }.map { $0.values($0.portion(m.memberId)) }
-            return DayTotal(m.memberId, date, values.reduce(Macros(0, 0, 0, 0)) {
-                Macros($0.kcal + $1.kcal, $0.proteinG + $1.proteinG, $0.carbsG + $1.carbsG, $0.fatG + $1.fatG)
-            })
+            DayTotal(m.memberId, date, sumOf(meals.filter { $0.date == date }.map { $0.values($0.portion(m.memberId)) }))
         }
     }
 }
