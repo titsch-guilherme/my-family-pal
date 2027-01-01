@@ -5615,6 +5615,9 @@
         "ios:foods",
         "web:foods",
         "web:recipes",
+        "web:menu",
+        "web:goals",
+        "web:workouts",
         "web:tasks",
         "web:calendar"
       ]
