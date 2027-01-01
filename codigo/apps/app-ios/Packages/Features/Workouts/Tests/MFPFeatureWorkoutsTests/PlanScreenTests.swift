@@ -139,6 +139,11 @@ private let planStructures: [(String, Int)] = [("A B C folga A B C folga", 8), (
         #expect(shown.filter { $0 == "Folga" }.count == 2)
     }
 
+    @Test("[RF-SAU-TREINO-010] C03 ciclo de 1 dia na tela (DIV-224)")
+    func oneDayCycle() async throws {
+        #expect(try await overview(of: "A").contains { $0.contains("Ciclo de 1 dia · 1 treino, 0 folgas") })
+    }
+
     @Test("[RF-SAU-TREINO-010] C03 ciclo de <tamanho> dias na tela", arguments: planStructures)
     func cycleSize(structure: String, days: Int) async throws {
         #expect(try await overview(of: structure).filter { $0 == "DIA" }.count == days)
@@ -295,6 +300,19 @@ private let planStructures: [(String, Int)] = [("A B C folga A B C folga", 8), (
         try tap(screen(m).planDialog, T.workoutsRemoveFromPlan)
         await until { m.flow.flash == .removedFromPlan(workout: "Pernas 1") }
         #expect(try texts(screen(m)).contains { $0.contains("Ciclo de 7 dias · 5 treinos, 2 folgas") })
+    }
+
+    @Test("[RF-SAU-TREINO-017] C01 Tirar do plano por estrutura: o ciclo fica com 1 dia (DIV-224)")
+    func takeOutLeavesOneDay() async throws {
+        let w = await World()
+        var plan = try #require(await w.gateway.planOf(World.g))
+        plan.model = .cycle([.workout("w-push1"), .workout("w-pull1")])
+        plan.lastDonePosition = nil
+        try await w.gateway.savePlan(plan)
+        let m = await training(w)
+        m.tab = .day(0)
+        m.askRemoveFromPlan()
+        #expect(try texts(screen(m).planDialog).contains { $0.hasPrefix("O ciclo fica com 1 dia e os dias seguintes") })
     }
 
     @Test("[RF-SAU-TREINO-017] C03 Último treino do ciclo: o diálogo oferece arquivar o plano")

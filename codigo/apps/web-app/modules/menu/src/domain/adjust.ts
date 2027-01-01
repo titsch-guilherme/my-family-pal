@@ -2,7 +2,7 @@
 // that does to the day. It only adds up; the service calculates again when it is saved (ADR-0092). In a meal with items
 // (RN-ALI-CARDAPIO-026) each one has its amount, and the servings are of the whole plate.
 
-import { itemsOf, SERVING_MAX, SERVING_MIN, servingOf, type FlexibleIngredient, type Macros, type MenuIngredient, type MenuItem, type MenuMeal, type PickedItem } from './menu.ts';
+import { itemsOf, QUANTITY_MAX, SERVING_MAX, SERVING_MIN, servingOf, type FlexibleIngredient, type Macros, type MenuIngredient, type MenuItem, type MenuMeal, type PickedItem } from './menu.ts';
 
 /**
  * What one member eats of the meal: the serving and the g or mL of each flexible ingredient, by `foodId`. In a meal with
@@ -30,7 +30,7 @@ export const flexibleKey = (itemId: string, foodId: string) => `${itemId}|${food
 type Measured = Pick<MenuItem, 'quantity' | 'serving'>;
 /** 5 g or 5 mL, or a quarter of any other measure (RN-ALI-CARDAPIO-026 c). */
 const stepOf = ({ serving }: Pick<MenuItem, 'serving'>) => (serving?.measureId === 'gram' || serving?.measureId === 'milliliter' ? 5 : 0.25);
-const measurable = (item: Measured, quantity: number) => Math.max(stepOf(item), Math.round(quantity / stepOf(item)) * stepOf(item));
+const measurable = (item: Measured, quantity: number) => Math.min(QUANTITY_MAX, Math.max(stepOf(item), Math.round(quantity / stepOf(item)) * stepOf(item)));
 /** What `servings` of the plate give of an item: one is what was picked, as it was picked. */
 export const quantityAt = (item: Measured, servings: number) => (servings === 1 ? item.quantity : measurable(item, item.quantity * servings));
 
@@ -103,6 +103,45 @@ export function withQuantity(portion: Portion, item: MenuItem, quantity: number)
     return [key, cents(now > 0 ? ((portion.amounts[key] ?? 0) * quantity) / now : i.amountPerServing * quantity)] as const;
   });
   return { ...portion, amounts: { ...portion.amounts, ...Object.fromEntries(amounts), [item.itemId]: cents(quantity) } };
+}
+
+/** The same portion as the other meal says it: a dish alone in servings, or in the quantity of its item in the plate. */
+function inFormOf(from: MenuMeal, to: MenuMeal, portion: Portion): Portion | null {
+  if (!from.items === !to.items) return portion;
+  const entries = Object.entries(portion.amounts);
+  if (!from.items) {
+    const quantity = cents(portion.servings * (from.serving?.quantity ?? 1));
+    return { servings: 1, amounts: { ...Object.fromEntries(entries.map(([foodId, amount]) => [flexibleKey(from.recipeId, foodId), amount])), [from.recipeId]: quantity } };
+  }
+  // None of the only dish of a meal is not a serving of it.
+  const quantity = portion.amounts[to.recipeId] ?? 0;
+  if (quantity === 0) return null;
+  const own = flexibleKey(to.recipeId, '');
+  return {
+    servings: Math.min(SERVING_MAX, Math.max(SERVING_MIN, quantity / (to.serving?.quantity ?? 1))),
+    amounts: Object.fromEntries(entries.flatMap(([key, amount]) => (key.startsWith(own) ? [[key.slice(own.length), amount] as const] : []))),
+  };
+}
+
+/**
+ * The portion of a member in the meal the service answered with, when it was asked with `before` on screen and it is `now`
+ * what is there: only what the person changed while it worked goes on top of `given`, their portion in the answer
+ * (DEC-2770). `touched` has the keys of the items and ingredients they changed: the rest may differ only because it followed
+ * a bar, rounded at each step of the drag, and then it follows again from the answer.
+ */
+export function rebased(from: MenuMeal, to: MenuMeal, before: Portion, now: Portion, given: Portion, touched: ReadonlySet<string>): Portion {
+  const then = inFormOf(from, to, before);
+  const wanted = inFormOf(from, to, now);
+  if (!then || !wanted) return given;
+  const toPlate = !from.items && !!to.items;
+  const own = flexibleKey(to.recipeId, '');
+  // The serving of a dish alone is the quantity of its item in the plate.
+  const keys = new Set([...touched].map((key) => (toPlate ? flexibleKey(from.recipeId, key) : from.items && !to.items && key.startsWith(own) ? key.slice(own.length) : key)));
+  if (toPlate && now.servings !== before.servings) keys.add(from.recipeId);
+  let out = wanted.servings === then.servings ? given : withServings(given, wanted.servings, to.items);
+  for (const item of to.items ?? []) if (keys.has(item.itemId)) out = withQuantity(out, item, wanted.amounts[item.itemId]!);
+  for (const key of keys) if (key in out.amounts && key in wanted.amounts) out = withAmount(out, key, wanted.amounts[key]!);
+  return out;
 }
 
 export const samePortion = (a: Portion, b: Portion): boolean => a.servings === b.servings && Object.keys(a.amounts).every((key) => a.amounts[key] === b.amounts[key]);
@@ -185,7 +224,7 @@ export const SERVING_BAR: BarScale = { min: SERVING_MIN, max: SERVING_MAX, step:
 /** 0 to 3 times the picked quantity; the mark is what one serving of the plate has (RN-ALI-CARDAPIO-026 e). */
 export const itemBar = (item: Measured): BarScale => {
   const step = stepOf(item);
-  return { min: 0, max: Math.ceil((item.quantity * 3) / step - 1e-6) * step, step, mark: item.quantity };
+  return { min: 0, max: Math.min(Math.ceil((item.quantity * 3) / step - 1e-6), Math.floor(QUANTITY_MAX / step)) * step, step, mark: item.quantity };
 };
 
 /** 0 to 3 times the recipe, by 5 g or mL, or by a quarter of the food's own measure. The mark follows the serving. */

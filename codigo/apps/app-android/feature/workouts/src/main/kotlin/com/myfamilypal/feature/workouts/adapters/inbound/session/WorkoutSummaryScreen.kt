@@ -30,10 +30,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalContext
@@ -123,8 +126,11 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
     // The summary is the last page of the session: "voltar" goes to the exercises until the workout is saved.
     BackHandler(enabled = ui != null && ui.saved == null, onBack = vm::backToWorkout)
     SessionBox {
-        if (ui != null) SummaryContent(ui, vm) else SessionLoadState(failed = state is SummaryLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
-        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 24.dp))
+        var dockHeight by remember { mutableIntStateOf(0) }
+        if (ui != null) SummaryContent(ui, vm) { dockHeight = it } else SessionLoadState(failed = state is SummaryLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
+        // rs-snack--dock: 24 above the dock, which already has the system bar in it (DIV-2736).
+        val overDock = with(LocalDensity.current) { dockHeight.toDp() }
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = overDock + 24.dp))
         if (ui != null) when (ui.dialog) {
             SummaryDialog.Incomplete -> MfpDialog(
                 title = stringResource(R.string.summary_incomplete_title, ui.summary.doneSets, ui.summary.totalSets),
@@ -150,7 +156,7 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
 }
 
 @Composable
-private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
+private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel, onDockHeight: (Int) -> Unit) {
     val c = MfpTheme.colors
     val s = ui.session
     val sum = ui.summary
@@ -188,7 +194,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
         }
         // mfp-action-dock: discard + save (save unavailable without sets, RN-SAU-EXECUCAO-008).
         Row(
-            Modifier.fillMaxWidth().mfpFixedPart(MfpFixedPart.MainAction).background(c.bgApp).navigationBarsPadding().padding(start = margin, end = margin, top = 12.dp, bottom = 12.dp),
+            Modifier.fillMaxWidth().onSizeChanged { onDockHeight(it.height) }.mfpFixedPart(MfpFixedPart.MainAction).background(c.bgApp).navigationBarsPadding().padding(start = margin, end = margin, top = 12.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {

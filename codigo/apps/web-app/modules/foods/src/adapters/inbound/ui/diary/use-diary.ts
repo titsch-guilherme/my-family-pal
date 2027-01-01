@@ -2,13 +2,14 @@
 // (`?member=`, `?date=`, `?meal=`), so a reload or a shared link opens the same day of the same member.
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
-import { useFoodsGateway, useNow } from '../../../../di/foods-dependencies.tsx';
-import { DEFAULT_SPLIT, isDate, isMeal, localDate, mealOfHour, type Meal, type Targets, type WeightGoal } from '../../../../domain/diary.ts';
+import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
+import { DEFAULT_SPLIT, isDate, isMeal, mealOfHour, type Meal, type Targets, type WeightGoal } from '../../../../domain/diary.ts';
 import type { FamilyMember, FoodsContext } from '../../../../domain/food.ts';
 import { NUTRITION_GOALS } from '../../../../domain/reference-names.generated.ts';
 import { useFoodsContext } from '../use-foods.ts';
+import { useToday } from '../use-today.ts';
 
 export const diaryKeys = {
   day: (familyId: string, memberId: string, date: string) => ['foods', familyId, 'diary', memberId, date] as const,
@@ -31,14 +32,21 @@ export interface DiaryParams {
   readonly now: Date;
   /** Search string that keeps member and date (for links between the diary screens). */
   readonly query: (extra?: Record<string, string>) => string;
+  /**
+   * `query` for a screen that goes on with what is being logged: the address always names the day, today included, so
+   * midnight does not change it on the way there or back (RN-ALI-CARDAPIO-028).
+   */
+  readonly onward: (extra?: Record<string, string>) => string;
 }
 
-/** Member, day and meal of the diary screens, from the URL with safe defaults. */
-export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnType<typeof useFoodsContext> } {
+/**
+ * Member, day and meal of the diary screens, from the URL with safe defaults. A screen that only shows a day passes
+ * `follow` while nothing is being logged on it: it moves to the new day by itself (RN-ALI-CARDAPIO-028).
+ */
+export function useDiaryParams(follow = false): DiaryParams & { readonly contextQuery: ReturnType<typeof useFoodsContext> } {
   const read = useFoodsContext();
-  const [params] = useSearchParams();
-  const now = useNow()();
-  const today = localDate(now);
+  const [params, setParams] = useSearchParams();
+  const { today, now } = useToday(follow);
   const asked = params.get('member');
   // Only the list just read says that `asked` cannot be opened. Without a list, or with one kept from an earlier read,
   // who has just joined the family may be missing: the screen waits for the new list instead of showing, or changing,
@@ -56,8 +64,23 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
   const memberId = allowed || waiting ? asked : (context?.memberId ?? '');
   const rawDate = params.get('date');
   const date = isDate(rawDate) ? rawDate : today;
+  // An address that names the day that was today moves with it; another day, chosen by the person, stays.
+  const before = useRef(today);
+  useEffect(() => {
+    const turned = before.current !== today && rawDate === before.current;
+    before.current = today;
+    if (turned) setParams((q) => (q.delete('date'), q), { replace: true });
+  }, [today, rawDate, setParams]);
   const rawMeal = params.get('meal');
   const meal = isMeal(rawMeal) ? rawMeal : mealOfHour(now, date);
+  const query = (extra: Record<string, string> = {}) => {
+    const q = new URLSearchParams();
+    if (memberId && memberId !== context?.memberId) q.set('member', memberId);
+    if (date !== today) q.set('date', date);
+    for (const [k, v] of Object.entries(extra)) q.set(k, v);
+    const s = q.toString();
+    return s ? `?${s}` : '';
+  };
   return {
       contextQuery,
       context,
@@ -69,14 +92,8 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
       today,
       meal,
       now,
-      query: (extra: Record<string, string> = {}) => {
-        const q = new URLSearchParams();
-        if (memberId && memberId !== context?.memberId) q.set('member', memberId);
-        if (date !== today) q.set('date', date);
-        for (const [k, v] of Object.entries(extra)) q.set(k, v);
-        const s = q.toString();
-        return s ? `?${s}` : '';
-      },
+      query,
+      onward: (extra = {}) => query({ date, ...extra }),
   };
 }
 

@@ -1,0 +1,139 @@
+import { occurrenceKey } from '@mfp/servico-tarefas-e-calendario-shared';
+import { describe, expect, it } from 'vitest';
+import { daily, members, WED, weekly } from './helpers.ts';
+import { chore, family } from './member-family.ts';
+
+const THU = '2026-12-24';
+const SAT = '2026-12-26';
+
+describe('[RNF-PRIV-006] [TAR-P-18] what is of who stays, when a member leaves', () => {
+  it('a day of Maya given to Theo only that time, and done, does not come back to Maya', async () => {
+    const t = await family();
+    const bed = await t.chore('guilherme', chore('Arrumar a cama', { assignment: members('maya'), date: WED, recurrence: daily }));
+    await t.update('guilherme', bed, { assignment: members('theo') }, { scope: 'this', occurrenceKey: t.key(bed, WED, 'maya') });
+    expect((await t.mark('theo', t.key(bed, WED, 'maya'))).status).toBe(200);
+    await t.leave('theo');
+    expect((await t.day()).list('maya')).not.toContain('Arrumar a cama: todo');
+    t.goTo(THU);
+    expect((await t.day(WED)).list('maya')).not.toContain('Arrumar a cama: notDone');
+  });
+
+  it('a chore of Maya that an adult said Theo did does not come back to Maya', async () => {
+    const t = await family();
+    const bed = await t.chore('guilherme', chore('Arrumar a cama', { assignment: members('maya'), date: WED, recurrence: daily }));
+    expect((await t.mark('guilherme', t.key(bed, WED, 'maya'), { completedBy: 'theo' })).status).toBe(200);
+    await t.leave('theo');
+    expect((await t.day()).list('maya')).not.toContain('Arrumar a cama: todo');
+  });
+
+  it.each(['chore', 'routine'] as const)('Maya added to some days of a %s of Theo keeps what she did and what is still hers', async (type) => {
+    const t = await family();
+    const id = type === 'chore' ? await t.chore('guilherme', chore('Lavar a louça', { date: WED, recurrence: daily })) : await t.routine('guilherme', { title: 'Lavar a louça', memberIds: ['theo'] });
+    const key = (date: string, memberId: string) => occurrenceKey({ seriesId: id, date, memberId, dayPart: type === 'routine' ? 'morning' : null });
+    for (const date of [WED, SAT]) await t.update('guilherme', id, { assignment: members('theo', 'maya') }, { scope: 'this', occurrenceKey: key(date, 'theo') });
+    await t.mark('guilherme', key(WED, 'maya'));
+    await t.gone('theo');
+    const seen = async () => [(await t.day()).list('maya'), (await t.day(SAT)).list('maya')];
+    expect(await seen()).toEqual([['Lavar a louça: done'], ['Lavar a louça: todo']]);
+    await t.erase('theo');
+    expect(await seen()).toEqual([['Lavar a louça: done'], ['Lavar a louça: todo']]);
+  });
+
+  it('the next time, which Theo had done early, is not asked again', async () => {
+    const t = await family();
+    const plants = await t.chore('guilherme', chore('Regar as plantas', { date: '2026-12-21', recurrence: weekly('MO') }));
+    for (const date of ['2026-12-21', '2026-12-28']) expect((await t.mark('theo', t.key(plants, date, 'theo'))).status).toBe(200);
+    await t.leave('theo');
+    expect((await t.day('2026-12-28')).open.map((o) => `${o.title}: ${o.state}`)).not.toContain('Regar as plantas: todo');
+  });
+
+  it('a turn of Theo that Maya did stays hers when nobody is left in the rotation', async () => {
+    const t = await family();
+    const table = await t.chore('guilherme', chore('Pôr a mesa', { assignment: { kind: 'rotation', memberIds: ['theo', 'jessica'] }, date: WED, recurrence: daily }));
+    await t.mark('guilherme', t.key(table, WED, 'theo'), { completedBy: 'maya' });
+    await t.leave('jessica');
+    await t.leave('theo');
+    expect((await t.day()).list('maya')).toEqual(['Pôr a mesa: done']);
+    expect((await t.day()).open).toEqual([]);
+    expect((await t.day(THU)).open.map((o) => `${o.title}: ${o.state}`)).toEqual(['Pôr a mesa: todo']);
+  });
+
+  it('a chore only of Theo that Maya did stays as hers', async () => {
+    const t = await family();
+    const car = await t.chore('guilherme', chore('Lavar o carro', { date: WED }));
+    await t.mark('guilherme', t.key(car, WED, 'theo'), { completedBy: 'maya' });
+    await t.leave('theo');
+    const { open, list } = await t.day();
+    expect([open, list('maya')]).toEqual([[], ['Lavar o carro: done']]);
+    expect(t.task(car)).toMatchObject({ finished: true, deleted: false });
+  });
+
+  it.each(['only his', 'of a rotation that goes on'])('a time %s given to Maya and then skipped is not asked again, and one given and waiting stays', async (kind) => {
+    const t = await family();
+    const assignment = kind === 'only his' ? members('theo') : { kind: 'rotation', memberIds: ['theo', 'jessica'] };
+    const ids = [];
+    for (const title of ['Pulada', 'Esperando']) {
+      const id = await t.chore('guilherme', chore(title, { assignment, date: WED, recurrence: weekly('WE') }));
+      ids.push(id);
+      await t.update('guilherme', id, { assignment: members('maya') }, { scope: 'this', occurrenceKey: t.key(id, WED, 'theo') });
+    }
+    expect((await t.act('guilherme', 'Skip', t.key(ids[0] as string, WED, 'theo'))).status).toBe(200);
+    t.goTo(THU);
+    await t.leave('theo');
+    expect((await t.day()).list('maya')).toEqual(['Esperando: pending']);
+    expect((await t.day()).open).toEqual([]);
+  });
+
+  it('a later time an adult had skipped is not asked again', async () => {
+    const t = await family();
+    const plants = await t.chore('guilherme', chore('Regar as plantas', { date: WED, recurrence: daily }));
+    expect((await t.act('guilherme', 'Skip', t.key(plants, SAT, 'theo'))).status).toBe(200);
+    await t.leave('theo');
+    const open = async (day: string) => (await t.day(day)).open.map((o) => o.state);
+    expect([await open(WED), await open(SAT), await open('2026-12-27')]).toEqual([['todo'], [], ['todo']]);
+  });
+
+  it('after completion, the open time given to Maya is still hers, and one she did stays', async () => {
+    const t = await family();
+    const filter = await t.chore('guilherme', chore('Limpar o filtro', { date: WED, recurrence: { mode: 'afterCompletion', delay: { unit: 'day', interval: 1 } } }));
+    const link = (date: string, n: number) => occurrenceKey({ seriesId: filter, date, link: n, memberId: 'theo', dayPart: null });
+    await t.mark('guilherme', link(WED, 0), { completedBy: 'maya' });
+    expect((await t.update('guilherme', filter, { assignment: members('maya') }, { scope: 'this', occurrenceKey: link(THU, 1) })).status).toBe(200);
+    await t.leave('theo');
+    const seen = async () => [(await t.day()).list('maya'), (await t.day(THU)).list('maya'), (await t.day(THU)).open];
+    expect(await seen()).toEqual([['Limpar o filtro: done'], ['Limpar o filtro: todo'], []]);
+  });
+
+  it.each([['only his', ['theo']], ['of several', ['theo', 'guilherme']]])('a day added for Jessica in a chore %s, handed to Theo and done by her, stays hers', async (_whose, owners) => {
+    const t = await family();
+    const id = await t.chore('guilherme', chore('Lavar a louça', { assignment: members(...owners), date: WED, recurrence: weekly('WE') }));
+    await t.update('guilherme', id, { assignment: members(...owners, 'jessica') }, { scope: 'this', occurrenceKey: t.key(id, WED, 'theo') });
+    const hers = t.key(id, WED, 'jessica');
+    expect((await t.update('guilherme', id, { assignment: members('theo') }, { scope: 'this', memberScope: 'one', occurrenceKey: hers })).status).toBe(200);
+    expect((await t.mark('guilherme', hers, { completedBy: 'jessica' })).status).toBe(200);
+    await t.gone('theo');
+    expect((await t.day()).list('jessica')).toEqual(['Lavar a louça: done']);
+    await t.erase('theo');
+    expect((await t.day()).list('jessica')).toEqual(['Lavar a louça: done']);
+    expect(JSON.stringify(t.task(id))).not.toContain('theo');
+  });
+
+  it('a second delivery changes nothing of what others took over', async () => {
+    const t = await family();
+    const turn = await t.chore('guilherme', chore('Pôr a mesa', { assignment: { kind: 'rotation', memberIds: ['theo', 'jessica'] }, date: WED, recurrence: weekly('WE') }));
+    const own = await t.chore('guilherme', chore('Lavar a louça', { date: WED, recurrence: daily }));
+    const both = await t.chore('guilherme', chore('Varrer', { assignment: members('theo', 'jessica'), date: WED, recurrence: daily }));
+    for (const id of [turn, own, both]) expect((await t.update('guilherme', id, { assignment: members(...(id === both ? ['maya', 'jessica'] : ['maya'])) }, { scope: 'this', occurrenceKey: t.key(id, WED, 'theo') })).status).toBe(200);
+    await t.mark('guilherme', t.key(own, WED, 'theo'));
+    t.goTo(THU);
+    await t.leave('theo');
+    expect([(await t.day(WED)).list('maya').sort(), (await t.day()).list('maya')]).toEqual([['Lavar a louça: done', 'Pôr a mesa: pending', 'Varrer: notDone'], ['Pôr a mesa: pending']]);
+    // DynamoDB gives the attributes back in another order.
+    const turned = (value: unknown): unknown =>
+      Array.isArray(value) ? value.map(turned) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).reverse().map(([k, v]) => [k, turned(v)])) : value;
+    for (const [key, doc] of t.repo.docs) t.repo.docs.set(key, turned(doc) as typeof doc);
+    const [after, sent] = [JSON.stringify([...t.repo.docs]), t.repo.outbox.length];
+    await t.erase('theo');
+    expect([JSON.stringify([...t.repo.docs]) === after, t.repo.outbox.length]).toEqual([true, sent]);
+  });
+});

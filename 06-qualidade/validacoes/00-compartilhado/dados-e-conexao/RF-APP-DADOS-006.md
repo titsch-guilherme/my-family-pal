@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-006
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `O serviço ainda não mostra o item novo` | `93a3ad25d8ec8562` | E7 |
 | Cenário | `Criação feita por outro caminho` | `ba058a640fe947a8` | E7 |
 | RN | `RN-APP-DADOS-008` | `24e3d9767c9f72ff` | E7 |
-| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E9 |
+| Tela | `compartilhado/DadosEConexao` | `624d0043ef398bd0` | E10 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E7 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E7 |
@@ -47,39 +47,39 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Criar e voltar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C01 Criar e voltar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C01 Criar e voltar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Criar e voltar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C01 Criar e voltar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C01 Criar e voltar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E10 | passou |
-| C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E10 | passou |
-| C01 Criar e voltar | and | E2E | `codigo/e2e-mobile/flows/00-compartilhado/01-navegacao-e-dados.yaml` | dev (Maestro, emulador) | E9 | passou |
+| C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C01 Criar e voltar | and | E2E | `codigo/e2e-mobile/flows/00-compartilhado/01-navegacao-e-dados.yaml` | dev (Maestro, emulador) | E15 | passou |
 | C01 Criar e voltar | ios | E2E | `codigo/e2e-mobile/flows/00-compartilhado/01-navegacao-e-dados.yaml` | dev (Maestro, simulador) | E9 | passou |
 | C01 Criar e voltar | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
-| C02 A lista já tinha itens | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C02 A lista já tinha itens | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C02 A lista já tinha itens | and | screenshot (Roborazzi) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/capturas/NavigationScreenshotTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 A lista já tinha itens | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 A lista já tinha itens | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 A lista já tinha itens | and | screenshot (Roborazzi) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/capturas/NavigationScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 A lista já tinha itens | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C02 A lista já tinha itens | ios | unitário | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C02 A lista já tinha itens | ios | screenshot (simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador) | E9 | passou |
-| C02 A lista já tinha itens | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E10 | passou |
-| C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E10 | passou |
-| C02 A lista já tinha itens | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E10 | passou |
-| C03 Voltar sem criar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 A lista já tinha itens | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 A lista já tinha itens | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E14 | passou |
+| C03 Voltar sem criar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Voltar sem criar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C03 Voltar sem criar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C03 Voltar sem criar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E10 | passou |
-| C04 O serviço ainda não mostra o item novo | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C04 O serviço ainda não mostra o item novo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C03 Voltar sem criar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C04 O serviço ainda não mostra o item novo | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C04 O serviço ainda não mostra o item novo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C04 O serviço ainda não mostra o item novo | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C04 O serviço ainda não mostra o item novo | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
-| C04 O serviço ainda não mostra o item novo | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E10 | passou |
-| C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E10 | passou |
-| C05 Criação feita por outro caminho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados006Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C04 O serviço ainda não mostra o item novo | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C05 Criação feita por outro caminho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAppDados006Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C05 Criação feita por outro caminho | and | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 | C05 Criação feita por outro caminho | ios | mockado (modelo da tela + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C05 Criação feita por outro caminho | ios | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
-| C05 Criação feita por outro caminho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E10 | passou |
+| C05 Criação feita por outro caminho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E14 | passou |
 | C05 Criação feita por outro caminho | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 
 ## 2. Execuções
@@ -100,6 +100,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-24 | `47a738e0a` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#485; web: família 189, objetivos 116 e receitas 40 testes, sem mudança de código web neste PR; a captura clara `dados-voltou-da-criacao` é a refeita em `62b80d1c6`, com o Snackbar novo (DEC-751), já na `main`; a escura é de `d0605c214` |
 | E11 | 2026-12-25 | `cfa1f0f1a` | Local (JVM, Gradle, na nuvem) | passou | PR titsch-guilherme/my-family-pal#672 (DIV-1723); Android: 1289 testes do módulo 00 e 2353 no app inteiro; `Adr0078FoodsTest`, `Adr0078RecipesTest`, `Adr0078MenuTest`, `HttpHomeGatewayTest` e `NutritionReadScopesTest`; captura `dados-voltou-da-criacao` 97,8%. Jornadas no emulador pendentes |
 | E12 | 2026-12-25 | `5f0e528e8` | Local (JVM, Gradle, na nuvem) | passou | PR titsch-guilherme/my-family-pal#717; Android: 1310 testes do módulo 00; as versões gravadas são apagadas ao sair da conta (`ReadYourWritesTest`) e o detalhe excluído não é relido (`RfAliAlimento007Test`, `RfAliReceita005Test`); captura `dados-voltou-da-criacao` 97,8% |
+| E13 | 2027-01-01 | `7bb3109ff5` | Local (JVM, Gradle, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); app-android: 2162 testes do módulo 00, sem falha; quem acabou de entrar na família espera a Saúde e a Alimentação saberem (DIV-2761); captura `dados-voltou-da-criacao` refeita, 97,8% do protótipo |
+| E14 | 2027-01-01 | `7bb3109ff5` | Local (Vitest e Chromium, nuvem) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165); web: família 240, objetivos 190, receitas 84, web-networking 62 e teclado 70, sem falha (DIV-2761); captura `dados-voltou-da-criacao` refeita, 99,4% do protótipo |
+| E15 | 2027-01-01 | `dc82ae683d` | Dev (Maestro, emulador Android do Air) | passou | [PR 1165](https://github.com/titsch-guilherme/my-family-pal/pull/1165), em lote; jornada 00/01 contra dev, na primeira tentativa |
 
 ## 3. RNF verificados junto
 
@@ -116,6 +119,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-17 | só web: Tela `compartilhado/DadosEConexao` 6ebdc280→b1fbc593; Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04, C05 | — | E8 |
 | V3 | 2026-12-24 | só and, ios: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05 | — | E9 |
 | V4 | 2026-12-24 | só web: Componente `Snackbar` falta em web | C01, C02, C03, C04, C05 | — | E10 |
+| V5 | 2027-01-01 | Tela `compartilhado/DadosEConexao` b1fbc593→624d0043 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C02: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C03: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C04: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos; C05: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E10 |
 
 ## 5. Critérios retirados
 

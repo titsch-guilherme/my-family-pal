@@ -3,6 +3,10 @@
 // as `minVersion`; while the projection is behind, the service answers 409 `projection-behind` and the read is asked
 // again after 1, 2, 4 and 8 s. After the last wait it is asked without `minVersion` and shows what comes: a delay never
 // becomes an error on screen. Without `versions` (a service that has not adopted it) nothing changes.
+//
+// The other services learn of the family from its events, and no `minVersion` of theirs speaks of it: right after "Criar
+// família" or an accepted invite they may still answer 403 `not-a-family-member`. For `JOINING_MS` after this session
+// wrote an account or a family, that refusal is waited for in the same way (DIV-2761); at any other time it stands at once.
 
 import type { HttpClient } from './http-client.ts';
 import { isHttpError } from './http-error.ts';
@@ -18,6 +22,16 @@ export const PROJECTION_BEHIND_DELAYS_MS: readonly number[] = [1000, 2000, 4000,
 
 export const isProjectionBehind = (error: unknown): boolean =>
   isHttpError(error) && error.status === 409 && error.problem?.code === 'projection-behind';
+
+/** How long after joining a family the other services may not know it yet. */
+export const JOINING_MS = 60_000;
+
+const isNotAMember = (error: unknown): boolean => isHttpError(error) && error.status === 403 && error.problem?.code === 'not-a-family-member';
+
+/** When the session last wrote an account or a family, whose ids have no `<kind>/` before them. Shared by the trackers of a client. */
+export interface Joining {
+  at: number | null;
+}
 
 export interface ReadYourWrites {
   /** Keeps the highest version of each aggregate a command of this session wrote; true when the answer had any. */
@@ -66,7 +80,7 @@ const wait = (ms: number, signal?: AbortSignal) =>
     else signal?.addEventListener('abort', stop, { once: true });
   });
 
-export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHIND_DELAYS_MS): ReadYourWrites {
+export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHIND_DELAYS_MS, joining: Joining = { at: null }): ReadYourWrites {
   const written = new Map<string, number>();
   // The highest version ever written, never forgotten: when it moves while a read travels, that answer is old, even if
   // another read has already waited for the new version and forgotten it.
@@ -75,15 +89,16 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
     // A command that wrote a newer version meanwhile keeps its own wait.
     if (written.get(aggregateId) === version) written.delete(aggregateId);
   };
-  /** Asks `attempt` until it answers, waiting between the `projection-behind` answers; then the plain read (ADR-0078 §5). */
-  const waiting = async <T>(attempt: () => Promise<T>, caughtUp: () => void, plain: () => Promise<T>, signal?: AbortSignal): Promise<T> => {
+  const joinedJustNow = () => joining.at !== null && Date.now() - joining.at < JOINING_MS;
+  /** Asks `attempt` until it answers, waiting between the answers of a projection that is behind; then the plain read (ADR-0078 §5). */
+  const waiting = async <T>(attempt: () => Promise<T>, caughtUp: () => void, plain: () => Promise<T>, signal?: AbortSignal, behind: (error: unknown) => boolean = isProjectionBehind): Promise<T> => {
     for (let index = 0; ; index += 1) {
       try {
         const answer = await attempt();
         caughtUp();
         return answer;
       } catch (error) {
-        if (!isProjectionBehind(error)) throw error;
+        if (!behind(error)) throw error;
         const delay = delays[index];
         if (delay === undefined) break;
         await wait(delay, signal);
@@ -114,6 +129,7 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
   return {
     record(versions) {
       if (!versions || versions.length === 0) return false;
+      if (versions.some((v) => typeof v.aggregateId === 'string' && !v.aggregateId.includes('/'))) joining.at = Date.now();
       for (const { aggregateId, version } of versions) {
         if (typeof aggregateId === 'string' && Number.isInteger(version) && version > (written.get(aggregateId) ?? 0)) {
           // Re-inserted, so the map keeps the newest writes last (`readMany` takes those).
@@ -138,6 +154,7 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
       // Map order is insertion order and `record` re-inserts a newer version, so the newest writes are the last ones.
       const newest = () => [...written].filter(([aggregateId]) => select(aggregateId)).slice(-MAX_VERSIONS_PER_READ).map(([aggregateId, version]) => ({ aggregateId, version }));
       let asked: AggregateVersion[] = [];
+      const since = joining.at;
       const attempt = async () => {
         for (;;) {
           const before = new Map(latest);
@@ -149,14 +166,21 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
       return waiting(
         attempt,
         () => asked.forEach((v) => forget(v.aggregateId, v.version)),
-        () => read([]),
+        () =>
+          read([]).catch((error: unknown) => {
+            // The refusal outlived the waits: it stands, and who asks again (`retryLateMember`) does not wait for it all over.
+            if (isNotAMember(error) && joining.at === since) joining.at = null;
+            throw error;
+          }),
         signal,
+        (error) => isProjectionBehind(error) || (isNotAMember(error) && joinedJustNow()),
       );
     },
   };
 }
 
 const perClient = new WeakMap<HttpClient, Map<string, ReadYourWrites>>();
+const joiningOf = new WeakMap<HttpClient, Joining>();
 
 /**
  * The versions of one API client: every module that talks to it through the same client shares them. Nutrition keeps its
@@ -166,7 +190,9 @@ const perClient = new WeakMap<HttpClient, Map<string, ReadYourWrites>>();
 export const readYourWritesOf = (client: HttpClient, of: 'nutrition' | 'others' = 'others'): ReadYourWrites => {
   const trackers = perClient.get(client) ?? new Map<string, ReadYourWrites>();
   perClient.set(client, trackers);
-  const tracker = trackers.get(of) ?? createReadYourWrites();
+  const joining = joiningOf.get(client) ?? { at: null };
+  joiningOf.set(client, joining);
+  const tracker = trackers.get(of) ?? createReadYourWrites(undefined, joining);
   trackers.set(of, tracker);
   return tracker;
 };

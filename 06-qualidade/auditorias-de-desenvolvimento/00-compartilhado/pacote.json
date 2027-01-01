@@ -3,9 +3,9 @@
   "carimbado_em": "2026-12-17T10:16:17",
   "sha": "0d8c8a972",
   "itens": {
-    "TELA:DadosEConexao": "025b2951c1eb445e",
+    "TELA:DadosEConexao": "c82fdc992e223de5",
     "TELA:NavegacaoPrincipal": "28b3a3d7ff69d0fa",
-    "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
+    "TELA:TecladoEFolhas": "3efd31e9e7e13f60",
     "TEXTO:common.back": "a9a1333d41f442b2",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -794,6 +794,24 @@
       "sha": "fce5df0762",
       "de": "2bdbbba3b3f2748b",
       "para": "dd9051c57e341068"
+    },
+    {
+      "item": "TELA:DadosEConexao",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:55",
+      "sha": "ece925264a",
+      "de": "025b2951c1eb445e",
+      "para": "c82fdc992e223de5"
+    },
+    {
+      "item": "TELA:TecladoEFolhas",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:59",
+      "sha": "ece925264a",
+      "de": "5d77bc65d6cc0df2",
+      "para": "3efd31e9e7e13f60"
     }
   ]
 }

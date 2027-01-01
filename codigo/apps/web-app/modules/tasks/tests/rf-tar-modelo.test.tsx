@@ -241,6 +241,32 @@ describe('RF-TAR-MODELO-003 Mudar e excluir modelos', () => {
     expect(calls.updateTask).not.toHaveBeenCalled();
   });
 
+  it('[RF-TAR-MODELO-003] C01 a tap on the template right after the change, with the box still being read, fills in what was saved', async () => {
+    const { calls, location } = await edit('/tasks/box/m-1/edit');
+    calls.listTemplates.mockImplementation(() => new Promise(() => undefined));
+    type('Título|Nome', 'Mala da escola');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/box'));
+    expect(names(await box())).toContain('Mala da escola');
+    fireEvent.click(within(await box()).getByText('Mala da escola'));
+    await waitFor(() => expect(location()).toContain('/tasks/new?template=m-1'));
+    await screen.findByLabelText(/^Título|^Nome/);
+    expect(value(/^Título|^Nome/)).toBe('Mala da escola');
+  });
+
+  it('[RF-TAR-MODELO-003] C01 the box is read again after the change, with the time the app trusts a read for', async () => {
+    const state = createFakeTasksState();
+    const { calls, location, queryClient } = await edit('/tasks/box/m-1/edit', { state });
+    queryClient.setDefaultOptions({ queries: { retry: false, staleTime: 30_000 } });
+    state.templates.set('m-4', { ...state.templates.get('m-4')!, title: 'Dentes do Theo', version: 2 });
+    // A read takes longer than leaving the form.
+    calls.listTemplates.mockImplementation(() => new Promise((answer) => setTimeout(() => answer([...state.templates.values()]), 50)));
+    type('Título|Nome', 'Mala da escola');
+    press('Salvar');
+    await waitFor(() => expect(location()).toBe('/tasks/box'));
+    await waitFor(async () => expect(names(await box())).toEqual(expect.arrayContaining(['Mala da escola', 'Dentes do Theo'])));
+  });
+
   it('[RF-TAR-MODELO-003] C01 what somebody else changed in the meantime stays', async () => {
     const state = createFakeTasksState();
     const { location } = await edit('/tasks/box/m-1/edit', { state });
