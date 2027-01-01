@@ -6,10 +6,10 @@
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, EmptyState, ListItem, Screen, SelectField, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { onFamilyForgotten } from '@mfp/web-runtime/device-storage';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { changesOf, changesOn, dayWith, isManual, NO_CHANGES, portionOf, reworks, samePortion, valuesOf, withChanges, withoutMember, type HandChanges, type Portion } from '../../../domain/adjust.ts';
+import { changesOf, changesOn, dayWith, isManual, NO_CHANGES, portionOf, rebased, reworks, samePortion, valuesOf, withChanges, withoutMember, type HandChanges, type Portion } from '../../../domain/adjust.ts';
 import { contentOf, isDate, isPastWeek, itemsOf, MEAL_ITEMS_MAX, MEALS, mondayOf, toSend, weekDays, withItems, type DayTotal, type Macros, type Meal, type Member, type MemberRestrictions, type MenuContext, type MenuMeal, type PickedItem, type RecipeInfo, type WeeklyMenu } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { AmountBars, DayImpact, PeopleChips } from './adjust-view.tsx';
@@ -157,6 +157,8 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   const [recalculated, setRecalculated] = useState<Recalculated | null>(kept?.recalculated ?? null);
   /** What was changed, by member: whoever was not touched shows what the menu has, also when it is read again (DIV-207). */
   const [edits, setEdits] = useState<Readonly<Record<string, Portion>>>(kept?.edits ?? {});
+  /** What each member had changed by hand since the service was last asked, by key of the portion. */
+  const touched = useRef<Readonly<Record<string, ReadonlySet<string>>>>({});
   const [selected, setSelected] = useState(kept?.selected ?? context.memberId);
   const [repeating, setRepeating] = useState(false);
   // Without the list (only its read failed), the last one read here stands; without any, the person adjusts their own
@@ -186,18 +188,27 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
   /** Everything set by hand and not saved, on top of what was already sent. */
   const handChanges = (whole: (memberId: string) => boolean = () => false) =>
     people.map((m) => m.memberId).filter(isEdited).reduce((all, id) => withChanges(all, id, changesOf(shown, id, calculated(id), portionFor(id), whole(id))), recalculated?.changes ?? NO_CHANGES);
-  /** Asks the service how the meal would be; `left` is what it was not told of. */
-  const ask = async (change: Omit<Recalculated, 'meal' | 'dayTotals'>, left: Readonly<Record<string, Portion>>) => {
+  /**
+   * Asks the service how the meal would be; `left` is what it was not told of. The bars keep moving while it calculates:
+   * what changed since is done again on the answer, unless it is another dish (DEC-2770).
+   */
+  const ask = async (change: Omit<Recalculated, 'meal' | 'dayTotals'>, left: Readonly<Record<string, Portion>>, startOver = false) => {
+    touched.current = {};
     const adjust = { meal: meal.meal, ...inputOf(change) };
     const done = await preview.run(() => gateway.previewDay(context.familyId, { date: meal.date, choices: [], adjust }), { reads: true });
     if (!done.ok || !done.value.adjusted) return;
-    setRecalculated({ ...change, ...done.value.adjusted });
-    setEdits(left);
+    const answer = done.value.adjusted;
+    const byHand = touched.current;
+    setRecalculated({ ...change, ...answer });
+    setEdits((latest) => {
+      const since = startOver ? [] : Object.entries(latest).filter(([id, now]) => !samePortion(now, portionFor(id)));
+      return { ...left, ...Object.fromEntries(since.map(([id, now]) => [id, rebased(shown, answer.meal, portionFor(id), now, left[id] ?? portionOf(answer.meal, id), byHand[id] ?? new Set())])) };
+    });
   };
   /** Another dish starts over; items that come and go leave what was changed in the others, and the service counts with it. */
   const change = (next: ReadonlyArray<PickedItem>, startOver = false) => {
     const sent = toSend(next);
-    void ask(startOver ? { content: contentOf(sent), recalculate: [], changes: NO_CHANGES } : { content: { items: sent }, recalculate: recalculated?.recalculate ?? [], changes: changesOn(handChanges(), shown, sent) }, {});
+    void ask(startOver ? { content: contentOf(sent), recalculate: [], changes: NO_CHANGES } : { content: { items: sent }, recalculate: recalculated?.recalculate ?? [], changes: changesOn(handChanges(), shown, sent) }, {}, startOver);
   };
   const search = (swap?: string) => {
     draft = { key: draftKey, recalculated, edits, selected: member.memberId };
@@ -335,7 +346,11 @@ function MealEditor({ context, menu, meal, today, back }: { readonly context: Me
             portionFor={portionFor}
             servingNote={servingNote}
             busy={preview.busy}
-            onChange={(next) => setEdits((all) => ({ ...all, [member.memberId]: next }))}
+            onChange={(next, key) => {
+              const id = member.memberId;
+              if (key) touched.current = { ...touched.current, [id]: new Set([...(touched.current[id] ?? []), key]) };
+              setEdits((all) => ({ ...all, [id]: next }));
+            }}
             onSwap={search}
             onRemove={(itemId) => change(items.filter((i) => i.itemId !== itemId))}
           />
