@@ -12687,9 +12687,9 @@
       "tema": "claro",
       "descricao": "Convite ainda carregando",
       "roteiro": "aceitar-convite-carregando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17014); localhost:3300: servidor desta worktree (pid 32443)",
-      "sha": "e093926027",
-      "capturado_em": "2027-01-01T16:53:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14406)",
+      "sha": "5ed80eef87",
+      "capturado_em": "2027-01-01T16:57:50",
       "origem": "playwright"
     },
     {
@@ -12706,9 +12706,9 @@
       "tema": "claro",
       "descricao": "Convite ainda carregando",
       "roteiro": "aceitar-convite-carregando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17014); localhost:3300: servidor desta worktree (pid 32443)",
-      "sha": "e093926027",
-      "capturado_em": "2027-01-01T16:53:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14406)",
+      "sha": "5ed80eef87",
+      "capturado_em": "2027-01-01T16:57:55",
       "origem": "playwright"
     },
     {
