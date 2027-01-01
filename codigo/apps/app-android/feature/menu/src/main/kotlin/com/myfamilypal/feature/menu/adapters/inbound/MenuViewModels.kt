@@ -306,6 +306,15 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         viewModelScope.launch { fetch(monday) }
     }
 
+    /** RN-ALI-CARDAPIO-028: who was on today goes on to the new day, on its week; who had chosen another day stays on it. */
+    fun checkToday() {
+        val s = current() ?: return
+        val today = useCases.today()
+        if (today == s.today) return
+        _state.value = Load.Ready(s.copy(today = today))
+        if (s.day == s.today) goWeek(today, today)
+    }
+
     fun selectDay(day: LocalDate) {
         val s = current() ?: return
         _state.value = Load.Ready(s.copy(day = day))
@@ -506,6 +515,11 @@ class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: Me
     /** The screen is back in front: the day is read again, as in [MenuWeekViewModel.shown]. */
     fun shown() {
         if (_state.value is Load.Ready) load(keep = true)
+    }
+
+    /** RN-ALI-CARDAPIO-028: the two days on screen are the ones of the device. */
+    fun checkToday() {
+        if ((_state.value as? Load.Ready)?.value?.today?.date?.equals(useCases.today()) == false) load(keep = true)
     }
 
     private fun load(keep: Boolean = false) {

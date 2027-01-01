@@ -246,6 +246,12 @@ class FoodsScreens(
         idle()
     }
 
+    /** Lets the clock of the screen run, for what waits on it. */
+    fun settle(ms: Long) {
+        compose.mainClock.advanceTimeBy(ms)
+        idle()
+    }
+
     /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */
     fun idle(ms: Long = 0) {
         compose.waitForIdle()

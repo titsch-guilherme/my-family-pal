@@ -98,6 +98,8 @@ class DiaryViewModel @Inject constructor(
     fun load(memberId: String?, date: String?, onlyThisMember: Boolean = false) {
         val logged = changes.takeDay()
         if (asked == memberId to date) {
+            // "Ver diário" chooses the day of the log: it stays there even when midnight has passed.
+            if (logged != null) current()?.let { _state.value = Load.Ready(it.copy(today = diary.today(), now = diary.now())) }
             val day = current()
             if (logged != null && day != null && (logged.memberId != day.memberId || logged.date != day.date)) {
                 // "Ver diário" after a log, on a diary the arrows had moved to another day.
@@ -153,6 +155,18 @@ class DiaryViewModel @Inject constructor(
         } else {
             open(day.copy(diary = Load.Loading))
         }
+    }
+
+    /**
+     * The day of the device is checked again (RN-ALI-CARDAPIO-028): who was on today goes on to the new day, and who had chosen
+     * another day stays on it. A page of one day does not [follow]: it only stops calling that day "today".
+     */
+    fun checkToday(follow: Boolean = true) {
+        val day = current() ?: return
+        val today = diary.today()
+        if (today == day.today) return
+        val turned = day.copy(today = today, now = diary.now())
+        if (follow && day.date == day.today) open(turned.copy(date = today, diary = Load.Loading)) else _state.value = Load.Ready(turned)
     }
 
     /** Another day or member (the arrows, the calendar, "Hoje" and the member chips). */

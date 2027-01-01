@@ -104,7 +104,9 @@ class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (Menu
 
     /** What was planned step by step, as kept on the device. */
     val plans = MemoryMenuPlans()
-    val useCases = MenuUseCases(served, plans, MenuClock { FAKE_MENU_TODAY })
+    /** The day of the device. */
+    var today: LocalDate = FAKE_MENU_TODAY
+    val useCases = MenuUseCases(served, plans, MenuClock { today })
     val changes = MenuChanges()
 
     /** The way back of what is picked in the search of the diary. */

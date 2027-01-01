@@ -63,6 +63,7 @@ import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.DayTurnEffect
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
@@ -111,6 +112,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
             copy = viewModel::copy,
             clearError = viewModel::clearError,
             canChange = viewModel::canChange,
+            checkToday = { viewModel.checkToday() },
         ),
     )
 }
@@ -131,6 +133,8 @@ internal class DiaryActions(
     val clearError: () -> Unit,
     /** RN-ALI-DIARIO-019: false (with the offline notice) when there is no connection. */
     val canChange: () -> Boolean = { true },
+    /** RN-ALI-CARDAPIO-028: the day of the device may have changed. */
+    val checkToday: () -> Unit = {},
 )
 
 @Composable
@@ -154,7 +158,7 @@ internal fun DiaryScreen(
     var planned by retain { mutableStateOf<List<PlannedMeal>?>(null) }
     var pickDate by rememberSaveable { mutableStateOf(false) }
     val addLabel = stringResource(R.string.nutrition_add)
-
+    DayTurnEffect(held = busy || addOpen || moreOpen || itemOpen != null || copyTo != null || planned != null || pickDate, actions.checkToday)
 
     FoodsFrame(
         title = stringResource(R.string.nav_diary),
