@@ -424,7 +424,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         throw cut('outputTokensPerCall');
       } else {
         const isFiltered = answer.stop === 'filtered';
-        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer', ...(answer.problem ? { problem: answer.problem } : {}) });
+        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer', ...(answer.problem ? { problem: answer.problem } : {}), ...(answer.filter ? { filter_source: answer.filter.source, filter_found: answer.filter.found.join(',') } : {}) });
         throw isFiltered ? new TurnEnd({ state: 'failed', notice: NOTICES.failed, filtered: true }) : failed(NOTICES.failed);
       }
     }

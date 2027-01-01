@@ -33,15 +33,18 @@ import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.MenuServing
 import com.myfamilypal.feature.menu.domain.PickedItem
+import com.myfamilypal.feature.menu.domain.Portion
 import com.myfamilypal.feature.menu.domain.PreviewDay
 import com.myfamilypal.feature.menu.domain.RecipeInfo
 import com.myfamilypal.feature.menu.domain.ServingChange
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.Unavailable
+import com.myfamilypal.feature.menu.domain.quantityAt
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import com.myfamilypal.feature.menu.fake.FAKE_PLATE
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
 import java.time.LocalDate
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -54,6 +57,9 @@ class RfAliCardapio021Test : MenuScreenTest() {
     private val sent = mutableListOf<MealChange>()
     private val asked = mutableListOf<MealAdjust>()
 
+    /** When set, the service takes until it is complete to work the meal out. */
+    private var working: CompletableDeferred<Unit>? = null
+
     private inner class Watched(private val real: MenuGateway) : MenuGateway by real {
         override suspend fun updateMeal(familyId: String, menuId: String, change: MealChange): MfpResult<Unit> {
             sent += change
@@ -61,6 +67,7 @@ class RfAliCardapio021Test : MenuScreenTest() {
         }
         override suspend fun previewMeal(familyId: String, date: LocalDate, adjust: MealAdjust): MfpResult<AdjustedMeal> {
             asked += adjust
+            working?.await()
             return real.previewMeal(familyId, date, adjust)
         }
     }
@@ -339,6 +346,129 @@ class RfAliCardapio021Test : MenuScreenTest() {
         s.click("Salvar")
         assertEquals(listOf(SALAD) + FAKE_PLATE.drop(1).map { it.itemId }, sent.single().items.map { it.itemId })
         assertEquals(listOf(ItemChange("marina", beans.itemId, 0.5)), sent.single().byHand.items)
+    }
+
+    /** Does [meanwhile] between asking the service, with [ask], and its answer. */
+    private fun MenuScreens.whileWorking(ask: MenuScreens.() -> Unit, meanwhile: MenuScreens.() -> Unit) {
+        val work = CompletableDeferred<Unit>().also { working = it }
+        ask()
+        meanwhile()
+        working = null
+        work.complete(Unit)
+        idle()
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C04 mudar um item enquanto o serviço tira outro - a mudança fica, e é salva (DIV-2677)`() {
+        val s = several()
+        s.type(RICE, "200")
+        s.whileWorking({ tap("Tirar salada") }) { type(RICE, "50") }
+        assertFalse(s.hasLabel("Tirar salada"))
+        assertEquals("50", field(RICE_WHOLE))
+        s.click("Salvar")
+        assertEquals(50.0, s.saved().items.first().members[0].quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C04 mudar a porção do prato enquanto o serviço tira um item - o resto do prato acompanha (DIV-2677)`() {
+        val s = several()
+        s.whileWorking({ tap("Tirar salada") }) { type(PLATE, "1") }
+        assertEquals(listOf("1", "150", "1"), listOf(PLATE, RICE_WHOLE, BEANS_WHOLE).map(::field))
+        // Who was not touched has what the service gave.
+        s.click("Lia")
+        assertEquals("150", field(RICE_WHOLE))
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-015) C06 mudar um item enquanto o serviço volta ao calculado - a mudança fica (DIV-2677)`() {
+        val s = several()
+        s.type(RICE, "200")
+        s.click("Salvar")
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        s.whileWorking({ click("Voltar ao calculado") }) { type(BEANS, "3") }
+        // The fake works out one serving of the plate.
+        assertEquals(listOf("150", "3"), listOf(RICE, BEANS).map(::field))
+        s.click("Salvar")
+        assertEquals(listOf(150.0, 3.0), s.saved().items.take(2).map { i -> i.members.first { it.memberId == "guilherme" }.quantity })
+    }
+
+    /** The rice, saved as 50 g, after "Voltar ao calculado" with the plate going through [servings] before the answer. */
+    private fun riceAfter(vararg servings: String): String? {
+        val s = several()
+        s.type(RICE, "50")
+        s.click("Salvar")
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        s.whileWorking({ click("Voltar ao calculado") }) { servings.forEach { type(PLATE, it) } }
+        return field(RICE)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C04 digitar a porção do prato enquanto o serviço calcula - o resto acompanha a resposta (DIV-2677)`() =
+        assertEquals("450", riceAfter("3"))
+
+    // As the bar does, a quarter at a time: what each step rounds is not a change of the person.
+    @Test
+    fun `(RF-ALI-CARDAPIO-021) C04 arrastar a porção do prato enquanto o serviço calcula dá o mesmo que digitar (DIV-2677)`() =
+        assertEquals("450", riceAfter("2", "2,25", "2,5", "2,75", "3"))
+
+    @Test
+    fun `(RN-ALI-CARDAPIO-020) só o que mudou depois do pedido vai por cima da resposta (DIV-2677)`() {
+        val before = Adjust.portionOf(meal, "a")
+        val answer = meal.copy(items = listOf(curry.copy(members = listOf(ItemAmount("a", 1.5)), flexibleIngredients = curry.flexibleIngredients.map { it.copy(members = listOf(FlexibleAmount("a", 90.0, adjusted = true, manual = false))) })))
+        assertNull(Adjust.rebased(meal, answer, "a", before, before, emptySet()))
+        // What was changed of an item that left goes with it.
+        assertNull(Adjust.rebased(meal, answer, "a", before, before.withQuantity(leaves, 30.0), setOf("salad")))
+        assertEquals(mapOf("curry" to 1.5, "curry|rice" to 100.0), Adjust.rebased(meal, answer, "a", before, before.withAmount("curry|rice", 100.0), setOf("curry|rice"))?.amounts)
+    }
+
+    @Test
+    fun `(RN-ALI-CARDAPIO-020) a refeição de uma receita só que vira prato leva o que mudou depois do pedido, e o contrário também (DIV-2677)`() {
+        val single = meal.copy(items = emptyList(), servings = listOf(MenuServing("a", 1.0)), perServing = curry.perServing, flexibleIngredients = curry.flexibleIngredients, ingredients = curry.ingredients)
+        val plate = meal.copy(servings = listOf(MenuServing("a", 1.0)))
+        val dish = Adjust.portionOf(single, "a")
+        assertEquals(mapOf("curry" to 1.0, "curry|rice" to 100.0, "salad" to 105.0), Adjust.rebased(single, plate, "a", dish, dish.withAmount("rice", 100.0), setOf("rice"))?.amounts)
+        assertEquals(mapOf("curry" to 2.0, "curry|rice" to 160.0, "salad" to 105.0), Adjust.rebased(single, plate, "a", dish, dish.withServings(2.0), emptySet())?.amounts)
+        val items = Adjust.portionOf(plate, "a")
+        assertEquals(Portion(2.0, mapOf("rice" to 160.0)), Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 2.0), setOf("curry")))
+        // None of the only dish is not a serving: what the service gave stays.
+        assertNull(Adjust.rebased(plate, single, "a", items, items.withQuantity(curry, 0.0), setOf("curry")))
+    }
+
+    @Test
+    fun `(RN-ALI-CARDAPIO-026) a barra do item e a porção do prato também param em 9999 (DIV-2678)`() {
+        val rice = MenuWorld().withSeveral().meal(FAKE_MENU_TODAY, Meal.Lunch)!!.items.first().copy(quantity = 4_000.0)
+        assertEquals(9_999.0, Adjust.itemBar(rice).max)
+        assertEquals(listOf(8_000.0, 9_999.0), listOf(2.0, 3.0).map(rice::quantityAt))
+    }
+
+    @Test
+    fun `(RN-ALI-CARDAPIO-026) a quantidade de um item vai até 9999, que é o que o serviço guarda (DIV-2678)`() {
+        val s = several()
+        s.type(RICE, "10000")
+        s.exists("Preparar 640 g no total")
+        s.type(RICE, "9999")
+        s.absent("Preparar 640 g no total")
+        s.click("Salvar")
+        assertEquals(listOf(ItemChange("guilherme", rice.itemId, 9999.0)), sent.single().byHand.items)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-014) C08 quem entrou na família depois do cardápio não conta no que há para preparar do ingrediente de um item (DIV-2679)`() {
+        // The menu was made for two people, with two servings of the curry in the plate; Lia joined later.
+        val two = listOf("guilherme", "marina")
+        val dish = curry.copy(quantity = 2.0, members = two.map { ItemAmount(it, 2.0) }, flexibleIngredients = curry.flexibleIngredients.map { i -> i.copy(members = two.map { FlexibleAmount(it, 100.0, adjusted = false, manual = false) }) })
+        val salad = leaves.copy(members = two.map { ItemAmount(it, 60.0) })
+        val world = MenuWorld()
+        world.state.menus = world.state.menus.mapValues { (_, m) ->
+            m.copy(meals = m.meals.map { if (it.date == FAKE_MENU_TODAY && it.meal == Meal.Lunch) meal.copy(servings = two.map { id -> MenuServing(id, 1.0) }, items = listOf(dish, salad)) else it })
+        }
+        val s = screens(world)
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        s.exists("Preparar 200 g no total: Você 100 · Marina 100")
+        // With an amount of their own, they count.
+        s.click("Lia")
+        s.type("Arroz, em gramas", "60")
+        s.exists("Preparar 260 g no total: Você 100 · Marina 100 · Lia 60")
     }
 
     @Test
