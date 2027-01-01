@@ -2,6 +2,462 @@
   "modulo": "08-tarefas-e-calendario",
   "capturas": [
     {
+      "arquivo": "web-agendas-conectadas-agenda-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "agenda",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C01",
+        "RF-TAR-AGENDA-003:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Uma agenda: dono, nome e detalhe",
+      "roteiro": "agendas-conectadas-agenda",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-agenda-link-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "agendaLink",
+      "rfs": [
+        "RF-TAR-AGENDA-003",
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Uma agenda por link: dono, nome, detalhe, trocar o link ou tirar",
+      "roteiro": "agendas-conectadas-agenda-link",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-desconectada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "desconectada",
+      "rfs": [
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conta desconectada",
+      "roteiro": "agendas-conectadas-desconectada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-desconectar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "desconectar",
+      "rfs": [
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Desconectar a conta: o que acontece",
+      "roteiro": "agendas-conectadas-desconectar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-escolher-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "escolher",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolher as agendas: todas começam desligadas",
+      "roteiro": "agendas-conectadas-escolher",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-escolher-origem-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "escolherOrigem",
+      "rfs": [
+        "RF-TAR-AGENDA-001",
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "De onde vem a agenda",
+      "roteiro": "agendas-conectadas-escolher-origem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-google-cancelado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "googleCancelado",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "A pessoa cancelou no Google",
+      "roteiro": "agendas-conectadas-google-cancelado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-google-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "google",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Antes de abrir o Google: o que será lido",
+      "roteiro": "agendas-conectadas-google",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-google-sem-permissao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "googleSemPermissao",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Faltou dar a permissão de leitura",
+      "roteiro": "agendas-conectadas-google-sem-permissao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "limite",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Limite de 20 agendas",
+      "roteiro": "agendas-conectadas-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-link-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "link",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C01",
+        "RF-TAR-AGENDA-002:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Assinar por link",
+      "roteiro": "agendas-conectadas-link",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-link-icloud-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "linkIcloud",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Como conseguir o link no iCloud",
+      "roteiro": "agendas-conectadas-link-icloud",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-link-invalido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "linkInvalido",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O link não é de uma agenda",
+      "roteiro": "agendas-conectadas-link-invalido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-link-outlook-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "linkOutlook",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Como conseguir o link no Outlook",
+      "roteiro": "agendas-conectadas-link-outlook",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-link-parado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "linkParado",
+      "rfs": [
+        "RF-TAR-AGENDA-005"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O link parou de funcionar",
+      "roteiro": "agendas-conectadas-link-parado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-link-recusado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "linkRecusado",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Endereço não permitido",
+      "roteiro": "agendas-conectadas-link-recusado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-AGENDA-004",
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Contas e links, com a última atualização",
+      "roteiro": "agendas-conectadas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-AGENDA-004",
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Contas e links, com a última atualização",
+      "roteiro": "agendas-conectadas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-outro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "outroAdulto",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Marina vê o que o Guilherme conectou, sem mudar",
+      "roteiro": "agendas-conectadas-outro-adulto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-problema-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "problema",
+      "rfs": [
+        "RF-TAR-AGENDA-005"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Precisa reconectar",
+      "roteiro": "agendas-conectadas-problema",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-tirar-link-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "tirarLink",
+      "rfs": [
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tirar uma agenda por link",
+      "roteiro": "agendas-conectadas-tirar-link",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-agendas-conectadas-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AgendasConectadas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nenhuma agenda ainda",
+      "roteiro": "agendas-conectadas-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:58:49",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-caixa-tarefas-acoes-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -167,6 +623,840 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
       "sha": "a7b033e9d4",
       "capturado_em": "2026-12-31T19:33:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-agenda-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "agenda",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C03",
+        "RF-TAR-CALENDARIO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Agenda; o que já passou fica esmaecido",
+      "roteiro": "calendario-agenda",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-agenda-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "agenda",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C03",
+        "RF-TAR-CALENDARIO-001:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Agenda; o que já passou fica esmaecido",
+      "roteiro": "calendario-agenda",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-agenda-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "agenda",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C03",
+        "RF-TAR-CALENDARIO-001:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Agenda; o que já passou fica esmaecido",
+      "roteiro": "calendario-agenda",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-agenda-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "agenda",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C03",
+        "RF-TAR-CALENDARIO-001:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Agenda; o que já passou fica esmaecido",
+      "roteiro": "calendario-agenda",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-atualizado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "atualizado",
+      "rfs": [
+        "RF-TAR-AGENDA-004"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Atualizar agora: hora da última atualização",
+      "roteiro": "calendario-atualizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-busca-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "busca",
+      "rfs": [
+        "RF-TAR-CALENDARIO-005"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Busca, dos próximos para os passados",
+      "roteiro": "calendario-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-busca-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "buscaVazia",
+      "rfs": [
+        "RF-TAR-CALENDARIO-005"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Busca sem resultado",
+      "roteiro": "calendario-busca-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-camada-falhou-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "camadaFalhou",
+      "rfs": [
+        "RF-TAR-CALENDARIO-006"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-006:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Uma camada não carregou",
+      "roteiro": "calendario-camada-falhou",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-camadas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "camadas",
+      "rfs": [
+        "RF-TAR-CALENDARIO-006"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Camadas ligadas, com aparência diferente",
+      "roteiro": "calendario-camadas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-carregando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "carregando",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Carregando",
+      "roteiro": "calendario-carregando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-conexao-com-problema-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "conexaoComProblema",
+      "rfs": [
+        "RF-TAR-AGENDA-005"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Uma agenda precisa reconectar",
+      "roteiro": "calendario-conexao-com-problema",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-CALENDARIO-007"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O calendário do Theo: os dele e os da família",
+      "roteiro": "calendario-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-dependente-evento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "dependenteEvento",
+      "rfs": [
+        "RF-TAR-CALENDARIO-007"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-007:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Theo abre um evento: só leitura",
+      "roteiro": "calendario-dependente-evento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-dependente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-CALENDARIO-007"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-007:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "O calendário do Theo: os dele e os da família",
+      "roteiro": "calendario-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-dependente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-CALENDARIO-007"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-007:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "O calendário do Theo: os dele e os da família",
+      "roteiro": "calendario-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-dependente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-CALENDARIO-007"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-007:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "O calendário do Theo: os dele e os da família",
+      "roteiro": "calendario-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-detalhe-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Detalhe de um evento da família",
+      "roteiro": "calendario-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-detalhe-conectada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "detalheConectada",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Evento de agenda conectada: sem editar",
+      "roteiro": "calendario-detalhe-conectada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-detalhe-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Detalhe de um evento da família",
+      "roteiro": "calendario-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-detalhe-repete-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "detalheRepete",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Detalhe de um evento que se repete",
+      "roteiro": "calendario-detalhe-repete",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-excluido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "excluido",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Evento excluído",
+      "roteiro": "calendario-excluido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-excluir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir um evento que se repete: alcance",
+      "roteiro": "calendario-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-excluir-unico-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "excluirUnico",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir um evento que não se repete",
+      "roteiro": "calendario-excluir-unico",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-filtrado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "filtrado",
+      "rfs": [
+        "RF-TAR-CALENDARIO-004"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Só a Lia ligada: os dela e os da família toda",
+      "roteiro": "calendario-filtrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-filtro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "filtro",
+      "rfs": [
+        "RF-TAR-CALENDARIO-004",
+        "RF-TAR-CALENDARIO-006"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-004:C02",
+        "RF-TAR-CALENDARIO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Filtro: membros, agendas e camadas",
+      "roteiro": "calendario-filtro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-menu-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "menu",
+      "rfs": [
+        "RF-TAR-AGENDA-004"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mais opções: agendas, lembretes e atualizar",
+      "roteiro": "calendario-menu",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-mes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01",
+        "RF-TAR-CALENDARIO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mês, com hoje em destaque",
+      "roteiro": "calendario-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-mes-dia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "mesDia",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mês, com um dia cheio escolhido",
+      "roteiro": "calendario-mes-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-mes-dia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "mesDia",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mês, com um dia cheio escolhido",
+      "roteiro": "calendario-mes-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-mes-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01",
+        "RF-TAR-CALENDARIO-001:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Mês, com hoje em destaque",
+      "roteiro": "calendario-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-mes-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01",
+        "RF-TAR-CALENDARIO-001:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mês, com hoje em destaque",
+      "roteiro": "calendario-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-mes-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01",
+        "RF-TAR-CALENDARIO-001:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Mês, com hoje em destaque",
+      "roteiro": "calendario-mes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-nao-existe-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "naoExiste",
+      "rfs": [
+        "RF-TAR-LEMBRETE-004"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O lembrete era de um evento que não existe mais",
+      "roteiro": "calendario-nao-existe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-ocupado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "ocupado",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "“Só ocupado”: só o horário",
+      "roteiro": "calendario-ocupado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: período já carregado",
+      "roteiro": "calendario-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-semana-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "calendario-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-semana-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "calendario-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-semana-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "calendario-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-semana-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Semana",
+      "roteiro": "calendario-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-calendario-vazio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Calendario",
+      "estado": "vazio",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem eventos ainda",
+      "roteiro": "calendario-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2026-12-31T23:59:40",
       "origem": "playwright"
     },
     {
@@ -531,6 +1821,248 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
       "sha": "a7b033e9d4",
       "capturado_em": "2026-12-31T19:33:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-alcance-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "alcance",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Editar: só este, este e os próximos ou todos",
+      "roteiro": "formulario-evento-alcance",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-conflito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "conflito",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conflito de horário: avisa e deixa salvar",
+      "roteiro": "formulario-evento-conflito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-descartar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "descartar",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sair sem salvar",
+      "roteiro": "formulario-evento-descartar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-dia-inteiro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "diaInteiro",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Dia inteiro",
+      "roteiro": "formulario-evento-dia-inteiro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-editar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "editar",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Editar evento",
+      "roteiro": "formulario-evento-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-fim-antes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "fimAntes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O fim antes do início",
+      "roteiro": "formulario-evento-fim-antes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-lembretes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "lembretes",
+      "rfs": [
+        "RF-TAR-LEMBRETE-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolher os lembretes",
+      "roteiro": "formulario-evento-lembretes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-novo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "novo",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Novo evento",
+      "roteiro": "formulario-evento-novo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-novo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "novo",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Novo evento",
+      "roteiro": "formulario-evento-novo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-preenchido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Com participantes, local e lembrete",
+      "roteiro": "formulario-evento-preenchido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-repetir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "repetir",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repete toda semana, até junho",
+      "roteiro": "formulario-evento-repetir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-formulario-evento-salvar-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "FormularioEvento",
+      "estado": "salvarErro",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Salvar sem conexão: nada se perde",
+      "roteiro": "formulario-evento-salvar-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:46",
       "origem": "playwright"
     },
     {
@@ -1241,6 +2773,48 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
       "sha": "a7b033e9d4",
       "capturado_em": "2026-12-31T19:34:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-lembretes-web-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lembretes",
+      "estado": "web",
+      "rfs": [
+        "RF-TAR-LEMBRETE-001",
+        "RF-TAR-LEMBRETE-002",
+        "RF-TAR-LEMBRETE-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "No navegador não há notificação",
+      "roteiro": "lembretes-web",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-lembretes-web-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Lembretes",
+      "estado": "web",
+      "rfs": [
+        "RF-TAR-LEMBRETE-001",
+        "RF-TAR-LEMBRETE-002",
+        "RF-TAR-LEMBRETE-003"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "No navegador não há notificação",
+      "roteiro": "lembretes-web",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:35",
       "origem": "playwright"
     },
     {
@@ -2006,9 +3580,9 @@
       "tema": "claro",
       "descricao": "Mais opções: estrelas, recompensas, caixa e lembretes",
       "roteiro": "quadro-tarefas-menu",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 29423)",
-      "sha": "a7b033e9d4",
-      "capturado_em": "2026-12-31T19:35:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 10270)",
+      "sha": "2a95aecdcf",
+      "capturado_em": "2027-01-01T00:00:37",
       "origem": "playwright"
     },
     {
