@@ -1,0 +1,71 @@
+/* Family calendar (approved prototypes tarefas-e-calendario/Calendario and FormularioEvento). An event and the month are
+   the design system's (`mfp-event-item`, `mfp-month-grid`); here only what is this screen's own. */
+.cal-page { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+/* The message stays above the button of the screen, never over it. */
+body:has(.cal-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 150px; }
+@media (min-width: 600px) { body:has(.cal-page):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; } }
+/* The internal screens have no navigation bar. */
+body:has(.cal-screen):has(.mfp-action-dock) .mfp-snackbar-host { bottom: 92px; }
+body:has(.cal-page, .cal-screen) .mfp-snackbar__text:last-child { padding-right: 10px; }
+.cal-bar { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 600px) { .cal-bar { flex-direction: row; align-items: center; justify-content: space-between; } .cal-bar > .mfp-segmented { min-width: 260px; } }
+.cal-nav { display: flex; align-items: center; gap: 4px; }
+.cal-nav__label { flex: 1; min-width: 0; margin: 0; text-align: center; font: 700 16px/1.3 var(--mfp-font-sans); }
+@media (min-width: 840px) { .cal-nav__label { min-width: 200px; } }
+
+.cal-month { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); align-items: start; }
+@media (min-width: 840px) {
+  .cal-month { grid-template-columns: minmax(0, 1fr) 280px; }
+  .cal-month .mfp-month-grid__day { align-items: stretch; justify-content: flex-start; min-height: 92px; padding: 4px; text-align: left; }
+  .cal-month .mfp-month-grid__number { align-self: flex-start; }
+}
+@media (min-width: 1200px) { .cal-month { grid-template-columns: minmax(0, 1fr) 320px; } }
+
+.cal-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.cal-dayhead { margin: 0; font: 700 15px/1.3 var(--mfp-font-sans); }
+.cal-dayhead span { font-weight: 400; color: var(--mfp-text-secondary); }
+.cal-list .mfp-event-item .mfp-avatar { --_size: 28px; }
+.cal-list .mfp-event-item--stacked .mfp-avatar { --_size: 24px; }
+.cal-note { margin: 0; font: 400 14px/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+
+.cal-found { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+
+.cal-agenda { display: flex; flex-direction: column; gap: var(--mfp-space-5); max-width: 720px; }
+.cal-week { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-5); }
+@media (min-width: 840px) {
+  .cal-week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: start; }
+  .cal-week > section { padding: 8px 4px; border-radius: var(--mfp-radius-md); min-height: 420px; }
+  .cal-week > section[aria-current='date'] { background: var(--mfp-bg-subtle); }
+  .cal-week .cal-dayhead, .cal-week .cal-note { text-align: center; }
+  .cal-week .cal-dayhead span { display: block; }
+}
+
+.cal-fact { margin: 0; padding-block: 6px; display: flex; gap: 12px; align-items: flex-start; font: 400 16px/1.45 var(--mfp-font-sans); overflow-wrap: anywhere; }
+.cal-fact svg { width: 22px; height: 22px; flex: none; margin-top: 1px; color: var(--mfp-text-secondary); }
+.cal-fact small { display: block; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.cal-fact__text { white-space: pre-line; }
+.cal-chips { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.cal-chips .mfp-chip__icon { display: contents; }
+.cal-chips .mfp-avatar { --_size: 22px; box-shadow: 0 0 0 1.5px var(--mfp-bg-surface); }
+.cal-chips--members .mfp-chip[aria-pressed] .mfp-chip__check { display: none; }
+.cal-checks { display: flex; flex-direction: column; gap: 4px; }
+.cal-group { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.cal-stacked .mfp-dialog__actions { flex-direction: column; align-items: stretch; }
+
+.cal-form { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.cal-block { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-xl); background: var(--mfp-bg-surface); }
+.cal-form .mfp-list-item__title { white-space: normal; }
+.cal-block__title { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+@media (min-width: 380px) { .cal-block .mfp-field-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .cal-block .mfp-field-row .mfp-date-field__button { gap: 6px; padding-inline: 12px; font-size: 15px; white-space: nowrap; } }
+.cal-every { display: flex; flex-direction: column; gap: 10px; }
+/* A 12-hour clock ("06:00 PM") needs the whole width of its half of the row. */
+.cal-block .mfp-field-row input[type='time'] { padding-inline: 10px; font-size: 15px; }
+.mfp-sheet:has(.cal-checks) { max-height: 92%; }
+.cal-stepper { display: flex; align-items: center; gap: 10px; }
+.cal-stepper__value { min-width: 44px; text-align: center; font: 600 22px/1.2 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 400px; }
+.cal-weekdays button { display: grid; place-items: center; height: 44px; padding: 0; border: 1.5px solid var(--mfp-border-control); border-radius: var(--mfp-radius-full); background: none; font: 500 13px/1 var(--mfp-font-sans); color: var(--mfp-text-primary); cursor: pointer; }
+.cal-weekdays button[aria-pressed='true'] { background: var(--mfp-action-secondary-bg); color: var(--mfp-action-secondary-fg); border-color: var(--mfp-action-secondary-fg); font-weight: 700; }
+.cal-weekdays button:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.cal-error { display: flex; margin-top: 6px; }
+.cal-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font: 400 15px/1.45 var(--mfp-font-sans); }

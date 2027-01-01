@@ -2201,8 +2201,9 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
             src = rel_link(t["prototipo"], saida_dir)
             estados = "".join(f'<button data-src="{esc(src)}?state={esc(e)}">{esc(e)}</button>' for e in t["estados"])
             decl = t.get("tamanhos", [])
+            nao_declarado = ' title="Tamanho não declarado no README da tela"'
             tams = "".join(f'<button data-size="{z}" data-w="{w}" data-h="{h}"{" class=on" if z == "compact" else ""}'
-                           f'{"" if z in decl else " title=\"Tamanho não declarado no README da tela\""}>{rot}{"" if z in decl else " ⚠"}</button>'
+                           f'{"" if z in decl else nao_declarado}>{rot}{"" if z in decl else " ⚠"}</button>'
                            for z, (rot, w, h) in TAMANHOS.items())
             frame = (f'<details class="lazy" open><summary>Protótipo navegável</summary><div class="states">{estados}'
                      f'<a class="pill na" href="{esc(src)}" target="_blank">abrir em nova aba</a></div>'

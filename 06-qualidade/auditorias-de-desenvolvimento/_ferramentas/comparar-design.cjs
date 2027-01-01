@@ -278,7 +278,9 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     // parâmetro desenha igual para as três.
     // The capture that opens the keyboard leaves the field focused; the prototype gets the same focus, by the same name.
     const campoComFoco = c.plataforma === 'web' ? (item.web?.passos || []).findLast((p) => p.teclado)?.teclado : undefined;
-    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}-${c.plataforma}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar || campoComFoco || item.rolar_ate ? `-${item.id}` : ''}`;
+    // Item capturado com menos movimento: o protótipo também, senão o brilho do esqueleto para em outro ponto.
+    const parado = c.plataforma === 'web' && item.web?.movimento_reduzido === true;
+    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}-${c.plataforma}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar || campoComFoco || item.rolar_ate ? `-${item.id}` : ''}${parado ? '-parado' : ''}`;
     const pPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
       const protoPng = pPng;
@@ -287,6 +289,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       // regras @media (min-width: 600px) da folha de referência valem até no tamanho compacto (margens de 24 px).
       const page = await ctxProto.newPage();
       await page.setViewportSize({ width: w + 80, height: h + 400 });
+      if (parado) await page.emulateMedia({ reducedMotion: 'reduce' });
       // `prototipo_opcoes` (na config do módulo): opções do protótipo para a plataforma, por tela. Ex.: `campo=texto`
       // enquanto a plataforma não tem foto e ditado no assistente.
       const opcoes = cfg.prototipo_opcoes?.[c.plataforma]?.[tela];

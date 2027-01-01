@@ -415,12 +415,6 @@ public enum MenuRules {
                     warnings: dish.warnings.filter { !explained.contains($0) })
     }
 
-    /// The dish with everything it conflicts with as warnings, whoever it matters to (DIV-2582).
-    public static func unnamed(_ dish: Dish, _ conflicts: [Conflict]) -> Dish {
-        Dish(recipeId: dish.recipeId, food: dish.food, name: dish.name, meals: dish.meals, perServing: dish.perServing,
-             warnings: codes(conflicts).reduce(into: dish.warnings) { all, code in if !all.contains(code) { all.append(code) } })
-    }
-
     private static func codes(_ conflicts: [Conflict]) -> [String] {
         conflicts.map { c in
             switch c {

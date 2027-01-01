@@ -6,7 +6,7 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import type { QueryClient } from '@tanstack/react-query';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { vi } from 'vitest';
 import { createFakeFoodsGateway, createFakeFoodsState, type FakeFood, type FakeFoodsState, type FakePersona } from '../src/adapters/outbound/fake-foods-gateway.ts';
 import { forgetFoodDraft } from '../src/adapters/inbound/ui/food-draft.ts';
@@ -27,6 +27,12 @@ export interface Harness {
   readonly client: QueryClient;
 }
 
+/** Stands for the menu, the module the search of foods goes back to: its address and what came in the navigation state. */
+function MenuProbe() {
+  const { pathname, search, state } = useLocation();
+  return <output data-testid="menu" data-address={`${pathname}${search}`} data-state={JSON.stringify(state)} />;
+}
+
 export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway>; readonly now?: () => Date; readonly staleTime?: number; /** What was left in a form of this page. */ readonly keepDrafts?: boolean } = {}): Promise<Harness> {
   if (!options.keepDrafts) forgetFoodDraft();
   const state = options.state ?? createFakeFoodsState(options.persona);
@@ -43,6 +49,7 @@ export async function renderFoods(path: string, options: { readonly persona?: Fa
         <FoodsDependenciesProvider gateway={gateway} now={options.now ?? FAKE_NOW}>
           <MemoryRouter initialEntries={[path]}>
             <Routes>
+              <Route path="/menu/*" element={<MenuProbe />} />
               <Route path="*" element={<StandaloneModuleRoutes module={foodsModule} />} />
             </Routes>
           </MemoryRouter>

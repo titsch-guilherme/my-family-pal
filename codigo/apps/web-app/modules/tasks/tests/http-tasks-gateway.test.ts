@@ -77,6 +77,34 @@ describe('HTTP gateway of the tasks', () => {
     expect(JSON.stringify(sent.at(-1))).toMatch(/request\/p1:1.*reward\/r1:2/);
   });
 
+  it('creating again after a lost answer goes with the same key, so nothing is made twice (DIV-2084)', async () => {
+    const sent: HttpRequest[] = [];
+    let lost = true;
+    const http: HttpClient = {
+      request: async <T>(r: HttpRequest) => {
+        sent.push(r);
+        if (lost) throw new Error('network');
+        return { data: { commandId: 'c', aggregateId: 'x', versions: [], result: {} } } as T;
+      },
+    };
+    const gateway = createHttpTasksGateway(http);
+    const reward = { familyId: 'f1', reward: { title: 'Filme', icon: null, description: null, cost: 10, memberIds: null } };
+    const template = { familyId: 'f1', template: { type: 'chore', title: 'Faxina', icon: null, description: null, recurrence: null, dayParts: [], localTime: null } } as const;
+    const task = { familyId: 'f1', title: 'Lavar' } as never;
+    for (const make of [() => gateway.saveReward(reward), () => gateway.saveTemplate(template), () => gateway.createChore(task), () => gateway.createRoutine(task)]) {
+      sent.length = 0;
+      lost = true;
+      await expect(make()).rejects.toThrow('network');
+      lost = false;
+      await make();
+      await make();
+      const [first, again, another] = sent.map((r) => r.idempotencyKey);
+      expect(first).toBeTruthy();
+      expect(again).toBe(first);
+      expect(another).not.toBe(first);
+    }
+  });
+
   it('the search reads every page', async () => {
     const pages = [{ data: { items: [{ seriesId: 's-1' }], nextToken: 'p2' } }, { data: { items: [{ seriesId: 's-2' }], nextToken: null } }];
     const sent: HttpRequest[] = [];
@@ -107,6 +135,8 @@ describe('HTTP gateway of the tasks', () => {
     ['template-not-found', 404, 'gone'],
     ['template-exists', 409, 'templateExists'],
     ['too-many-templates', 422, 'boxFull'],
+    ['reward-changed', 409, 'costChanged'],
+    ['reward-not-for-member', 422, 'membersChanged'],
   ] as const)('%s is a refusal the form explains', async (code, status, reason) => {
     const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status, correlationId: 'c', method: 'POST', path: '/', problem: { code } } as never)) };
     const gateway = createHttpTasksGateway(http);

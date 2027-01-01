@@ -259,7 +259,11 @@ describe('event consumer (SQS -> projection)', () => {
     const out = await consumer({ Records: [{ messageId: 'm-1', body: JSON.stringify(event()) }, { messageId: 'm-2', body: 'not json' }] });
     expect(out.batchItemFailures).toEqual([{ itemIdentifier: 'm-1' }, { itemIdentifier: 'm-2' }]);
     expect(logLines(lines).filter((l) => l.message === 'event failed').map((l) => l.error_code)).toEqual(['TypeError', 'SyntaxError']);
-    expect(metricLines(lines).map((l) => l.ProjectionFailed)).toEqual([1, 1]);
+    expect(metricLines(lines).flatMap((l) => l.ProjectionFailed ?? [])).toEqual([1, 1]);
+    // One name for the whole environment: the function did not fail, so only this tells the alarm (ADR-0073).
+    const totals = metricLines(lines).filter((l) => l.EventFailed === 1);
+    expect(totals).toHaveLength(2);
+    expect(totals[0]).toMatchObject({ service: 'all', _aws: { CloudWatchMetrics: [{ Namespace: 'MyFamilyPal', Dimensions: [['service', 'env']] }] } });
     expect(JSON.stringify(lines)).not.toContain('Pedro');
   });
 

@@ -332,6 +332,34 @@ describe('RF-ALI-CARDAPIO-021 Montar uma refeição com vários alimentos', () =
     expect(body.adjusted.dayTotals.find((t: any) => t.memberId === guilherme).values.kcal).toBeCloseTo(eatenInMeal(w.meal() as MenuMeal, guilherme).kcal, 0);
   });
 
+  it('[RN-ALI-CARDAPIO-009] a prévia conta com o que foi mudado à mão, e o comando grava o mesmo', async () => {
+    const w = await makePlates();
+    await target(w, guilherme, FOR_175);
+    await w.plan(w.lunch);
+    const change = { items: [...w.lunch, w.pick('queijo', 30)], itemAmounts: [{ memberId: guilherme, itemId: w.ids.arroz, quantity: 50 }] };
+    const { body } = await w.preview({ adjust: { meal: 'lunch', ...change } });
+    const shown = body.adjusted.meal.items.map((i: any) => i.members.find((m: any) => m.memberId === guilherme).quantity);
+    const without = await w.preview({ adjust: { meal: 'lunch', items: change.items } });
+    expect(shown[0]).toBe(50);
+    // The others make up for the rice.
+    expect(shown[1]).toBeGreaterThan(without.body.adjusted.meal.items[1].members.find((m: any) => m.memberId === guilherme).quantity);
+    await w.change(change);
+    expect(w.eats(guilherme)).toEqual(shown);
+    expect((await w.preview({ adjust: { meal: 'lunch', itemAmounts: [{ memberId: guilherme, itemId: w.ids.frango, quantity: 50 }] } })).status).toBe(422);
+  });
+
+  it('[RN-ALI-CARDAPIO-026] o que é mudado depois da prévia vai com a porção do prato, e os outros itens ficam como estavam nela', async () => {
+    const w = await makePlates();
+    await target(w, guilherme, FOR_175);
+    await w.plan(w.lunch);
+    const items = [...w.lunch, w.pick('queijo', 30)];
+    const { body } = await w.preview({ adjust: { meal: 'lunch', items } });
+    const mine = (i: any) => i.members.find((m: any) => m.memberId === guilherme).quantity;
+    const { servings } = body.adjusted.meal.servings.find((s: any) => s.memberId === guilherme);
+    await w.change({ items, servings: [{ memberId: guilherme, servings }], itemAmounts: [{ memberId: guilherme, itemId: w.ids.arroz, quantity: 50 }] });
+    expect(w.eats(guilherme)).toEqual([50, ...body.adjusted.meal.items.slice(1).map(mine)]);
+  });
+
   it('[RN-ALI-CARDAPIO-026] o nome da refeição', () => {
     const names = ['Arroz integral', 'Feijão preto', 'Ovo cozido', 'Salada'];
     expect(plateName(names.slice(0, 1), 'pt-BR')).toBe('Arroz integral');

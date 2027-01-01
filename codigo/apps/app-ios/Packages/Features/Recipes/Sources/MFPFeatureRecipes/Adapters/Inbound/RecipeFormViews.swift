@@ -201,7 +201,7 @@ private struct IngredientQuantityStep: View {
                 // `.sx-qty`: 120 pt for the amount, the measure takes the rest, 12 apart.
                 MfpQuantityRow { width in
                     MfpField(T.addFoodHowMuch, text: Binding(get: { model.quantity?.text ?? "" }, set: { model.quantity?.text = $0 }),
-                             error: q.invalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: width)
+                             error: q.error, kind: .decimal).frame(width: width)
                     PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { model.choosingMeasure = true }.frame(maxWidth: .infinity)
                 }
                 if let text = quantityValuesText(q) { Note(text) }

@@ -35,9 +35,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tirar todos os ingredientes` | `358501b869f72957` | E1 | — |
 | RN | `RN-ALI-DIARIO-022` | `84bcf6d523db66aa` | E1 | — |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `ddd1516de917d442` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E9 | ios, web |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `98b39ccb41f85706` | E12 | — |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` | `1eb1fb67c4166740` | E7 | — |
-| Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` | E9 | ios, web |
+| Tela | `alimentacao/AdicionarAlimento` | `5b8e8dd6866f0199` | E12 | — |
 | Tela | `alimentacao/Diario` | `db6d6e6a5c0e8f76` | E7 | — |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
@@ -75,57 +75,57 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Comi o planejado, com ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C01 Comi o planejado, com ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Comi o planejado, com ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C02 Registrar uma receita com flexíveis | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C02 Registrar uma receita com flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C02 Registrar uma receita com flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C03 Mudar a porção depois do ajuste | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C03 Mudar a porção depois do ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C03 Mudar a porção depois do ajuste | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C04 Não comeu o ingrediente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C04 Não comeu o ingrediente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C04 Não comeu o ingrediente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C05 Receita sem flexíveis | ali | N/A | N/A — quais barras aparecem é da tela | — | — | — |
-| C05 Receita sem flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C05 Receita sem flexíveis | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C06 Alterar depois de registrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C06 Alterar depois de registrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C06 Alterar depois de registrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C07 O ajuste é só meu | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
 | C07 O ajuste é só meu | web | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
 | C08 Registro rápido | ali | N/A | N/A — o registro rápido envia o mesmo comando, sem quantidades | — | — | — |
-| C08 Registro rápido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C08 Registro rápido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C09 Tirar um ingrediente que não usei | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C09 Tirar um ingrediente que não usei | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C09 Tirar um ingrediente que não usei | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C10 Mudar a quantidade de um ingrediente não flexível | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C10 Mudar a quantidade de um ingrediente não flexível | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C11 Tirar um ingrediente do alimento composto | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C11 Tirar um ingrediente do alimento composto | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C11 Tirar um ingrediente do alimento composto | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C12 Pôr de volta ao alterar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C12 Pôr de volta ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
+| C12 Pôr de volta ao alterar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
 | C13 Tirar todos os ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-019.test.ts` | Local (Vitest) | E8 | passou |
-| C13 Tirar todos os ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E6 | passou |
-| C01 Comi o planejado, com ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Registrar uma receita com flexíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Mudar a porção depois do ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C04 Não comeu o ingrediente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C05 Receita sem flexíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C06 Alterar depois de registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C13 Tirar todos os ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-019.test.tsx` | Local (Vitest) | E9 | passou |
+| C01 Comi o planejado, com ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C02 Registrar uma receita com flexíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C03 Mudar a porção depois do ajuste | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C04 Não comeu o ingrediente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C05 Receita sem flexíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C06 Alterar depois de registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C07 O ajuste é só meu | ios | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
-| C08 Registro rápido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C09 Tirar um ingrediente que não usei | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C10 Mudar a quantidade de um ingrediente não flexível | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C11 Tirar um ingrediente do alimento composto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C12 Pôr de volta ao alterar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C13 Tirar todos os ingredientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C01 Comi o planejado, com ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C02 Registrar uma receita com flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C03 Mudar a porção depois do ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C04 Não comeu o ingrediente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C05 Receita sem flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C06 Alterar depois de registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C08 Registro rápido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C09 Tirar um ingrediente que não usei | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C11 Tirar um ingrediente do alimento composto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C12 Pôr de volta ao alterar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C13 Tirar todos os ingredientes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario019Tests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Comi o planejado, com ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C02 Registrar uma receita com flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C03 Mudar a porção depois do ajuste | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C04 Não comeu o ingrediente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C05 Receita sem flexíveis | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C06 Alterar depois de registrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C07 O ajuste é só meu | and | N/A | N/A — o serviço grava o ajuste só no registro de quem registrou; a tela não envia nada para o cardápio nem para os outros | — | — | — |
-| C08 Registro rápido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C09 Tirar um ingrediente que não usei | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C10 Mudar a quantidade de um ingrediente não flexível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C11 Tirar um ingrediente do alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C12 Pôr de volta ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C13 Tirar todos os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C08 Registro rápido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C09 Tirar um ingrediente que não usei | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C10 Mudar a quantidade de um ingrediente não flexível | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C11 Tirar um ingrediente do alimento composto | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C12 Pôr de volta ao alterar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
+| C13 Tirar todos os ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario019Test.kt` | Local (JVM, Gradle) | E12 | passou |
 
 ## 2. Execuções
 
@@ -141,8 +141,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-30 | `43794e2dca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1034; suíte `foods` do web-app 356 de 356, que inclui `rf-ali-diario-019`, com o aviso único de restrição (DIV-2472) |
 | E7 | 2026-12-31 | `215739fcbe` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1103; suíte do serviço de alimentação, 505 de 505 na escrita, com `rf-ali-diario-019`; o contrato só ganhou campos opcionais de calorias rápidas |
 | E8 | 2026-12-31 | `59f41d00d` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#1125 |
-| E9 | 2026-12-31 | `b6f8f645bf` | Local (Gradle, nuvem) | passou | PR das calorias rápidas no Android: suíte do app, com `RfAliDiario019Test`, sobre o contrato e a tela `AdicionarAlimento` de hoje; o que entrou neles (vários itens por refeição, RF-ALI-CARDAPIO-021) é opcional, e o Android ainda não usa |
-| E10 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/35 passou inteira, no lote com os PRs 1127 e 1128 |
+| E9 | 2027-01-01 | `90ab1f90c` | Local (Vitest, nuvem) | passou | [PR 1133](https://github.com/titsch-guilherme/my-family-pal/pull/1133); web-app: foods 397, menu 227, recipes 84, teclado 70, sem falha; capturas da busca e do cardápio acima de 95% |
+| E10 | 2026-12-31 | `538c3a8b8b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#1127; pacote `Foods` do app-ios 354 de 354, com `RfAliDiario019Tests` |
+| E11 | 2026-12-31 | `483dabb68c` | dev (Maestro, simulador do iPhone) | passou | PR titsch-guilherme/my-family-pal#1127; jornada 02/35 passou inteira na primeira vez |
+| E12 | 2026-12-31 | `b6f8f645bf` | Local (Gradle, nuvem) | passou | PR das calorias rápidas no Android: suíte do app, com `RfAliDiario019Test`, sobre o contrato e a tela `AdicionarAlimento` de hoje; o que entrou neles (vários itens por refeição, RF-ALI-CARDAPIO-021) é opcional, e o Android ainda não usa |
+| E13 | 2026-12-31 | `4b91879721` | dev (Maestro, emulador Android) | passou | PR titsch-guilherme/my-family-pal#1129; jornada 02/35 passou inteira, no lote com os PRs 1127 e 1128 |
 
 ## 3. RNF verificados junto
 
@@ -163,7 +166,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-31 | só ali: Contrato `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` 64643183→1eb1fb67; Tela `alimentacao/Diario` aebc955c→db6d6e6a | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E7 |
 | V7 | 2026-12-31 | só and, ios, web: Contrato `codigo/contratos/nutrition/commands/UpdateDiaryEntry.v1.json` falta em and, ios, web; Tela `alimentacao/Diario` falta em and, ios, web | — | C01: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C02: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C03: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C04: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C05: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C06: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C07: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C08: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C09: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C10: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C11: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C12: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa; C13: o contrato só ganhou campos opcionais de calorias rápidas e a tela só ganhou os dois estados delas, que este critério não usa | E7 |
 | V8 | 2026-12-31 | só ali: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` 415ce96b→98b39ccb; Tela `alimentacao/AdicionarAlimento` 617ea22a→5b8e8dd6 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E8 |
-| V9 | 2026-12-31 | só and: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios, web; Tela `alimentacao/AdicionarAlimento` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E9 |
+| V9 | 2027-01-01 | só web: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios, web; Tela `alimentacao/AdicionarAlimento` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E9 |
+| V10 | 2026-12-31 | só ios: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios; Tela `alimentacao/AdicionarAlimento` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E10 |
+| V11 | 2026-12-31 | só and: Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` falta em and, ios, web; Tela `alimentacao/AdicionarAlimento` falta em and, ios, web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E12 |
 
 ## 5. Critérios retirados
 

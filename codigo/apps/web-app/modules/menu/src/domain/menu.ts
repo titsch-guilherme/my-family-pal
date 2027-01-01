@@ -56,6 +56,31 @@ export interface FlexibleIngredient {
   readonly totalAmount: number;
 }
 
+/** An item as someone picked it in the search: `quantity` of its measure (servings, of a recipe) is one serving of the plate (RN-ALI-CARDAPIO-026). */
+export interface PickedItem {
+  readonly itemKind: 'food' | 'recipe';
+  readonly itemId: string;
+  readonly measureId?: string | undefined;
+  readonly quantity: number;
+  /** Only on this device; the service has its own. */
+  readonly name?: string | undefined;
+}
+
+/** An item of a meal, with what each member eats of it, in its measure. */
+export interface MenuItem extends Omit<PickedItem, 'measureId'> {
+  readonly name: string;
+  /** Only of a food: the picked quantity and its measure. */
+  readonly serving?: FoodServing | undefined;
+  /** Of the picked quantity of a food, or of one serving of a recipe. */
+  readonly perServing: Macros;
+  readonly members: ReadonlyArray<{ readonly memberId: string; readonly quantity: number; readonly manual?: boolean | undefined }>;
+  readonly flexibleIngredients?: ReadonlyArray<FlexibleIngredient> | undefined;
+  readonly ingredients?: ReadonlyArray<MenuIngredient> | undefined;
+}
+
+/** RN-ALI-CARDAPIO-026: items in a meal. */
+export const MEAL_ITEMS_MAX = 10;
+
 export interface MenuMeal {
   readonly date: string;
   readonly meal: Meal;
@@ -71,6 +96,8 @@ export interface MenuMeal {
   readonly flexibleIngredients?: ReadonlyArray<FlexibleIngredient> | undefined;
   /** Absent for a simple food and in the menus made before the list existed. */
   readonly ingredients?: ReadonlyArray<MenuIngredient> | undefined;
+  /** The foods and recipes of a meal made in the search. With it, `servings` and `perServing` are of the whole plate. */
+  readonly items?: ReadonlyArray<MenuItem> | undefined;
 }
 
 /** What a member eats in a day, the daily foods included (RN-ALI-CARDAPIO-016). */
@@ -136,11 +163,12 @@ export interface Dish {
 /** Whether the dish is for the meal; a snack also serves the late one (RN-ALI-CARDAPIO-006). */
 export const servesMeal = ({ meals }: Pick<Dish, 'meals'>, meal: Meal): boolean => meals.includes(meal) || (meal === 'late_snack' && meals.includes('afternoon_snack'));
 
-/** What was decided for a meal: a dish, or null for "Não planejar". */
+/** What was decided for a meal: a dish, null for "Não planejar", or the items picked in the search. */
 export interface MealChoice {
   readonly date: string;
   readonly meal: Meal;
-  readonly recipeId: string | null;
+  readonly recipeId?: string | null | undefined;
+  readonly items?: ReadonlyArray<PickedItem> | undefined;
 }
 
 /** A meal of the preview: the amounts of each member, before anything is saved. */
@@ -148,12 +176,18 @@ export interface PreviewMeal {
   readonly meal: Meal;
   readonly recipeId: string;
   readonly recipeName: string;
+  readonly itemKind?: 'recipe' | 'food' | undefined;
+  readonly serving?: FoodServing | undefined;
+  readonly items?: ReadonlyArray<PreviewItem> | undefined;
   readonly perServing: Macros;
   readonly warnings: ReadonlyArray<string>;
   readonly servings: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
-  readonly flexibleIngredients?:
-    | ReadonlyArray<Pick<FlexibleIngredient, 'foodId' | 'name' | 'unit' | 'measure' | 'amountPerServing'> & { readonly members: ReadonlyArray<{ readonly memberId: string; readonly amount: number }> }>
-    | undefined;
+  readonly flexibleIngredients?: ReadonlyArray<PreviewFlexible> | undefined;
+}
+
+type PreviewFlexible = Pick<FlexibleIngredient, 'foodId' | 'name' | 'unit' | 'measure' | 'amountPerServing'> & { readonly members: ReadonlyArray<{ readonly memberId: string; readonly amount: number }> };
+export interface PreviewItem extends Pick<MenuItem, 'itemKind' | 'itemId' | 'name' | 'quantity' | 'serving' | 'members'> {
+  readonly flexibleIngredients?: ReadonlyArray<PreviewFlexible> | undefined;
 }
 
 export interface Suggestion {
@@ -173,9 +207,38 @@ export interface DayPreview {
   readonly dishes?: ReadonlyArray<Dish> | undefined;
   readonly completed?: ReadonlyArray<MealChoice> | undefined;
   readonly adjusted?: { readonly meal: MenuMeal; readonly dayTotals: ReadonlyArray<DayTotal> } | undefined;
-  /** Choices whose dish left the family's catalog: they are open again. */
-  readonly unavailable: ReadonlyArray<{ readonly date: string; readonly meal: Meal }>;
+  /** Choices whose dish left the family's catalog: they are open again. With `itemIds`, only those items left. */
+  readonly unavailable: ReadonlyArray<{ readonly date: string; readonly meal: Meal; readonly itemIds?: ReadonlyArray<string> | undefined }>;
 }
+
+/** The meal as items: one of a single dish, for a meal from the app's choice or from before the items. */
+export const itemsOf = (meal: Pick<MenuMeal, 'recipeId' | 'recipeName' | 'itemKind' | 'serving'> & { readonly items?: ReadonlyArray<Pick<MenuItem, 'itemKind' | 'itemId' | 'name' | 'quantity' | 'serving'>> | undefined }): PickedItem[] =>
+  (meal.items ?? [{ itemKind: meal.itemKind ?? 'recipe', itemId: meal.recipeId, name: meal.recipeName, quantity: meal.serving?.quantity ?? 1, serving: meal.serving }]).map(({ itemKind, itemId, name, quantity, serving }) => ({
+    itemKind,
+    itemId,
+    name,
+    quantity,
+    ...(serving ? { measureId: serving.measureId } : {}),
+  }));
+
+/** The same food in the same measure adds up; in another one, the service adds them up (RN-ALI-CARDAPIO-026 a). */
+export const withItems = (items: ReadonlyArray<PickedItem>, more: ReadonlyArray<PickedItem>): PickedItem[] =>
+  more.reduce<PickedItem[]>(
+    (all, item) => {
+      const at = all.findIndex((i) => i.itemId === item.itemId && i.measureId === item.measureId);
+      return at < 0 ? [...all, item] : all.map((i, n) => (n === at ? { ...i, quantity: Math.round((i.quantity + item.quantity) * 100) / 100 } : i));
+    },
+    [...items],
+  );
+
+/** A serving of a recipe alone is that recipe, as the app's own choice is; anything else is a meal with items. */
+export const contentOf = (items: ReadonlyArray<PickedItem>): { readonly recipeId: string } | { readonly items: ReadonlyArray<PickedItem> } => {
+  const [only, ...others] = items;
+  return only?.itemKind === 'recipe' && only.quantity === 1 && others.length === 0 ? { recipeId: only.itemId } : { items };
+};
+
+/** What goes to the service. */
+export const toSend = (items: ReadonlyArray<PickedItem>): PickedItem[] => items.map(({ name: _name, ...item }) => item);
 
 /** The target of a member; a macro without target is null. */
 export interface MacroTargets {

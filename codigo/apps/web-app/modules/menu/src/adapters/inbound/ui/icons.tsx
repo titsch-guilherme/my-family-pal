@@ -19,6 +19,7 @@ export const GripIcon = icon('M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 1
 export const RemoveIcon = icon('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5');
 export const PlusIcon = icon('M12 5v14M5 12h14');
 export const CheckIcon = icon('M5 12.5l4.5 4.5L19 7.5');
+export const CloseIcon = icon('M6 6l12 12M18 6L6 18');
 export const DownIcon = icon('M6 9l6 6 6-6');
 export const MoveUpIcon = icon('M12 19V5M6 11l6-6 6 6');
 export const MoveDownIcon = icon('M12 5v14M6 13l6 6 6-6');

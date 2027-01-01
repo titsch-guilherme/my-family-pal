@@ -3,7 +3,7 @@ status: ativo
 data: 2026-12-31
 resumo: "Rodada r38 do 02 aprovada: refeição do cardápio com vários alimentos, busca do Diário no cardápio, ALI-P-77 a 83 e ADR-0096"
 pedido: 98-prompt/2026-12-31-refeicao-com-varios-alimentos.md
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 ---
 # 2026-12-31: refeição do cardápio com vários alimentos (rodada r38 do 02)
 
@@ -14,5 +14,12 @@ atualizado: 2026-12-31
 - **Tempo medido de novo, como pede o ADR-0096 (item 4), com um teste à parte que não ficou no repositório:** 6 pessoas, 5 refeições e 10 itens em cada, com dados sintéticos: o cálculo do dia leva de 20 a 56 ms (meta da prévia: 300 ms). A semana com 4 itens por refeição, um deles com ingrediente flexível, leva até 293 ms (orçamento: 5 s).
 - **Achados da revisão do PR 1125, corrigidos com teste em `11d447f52`:** item sem `measureId` usa a medida padrão do alimento, também no cartão do assistente, e a medida da cópia só quando o alimento saiu do catálogo; quem fica com 0 de um item perde também o ingrediente mudado à mão; o alimento que só está dentro de um prato pode ir sozinho a outra refeição, na porção padrão.
 - **Regra escolhida (achado 4):** na troca de um item, quem tinha 0 dele fica com 0 do que entra, porque a `RN-ALI-CARDAPIO-009` mantém as calorias de cada um. O 0 não fica marcado como manual: "Voltar ao calculado" devolve a parte dele no prato.
-- **Falta:** web, que já está programado e vem no PR seguinte, com a `DIV-2700`; depois Android e iPhone. A virada do dia (`RN-ALI-CARDAPIO-028`) vai num PR à parte. As linhas de cada app nos registros da `DEC-2701` são revalidadas no PR dele.
+- **Web (PR 1133):** o cardápio passa a usar a busca do Diário (`modules/foods`, rota do cardápio com a refeição e o membro), e a busca de receitas do cardápio sai. "Ver todas" e a folha de receitas do passo a passo também saem. Os avisos de restrição e de refeição incompatível ficam num lugar só, na busca (`RN-ALI-CARDAPIO-027`).
+- **Da revisão do PR 1125, feito no web:** a página da refeição diz a restrição de cada item, e quem está com 0 de um item não vê a barra dos ingredientes dele nem manda quantidade de ingrediente.
+- **Pacote do 08:** a tela e o roteiro de Tarefas estavam sem classe desde a r08. Foram classificados aqui com a mesma referência dos PRs 1120, 1130 e 1131 (`DIV-1251`); quem entrar depois mantém uma linha de cada.
+- **Revisão do PR 1133 (2027-01-01):** (1) em "Ajustar refeição", mudar um item à mão e depois pôr ou tirar outro mostrava uma quantidade e salvava outra (`DIV-2701`). `PreviewMenuDay.adjust` passa a aceitar `servings`, `itemAmounts` e `ingredientAmounts`, opcionais, e os apps atuais, que não os mandam, não mudam. (2) "Copiar de" lê os avisos na prévia do serviço, e enquanto não lê não deixa copiar o prato com alimento fora da lista. (3) "Alterar" acha os ingredientes de um item do prato. (4) Quatro textos que não passaram pela r38 saíram do catálogo. Na semana com mais de 150 itens, a tela diz "Não foi possível salvar. Tente de novo."; um texto próprio fica para a próxima rodada do 02: "A semana tem no máximo 150 itens." e "O cardápio desta semana ficou grande demais. Tire alguns itens e tente de novo."
+- **Deploy:** o serviço e o web sobem no mesmo `cdk deploy`, um stack por vez, e o serviço saiu antes do web na execução conferida (53056615584: posições 20 e 29 de 30).
+- **Falta:** a jornada E2E do web em dev depois do merge (`DEC-673`), que também cobre a `RF-ALI-CARDAPIO-021`; os protótipos da `DIV-2700` na próxima rodada do 02; Android e iPhone. A virada do dia (`RN-ALI-CARDAPIO-028`) vai num PR à parte. As linhas de cada app nos registros da `DEC-2701` são revalidadas no PR dele.
 - **Conferido:** casos de teste do 02 sem incoerência; os dois protótipos sem bloqueio em 73 estados e quatro tamanhos.
+- **Conferido no web:** foods 399, menu 232, recipes 84, home 183, shell 225 e teclado 70, sem falha; 45 telas em quatro tamanhos acima de 95% do protótipo.
+- **Catálogo de ferramentas do assistente (r29 do 04):** aprovado pelo responsável em 2027-01-01 00:55 UTC, com as seis referências dos PRs 1103 e 1125.

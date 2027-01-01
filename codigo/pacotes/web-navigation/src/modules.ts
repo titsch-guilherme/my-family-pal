@@ -1,7 +1,7 @@
 // Domain modules of the web-app (canonical catalog: 03-arquitetura/01-sistema/09-modulos-e-camadas).
 // Single source of the ids in the web code: shell, remotes and the architecture check read from here.
 
-export const MODULE_IDS = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks'] as const;
+export const MODULE_IDS = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks', 'calendar'] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
 
@@ -23,6 +23,7 @@ export const MODULE_MOUNTS: Readonly<Record<ModuleId, readonly string[]>> = {
   goals: ['goals', 'measurements'],
   assistant: ['assistant'],
   tasks: ['tasks'],
+  calendar: ['calendar'],
   // Drawn over the Home by the shell, with no address of its own (ADR-0091 item 6).
   onboarding: [],
 };

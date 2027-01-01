@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-TAR-LEMBRETE-005-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-TAR-LEMBRETE-005

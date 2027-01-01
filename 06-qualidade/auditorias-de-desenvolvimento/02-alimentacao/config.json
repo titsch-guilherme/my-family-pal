@@ -1038,6 +1038,179 @@
           "h": 0.086
         }
       ]
+    },
+    {
+      "arquivo": "ios-cardapio-refeicao-medium-escuro-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "refeicao",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.9452,
+      "regioes": [],
+      "dono": "RF-ALI-CARDAPIO-021 no iPhone: o protótipo já tem a r38"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-compact-escuro-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8946,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0389,
+          "x": 0.287,
+          "y": 0.133,
+          "w": 0.636,
+          "h": 0.114
+        }
+      ],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-compact-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8635,
+      "regioes": [],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-expanded-escuro-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8593,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0408,
+          "x": 0.305,
+          "y": 0.146,
+          "w": 0.602,
+          "h": 0.104
+        }
+      ],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-expanded-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8362,
+      "regioes": [],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-large-escuro-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8649,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0248,
+          "x": 0.444,
+          "y": 0.124,
+          "w": 0.428,
+          "h": 0.089
+        }
+      ],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-large-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8534,
+      "regioes": [],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-medium-escuro-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8829,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0272,
+          "x": 0.332,
+          "y": 0.133,
+          "w": 0.617,
+          "h": 0.076
+        }
+      ],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "ios-cardapio-trocar-sem-lista-medium-nativo.png",
+      "decisao": "DEC-2602",
+      "tela": "Cardapio",
+      "estado": "trocarSemLista",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "d66813cb51b577d9",
+      "aderencia": 0.8566,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.021,
+          "x": 0.665,
+          "y": 0.247,
+          "w": 0.285,
+          "h": 0.086
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0203,
+          "x": 0.344,
+          "y": 0.162,
+          "w": 0.534,
+          "h": 0.048
+        }
+      ],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2602): o fundo mostra a família toda, que o app não leu"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-liquido-large.png",
+      "decisao": "DEC-2603",
+      "tela": "AdicionarAlimento",
+      "estado": "liquido",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "69e63b04b1722021",
+      "aderencia": 0.9476,
+      "regioes": [],
+      "dono": "próxima rodada de protótipo do módulo 02 (DIV-2603): pôr Tarefas e Calendário no menu lateral"
     }
   ],
   "telas_por_plataforma": [],

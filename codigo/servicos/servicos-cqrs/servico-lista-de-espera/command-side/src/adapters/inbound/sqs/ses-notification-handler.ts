@@ -50,6 +50,7 @@ export const createSesNotificationHandler =
       } catch (error) {
         log.error({ outcome: 'error', error_code: error instanceof Error ? error.name : 'unknown' }, 'ses notification failed');
         worker.metrics.count('ProjectionFailed', { projection: 'ses-notification' });
+        worker.totals.count('EventFailed');
         failures.push({ itemIdentifier: record.messageId });
       }
     }

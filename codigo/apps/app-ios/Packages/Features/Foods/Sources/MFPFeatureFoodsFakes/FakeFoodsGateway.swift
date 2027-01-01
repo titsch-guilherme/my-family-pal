@@ -537,7 +537,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     }
 
     public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?,
-                            ingredientAmounts: [IngredientAmount]) async throws {
+                            ingredientAmounts: [IngredientAmount], quick: QuickChanges?) async throws {
         let fe = try findEntry(entryId)
         try access(fe.memberId)
         let e = fe.entry
@@ -563,6 +563,12 @@ public actor FakeFoodsGateway: FoodsGateway {
             next = try FakeDishes.rescaled(next, from: e)
         }
         next = try FakeDishes.change(next, ingredientAmounts)
+        if let quick, !quick.isEmpty {
+            guard e.kind == .quick else { throw refused("not-quick-calories") }
+            let v = e.values
+            next.values = Macros(quick.kcal ?? v.kcal, quick.proteinG ?? v.proteinG, quick.carbsG ?? v.carbsG, quick.fatG ?? v.fatG)
+            if let name = quick.name { next.name = name.isEmpty ? "Calorias rápidas" : name }
+        }
         if let i = state.entries.firstIndex(where: { $0.entry.entryId == entryId }) { state.entries[i].entry = next }
     }
 

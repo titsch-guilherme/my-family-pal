@@ -90,7 +90,7 @@ export const createIntake = ({ accounts, reminders, schedules, clock }: IntakeDe
       case 'family.MemberRemoved':
         return member({ userId: null, active: false });
       case 'family.FamilyDeleted':
-        for (const { memberId } of await reminders.members(familyId)) await reminders.saveMember(familyId, { memberId, userId: null, active: false }, order);
+        await reminders.deleteMembers(familyId);
         return 'member';
       // Checked again when a reminder goes out (ADR-0089, item 5; RN-BKO-ACAO-003). Blocking also ends the sessions, and
       // no other event says so: once unblocked, a device gets reminders again only after somebody signs in on it.

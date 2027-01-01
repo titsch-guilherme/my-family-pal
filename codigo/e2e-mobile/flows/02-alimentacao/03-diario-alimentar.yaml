@@ -24,6 +24,7 @@ onFlowComplete:
 #   RF-ALI-DIARIO-013 · C03
 #   RF-ALI-DIARIO-014 · C04
 #   RF-ALI-DIARIO-015 · C01
+#   RF-ALI-DIARIO-020 · C01, C02, C03, C04 e C06 (iPhone)
 
 # Pré-voo: conta de teste vazia, sem meta; entra, aceita os termos, cria a família e abre o Diário.
 - runScript:
@@ -568,3 +569,99 @@ onFlowComplete:
     env:
       LINHA: "Café da manhã"
       VALOR: "139"
+
+# Cada valor das calorias rápidas muda sozinho (DIARIO-020). Só no iPhone até a tela chegar ao Android.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Acima do limite não salva; 300 kcal salvam, e a proteína continua 8 (C06 e C01).
+      - runFlow:
+          file: ../../subflows/abrir-calorias-rapidas.yaml
+          env:
+            ITEM: "Café na padaria"
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Calorias, kcal"
+            VALOR: "5001"
+      - tapOn: "Salvar"
+      - extendedWaitUntil:
+          visible: "Informe de 1 a 5.000 kcal."
+          timeout: 15000
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Calorias, kcal"
+            VALOR: "300"
+      - copyTextFrom: "Proteína, g"
+      - assertTrue: ${maestro.copiedText == "8"}
+      - tapOn: "Salvar"
+      - runFlow:
+          file: ../../subflows/conferir-calorias-rapidas.yaml
+          env:
+            ITEM: "Café na padaria"
+            VALOR: "300 kcal"
+      # Proteína de 8 para 12 e gordura preenchida: as calorias não mudam (C02 e C03).
+      - runFlow:
+          file: ../../subflows/abrir-calorias-rapidas.yaml
+          env:
+            ITEM: "Café na padaria"
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Proteína, g"
+            VALOR: "12"
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Gordura, g"
+            VALOR: "10"
+            NOVO: "sim"
+      - tapOn: "Salvar"
+      - runFlow:
+          file: ../../subflows/conferir-calorias-rapidas.yaml
+          env:
+            ITEM: "Café na padaria"
+            VALOR: "300 kcal"
+      # Os dois ficaram gravados; apagar a gordura e trocar a descrição (C03 e C04).
+      - runFlow:
+          file: ../../subflows/abrir-calorias-rapidas.yaml
+          env:
+            ITEM: "Café na padaria"
+      - copyTextFrom: "Proteína, g"
+      - assertTrue: ${maestro.copiedText == "12"}
+      - copyTextFrom: "Gordura, g"
+      - assertTrue: ${maestro.copiedText == "10"}
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Gordura, g"
+            VALOR: ""
+      - runFlow:
+          file: ../../subflows/trocar-descricao.yaml
+          env:
+            VALOR: "Lanche na padaria"
+      - tapOn: "Salvar"
+      - runFlow:
+          file: ../../subflows/conferir-calorias-rapidas.yaml
+          env:
+            ITEM: "Lanche na padaria"
+            VALOR: "300 kcal"
+      # A gordura voltou a ficar sem valor; sem descrição, o nome volta a "Calorias rápidas" (C03 e C04).
+      - runFlow:
+          file: ../../subflows/abrir-calorias-rapidas.yaml
+          env:
+            ITEM: "Lanche na padaria"
+      - copyTextFrom: "Gordura, g"
+      - assertTrue: ${maestro.copiedText != "10"}
+      - runFlow:
+          file: ../../subflows/trocar-descricao.yaml
+          env:
+            VALOR: ""
+      - tapOn: "Salvar"
+      - runFlow:
+          file: ../../subflows/conferir-calorias-rapidas.yaml
+          env:
+            ITEM: "Calorias rápidas"
+            VALOR: "300 kcal"

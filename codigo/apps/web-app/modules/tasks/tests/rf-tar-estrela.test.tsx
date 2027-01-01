@@ -496,6 +496,16 @@ describe('RF-TAR-ESTRELA-005 Resgatar uma recompensa', () => {
     expect(state.stars.accounts.get('lia')?.total).toBe(12);
   });
 
+  it('[RF-TAR-ESTRELA-005] C05 the reward stopped being for the member meanwhile: says so and spends nothing', async () => {
+    const state = createFakeTasksState();
+    await renderTasks('/tasks/rewards?member=lia', { state });
+    await use('Sorvete no parque', 'Resgatar');
+    state.stars.rewards.set('r-sorvete', { ...state.stars.rewards.get('r-sorvete')!, memberIds: ['theo'], version: 2 });
+    await inDialog('Resgatar para Lia?', 'Resgatar');
+    await screen.findByText('Os membros desta recompensa mudaram. Confira antes de continuar.');
+    expect(state.stars.accounts.get('lia')?.total).toBe(12);
+  });
+
   it('one that is not for the member is there to be changed, not redeemed', async () => {
     await renderTasks('/tasks/rewards?member=marina');
     expect(await foot('Sorvete no parque')).toBeUndefined();
