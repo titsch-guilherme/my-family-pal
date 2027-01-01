@@ -33,6 +33,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar treino"
     direction: DOWN
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino.yaml
@@ -43,6 +49,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Adicionar treino"
     direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    file: ../../subflows/levar-ao-meio.yaml
+    env:
+      ELEMENTO: "Adicionar treino"
 - tapOn: "Adicionar treino"
 - runFlow:
     file: ../../subflows/plano-criar-treino.yaml

@@ -183,8 +183,6 @@ private struct AdvancesWithKeyboard: ViewModifier {
 /// navigation bar, which is how every sheet here is.
 private struct NextOverNumbers: ViewModifier {
     let on: Bool
-    /// The text of the button; nil for "Próximo".
-    var label: String? = nil
     let advance: () -> Void
     @Environment(\.mfpKeyboardNext) private var next
 
@@ -195,8 +193,7 @@ private struct NextOverNumbers: ViewModifier {
             // The field becomes the first responder right after SwiftUI gives it the focus.
             for _ in 0..<10 {
                 if let field = UIResponder.mfpFirst() as? UITextField {
-                    let title = label ?? next
-                    if (field.inputAccessoryView as? NextBar)?.title != title { field.inputAccessoryView = NextBar(title, advance: advance); field.reloadInputViews() }
+                    if (field.inputAccessoryView as? NextBar)?.title != next { field.inputAccessoryView = NextBar(next, advance: advance); field.reloadInputViews() }
                     return
                 }
                 try? await Task.sleep(for: .milliseconds(30))
@@ -306,10 +303,10 @@ extension View {
         scrollDismissesKeyboard(.immediately).modifier(KeepsFieldInView())
     }
 
-    /// The main action of a short form over the number pad, which has no return key (Field, "Envio pelo teclado"): it
-    /// stands on the keyboard while the field is focused (`on`).
-    public func mfpNumberPadAction(_ label: String, on: Bool, action: @escaping () -> Void) -> some View {
-        modifier(NextOverNumbers(on: on, label: label, advance: action))
+    /// "Próximo" over the number pad of a field outside the chain, whose screen knows which one comes next: it stands on the
+    /// keyboard while the field is focused (`on`).
+    public func mfpNumberPadNext(on: Bool, advance: @escaping () -> Void) -> some View {
+        modifier(NextOverNumbers(on: on, advance: advance))
     }
 
     /// The block (label, field and message) that has to be in view while its field is focused. `fromTop`: what is taller than

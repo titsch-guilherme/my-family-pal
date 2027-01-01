@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Seção Medidas (RF-SAU-PROGRESSO-002): o último valor de cada medida por grupo e a entrada da avaliação corporal.
 public struct MeasuresView: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: MeasuresModel
     let sectionNav: AnyView
     let onOpen: (MeasureKey) -> Void
@@ -25,7 +26,7 @@ public struct MeasuresView: View {
             HealthPage(title: T.navMeasurements, overline: data.map { $0.member.kind == .dependent ? T.healthOverlineMember($0.member.displayName) : T.navHealth } ?? T.navHealth,
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
                        snackbar: sizeClass == .regular ? snackbar : nil) {
-                if let d = data { content(d, wide: geo.size.width >= 840) } else { GoalsNotRead(model: model) }
+                if let d = data { content(d, wide: geo.size.width >= 840 && !largeText) } else { GoalsNotRead(model: model) }
             } dock: {
                 if data?.canManage ?? false { GoalsDock(T.progressRecordAnyMeasure) { onRecord() } }
             }
@@ -111,6 +112,7 @@ func lowerFirst(_ s: String) -> String { s.prefix(1).lowercased(with: GFmt.local
 /// Progresso de um objetivo ou de uma medida (RF-SAU-OBJETIVO-003, RF-SAU-PROGRESSO-001 a -006): andamento, gráfico ou
 /// tabela, registros, folhas de registrar e corrigir, exclusão.
 public struct ProgressDetailView: View {
+    @MfpLargeTextOnPhone private var largeText
     @Bindable var model: ProgressModel
     let sectionNav: AnyView
     let onBack: () -> Void
@@ -158,7 +160,7 @@ public struct ProgressDetailView: View {
                        },
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
                        largeTitle: data?.member.kind != .dependent, snackbar: snackbar) {
-                if let d = data { content(d, wide: geo.size.width >= 840) } else { GoalsNotRead(model: model) }
+                if let d = data { content(d, wide: geo.size.width >= 840 && !largeText) } else { GoalsNotRead(model: model) }
             } dock: {
                 // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
                 if data?.canManage ?? false, model.deleting == nil, model.form == nil, model.actionsFor == nil, model.reachedPrompt == nil {
