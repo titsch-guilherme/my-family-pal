@@ -549,6 +549,20 @@
           "hash": "4dbd75d96fd0f83c",
           "hash_anterior": "c4c59921eb3d1e2e",
           "feedback": "correção mecânica (DEC-054: o texto é o da RN-ALI-DIARIO-023, aprovada na r39 do 02); DIV-2721"
+        },
+        {
+          "rodada": "2026-12-28-r26",
+          "data": "2027-01-01",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1910"
+          ],
+          "hash": "c015b52e5503495b",
+          "hash_anterior": "4dbd75d96fd0f83c",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1910"
         }
       ],
       "decisao": "aprovado",
@@ -556,7 +570,7 @@
       "data": "2026-12-28",
       "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "4dbd75d96fd0f83c"
+      "hash": "c015b52e5503495b"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
