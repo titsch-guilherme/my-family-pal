@@ -13,6 +13,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -112,6 +113,9 @@ private fun AddFoodContentOf(viewModel: AddFoodViewModel) {
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     LaunchedEffect(Unit) { viewModel.shown() }
+    // Turning the device draws it again, and is not leaving.
+    val activity = LocalContext.current.activity()
+    DisposableEffect(Unit) { onDispose { if (activity?.isChangingConfigurations != true) viewModel.leftScreen() } }
     ShowNotice(viewModel::takeNotice, snackbar)
     AddFoodScreen(state, busy, error, detailFood, snackbar, viewModel)
 }
@@ -144,6 +148,7 @@ internal fun AddFoodScreen(
             seenLogs = logs
             detail = null
             quickOpen = false
+            discardOpen = false
             // Back to the top, where the day's summary already counts what was just logged (as the web).
             scroll.scrollTo(0)
         }
@@ -153,7 +158,8 @@ internal fun AddFoodScreen(
     // The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
     val scanBack = { if (scan is Scan.Camera) vm.closeScanner() else vm.openScanner() }
     val back = { if (scan != null) scanBack() else if (chosenCount > 0) {
-            vm.giveUp()
+            // For the menu, the question is about the items: it is taken back.
+            if (s?.menu != null) vm.giveUp()
             discardOpen = true
         } else navigator.back() }
     BackHandler(enabled = chosenCount > 0 || scan != null) { back() }
@@ -250,10 +256,10 @@ internal fun AddFoodScreen(
                 vm.openDetail(it)
                 detail = it
             }, onQuick = {
-                vm.giveUp()
+                vm.leave()
                 quickOpen = true
             }, onCreate = {
-                vm.giveUp()
+                if (menu != null) vm.giveUp()
                 createOpen = true
             })
         }
@@ -274,7 +280,8 @@ internal fun AddFoodScreen(
             }
         }
     }
-    askingList?.let { (items, warning) -> RestrictionDialog(warning, s.memberName, onConfirm = { vm.log(items) }, onDismiss = vm::cancelChosen) }
+    // The question waits for a sheet or a dialog already open.
+    askingList?.takeUnless { createOpen || discardOpen }?.let { (items, warning) -> RestrictionDialog(warning, s.memberName, onConfirm = { vm.log(items) }, onDismiss = vm::cancelChosen) }
     menuDialog()
     if (discardOpen) {
         MfpDialog(
@@ -287,6 +294,8 @@ internal fun AddFoodScreen(
             danger = false,
             onConfirm = {
                 discardOpen = false
+                // Discarding takes back a "Registrar" still reading.
+                vm.giveUp()
                 navigator.back()
             },
             onDismiss = { discardOpen = false },
@@ -814,4 +823,11 @@ private fun CameraReader(vm: BarcodeScanner) {
             },
         )
     }
+}
+
+/** The activity the screen is in, also inside a context with another language or theme. */
+private tailrec fun android.content.Context.activity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.activity()
+    else -> null
 }

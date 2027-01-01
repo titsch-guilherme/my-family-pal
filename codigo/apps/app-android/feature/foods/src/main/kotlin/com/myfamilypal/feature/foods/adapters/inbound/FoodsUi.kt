@@ -325,7 +325,9 @@ internal fun ShowNotice(take: () -> FoodsNotice?, snackbar: SnackbarHostState) {
     LaunchedEffect(Unit) { take()?.let { snackbar.showSnackbar(noticeText(context, it)) } }
 }
 
-internal fun noticeText(context: android.content.Context, notice: FoodsNotice): String = when (notice) {
+internal fun noticeText(context: android.content.Context, notice: FoodsNotice): String = noticeText(context.resources, notice)
+
+internal fun noticeText(context: android.content.res.Resources, notice: FoodsNotice): String = when (notice) {
     is FoodsNotice.AddedToFamily -> context.getString(R.string.foods_added_to_family, notice.name)
     FoodsNotice.Saved, is FoodsNotice.CreatedWithCode -> context.getString(R.string.foods_saved)
     FoodsNotice.Deleted -> context.getString(R.string.foods_deleted)
@@ -336,20 +338,25 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     FoodsNotice.EntryRestored -> context.getString(R.string.diary_entry_restored)
     is FoodsNotice.PlannedLogged -> context.getString(
         R.string.diary_planned_logged,
-        DiaryFormat.mealName(context.resources, notice.meal),
+        DiaryFormat.mealName(context, notice.meal),
         notice.name,
         notice.amount,
     )
     FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
     FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)
     FoodsNotice.RestrictionsSaved -> context.getString(R.string.restrictions_saved)
-    is FoodsNotice.Logged -> FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)).let { meal ->
+    is FoodsNotice.Logged -> FoodsFormat.lower(DiaryFormat.mealName(context, notice.meal)).let { meal ->
         if (notice.name != null) context.getString(R.string.add_food_logged_one, notice.name, meal) else context.getString(R.string.add_food_logged_count, notice.count.toString(), meal)
     }
-    is FoodsNotice.Copied -> FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)).let { meal ->
+    is FoodsNotice.Copied -> FoodsFormat.lower(DiaryFormat.mealName(context, notice.meal)).let { meal ->
         if (notice.count == 1) context.getString(R.string.diary_copied_count_one, meal) else context.getString(R.string.diary_copied_count, notice.count.toString(), meal)
     }
     FoodsNotice.Offline -> context.getString(R.string.data_offline_action)
+    is FoodsNotice.NotLogged -> when {
+        notice.restriction -> if (notice.name != null) context.getString(R.string.add_food_not_logged_restriction, notice.name) else context.getString(R.string.add_food_not_logged_restriction_count, notice.count.toString())
+        notice.name != null -> context.getString(R.string.add_food_not_logged, notice.name)
+        else -> context.getString(R.string.add_food_not_logged_count, notice.count.toString())
+    }
 }
 
 /** Text of a refused command (problem+json `code`); anything unknown is a generic failure, as the web's `error-text.ts`. */

@@ -7,6 +7,8 @@ import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.PickedFood
 import com.myfamilypal.core.navigation.PickedFoods
+import com.myfamilypal.core.navigation.AppNotice
+import com.myfamilypal.core.navigation.AppNotices
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsChanges
@@ -26,7 +28,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** DIV-2090: the cleanup the app builds reaches what each health adapter keeps in memory for the account. */
 class SessionCleanupWiringTest {
@@ -54,6 +58,7 @@ class SessionCleanupWiringTest {
     private val menu = MenuChanges()
     private val createdFood = CreatedFood()
     private val pickedFoods = PickedFoods()
+    private val notices = AppNotices()
 
     private fun cleanup() = AppModule.provideSessionDataCleanup(
         cache,
@@ -65,6 +70,7 @@ class SessionCleanupWiringTest {
         menu,
         createdFood,
         pickedFoods,
+        notices,
     )
 
     @Test
@@ -90,6 +96,8 @@ class SessionCleanupWiringTest {
         pickedFoods.give(PickedFoods.Picked("2026-12-28", "lunch", listOf(PickedFood(true, "food-1", null, 1.0, "Arroz"))))
         createdFood.giveCode("7891000100103")
 
+        notices.show(AppNotice({ "Iogurte registrado" }))
+
         // The same account coming back to the app keeps what it was writing.
         cleanup.onSession("u-a")
         assertEquals("Panqueca da Marina", recipes.draft("new")?.name)
@@ -104,5 +112,6 @@ class SessionCleanupWiringTest {
         IngredientFor.entries.forEach { assertNull(createdFood.foodId(it).value) }
         assertNull(pickedFoods.waiting.value)
         assertNull(createdFood.scannedCode.value)
+        assertNull(withTimeoutOrNull(1) { notices.notices.first() }, "the message of who left")
     }
 }

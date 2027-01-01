@@ -406,6 +406,10 @@
     <string name="add_food_quick_limit">Informe de 1 a 5.000 kcal.</string>
     <string name="add_food_macro_limit">Até 500 g.</string>
     <string name="add_food_macros_above">Pelos macros, seriam cerca de %1$s kcal. Vale o que você informou.</string>
+    <string name="add_food_not_logged_restriction">%1$s não foi registrado: confira a restrição antes.</string>
+    <string name="add_food_not_logged_restriction_count">Os %1$s itens não foram registrados: confira as restrições antes.</string>
+    <string name="add_food_not_logged">Não foi possível registrar %1$s. Tente de novo.</string>
+    <string name="add_food_not_logged_count">Não foi possível registrar os %1$s itens. Tente de novo.</string>
     <string name="add_food_quantity_invalid">Informe uma quantidade maior que 0.</string>
     <string name="add_food_quantity_too_large">Informe uma quantidade menor.</string>
 
