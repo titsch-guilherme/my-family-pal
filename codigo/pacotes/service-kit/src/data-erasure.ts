@@ -56,14 +56,18 @@ export interface StoredItem extends Key {
   readonly [attribute: string]: unknown;
 }
 
+/** Whether the data of an event name the member, alone or with others. Who did something (`…By`) does not count (PQ-215). */
+const names = (data: unknown, memberId: string): boolean =>
+  data === memberId || (typeof data === 'object' && data !== null && Object.entries(data).some(([key, value]) => !key.endsWith('By') && names(value, memberId)));
+
 /**
- * Whether the item is of the member alone: the id in its key starts with theirs (`<KIND>#<memberId>…`), or its content, or
- * the event it holds, is about them.
+ * Whether the item is of the member alone: the id in its key starts with theirs (`<KIND>#<memberId>…`), or its content is
+ * about them. An event of the outbox goes as soon as it names them: it was already published, and nobody reads it again.
  */
 export const isOfMember = (item: StoredItem, memberId: string): boolean => {
   const about = (content: unknown) => (content as { readonly memberId?: unknown } | null | undefined)?.memberId === memberId;
   const { data, detail } = item as { readonly data?: unknown; readonly detail?: { readonly data?: unknown } };
-  return item.SK.split('#')[1] === memberId || about(item) || about(data) || about(detail?.data);
+  return item.SK.split('#')[1] === memberId || about(item) || about(data) || names(detail?.data, memberId);
 };
 
 /** Each item of the family: of the member alone it goes, and a shared one is written again without them. */

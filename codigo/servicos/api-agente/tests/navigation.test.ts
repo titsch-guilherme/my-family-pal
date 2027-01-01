@@ -7,8 +7,8 @@ import { DESTINATIONS, SHORTCUTS, orderAfter, shortcutsAfter, shownOrder, shownS
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 describe('order of the navigation and shortcuts of the Home (UA-APP-NAV, UA-INI-ATALHO)', () => {
-  it('knows the destinations and the shortcuts that dev shows, by the same ids', () => {
-    const hidden = [...(/hiddenModules: \[([^\]]*)\]/.exec(read('../../../infra/envs/dev.ts'))?.[1] ?? '').matchAll(/'([^']+)'/g)].map(([, id]) => id);
+  it('knows the destinations and the shortcuts that prod shows, by the same ids (DIV-1266)', () => {
+    const hidden = [...(/hiddenModules: \[([^\]]*)\]/.exec(read('../../../infra/envs/prod.ts'))?.[1] ?? '').matchAll(/'([^']+)'/g)].map(([, id]) => id);
     const shown = OF_THE_APP.filter(({ mounts }) => !mounts.some((mount) => hidden.includes(mount)));
     expect(Object.keys(DESTINATIONS)).toEqual(shown.map(({ id }) => id));
     expect(SHORTCUTS).toEqual(shortcutOptions(shown).map(({ id }) => id));

@@ -41,6 +41,8 @@ Requisito: [RNF-PRIV-006](../../../02-requisitos-nao-funcionais/01-sistema/priva
 
 - **Provado em `dev`:** a exclusão da família inteira, em 2027-01-01, com uma família de teste ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-prova-da-limpeza-em-dev.md)).
 - **Provado em `dev`:** um dependente removido, em Alimentação e Saúde, no mesmo dia, com outra família de teste ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-tarefas-de-quem-sai.md)).
-- **Falta provar em `dev`:** a lista de compras (`DIV-2741`) e Tarefas de quem sai. Por isso o registro segue `em andamento`.
+- **Provado em `dev`:** a lista de compras (`DIV-2741`), no mesmo dia, com outra família de teste ([log](../../../09-memoria-multi-sessao/logs/2027-01-01-prova-da-limpeza-em-dev.md)).
+- **Prova de Tarefas incompleta:** quadro, agenda, recompensas e estrelas ficaram certos em `dev`, mas sobraram eventos do outbox com o id de quem saiu (`DIV-2742`). A correção está testada, e a prova se repete depois do deploy.
+- **Sem prova em `dev`:** as agendas conectadas, porque nenhuma família de teste conectou uma, e a saída de um adulto, que usa a mesma limpeza do dependente. Com o prazo dos backups, é por isso que o registro segue `em andamento`.
 - **Saúde e notificações** usam o mesmo código do `service-kit` e não têm teste próprio que cite este RNF.
 - **Fora desta prova:** o prazo de 90 dias dos backups, e os dados que ficaram de exclusões anteriores à limpeza.
