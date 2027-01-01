@@ -12,7 +12,8 @@ func flexibleKey(_ itemId: String, _ foodId: String) -> String { "\(itemId)|\(fo
 extension MenuItem {
     /// 5 g or 5 mL, or a quarter of any other measure (RN-ALI-CARDAPIO-026 c).
     var step: Double { ["gram", "milliliter"].contains(serving?.measureId) ? 5 : 0.25 }
-    private func measurable(_ quantity: Double) -> Double { max(step, (quantity / step).rounded() * step) }
+    /// Never more than the service takes of an item.
+    private func measurable(_ quantity: Double) -> Double { min(MenuRules.itemQuantityMax, max(step, (quantity / step).rounded() * step)) }
     /// What `servings` of the plate give of the item: one is what was picked, as it was picked.
     public func quantity(at servings: Double) -> Double { servings == 1 ? quantity : measurable(quantity * servings) }
 
@@ -78,8 +79,10 @@ public struct BarScale: Equatable, Sendable {
         self.init(min: 0, max: Self.triple(mark, step), step: step, mark: cents(mark))
     }
 
-    /// 0 to 3 times the picked quantity; the mark is what one serving of the plate has (RN-ALI-CARDAPIO-026 e).
-    public init(_ item: MenuItem) { self.init(min: 0, max: Self.triple(item.quantity, item.step), step: item.step, mark: item.quantity) }
+    /// 0 to 3 times the picked quantity, up to what the service takes; the mark is what one serving of the plate has (RN-ALI-CARDAPIO-026 e).
+    public init(_ item: MenuItem) {
+        self.init(min: 0, max: Swift.min(Self.triple(item.quantity, item.step), MenuRules.itemQuantityMax), step: item.step, mark: item.quantity)
+    }
 }
 
 /// A dish with its recipe: the one of the meal, or one of its items.
