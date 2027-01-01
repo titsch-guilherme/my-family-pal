@@ -7,7 +7,7 @@ export interface DirectoryClient {
   send(command: unknown): Promise<unknown>;
 }
 
-const SK = 'DIRECTORY';
+export const DIRECTORY_SK = 'DIRECTORY';
 export const DELETED_SK = 'DIRECTORY#DELETED';
 /** Longer than an event can wait in a queue and in its DLQ (14 days). DynamoDB TTL on `expiresAt`. */
 const MARK_TTL_S = 30 * 24 * 3600;
@@ -61,14 +61,14 @@ export const putFamilyDirectory = (
   PK: string,
   content: Readonly<Record<string, unknown>>,
   expectedVersion: number | undefined,
-): Promise<DirectoryWrite> => putFamilyItem(client, TableName, { PK, SK, entity: 'Directory', ...content }, 'directoryVersion', expectedVersion);
+): Promise<DirectoryWrite> => putFamilyItem(client, TableName, { PK, SK: DIRECTORY_SK, entity: 'Directory', ...content }, 'directoryVersion', expectedVersion);
 
 export const deleteFamilyDirectory = async (client: DirectoryClient, TableName: string, PK: string): Promise<void> => {
   const expiresAt = Math.floor(Date.now() / 1000) + MARK_TTL_S;
   await sendPastConflicts(
     client,
     new TransactWriteCommand({
-      TransactItems: [{ Put: { TableName, Item: { PK, SK: DELETED_SK, entity: 'DeletedDirectory', expiresAt } } }, { Delete: { TableName, Key: { PK, SK } } }],
+      TransactItems: [{ Put: { TableName, Item: { PK, SK: DELETED_SK, entity: 'DeletedDirectory', expiresAt } } }, { Delete: { TableName, Key: { PK, SK: DIRECTORY_SK } } }],
     }),
   );
 };

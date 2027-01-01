@@ -3,10 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { PEOPLE, makeHarness } from './helpers.ts';
 
 /** Table of a service with a record of each member, as the erasure reads and deletes it. */
-const tableOf = (familyId: string, members: ReadonlyArray<string>) => {
+const tableOf = (familyId: string, members: ReadonlyArray<string>, current: ReadonlyArray<string>) => {
+  const directory = { PK: `FAMILY#${familyId}`, SK: 'DIRECTORY', members: current.map((memberId) => ({ memberId, status: 'active' })) };
   const items = new Map<string, StoredItem>(members.map((id) => [`PROFILE#${id}`, { PK: `FAMILY#${familyId}`, SK: `PROFILE#${id}`, memberId: id }]));
   const send = async (command: unknown): Promise<unknown> => {
     const { input } = command as { input: any };
+    if (input.ExpressionAttributeValues?.[':sk'] === 'DIRECTORY') return { Items: [directory] };
     if ('KeyConditionExpression' in input) return { Items: input.ExpressionAttributeValues[':pk'] === `FAMILY#${familyId}` ? [...items.values()] : [] };
     for (const { DeleteRequest: { Key } } of Object.values(input.RequestItems).flat() as any[]) items.delete(Key.SK);
     return {};
@@ -35,7 +37,7 @@ describe('[RNF-PRIV-006] the events that erase the data of a member (DEC-2741)',
     const current = h.family(familyId)!.members.map((m) => m.memberId).sort();
     expect(current).toEqual([guilhermeId, third, liaAgain].sort());
 
-    const { items, client } = tableOf(familyId, everyone);
+    const { items, client } = tableOf(familyId, everyone, current);
     const erase = createFamilyErasure(client, { tables: ['t'], directoryTable: 't', withoutMember: (item, memberId) => (isOfMember(item, memberId) ? undefined : item) });
     const outcomes = [];
     for (const event of [...h.repo.outbox, ...h.repo.outbox.toReversed()]) outcomes.push(await erase(event));

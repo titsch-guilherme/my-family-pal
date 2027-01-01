@@ -143,7 +143,8 @@ Uma mensagem em `mfp-<env>-<serviço>-data-erasure-dlq` é uma família excluíd
 1. Ache a causa nos logs da função `data-erasure` do serviço. Eles só trazem `family_hash`.
 2. Corrija a causa. Um evento sem família, ou com uma no envelope e outra nos dados, falha sempre: não o devolva à fila.
 3. Em Tarefas, a limpeza espera o acesso ao Google ser devolvido. Se houver mensagem também em `mfp-<env>-tarefas-e-calendario-calendar-sync-dlq`, devolva primeiro a dela e espere a fila esvaziar.
-4. Devolva a mensagem da limpeza (`aws sqs start-message-move-task`, com o perfil do ambiente; em `prod`, com o ok do responsável). Apagar de novo o que já saiu não muda nada.
+4. Se o erro for `The member is still active in the family`, o serviço ainda tem a pessoa como ativa: nada foi apagado. Resolva primeiro a fila do projetor dele (`mfp-<env>-<serviço>-projector` e a DLQ) e confira que a pessoa saiu mesmo da família.
+5. Devolva a mensagem da limpeza (`aws sqs start-message-move-task`, com o perfil do ambiente; em `prod`, com o ok do responsável). Apagar de novo o que já saiu não muda nada.
 
 ## 4. Backups e recuperação
 

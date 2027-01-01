@@ -4,7 +4,7 @@ import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { BatchWriteCommand, DynamoDBDocumentClient, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { CloudEvent } from '@mfp/contracts';
 import { eventLambda, type Variables } from './event-lambda.ts';
-import { DELETED_SK, deleteFamilyDirectory } from './family-directory.ts';
+import { DELETED_SK, DIRECTORY_SK, deleteFamilyDirectory } from './family-directory.ts';
 
 export interface ErasureClient {
   send(command: unknown): Promise<unknown>;
@@ -84,6 +84,21 @@ const eraseMember = async (client: ErasureClient, TableName: string, PK: string,
   } while (start);
 };
 
+/**
+ * Whether the service still has the member as active. What is erased does not come back, and a projector that is late
+ * still lets their commands in, which would leave something behind for ever.
+ */
+const isActive = async (client: ErasureClient, TableName: string, PK: string, memberId: string): Promise<boolean> => {
+  const { Items: [item] = [] } = (await client.send(
+    new QueryCommand({ TableName, KeyConditionExpression: 'PK = :pk AND SK = :sk', ExpressionAttributeValues: { ':pk': PK, ':sk': DIRECTORY_SK }, ConsistentRead: true }),
+  )) as { Items?: StoredItem[] };
+  if (!item) return false;
+  // Each service keeps the directory its own way: in the item, or in an attribute of it.
+  const { members } = (item['directory'] ?? item) as { readonly members?: ReadonlyArray<{ readonly memberId: string; readonly status: string }> };
+  if (!Array.isArray(members)) throw new Error('DIRECTORY without members.');
+  return members.some((member) => member.memberId === memberId && member.status === 'active');
+};
+
 /** What is left of an item without a member: nothing, the same item, or another one in its place. */
 export type MemberErasure = (item: StoredItem, memberId: string) => StoredItem | undefined;
 
@@ -110,7 +125,9 @@ export const createFamilyErasure =
     if (withoutMember && MEMBER_GONE.test(type)) {
       const { memberId } = (data ?? {}) as { readonly memberId?: unknown };
       if (typeof memberId !== 'string' || memberId === '' || !familyid) throw new Error('Event of a member without memberId or family.');
-      for (const table of tables) await eraseMember(client, table, `FAMILY#${familyid}`, memberId, withoutMember);
+      const PK = `FAMILY#${familyid}`;
+      if (await isActive(client, directoryTable, PK, memberId)) throw new Error('The member is still active in the family: nothing was erased.');
+      for (const table of tables) await eraseMember(client, table, PK, memberId, withoutMember);
       return 'erased';
     }
     if (!FAMILY_DELETED.test(type)) return 'ignored';

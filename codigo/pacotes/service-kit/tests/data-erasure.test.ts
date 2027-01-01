@@ -94,7 +94,9 @@ describe('[RNF-PRIV-006] erasure of a member who is no longer in the family', ()
       const name = (command as object).constructor.name;
       if (name === 'QueryCommand') {
         expect(input.ExpressionAttributeValues[':pk']).toBe(PK);
-        const found = [...items.values()].filter(({ SK }) => SK > (input.ExclusiveStartKey?.SK ?? '')).sort((a, b) => (a.SK < b.SK ? -1 : 1));
+        const only = input.ExpressionAttributeValues[':sk'];
+        if (only) expect(input.ConsistentRead).toBe(true);
+        const found = [...items.values()].filter(({ SK }) => (only ? SK === only : SK > (input.ExclusiveStartKey?.SK ?? ''))).sort((a, b) => (a.SK < b.SK ? -1 : 1));
         const Items = found.slice(0, 2);
         return { Items, ...(found.length > 2 ? { LastEvaluatedKey: { PK, SK: Items.at(-1)!.SK } } : {}) };
       }
@@ -116,13 +118,36 @@ describe('[RNF-PRIV-006] erasure of a member who is no longer in the family', ()
   const options = { tables: ['t'], directoryTable: 't', withoutMember };
 
   it.each(['MemberLeft', 'MemberRemoved'])('%s: what is theirs goes, what is shared stays without them, and the rest is as it was', async (type) => {
-    const others = [item('DIRECTORY'), item('ENTRY#M10#1'), item('EVENT#2', { detail: { data: { memberId: 'M2' } } }), item('RECIPE#1', { data: { createdBy: 'M1' } }), item('WORKOUT#2', { memberId: 'M2' })];
+    const others = [item('DIRECTORY', { members: [{ memberId: 'M1', status: 'removed' }, { memberId: 'M2', status: 'active' }] }), item('ENTRY#M10#1'), item('EVENT#2', { detail: { data: { memberId: 'M2' } } }), item('RECIPE#1', { data: { createdBy: 'M1' } }), item('WORKOUT#2', { memberId: 'M2' })];
     const client = table(...others, item('ENTRY#M1#1'), item('ENTRYREF#1', { data: { memberId: 'M1' } }), item('EVENT#1', { detail: { data: { memberId: 'M1' } } }), item('PROFILE#M1'), item('SHARED#1', { version: 3, with: 'M1' }), item('WORKOUT#1', { memberId: 'M1' }));
     const erase = createFamilyErasure(client, options);
     for (let time = 0; time < 2; time += 1) {
       expect(await erase(event(type))).toBe('erased');
       expect([...client.items.values()]).toEqual([...others, item('SHARED#1', { version: 4 })]);
     }
+  });
+
+  it.each([['in the item', (members: object) => ({ members })], ['in an attribute', (members: object) => ({ directory: { members } })]])('a member the service still has as active, with the directory %s, loses nothing until it is up to date', async (_where, directory) => {
+    const seed = [item('DIRECTORY', directory([{ memberId: 'M1', status: 'active' }])), item('ENTRY#M1#1'), item('SHARED#1', { version: 3, with: 'M1' })];
+    const client = table(...seed);
+    const erase = createFamilyErasure(client, options);
+    await expect(erase(event('MemberLeft'))).rejects.toThrow('still active');
+    expect([...client.items.values()]).toEqual(seed);
+    for (const members of [[{ memberId: 'M1', status: 'removed' }], []]) {
+      client.items.set('ENTRY#M1#1', item('ENTRY#M1#1'));
+      client.items.set('DIRECTORY', item('DIRECTORY', directory(members)));
+      expect(await erase(event('MemberLeft'))).toBe('erased');
+      expect([...client.items.keys()]).toEqual(['DIRECTORY', 'SHARED#1']);
+    }
+  });
+
+  it('a family without a directory erases, and a directory that cannot be read erases nothing', async () => {
+    const client = table(item('ENTRY#M1#1'));
+    expect(await createFamilyErasure(client, options)(event('MemberRemoved'))).toBe('erased');
+    expect(client.items.size).toBe(0);
+    const unknown = table(item('DIRECTORY'), item('ENTRY#M1#1'));
+    await expect(createFamilyErasure(unknown, options)(event('MemberRemoved'))).rejects.toThrow('without members');
+    expect(unknown.items.size).toBe(2);
   });
 
   it('a shared item that changed in between is not overwritten: the event is tried again', async () => {
