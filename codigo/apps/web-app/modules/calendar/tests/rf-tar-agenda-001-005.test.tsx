@@ -72,6 +72,16 @@ describe('RF-TAR-AGENDA-001 Conectar uma conta do Google', () => {
     await waitFor(() => expect(calls.startConnection).toHaveBeenCalled());
   });
 
+  it('[RF-TAR-AGENDA-001] where Google is still off, says that it is unavailable and not that the connection failed (DEC-1269)', async () => {
+    const leaveTo = vi.fn();
+    await renderAgendas('none', '/calendar/connected/google', { gateway: { startConnection: refuse('notOffered') }, leaveTo });
+    await screen.findByText('Ver suas agendas e eventos');
+    press('Continuar no Google');
+    await screen.findByText('Google indisponível no momento');
+    expect(screen.queryByText(/Verifique a conexão/)).toBeNull();
+    expect(leaveTo).not.toHaveBeenCalled();
+  });
+
   it('[RF-TAR-AGENDA-001] back from Google with the button of the browser, it can be opened again', async () => {
     await renderAgendas('none', '/calendar/connected/google');
     await screen.findByText('Ver suas agendas e eventos');

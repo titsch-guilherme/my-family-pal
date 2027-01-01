@@ -122,10 +122,11 @@ describe('HTTP gateway of the calendar', () => {
   });
 
   it('says why a link or an account was refused', async () => {
-    const { http } = client({ SubscribeCalendarLink: refused(422, 'link-not-a-calendar'), FinishCalendarConnection: refused(422, 'permission-missing'), UpdateExternalCalendar: refused(503, 'google-unavailable') });
+    const { http } = client({ StartCalendarConnection: refused(422, 'google-not-offered'), SubscribeCalendarLink: refused(422, 'link-not-a-calendar'), FinishCalendarConnection: refused(422, 'permission-missing'), UpdateExternalCalendar: refused(503, 'google-unavailable') });
     const gateway = createHttpCalendarGateway(http);
     const choices = { name: 'Escola', ownerMemberId: null, detail: 'full' } as const;
     await expect(gateway.subscribeLink({ familyId: 'f1', url: 'https://a.example', ...choices })).rejects.toMatchObject({ name: 'AgendaRefusedError', reason: 'notACalendar' });
+    await expect(gateway.startConnection({ familyId: 'f1' })).rejects.toMatchObject({ reason: 'notOffered' });
     await expect(gateway.finishConnection({ familyId: 'f1', state: 's', code: 'c' })).rejects.toMatchObject({ reason: 'permissionMissing' });
     await expect(gateway.updateAgenda({ familyId: 'f1', calendarId: 'k', enabled: true, ...choices })).rejects.toBeInstanceOf(HttpError);
   });
