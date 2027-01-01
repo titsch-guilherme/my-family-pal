@@ -908,6 +908,8 @@ public final class InviteModel: FamilyActionModel {
     private var autoAccept = false
     /// New terms still to accept at the last reading: the app does not open without a connection before them (RF-IDF-AUTH-011 C03).
     private var termsPending = false
+    /// The terms in force at the last reading, which whoever has no account yet accepts with the invite (DIV-2765).
+    private var termsInForce = currentTermsVersion
 
     init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, cache: (any CacheStore)? = nil) {
         self.token = token
@@ -920,8 +922,10 @@ public final class InviteModel: FamilyActionModel {
         guard let preview = try? await useCases.invitePreview(token) else { state = .networkError; return }
         guard case let .valid(type, familyName, _, _) = preview else { state = .unavailable; return }
         guard await session.currentSession() != nil else { state = .signedOut(preview); return }
-        let context: MyContext?
-        do { context = try await useCases.gateway.getMyContext() } catch { state = .networkError; return }
+        let reading: ContextReading
+        do { reading = try await useCases.gateway.readContext() } catch { state = .networkError; return }
+        let context = reading.context
+        termsInForce = reading.termsInForce
         termsPending = context?.termsPending ?? false
         guard let current = context?.family else {
             state = .ready(preview, registered: context != nil)
@@ -952,7 +956,7 @@ public final class InviteModel: FamilyActionModel {
     public func accept() async {
         var registered = true
         if case let .ready(_, r) = state { registered = r }
-        if await act({ try await useCases.acceptInvite(token: token, registerFirst: !registered) }, handle: handle) != nil { await entered() }
+        if await act({ try await useCases.acceptInvite(token: token, accepting: registered ? nil : termsInForce) }, handle: handle) != nil { await entered() }
     }
 
     public func switchAndAccept() async {
@@ -974,6 +978,10 @@ public final class InviteModel: FamilyActionModel {
         case "already-in-family":
             mustSwitch = true
             Task { await refresh() }
+        case FamilyError.termsOutdated:
+            // Another version came into force with the invite open: it is read again, and the person accepts once more.
+            Task { await refresh() }
+            return false
         default: return false
         }
         return true

@@ -706,6 +706,23 @@ struct World {
         #expect(await w.gateway.familyId(ofUser: "u-nova") == "f-1")
     }
 
+    @Test("[RF-IDF-AUTH-011] C01 (DIV-2765) pessoa nova aceita, com o convite, a versão dos termos em vigor no serviço")
+    func newPersonAcceptsTheServedTerms() async {
+        let w = World("u-nova")
+        await w.gateway.setTermsInForce("terms-0.4+privacy-0.2")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        // Another version with the invite open: refused, read again and accepted on the second touch.
+        await w.gateway.setTermsInForce("terms-0.5+privacy-0.2")
+        await model.accept()
+        #expect(!model.accepted && model.actionError != nil)
+        #expect(await w.gateway.registeredTerms == nil)
+        await model.refresh()
+        await model.accept()
+        #expect(model.accepted)
+        #expect(await w.gateway.registeredTerms == "terms-0.5+privacy-0.2")
+    }
+
     @Test("[RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela")
     func unavailable() async {
         let w = World("u-pedro")
