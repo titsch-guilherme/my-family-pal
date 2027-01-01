@@ -478,7 +478,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       } else if (wasOwed && answer.stop === 'end') {
         const isOld = answer.blocks.some((block) => block.type === 'text' && block.text.includes(NOTHING_NEW));
         log.record('turn.unbacked', { outcome: isOld ? 'told_before' : 'not_done' });
-        if (isOld) return { state: 'complete' };
+        // Nothing was asked for, so nothing is missing: it told of what was made before (DIV-2830).
+        const isTold = input.closed.length > 0 && input.closed.every(({ offPhone }) => !offPhone);
+        if (isOld || isTold) return { state: 'complete' };
         // What the person reads last is that nothing was changed.
         throw failed(NOTICES.failed);
       } else if (answer.stop === 'end' && !text.isEmpty) {

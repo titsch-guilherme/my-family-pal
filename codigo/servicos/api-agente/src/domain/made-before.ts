@@ -69,6 +69,8 @@ const AGAIN = words('outr[oa]s?|mais (um|uma|\\d+|dois|duas|tres)|de novo|[dn][e
 const ASKS = words(
   '(registr|anot|grav|salv|lanc|adicion|acrescent|cadastr|cri|atualiz|alter|mud|troc|ajust|marc|desmarc|apag|remov|tir|cancel|arquiv|descart|finaliz|encerr|inici|comec|copi|duplic|repet|aprov|bot|faz|mont|coloc)(a|e|ar|er)|(marqu|desmarqu|coloqu|troqu|apagu|dupliqu)e|(inclu|exclu|conclu)(a|i|ir)|repita|faca|ponha|poe|por|comece|quero|(?<!\\b(the|my|a|this|that|your|last|next|first) )(log|record|save|add|create|update|change|set|swap|mark|unmark|delete|remove|cancel|archive|discard|finish|end|start|copy|approve|repeat|redo|put)',
 );
+/** "O que esse plano inclui?" wants to know: the verb is not a request. */
+const WANTS_TO_KNOW = /^(e |and )?(o que (?!acha)|qual|quais|quant[oa]s?|quando|onde|quem|por que|what (?!about)|whats|which|how (many|much|long)|when|where|who|why)\b/;
 /** Tells what the person did. */
 const DID = words('fiz|fizemos|comi|comemos|bebi|tomei|almocei|jantei|lanchei|pesei|treinei|corri|medi|comprei|terminei|acabei|conclui|feit[oa]|pront[oa]|did|ate|drank|had|done|weighed|finished');
 /** A value to keep. */
@@ -90,7 +92,7 @@ export const asksForMore = (text: string, asked: boolean): boolean =>
     const isQuestion = clause.includes('?');
     const whole = plain(clause).trim();
     const said = whole.replace(PLEASANTRIES, ' ').trim();
-    if (CHECKS.test(said)) return false;
+    if (CHECKS.test(said) || (isQuestion && WANTS_TO_KNOW.test(said))) return false;
     if (LOOKS.test(said) && !DID.test(said) && !ASKS.test(said.replace(LOOKS, ''))) return false;
     if (DENIES.test(said)) return false;
     return AGAIN.test(said) || ASKS.test(said) || (!isQuestion && (DID.test(said) || VALUES.test(said) || (asked && AGREES.test(whole))));

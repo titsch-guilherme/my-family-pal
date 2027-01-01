@@ -32,6 +32,14 @@ describe('asksForMore (DIV-2814)', () => {
     expect(asksForMore(text, false)).toBe(true);
   });
 
+  it.each(['o que esse plano inclui?', 'qual treino começa na segunda?', 'quantas séries faltam pra finalizar?', 'quando o plano começa?', 'what does this plan include?', 'which workouts did you add?'])('"%s" wants to know (DIV-2830)', (text) => {
+    expect(asksForMore(text, false)).toBe(false);
+  });
+
+  it.each(['pode registrar outra?', 'que tal registrar outra?', 'o que acha de registrar outra?', 'what about another set?', 'qual é o treino? registra outra'])('"%s" asks for it (DIV-2830)', (text) => {
+    expect(asksForMore(text, false)).toBe(true);
+  });
+
   it.each(['ok', 'uhum', 'ta bom', 'isso mesmo', 'sim por favor', 'vamos', 'sure'])('"%s" answers a question too', (text) => {
     expect(asksForMore(text, true)).toBe(true);
   });
