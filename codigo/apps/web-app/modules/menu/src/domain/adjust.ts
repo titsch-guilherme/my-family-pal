@@ -125,17 +125,23 @@ function inFormOf(from: MenuMeal, to: MenuMeal, portion: Portion): Portion | nul
 
 /**
  * The portion of a member in the meal the service answered with, when it was asked with `before` on screen and it is `now`
- * what is there: only what changed while it worked goes on top of `given`, their portion in the answer (DEC-2770).
+ * what is there: only what the person changed while it worked goes on top of `given`, their portion in the answer
+ * (DEC-2770). `touched` has the keys of the items and ingredients they changed: the rest may differ only because it followed
+ * a bar, rounded at each step of the drag, and then it follows again from the answer.
  */
-export function rebased(from: MenuMeal, to: MenuMeal, before: Portion, now: Portion, given: Portion): Portion {
+export function rebased(from: MenuMeal, to: MenuMeal, before: Portion, now: Portion, given: Portion, touched: ReadonlySet<string>): Portion {
   const then = inFormOf(from, to, before);
   const wanted = inFormOf(from, to, now);
   if (!then || !wanted) return given;
-  const moved = wanted.servings !== then.servings;
-  const followed = moved ? withServings(then, wanted.servings, from.items) : then;
-  const start = moved ? withServings(given, wanted.servings, to.items) : given;
-  const changed = Object.entries(wanted.amounts).filter(([key, amount]) => key in start.amounts && amount !== followed.amounts[key]);
-  return { ...start, amounts: { ...start.amounts, ...Object.fromEntries(changed) } };
+  const toPlate = !from.items && !!to.items;
+  const own = flexibleKey(to.recipeId, '');
+  // The serving of a dish alone is the quantity of its item in the plate.
+  const keys = new Set([...touched].map((key) => (toPlate ? flexibleKey(from.recipeId, key) : from.items && !to.items && key.startsWith(own) ? key.slice(own.length) : key)));
+  if (toPlate && now.servings !== before.servings) keys.add(from.recipeId);
+  let out = wanted.servings === then.servings ? given : withServings(given, wanted.servings, to.items);
+  for (const item of to.items ?? []) if (keys.has(item.itemId)) out = withQuantity(out, item, wanted.amounts[item.itemId]!);
+  for (const key of keys) if (key in out.amounts && key in wanted.amounts) out = withAmount(out, key, wanted.amounts[key]!);
+  return out;
 }
 
 export const samePortion = (a: Portion, b: Portion): boolean => a.servings === b.servings && Object.keys(a.amounts).every((key) => a.amounts[key] === b.amounts[key]);

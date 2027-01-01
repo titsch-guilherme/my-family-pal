@@ -12,7 +12,7 @@ atualizado: 2027-01-01
 
 ## O que foi feito
 
-- **`DIV-2677`:** só o que mudou depois do pedido vai por cima da resposta do serviço (`rebased`, em `modules/menu`, `domain/adjust.ts`), a mesma regra do Android (`DEC-2770`). As barras não travam. Trocar o único prato recomeça.
+- **`DIV-2677`:** só o que mudou depois do pedido vai por cima da resposta do serviço (`rebased`, em `modules/menu`, `domain/adjust.ts`), a mesma regra do Android (`DEC-2770`). As barras não travam. Trocar o único prato recomeça. O que a pessoa mexeu é marcado na hora, e não deduzido pela diferença: a barra arredonda a cada passo, e a sobra parecia mudança dela (achado da revisão do PR 1171).
 - **`DIV-2678`:** o campo, a barra e a conta da porção do prato param em 9.999 por item. O ingrediente flexível segue até 10.000.
 - **`DIV-2679`:** quem entrou na família depois do cardápio só conta em "Preparar no total" quando a quantidade dele muda. O padrão é a quantidade da receita vezes a do item escolhida no prato.
 - A captura `adicionar-alimento-cardapio-busca` do web passa a citar o `RF-ALI-CARDAPIO-016`.

@@ -107,7 +107,8 @@ interface AmountBarsProps {
   readonly servingNote?: string | undefined;
   /** The service is calculating other items. */
   readonly busy: boolean;
-  readonly onChange: (portion: Portion) => void;
+  /** `key`: the item or the ingredient the person changed; without it, the bar of the serving, which the others follow. */
+  readonly onChange: (portion: Portion, key?: string) => void;
   readonly onSwap: (itemId: string) => void;
   readonly onRemove: (itemId: string) => void;
 }
@@ -148,7 +149,7 @@ function IngredientBar(props: AmountBarsProps & { readonly dish: Pick<MenuItem, 
       effect={amount === 0 ? t.menu.notIncluded : kcal === undefined ? null : kcalLabel(kcal)}
       note={t.menu.toPrepare(amountText(total, i), people)}
       noteClassName="mfp-nutri-note"
-      onChange={(v) => props.onChange(withAmount(portion, amountKey, v))}
+      onChange={(v) => props.onChange(withAmount(portion, amountKey, v), amountKey)}
     />
   );
 }
@@ -176,7 +177,7 @@ function ItemBar(props: AmountBarsProps & { readonly item: MenuItem; readonly al
         effect={quantity === 0 ? t.menu.notIncluded : kcalLabel(itemValues(item, portion).kcal)}
         note={t.menu.toPrepareTotal(amountText(total, of))}
         noteClassName="mfp-nutri-note"
-        onChange={(v) => props.onChange(withQuantity(portion, item, v))}
+        onChange={(v) => props.onChange(withQuantity(portion, item, v), item.itemId)}
       />
       {props.alone ? null : (
         <div className="mfp-menu-plan__actions">
