@@ -15,12 +15,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.window.Popup
 import com.myfamilypal.core.testing.SimulatedKeyboard
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -38,6 +42,8 @@ import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionS
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryScreen
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel
+import com.myfamilypal.feature.workouts.capturas.KeyboardPlace
+import com.myfamilypal.feature.workouts.capturas.LYING_KEYBOARD
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LoggedSet
@@ -79,9 +85,6 @@ enum class SessionSize(val qualifiers: String) {
 }
 
 private const val LYING = "w800dp-h360dp-land"
-
-/** 200 dp at 2x, the keyboard of `trocarBuscaDeitada`. */
-private const val LYING_KEYBOARD = 400
 
 class SessionScreen(val content: @Composable () -> Unit, val act: () -> Unit = {})
 
@@ -142,12 +145,15 @@ class SessionScreenshotTest(private val v: SessionVariant) {
         // The prototype's pullover record (14 × 14) is over the sessions before 8 December only.
         world.store.history[GUILHERME to PULLOVER]?.removeAll { it.date.dayOfMonth == 7 }
         val screen = v.case.build(world)
+        var keyboard by mutableStateOf(false)
         compose.setContent {
             CompositionLocalProvider(LocalMfpNavigator provides NoNavigation) {
                 MfpTheme(darkTheme = v.dark) {
                     MfpNavigationSuite(destinations = destinations, selected = "saude", onSelect = {}, showTabBar = false) {
                         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { screen.content() }
                     }
+                    // In a window of its own, over the sheet.
+                    if (keyboard) Popup { KeyboardPlace() }
                 }
             }
         }
@@ -156,7 +162,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
         compose.runOnIdle { screen.act() }
         settle()
         // Only after a gesture: more time would take a snackbar away (`resumo-treino-salvo`).
-        v.case.gesture?.let { it(compose); settle() }
+        v.case.gesture?.let { it(compose); keyboard = v.case.lying && v.case.id.endsWith("busca-deitada"); settle() }
         captureScreenRoboImage("build/outputs/roborazzi/${v.file}.png")
     }
 
@@ -473,7 +479,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() },
                 gesture = {
                     onNodeWithContentDescription("Buscar exercício").performClick()
-                    SimulatedKeyboard.show(LYING_KEYBOARD)
+                    SimulatedKeyboard.show(LYING_KEYBOARD.value.toInt() * 2)
                 },
                 lying = true, scenario = "C13 Buscar com o celular deitado",
             ),
