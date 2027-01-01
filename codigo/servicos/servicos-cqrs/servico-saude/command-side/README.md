@@ -42,7 +42,7 @@ src/
 
 Reação `data-export` (`src/main/data-export-lambda.ts`): consome `EVT-UserDataExportRequested` e grava no bucket das exportações a parte deste serviço nos dados da pessoa (`RF-BKO-ACAO-007`, `DEC-1490`), com fila, retentativa e DLQ. Só lê as tabelas do serviço, e só existe em ambiente com backoffice.
 
-Reação `data-erasure` (`src/main/data-erasure-lambda.ts`): consome `EVT-FamilyDeleted`, 15 minutos depois, e apaga tudo o que era da família nas duas tabelas (`RNF-PRIV-006`, `DEC-2740`), com fila, retentativa e DLQ.
+Reação `data-erasure` (`src/main/data-erasure-lambda.ts`): consome `EVT-FamilyDeleted`, 15 minutos depois, e apaga tudo o que era da família nas duas tabelas (`RNF-PRIV-006`, `DEC-2740`), com fila, retentativa e DLQ. Com `EVT-MemberLeft` e `EVT-MemberRemoved`, que também saem quando a conta é excluída, apaga só o que é da pessoa; os exercícios criados por ela são da família e ficam (`RN-IDF-FAMILIA-008`, `RN-IDF-AUTH-010`, `DEC-2741`).
 
 ## Testes (`pnpm test`)
 

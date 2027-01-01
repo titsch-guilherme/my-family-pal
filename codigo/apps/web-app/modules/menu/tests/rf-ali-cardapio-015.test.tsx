@@ -119,7 +119,7 @@ describe('RF-ALI-CARDAPIO-015 Ajustar com barra e ver o impacto no dia', () => {
     const h = await renderMenu(lunch, { persona: 'flexible' });
     await rice();
     await click('Salvar');
-    await waitFor(() => expect(h.location()).toBe(`/menu?week=${WEEK}&day=${SATURDAY}`));
+    await waitFor(() => expect(h.location()).toBe('/menu'));
     expect(h.calls.updateMeal).not.toHaveBeenCalled();
   });
 

@@ -24,3 +24,9 @@ object NoOpNavigator : MfpNavigator {
 
 /** Provided by `:app`. In previews/UI tests the default is a navigator that does nothing. */
 val LocalMfpNavigator = staticCompositionLocalOf<MfpNavigator> { NoOpNavigator }
+
+/**
+ * Says a short text over whatever screen is open: for the one that closes, whose own Snackbar goes away with it
+ * (DIV-2655), which must close right after: the screen reader goes to the title of the next one (DIV-2734). Provided by `:app`.
+ */
+val LocalMfpNotice = staticCompositionLocalOf<(String) -> Unit> { {} }

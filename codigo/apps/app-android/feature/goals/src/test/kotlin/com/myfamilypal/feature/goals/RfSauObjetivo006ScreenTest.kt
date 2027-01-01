@@ -35,12 +35,9 @@ class RfSauObjetivo006ScreenTest {
         app.tap("Excluir")
         assertTrue(app.state.goals.none { it.id == "g-waist" })
         assertTrue(app.state.entries.none { it.id == "e-waist-start" })
-        // The goal's screen closed: the one the person goes back to says it, once.
+        // The goal's screen closed: the app says it, once, over the one the person goes back to (DIV-2655).
         assertEquals(1, app.backs)
-        app.goals()
-        app.sees("Objetivo excluído.")
-        app.measures()
-        app.doesNotSee("Objetivo excluído.")
+        assertEquals(listOf("Objetivo excluído."), app.notices)
     }
 
     @Test

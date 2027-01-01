@@ -23,6 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -58,6 +60,7 @@ import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpOneColumn
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.LocalMfpNotice
 import com.myfamilypal.feature.goals.R
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.EntrySource
@@ -83,8 +86,9 @@ import java.util.Locale
 
 /** Receives the ViewModel effects: navigation and Snackbar. */
 @Composable
-internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: SnackbarHostState) {
+internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: SnackbarHostState, onSaid: (HealthMessage) -> Unit = {}) {
     val navigator = LocalMfpNavigator.current
+    val notice = LocalMfpNotice.current
     val loc = locale()
     val created = stringResource(R.string.goals_created, "%s")
     val recorded = stringResource(R.string.progress_recorded, "%s")
@@ -107,7 +111,6 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
         HealthMessage.EntryDeleted -> entryDeleted
         HealthMessage.NotSaved -> notSaved
     }
-    LaunchedEffect(Unit) { NoticeForNextScreen.take()?.let { snackbar.showSnackbar(text(it)) } }
     LaunchedEffect(effects) {
         // Not waited for: a tap on another goal opens it with the notice still on the screen.
         fun say(message: HealthMessage) {
@@ -119,7 +122,14 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
                 is HealthEffect.Navigate -> navigator.navigate(effect.route)
                 is HealthEffect.Replace -> navigator.replace(effect.route)
                 HealthEffect.Back -> navigator.back()
-                is HealthEffect.Snackbar -> say(effect.message)
+                is HealthEffect.BackSaying -> {
+                    notice(text(effect.message))
+                    navigator.back()
+                }
+                is HealthEffect.Snackbar -> {
+                    onSaid(effect.message)
+                    say(effect.message)
+                }
             }
         }
     }
@@ -135,15 +145,19 @@ internal fun LoadFailed(onRetry: () -> Unit) {
     )
 }
 
+private val CARD_LEAVES = setOf(HealthMessage.GoalCompleted, HealthMessage.GoalArchived, HealthMessage.GoalReactivated, HealthMessage.GoalDeleted)
+
 /** Objetivos (RF-SAU-OBJETIVO-001..007): list by status, create in 3 steps, edit, actions sheet and dialogs. */
 @Composable
 fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel(), create: Boolean = false) {
     LaunchedEffect(memberId) { viewModel.start(memberId, create) }
     val snapshot by viewModel.snapshot.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    CollectHealthEffects(viewModel.effect, snackbar)
+    // The card of the goal leaves the tab, and the screen reader had its place there: it goes to the title (DIV-2659).
+    var cardsGone by remember { mutableStateOf<Int?>(null) }
+    CollectHealthEffects(viewModel.effect, snackbar, onSaid = { if (it in CARD_LEAVES) cardsGone = (cardsGone ?: 0) + 1 })
     when (val s = snapshot) {
-        is Load.Ready -> GoalsScreen(viewModel, s.value, snackbar)
+        is Load.Ready -> GoalsScreen(viewModel, s.value, snackbar, cardsGone)
         // The section selector stays while the screen loads and when it fails: the way to the other sections is never lost.
         is Load.Failed -> HealthFrame(stringResource(R.string.goals_title), snackbar, overline = stringResource(R.string.nav_health)) {
             SectionTabs(HealthSection.Goals, null, null)
@@ -158,7 +172,7 @@ fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel(), c
 }
 
 @Composable
-private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: SnackbarHostState) {
+private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: SnackbarHostState, cardsGone: Int?) {
     val create by vm.create.collectAsStateWithLifecycle()
     val edit by vm.edit.collectAsStateWithLifecycle()
     val tab by vm.tab.collectAsStateWithLifecycle()
@@ -215,7 +229,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
                 if (goal != null) FormColumn { EditFields(editing.second, goal, vm::updateEdit) }
             }
         }
-        else -> GoalsList(vm, s, member, tab, overline, snackbar)
+        else -> GoalsList(vm, s, member, tab, overline, snackbar, cardsGone)
     }
 
     sheetGoal?.let { id -> s.goal(id)?.let { GoalActionsSheet(it, vm) } }
@@ -231,7 +245,7 @@ private fun Header(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMember) 
 }
 
 @Composable
-private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMember, tab: GoalStatus, overline: String, snackbar: SnackbarHostState) {
+private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMember, tab: GoalStatus, overline: String, snackbar: SnackbarHostState, cardsGone: Int?) {
     val all = s.goalsOf(member.id)
     val goals = vm.goals(s)
     val canManage = vm.canManage(member.id)
@@ -245,6 +259,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
     }
     HealthFrame(
         wideBottom = 84.dp,
+        titleReaderTurn = cardsGone,
         title = stringResource(R.string.goals_title),
         snackbar = snackbar,
         overline = overline,

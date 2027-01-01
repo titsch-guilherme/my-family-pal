@@ -1085,3 +1085,20 @@ export const memberServing = (meal: MenuMeal, memberId: string): number => meal.
 
 /** The dish of a planned meal as the member eats it, with the amounts the menu adjusted for him (RN-ALI-DIARIO-007). */
 export const memberDish = (meal: MealPart, memberId: string): RecipeSnapshot => dishFor(meal.recipe, meal.servings.find((s) => s.memberId === memberId));
+
+/** The menu without what is of a member who is no longer in the family: portions, targets, daily foods and warnings. */
+export const menuWithoutMember = (menu: WeeklyMenu, memberId: string): WeeklyMenu => {
+  const others = <T extends { readonly memberId: string }>(list: ReadonlyArray<T>): ReadonlyArray<T> => list.filter((entry) => entry.memberId !== memberId);
+  const without = <T>(byMember: Readonly<Record<string, T>>): Readonly<Record<string, T>> => Object.fromEntries(Object.entries(byMember).filter(([id]) => id !== memberId));
+  const { dailyTotals, approvedDailyFoods } = menu;
+  const left: WeeklyMenu = {
+    ...menu,
+    meals: menu.meals.map((meal) => ({ ...meal, servings: others(meal.servings), ...(meal.items ? { items: meal.items.map((item) => ({ ...item, servings: others(item.servings) })) } : {}) })),
+    coverage: others(menu.coverage),
+    warnings: menu.warnings.filter((code) => !code.split(':').includes(memberId)),
+    approvedTargets: menu.approvedTargets && without(menu.approvedTargets),
+    ...(dailyTotals ? { dailyTotals: without(dailyTotals) } : {}),
+    ...(approvedDailyFoods ? { approvedDailyFoods: without(approvedDailyFoods) } : {}),
+  };
+  return JSON.stringify(left) === JSON.stringify(menu) ? menu : { ...left, version: menu.version + 1 };
+};

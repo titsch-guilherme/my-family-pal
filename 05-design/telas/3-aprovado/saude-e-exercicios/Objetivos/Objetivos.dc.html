@@ -47,6 +47,9 @@
 .sx-result p { margin: 0; }
 .sx-result__value { font: 600 40px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
 
+/* DIV-2736: no celular o aviso fica acima do ActionDock (README do Snackbar), como em TreinosPlano. A partir de 600 px os 84 já ficam acima. */
+.proto-snackbar { bottom: 164px; }
+@container proto (min-width: 600px) { .proto-snackbar { bottom: 84px; } }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">

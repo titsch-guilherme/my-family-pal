@@ -1,21 +1,29 @@
 package com.myfamilypal.app.ui
 
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -102,6 +110,40 @@ class NavigationSectionsMockedTest {
         signIn()
         tap("Saúde")
         onSection("Treinos")
+    }
+
+    private fun deletesAGoalOnItsScreen() {
+        signIn()
+        tap("Saúde")
+        tap("Objetivos")
+        tap("Chegar a 78 kg")
+        see(hasContentDescription("Mais ações"))
+        app.onNode(hasContentDescription("Mais ações")).performClick()
+        tap("Excluir")
+        see("Excluir “Chegar a 78 kg”?")
+        app.onNode(hasText("Entendo que", substring = true) and hasClickAction()).performClick()
+        app.onAllNodesWithText("Excluir").onLast().performClick()
+        see("Objetivo excluído.")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) the goal deleted on its own screen is said by the app on the one the person goes back to`() {
+        deletesAGoalOnItsScreen()
+        onSection("Objetivos")
+    }
+
+    @Test
+    fun `(RNF-USAB-006) with a screen reader the goal deleted on its own screen leaves the reader on the title of the next one`() {
+        shadowOf(ApplicationProvider.getApplicationContext<Context>().getSystemService(AccessibilityManager::class.java)).apply {
+            setEnabledAccessibilityServiceList(listOf(AccessibilityServiceInfo()))
+            setEnabled(true)
+            setTouchExplorationEnabled(true)
+        }
+        deletesAGoalOnItsScreen()
+        see(hasText("Objetivos") and isHeading() and isFocused())
+        tap("Medidas")
+        onSection("Medidas")
+        app.onAllNodes(isHeading() and isFocused()).assertCountEquals(0)
     }
 
     @Test
