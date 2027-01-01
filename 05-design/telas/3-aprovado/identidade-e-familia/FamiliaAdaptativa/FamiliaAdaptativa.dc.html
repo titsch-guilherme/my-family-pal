@@ -49,7 +49,7 @@
 <div class="proto ad-root" data-theme="{{theme}}" style="width:100%">
   <div class="mfp-app mfp-shell ad-shell">
     <nav class="mfp-nav-rail" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{shortTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
           <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
@@ -184,7 +184,7 @@
     </div>
 
     <nav class="mfp-tab-bar" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{shortTabs}}" as="t">
         <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
           <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
@@ -254,6 +254,15 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false',
       // O convite da Ana expirou: Família leva o selo "1" (RF-APP-NAV-006, DEC-036), como no NavegacaoPrincipal.
       badge: t.id === 'family' ? '1' : '', badgeText: t.id === 'family' ? '1 convite falhou' : '' }));
+    // Navegação (RN-APP-NAV-002): a gaveta lista os sete destinos; o rail e a barra, quatro e "Mais", que fica como atual e leva o selo
+    // quando o destino aberto está nele. Android e iPhone mostram cinco até terem Tarefas e Calendário (RF-APP-NAV-001).
+    const five = ['and', 'ios'].indexOf(q.get('plataforma')) >= 0;
+    const allTabs = five ? tabs : tabs.concat([
+      { id: 'tasks', label: 'Tarefas', href: '../../tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html?state=hoje', module: '', current: 'false', badge: '', badgeText: '', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+      { id: 'calendar', label: 'Calendário', href: '../../tarefas-e-calendario/Calendario/Calendario.dc.html?state=mes', module: '', current: 'false', badge: '', badgeText: '', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+    ]);
+    const last = tabs[4];
+    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', href: '../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto', module: '', current: last.current, badge: last.badge, badgeText: last.badgeText, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
     const av = (n, size) => 'mfp-avatar mfp-avatar--tone-' + n + (size ? ' mfp-avatar--' + size : '');
     const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
     const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };
@@ -293,7 +302,7 @@ class Component extends DCLogic {
     const familyName = st.familyName || 'Família de Guilherme';
     const renameValue = st.rename !== undefined ? st.rename : familyName;
     return {
-      theme, themes, tabs, members, states, d,
+      theme, themes, tabs, allTabs, shortTabs, members, states, d,
       // "Atualizar" na TopBar larga é do web-app (APP-P-09); nos apps o gesto de puxar atualiza. `?plataforma=and|ios` esconde.
       showRefresh: !['and', 'ios'].includes(q.get('plataforma')),
       aboutHref: '../SobreApp/SobreApp.dc.html?size=expanded&theme=' + theme,

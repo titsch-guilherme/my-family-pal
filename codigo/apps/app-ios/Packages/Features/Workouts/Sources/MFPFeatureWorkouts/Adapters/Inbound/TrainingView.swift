@@ -222,7 +222,7 @@ public struct TrainingView: View {
             MfpDialog(T.workoutsRemoveFromPlanTitle(data?.day(at: position)?.workout?.name ?? ""), actions: [
                 cancel, MfpDialogAction(T.workoutsRemoveFromPlan, variant: .primary) { Task { await model.removeFromPlan(position: position) } },
             ], onDismiss: { model.sheet = nil }) {
-                MfpDialogBody(weekly ? T.workoutsRemoveFromPlanWeeklyBody : T.workoutsRemoveFromPlanCycleBody((data?.days.count ?? 1) - 1))
+                MfpDialogBody(weekly ? T.workoutsRemoveFromPlanWeeklyBody : Fmt.cycleLeft((data?.days.count ?? 1) - 1))
             }
         case .planNeedsWorkout?:
             MfpDialog(T.workoutsPlanNeedsWorkoutTitle, actions: [
@@ -355,7 +355,7 @@ public struct TrainingView: View {
         let c = PlanRules.counts(plan.cycle)
         var parts = [T.workoutsWorkoutPlanByStructure]
         if own, d.planAuthor == nil {
-            parts.append(T.workoutsCycleSummary(c.days, Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
+            parts.append(Fmt.cycle(c.days, Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
             if let next = d.next, let w = next.workout { parts.append(T.workoutsNextRef(T.workoutsDayWithName(next.position + 1, w.name))) }
         } else {
             parts.append(T.workoutsWorkoutsAndRests(Fmt.workouts(c.workouts), Fmt.rests(c.rests)))

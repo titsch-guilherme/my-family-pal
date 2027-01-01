@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-TREINO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-SAU-TREINO-005 Excluir treino
@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-TREINO-007` | `a8242ce047d94c9b` | E2 |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkout.v1.json` | `3fab19966d718983` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutDeleted.v1.json` | `e3a39c2d39a8c945` | E2 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `7ef133d312f366b2` | E22 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `dc8a5ff9b3757f6d` | E22 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E12 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -113,6 +113,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V10 | 2026-12-30 | só web: Tela `saude-e-exercicios/TreinosPlano` ae9fbef8→7ef133d3 | C01 | — | E19 |
 | V11 | 2026-12-30 | só and: Tela `saude-e-exercicios/TreinosPlano` falta em and, ios | C01 | — | E20 |
 | V12 | 2026-12-30 | só ios: Tela `saude-e-exercicios/TreinosPlano` falta em ios | C01 | — | E22 |
+| V13 | 2027-01-01 | Tela `saude-e-exercicios/TreinosPlano` 7ef133d3→dc8a5ff9 | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E22 |
 
 ## 5. Critérios retirados
 

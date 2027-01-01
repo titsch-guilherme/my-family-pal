@@ -3,7 +3,7 @@
 
 import type { Macro } from '@mfp/ui';
 import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale, withoutThousands } from '@mfp/web-navigation';
-import { addDays, AMOUNT_MAX, daysBetween, MEALS, parseAmount, parseWarning, servesMeal, weekPosition, type Dish, type FoodServing, type IngredientMeasure, type Macros, type Meal, type MenuItem, type MenuMeal, type MenuWarning, type Member, type PreviewItem, type PreviewMeal } from '../../../domain/menu.ts';
+import { addDays, AMOUNT_MAX, daysBetween, MEALS, parseAmount, parseWarning, QUANTITY_MAX, servesMeal, weekPosition, type Dish, type FoodServing, type IngredientMeasure, type Macros, type Meal, type MenuItem, type MenuMeal, type MenuWarning, type Member, type PreviewItem, type PreviewMeal } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import type { ShoppingAmount } from '../../../domain/shopping.ts';
 import { pluralOf, takesPlural } from './measure-plural.ts';
@@ -100,10 +100,10 @@ const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units
 export const ingredientQuantity = (value: number, unit: 'g' | 'mL'): string =>
   new Intl.NumberFormat(lang(), { maximumFractionDigits: foodSystem() === 'us' ? 1 : 0, useGrouping: false }).format(shownFood(value, foodSystem(), unit));
 /** The amount typed for an ingredient, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
-export function typedIngredient(text: string, unit: 'g' | 'mL'): number | null {
+export function typedIngredient(text: string, unit: 'g' | 'mL', max = AMOUNT_MAX): number | null {
   const typed = parseAmount(withoutThousands(text));
   const stored = typed === null ? null : storedFood(typed, foodSystem(), unit);
-  return stored !== null && stored <= AMOUNT_MAX ? stored : null;
+  return stored !== null && stored <= max ? stored : null;
 }
 /** "46 g", "1,6 oz". */
 export const ingredientAmount = (value: number, unit: 'g' | 'mL'): string =>
@@ -122,10 +122,10 @@ export const amountNumber = (value: number, { unit, measure }: Measured): string
 /** The same, only the unit: "g", "fatia". */
 export const amountUnit = (value: number, of: Measured): string => amountText(value, of).slice(amountNumber(value, of).length).trim();
 /** What was typed, in g or mL; null when it cannot be read. */
-export function typedAmount(text: string, { unit, measure }: Measured): number | null {
-  if (!measure) return typedIngredient(text, unit);
+export function typedAmount(text: string, { unit, measure }: Measured, max = AMOUNT_MAX): number | null {
+  if (!measure) return typedIngredient(text, unit, max);
   const typed = parseAmount(withoutThousands(text));
-  return typed !== null && typed * measure.baseAmount <= AMOUNT_MAX ? Math.round(typed * measure.baseAmount * 100) / 100 : null;
+  return typed !== null && typed * measure.baseAmount <= max ? Math.round(typed * measure.baseAmount * 100) / 100 : null;
 }
 /** Spoken with the field: "gramas", "fatias". */
 export const amountUnitName = ({ unit, measure }: Measured): string => (measure ? measureText(2, measure.measureName).replace(/^\S+ /, '') : ingredientUnitName(unit));
@@ -143,6 +143,9 @@ const amountOf = (value: number, of: Measured, name: string) => t.menu.amountOfF
 /** What a member eats of an item: "265 g de arroz", and only the number when it is counted in units ("1,75 ovo"). */
 const ownItem = (quantity: number, item: MenuItem) =>
   item.serving?.measureName === 'unit' ? `${amountNumber(quantity, itemMeasure(item))} ${nameInText(item.name)}` : amountOf(quantity, itemMeasure(item), item.name);
+
+/** The quantity typed for an item; null when it cannot be read or the service does not take it. */
+export const typedQuantity = (text: string, of: Measured) => typedAmount(text, of, QUANTITY_MAX);
 
 /** How an item is measured: grams and millilitres as an ingredient, and any other in its own measure ("1,75 concha", "1 porção"). */
 export const itemMeasure = ({ serving }: Pick<MenuItem, 'serving'>): Measured => {

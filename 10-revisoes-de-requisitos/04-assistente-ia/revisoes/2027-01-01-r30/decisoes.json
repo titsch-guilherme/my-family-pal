@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2027-01-01-r30",
+  "gerado_em": "2027-01-01T06:18:22",
+  "exportado_em": "2027-01-01T06:16:16Z",
+  "revisor": "Coordenador, por delegação do Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador em 2027-01-01 06:16 UTC, com a delegação do Guilherme (chat do projeto, 03:44 UTC: \"Vou ficar AFK, tome as decisões por mim não deixe os PRs pararem\" e \"Incluído decisões de protótipo e revisão\"), pelo resumo da thread. Só o menu muda nas telas. DEC-2750. Para o Guilherme revisar quando voltar.",
+  "itens": {
+    "TELA:assistente-ia/AcoesDoAssistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bc5afae6edc34641",
+      "tipo": "TELA",
+      "id": "assistente-ia/AcoesDoAssistente",
+      "titulo": "Ações do assistente"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "791deba1e3217fa1",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    },
+    "TELA:assistente-ia/ConexaoMcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3174011932ad0b18",
+      "tipo": "TELA",
+      "id": "assistente-ia/ConexaoMcp",
+      "titulo": "Conectar outra IA"
+    },
+    "TELA:assistente-ia/HistoricoConversas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3d2bf85e1abadb52",
+      "tipo": "TELA",
+      "id": "assistente-ia/HistoricoConversas",
+      "titulo": "Conversas"
+    }
+  }
+}

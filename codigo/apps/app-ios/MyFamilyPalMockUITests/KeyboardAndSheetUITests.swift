@@ -301,6 +301,8 @@ import XCTest
         let notice = app.staticTexts["Objetivo concluído."].firstMatch
         XCTAssertTrue(notice.waitForExistence(timeout: 5))
         XCTAssertTrue(goal.exists)
+        // Above the fixed button, with the navigation bar in place (DIV-2736).
+        XCTAssertLessThan(notice.frame.maxY, app.buttons["Novo objetivo"].firstMatch.frame.minY)
         // By its place, so that XCTest does not wait for the notice to leave.
         goal.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Registrar'")).firstMatch.waitForExistence(timeout: 2))

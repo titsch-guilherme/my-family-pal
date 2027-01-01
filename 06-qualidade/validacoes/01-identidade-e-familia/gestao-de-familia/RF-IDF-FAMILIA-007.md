@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-FAMILIA-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-26
+atualizado: 2027-01-01
 ---
 
 # Validação — RF-IDF-FAMILIA-007 Remover perfil de dependente
@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-FAMILIA-008` | `dcb6808bca47ef07` | E1 |
 | Contrato | `codigo/contratos/family/events/MemberRemoved.v1.json` | `c6c9f3e88a6daaef` | E1 |
 | Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `4f1085ed8b7373c0` | E5 |
-| Tela | `identidade-e-familia/Dependente` | `66bb3c7aae84c2a9` | E10 |
+| Tela | `identidade-e-familia/Dependente` | `cc5e39ea3f6f14ba` | E10 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
@@ -86,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-26 | só web: Tela `identidade-e-familia/Dependente` b95613b4→66bb3c7a; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` 44ea7df8→4bf12c46 | C01 | — | E8 |
 | V7 | 2026-12-26 | só and: Tela `identidade-e-familia/Dependente` falta em and, ios; Componente `Card` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` falta em and, ios; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` falta em and, ios | C01 | — | E9 |
 | V8 | 2026-12-26 | só ios: Tela `identidade-e-familia/Dependente` falta em ios; Componente `Card` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` falta em ios | C01 | — | E10 |
+| V9 | 2027-01-01 | Tela `identidade-e-familia/Dependente` 66bb3c7a→cc5e39ea | — | C01: no protótipo só o menu mudou (DEC-2750), e o resto da tela é igual em todos os estados e tamanhos | E10 |
 
 ## 5. Critérios retirados
 

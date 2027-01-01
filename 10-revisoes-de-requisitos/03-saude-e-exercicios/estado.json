@@ -778,11 +778,11 @@
       "id": "saude-e-exercicios/BibliotecaExercicios",
       "titulo": "Biblioteca de exercícios",
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r44",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "bea0fa993b7317ba",
+      "hash": "e6ee9a3d0412424f",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
         "RF-SAU-EXERCICIO-001": "fa53498cd32c6d91",
@@ -1004,6 +1004,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bea0fa993b7317ba"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e6ee9a3d0412424f"
         }
       ]
     },
@@ -1012,12 +1020,13 @@
       "id": "saude-e-exercicios/ExecucaoTreino",
       "titulo": "Execução guiada do treino",
       "decisao": "aprovado",
-      "rodada": "2026-12-31-r42",
-      "data": "2026-12-31",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r44",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "a1d889b2e7fa03c2",
+      "hash": "991501abeb238b2a",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
@@ -1253,6 +1262,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a1d889b2e7fa03c2"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2645db9d3e8a6a78"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-2750: só o menu muda na tela; corrigido o nome de variável que deixava o protótipo vazio",
+          "divergencias": [
+            "DIV-2726"
+          ],
+          "hash": "991501abeb238b2a",
+          "hash_anterior": "2645db9d3e8a6a78",
+          "feedback": "correção mecânica (DEC-2750: só o menu muda na tela; corrigido o nome de variável que deixava o protótipo vazio); DIV-2726"
         }
       ]
     },
@@ -1379,14 +1410,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b9df7465f010fdd4"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6fdf2717650bce56"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r43",
+      "rodada": "2027-01-01-r44",
       "data": "2027-01-01",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "b9df7465f010fdd4",
+      "hash": "6fdf2717650bce56",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-008": "02159363c73bd1b2",
@@ -1402,13 +1441,12 @@
       "id": "saude-e-exercicios/TreinosPlano",
       "titulo": "Treinos: plano e dias",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r44",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "7ef133d312f366b2",
+      "hash": "dc8a5ff9b3757f6d",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
         "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
@@ -1646,6 +1684,14 @@
           "hash": "7ef133d312f366b2",
           "hash_anterior": "ae9fbef8a43ad6fe",
           "feedback": "correção mecânica (DEC-054: vale o RF-SAU-TREINO-007 C04, aprovado); DIV-2150"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc8a5ff9b3757f6d"
         }
       ]
     },
@@ -3999,14 +4045,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4de3104e8222ea8f"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8a64180c4b20e21c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r44",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "4de3104e8222ea8f",
+      "hash": "8a64180c4b20e21c",
       "rfs_hash": {
         "RF-SAU-PROGRESSO-007": "5c7408a7943fc3fc",
         "RF-SAU-PROGRESSO-008": "bb3bf6b776a87939",
@@ -4155,14 +4209,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6e857dfc0ef856f0"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69ae61efca748b91"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2027-01-01-r43",
+      "rodada": "2027-01-01-r44",
       "data": "2027-01-01",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "6e857dfc0ef856f0",
+      "hash": "69ae61efca748b91",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
@@ -4258,16 +4320,23 @@
           "hash": "9c383552f704c384",
           "hash_anterior": "ba7f26300ab9146e",
           "feedback": "correção mecânica (DEC-054: as linhas e os READMEs passaram a registrar a decisão já aprovada na rodada r41 (DEC-2292 a DEC-2296)); DIV-2107, DIV-2185, DIV-2187"
+        },
+        {
+          "rodada": "2027-01-01-r44",
+          "data": "2027-01-01",
+          "revisor": "Coordenador, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fdd0ac5756bf6647"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-27-r41",
-      "data": "2026-12-27",
-      "revisor": "Guilherme",
+      "rodada": "2027-01-01-r44",
+      "data": "2027-01-01",
+      "revisor": "Coordenador, por delegação do Guilherme",
       "feedback": "",
-      "hash": "9c383552f704c384",
+      "hash": "fdd0ac5756bf6647",
       "rfs_hash": {
-        "RF-APP-NAV-007": null,
         "RF-SAU-OBJETIVO-003": "edf83a745f0e8abd",
         "RF-SAU-OBJETIVO-007": "3deda94b15355108",
         "RF-SAU-PROGRESSO-001": "bd7a6b98574b86cb",
@@ -8445,6 +8514,20 @@
         "em": "2027-01-01T03:52:35",
         "confirmado_por": "por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC), decidido pelo coordenador em 03:51 UTC, a revisar pelo Guilherme"
       }
+    },
+    {
+      "rodada": "2027-01-01-r44",
+      "gerada_em": "2027-01-01T06:18:18",
+      "itens": 228,
+      "registrada_em": "2027-01-01T06:18:21",
+      "revisor": "Coordenador, por delegação do Guilherme",
+      "aprovados": 7,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2027-01-01T06:18:21",
+        "confirmado_por": "coordenador, por delegação do Guilherme (chat do projeto, 2027-01-01 03:44 UTC); a revisar por ele"
+      }
     }
   ],
   "auditorias": [
@@ -8626,6 +8709,27 @@
         "CAP": 5,
         "ART": 4,
         "CT": 58,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 27,
+        "ADR": 13
+      }
+    },
+    {
+      "data": "2027-01-01",
+      "gerado_em": "2027-01-01T06:50:25",
+      "total_rf": 59,
+      "prontos": 59,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2027-01-01-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 28,
+        "RF": 59,
+        "CAP": 5,
+        "ART": 4,
+        "CT": 59,
         "TELA": 7,
         "FLUXO": 2,
         "COMP": 27,

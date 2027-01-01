@@ -5,23 +5,23 @@
   "itens": {
     "TELA:AceitarConvite": "977ffbc154dc889a",
     "TELA:CodigoEmail": "d904f64c9b7564e9",
-    "TELA:Compartilhar": "53a8b069af7a5003",
+    "TELA:Compartilhar": "4c66bf388c995934",
     "TELA:ContaBloqueada": "89fac528de053e9f",
-    "TELA:Convite": "e34cebc125e4a1d6",
+    "TELA:Convite": "a71c7ee8d7cc3cb8",
     "TELA:ConviteWeb": "e3da4d6974a6d917",
     "TELA:CriarConta": "dc2c502baf1365b7",
     "TELA:CriarFamilia": "c848188070e2cd54",
-    "TELA:Dependente": "05d7c98f096dd6c2",
+    "TELA:Dependente": "6a6d62d65db8a852",
     "TELA:EsqueciSenha": "c99ab760850a4fdb",
-    "TELA:Familia": "03ed32c4b107281b",
-    "TELA:FamiliaAdaptativa": "271ed102c31a8d45",
-    "TELA:InicioDependente": "a57c64f1e5793837",
+    "TELA:Familia": "3df5edd615a51abc",
+    "TELA:FamiliaAdaptativa": "82d4beae775c8b83",
+    "TELA:InicioDependente": "7dd3884243b4bcfb",
     "TELA:Login": "320b0647ca63f6dc",
     "TELA:LoginComSenha": "168e8f60d6ed9471",
-    "TELA:MembroPendente": "3cb4674d6ec93e78",
-    "TELA:PerfilAdulto": "8945211c0176c409",
-    "TELA:Preferencias": "aba89e33aac1370d",
-    "TELA:SobreApp": "8d5b49b76afbd47c",
+    "TELA:MembroPendente": "3be10bf12a02ed5e",
+    "TELA:PerfilAdulto": "db387efec981f8e0",
+    "TELA:Preferencias": "ff5a0d50697ebbde",
+    "TELA:SobreApp": "03e05e5cd28cc0c6",
     "TELA:Termos": "d2379822873cecfa",
     "TELA:TrocarSenha": "5a857e700d5b3230",
     "TEXTO:about.dataSection": "75fc2cba18c34435",
@@ -1342,69 +1342,6 @@
       "para": "b22916e875c4d9fd"
     },
     {
-      "item": "TEXTO:common.nameInvalid",
-      "classe": "mecanica",
-      "ref": "DIV-348",
-      "em": "2026-12-26T20:18:21",
-      "sha": "55c606273a",
-      "de": "a0a3af6f5369e27d",
-      "para": "a7f158ddcf012c62"
-    },
-    {
-      "item": "TEXTO:preferences.restSound",
-      "classe": "mecanica",
-      "ref": "DIV-524",
-      "em": "2026-12-26T20:18:22",
-      "sha": "55c606273a",
-      "de": "c93098e60e1dd531",
-      "para": "3b6d6eb0cc74cf94"
-    },
-    {
-      "item": "TEXTO:preferences.restSoundBody",
-      "classe": "mecanica",
-      "ref": "DIV-524",
-      "em": "2026-12-26T20:18:23",
-      "sha": "55c606273a",
-      "de": "af06ebd2f8f3df3c",
-      "para": "ff456f0f1a7ca0eb"
-    },
-    {
-      "item": "TEXTO:preferences.restSoundClassic",
-      "classe": "mecanica",
-      "ref": "DIV-524",
-      "em": "2026-12-26T20:18:24",
-      "sha": "55c606273a",
-      "de": "0dbf3c03c1b3047e",
-      "para": "ce7f16d10408cc83"
-    },
-    {
-      "item": "TEXTO:preferences.restSoundClassicDetail",
-      "classe": "mecanica",
-      "ref": "DIV-524",
-      "em": "2026-12-26T20:18:26",
-      "sha": "55c606273a",
-      "de": "0467f7b1f6fa56b3",
-      "para": "5403666220935a1e"
-    },
-    {
-      "item": "TEXTO:preferences.restSoundLow",
-      "classe": "mecanica",
-      "ref": "DIV-524",
-      "em": "2026-12-26T20:18:27",
-      "sha": "55c606273a",
-      "de": "25dae677c5443d07",
-      "para": "d8d31f304f406219"
-    },
-    {
-      "item": "TEXTO:preferences.restSoundLowDetail",
-      "classe": "mecanica",
-      "ref": "DIV-524",
-      "em": "2026-12-26T20:18:28",
-      "sha": "55c606273a",
-      "de": "309af70fabded2ef",
-      "para": "089e9fb0aa00da0b"
-    },
-    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-2194",
@@ -1538,6 +1475,69 @@
       "sha": "4759bdf465",
       "de": "0b5f4d200b9cf423",
       "para": "3fff2d834f415141"
+    },
+    {
+      "item": "TEXTO:common.nameInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-26T20:18:21",
+      "sha": "55c606273a",
+      "de": "a0a3af6f5369e27d",
+      "para": "a7f158ddcf012c62"
+    },
+    {
+      "item": "TEXTO:preferences.restSound",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T20:18:22",
+      "sha": "55c606273a",
+      "de": "c93098e60e1dd531",
+      "para": "3b6d6eb0cc74cf94"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundBody",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T20:18:23",
+      "sha": "55c606273a",
+      "de": "af06ebd2f8f3df3c",
+      "para": "ff456f0f1a7ca0eb"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundClassic",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T20:18:24",
+      "sha": "55c606273a",
+      "de": "0dbf3c03c1b3047e",
+      "para": "ce7f16d10408cc83"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundClassicDetail",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T20:18:26",
+      "sha": "55c606273a",
+      "de": "0467f7b1f6fa56b3",
+      "para": "5403666220935a1e"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundLow",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T20:18:27",
+      "sha": "55c606273a",
+      "de": "25dae677c5443d07",
+      "para": "d8d31f304f406219"
+    },
+    {
+      "item": "TEXTO:preferences.restSoundLowDetail",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T20:18:28",
+      "sha": "55c606273a",
+      "de": "309af70fabded2ef",
+      "para": "089e9fb0aa00da0b"
     },
     {
       "item": "ROTEIRO",
@@ -1871,6 +1871,96 @@
       "sha": "f64034326b",
       "de": "936aba676ee51a89",
       "para": "96a4137d832c9b94"
+    },
+    {
+      "item": "TELA:Compartilhar",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:52",
+      "sha": "ece925264a",
+      "de": "53a8b069af7a5003",
+      "para": "4c66bf388c995934"
+    },
+    {
+      "item": "TELA:Convite",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:55",
+      "sha": "ece925264a",
+      "de": "e34cebc125e4a1d6",
+      "para": "a71c7ee8d7cc3cb8"
+    },
+    {
+      "item": "TELA:Dependente",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:18:58",
+      "sha": "ece925264a",
+      "de": "05d7c98f096dd6c2",
+      "para": "6a6d62d65db8a852"
+    },
+    {
+      "item": "TELA:Familia",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:19:00",
+      "sha": "ece925264a",
+      "de": "03ed32c4b107281b",
+      "para": "3df5edd615a51abc"
+    },
+    {
+      "item": "TELA:FamiliaAdaptativa",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:19:02",
+      "sha": "ece925264a",
+      "de": "271ed102c31a8d45",
+      "para": "82d4beae775c8b83"
+    },
+    {
+      "item": "TELA:InicioDependente",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:19:05",
+      "sha": "ece925264a",
+      "de": "a57c64f1e5793837",
+      "para": "7dd3884243b4bcfb"
+    },
+    {
+      "item": "TELA:MembroPendente",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:19:07",
+      "sha": "ece925264a",
+      "de": "3cb4674d6ec93e78",
+      "para": "3be10bf12a02ed5e"
+    },
+    {
+      "item": "TELA:PerfilAdulto",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:19:09",
+      "sha": "ece925264a",
+      "de": "8945211c0176c409",
+      "para": "db387efec981f8e0"
+    },
+    {
+      "item": "TELA:Preferencias",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:19:12",
+      "sha": "ece925264a",
+      "de": "aba89e33aac1370d",
+      "para": "ff5a0d50697ebbde"
+    },
+    {
+      "item": "TELA:SobreApp",
+      "classe": "decisao",
+      "ref": "DEC-2750",
+      "em": "2027-01-01T06:19:14",
+      "sha": "ece925264a",
+      "de": "8d5b49b76afbd47c",
+      "para": "03e05e5cd28cc0c6"
     }
   ]
 }

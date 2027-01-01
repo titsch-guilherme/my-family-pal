@@ -143,6 +143,19 @@ class MfpNavState(start: MfpRoute) {
         navigate(route)
     }
 
+    /**
+     * The account on the device is no longer the one these screens were opened with: nothing they keep in memory is for
+     * who is here now (RN-IDF-AUTH-007, DIV-2772). An entry screen stays, as the invite that asked for another account, with
+     * nothing below it; over the app itself, the new account starts as any sign-in does.
+     */
+    fun accountChanged() {
+        if (entry.isEmpty()) return reset(MfpRoute.AccountStart)
+        stacks.values.forEach { it.clear() }
+        // Not even another entry screen: the password form of who left, or an invite that already names their family.
+        while (entry.size > 1) entry.removeAt(0)
+        current = MfpDestination.Home
+    }
+
     private fun snapshot(): String = json.encodeToString(
         Snapshot.serializer(),
         Snapshot(current.name, stacks.mapKeys { it.key.name }.mapValues { (_, v) -> v.filterIsInstance<MfpRoute>() }, entry.filterIsInstance<MfpRoute>()),

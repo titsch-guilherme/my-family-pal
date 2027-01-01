@@ -65,7 +65,7 @@
   <div class="mfp-app proto-screen">
    <div class="proto-shell">
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{shortTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
           <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
@@ -74,7 +74,7 @@
     </nav>
     <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{allTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
           <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
@@ -178,6 +178,15 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, current: t.id === (isWorkout ? 'health' : (isRecipe ? 'food' : 'family')) ? 'page' : 'false',
       // O convite da Ana expirou: Família leva o selo "1" (RF-APP-NAV-006, DEC-036), como no app
       badge: t.id === 'family' && true ? '1' : '', badgeText: t.id === 'family' && true ? '1 convite falhou' : '' }));
+    // Navegação (RN-APP-NAV-002): a gaveta lista os sete destinos; o rail e a barra, quatro e "Mais", que fica como atual e leva o selo
+    // quando o destino aberto está nele. Android e iPhone mostram cinco até terem Tarefas e Calendário (RF-APP-NAV-001).
+    const five = ['and', 'ios'].indexOf(q.get('plataforma')) >= 0;
+    const allTabs = five ? tabs : tabs.concat([
+      { id: 'tasks', label: 'Tarefas', module: '', current: 'false', badge: '', badgeText: '', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+      { id: 'calendar', label: 'Calendário', module: '', current: 'false', badge: '', badgeText: '', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' }
+    ]);
+    const last = tabs[4];
+    const shortTabs = five ? tabs : tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', module: '', current: last.current, badge: last.badge, badgeText: last.badgeText, icon: 'M5 12h.01M12 12h.01M19 12h.01' }]);
     const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
     const members = [
       { init: 'G', avatar: av(1), name: 'Guilherme (você)', meta: 'Conta Google · Administrador' },
@@ -189,7 +198,7 @@ class Component extends DCLogic {
     const touch = size !== 'large'; // no computador não há teclado na tela
     const typing = state === 'formularioTeclado';
     return {
-      theme, themes, size, sizes, state, tabs, members,
+      theme, themes, size, sizes, state, tabs, allTabs, shortTabs, members,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
       tbc: isWorkout ? 'APP-P-11' : '',
