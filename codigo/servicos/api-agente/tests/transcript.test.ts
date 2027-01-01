@@ -111,6 +111,30 @@ describe('the conversation as the model gets it (RNF-AGENTE-CUSTOS-002)', () => 
     expect(digestIn(transcriptOf([old, ...talk(HISTORY_FOR_MODEL / 2)])[0])).toEqual(told);
   });
 
+  it.each(['stale', 'failed', 'undone'])('leaves out "Registrei" of a set that is %s on the phone: only its card tells it (DIV-2834)', (state) => {
+    const told = (...parts: readonly MessagePart[]) => transcriptOf([message(0, 'user', text('fiz 10 com 30')), message(1, 'assistant', ...parts)]).at(-1)?.text;
+    const set: MessagePart = { type: 'session_action', action: 'log_set', meta: '10 reps', state };
+    expect(told(text('Registrei a série 1: 10 repetições com 30 kg.'), set)).toMatch(/^\[card [^\n]*\]$/);
+    expect(told(text('Registrei a série 1, com 32.5 kg. Faltam 7 séries. Quer descansar 2 minutos?'), set)).toMatch(/^Quer descansar 2 minutos\?\n\[card /);
+    expect(told(text('Registrei a série 1, tudo bem?'), set)).toMatch(/^\[card [^\n]*\]$/);
+    expect(told(text('Não registrei a série 1.'), set)).toMatch(/^Não registrei a série 1\.\n\[card /);
+    expect(told(text('Bom ritmo!'), set)).toMatch(/^Bom ritmo!\n\[card /);
+    expect(told(text('Registrei a série 1.'), { ...set, state: 'proposed' })).toMatch(/^Registrei a série 1\.\n\[card /);
+  });
+
+  it('of two changes in one answer, the one that stands is still told as done (DIV-2834)', () => {
+    const made = [{ tool: 'record_progress', args: { weightKg: 71 }, actionId: 'a' }, { tool: 'log_workout_set', args: { reps: 10 } }];
+    const last = (setState: string, undo: string) => transcriptOf([message(0, 'user', text('71 quilos, e fiz 10')), { ...message(1, 'assistant', text('Registrei seu peso e a série 1.'), { type: 'result_card', actionId: 'a', title: 'Peso', undo: { state: undo } }, { type: 'session_action', action: 'log_set', state: setState }), made }]).at(-1);
+    expect(last('stale', 'available')).toMatchObject({ made: [{ tool: 'record_progress' }], text: expect.stringContaining('{"done":"Peso"}') });
+    expect(last('proposed', 'done')?.made).toMatchObject([{ tool: 'log_workout_set' }]);
+  });
+
+  it('leaves out "Registrei" of what was undone, and keeps it when the card stands (DIV-2834)', () => {
+    const told = (undo: object) => transcriptOf([message(0, 'user', text('71 quilos')), message(1, 'assistant', text('Registrei seu peso.'), { type: 'result_card', title: 'Peso', undo })]).at(-1)?.text;
+    expect(told({ state: 'done' })).toBe('[card {"done":"Peso","undone":true}]');
+    expect(told({ state: 'available' })).toContain('Registrei seu peso.');
+  });
+
   it.each(['start', 'log_set', 'finish', 'discard'])('tells "%s" sent to the app as closed, never as waiting: only the phone knows what became of it (DIV-2811)', (action) => {
     const entries = transcriptOf([message(1, 'user', text('pedido')), message(2, 'assistant', { type: 'session_action', action, meta: 'Puxar 1', state: 'proposed' })]);
     expect(entries.at(-1)?.text).toBe(`[card ${JSON.stringify({ workout: action, what: 'Puxar 1', closed: true })}]`);
