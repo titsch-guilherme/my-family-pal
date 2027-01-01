@@ -346,7 +346,9 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
                 changes.memberLeft(own: member)
                 return
             }
-            let day = date ?? changes.date ?? useCases.today()
+            // With a meal, it started on the day of the diary under it; without one (a recipe, "Registrar"), it starts now.
+            let today = useCases.today()
+            let day = date ?? (meal == nil ? changes.chosenDate(today: today) : changes.date) ?? today
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
             let restrictions = readRestrictions(context, member)
