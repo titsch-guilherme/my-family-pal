@@ -129,11 +129,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Como posso ajudar hoje\\?"
     timeout: 10000
-- evalScript: ${output.longa = new Array(202).join('abcdefghi ') + 'fim'}
+# O Maestro digita letra por letra e cada comando tem até 120 s no Android: a mensagem entra em 12 pedaços de 180 caracteres.
+- evalScript: ${output.pedaco = new Array(19).join('abcdefghi ')}
 - tapOn: "Mensagem para o assistente"
-- inputText: ${output.longa}
+- repeat:
+    times: 12
+    commands:
+      - inputText: ${output.pedaco}
 - extendedWaitUntil:
-    visible: "2\\.0\\d\\d de 2\\.000 caracteres"
+    visible: "2\\.\\d{3} de 2\\.000 caracteres"
     timeout: 60000
 # No Android, o estado desligado fica no botão, não no texto dentro dele.
 - assertVisible:
