@@ -2,7 +2,10 @@
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
     <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_loading">Loading…</string>
     <string name="assistant_error">Couldn\'t load. Try again in a moment.</string>
+    <string name="common_load_error">Couldn\'t load</string>
 
     <string name="assistant_title">Assistant</string>
 

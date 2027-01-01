@@ -47,6 +47,7 @@ export function createFakeSessionDevice(permission: NoticePermission = 'default'
     setSound(on) {
       device.sound = on;
     },
+    connectionReturns: () => new Promise((resolve) => globalThis.addEventListener('online', () => resolve(), { once: true })),
     prefersReducedMotion: () => device.reducedMotion,
   };
   return device;

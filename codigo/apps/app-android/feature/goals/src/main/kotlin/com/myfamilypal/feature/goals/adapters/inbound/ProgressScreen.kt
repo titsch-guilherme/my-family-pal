@@ -133,12 +133,13 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
 
     val editing = edit
     if (editing != null && goal != null) {
-        BackHandler(onBack = vm::cancelEdit)
+        val leave = leaveEdit(vm, busy)
+        BackHandler(onBack = leave)
         HealthFrame(
             title = stringResource(R.string.goals_edit_title),
             snackbar = snackbar,
             overline = if (own) stringResource(R.string.nav_health) else stringResource(R.string.health_overline_member, member.name),
-            onBack = vm::cancelEdit,
+            onBack = leave,
             maxWidth = 560.dp,
             dock = { HealthDock(stringResource(R.string.common_save), vm::saveEdit, enabled = !busy) },
         ) {

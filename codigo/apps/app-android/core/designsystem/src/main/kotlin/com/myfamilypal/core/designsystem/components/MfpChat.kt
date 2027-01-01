@@ -21,8 +21,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,14 +35,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
@@ -308,6 +315,86 @@ fun MfpChatResult(title: String, icon: ImageVector, modifier: Modifier = Modifie
             }
         }
         if (actions != null) FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- Feedback
+
+private val THUMB_UP: ImageVector by lazy { mfpStrokeIcon("ThumbUp", "M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7") }
+private val THUMB_DOWN: ImageVector by lazy { mfpStrokeIcon("ThumbDown", "M17 13V4h3v9zM17 13l-4 8a2 2 0 0 1-2-2v-4H5.5a2 2 0 0 1-2-2.4l1.2-6a2 2 0 0 1 2-1.6H17") }
+
+/** [group] is the name of the pair of buttons, for the screen reader. */
+data class MfpChatFeedbackLabels(val group: String, val helped: String, val notHelped: String, val thanks: String, val reasonTitle: String, val share: String, val send: String)
+
+/** "Ajudou" and "Não ajudou" below an answer. The second opens a panel, for who wants to say why. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun MfpChatFeedback(
+    /** What was said; `null` while nothing was. */
+    helped: Boolean?,
+    labels: MfpChatFeedbackLabels,
+    reasons: List<String>,
+    /** `null`: the marked button was touched again. */
+    onRate: (helped: Boolean?) -> Unit,
+    /** "Enviar" of the panel. Nothing in it is required, and the conversation only goes with `shares`. */
+    onDetail: (reason: Int?, shares: Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    /** What was said did not arrive: no thanks, and the panel comes back with it, to be sent again. */
+    failure: String? = null,
+) {
+    val c = MfpTheme.colors
+    var isOpen by rememberSaveable { mutableStateOf(false) }
+    var isThanked by rememberSaveable { mutableStateOf(false) }
+    var reason by rememberSaveable { mutableStateOf<Int?>(null) }
+    var shares by rememberSaveable { mutableStateOf(false) }
+    fun touch(value: Boolean) {
+        val next = value.takeIf { helped != value }
+        isOpen = next == false
+        isThanked = false
+        reason = null
+        shares = false
+        onRate(next)
+    }
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(MfpChatGap)) {
+        Row(
+            // `margin-top: -4px`: closer to the answer than one message to the next.
+            Modifier
+                .layout { measurable, constraints ->
+                    val placeable = measurable.measure(constraints)
+                    val up = 4.dp.roundToPx()
+                    layout(placeable.width, placeable.height - up) { placeable.place(0, -up) }
+                }
+                .semantics { contentDescription = labels.group; isTraversalGroup = true },
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            MfpIconButton(THUMB_UP, labels.helped, { touch(true) }, enabled = enabled, checked = helped == true, quiet = true, glyphSize = 20.dp)
+            MfpIconButton(THUMB_DOWN, labels.notHelped, { touch(false) }, enabled = enabled, checked = helped == false, quiet = true, glyphSize = 20.dp)
+            if (failure == null && (helped == true || (helped == false && isThanked))) {
+                Text(labels.thanks, Modifier.padding(start = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }, color = c.textSecondary, style = chatStyle(13f, 1.3f, FontWeight.Medium))
+            }
+        }
+        if (helped == false && (isOpen || (isThanked && failure != null))) Column(
+            Modifier
+                .fillMaxWidth(.88f)
+                .background(c.bgSurface, RoundedCornerShape(16.dp))
+                .border(1.dp, c.borderDefault, RoundedCornerShape(16.dp))
+                .padding(17.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(labels.reasonTitle, Modifier.semantics { heading() }, color = c.textPrimary, style = chatStyle(15f, 1.3f, FontWeight.Bold))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                reasons.forEachIndexed { index, text -> MfpChip(text, selected = reason == index, onClick = { reason = index.takeIf { it != reason } }, wraps = true) }
+            }
+            MfpCheckbox(labels.share, shares, { shares = it })
+            MfpButton(labels.send, {
+                isOpen = false
+                isThanked = true
+                onDetail(reason, shares)
+            }, size = MfpButtonSize.Small, enabled = enabled)
+        }
+        if (failure != null) Text(failure, Modifier.semantics { liveRegion = LiveRegionMode.Assertive }, color = c.textPrimary, style = chatStyle(15f, 1.45f, FontWeight.Normal))
     }
 }
 

@@ -283,6 +283,20 @@ class RfAliDiario019Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-019) C06 a porção muda em outro aparelho com a tela aberta - o ingrediente mudado aqui leva junto a porção que a pessoa viu`() {
+        openEdit()
+        val diary = s.world.state.diary
+        val seen = entry("registro-005").quantity!!
+        diary.entries = diary.entries.map { if (it.entry.entryId == "registro-005") it.copy(entry = it.entry.copy(name = "Curry do almoço", quantity = seen * 2)) else it }
+        s.world.changes.changed()
+        s.idle()
+        s.exists("Curry do almoço")
+        drag("Arroz branco cru", 60.0)
+        s.click("Salvar")
+        assertEquals(SentDishes.Update(seen, listOf(IngredientAmount(RICE, 60.0))), sent.updates.single())
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-019) C12 Pôr de volta ao alterar - volta com a quantidade da receita`() {
         runBlocking { s.world.gateway.updateDiaryEntry("f", "registro-005", ingredientAmounts = listOf(IngredientAmount(CREAM, 0.0))) }
         openEdit()

@@ -37,7 +37,6 @@ import Testing
         let m = await withFoodBreakfast().adjust(day, .breakfast)
         #expect(MFmt.perServing(try #require(m.content?.shown)) == "1 xícara por porção · 90 kcal")
         await m.choose("Omelete de legumes")
-        if m.confirm != nil { _ = await m.confirmPick() }
         let shown = try #require(m.content?.shown)
         #expect(shown.recipeName == "Omelete de legumes" && shown.serving == nil)
     }
@@ -45,8 +44,7 @@ import Testing
     @Test("[RF-ALI-ALIMENTO-019] C05 Alimento com restrição de um membro - o mesmo aviso de uma receita")
     func c05() async throws {
         let s = try #require(await withFoodBreakfast().adjust(day, .breakfast).content)
-        let conflicts = MenuRules.conflicts(s.info, s.restrictions, restrictionOf: MFmt.restrictionFor)
-        #expect(conflictTexts(conflicts, s.context) == ["Contém leite: atenção à intolerância à lactose de Guilherme"])
+        #expect(conflictTexts(s.allergenConflicts, s.context) == ["Contém leite: atenção à intolerância à lactose de Guilherme"])
     }
 
     @Test("[RF-ALI-ALIMENTO-019] C03 a medida vem do serviço só quando o item é um alimento")

@@ -2,12 +2,15 @@ package com.myfamilypal.feature.assistant.adapters.outbound
 
 import com.myfamilypal.feature.assistant.domain.ActingAs
 import com.myfamilypal.feature.assistant.domain.ActionDomain
+import com.myfamilypal.feature.assistant.domain.ActionResult
 import com.myfamilypal.feature.assistant.domain.AnswerEvent
+import com.myfamilypal.feature.assistant.domain.AssistantAction
 import com.myfamilypal.feature.assistant.domain.AssistantStart
 import com.myfamilypal.feature.assistant.domain.Availability
 import com.myfamilypal.feature.assistant.domain.CardLink
 import com.myfamilypal.feature.assistant.domain.CardState
 import com.myfamilypal.feature.assistant.domain.Conversation
+import com.myfamilypal.feature.assistant.domain.ConversationSummary
 import com.myfamilypal.feature.assistant.domain.Message
 import com.myfamilypal.feature.assistant.domain.MessagePart
 import com.myfamilypal.feature.assistant.domain.MessageState
@@ -15,10 +18,12 @@ import com.myfamilypal.feature.assistant.domain.NoticeKind
 import com.myfamilypal.feature.assistant.domain.ProposalFlag
 import com.myfamilypal.feature.assistant.domain.ProposalItem
 import com.myfamilypal.feature.assistant.domain.ProposalKind
+import com.myfamilypal.feature.assistant.domain.Rating
 import com.myfamilypal.feature.assistant.domain.Resolution
 import com.myfamilypal.feature.assistant.domain.Role
 import com.myfamilypal.feature.assistant.domain.SaidSet
 import com.myfamilypal.feature.assistant.domain.ToolState
+import com.myfamilypal.feature.assistant.domain.UndoState
 import com.myfamilypal.feature.assistant.domain.ViewKind
 import com.myfamilypal.feature.assistant.domain.ViewRow
 import com.myfamilypal.feature.assistant.domain.ViewRowState
@@ -79,6 +84,30 @@ private fun JsonObject.toMessage() = Message(
     },
     parts = getValue("parts").jsonArray.map { it.jsonObject.toPart() },
     isDictated = textOrNull("inputMode") == "voice",
+    rating = when (textOrNull("rating")) {
+        "helped" -> Rating.Helped
+        "not_helped" -> Rating.NotHelped
+        else -> null
+    },
+)
+
+internal fun JsonObject.toConversationSummary() = ConversationSummary(text("conversationId"), text("title"), Instant.parse(text("updatedAt")))
+
+internal fun JsonObject.toAssistantAction() = AssistantAction(
+    actionId = text("actionId"),
+    occurredAt = Instant.parse(text("occurredAt")),
+    summary = text("summary"),
+    outcome = when (text("outcome")) {
+        "done" -> ActionResult.Done
+        "declined" -> ActionResult.Declined
+        "cancelled" -> ActionResult.Cancelled
+        else -> ActionResult.Failed
+    },
+    isConfirmed = textOrNull("confirmation") == "confirmed",
+    targetName = get("target")?.jsonObject?.text("displayName"),
+    requestedBy = textOrNull("requestedBy"),
+    client = get("client")?.jsonObject?.text("name"),
+    isUndone = get("undone")?.jsonPrimitive?.booleanOrNull == true,
 )
 
 private fun JsonObject.toPart(): MessagePart = when (text("type")) {
@@ -103,6 +132,7 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
         meta = textOrNull("meta"),
         targetName = get("target")?.jsonObject?.text("displayName"),
         link = link(),
+        undo = get("undo")?.jsonObject?.toUndo(),
     )
     "notice" -> toNotice()
     "confirmation" -> MessagePart.Confirmation(
@@ -135,6 +165,16 @@ private fun JsonObject.toPart(): MessagePart = when (text("type")) {
     } ?: MessagePart.Unknown
     else -> MessagePart.Unknown
 }
+
+/** Of a newer service, a state this version does not know offers nothing. */
+private fun JsonObject.toUndo() = MessagePart.ResultCard.Undo(
+    state = when (text("state")) {
+        "available" -> UndoState.Available
+        "done" -> UndoState.Done
+        else -> UndoState.Expired
+    },
+    until = textOrNull("until")?.let(Instant::parse),
+)
 
 private fun JsonObject.toSessionAction(): MessagePart {
     val action = when (text("action")) {

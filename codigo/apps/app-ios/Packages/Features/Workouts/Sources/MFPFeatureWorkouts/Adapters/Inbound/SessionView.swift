@@ -15,6 +15,7 @@ public struct SessionView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     /// The phone on its side: the top in one line and the rest in a low strip (RN-SAU-EXECUCAO-019).
     @Environment(\.verticalSizeClass) private var heightClass
+    @MfpTypingOnSide private var typingOnSide
     @MfpLargeTextOnPhone private var largeText
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var field: MfpSetField?
@@ -791,12 +792,15 @@ public struct SessionView: View {
     private func swap(_ e: SessionExercise, _ list: [Exercise]) -> some View {
         let original = e.swappedFrom ?? e.exercise
         let muscles = Fmt.list(original.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
-        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), closeLabel: T.commonClose, maxHeightFraction: 0.9, onDismiss: { model.sheet = nil; model.swapSearching = false }) {
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                Text(T.sessionSwapSheetHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
-                    .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), closeLabel: T.commonClose, maxHeightFraction: 0.9, searches: model.swapSearching, onDismiss: { model.sheet = nil; model.swapSearching = false }) {
+            let tight = model.swapSearching && typingOnSide
+            VStack(alignment: .leading, spacing: tight ? 6 : MfpSpace.s4) {
+                if !tight {
+                    Text(T.sessionSwapSheetHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                }
                 if model.swapSearching {
-                    searchField
+                    searchRow(tight) { model.sheet = nil; model.swapSearching = false }
                     exerciseList(model.found) { x in Task { await model.swap(to: x) } }
                 } else {
                     Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
@@ -806,21 +810,23 @@ public struct SessionView: View {
                 }
             }
             .padding(.top, MfpSpace.s2)
-            .padding(.horizontal, MfpSpace.s5)
+            .padding(.horizontal, tight ? MfpSpace.s4 : MfpSpace.s5)
         }
     }
 
     /// "Adicionar exercício depois deste": a busca da biblioteca na folha; entra depois do atual, com 3 séries.
     private func addSheet(_ e: SessionExercise) -> some View {
-        MfpContainedSheet(T.sessionAddAfter, closeLabel: T.commonClose, maxHeightFraction: 0.9, onDismiss: { model.sheet = nil }) {
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                Text(T.sessionAddAfterHelp(e.exercise.name(Fmt.language))).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
-                    .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
-                searchField
+        MfpContainedSheet(T.sessionAddAfter, closeLabel: T.commonClose, maxHeightFraction: 0.9, searches: true, onDismiss: { model.sheet = nil }) {
+            VStack(alignment: .leading, spacing: typingOnSide ? 6 : MfpSpace.s4) {
+                if !typingOnSide {
+                    Text(T.sessionAddAfterHelp(e.exercise.name(Fmt.language))).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                }
+                searchRow(typingOnSide) { model.sheet = nil }
                 exerciseList(model.found) { x in Task { await model.addAfterCurrent(x) } }
             }
             .padding(.top, MfpSpace.s2)
-            .padding(.horizontal, MfpSpace.s5)
+            .padding(.horizontal, typingOnSide ? MfpSpace.s4 : MfpSpace.s5)
         }
     }
 
@@ -872,6 +878,15 @@ public struct SessionView: View {
                 MfpButton(T.commonSave, large: true) { model.saveSet() }.disabled(model.editedSet == nil)
                     .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
             }
+        }
+    }
+
+    /// The field and, typing with the phone on its side, the "Fechar" of the sheet beside it (SAU-P-56). Always in the row, or
+    /// the field would be another one, without the focus, when "Fechar" comes in.
+    private func searchRow(_ tight: Bool, close: @escaping () -> Void) -> some View {
+        HStack(spacing: MfpSpace.s2) {
+            if tight { MfpIconButton(T.commonClose, glyph: MfpGlyph.close, action: close) }
+            searchField
         }
     }
 

@@ -127,6 +127,8 @@ describe('cards of data, with the real services', () => {
     expect(rows.map(({ title }) => title)).toEqual(['Seg 7', 'Ter 8', 'Qua 9', 'Qui 10', 'Sex 11', 'Sáb 12', 'Dom 13']);
     expect(rows[0]?.detail).toMatch(/^Omelete · (Sopa|Peixe) · Iogurte/);
     expect(await shown(world, 'get_weekly_menu', { date: TODAY })).toBeUndefined();
+    // Also when the model says the week of that day.
+    expect(await shown(world, 'get_weekly_menu', { weekStart: '2026-12-07', date: TODAY })).toBeUndefined();
   });
 
   it('shows the workout of today with what each exercise asks for', async () => {

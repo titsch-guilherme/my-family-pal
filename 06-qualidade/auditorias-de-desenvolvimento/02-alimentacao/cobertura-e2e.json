@@ -1815,7 +1815,8 @@
       "cenario": "C01",
       "titulo": "Compor o almoço com alimentos da busca",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1838,7 +1839,8 @@
       "cenario": "C02",
       "titulo": "Porção de partida",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1861,7 +1863,8 @@
       "cenario": "C03",
       "titulo": "Quantidades de cada pessoa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1884,7 +1887,8 @@
       "cenario": "C04",
       "titulo": "Mudar um item só para uma pessoa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1907,7 +1911,8 @@
       "cenario": "C05",
       "titulo": "Ver a refeição na semana",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1930,7 +1935,8 @@
       "cenario": "C06",
       "titulo": "Adicionar e tirar um item",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1953,7 +1959,8 @@
       "cenario": "C07",
       "titulo": "Aviso de restrição para quem come",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1976,7 +1983,8 @@
       "cenario": "C09",
       "titulo": "Registrar o planejado com vários itens",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -1999,7 +2007,8 @@
       "cenario": "C10",
       "titulo": "Lista de compras com alimentos avulsos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",
@@ -2022,7 +2031,8 @@
       "cenario": "C12",
       "titulo": "Alimento sem refeição marcada",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "39-refeicao-com-varios-alimentos"
     },
     {
       "rf": "RF-ALI-CARDAPIO-021",

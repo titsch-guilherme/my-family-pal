@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 // RF-SAU-EXECUCAO-009 Retomar sessão interrompida, on the web-app over the fake gateways.
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
+import { changesOnTheirWay } from '../src/application/session-use-cases.ts';
+import { NotSent } from '../src/domain/session-gateway.ts';
 import { doneSetCount } from '../src/domain/session.ts';
 import { goBack } from './harness.tsx';
 import { click, heading, open, sessionOf } from './session-helpers.ts';
@@ -61,6 +63,88 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(await screen.findByText('Sessão salva no aparelho. Vamos enviar quando a conexão voltar; até lá ela aparece como “Não sincronizada”.')).toBeTruthy();
     expect(sessionOf(fake, GUILHERME).unsynced).toBe(true);
     expect(fake.state.session.finished).toEqual([]);
+  });
+
+  /** The fake service with a connection that goes and comes. */
+  const withoutConnection = async (path: string) => {
+    const connection = { on: false, refuses: false };
+    const fake = await open(path, {
+      edit: (f) => {
+        const session = f.session as { -readonly [K in keyof typeof f.session]: (typeof f.session)[K] };
+        const answers = () => {
+          if (!connection.on) throw new NotSent(true, null);
+        };
+        const { logSet, saveDraft, finishSession, getActiveSession } = f.session;
+        session.logSet = async (...args) => (answers(), logSet.apply(f.session, args));
+        session.saveDraft = async (...args) => {
+          answers();
+          if (connection.refuses) throw new Error('refused');
+          return saveDraft.apply(f.session, args);
+        };
+        session.getActiveSession = async (...args) => (answers(), getActiveSession.apply(f.session, args));
+        session.finishSession = async (...args) => (connection.on ? finishSession.apply(f.session, args) : { next: null, offline: true });
+        connection.on = true;
+      },
+    });
+    const connect = async () => {
+      connection.on = true;
+      await act(async () => void window.dispatchEvent(new Event('online')));
+    };
+    return { fake, connection, connect };
+  };
+
+  it('[RF-SAU-EXECUCAO-009] C02 séries registradas sem conexão ficam na tela, também ao sair e voltar, e vão uma vez só', async () => {
+    const { fake, connection, connect } = await withoutConnection('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    connection.on = false;
+    await click('Registrar série');
+    expect(await screen.findByText('Não sincronizada')).toBeTruthy();
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(1));
+    await click('Registrar série 2');
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(2));
+    expect(changesOnTheirWay()).toBeGreaterThan(0);
+    await click('Sair da execução (o treino continua em andamento)', 'link');
+    await heading('Treinos');
+    goBack();
+    await heading('Pullover com halter');
+    expect(screen.getAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(2);
+    expect(doneSetCount(sessionOf(fake))).toBe(9);
+    const before = fake.state.session.drafts.length;
+    await connect();
+    await waitFor(() => expect(doneSetCount(sessionOf(fake))).toBe(11));
+    await connect();
+    expect(fake.state.session.drafts).toHaveLength(before + 1);
+    expect(changesOnTheirWay()).toBe(0);
+    // And the workout goes on from there.
+    await click('Registrar série 3');
+    await waitFor(() => expect(doneSetCount(sessionOf(fake))).toBe(12));
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 séries recusadas quando a conexão volta: a tela diz e mostra o que o serviço tem', async () => {
+    const { connection, connect } = await withoutConnection('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    connection.on = false;
+    await click('Registrar série');
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(1));
+    connection.refuses = true;
+    await connect();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    await waitFor(() => expect(screen.queryAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(0));
+    expect(changesOnTheirWay()).toBe(0);
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C02 salvar sem conexão: quando ela volta, o treino vai uma vez só e a tela segue', async () => {
+    const { fake, connection, connect } = await withoutConnection('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    connection.on = false;
+    await click('Salvar treino');
+    expect(await screen.findByText(/Vamos enviar quando a conexão voltar/)).toBeTruthy();
+    expect(fake.state.session.finished).toEqual([]);
+    await connect();
+    await heading('Treinos');
+    await connect();
+    expect(fake.state.session.finished).toHaveLength(1);
+    expect(changesOnTheirWay()).toBe(0);
   });
 
   it('[RF-SAU-EXECUCAO-009] C03 Sessão esquecida', async () => {

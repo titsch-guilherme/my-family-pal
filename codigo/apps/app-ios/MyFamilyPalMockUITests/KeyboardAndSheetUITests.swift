@@ -290,6 +290,37 @@ import XCTest
         XCTAssertTrue(app.buttons["Filtros"].firstMatch.waitForExistence(timeout: 4))
     }
 
+    /// "Trocar" on its side with the keyboard open: the search takes the sheet, the first result is whole under the field,
+    /// and the sheet comes back with the text typed when the keyboard closes (SAU-P-56).
+    func test_RF_SAU_EXECUCAO_005_C13_searchOnItsSide() {
+        restInTheWorkout()
+        tap("Pular descanso")
+        settle()
+        tap("Trocar exercício")
+        tap("Buscar outro exercício")
+        let search = field("Buscar exercício")
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        let help = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'O treino não muda'")).firstMatch
+        XCTAssertTrue(help.waitForExistence(timeout: 4))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        settle()
+        search.tap()
+        search.typeText("supino")
+        settle()
+        XCTAssertTrue(help.waitForNonExistence(timeout: 4), "o texto da folha continua acima da busca")
+        XCTAssertTrue(hittable(app.buttons["Fechar"].firstMatch))
+        // Typing goes on after "Fechar" comes in beside the field: the focus stayed.
+        XCTAssertEqual(search.value as? String, "supino")
+        let first = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'supino'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 4))
+        XCTAssertGreaterThanOrEqual(first.frame.minY, search.frame.maxY)
+        XCTAssertLessThanOrEqual(first.frame.maxY, keyboardTop(), "o primeiro resultado atrás do teclado")
+        keep("tela-trocar-busca-deitada")
+        search.typeText("\n")
+        XCTAssertTrue(help.waitForExistence(timeout: 4), "a folha não voltou")
+        XCTAssertEqual(search.value as? String, "supino")
+    }
+
     /// The notice covers only its card: the list under it opens a goal while it shows.
     func test_RF_SAU_OBJETIVO_005_C01_theListAnswersUnderTheNotice() {
         launch()
