@@ -225,6 +225,8 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   useEffect(() => void (kept = null), []);
   const latest = useRef(chosen);
   latest.current = chosen;
+  /** Each "Registrar" still without an answer: what it logs, and what goes back to "Escolhidos" if it fails. */
+  const trips = useRef(new Set<{ readonly keys: ReadonlySet<string>; back: readonly Chosen[] }>());
   const [detail, setDetail] = useState<Chosen | null>(null);
   const shown = useRef(detail);
   shown.current = detail;
@@ -324,12 +326,31 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
       action: { label: t.addFood.viewDiary, onAction: () => void navigate(diaryLink) },
     });
   };
-  /** Takes out of "Escolhidos" what is on its way to the diary, not to be logged again nor discarded; the answer puts it back. */
-  const takeOut = (items: readonly Chosen[]) => {
-    const out = latest.current.filter((c) => items.some((i) => i.key === c.key));
-    if (out.length === 0) return () => undefined;
-    setChosen((list) => list.filter((c) => !out.includes(c)));
-    return () => setChosen((list) => [...list, ...out.filter((c) => !list.some((x) => x.key === c.key))]);
+  /**
+   * What is on its way to the diary. With `hide` it leaves "Escolhidos", not to be logged again nor discarded. If it
+   * fails it goes back, unless the same item entered the diary meanwhile; with another log of it on its way, that one decides.
+   */
+  const sendOff = (items: readonly Chosen[], hide: boolean) => {
+    const keys = new Set(items.map((i) => i.key));
+    const back = hide ? latest.current.filter((c) => keys.has(c.key)) : [];
+    const trip = { keys, back };
+    trips.current.add(trip);
+    if (back.length > 0) setChosen((list) => list.filter((c) => !back.includes(c)));
+    return {
+      entered: () => {
+        trips.current.delete(trip);
+        for (const other of trips.current) other.back = other.back.filter((c) => !keys.has(c.key));
+      },
+      failed: () => {
+        trips.current.delete(trip);
+        const now = trip.back.filter((c) => {
+          const other = [...trips.current].find((o) => o.keys.has(c.key));
+          if (other && !other.back.some((x) => x.key === c.key)) other.back = [...other.back, c];
+          return !other;
+        });
+        if (now.length > 0) setChosen((list) => [...list, ...now.filter((c) => !list.some((x) => x.key === c.key))]);
+      },
+    };
   };
   const send = (items: readonly Chosen[], by = action) => by.run(() => gateway.logFood(context.familyId, { memberId, date, meal, items: items.map(toLogItem) }));
   const notLogged = (items: readonly Chosen[]) =>
@@ -337,10 +358,10 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
   const log = async (items: readonly Chosen[]) => {
     const from = shown.current;
     const gone = () => left.current || shown.current !== from;
-    const putBack = from ? takeOut(items) : undefined;
+    const trip = sendOff(items, !!from);
     const result = await send(items);
     if (!result) {
-      putBack?.();
+      trip.failed();
       // Who stayed reads the error on the screen.
       if (gone()) {
         action.setError(undefined);
@@ -348,6 +369,7 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
       }
       return;
     }
+    trip.entered();
     if (!from) setChosen((list) => list.filter((c) => !items.some((i) => i.key === c.key)));
     logged(items.length, items.length === 1 ? items[0]!.name : null);
     if (gone()) return;
@@ -360,22 +382,23 @@ export function AddFoodPage({ menu }: { readonly menu?: MenuSearch } = {}) {
 
   /** "Registrar" was tapped and the screen left before its reads arrived: it goes on by itself (RN-ALI-DIARIO-024). */
   const finish = async (items: readonly Chosen[]) => {
-    const putBack = takeOut(items);
+    const trip = sendOff(items, true);
     // The closing screen drops its own reads first; one shared with them would be dropped too.
     await new Promise((resolve) => setTimeout(resolve));
     try {
       if ((await check.conflictsOf(items)).length > 0) {
-        putBack();
+        trip.failed();
         return snackbar({ text: items.length === 1 ? t.addFood.notLoggedRestriction(items[0]!.name) : t.addFood.notLoggedRestrictionCount(String(items.length)) });
       }
     } catch {
-      putBack();
+      trip.failed();
       return notLogged(items);
     }
     if (!(await send(items, behind))) {
-      putBack();
+      trip.failed();
       return notLogged(items);
     }
+    trip.entered();
     logged(items.length, items.length === 1 ? items[0]!.name : null);
   };
 

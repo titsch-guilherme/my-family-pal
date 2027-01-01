@@ -13,6 +13,7 @@ pedido: 98-prompt/2027-01-01-rodada-r43-da-alimentacao.md
 - **Aprovada inteira pelo Guilherme** em 2027-01-01, 14:52 UTC (cartão "Aprovar tudo") e 14:55 UTC ("R43 aprovado").
 - **Web:** os dois textos (`week-full`, `menu-too-large`) em `error-text.ts` do cardápio; "Registrar tudo" termina sozinho, e "Comi o planejado" da mesma refeição fica desativado enquanto o registro está a caminho, para não entrar em dobro. foods 433 e menu 251 testes, nenhum falhou.
 - **DIV-2802 no cardápio** (a DIV está no PR da thread "Limpar os dados ao trocar de família"): "Hoje" carregava para sempre quando a primeira leitura da família falhava, e "Hoje" e "Ajustar refeição" mostravam o erro sem "Tentar de novo". Corrigido, com quatro casos em `rf-app-dados-001.test.tsx`. No domingo, se só o cardápio da semana seguinte falha, a parte de amanhã em "Hoje" mostra o aviso de erro que já existia, com "Tentar de novo", e hoje continua na tela. O Android (`MenuViewModels.kt`) e o iPhone (`MenuModels.swift`) têm esse caso do domingo: descartam a falha e mostram amanhã vazio. Semana, passo a passo e lista de compras já ofereciam a nova tentativa.
+- **DIV-2703**, da revisão do PR 1210: o alimento registrado de novo não volta mais a "Escolhidos" quando o primeiro registro falha.
 - O serviço não muda: já responde com os dois códigos.
 
 ## O que falta

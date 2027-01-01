@@ -258,6 +258,52 @@ describe('RF-ALI-DIARIO-021 Registrar mesmo saindo da tela', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  /** The first answer stays on its way while Banana is chosen and logged again; each of the two is settled by the test. */
+  const logTwice = async () => {
+    const fake = createFakeFoodsGateway(createFakeFoodsState());
+    const answers: { accept: () => void; refuse: () => void }[] = [];
+    const logFood: FoodsGateway['logFood'] = (...args) =>
+      new Promise((resolve, reject) => answers.push({ accept: () => void fake.logFood(...args).then(resolve, reject), refuse: () => reject(new Error('unavailable')) }));
+    const h = await renderFoods('/diary/add?meal=breakfast', { gateway: { getDietaryRestrictions: async () => FREE, logFood } });
+    for (const n of [1, 2]) {
+      await openBanana();
+      await click('Escolher');
+      await openBanana();
+      await click('Registrar');
+      await waitFor(() => expect(answers).toHaveLength(n));
+      await toSearch();
+      expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+    }
+    return { h, first: answers[0]!, second: answers[1]! };
+  };
+  const notLoggedBanana = () => screen.findByText('Não foi possível registrar Banana. Tente de novo.');
+
+  it('[RF-ALI-DIARIO-021] C03 O item registrado de novo enquanto o primeiro registro não respondia não volta aos escolhidos quando este falha', async () => {
+    const { h, first, second } = await logTwice();
+    second.accept();
+    await screen.findByText('Banana registrado no café da manhã.');
+    first.refuse();
+    await notLoggedBanana();
+    await settled(h);
+    expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+  });
+
+  it.each([['o segundo entra', true], ['o segundo também falha', false]] as const)('[RF-ALI-DIARIO-021] C03 O primeiro registro falha com o segundo a caminho, e %s: o item só volta se nenhum entrou', async (_name, enters) => {
+    const { h, first, second } = await logTwice();
+    first.refuse();
+    await notLoggedBanana();
+    expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+    if (enters) {
+      second.accept();
+      await screen.findByText('Banana registrado no café da manhã.');
+      await settled(h);
+      expect(screen.queryByRole('button', { name: 'Registrar 1 item' })).toBeNull();
+    } else {
+      second.refuse();
+      expect(await screen.findByRole('button', { name: 'Registrar 1 item' })).toBeTruthy();
+    }
+  });
+
   /** "Registrar tudo" of the planned dinner tapped, and the sheet closed. */
   const logPlanned = async (gateway: Partial<FoodsGateway>, close = true) => {
     const h = await renderFoods('/diary', { gateway });
