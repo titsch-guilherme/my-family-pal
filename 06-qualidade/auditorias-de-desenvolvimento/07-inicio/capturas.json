@@ -15,11 +15,11 @@
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android ela ainda é a provisória)",
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android e no iPhone ela ainda é a provisória, sem o campo de mensagem: `DIV-1341`)",
       "roteiro": "painel-abrir-assistente",
       "dados": "app com adaptadores simulados",
-      "sha": "783ffa472f",
-      "capturado_em": "2026-12-26T16:29:12",
+      "sha": "f64034326b",
+      "capturado_em": "2027-01-01T03:05:17",
       "origem": "roborazzi"
     },
     {
@@ -165,8 +165,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "96321fb3d0",
-      "capturado_em": "2026-12-31T22:32:59",
+      "sha": "f64034326b",
+      "capturado_em": "2027-01-01T03:05:17",
       "origem": "roborazzi"
     },
     {
@@ -228,8 +228,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "96321fb3d0",
-      "capturado_em": "2026-12-31T22:32:59",
+      "sha": "f64034326b",
+      "capturado_em": "2027-01-01T03:05:17",
       "origem": "roborazzi"
     },
     {
@@ -291,8 +291,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "96321fb3d0",
-      "capturado_em": "2026-12-31T22:32:59",
+      "sha": "f64034326b",
+      "capturado_em": "2027-01-01T03:05:17",
       "origem": "roborazzi"
     },
     {
@@ -354,8 +354,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "96321fb3d0",
-      "capturado_em": "2026-12-31T22:32:59",
+      "sha": "f64034326b",
+      "capturado_em": "2027-01-01T03:05:17",
       "origem": "roborazzi"
     },
     {
@@ -417,8 +417,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "96321fb3d0",
-      "capturado_em": "2026-12-31T22:32:59",
+      "sha": "f64034326b",
+      "capturado_em": "2027-01-01T03:05:17",
       "origem": "roborazzi"
     },
     {
@@ -480,8 +480,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "96321fb3d0",
-      "capturado_em": "2026-12-31T22:32:59",
+      "sha": "f64034326b",
+      "capturado_em": "2027-01-01T03:05:17",
       "origem": "roborazzi"
     },
     {

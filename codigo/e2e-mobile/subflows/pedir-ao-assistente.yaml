@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "pedir ao assistente e esperar a resposta inteira"
+---
+# Na tela Assistente, escreve PEDIDO, envia e espera a resposta acabar ("Parar" sai e volta "Enviar"). Quem responde é o
+# modelo de verdade: o que ele escreve nunca é conferido, só o que o sistema desenha.
+# env: PEDIDO.
+- tapOn: "Mensagem para o assistente"
+- inputText: ${PEDIDO}
+- tapOn: "Enviar"
+- extendedWaitUntil:
+    visible: "Parar"
+    timeout: 5000
+    optional: true
+- extendedWaitUntil:
+    notVisible: "Parar"
+    timeout: 90000
+- runFlow: fechar-teclado-da-conversa.yaml

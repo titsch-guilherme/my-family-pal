@@ -26,6 +26,9 @@ import com.myfamilypal.feature.foods.openFood
 import com.myfamilypal.feature.foods.openReader
 import com.myfamilypal.feature.foods.pot
 import com.myfamilypal.feature.foods.staleTarget
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.fake.planning
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
@@ -62,7 +65,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             "alimentos-detalhe-dependente", "diario-lia-propria" -> FakePersona.Dependent
             else -> FakePersona.Adult
         }
-        val s = FoodsScreens(compose, FoodsWorld(persona) { if (v.caso.id == "adicionar-alimento-receita") plainRecipes(it) else it }, Moldura.de(v))
+        val s = FoodsScreens(compose, FoodsWorld(persona) {
+            when (v.caso.id) {
+                "adicionar-alimento-receita" -> plainRecipes(it)
+                "adicionar-alimento-cardapio-nao-lida" -> unreadRestrictions(it, "lia")
+                else -> it
+            }
+        }, Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
     }
@@ -104,6 +113,25 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         private fun FoodsScreens.editBakery() {
             runBlocking { world.gateway.logFood("familia-silva", "guilherme", DIARY_TODAY, Meal.AfternoonSnack, listOf(LogItem.Quick(Macros(250.0, 8.0, 30.0, 0.0), "Café na padaria"))) }
             editEntry(world.state.diary.entries.last().entry.entryId)
+        }
+
+        private fun FoodsScreens.planning() = apply { world.state.planning() }
+
+        private fun FoodsScreens.pickFood(text: String, name: String) {
+            type("Buscar alimento ou receita", text)
+            tap("Escolher $name")
+        }
+
+        private fun FoodsScreens.swapForSalad() {
+            addToMenu(swap = CURRY)
+            pickFood("grão", "Salada de grão-de-bico")
+            click("Adicionar 1 item")
+        }
+
+        /** The restrictions of [unread] cannot be read (RF-ALI-RESTRICAO-004 C06). */
+        private fun unreadRestrictions(real: FoodsGateway, unread: String) = object : FoodsGateway by real {
+            override suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions> =
+                if (memberId == unread) MfpResult.Failure(MfpError.Network()) else real.getDietaryRestrictions(familyId, memberId)
         }
 
         private fun FoodsScreens.escolherDois() {
@@ -402,6 +430,40 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Calorias rápidas")
                 type("Calorias", "300")
                 type("Descrição", "Festa na escola")
+            },
+            // The same search for the lunch of Monday of the menu (prototype `cardapio*`), with the recents and the measures it draws.
+            adicionar("RF-ALI-CARDAPIO-021", "adicionar-alimento-cardapio-busca") { planning().addToMenu() },
+            adicionar("RF-ALI-CARDAPIO-021", "adicionar-alimento-cardapio-resultados") {
+                planning().addToMenu()
+                type("Buscar alimento ou receita", "feijão")
+            },
+            adicionar("RF-ALI-CARDAPIO-021", "adicionar-alimento-cardapio-detalhe") {
+                addToMenu()
+                openFood("feij", "Feijão preto cozido")
+            },
+            adicionar("RF-ALI-CARDAPIO-021", "adicionar-alimento-cardapio-escolhidos") {
+                planning().addToMenu()
+                tap("Escolher Arroz integral cozido")
+                pickFood("feijão preto", "Feijão preto cozido")
+                type("Buscar alimento ou receita", "")
+                listOf("Ovo cozido", "Salada de folhas").forEach { tap("Escolher $it") }
+                click("Escolhidos (4)")
+                top()
+            },
+            adicionar("RF-ALI-CARDAPIO-021", "adicionar-alimento-cardapio-aviso") {
+                addToMenu()
+                pickFood("arroz integral", "Arroz integral cozido")
+                pickFood("frango grelhado", "Peito de frango grelhado")
+                pickFood("queijo minas", "Queijo minas")
+                click("Escolhidos (3)")
+                top()
+                click("Adicionar 3 itens")
+            },
+            // Without a drawing of its own: the same dialog asking about who could not be read, only evidence.
+            adicionar("RF-ALI-RESTRICAO-004", "adicionar-alimento-cardapio-nao-lida") { swapForSalad() },
+            adicionar("RF-ALI-RESTRICAO-004", "adicionar-alimento-cardapio-sem-lista") {
+                world.state.context = world.state.context!!.copy(members = emptyList(), membersError = MfpError.Network())
+                swapForSalad()
             },
             // ------------------------------------------------------------------ Meta nutricional
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },

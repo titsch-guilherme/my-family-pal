@@ -71,14 +71,24 @@ interface MenuGateway {
 data class MealChange(
     val slot: Slot,
     val recipeId: String? = null,
-    val servings: List<ServingChange> = emptyList(),
-    val amounts: List<AmountChange> = emptyList(),
+    /** The meal as it should be, item by item, in the place of [recipeId] (RN-ALI-CARDAPIO-026). */
+    val items: List<PickedItem> = emptyList(),
+    val byHand: HandChanges = HandChanges(),
     /** Members who go back to the calculated amounts (RN-ALI-CARDAPIO-020). */
     val recalculate: List<String> = emptyList(),
 )
 
-/** An adjust not saved yet that only the service can work out: another dish, or members back to the calculated amounts. */
-data class MealAdjust(val meal: Meal, val recipeId: String? = null, val recalculate: List<String> = emptyList())
+/**
+ * An adjust not saved yet that only the service can work out: another dish or items, or members back to the calculated
+ * amounts. [byHand] is what was already changed and not saved: without it, the service would work that out again (DIV-2701).
+ */
+data class MealAdjust(
+    val meal: Meal,
+    val recipeId: String? = null,
+    val recalculate: List<String> = emptyList(),
+    val items: List<PickedItem> = emptyList(),
+    val byHand: HandChanges = HandChanges(),
+)
 
 /** The meal, and the total of the day of each member with it. */
 data class AdjustedMeal(val meal: MenuMeal, val dayTotals: List<DayTotal>)

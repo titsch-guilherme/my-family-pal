@@ -174,6 +174,20 @@ class MfpNavigationRulesTest {
         assertEquals(listOf<Any>(MfpRoute.Diary()), nav.stackOf(Nutrition))
     }
 
+    /** "Revisar" of the assistant opens the menu on the week it made. */
+    @Test
+    fun `RF-APP-NAV-007 C05 the menu of another week is still the Cardapio section`() {
+        val nav = app()
+        val next = MfpRoute.MenuWeek("2026-12-14")
+        nav.navigate(next)
+        assertEquals(Nutrition, nav.current)
+        assertEquals(MfpRoute.Menu, MfpDestination.sectionOf(next))
+        assertTrue(nav.showsTabBar(imeVisible = false))
+        // The Cardápio tab goes back to the week of today, in its place.
+        nav.navigate(MfpRoute.Menu)
+        assertFalse(next in nav.stackOf(Nutrition))
+    }
+
     @Test
     fun `RF-APP-NAV-009 C04 back after Ver diario from a recipe returns to the recipe`() {
         val nav = app()

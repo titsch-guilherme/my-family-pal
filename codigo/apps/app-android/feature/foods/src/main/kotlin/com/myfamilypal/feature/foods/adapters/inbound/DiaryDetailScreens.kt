@@ -45,6 +45,7 @@ import com.myfamilypal.core.designsystem.components.MfpNutritionLevel
 import com.myfamilypal.core.designsystem.components.MfpNutritionRow
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.DayTurnEffect
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
@@ -128,6 +129,7 @@ private fun PartialNotes(sums: List<NutrientSum>) {
 @Composable
 private fun DiaryDetail(title: String, memberId: String, date: String, viewModel: DiaryViewModel, content: @Composable (DiaryViewModel.Day, FoodDiary) -> Unit) {
     LaunchedEffect(memberId, date) { viewModel.load(memberId, date, onlyThisMember = true) }
+    DayTurnEffect { viewModel.checkToday(follow = false) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)

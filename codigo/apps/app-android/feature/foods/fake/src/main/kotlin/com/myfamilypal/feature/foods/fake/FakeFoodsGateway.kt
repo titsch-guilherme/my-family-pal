@@ -67,7 +67,7 @@ class FakeFoodsState(persona: FakePersona = FakePersona.Adult) {
     var base: List<FakeFood> = BASE_FOODS
     var family: List<FakeFood> = if (persona == FakePersona.EmptyFamily) emptyList() else FAMILY_FOODS
     /** Base foods of the diary's example data, found only by text. */
-    var extra: List<FakeFood> = DIARY_FOODS
+    var extra: List<FakeFood> = DIARY_FOODS + PLATE_FOODS
     /** Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02). */
     var recipesUsing: Map<String, List<String>> = mapOf("alimento-pao-de-queijo-da-vo" to listOf("Café colonial de domingo"))
     var nextId = 1

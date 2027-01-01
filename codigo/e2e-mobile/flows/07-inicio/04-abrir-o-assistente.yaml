@@ -1,0 +1,48 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-005] 04 abrir o assistente pelo Início"
+tags:
+  - 07-inicio
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 04 — Abrir o assistente pelo Início (módulo 07, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia cria a família e toca na entrada do assistente. Só no Android: no iPhone de dev o Assistente não foi lançado, e no
+# web a jornada 01 já confere a entrada. Nada é simulado, e nada é enviado ao assistente.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-INI-RESUMO-005 · C01 Abrir o assistente pelo Início
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Marina Teste"
+- tapOn: "Início"
+- extendedWaitUntil:
+    visible: "Primeiros passos"
+    timeout: 30000
+
+# A entrada fecha o Início, abaixo dos widgets.
+- scrollUntilVisible:
+    element: "Peça algo ao assistente…"
+    direction: DOWN
+- tapOn: "Peça algo ao assistente…"
+- extendedWaitUntil:
+    visible: "Como posso ajudar hoje\\?"
+    timeout: 20000
+- waitForAnimationToEnd
+
+# O foco já está no campo: o que se digita entra nele, sem outro toque, e nada é enviado sozinho.
+- inputText: "quanto falta hoje"
+- assertVisible: "quanto falta hoje"
+- assertVisible: "Enviar"
+- assertVisible: "Como posso ajudar hoje\\?"
+- takeScreenshot: ${PLAT}-e2e-07-04-foco-no-campo
+- runFlow: ../../subflows/fechar-teclado-da-conversa.yaml
+
+# A navegação está no Assistente, e o Início continua a um toque, na mesma rolagem de antes (RN-APP-NAV-004): a entrada.
+- tapOn: "Início"
+- extendedWaitUntil:
+    visible: "Peça algo ao assistente…"
+    timeout: 20000

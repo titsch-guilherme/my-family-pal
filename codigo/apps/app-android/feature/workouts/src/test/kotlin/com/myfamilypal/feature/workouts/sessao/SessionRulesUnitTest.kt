@@ -3,12 +3,14 @@ package com.myfamilypal.feature.workouts.sessao
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LoggedSet
+import com.myfamilypal.feature.workouts.domain.RecordKind
 import com.myfamilypal.feature.workouts.domain.session.LoadChange
 import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
 import com.myfamilypal.feature.workouts.domain.session.SessionChanges
 import com.myfamilypal.feature.workouts.domain.session.SessionPause
 import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
+import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import java.time.LocalDate
@@ -173,5 +175,46 @@ class SessionRulesUnitTest {
         assertNull(one.rest!!.setIndex, "nothing left to announce")
         val back = SessionRules.restoreSet(one, one.exercise(pullover).item.id, rest.exercise(pullover).sets[1], false, now)
         assertEquals(1, back.rest!!.setIndex)
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) a série falada de novo corrige a que já estava, sem outro descanso`() {
+        val said = SessionRules.logSaid(session, pullover, 0, SessionSet(12, 14.0), now, null)
+        val rest = assertNotNull(said.rest)
+        w.clock.advance(20)
+        val corrected = SessionRules.logSaid(said, pullover, 0, SessionSet(10, 16.0), now, null)
+        assertEquals(Triple(true, 10, 16.0), corrected.exercise(pullover).sets[0].let { Triple(it.done, it.reps, it.loadKg) })
+        assertEquals(rest, corrected.rest)
+        assertEquals(1, corrected.exercise(pullover).pendingSet)
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-003) C07 desfazer não mexe no que foi feito depois`() {
+        val before = session.exercise(pullover).sets[0]
+        val item = session.exercise(pullover).item.id
+        val two = SessionRules.log(SessionRules.logSaid(session, pullover, 0, SessionSet(12, 14.0), now, null), pullover, 1, now)
+        val undone = SessionRules.undoSaid(two, item, 0, before, now, null)
+        assertEquals(listOf(false, true, false), undone.exercise(pullover).sets.map { it.done })
+        assertEquals(before, undone.exercise(pullover).sets[0])
+        assertEquals(undone, SessionRules.undoSaid(undone, item, 0, before, now, null), "nothing left to undo")
+        assertEquals(undone, SessionRules.undoSaid(undone, "gone", 0, before, now, null))
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-006) C03 desfazer o pulo guarda o que já tinha sido feito`() {
+        val logged = SessionRules.log(session, pullover, 0, now)
+        val back = SessionRules.unskip(SessionRules.skip(logged, pullover, now), session.exercise(pullover).item.id, now)
+        assertEquals(pullover to false, back.current to back.exercise(pullover).skipped)
+        assertEquals(1, back.exercise(pullover).pendingSet)
+        assertEquals(back, SessionRules.unskip(back, session.exercise(pullover).item.id, now), "only what was skipped")
+    }
+
+    @Test
+    fun `(RF-IA-TREINO-007) C01 o recorde diz o que foi batido`() {
+        val past = listOf(ExerciseSession("s", LocalDate.of(2026, 12, 1), "Puxar 1", listOf(LoggedSet(12, 14.0))))
+        fun kindOf(reps: Int, loadKg: Double) = SessionRules.records(SessionRules.logSaid(session, pullover, 0, SessionSet(reps, loadKg), now, past)) { past }.map { it.kind }
+        assertEquals(listOf(RecordKind.Heaviest), kindOf(12, 16.0))
+        assertEquals(listOf(RecordKind.MostReps), kindOf(14, 14.0))
+        assertEquals(emptyList(), kindOf(12, 14.0))
     }
 }

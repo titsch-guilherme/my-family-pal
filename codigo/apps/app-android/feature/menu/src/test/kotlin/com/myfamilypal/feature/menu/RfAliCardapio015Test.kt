@@ -14,6 +14,7 @@ import com.myfamilypal.feature.menu.domain.AdjustedMeal
 import com.myfamilypal.feature.menu.domain.AmountChange
 import com.myfamilypal.feature.menu.domain.BarScale
 import com.myfamilypal.feature.menu.domain.FlexibleIngredient
+import com.myfamilypal.feature.menu.domain.HandChanges
 import com.myfamilypal.feature.menu.domain.IngredientMeasure
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MealAdjust
@@ -104,7 +105,7 @@ class RfAliCardapio015Test : MenuScreenTest() {
         s.click("Você")
         s.exists("agora 2.167 kcal", substring = true)
         s.click("Salvar")
-        assertEquals(listOf(MealChange(lunch, amounts = listOf(AmountChange("guilherme", rice, 100.0), AmountChange("marina", rice, 50.0)))), sent.toList())
+        assertEquals(listOf(MealChange(lunch, byHand = HandChanges(amounts = listOf(AmountChange("guilherme", rice, 100.0), AmountChange("marina", rice, 50.0))))), sent.toList())
         assertEquals(1, s.world.navigator.backs)
     }
 
@@ -120,7 +121,7 @@ class RfAliCardapio015Test : MenuScreenTest() {
         s.exists("Antes 2.094 kcal, agora 2.197 kcal", substring = true)
         s.absent("Calculada pela meta de cada um.")
         s.click("Salvar")
-        assertEquals(listOf(MealChange(lunch.copy(meal = Meal.Dinner), servings = listOf(ServingChange("guilherme", 1.5)))), sent.toList())
+        assertEquals(listOf(MealChange(lunch.copy(meal = Meal.Dinner), byHand = HandChanges(servings = listOf(ServingChange("guilherme", 1.5))))), sent.toList())
     }
 
     @Test
@@ -131,7 +132,7 @@ class RfAliCardapio015Test : MenuScreenTest() {
         s.drag("Porção", 1.5)
         s.exists("Na receita: 69 g")
         s.click("Salvar")
-        assertEquals(MealChange(lunch, servings = listOf(ServingChange("guilherme", 1.5)), amounts = listOf(AmountChange("guilherme", rice, 120.0), AmountChange("guilherme", "alimento-peito-de-frango", 187.5))), sent.single())
+        assertEquals(MealChange(lunch, byHand = HandChanges(listOf(ServingChange("guilherme", 1.5)), amounts = listOf(AmountChange("guilherme", rice, 120.0), AmountChange("guilherme", "alimento-peito-de-frango", 187.5)))), sent.single())
     }
 
     @Test
@@ -175,7 +176,7 @@ class RfAliCardapio015Test : MenuScreenTest() {
         s.exists("Preparar 206 g no total: Você 100 · Marina 60 · Lia 46")
         s.absent("Voltar ao calculado")
         s.click("Salvar")
-        assertEquals(MealChange(lunch, amounts = listOf(AmountChange("guilherme", rice, 100.0)), recalculate = listOf("marina")), sent.last())
+        assertEquals(MealChange(lunch, byHand = HandChanges(amounts = listOf(AmountChange("guilherme", rice, 100.0))), recalculate = listOf("marina")), sent.last())
         assertFalse(s.world.meal(FAKE_MENU_TODAY, Meal.Lunch)!!.flexibleIngredients.first().members[1].manual)
     }
 
@@ -225,8 +226,7 @@ class RfAliCardapio015Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-015) trocar o prato mostra a porção sugerida e o dia com ele, antes de salvar`() {
         val s = screens(MenuWorld { Sent(it, sent) })
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.click("Trocar a receita")
-        s.click("Salada de grão-de-bico")
+        s.swap(pickedRecipe(SALAD, "Salada de grão-de-bico"))
         s.exists("Salada de grão-de-bico")
         assertEquals("1,75 porção, na receita: 1 porção", spoken("Porção"))
         s.exists("Sugerida para manter as calorias da receita anterior.")
@@ -240,11 +240,8 @@ class RfAliCardapio015Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-015) voltar ao prato que já estava desfaz a troca`() {
         val s = screens(MenuWorld { Sent(it, sent) })
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)
-        s.click("Trocar a receita")
-        s.click("Salada de grão-de-bico")
-        s.click("Trocar a receita")
-        s.click("Frango ao curry com arroz")
-        s.click("Usar mesmo assim")
+        s.swap(pickedRecipe(SALAD, "Salada de grão-de-bico"))
+        s.swap(pickedRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz"))
         s.exists("Arraste para ver o dia mudar.")
         s.click("Salvar")
         assertEquals(emptyList(), sent.toList())
@@ -260,7 +257,7 @@ class RfAliCardapio015Test : MenuScreenTest() {
         // Who is not in the list still counts in what there is to prepare.
         s.exists("Preparar 176 g no total: Você 70")
         s.click("Salvar")
-        assertEquals(listOf(MealChange(lunch, amounts = listOf(AmountChange("guilherme", rice, 70.0)))), sent.toList())
+        assertEquals(listOf(MealChange(lunch, byHand = HandChanges(amounts = listOf(AmountChange("guilherme", rice, 70.0))))), sent.toList())
         assertEquals(1, s.world.navigator.backs)
     }
 

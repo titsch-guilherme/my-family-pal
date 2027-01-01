@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-fo
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
 rf: RF-IA-RECEITA-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-31
 ---
 
 # Validação — RF-IA-RECEITA-001 Criar uma receita a partir de foto ou de texto
@@ -72,40 +72,55 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Texto colado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C01 Texto colado | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Texto colado | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Texto colado | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Texto colado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Escolher a foto | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C02 Escolher a foto | ali, and, ios |  |  |  |  |  |
+| C02 Escolher a foto | ali, ios |  |  |  |  |  |
+| C02 Escolher a foto | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Escolher a foto | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
 | C02 Escolher a foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Foto de uma receita escrita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 Foto de uma receita escrita | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de uma receita escrita | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de uma receita escrita | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de uma receita escrita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ingrediente ligado ao catálogo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Ingrediente ligado ao catálogo | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Ingrediente ligado ao catálogo | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Ingrediente ligado ao catálogo | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ingrediente ligado ao catálogo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Ingrediente não encontrado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C05 Ingrediente não encontrado | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Ingrediente não encontrado | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Ingrediente não encontrado | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Ingrediente não encontrado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Quantidade ilegível ou ausente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C06 Quantidade ilegível ou ausente | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Quantidade ilegível ou ausente | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Quantidade ilegível ou ausente | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Quantidade ilegível ou ausente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Salvar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C07 Salvar | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Salvar | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Salvar | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Salvar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Foto que não é receita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C08 Foto que não é receita | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Foto que não é receita | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Foto que não é receita | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Foto que não é receita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C09 Foto não é guardada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E2 | passou |
-| C09 Foto não é guardada | ali, and, ios |  |  |  |  |  |
+| C09 Foto não é guardada | ali, ios |  |  |  |  |  |
+| C09 Foto não é guardada | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C09 Foto não é guardada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
 | C09 Foto não é guardada | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C10 Arquivo não aceito | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E2 | passou |
-| C10 Arquivo não aceito | ali, and, ios |  |  |  |  |  |
+| C10 Arquivo não aceito | ali, ios |  |  |  |  |  |
+| C10 Arquivo não aceito | and | mockado (Compose + Robolectric) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/PhotoMessageTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C10 Arquivo não aceito | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
 | C10 Arquivo não aceito | web | mockado (Vitest + Testing Library) | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C11 Link de site | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C11 Link de site | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Link de site | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Link de site | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Link de site | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C12 Dependente com conta | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C12 Dependente com conta | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | ali, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | and | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C12 Dependente com conta | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
@@ -117,6 +132,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `2092adc6` | Local Linux (nuvem): Vitest (api-agente 331, infra 168) | passou | PR titsch-guilherme/my-family-pal#510; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `cac314cb` | Local Linux (nuvem): Vitest (api-agente 392) | passou | PR titsch-guilherme/my-family-pal#539; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E3 | 2026-12-24 | `1a3142d5` | Local Linux (nuvem): Vitest (assistant 122, ui-web 121) e capturas no Chromium (48, 44 comparadas) | passou | PR titsch-guilherme/my-family-pal#522; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E4 | 2026-12-31 | `917ea05ce1` | Local Linux (nuvem): Gradle, suíte JVM do app Android (4.822 testes) e capturas do Roborazzi | passou | PR titsch-guilherme/my-family-pal#1123; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

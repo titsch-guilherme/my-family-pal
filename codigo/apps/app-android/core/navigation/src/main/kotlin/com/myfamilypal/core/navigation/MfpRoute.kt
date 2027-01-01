@@ -67,6 +67,9 @@ sealed interface MfpRoute : NavKey {
 
     /** "Código de barras" of "Escolha o ingrediente": the food found or registered goes back to the form (RN-ALI-ALIMENTO-024). */
     @Serializable data class IngredientBarcode(val ingredientFor: IngredientFor) : MfpRoute
+
+    /** "Abrir leitor" of the assistant: the code read goes back to the conversation (RF-IA-CONVERSA-010). */
+    @Serializable data object AssistantBarcode : MfpRoute
     @Serializable data class FoodEdit(val foodId: String) : MfpRoute
     @Serializable data class FoodMeasures(val foodId: String) : MfpRoute
     @Serializable data class FoodAllergens(val foodId: String) : MfpRoute
@@ -114,8 +117,17 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class RecipeEdit(val recipeId: String) : MfpRoute
     @Serializable data object Menu : MfpRoute
 
+    /** The menu of the week of [week] (ISO), as the web's `?week=`: where "Revisar" of the assistant opens. It is still the Cardápio section. */
+    @Serializable data class MenuWeek(val week: String) : MfpRoute
+
     /** Cardápio da família (módulo 02): ajustar uma refeição (`date` ISO, `meal` do contrato) e o cardápio de hoje. */
     @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
+
+    /**
+     * The search of the diary for a meal of the menu (RF-ALI-CARDAPIO-021): [room] items still fit, or one goes in the place of
+     * [swap]. What is picked comes back in [PickedFoods].
+     */
+    @Serializable data class MenuFoodSearch(val date: String, val meal: String, val room: Int, val swap: String? = null) : MfpRoute
     @Serializable data object MenuToday : MfpRoute
 
     /** "Montar passo a passo" of the week that starts on [week] (ISO; RF-ALI-CARDAPIO-016); [resume] opens the first day still to choose. */

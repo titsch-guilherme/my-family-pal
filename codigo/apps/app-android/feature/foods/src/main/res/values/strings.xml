@@ -326,6 +326,10 @@
     <string name="recipes_add_ingredient">Add ingredient</string>
     <string name="recipes_ingredient">Ingredient</string>
 
+    <string name="menu_restrictions_unread">We couldn\'t read %1$s\'s restrictions.</string>
+    <string name="menu_restrictions_unread_all">We couldn\'t read everyone\'s restrictions.</string>
+    <string name="menu_restrictions_unread_many">We couldn\'t read the restrictions of %1$s.</string>
+
     <string name="nutrition_unit_oz">oz</string>
     <string name="nutrition_unit_fl_oz">fl oz</string>
     <string name="nutrition_ounces">ounces</string>
@@ -451,6 +455,9 @@
 
     <string name="foods_error_in_recipes">This food is in the recipes %1$s. Take it out of them before deleting.</string>
 
+    <string name="menu_day_group">%1$s, %2$s</string>
+    <string name="menu_incompatible_meal">The recipe is for %1$s: the category does not match %2$s.</string>
+    <string name="menu_use_anyway">Use anyway</string>
     <string name="menu_fewer_warnings">Show less</string>
     <string name="menu_flexible_ingredients">Flexible ingredients</string>
     <string name="menu_in_recipe">In the recipe: %1$s</string>
@@ -485,4 +492,17 @@
     <string name="targets_floor_applied">The app doesn\'t suggest less than %1$s kcal a day. A slower pace keeps the calculation above this floor.</string>
     <string name="targets_target_not_below">To lose weight, the target must be below your current weight (%1$s %2$s).</string>
     <string name="targets_target_not_above">To gain weight, the target must be above your current weight (%1$s %2$s).</string>
+
+    <string name="add_food_menu_overline">Menu · %1$s</string>
+    <string name="add_food_add_to">Add to %1$s</string>
+    <string name="add_food_add_count">Add %1$s items</string>
+    <string name="add_food_add_count_one">Add 1 item</string>
+    <string name="add_food_starting_summary">Selected: %1$s items · %2$s kcal. The app works out each person\'s amount from these.</string>
+    <string name="add_food_starting_summary_one">Selected: 1 item · %1$s kcal. The app works out each person\'s amount from this one.</string>
+    <string name="add_food_starting_portion">This is the starting portion. The app works out how much fits each person\'s target.</string>
+    <string name="add_food_use_list_confirm">The warning doesn\'t stop you: use the %1$s items for %2$s anyway?</string>
+    <string name="add_food_use_confirm">The warning doesn\'t stop you: use it for %1$s anyway?</string>
+
+    <string name="menu_meal_full">A meal can have up to 10 items.</string>
+    <string name="menu_plate_more">%1$s, %2$s and %3$s more</string>
 </resources>

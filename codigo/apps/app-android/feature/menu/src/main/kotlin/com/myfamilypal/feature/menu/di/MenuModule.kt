@@ -42,6 +42,7 @@ object MenuModule {
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Menu> { MenuRoute() }
+        scope.entry<MfpRoute.MenuWeek> { MenuRoute(week = it.week) }
         scope.entry<MfpRoute.MenuMeal> { MenuMealRoute(it.date, it.meal) }
         scope.entry<MfpRoute.MenuPlan> { MenuPlanRoute(it.week, it.resume) }
         scope.entry<MfpRoute.MenuToday> { MenuTodayRoute() }

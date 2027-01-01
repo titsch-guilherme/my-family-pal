@@ -213,7 +213,7 @@ onFlowComplete:
     visible: "Sugestões para a meta e as restrições de todos\\."
     timeout: 20000
 - scrollUntilVisible:
-    element: "Ver todas"
+    element: "Não planejar"
     direction: DOWN
 - assertNotVisible: "(.*, )?Frango grelhado(, .*)?"
 
@@ -237,26 +237,29 @@ onFlowComplete:
     text: "${output.domingo}"
     above: "Trocar almoço"
 
-# "Ver todas" mostra o frango com o aviso da dieta e deixa escolher (CARDAPIO-016 C05).
+# O frango não é sugestão, mas está na busca, que avisa ao confirmar (CARDAPIO-016 C05).
 - tapOn: "Trocar almoço"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Buscar alimento ou receita"
+          direction: UP
+- runFlow:
+    file: ../../subflows/centralizar-no-iphone.yaml
+    env:
+      ALVO: "Buscar alimento ou receita"
+- tapOn: "Buscar alimento ou receita"
+- runFlow:
+    file: ../../subflows/escolher-para-o-cardapio.yaml
+    env:
+      ITEM: "Frango grelhado"
 - extendedWaitUntil:
-    visible: "Ver todas"
-    timeout: 20000
-- scrollUntilVisible:
-    element: "Ver todas"
-    direction: DOWN
-    centerElement: true
-- tapOn: "Ver todas"
-- extendedWaitUntil:
-    visible: "Almoço: todas as receitas"
+    visible: ".*[Nn]ão combina com a dieta vegetariana de .*"
     timeout: 15000
-- scrollUntilVisible:
-    element: "(.*, )?Não combina com a dieta de .*"
-    direction: DOWN
-- takeScreenshot: ${PLAT}-e2e-02-33-todas-as-receitas
-- tapOn:
-    text: "(.*, )?Frango grelhado(, .*)?"
-    below: "Almoço: todas as receitas"
+- takeScreenshot: ${PLAT}-e2e-02-33-aviso-da-dieta
+- tapOn: "Usar mesmo assim"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Trocar almoço"
