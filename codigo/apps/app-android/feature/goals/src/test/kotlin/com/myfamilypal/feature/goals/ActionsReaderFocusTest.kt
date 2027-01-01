@@ -16,6 +16,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 
 /** With a screen reader, what opens from "Mais ações" of a goal gives the focus back to it when it closes (DIV-2659). */
 @RunWith(RobolectricTestRunner::class)
@@ -69,5 +70,25 @@ class ActionsReaderFocusTest {
         app.settle()
         app.tap("Registrar peso")
         app.control("Mais ações").assertIsNotFocused()
+    }
+
+    @Test
+    fun `(RNF-USAB-006) after the edition is left the reader is on the actions of the goal`() {
+        val app = opened()
+        app.tap("Mais ações")
+        app.tap("Editar nome, alvo ou prazo")
+        app.tap("Voltar")
+        app.settle()
+        app.control("Mais ações").assertIsFocused()
+    }
+
+    @Test
+    fun `(RNF-USAB-006) after the deletion is given up the reader is on the actions of the goal`() {
+        val app = opened()
+        app.tap("Mais ações")
+        app.tap("Excluir")
+        compose.runOnIdle { @Suppress("DEPRECATION") ShadowDialog.getShownDialogs().last { it.isShowing }.onBackPressed() }
+        app.settle()
+        app.control("Mais ações").assertIsFocused()
     }
 }
