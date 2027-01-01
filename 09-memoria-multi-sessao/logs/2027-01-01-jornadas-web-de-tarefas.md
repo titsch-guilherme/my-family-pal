@@ -1,7 +1,7 @@
 ---
 status: ativo
 data: 2027-01-01
-resumo: "Quatro jornadas E2E do web de Tarefas e calendário, com os 80 cenários do web cobertos na matriz; rodadas com o web-app local sobre a API de dev, porque o módulo segue escondido no site de dev"
+resumo: "Quatro jornadas E2E do web de Tarefas e calendário, com os 80 cenários do web na matriz, e cinco jornadas de 00 e 07 com sete destinos; as nove passaram contra o site publicado de dev"
 pedido: 98-prompt/2027-01-01-jornadas-web-de-tarefas.md
 ---
 
@@ -19,3 +19,6 @@ pedido: 98-prompt/2027-01-01-jornadas-web-de-tarefas.md
 - **Para a próxima rodada do 07:** a tabela do RF-INI-ATALHO-003 C01 diz que não há E2E porque dev tem cinco destinos; isso deixa de valer no web.
 - **Ordem:** este PR entra depois do que mostra o módulo em dev, com as nove jornadas rodadas contra o site publicado. Antes disso o portão fica bloqueado só por essa suíte.
 - **Reenvio dos membros em `dev`:** terminou às 09:59 UTC, e as 790 mensagens dos lembretes saíram da DLQ até 10:08 UTC. Quem rodou foi a thread da MMB, pelo coordenador; os números são os que ele passou, sem conferência direta da AWS por esta thread. Números e plano de `prod` no runbook 3.5 de `07-devops/operacao`.
+- **Rodada contra o site publicado (2027-01-01, 12:09 a 12:21 UTC):** `dev.my-family-pal.com` em 323acec64e, que já mostra o módulo (PR 1160). As nove jornadas deste PR passaram (08: 4, 00: 2, 07: 3), em série e com contas de teste. Os itens acima que diziam "falta" ficam resolvidos.
+- **Jornada 09/01:** travou uma vez e passou na segunda, sem mudança. A causa é da jornada: quem entra por convite já está a caminho do Início, e a apresentação abre uns 250 ms depois da checagem, por cima do link que a jornada ia tocar; o toque não tinha limite. Agora tem, e a jornada aceita as duas ordens.
+- **r11 confirmada:** o Guilherme respondeu "Aprovados" (12:09 UTC, chat do projeto) ao resumo das rodadas, que trazia a parada do cronômetro ao sair da conta. `DEC-1266` e `PQ-2692` deixam de estar "a revisar". A `DEC-1267` não estava no resumo e continua a revisar.
