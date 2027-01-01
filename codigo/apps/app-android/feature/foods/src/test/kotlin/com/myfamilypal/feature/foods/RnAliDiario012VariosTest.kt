@@ -426,6 +426,10 @@ class RnAliDiario012VariosTest : FoodsScreenTest() {
         reads.hold!!.complete(Unit)
         s.idle()
         s.absent(reason)
+        // "Registrar tudo" is asked again for what is checked now.
+        assertEquals(before, s.before)
+        s.click("Registrar tudo")
+        s.absent(reason)
         assertEquals(before + 1, s.before)
     }
 }

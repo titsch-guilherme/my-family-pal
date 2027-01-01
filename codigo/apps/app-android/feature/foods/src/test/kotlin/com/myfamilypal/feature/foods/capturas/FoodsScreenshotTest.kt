@@ -29,6 +29,7 @@ import com.myfamilypal.feature.foods.staleTarget
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.fake.planning
+import com.myfamilypal.feature.foods.fake.FakeFood
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
@@ -122,9 +123,15 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             tap("Escolher $name")
         }
 
-        private fun FoodsScreens.swapForSalad() {
+        private fun FoodsScreens.swapForBeans() {
+            // The prototype's ladle of carioca beans is of 100 g.
+            fun List<FakeFood>.asDrawn() = map { if (it.foodId == "alimento-feijao-carioca-cozido") it.copy(per100 = Macros(127.0, 9.0, 23.0, 0.5), nutrientsPer100 = emptyMap(), measures = it.measures.map { m -> m.copy(baseAmount = 100.0) }) else it }
+            world.state.base = world.state.base.asDrawn()
+            world.state.extra = world.state.extra.asDrawn()
             addToMenu(swap = CURRY)
+            // As drawn, none of the results on screen is the chosen one.
             pickFood("grão", "Salada de grão-de-bico")
+            type("Buscar alimento ou receita", "feijão")
             click("Adicionar 1 item")
         }
 
@@ -459,11 +466,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 top()
                 click("Adicionar 3 itens")
             },
-            // Without a drawing of its own: the same dialog asking about who could not be read, only evidence.
-            adicionar("RF-ALI-RESTRICAO-004", "adicionar-alimento-cardapio-nao-lida") { swapForSalad() },
+            adicionar("RF-ALI-RESTRICAO-004", "adicionar-alimento-cardapio-nao-lida") { swapForBeans() },
             adicionar("RF-ALI-RESTRICAO-004", "adicionar-alimento-cardapio-sem-lista") {
                 world.state.context = world.state.context!!.copy(members = emptyList(), membersError = MfpError.Network())
-                swapForSalad()
+                swapForBeans()
             },
             // ------------------------------------------------------------------ Meta nutricional
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },
