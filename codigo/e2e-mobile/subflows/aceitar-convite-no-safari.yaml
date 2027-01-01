@@ -21,14 +21,15 @@ name: aceitar o convite pelo web-app no Safari
     timeout: 30000
 # A apresentação do app aparece na primeira visita e cobre a navegação (vista em dev em 2026-12-24): pula.
 # Num navegador que já a viu, vem só a novidade, com "Entendi" (vista em dev em 2027-01-01).
+# Com mais de cinco destinos, Família fica dentro de "Mais" (visto em dev em 2027-01-01, com Tarefas e calendário).
 - extendedWaitUntil:
-    visible: "Família|Pular|Entendi"
+    visible: "Família|Mais|Pular|Entendi"
     timeout: 30000
 - tapOn:
     text: "Pular|Entendi"
     optional: true
 - extendedWaitUntil:
-    visible: "Família"
+    visible: "Família|Mais"
     timeout: 30000
 - takeScreenshot: ${PLAT}-e2e-03-safari-depois-do-aceite
 # A pessoa fecha o Safari e volta ao app. (Com o Safari aberto por trás, o Maestro continua lendo a tela dele.)
