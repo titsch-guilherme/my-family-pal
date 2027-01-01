@@ -8415,6 +8415,12 @@
       "aprovados": 28,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2027-01-01-r43",
+      "gerada_em": "2027-01-01T03:50:53",
+      "itens": 228,
+      "registrada_em": null
     }
   ],
   "auditorias": [
