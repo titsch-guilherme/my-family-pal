@@ -1,39 +1,11 @@
-import { applyFamilyEvent, copySks, mainSk, occurrenceKey, type AnyDoc, type CalendarEvent, type FamilyDirectory, type TaskSeries } from '@mfp/servico-tarefas-e-calendario-shared';
-import { itemOf } from '@mfp/servico-tarefas-e-calendario-shared/dynamodb';
+import { copySks, occurrenceKey, type CalendarEvent } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { StoredItem } from '@mfp/service-kit/data-erasure';
 import { describe, expect, it } from 'vitest';
-import { leaveShared, withoutMember } from '../src/application/member-erasure.ts';
-import { daily, FAMILY, members, setup, WED, weekly } from './helpers.ts';
+import { withoutMember } from '../src/application/member-erasure.ts';
+import { daily, FAMILY, members, WED, weekly } from './helpers.ts';
+import { chore, family } from './member-family.ts';
 
 const THU = '2026-12-24';
-
-/** The family and the erasure of a member as the Lambda does it: the commits first, and then item by item. */
-const family = async () => {
-  const t = await setup();
-  let ids = 0;
-  const leave = leaveShared({ repo: t.repo, directory: t.members, clock: { now: t.now }, ids: { next: () => `N${String((ids += 1)).padStart(25, '0')}` } });
-  const gone = async (memberId: string) => {
-    const before = (await t.members.get(FAMILY)) as FamilyDirectory;
-    t.members.families.set(FAMILY, applyFamilyEvent(before, 'MemberRemoved', { memberId }, t.now().toISOString()) as FamilyDirectory);
-  };
-  const erase = async (memberId: string) => {
-    await leave(FAMILY, memberId);
-    for (const [key, doc] of t.repo.docs) {
-      const item = itemOf(doc, mainSk(doc.kind, doc.id)) as unknown as StoredItem;
-      const left = withoutMember(item, memberId);
-      if (!left) t.repo.docs.delete(key);
-      else if (left !== item) {
-        const { PK: _pk, SK: _sk, entity: _entity, ...next } = left;
-        t.repo.docs.set(key, next as unknown as AnyDoc);
-      }
-    }
-  };
-  const doc = <D extends AnyDoc>(kind: D['kind'], id: string) => t.repo.docs.get(`${FAMILY}|${kind}|${id}`) as D | undefined;
-  const key = (seriesId: string, date: string | null, memberId: string | null) => occurrenceKey({ seriesId, date, memberId, dayPart: null });
-  return { ...t, erase, leave: async (memberId: string) => (await gone(memberId), erase(memberId)), gone, task: (id: string) => doc<TaskSeries>('TASK', id) as TaskSeries, doc, key };
-};
-
-const chore = (title: string, more: object = {}) => ({ title, assignment: members('theo'), ...more });
 
 describe('[RNF-PRIV-006] [RN-TAR-CHORE-015] a member who is no longer in the family (TAR-P-18)', () => {
   it('their routines end, and one of several members goes on with the others', async () => {
@@ -139,7 +111,9 @@ describe('[RNF-PRIV-006] [RN-TAR-CHORE-015] a member who is no longer in the fam
     const beds = await t.chore('guilherme', chore('Arrumar o quarto', { date: WED, stars: 3 }));
     await t.mark('theo', t.key(beds, WED, 'theo'));
     await t.send('guilherme', 'AdjustStars', { memberId: 'maya', amount: 2, reason: 'Ajuda' });
-    await t.send('theo', 'RequestReward', { rewardId: both });
+    await t.send('guilherme', 'AdjustStars', { memberId: 'theo', amount: 5, reason: 'Ajuda' });
+    const asked = await t.send('theo', 'RedeemReward', { rewardId: both, memberId: 'theo', expectedCost: 1 });
+    expect([asked.status, [...t.repo.docs.values()].filter((d) => d.kind === 'REQUEST').length]).toEqual([200, 1]);
     await t.leave('theo');
     const kinds = [...t.repo.docs.values()].map((d) => d.kind);
     expect(kinds.filter((k) => ['REQUEST', 'DAYDONE', 'MARK'].includes(k))).toEqual([]);

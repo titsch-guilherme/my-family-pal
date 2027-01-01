@@ -2,7 +2,7 @@
 // others too goes on without them, by commits with their events, and then what is only theirs is erased item by item.
 import { copySks, parseKey, type FamilyDirectory, type TaskMark } from '@mfp/servico-tarefas-e-calendario-shared';
 import { isOfMember, type MemberErasure } from '@mfp/service-kit/data-erasure';
-import { isAbout, isConnectionFor, isEventOf, keysToRead, leave, type Shared } from '../domain/member-gone.ts';
+import { isAbout, isConnectionFor, isEventOf, leave, type Shared } from '../domain/member-gone.ts';
 import { Work } from '../domain/work.ts';
 import type { Clock, IdGenerator, MemberDirectory, TaskRepository } from '../ports/task-repository.ts';
 import { SYSTEM, systemMeta } from './system.ts';
@@ -15,6 +15,8 @@ export interface MemberErasureDeps {
 }
 
 const FIRST_DAY = '1970-01-01';
+/** Before every date, where the marks of a task without a date are. */
+const NO_DATE = '0000-00-00';
 /** After every date, with room for the days the search adds. */
 const FAR = '9998-12-31';
 
@@ -27,29 +29,35 @@ export const leaveShared = ({ repo, directory, clock, ids }: MemberErasureDeps) 
     const known = await directory.get(familyId);
     if (!known) return;
     const members: FamilyDirectory = known;
-    const write = async (doc: Shared, keys: ReadonlyArray<string> = []): Promise<void> => {
-      const marks = keys.length > 0 ? await repo.marks(familyId, keys) : [];
+    const write = async (doc: Shared, marks: ReadonlyArray<TaskMark> = []): Promise<void> => {
       const work = new Work({ now: clock.now(), newId: () => ids.next() }, members, SYSTEM, [doc, ...marks]);
-      leave(work, doc, memberId);
-      await repo.commit({ familyId, change: work.change(), meta: systemMeta(ids.next()) });
+      leave(work, doc, memberId, marks);
+      const change = work.change();
+      if (change.puts.length > 0) await repo.commit({ familyId, change, meta: systemMeta(ids.next()) });
     };
     const rules = new Work({ now: clock.now(), newId: () => ids.next() }, members, SYSTEM, []);
-    const today = rules.now.slice(0, 10);
-    for (const series of await repo.everyTask(familyId)) if (isAbout(rules, series, memberId)) await write(series, keysToRead(series, today));
+    const tasks = (await repo.everyTask(familyId)).filter((series) => isAbout(rules, series, memberId));
+    // Whoever stays may have done a time of theirs on any day, and only the marks know it.
+    const marks = Map.groupBy(tasks.length > 0 ? await repo.marksBetween(familyId, NO_DATE, FAR) : [], (mark) => mark.seriesId);
+    for (const series of tasks) await write(series, marks.get(series.id));
     for (const event of await repo.events(familyId, FIRST_DAY, FAR)) if (isEventOf(event, memberId)) await write(event);
     for (const reward of await repo.rewards(familyId)) if (reward.memberIds?.includes(memberId)) await write(reward);
     for (const connection of await repo.connections(familyId)) if (isConnectionFor(connection, memberId)) await write(connection);
   };
 
-/** A time of anyone's chore they did stays as handled, without saying by whom: it would come back as something to do. */
+/**
+ * A time of anyone, or of somebody else, that they did stays as handled, without saying by whom: it would come back as
+ * something to do. Their own times go.
+ */
 const markWithout = (mark: TaskMark, memberId: string): TaskMark | undefined => {
-  const { completion, claimedBy, skip } = mark;
-  const owner = parseKey(mark.id)?.memberId;
+  const { completion, claimedBy } = mark;
+  const isTheirs = parseKey(mark.id)?.memberId === memberId;
+  const by = SYSTEM.memberId;
   if (completion?.countsFor === memberId) {
-    return owner === null ? { ...mark, completion: null, claimedBy: null, skip: { by: SYSTEM.memberId, on: completion.date }, starsEarned: 0, version: mark.version + 1 } : undefined;
+    return isTheirs ? undefined : { ...mark, completion: null, claimedBy: null, skip: { by, on: completion.date }, starsEarned: 0, updatedBy: by, version: mark.version + 1 };
   }
-  if (owner === memberId && !completion) return undefined;
-  return claimedBy === memberId ? { ...mark, claimedBy: null, skip, version: mark.version + 1 } : mark;
+  if (isTheirs && !completion) return undefined;
+  return claimedBy === memberId ? { ...mark, claimedBy: null, updatedBy: by, version: mark.version + 1 } : mark;
 };
 
 /**
