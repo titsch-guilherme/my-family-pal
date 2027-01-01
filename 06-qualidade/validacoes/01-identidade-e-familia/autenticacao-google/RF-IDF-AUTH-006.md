@@ -48,16 +48,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sessão expirada ou revogada | ios | mockado (integração: CognitoSessionProvider e HTTPTokenEndpoint reais, /oauth2/token simulado em URLProtocol) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/SessionAcrossLaunchesTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | ios | unidade (AppSession sobre o CognitoSessionProvider, com o /oauth2/token simulado) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Sessão expirada ou revogada | ios | integração (app montado, adaptadores em memória, no simulador) | `codigo/apps/app-ios/MyFamilyPalMockTests/PersonChangeTests.swift` | Local (simulador iPhone, macOS) | E16 | passou |
-| C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E22 | passou |
 | C01 Reabrir o app com sessão válida | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
-| C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E22 | passou |
 | C02 Sessão expirada ou revogada | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
-| C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E21 | passou |
+| C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E22 | passou |
 | C01 Reabrir o app com sessão válida | web | E2E (Playwright caixa preta contra dev: recarga e aba nova) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | web | E2E (Playwright caixa preta contra dev: aba nova, recarga e login com `returnTo`) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E11 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | and | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | ios | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E21 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade (Vitest, cliente HTTP sem poder renovar a sessão) | `codigo/pacotes/web-networking/tests/http-client.test.ts` | Local (Vitest) | E22 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade + UI (jsdom, rota pública das chaves do login) | `codigo/pacotes/web-runtime/tests/runtime.test.tsx` | Local (Vitest) | E22 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2026-12-27 | `34e708b06d` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#925 (branch `claude/excluir-conta-senha-android`), DIV-2213: quem acaba de criar ou de entrar numa família abre o app sem conexão, sem os dados da família anterior; suíte JVM do módulo 01 no app, 3.614 testes, nenhum falhou |
 | E20 | 2026-12-27 | `3672382991` | dev (Maestro, emulador Android; app `dev` do commit `3672382991`) | passou | PR titsch-guilherme/my-family-pal#925; jornada `01/01-primeiro-acesso`, que fecha e reabre o app com a sessão |
 | E21 | 2027-01-01 | `b24cf60a9d` | Local Linux (nuvem): Vitest (serviço, web) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#1196 (branch `claude/project-thread-27960d`), DIV-2784: só a recusa do Cognito encerra a sessão; serviço 311 command-side e 220 query-side, web-auth 89, família 240, shell 257; os testes novos foram vistos falhar sem a correção |
+| E22 | 2027-01-01 | `a1cbe1487d` | Local Linux (nuvem): Vitest (web) e capturas no Chromium | passou | [PR 1209](https://github.com/titsch-guilherme/my-family-pal/pull/1209), `DIV-2786`: sem conseguir renovar a sessão agora, o pedido conta como falha de rede, e as rotas públicas seguem abrindo; web-auth 90, web-networking 64, web-runtime 8, família 241, conta 49, shell 257 e teclado 70, sem falha; capturas do login, da conta e do convite refeitas, 99,6% ou mais |
 
 ## 3. RNF verificados junto
 
