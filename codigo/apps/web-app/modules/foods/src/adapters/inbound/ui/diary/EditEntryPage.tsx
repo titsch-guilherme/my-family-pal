@@ -84,39 +84,39 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
   const isFood = entry.kind === 'food' && !!entry.sourceId;
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
   const action = useFoodAction();
-  // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const initialText = fieldQuantity(typedQuantity(entry.quantity ?? 1, entry.measureId));
-  const [quantity, setQuantity] = useState(initialText);
-  const [measureId, setMeasureId] = useState(entry.measureId ?? '');
-  const [meal, setMeal] = useState<Meal>(entry.meal);
-  useUnitsChange(() => {
-    if (!plainMeasureBase(measureId || entry.measureId)) return;
-    setQuantity(initialText);
-    setMeasureId(entry.measureId ?? '');
-  });
-  const typed = parseQuantity(quantity);
-  // Untouched, the kept quantity stays exact: 80 g shown as 2,8 oz does not come back as 79,38 g.
-  const untouched = quantity === initialText && (measureId || entry.measureId) === entry.measureId;
-  const q = typed === null ? null : untouched ? (entry.quantity ?? 1) : storedQuantity(typed, measureId || entry.measureId);
-  const hasQuantity = entry.kind !== 'quick';
   // As the screen opened: the diary is read again while it is open, and a field nobody touched must not undo a change made
   // meanwhile elsewhere (RN-ALI-DIARIO-023).
   const [opened] = useState(entry);
+  // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+  const initialText = fieldQuantity(typedQuantity(opened.quantity ?? 1, opened.measureId));
+  const [quantity, setQuantity] = useState(initialText);
+  const [measureId, setMeasureId] = useState(opened.measureId ?? '');
+  const [meal, setMeal] = useState<Meal>(entry.meal);
+  useUnitsChange(() => {
+    if (!plainMeasureBase(measureId || opened.measureId)) return;
+    setQuantity(initialText);
+    setMeasureId(opened.measureId ?? '');
+  });
+  const typed = parseQuantity(quantity);
+  // Untouched, the kept quantity stays exact: 80 g shown as 2,8 oz does not come back as 79,38 g.
+  const untouched = quantity === initialText && (measureId || opened.measureId) === opened.measureId;
+  const q = typed === null ? null : untouched ? (opened.quantity ?? 1) : storedQuantity(typed, measureId || opened.measureId);
+  const hasQuantity = entry.kind !== 'quick';
   const quick = useQuickTexts(quickTexts(opened));
   const measures = food.data ? recordableMeasures(food.data) : [];
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
   const measure = measures.find((m) => m.measureId === measureId);
 
-  let values: Macros = entry.values;
+  let values: Macros = opened.values;
   if (hasQuantity && q !== null) {
-    values = food.data && measure ? scale(food.data.per100, (measure.baseAmount * q) / 100) : scale(entry.values, q / (entry.quantity ?? 1));
+    values = food.data && measure ? scale(food.data.per100, (measure.baseAmount * q) / 100) : scale(opened.values, q / (opened.quantity ?? 1));
   }
 
   // The ingredients of a dish follow the quantity, and each one can be changed (RN-ALI-DIARIO-022).
-  const start: Dish | null = entry.ingredients ? { portion: entry.baseAmount ?? entry.quantity ?? 1, ingredients: entry.ingredients } : null;
+  const start: Dish | null = opened.ingredients ? { portion: opened.baseAmount ?? opened.quantity ?? 1, ingredients: opened.ingredients } : null;
   const [changed, setChanged] = useState<Dish | null>(null);
   const kept = changed ?? start;
-  const portionAt = (quantity: number, dish: Dish) => (untouched ? dish.portion : isFood && measure ? measure.baseAmount * quantity : (dish.portion * quantity) / (entry.quantity ?? 1));
+  const portionAt = (quantity: number, dish: Dish) => (untouched ? dish.portion : isFood && measure ? measure.baseAmount * quantity : (dish.portion * quantity) / (opened.quantity ?? 1));
   const dish = kept && start && q !== null ? dishAt(kept, portionAt(q, start)) : kept;
   if (dish && q !== null) values = dishValues(dish);
 
@@ -129,10 +129,13 @@ function EditEntryForm({ entry, diary, familyId, topBar, meta, back, memberName 
     if (!online) return snackbar({ text: t.data.offlineAction });
     if (!hasQuantity && !quickValid(quick.texts)) return;
     const ingredientAmounts = dish && start ? changedAmounts(dish, start) : [];
+    // A quantity only means something in its measure: changing one also sends the other when it was changed elsewhere.
+    const newQuantity = hasQuantity && q !== null && q !== (opened.quantity ?? 1);
+    const newMeasure = !!measureId && measureId !== opened.measureId;
     const changes = {
       ...(meal !== opened.meal ? { meal } : {}),
-      ...(hasQuantity && q !== null && q !== entry.quantity ? { quantity: q } : {}),
-      ...(measureId && measureId !== entry.measureId ? { measureId } : {}),
+      ...(hasQuantity && q !== null && (newQuantity || (newMeasure && q !== entry.quantity)) ? { quantity: q } : {}),
+      ...(measureId && (newMeasure || (newQuantity && measureId !== entry.measureId)) ? { measureId } : {}),
       ...(ingredientAmounts.length > 0 ? { ingredientAmounts } : {}),
       ...(hasQuantity ? {} : quickChanges(opened, quick.texts)),
     };
