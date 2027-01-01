@@ -8656,7 +8656,8 @@
    },
    "como_chegar": "Busca do cardápio com a leitura das restrições de Lia falhando (persona `sem-leitura` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ]
   },
   {
@@ -8709,7 +8710,8 @@
    },
    "como_chegar": "Busca do cardápio sem a lista de membros (persona `sem-lista` no web local). Sem estado próprio no protótipo: o diálogo é o de `cardapioAviso`, com outro texto (DIV-2700)",
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ]
   }
  ]

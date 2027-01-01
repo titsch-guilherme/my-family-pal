@@ -32,7 +32,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `296a8c240494d03e` | E28 | ios |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a891ebebae4b38fd` | E28 | ios |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 | — |
-| Tela | `alimentacao/Alimentos` | `c19856513fe42a7e` | E20 | — |
+| Tela | `alimentacao/Alimentos` | `0b85665f226ece6a` | E28 | ios, web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
@@ -54,6 +54,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Snackbar` | `4043294fb5739ed8` | E3 | — |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Fluxo | `alimentacao/03-meta-restricoes-e-catalogo` | `09d021757fa3bab1` | E28 | ios, web |
 
 ## 1. Critérios de aceite → testes
 
@@ -169,6 +170,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V33 | 2026-12-31 | só ali: RN `RN-ALI-ALIMENTO-021` 150df074→5b55b0e7; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` dcec9ebe→de0288b9; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` ab3bb882→296a8c24; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 92f8b102→a891ebeb | C01, C02, C03, C04, C05 | — | E26 |
 | V34 | 2027-01-01 | só web: RN `RN-ALI-ALIMENTO-021` falta em and, ios, web; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` falta em and, ios, web; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios, web | C01, C02, C03, C04, C05 | — | E27 |
 | V35 | 2027-01-01 | só and: RN `RN-ALI-ALIMENTO-021` falta em and, ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` falta em and, ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em and, ios | C01, C02, C03, C04, C05 | — | E28 |
+| V36 | 2027-01-01 | só and: RN `RN-ALI-ALIMENTO-021` falta em ios; Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` falta em ios; Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` falta em ios; Tela `alimentacao/Alimentos` c1985651→0b85665f; Fluxo `alimentacao/03-meta-restricoes-e-catalogo` novo | — | C01: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C02: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C03: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C04: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue; C05: o desenho do Android não mudou: o protótipo ganhou Tarefas, Calendário e Mais só na navegação do web (DIV-2603) e acertos de conteúdo que o app já segue | E28 |
 
 ## 5. Critérios retirados
 
