@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -120,6 +121,7 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
 
     val editing = edit
     if (editing != null && goal != null) {
+        BackHandler(onBack = vm::cancelEdit)
         HealthFrame(
             title = stringResource(R.string.goals_edit_title),
             snackbar = snackbar,
@@ -217,8 +219,8 @@ private fun GoalBody(vm: ProgressViewModel, s: HealthSnapshot, goal: Goal) {
         if (!single && !table) {
             Column {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, large = true, module = MfpModule.Saude, showLabel = false)
-                Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel.copy(lineHeight = 18.2.sp), color = MfpTheme.colors.textSecondary, modifier = Modifier.weight(1f))
+                ProgressTexts(Modifier.padding(top = 6.dp)) {
+                    Text(stringResource(R.string.goals_percent_done, percent), style = ProgressLabel.copy(lineHeight = 18.2.sp), color = MfpTheme.colors.textSecondary)
                     Text(
                         stringResource(R.string.progress_started_at, formatValue(goal.metric, goal.initialValue, loc), shortDate(goal.initialDate, loc)),
                         style = ProgressLabel.copy(lineHeight = 18.2.sp),
